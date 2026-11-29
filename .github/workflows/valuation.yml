@@ -1,0 +1,49 @@
+name: Update Valuation Data
+
+# One long-lived job refreshes valuation/data.json on a US-Eastern timetable
+# (see scripts/valuation_loop.py) and re-dispatches itself before it times out.
+# GitHub cron fires hours late on this repo, so the schedule below exists only
+# to restart the chain if it ever breaks; extra triggers queue behind the
+# running job because of the concurrency group.
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-valuation
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --quiet yfinance
+
+      - name: Configure git
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Refresh loop
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/valuation_loop.py
+
+      - name: Hand off to next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run valuation.yml --ref main
