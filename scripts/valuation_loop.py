@@ -17,6 +17,7 @@ quarterly and only price (and therefore PE/PB) moves intraday. Hourly also
 keeps us well under the GitHub Pages soft limit of ~10 builds per hour, since
 every data commit triggers a Pages build of the whole site.
 """
+import os
 import subprocess
 import sys
 import time
@@ -85,10 +86,14 @@ def main():
 
     # If the chain restarts mid-session the data may be hours stale, so take
     # one refresh immediately instead of waiting for the next scheduled slot.
+    # force_refresh on a manual dispatch does the same at any hour, which is
+    # also how the commit-and-push path gets exercised outside market hours.
+    forced = os.environ.get("FORCE_REFRESH", "").lower() in ("1", "true", "yes")
     now = datetime.now(ET)
     todays = slots_for(now.date())
-    if todays and todays[0] <= now <= todays[-1] + timedelta(minutes=30):
-        print("mid-session start, refreshing now", flush=True)
+    mid = bool(todays) and todays[0] <= now <= todays[-1] + timedelta(minutes=30)
+    if forced or mid:
+        print("forced refresh" if forced else "mid-session start, refreshing now", flush=True)
         refresh_and_push()
 
     last_done = datetime.now(ET)

@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '23 */4 * * *'
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Refresh once immediately, ignoring the timetable'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,6 +45,7 @@ jobs:
       - name: Refresh loop
         env:
           PYTHONIOENCODING: utf-8
+          FORCE_REFRESH: ${{ inputs.force_refresh }}
         run: python scripts/valuation_loop.py
 
       - name: Hand off to next run
