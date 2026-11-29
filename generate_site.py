@@ -2190,7 +2190,7 @@ def gen_homepage(lang='en'):
     
     # ETF table
     h += f'<div class="sec-a"><section class="sec"><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap;gap:12px"><div><h2>{"ETF市场" if is_zh else "ETF Market"}</h2><p class="sub" style="margin-bottom:0">{"热门ETF一览" if is_zh else "Popular ETFs at a glance"}</p></div><a href="{prefix}/etf/" class="bo" style="padding:10px 24px;font-size:13px">{"查看全部 →" if is_zh else "View All →"}</a></div>'
-    h += '<div class="tw"><table><thead><tr><th>Ticker</th><th>{"名称" if is_zh else "Name"}</th><th>{"费率" if is_zh else "Expense"}</th><th>{"收益" if is_zh else "Yield"}</th><th>YTD</th><th>AUM</th></tr></thead><tbody>'
+    h += f'<div class="tw"><table><thead><tr><th>Ticker</th><th>{"名称" if is_zh else "Name"}</th><th>{"费率" if is_zh else "Expense"}</th><th>{"收益" if is_zh else "Yield"}</th><th>YTD</th><th>AUM</th></tr></thead><tbody>'
     for etf in ETFS[:8]:
         n = etf['n_zh'] if is_zh else etf['n']
         h += f'<tr><td class="tk"><a href="{prefix}/etf/{etf["t"]}.html" style="color:var(--g)">{etf["t"]}</a></td><td><a href="{prefix}/etf/{etf["t"]}.html">{e(n)}</a></td><td>{etf["exp"]}</td><td>{etf["yld"]}</td><td class="{pn(etf["ytd"])}">{etf["ytd"]}</td><td style="color:var(--tm)">{etf["aum"]}</td></tr>'
