@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ZX Capital Site Generator - Generates 800+ page static site"""
-import os, json, html, shutil
+import os, json, html, re, shutil
 from pathlib import Path
 
 DOMAIN = "https://zxcapitalgroup.com"
@@ -117,7 +117,55 @@ def head(title, desc, path, lang='en'):
 {FONTS}
 <style>{CSS}</style></head><body>'''
 
+# Set by scripts/refresh_market.py to the date the ETF / stock / crypto figures
+# were pulled. Those pages carried hardcoded numbers with no date on them for
+# months, so every page built from live data now says when it was taken.
+DATA_ASOF = None
+# Pages whose ticker could not be refreshed this run. They keep the previous
+# numbers, so they must say so rather than inherit today's date.
+DATA_STALE = set()
+_STAMPED = re.compile(r'^(zh/)?(etf|stock|crypto)/')
+
+
+def data_stamp(lang='en', stale=False):
+    if not DATA_ASOF:
+        return ''
+    if stale:
+        txt = ('这只标的本次未能取到行情，页面数字沿用上一次成功更新的数据，可能已明显过时'
+               if lang == 'zh' else
+               'Live data for this ticker could not be fetched; the figures below '
+               'are from the last successful update and may be well out of date')
+        col, bg, bd = 'var(--amb)', 'rgba(240,160,80,.08)', 'rgba(240,160,80,.3)'
+    else:
+        txt = (f'市场数据截至 {DATA_ASOF}（美股收盘价，每日自动刷新）· 公司简介与持仓结构更新较慢'
+               if lang == 'zh' else
+               f'Market data as of {DATA_ASOF} (US close, refreshed daily) · '
+               f'profiles and holdings update less often')
+        col, bg, bd = 'var(--td)', 'var(--card)', 'var(--bdr)'
+    return (f'<p style="color:{col};font-size:11.5px;margin:-8px 0 20px;'
+            f'padding:7px 12px;background:{bg};border:1px solid {bd};'
+            f'border-radius:8px;display:inline-block">{txt}</p>')
+
+
+def _insert_stamp(filepath, html):
+    """Put the as-of line just under the breadcrumb, or under the page intro on
+    index pages, which have no breadcrumb."""
+    lang = 'zh' if filepath.startswith('zh/') else 'en'
+    key = filepath[3:] if filepath.startswith('zh/') else filepath
+    stamp = data_stamp(lang, stale=key in DATA_STALE)
+    if not stamp:
+        return html
+    m = re.search(r'<div class="bc">.*?</div>', html, re.S)
+    if not m:
+        m = re.search(r'<p class="sub"[^>]*>.*?</p>', html, re.S)
+    if m:
+        return html[:m.end()] + stamp + html[m.end():]
+    return html.replace('<footer>', stamp + '<footer>', 1)
+
+
 def page(filepath, content):
+    if DATA_ASOF and _STAMPED.match(filepath.replace('\\', '/')):
+        content = _insert_stamp(filepath.replace('\\', '/'), content)
     d = os.path.dirname(filepath)
     if d: os.makedirs(os.path.join(OUT, d), exist_ok=True)
     with open(os.path.join(OUT, filepath), 'w', encoding='utf-8') as f:

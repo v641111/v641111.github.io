@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Refresh the ETF / stock / crypto pages with live figures.
+
+Those 364 pages (182 x2 languages) were built from Python literals last touched
+2026-03-08 and carried no date, so prices were off by a median of 39% - PLTR at
+$28 against $168, BTC at $97k against $61k. This pulls current numbers and
+rebuilds only those three sections.
+
+    python scripts/refresh_market.py            # fetch + rebuild
+    python scripts/refresh_market.py --offline  # rebuild from data/market.json
+
+Deliberately does NOT run generate_site.py's __main__: that writes into
+OUT="zxcapital-site" (a stale copy of the site, now deleted) after rmtree-ing
+it, and its page list has no cb/, us-stock/ or valuation/, so a full run would
+drop those sections. This imports the page builders, points OUT at the repo
+root, and regenerates exactly the three sections it refreshed.
+"""
+import datetime
+import json
+import os
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data", "market.json")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120 Safari/537.36")
+
+OFFLINE = "--offline" in sys.argv
+
+sys.path.insert(0, ROOT)
+_argv, sys.argv = sys.argv, ["refresh_market"]
+os.chdir(ROOT)
+import generate_site as g  # noqa: E402
+sys.argv = _argv
+
+# CoinGecko lists a few of our symbols under a different id or outside the top
+# 500 by market cap; look those up directly.
+GECKO_IDS = {"MKR": "maker"}
+
+# The site uses the exchange spelling in its URLs; Yahoo wants a dash.
+YAHOO_ALIAS = {"BRK.B": "BRK-B", "BRK.A": "BRK-A", "BF.B": "BF-B"}
+
+
+# ---------------------------------------------------------------- formatting
+def money(v, dp=2):
+    if v is None:
+        return None
+    v = float(v)
+    for cut, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if abs(v) >= cut:
+            return f"${v / cut:.{1 if cut >= 1e9 else 0}f}{suf}"
+    return f"${v:,.{dp}f}"
+
+
+def plain(v, dp=2):
+    return None if v is None else f"${float(v):,.{dp}f}"
+
+
+def pct(v, dp=1, sign=True):
+    if v is None:
+        return None
+    s = f"{float(v):+.{dp}f}%" if sign else f"{float(v):.{dp}f}%"
+    return s
+
+
+def num(v, dp=1):
+    return None if v is None else f"{float(v):.{dp}f}"
+
+
+def count(v):
+    if v is None:
+        return None
+    v = float(v)
+    for cut, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if abs(v) >= cut:
+            return f"{v / cut:.1f}{suf}"
+    return f"{v:.0f}"
+
+
+def ok(v):
+    """Yahoo hands back None, NaN and inf; treat all three as missing."""
+    if v is None:
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if f != f or f in (float("inf"), float("-inf")) else f
+
+
+# ---------------------------------------------------------------- yahoo
+def returns_from_history(hist):
+    """YTD plus the seven windows the ETF template shows.
+
+    1m/3m/6m/1y are cumulative; 3y/5y/10y are annualised, which is how the
+    page's existing figures read and the convention for fund returns. A window
+    longer than the fund's history yields None so the template prints N/A —
+    the old value must not survive, or the page keeps publishing a number from
+    March behind a December date.
+    """
+    out = {k: None for k in ("1m", "3m", "6m", "1y", "3y", "5y", "10y")}
+    if hist is None or hist.empty or "Close" not in hist:
+        return out, None
+    closes = hist["Close"].dropna()
+    if len(closes) < 2:
+        return out, None
+    last = float(closes.iloc[-1])
+
+    jan = closes[closes.index >= f"{closes.index[-1].year}-01-01"]
+    ytd = (last / float(jan.iloc[0]) - 1) * 100 if len(jan) else None
+
+    for label, days in (("1m", 21), ("3m", 63), ("6m", 126), ("1y", 252)):
+        if len(closes) > days:
+            out[label] = pct((last / float(closes.iloc[-days - 1]) - 1) * 100)
+    for label, years in (("3y", 3), ("5y", 5), ("10y", 10)):
+        days = 252 * years
+        if len(closes) > days:
+            total = last / float(closes.iloc[-days - 1])
+            if total > 0:
+                out[label] = pct((total ** (1 / years) - 1) * 100)
+    return out, ytd
+
+
+def quarterly_revenue(tk):
+    """Last four quarters of revenue, as the template's (label, text, bar) rows."""
+    try:
+        q = tk.quarterly_income_stmt
+        if q is None or q.empty or "Total Revenue" not in q.index:
+            return None
+        pts = []
+        for col in list(q.columns)[:4]:
+            v = q.loc["Total Revenue", col]
+            v = ok(v)
+            if v is None or v <= 0:
+                continue
+            # calendar quarter of the period end, which is how the old labels read
+            qn = (col.month - 1) // 3 + 1
+            pts.append((f"Q{qn}'{str(col.year)[2:]}", v))
+        if not pts:
+            return None
+        top = max(v for _, v in pts)
+        return [[lab, money(v), int(round(v / top * 120))] for lab, v in pts]
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def fetch_yahoo(ticker, kind):
+    import yfinance as yf
+    symbol = YAHOO_ALIAS.get(ticker, ticker)
+    last_err = None
+    for attempt in range(3):
+        try:
+            tk = yf.Ticker(symbol)
+            info = tk.info or {}
+            if not (info.get("shortName") or info.get("longName")):
+                raise ValueError("empty info")
+            hist = tk.history(period="11y", auto_adjust=True)
+            rets, ytd = returns_from_history(hist)
+            price = ok(info.get("currentPrice")) or ok(info.get("regularMarketPrice"))
+            row = {"t": ticker, "price": price, "ret": rets,
+                   "ytd": ytd if ytd is not None else ok(info.get("ytdReturn"))}
+            if kind == "etf":
+                row.update({
+                    "aum": ok(info.get("totalAssets")) or ok(info.get("netAssets")),
+                    "pe": ok(info.get("trailingPE")),
+                    "yld": ok(info.get("trailingAnnualDividendYield")),
+                    "beta": ok(info.get("beta3Year")) or ok(info.get("beta")),
+                })
+            else:
+                row.update({
+                    "ch": ok(info.get("regularMarketChangePercent")),
+                    "mcap": ok(info.get("marketCap")),
+                    "pe": ok(info.get("trailingPE")),
+                    "ps": ok(info.get("priceToSalesTrailing12Months")),
+                    "pb": ok(info.get("priceToBook")),
+                    "rev": ok(info.get("totalRevenue")),
+                    "rg": ok(info.get("revenueGrowth")),
+                    "eps": ok(info.get("trailingEps")),
+                    "dy": ok(info.get("trailingAnnualDividendYield")),
+                    "beta": ok(info.get("beta")),
+                    "emp": ok(info.get("fullTimeEmployees")),
+                    "sec": info.get("sector"),
+                    "ind": info.get("industry"),
+                    "qr": quarterly_revenue(tk),
+                })
+            return row
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            time.sleep(1.5 * (attempt + 1))
+    print(f"    [FAIL] {ticker}: {str(last_err)[:90]}", flush=True)
+    return {"t": ticker, "err": str(last_err)[:120]}
+
+
+def fetch_all_yahoo(tickers, kind):
+    # Yahoo starts returning 429 past roughly 20 requests a second; 4 workers
+    # with the retry above stays well clear.
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        return list(ex.map(lambda t: fetch_yahoo(t, kind), tickers))
+
+
+# ---------------------------------------------------------------- coingecko
+def gecko(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                               "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def fetch_crypto(symbols):
+    """One batched call per page beats 35 single lookups, and CoinGecko carries
+    rank, dominance and all-time high, which Yahoo's crypto quotes do not."""
+    want = {s.upper() for s in symbols}
+    rows = []
+    for page in (1, 2):
+        rows += gecko("https://api.coingecko.com/api/v3/coins/markets"
+                      f"?vs_currency=usd&order=market_cap_desc&per_page=250&page={page}"
+                      "&price_change_percentage=24h,7d")
+        time.sleep(2.5)                      # free tier is rate limited
+    bysym = {}
+    for r in rows:
+        s = (r.get("symbol") or "").upper()
+        if s in want and s not in bysym:     # sorted by cap, so keep the biggest
+            bysym[s] = r
+
+    for s in sorted(want - set(bysym)):
+        cid = GECKO_IDS.get(s)
+        if not cid:
+            print(f"    [MISS] {s}: no CoinGecko match", flush=True)
+            continue
+        try:
+            got = gecko("https://api.coingecko.com/api/v3/coins/markets"
+                        f"?vs_currency=usd&ids={cid}&price_change_percentage=24h,7d")
+            if got:
+                bysym[s] = got[0]
+            time.sleep(2.5)
+        except Exception as e:  # noqa: BLE001
+            print(f"    [FAIL] {s}: {str(e)[:80]}", flush=True)
+
+    dom = {}
+    try:
+        dom = {k.upper(): v for k, v in
+               gecko("https://api.coingecko.com/api/v3/global")["data"]["market_cap_percentage"].items()}
+    except Exception as e:  # noqa: BLE001
+        print(f"    [WARN] dominance unavailable: {str(e)[:70]}", flush=True)
+
+    out = []
+    for s in symbols:
+        r = bysym.get(s.upper())
+        if not r:
+            continue
+        out.append({
+            "s": s, "price": r.get("current_price"), "mc": r.get("market_cap"),
+            "vol": r.get("total_volume"), "rank": r.get("market_cap_rank"),
+            "ch24": r.get("price_change_percentage_24h_in_currency"),
+            "ch7": r.get("price_change_percentage_7d_in_currency"),
+            "supply": r.get("circulating_supply"), "max": r.get("max_supply"),
+            "ath": r.get("ath"), "athd": (r.get("ath_date") or "")[:10],
+            "dom": dom.get(s.upper()),
+        })
+    return out
+
+
+# ---------------------------------------------------------------- overlay
+def overlay():
+    """Write the fetched numbers over the literals in generate_site.py.
+
+    Only fields that actually move are replaced. Descriptions, issuer,
+    inception, CEO, headquarters and holdings mix stay as written — they are
+    profile copy, not quotes, and nothing in market.json covers them.
+    """
+    d = json.load(open(DATA, encoding="utf-8"))
+    etf = {r["t"]: r for r in d["etfs"] if "err" not in r}
+    stk = {r["t"]: r for r in d["stocks"] if "err" not in r}
+    cry = {r["s"]: r for r in d["cryptos"]}
+
+    # A page we could not refresh must not carry today's date — that would just
+    # replace an undated stale number with a dated lie.
+    stale = set()
+
+    n = 0
+    for e_ in g.ETFS:
+        r = etf.get(e_["t"])
+        if not r or not r.get("price"):
+            stale.add(f"etf/{e_['t']}.html")
+            continue
+        e_["price"] = plain(r["price"])
+        if r.get("ytd") is not None:
+            e_["ytd"] = pct(r["ytd"])
+        if r.get("aum"):
+            e_["aum"] = money(r["aum"])
+        if r.get("pe"):
+            e_["pe"] = num(r["pe"], 1)
+        if r.get("yld") is not None:
+            e_["yld"] = pct(r["yld"] * 100, 2, sign=False)
+        if r.get("beta"):
+            e_["beta"] = num(r["beta"], 2)
+        if r.get("ret"):
+            # replace wholesale: a window we could not compute becomes N/A
+            e_["ret"] = {k: v for k, v in r["ret"].items() if v}
+        n += 1
+
+    m = 0
+    for s_ in g.STOCKS:
+        r = stk.get(s_["t"])
+        if not r or not r.get("price"):
+            stale.add(f"stock/{s_['t']}.html")
+            continue
+        s_["p"] = plain(r["price"])
+        for key, src, fmt in (("ch", "ch", lambda v: pct(v, 2)),
+                              ("mcap", "mcap", money),
+                              ("pe", "pe", lambda v: num(v, 1)),
+                              ("ps", "ps", lambda v: num(v, 1)),
+                              ("pb", "pb", lambda v: num(v, 1)),
+                              ("rev", "rev", money),
+                              ("rg", "rg", lambda v: pct(v * 100)),
+                              ("eps", "eps", lambda v: plain(v)),
+                              ("dy", "dy", lambda v: pct(v * 100, 1, sign=False)),
+                              ("beta", "beta", lambda v: num(v, 2)),
+                              ("emp", "emp", count),
+                              ("sec", "sec", lambda v: v),
+                              ("ind", "ind", lambda v: v)):
+            v = r.get(src)
+            if v is not None and v != "":
+                s_[key] = fmt(v)
+        # the revenue bars are dated quarters: if this run could not read them,
+        # blank them rather than show March's quarters under December's date
+        if "qr" in r:
+            s_["qr"] = [tuple(x) for x in r["qr"]] if r["qr"] else []
+        m += 1
+
+    k = 0
+    for c_ in g.CRYPTOS:
+        r = cry.get(c_["s"])
+        if not r or not r.get("price"):
+            stale.add(f"crypto/{c_['s']}.html")
+            continue
+        c_["p"] = plain(r["price"], 2 if r["price"] < 100 else 0)
+        if r.get("mc"):
+            c_["mc"] = money(r["mc"])
+        if r.get("vol"):
+            c_["vol"] = money(r["vol"])
+        if r.get("ch24") is not None:
+            c_["ch24"] = pct(r["ch24"])
+        if r.get("ch7") is not None:
+            c_["ch7"] = pct(r["ch7"])
+        if r.get("supply"):
+            c_["supply"] = count(r["supply"])
+        c_["max"] = count(r["max"]) if r.get("max") else ("∞" if not c_.get("max") else c_["max"])
+        if r.get("rank"):
+            c_["rank"] = r["rank"]
+        if r.get("dom") is not None:
+            c_["dom"] = pct(r["dom"], 1, sign=False)
+        if r.get("ath"):
+            c_["ath"] = plain(r["ath"], 2 if r["ath"] < 100 else 0)
+        if r.get("athd"):
+            c_["athd"] = r["athd"]
+        k += 1
+
+    print(f"  overlaid: {n}/{len(g.ETFS)} ETFs, {m}/{len(g.STOCKS)} stocks, "
+          f"{k}/{len(g.CRYPTOS)} cryptos")
+    if stale:
+        print(f"  not refreshed (page will say so): {sorted(stale)}")
+    return d["asof"], stale
+
+
+# ---------------------------------------------------------------- rebuild
+def rebuild(asof, stale):
+    g.OUT = ROOT                 # write in place; OUT points at the stale copy
+    g.DATA_ASOF = asof
+    g.DATA_STALE = stale
+    pages = 0
+    for lang in ("en", "zh"):
+        g.gen_index_page("etf", g.ETFS, lang)
+        for x in g.ETFS:
+            g.gen_etf_detail(x, lang)
+        g.gen_index_page("stock", g.STOCKS, lang)
+        for x in g.STOCKS:
+            g.gen_stock_detail(x, lang)
+        g.gen_index_page("crypto", g.CRYPTOS, lang)
+        for x in g.CRYPTOS:
+            g.gen_crypto_detail(x, lang)
+        pages += 3 + len(g.ETFS) + len(g.STOCKS) + len(g.CRYPTOS)
+    print(f"  rebuilt {pages} pages (etf / stock / crypto, both languages)")
+
+
+def main():
+    if not OFFLINE:
+        print(f"Fetching {len(g.ETFS)} ETFs ...", flush=True)
+        etfs = fetch_all_yahoo([x["t"] for x in g.ETFS], "etf")
+        print(f"Fetching {len(g.STOCKS)} stocks ...", flush=True)
+        stocks = fetch_all_yahoo([x["t"] for x in g.STOCKS], "stock")
+        print(f"Fetching {len(g.CRYPTOS)} cryptos ...", flush=True)
+        cryptos = fetch_crypto([x["s"] for x in g.CRYPTOS])
+
+        bad = sum(1 for r in etfs + stocks if "err" in r)
+        got = len(etfs) + len(stocks) + len(cryptos) - bad
+        if got < 0.7 * (len(g.ETFS) + len(g.STOCKS) + len(g.CRYPTOS)):
+            print("ERROR: fetched too little to be worth publishing; keeping "
+                  "the previous data", file=sys.stderr)
+            return 1
+
+        os.makedirs(os.path.dirname(DATA), exist_ok=True)
+        payload = {"asof": datetime.date.today().isoformat(),
+                   "fetched_utc": datetime.datetime.now(datetime.timezone.utc)
+                                          .strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "etfs": etfs, "stocks": stocks, "cryptos": cryptos}
+        with open(DATA, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"  wrote {DATA}  ({bad} failed)")
+
+    asof, stale = overlay()
+    rebuild(asof, stale)
+    print(f"\nDone. Data as of {asof}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

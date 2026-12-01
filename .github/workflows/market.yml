@@ -1,0 +1,55 @@
+name: Refresh Market Pages
+
+# Rebuilds the ETF / stock / crypto pages from live figures once a day.
+# These are daily-close and fundamental numbers, so once after the US close is
+# enough — unlike valuation.yml, which refreshes intraday and therefore needs a
+# self-continuing loop. GitHub cron fires late on this repo, sometimes by hours;
+# that only shifts when the run lands, and every rebuilt page prints the date
+# its data was actually taken, so a late or missed run shows on the page instead
+# of silently going stale the way the hardcoded numbers did.
+on:
+  schedule:
+    - cron: '35 22 * * 1-6'      # ~17:35 ET Mon-Sat, after the US close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-market
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --quiet yfinance
+
+      - name: Refresh and rebuild
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/refresh_market.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.json etf stock crypto zh/etf zh/stock zh/crypto
+          if git diff --quiet --staged; then
+            echo "No changes."
+          else
+            git commit -q -m "data: refresh market pages ($(date -u +%Y-%m-%d))"
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs || git rebase --abort || true
+              git push -q && break
+              sleep $((5 * i))
+            done
+          fi
