@@ -43,7 +43,7 @@ footer{border-top:1px solid var(--bdr);padding:40px 20px 24px;background:var(--b
 .calc-box select{font-family:'DM Sans',sans-serif;cursor:pointer}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:24px}
 @keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.fu{animation:fadeup .6s ease both}.fd1{animation-delay:.1s}.fd2{animation-delay:.2s}.fd3{animation-delay:.3s}
-@media(max-width:768px){.nlinks{display:none!important}.mbtn{display:flex!important}.g4,.sg{grid-template-columns:repeat(2,1fr)}.dh{flex-direction:column;align-items:flex-start}.dp{margin-left:0;text-align:left}.hero h1{font-size:32px!important}.mmenu.open{display:block!important}}
+.ndrop{position:relative;display:inline-block}.ndrop .ndt{color:#94a3b8;font-size:13px;font-weight:500;cursor:default;white-space:nowrap;transition:color .2s}.ndrop .ndt i{font-style:normal;font-size:9px;margin-left:4px;opacity:.75}.ndrop:hover .ndt,.ndrop:focus-within .ndt{color:#00dc82}.ndrop::after{content:"";position:absolute;top:100%;left:0;right:0;height:12px}.ndm{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%) translateY(-5px);min-width:178px;background:#0d1117;border:1px solid #1e2636;border-radius:11px;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}.ndrop:hover .ndm,.ndrop:focus-within .ndm{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.ndm a{display:block;padding:9px 13px;border-radius:8px;font-size:13px;color:#94a3b8;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}.ndm a:hover{background:rgba(0,220,130,.1);color:#00dc82}.ndm a.ndcur{color:#00dc82;font-weight:700;background:rgba(0,220,130,.07)}.mmenu .ndgrp{display:block;padding:10px 0 4px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b}@media(max-width:768px){.ndrop{display:none!important}}@media(max-width:768px){.nlinks{display:none!important}.mbtn{display:flex!important}.g4,.sg{grid-template-columns:repeat(2,1fr)}.dh{flex-direction:column;align-items:flex-start}.dp{margin-left:0;text-align:left}.hero h1{font-size:32px!important}.mmenu.open{display:block!important}}
 @media(max-width:500px){td,th{padding:10px;font-size:12px}.g3{grid-template-columns:repeat(2,1fr)}}"""
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">'
@@ -57,21 +57,47 @@ def pn(v):
         return 'pos' if n >= 0 else 'neg'
     except: return ''
 
+
+SCREENER_LINKS = [
+    ("val", None, "Valuation", "估值看板"),
+    ("opt", "https://options.zxcapitalgroup.com/", "A-Share Options", "A股期权"),
+    ("us",  "https://usoption.zxcapitalgroup.com/", "US Options", "美股期权"),
+    ("lof", "https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
+]
+
+
+def dropdown_nav(lang, p, flat=False):
+    """The four data tools as one nav group (see scripts/patch_screener_nav.py).
+
+    flat=True is the mobile-menu form: .ndrop is display:none below 768px, so
+    a dropdown there would leave the burger menu with no screener links.
+    """
+    grp = "筛选器" if lang == "zh" else "Screeners"
+    out = []
+    for key, href, en, zh in SCREENER_LINKS:
+        h = f"{p}/valuation/" if href is None else href
+        cur = ' class="ndcur"' if key == "val" else ""
+        out.append(f'<a href="{h}"{cur}>{zh if lang == "zh" else en}</a>')
+    if flat:
+        return f'<span class="ndgrp">{grp}</span>' + "".join(out)
+    return ('<span class="ndrop" tabindex="0"><span class="ndt">' + grp +
+            '<i>&#9662;</i></span><span class="ndm">' + "".join(out) + '</span></span>')
+
 def nav(lang='en', prefix=''):
     p = '/zh' if lang=='zh' else ''
     lbl = {'etf':'ETF','stock':'股票' if lang=='zh' else 'Stocks','crypto':'加密货币' if lang=='zh' else 'Crypto','defi':'DeFi','cb':'可转债' if lang=='zh' else 'CB','us':'美股策略' if lang=='zh' else 'US Tech','val':'估值' if lang=='zh' else 'Valuation','calc':'工具' if lang=='zh' else 'Tools','about':'关于' if lang=='zh' else 'About'}
     toggle = f'<a href="/" class="lbtn">EN</a>' if lang=='zh' else f'<a href="/zh/" class="lbtn">中文</a>'
     return f'''<nav class="nav"><div class="nav-in">
 <a href="{p}/" class="logo"><span class="logo-i">ZX</span>ZX Capital</a>
-<div class="nlinks"><a href="{p}/etf/">{lbl['etf']}</a><a href="{p}/stock/">{lbl['stock']}</a><a href="{p}/crypto/">{lbl['crypto']}</a><a href="{p}/defi/">{lbl['defi']}</a><a href="{p}/cb/">{lbl['cb']}</a><a href="{p}/us-stock/">{lbl['us']}</a><a href="{p}/valuation/">{lbl['val']}</a><a href="{p}/calculator/">{lbl['calc']}</a><a href="{p}/about.html">{lbl['about']}</a></div>
+<div class="nlinks"><a href="{p}/etf/">{lbl['etf']}</a><a href="{p}/stock/">{lbl['stock']}</a><a href="{p}/crypto/">{lbl['crypto']}</a><a href="{p}/defi/">{lbl['defi']}</a><a href="{p}/cb/">{lbl['cb']}</a><a href="{p}/us-stock/">{lbl['us']}</a>{dropdown_nav(lang, p)}<a href="{p}/calculator/">{lbl['calc']}</a><a href="{p}/about.html">{lbl['about']}</a></div>
 <div style="display:flex;gap:10px;align-items:center">{toggle}<button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
-</div><div id="mm" class="mmenu"><a href="{p}/etf/">{lbl['etf']}</a><a href="{p}/stock/">{lbl['stock']}</a><a href="{p}/crypto/">{lbl['crypto']}</a><a href="{p}/defi/">{lbl['defi']}</a><a href="{p}/cb/">{lbl['cb']}</a><a href="{p}/us-stock/">{lbl['us']}</a><a href="{p}/valuation/">{lbl['val']}</a><a href="{p}/calculator/">{lbl['calc']}</a><a href="{p}/about.html">{lbl['about']}</a></div></nav>'''
+</div><div id="mm" class="mmenu"><a href="{p}/etf/">{lbl['etf']}</a><a href="{p}/stock/">{lbl['stock']}</a><a href="{p}/crypto/">{lbl['crypto']}</a><a href="{p}/defi/">{lbl['defi']}</a><a href="{p}/cb/">{lbl['cb']}</a><a href="{p}/us-stock/">{lbl['us']}</a>{dropdown_nav(lang, p, True)}<a href="{p}/calculator/">{lbl['calc']}</a><a href="{p}/about.html">{lbl['about']}</a></div></nav>'''
 
 def footer(lang='en'):
     p = '/zh' if lang=='zh' else ''
     return f'''<footer><div class="fi">
 <div class="fb"><span class="logo-i" style="width:28px;height:28px;font-size:10px">ZX</span><span style="font-weight:600;font-size:14px">ZX Capital</span></div>
-<nav style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;color:var(--td)"><a href="{p}/etf/">ETF</a><a href="{p}/stock/">{"股票" if lang=="zh" else "Stocks"}</a><a href="{p}/crypto/">{"加密货币" if lang=="zh" else "Crypto"}</a><a href="{p}/defi/">DeFi</a><a href="{p}/cb/">{"可转债" if lang=="zh" else "CB"}</a><a href="{p}/us-stock/">{"美股策略" if lang=="zh" else "US Tech"}</a><a href="{p}/valuation/">{"估值" if lang=="zh" else "Valuation"}</a><a href="{p}/calculator/">{"工具" if lang=="zh" else "Tools"}</a><a href="{p}/about.html">{"关于" if lang=="zh" else "About"}</a></nav>
+<nav style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;color:var(--td)"><a href="{p}/etf/">ETF</a><a href="{p}/stock/">{"股票" if lang=="zh" else "Stocks"}</a><a href="{p}/crypto/">{"加密货币" if lang=="zh" else "Crypto"}</a><a href="{p}/defi/">DeFi</a><a href="{p}/cb/">{"可转债" if lang=="zh" else "CB"}</a><a href="{p}/us-stock/">{"美股策略" if lang=="zh" else "US Tech"}</a><a href="{p}/valuation/">{"估值" if lang=="zh" else "Valuation"}</a><a href="https://options.zxcapitalgroup.com/">{"A股期权" if lang=="zh" else "A-Share Options"}</a><a href="https://usoption.zxcapitalgroup.com/">{"美股期权" if lang=="zh" else "US Options"}</a><a href="https://lof.zxcapitalgroup.com/">{"LOF套利" if lang=="zh" else "LOF Arbitrage"}</a><a href="{p}/calculator/">{"工具" if lang=="zh" else "Tools"}</a><a href="{p}/about.html">{"关于" if lang=="zh" else "About"}</a></nav>
 <div class="fc">© 2026 ZX Capital. All rights reserved.</div></div></footer>'''
 
 def head(title, desc, path, lang='en'):
