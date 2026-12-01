@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Push the A-shares / Hong Kong / US navigation onto every page.
+
+Replaces whatever is inside .nlinks and #mm.mmenu with the groups defined by
+generate_site.SECTIONS, so the main site and the three sub-domains carry the
+same menu. Supersedes patch_screener_nav.py, whose flat Screeners group this
+rewrites. Idempotent.
+
+    python scripts/patch_section_nav.py [--check]
+"""
+import os
+import re
+import sys
+
+CHECK = "--check" in sys.argv
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DESKTOP = os.path.dirname(ROOT)
+
+sys.path.insert(0, ROOT)
+_argv, sys.argv = sys.argv, ["patch_section_nav"]
+os.chdir(ROOT)
+import generate_site as g  # noqa: E402
+sys.argv = _argv
+
+NLINKS = re.compile(r'(<div class="nlinks">)(.*?)(</div>)', re.S)
+MMENU = re.compile(r'(<div id="mm" class="mmenu">)(.*?)(</div>)', re.S)
+
+# the sub-sites live on their own domains, so their links must be absolute
+SUBS = [("options-site", "https://options.zxcapitalgroup.com/"),
+        ("usoption-site", "https://usoption.zxcapitalgroup.com/"),
+        ("lof-site", "https://lof.zxcapitalgroup.com/")]
+
+
+def absolute(html):
+    """Turn this-site paths into absolute URLs for the sub-domains."""
+    return re.sub(r'href="(/(?!/)[^"]*)"', r'href="https://zxcapitalgroup.com\1"', html)
+
+
+def current_for(path):
+    """Mark the group or page you are already on."""
+    p = "/" + path.replace("\\", "/").lstrip("./")
+    if p.startswith("/zh/"):
+        p = p[3:]
+    for seg, key in (("/a-share/", "ashare"), ("/cb/", "/cb/"), ("/hk/", "hk"),
+                     ("/valuation/", "/valuation/"), ("/us-stock/", "/us-stock/"),
+                     ("/etf/", "/etf/"), ("/stock/", "/stock/"), ("/us/", "us"),
+                     ("/crypto/", "/crypto/"), ("/defi/", "/defi/")):
+        if p.startswith(seg):
+            return key
+    if p.startswith("/a-share/unlock/"):
+        return "/a-share/unlock/"
+    return None
+
+
+def patch_main():
+    changed = skipped = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", ".claude")]
+        for fn in filenames:
+            if not fn.endswith(".html"):
+                continue
+            full = os.path.join(dirpath, fn)
+            rel = os.path.relpath(full, ROOT).replace("\\", "/")
+            src = open(full, encoding="utf-8").read()
+            if 'class="nlinks"' not in src:
+                skipped += 1
+                continue
+            lang = "zh" if rel.startswith("zh/") else "en"
+            p = "/zh" if lang == "zh" else ""
+            cur = current_for(rel)
+            desk = g.section_links(lang, p, False, cur)
+            flat = g.section_links(lang, p, True, cur)
+            out = NLINKS.sub(lambda m: m.group(1) + desk + m.group(3), src, count=1)
+            out = MMENU.sub(lambda m: m.group(1) + flat + m.group(3), out, count=1)
+            if out != src:
+                if not CHECK:
+                    open(full, "w", encoding="utf-8", newline="").write(out)
+                changed += 1
+            else:
+                skipped += 1
+    print(f"main site: {changed} patched, {skipped} unchanged")
+
+
+def patch_subs():
+    for folder, own in SUBS:
+        path = os.path.join(DESKTOP, folder, "index.html")
+        if not os.path.exists(path):
+            print(f"{folder}: not found")
+            continue
+        src = open(path, encoding="utf-8").read()
+        cur = {"options-site": "/", "usoption-site": "/", "lof-site": "/"}  # marked below
+        desk = absolute(g.section_links("zh", "", False, None))
+        flat = absolute(g.section_links("zh", "", True, None))
+        # mark the sub-site you are on
+        desk = desk.replace(f'<a href="{own}"', f'<a href="{own}" class="ndcur"')
+        flat = flat.replace(f'<a href="{own}"', f'<a href="{own}" class="ndcur"')
+        out = NLINKS.sub(lambda m: m.group(1) + desk + m.group(3), src, count=1)
+        out = MMENU.sub(lambda m: m.group(1) + flat + m.group(3), out, count=1)
+        if out == src:
+            print(f"{folder}: unchanged")
+            continue
+        if not CHECK:
+            open(path, "w", encoding="utf-8", newline="").write(out)
+        print(f"{folder}: nav replaced")
+
+
+if __name__ == "__main__":
+    if CHECK:
+        print("--- dry run ---")
+    patch_main()
+    patch_subs()

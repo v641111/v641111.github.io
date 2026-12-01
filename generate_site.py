@@ -58,40 +58,73 @@ def pn(v):
     except: return ''
 
 
-SCREENER_LINKS = [
-    ("val", None, "Valuation", "估值看板"),
-    ("opt", "https://options.zxcapitalgroup.com/", "A-Share Options", "A股期权"),
-    ("us",  "https://usoption.zxcapitalgroup.com/", "US Options", "美股期权"),
-    ("lof", "https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
+# The site is organised by market: A-shares, Hong Kong, US. Each is a nav
+# group holding both the pages on this domain and the sibling sub-domains, so
+# a tool sits under its market wherever it is hosted. `None` means a path on
+# this site (prefixed per language); anything else is an absolute URL.
+#   (group key, EN label, ZH label, [(href-or-None, EN, ZH), ...])
+SECTIONS = [
+    ("ashare", "A-Shares", "A股", [
+        ("/a-share/unlock/", "Lockup Expiries", "解禁日历"),
+        ("https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
+        ("https://options.zxcapitalgroup.com/", "ETF Options", "A股期权"),
+        ("/cb/", "Convertible Bonds", "可转债"),
+    ]),
+    ("hk", "Hong Kong", "港股", [
+        ("/hk/", "Overview", "板块概览"),
+    ]),
+    ("us", "US Markets", "美股", [
+        ("/valuation/", "Valuation Dashboard", "估值看板"),
+        ("https://usoption.zxcapitalgroup.com/", "Options Yield", "美股期权"),
+        ("/us-stock/", "Technical Screener", "技术面筛选"),
+        ("/etf/", "ETFs", "ETF"),
+        ("/stock/", "Stocks", "个股"),
+    ]),
+    ("crypto", "Crypto", "加密", [
+        ("/crypto/", "Prices", "行情"),
+        ("/defi/", "DeFi Yields", "DeFi 收益"),
+    ]),
 ]
 
 
-def dropdown_nav(lang, p, flat=False):
-    """The four data tools as one nav group (see scripts/patch_screener_nav.py).
+def section_links(lang, p, flat=False, current=None):
+    """Build the nav groups.
 
     flat=True is the mobile-menu form: .ndrop is display:none below 768px, so
-    a dropdown there would leave the burger menu with no screener links.
+    a dropdown there would leave the burger menu with nothing under it.
+    `current` is a group key, or a path like '/cb/', to mark where you are.
     """
-    grp = "筛选器" if lang == "zh" else "Screeners"
     out = []
-    for key, href, en, zh in SCREENER_LINKS:
-        h = f"{p}/valuation/" if href is None else href
-        cur = ' class="ndcur"' if key == "val" else ""
-        out.append(f'<a href="{h}"{cur}>{zh if lang == "zh" else en}</a>')
-    if flat:
-        return f'<span class="ndgrp">{grp}</span>' + "".join(out)
-    return ('<span class="ndrop" tabindex="0"><span class="ndt">' + grp +
-            '<i>&#9662;</i></span><span class="ndm">' + "".join(out) + '</span></span>')
+    for key, en, zh, items in SECTIONS:
+        label = zh if lang == 'zh' else en
+        links = []
+        for href, len_, lzh in items:
+            h = f"{p}{href}" if href.startswith('/') else href
+            cur = ' class="ndcur"' if current and current in (key, href) else ''
+            links.append(f'<a href="{h}"{cur}>{lzh if lang == "zh" else len_}</a>')
+        body = ''.join(links)
+        if flat:
+            out.append(f'<span class="ndgrp">{label}</span>{body}')
+        else:
+            out.append('<span class="ndrop" tabindex="0"><span class="ndt">'
+                       + label + '<i>&#9662;</i></span><span class="ndm">'
+                       + body + '</span></span>')
+    tail_en = ('Tools', 'About')
+    tail_zh = ('工具', '关于')
+    t = tail_zh if lang == 'zh' else tail_en
+    out.append(f'<a href="{p}/calculator/">{t[0]}</a>'
+               f'<a href="{p}/about.html">{t[1]}</a>')
+    return ''.join(out)
 
-def nav(lang='en', prefix=''):
+
+def nav(lang='en', prefix='', current=None):
     p = '/zh' if lang=='zh' else ''
-    lbl = {'etf':'ETF','stock':'股票' if lang=='zh' else 'Stocks','crypto':'加密货币' if lang=='zh' else 'Crypto','defi':'DeFi','cb':'可转债' if lang=='zh' else 'CB','us':'美股策略' if lang=='zh' else 'US Tech','val':'估值' if lang=='zh' else 'Valuation','calc':'工具' if lang=='zh' else 'Tools','about':'关于' if lang=='zh' else 'About'}
     toggle = f'<a href="/" class="lbtn">EN</a>' if lang=='zh' else f'<a href="/zh/" class="lbtn">中文</a>'
     return f'''<nav class="nav"><div class="nav-in">
 <a href="{p}/" class="logo"><span class="logo-i">ZX</span>ZX Capital</a>
-<div class="nlinks"><a href="{p}/etf/">{lbl['etf']}</a><a href="{p}/stock/">{lbl['stock']}</a><a href="{p}/crypto/">{lbl['crypto']}</a><a href="{p}/defi/">{lbl['defi']}</a><a href="{p}/cb/">{lbl['cb']}</a><a href="{p}/us-stock/">{lbl['us']}</a>{dropdown_nav(lang, p)}<a href="{p}/calculator/">{lbl['calc']}</a><a href="{p}/about.html">{lbl['about']}</a></div>
+<div class="nlinks">{section_links(lang, p, False, current)}</div>
 <div style="display:flex;gap:10px;align-items:center">{toggle}<button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
-</div><div id="mm" class="mmenu"><a href="{p}/etf/">{lbl['etf']}</a><a href="{p}/stock/">{lbl['stock']}</a><a href="{p}/crypto/">{lbl['crypto']}</a><a href="{p}/defi/">{lbl['defi']}</a><a href="{p}/cb/">{lbl['cb']}</a><a href="{p}/us-stock/">{lbl['us']}</a>{dropdown_nav(lang, p, True)}<a href="{p}/calculator/">{lbl['calc']}</a><a href="{p}/about.html">{lbl['about']}</a></div></nav>'''
+</div><div id="mm" class="mmenu">{section_links(lang, p, True, current)}</div></nav>'''
 
 def footer(lang='en'):
     p = '/zh' if lang=='zh' else ''
@@ -2431,6 +2464,10 @@ def gen_sitemap():
         add(f'{p}/crypto/', 'daily', '0.9')
         for c in CRYPTOS: add(f'{p}/crypto/{c["s"]}.html')
         add(f'{p}/valuation/', 'hourly', '0.9')
+        add(f'{p}/a-share/', 'weekly', '0.9')
+        add(f'{p}/a-share/unlock/', 'daily', '0.9')
+        add(f'{p}/hk/', 'monthly', '0.6')
+        add(f'{p}/us/', 'weekly', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
         for calc in ['portfolio','compound','fire','cost-of-living']:
             add(f'{p}/calculator/{calc}.html', 'monthly')
