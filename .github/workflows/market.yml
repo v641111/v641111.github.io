@@ -43,22 +43,23 @@ jobs:
 
       # Expiry dates are known months ahead, but the size is a market value,
       # so it moves with prices and is worth rebuilding on the same cadence.
-      - name: Refresh A-share lockup expiries
+      - name: Refresh A-share unlocks and HK IPOs
         env:
           PYTHONIOENCODING: utf-8
         run: |
           python scripts/update_unlock.py
+          python scripts/update_hkipo.py
           python scripts/gen_sections.py
 
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/unlock.json etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us sitemap.xml
+          git add data/market.json data/unlock.json data/hkipo.json etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us sitemap.xml
           if git diff --quiet --staged; then
             echo "No changes."
           else
-            git commit -q -m "data: refresh market and unlock pages ($(date -u +%Y-%m-%d))"
+            git commit -q -m "data: refresh market, unlock and HK IPO pages ($(date -u +%Y-%m-%d))"
             for i in 1 2 3; do
               git pull -q --rebase -X theirs || git rebase --abort || true
               git push -q && break

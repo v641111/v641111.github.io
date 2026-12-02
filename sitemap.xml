@@ -185,6 +185,7 @@
   <url><loc>https://zxcapitalgroup.com/crypto/IMX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/a-share/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/a-share/unlock/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zxcapitalgroup.com/hk/ipo/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/hk/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/us/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/valuation/</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
@@ -411,6 +412,7 @@
   <url><loc>https://zxcapitalgroup.com/zh/crypto/IMX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/a-share/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/a-share/unlock/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/hk/ipo/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/hk/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/us/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/valuation/</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>

@@ -107,6 +107,143 @@ def fmt(v, dp=0):
 INK = "#00dc82"
 
 
+
+HKIPO = os.path.join(ROOT, "data", "hkipo.json")
+
+
+def chart_oversub(d, lang):
+    """Subscription multiple against first-day move.
+
+    Log x: the book ranges from 1.4x to over 5,000x, which a linear axis would
+    squash into the left margin. The zero line is what the eye needs — above it
+    the IPO opened up, below it the subscriber lost money on day one.
+    """
+    zh = lang == "zh"
+    pts = [r for r in d["listed"]
+           if r.get("oversub") and r["oversub"] > 0 and r.get("day1") is not None]
+    if len(pts) < 3:
+        return ""
+    W, H = 980, 340
+    ml, mr, mt, mb = 56, 20, 20, 48
+    iw, ih = W - ml - mr, H - mt - mb
+
+    import math
+    xs = sorted(p["oversub"] for p in pts)
+    lo, hi = max(1.0, xs[0] * 0.7), xs[-1] * 1.5
+    lx, hx = math.log10(lo), math.log10(hi)
+    X = lambda v: ml + (math.log10(min(hi, max(lo, v))) - lx) / (hx - lx) * iw
+
+    ys = [p["day1"] for p in pts]
+    ylo, yhi = min(-20, min(ys) * 1.15), max(20, max(ys) * 1.15)
+    Y = lambda v: mt + ih - (min(yhi, max(ylo, v)) - ylo) / (yhi - ylo) * ih
+
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="'
+         f'{"超购倍数与首日表现" if zh else "Subscription multiple vs first-day move"}">']
+
+    xticks = [v for v in (1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000)
+              if lo <= v <= hi]
+    step = 20 if (yhi - ylo) <= 160 else 50
+    yv = math.ceil(ylo / step) * step
+    while yv <= yhi:
+        y = Y(yv)
+        s.append(f'<line x1="{ml}" y1="{y:.1f}" x2="{ml+iw}" y2="{y:.1f}" '
+                 f'stroke="rgba(255,255,255,.05)"/>')
+        s.append(f'<text x="{ml-9}" y="{y+3.5:.1f}" text-anchor="end" fill="#64748b" '
+                 f'font-size="10" font-family="monospace">{yv:+.0f}%</text>')
+        yv += step
+    for v in xticks:
+        x = X(v)
+        s.append(f'<line x1="{x:.1f}" y1="{mt}" x2="{x:.1f}" y2="{mt+ih}" '
+                 f'stroke="rgba(255,255,255,.04)"/>')
+        s.append(f'<text x="{x:.1f}" y="{mt+ih+16:.1f}" text-anchor="middle" '
+                 f'fill="#64748b" font-size="9.5" font-family="monospace">'
+                 f'{v:,.0f}</text>')
+
+    # break-even: the only line that matters on this chart
+    y0 = Y(0)
+    s.append(f'<line x1="{ml}" y1="{y0:.1f}" x2="{ml+iw}" y2="{y0:.1f}" '
+             f'stroke="rgba(148,163,184,.5)" stroke-width="1.5" stroke-dasharray="4 4"/>')
+    s.append(f'<text x="{ml+iw-4}" y="{y0-7:.1f}" text-anchor="end" fill="#94a3b8" '
+             f'font-size="10">{"首日打平" if zh else "break-even"}</text>')
+
+    placed = []
+    for p in sorted(pts, key=lambda r: -abs(r["day1"])):
+        x, y = X(p["oversub"]), Y(p["day1"])
+        up = p["day1"] >= 0
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" '
+                 f'fill="{"rgba(0,220,130,.45)" if up else "rgba(244,92,116,.4)"}" '
+                 f'stroke="{INK if up else "#f45c74"}" stroke-width="1.5">'
+                 f'<title>{esc(p["name"])} {p["code"]}  '
+                 f'{"超购" if zh else "sub"} {p["oversub"]:,.1f}x  '
+                 f'{"首日" if zh else "day 1"} {p["day1"]:+.1f}%</title></circle>')
+        if len(placed) < 7 and all(abs(x - a) > 70 or abs(y - b) > 16 for a, b in placed):
+            placed.append((x, y))
+            anchor = "start" if x < ml + iw - 90 else "end"
+            dx = 10 if anchor == "start" else -10
+            s.append(f'<text x="{x+dx:.1f}" y="{y+3.5:.1f}" text-anchor="{anchor}" '
+                     f'fill="#cbd5e1" font-size="10">{esc(p["name"][:6])}</text>')
+
+    s.append(f'<line x1="{ml}" y1="{mt+ih}" x2="{ml+iw}" y2="{mt+ih}" stroke="rgba(255,255,255,.14)"/>')
+    s.append(f'<text x="{ml+iw/2}" y="{H-8}" text-anchor="middle" fill="#94a3b8" font-size="11">'
+             f'{"超购倍数（对数轴）" if zh else "Subscription multiple (log scale)"}</text>')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def table_upcoming(d, lang):
+    zh = lang == "zh"
+    hdr = (["代號", "公司", "行業", "招股價", "每手", "入場費(HK$)", "截止日", "暗盤", "上市日"] if zh
+           else ["Code", "Company", "Sector", "Price", "Lot", "Entry (HK$)",
+                 "Closes", "Grey mkt", "Lists"])
+    h = ['<div class="tw"><table class="ut"><thead><tr>']
+    for i, x in enumerate(hdr):
+        h.append(f'<th style="text-align:{"left" if i < 3 else "right"}">{x}</th>')
+    h.append('</tr></thead><tbody>')
+    if not d["upcoming"]:
+        h.append(f'<tr><td colspan="{len(hdr)}" style="text-align:center;color:var(--td);'
+                 f'padding:26px">{"当前没有正在招股的新股" if zh else "Nothing in subscription right now"}</td></tr>')
+    for r in d["upcoming"]:
+        h.append(f'<tr><td class="nm" style="color:var(--g)">{esc(r["code"])}</td>'
+                 f'<td>{esc(r["name"])}</td>'
+                 f'<td style="color:var(--tm)">{esc(r.get("industry") or "—")}</td>'
+                 f'<td class="num">{esc(r.get("price") or "—")}</td>'
+                 f'<td class="num">{fmt(r["lot"]) if r.get("lot") else "—"}</td>'
+                 f'<td class="num" style="font-weight:700">'
+                 f'{fmt(r["entry_fee"]) if r.get("entry_fee") else "—"}</td>'
+                 f'<td class="num">{esc(r.get("close_date") or "—")}</td>'
+                 f'<td class="num" style="color:var(--tm)">{esc(r.get("grey_date") or "—")}</td>'
+                 f'<td class="num">{esc(r.get("list_date") or "—")}</td></tr>')
+    h.append('</tbody></table></div>')
+    return ''.join(h)
+
+
+def table_listed(d, lang):
+    zh = lang == "zh"
+    hdr = (["代號", "公司", "上市日", "招股價", "超購", "中籤率", "穩中一手", "首日", "累積"] if zh
+           else ["Code", "Company", "Listed", "Offer", "Sub x", "Allocation",
+                 "1 lot odds", "Day 1", "Since"])
+    h = ['<div class="tw"><table class="ut"><thead><tr>']
+    for i, x in enumerate(hdr):
+        h.append(f'<th style="text-align:{"left" if i < 3 else "right"}">{x}</th>')
+    h.append('</tr></thead><tbody>')
+    for r in d["listed"]:
+        def pc(v):
+            if v is None:
+                return '<td class="num">—</td>'
+            col = "#5ff0b4" if v > 0 else ("#f45c74" if v < 0 else "var(--t)")
+            return f'<td class="num" style="color:{col}">{v:+.1f}%</td>'
+        h.append(f'<tr><td class="nm" style="color:var(--g)">{esc(r["code"])}</td>'
+                 f'<td>{esc(r["name"])}</td>'
+                 f'<td class="num" style="color:var(--tm)">{esc(r.get("list_date") or "—")}</td>'
+                 f'<td class="num">{esc(r.get("offer_price") or "—")}</td>'
+                 f'<td class="num" style="font-weight:700">'
+                 f'{fmt(r["oversub"], 1) + "x" if r.get("oversub") else "—"}</td>'
+                 f'<td class="num">{str(r["hit_rate"]) + "%" if r.get("hit_rate") is not None else "—"}</td>'
+                 f'<td class="num" style="color:var(--tm)">{esc(r.get("safe_lots") or "—")}</td>'
+                 + pc(r.get("day1")) + pc(r.get("cum")) + '</tr>')
+    h.append('</tbody></table></div>')
+    return ''.join(h)
+
 def chart_months(d, lang):
     """Twenty-four months: the year behind, then the year ahead.
 
@@ -321,9 +458,29 @@ T = {
         hub_a_lede="Mainland China tools: lockup supply, LOF arbitrage, ETF options and convertible bonds.",
         hub_u_lede="US tools: a valuation screener across 138 large caps, options seller yields, "
                    "technical screens, plus ETF and single-stock pages.",
-        hk_h1a="Hong Kong", hk_h1b="Coming soon",
-        hk_lede="This section is being built. The first tool will cover Hong Kong IPO "
-                "subscriptions — allocation odds, margin cost and the grey market.",
+        hk_h1a="Hong Kong", hk_h1b="IPO Calendar",
+        hk_i_title="Hong Kong IPO Subscriptions | ZX Capital",
+        hk_i_desc="What is open for subscription on the Hong Kong exchange right now, "
+                  "with entry cost and key dates, and how recent listings actually did "
+                  "on day one.",
+        hk_i_lede="What you can subscribe to now, and what happened to the last twenty "
+                  "that listed. Entry cost is for one lot at the top of the range; the "
+                  "allocation rate is the odds of being filled on a one-lot application.",
+        hk_c_open="Open for subscription", 
+        hk_c_opens="Entry cost is one lot at the top of the price range",
+        hk_c_scat="Does a hot book pay off?",
+        hk_c_scats="Subscription multiple against the first-day move, one dot per listing. "
+                   "Above the dashed line the IPO opened up.",
+        hk_c_hist="Recent listings", hk_c_hists="Most recent first",
+        hk_kpi=["Open now", "Recent listings", "Up on day one", "Average day one"],
+        hk_find="Of the last {n} listings with a published book, the {hot} that drew "
+                "<b>100x or more</b> averaged <b>{hotd:+.0f}%</b> on day one; the {cold} "
+                "below 100x averaged <b>{coldd:+.0f}%</b>. Half opened above the offer price.",
+        hk_src="Source: AAStocks IPO pages, rebuilt daily. Subscription multiples and "
+               "allocation rates are as published after the book closes. Past listings "
+               "say nothing about the next one — a crowded book raises the price you pay "
+               "for an allocation as much as the odds of a pop.",
+        hk_lede="Hong Kong tools. The IPO calendar is live; the rest are on the way.",
         hk_plan="Planned", hk_items=["IPO subscription analysis and allocation odds",
                                      "Southbound Stock Connect eligibility",
                                      "AH premium tracking"],
@@ -356,8 +513,24 @@ T = {
         hub_a="A股", hub_h="港股", hub_u="美股",
         hub_a_lede="A股工具：解禁供给、LOF 溢价套利、ETF 期权卖方收益率、可转债策略。",
         hub_u_lede="美股工具：138 只大盘股估值筛选、期权卖方收益率、技术面选股，以及 ETF 与个股资料页。",
-        hk_h1a="港股", hk_h1b="建设中",
-        hk_lede="这个板块正在搭建。第一个工具会做港股打新——中签率、孖展成本和暗盘表现。",
+        hk_h1a="港股", hk_h1b="打新日历",
+        hk_i_title="港股打新日历 - 招股中与近期表现 | ZX Capital",
+        hk_i_desc="港股当前正在招股的新股，含入场费与关键日期；以及近期上市新股的超购倍数、"
+                  "中签率与首日表现。",
+        hk_i_lede="现在能打的，和最近二十只上市后的实际表现。入场费按招股价上限一手计算；"
+                  "中签率是一手申购被配发的概率。",
+        hk_c_open="正在招股",
+        hk_c_opens="入场费按招股价上限一手计算",
+        hk_c_scat="超购高就一定赚吗",
+        hk_c_scats="超购倍数与首日涨跌的对照，一个点是一只新股。虚线以上为首日高开。",
+        hk_c_hist="近期上市回顾", hk_c_hists="按上市日期倒序",
+        hk_kpi=["正在招股", "近期上市", "首日上涨", "平均首日"],
+        hk_find="最近 {n} 只有公开超购数据的新股里，超购 <b>100 倍以上</b>的 {hot} 只平均首日 "
+                "<b>{hotd:+.0f}%</b>；不足 100 倍的 {cold} 只平均只有 <b>{coldd:+.0f}%</b>。"
+                "整体首日上涨的刚好一半。",
+        hk_src="数据来源：AAStocks 新股频道，每日重建。超购倍数与中签率为截飞后公布的口径。"
+               "历史不代表下一只——超购越热，拿到货的成本也越高，不只是中签概率的问题。",
+        hk_lede="港股工具。打新日历已经上线，其余还在路上。",
         hk_plan="规划中", hk_items=["新股申购分析与中签率测算", "港股通准入标的跟踪", "AH 股溢价监控"],
         back="返回首页", explore="打开",
     ),
@@ -485,24 +658,87 @@ def gen_hub(lang, key):
     return path
 
 
-def gen_hk(lang):
+def gen_hkipo(lang):
     L = T[lang]
     p = '/zh' if lang == 'zh' else ''
+    path = f'{p}/hk/ipo/'
+    d = json.load(open(HKIPO, encoding="utf-8"))
+    zh = lang == 'zh'
+    st = d["stats"]
+
+    kpis = [str(len(d["upcoming"])), str(st["listed_n"]),
+            (f'{st["win_rate"]:.0f}%' if st["win_rate"] is not None else "—"),
+            (f'{st["avg_day1"]:+.1f}%' if st["avg_day1"] is not None else "—")]
+
+    h = shell(lang, L["hk_i_title"], L["hk_i_desc"], path, '/hk/ipo/')
+    h += '<div class="wrapx">'
+    h += (f'<div class="bc" style="margin:22px 0 0"><a href="{p}/">{esc(L["back"])}</a> '
+          f'<span>/</span> <a href="{p}/hk/">{esc(L["hub_h"])}</a> <span>/</span> '
+          f'<span>{esc(L["hk_h1b"])}</span></div>')
+    h += (f'<header class="uhero"><h1><em>{esc(L["hk_h1a"])}</em> <b>{esc(L["hk_h1b"])}</b></h1>'
+          f'<p class="lede">{esc(L["hk_i_lede"])}</p></header>')
+
+    if st["scored_n"] and st["hot_avg_day1"] is not None and st["cold_avg_day1"] is not None:
+        h += ('<div class="ufind"><span class="ic">📌</span><p>'
+              + L["hk_find"].format(n=st["scored_n"], hot=st["hot_n"],
+                                    hotd=st["hot_avg_day1"], cold=st["cold_n"],
+                                    coldd=st["cold_avg_day1"]) + '</p></div>')
+
+    h += '<div class="statbar">'
+    for lab, val in zip(L["hk_kpi"], kpis):
+        h += f'<div><div class="k">{esc(lab)}</div><div class="v">{esc(val)}</div></div>'
+    h += '</div>'
+
+    blocks = [(L["hk_c_open"], L["hk_c_opens"], table_upcoming(d, lang))]
+    sc = chart_oversub(d, lang)
+    if sc:
+        blocks.append((L["hk_c_scat"], L["hk_c_scats"], '<div class="svgwrap">' + sc + '</div>'))
+    blocks.append((L["hk_c_hist"], L["hk_c_hists"], table_listed(d, lang)))
+    for title, sub, body in blocks:
+        h += (f'<section class="ucard"><h2>{esc(title)}</h2>'
+              f'<p class="sub">{esc(sub)}</p>{body}</section>')
+
+    h += f'<p class="unote">{esc(L["hk_src"])}</p>'
+    h += (f'<p class="unote">{"数据截至" if zh else "Data as of"} {d["asof"]}</p>')
+    h += '</div>'
+    h += g.footer(lang)
+    h += ('<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "Dataset",
+        "name": L["hk_i_title"].split(" | ")[0], "description": L["hk_i_desc"],
+        "url": f"https://zxcapitalgroup.com{path}",
+        "creator": {"@type": "Organization", "name": "ZX Capital"},
+        "isAccessibleForFree": True,
+    }, ensure_ascii=False) + '</script></body></html>')
+    g.page(path.strip('/') + '/index.html', h)
+    return path
+
+
+def gen_hk(lang):
+    """The Hong Kong hub. One tool so far, with the rest named honestly."""
+    L = T[lang]
+    p = '/zh' if lang == 'zh' else ''
+    zh = lang == 'zh'
     path = f'{p}/hk/'
-    h = shell(lang, f'{L["hub_h"]} - ZX Capital', L["hk_lede"], path, 'hk')
-    h += '<section class="sec" style="max-width:860px;margin:0 auto;padding:40px 24px 80px">'
+    lede = L["hk_lede"]
+    h = shell(lang, f'{L["hub_h"]} - ZX Capital', lede, path, 'hk')
+    h += '<section class="sec" style="max-width:1100px;margin:0 auto;padding:40px 24px 70px">'
     h += (f'<div class="bc"><a href="{p}/">{esc(L["back"])}</a> <span>/</span> '
           f'<span>{esc(L["hub_h"])}</span></div>')
     h += (f'<h1 style="font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;'
-          f'margin:14px 0 12px">{esc(L["hk_h1a"])} '
-          f'<span style="color:var(--amb)">{esc(L["hk_h1b"])}</span></h1>'
-          f'<p style="color:var(--tm);font-size:14.5px;line-height:1.8;margin-bottom:28px">'
-          f'{esc(L["hk_lede"])}</p>')
-    h += ('<div class="card" style="padding:24px 26px">'
+          f'margin:14px 0 12px">{esc(L["hub_h"])}</h1>'
+          f'<p style="color:var(--tm);font-size:14.5px;line-height:1.75;max-width:720px;'
+          f'margin-bottom:30px">{esc(lede)}</p>')
+    h += '<div class="g2">'
+    h += card(f'{p}/hk/ipo/', L["hk_h1b"],
+              ("港股正在招股的新股、入场费与关键日期，以及近期上市的超购倍数与首日表现。" if zh
+               else "What is open for subscription now, with entry cost and dates, plus "
+                    "how recent listings did on day one."), lang)
+    h += '</div>'
+    h += ('<div class="card" style="padding:24px 26px;margin-top:22px">'
           f'<h2 style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--amb)">'
           f'{esc(L["hk_plan"])}</h2><ul style="margin:0;padding-left:18px;color:var(--tm);'
           f'font-size:13.5px;line-height:2">')
-    for it in L["hk_items"]:
+    for it in L["hk_items"][1:]:
         h += f'<li>{esc(it)}</li>'
     h += '</ul></div></section>'
     h += g.footer(lang)
@@ -547,6 +783,7 @@ def main():
         made.append(gen_hub(lang, "ashare"))
         made.append(gen_hub(lang, "us"))
         made.append(gen_hk(lang))
+        made.append(gen_hkipo(lang))
     for m in made:
         print(f"  wrote {m}")
     print(f"\n{len(made)} pages")

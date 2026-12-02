@@ -71,6 +71,7 @@ SECTIONS = [
         ("/cb/", "Convertible Bonds", "可转债"),
     ]),
     ("hk", "Hong Kong", "港股", [
+        ("/hk/ipo/", "IPO Subscriptions", "打新日历"),
         ("/hk/", "Overview", "板块概览"),
     ]),
     ("us", "US Markets", "美股", [
@@ -2475,6 +2476,7 @@ def gen_sitemap():
         add(f'{p}/a-share/', 'weekly', '0.9')
         add(f'{p}/a-share/unlock/', 'daily', '0.9')
         add(f'{p}/hk/', 'monthly', '0.6')
+        add(f'{p}/hk/ipo/', 'daily', '0.9')
         add(f'{p}/us/', 'weekly', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
         for calc in ['portfolio','compound','fire','cost-of-living']:
