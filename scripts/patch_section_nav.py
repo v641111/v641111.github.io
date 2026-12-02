@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Push the A-shares / Hong Kong / US navigation onto every page.
+Push the shared chrome onto every page: the A-shares / Hong Kong / US
+navigation, the footer (grouped the same way), and the site-wide
+<style id="zx-site"> block.
 
 Replaces whatever is inside .nlinks and #mm.mmenu with the groups defined by
 generate_site.SECTIONS, so the main site and the three sub-domains carry the
@@ -29,6 +31,21 @@ MMENU = re.compile(r'(<div id="mm" class="mmenu">)(.*?)(</div>)', re.S)
 # two spellings exist: the generated one, and a hand-written variant on the
 # cb / us-stock pages that leaves href at /zh/ and fixes it with an onclick
 TOGGLE = re.compile(r'<a\s[^>]*class="lbtn"[^>]*>([^<]*)</a>')
+FOOTER = re.compile(r'<footer[^>]*>.*?</footer>', re.S)
+SITE_STYLE = re.compile(r'<style id="zx-site">.*?</style>', re.S)
+
+
+def chrome(src, lang):
+    """Footer and site CSS. Many pages are never regenerated (cb/, us-stock/,
+    defi/, calculator/) and carry their own copy of everything, so these are
+    swapped in place rather than waiting for a rebuild."""
+    out = FOOTER.sub(lambda m: g.footer(lang), src, count=1)
+    block = f'<style id="zx-site">{g.SITE_CSS}</style>'
+    if SITE_STYLE.search(out):
+        out = SITE_STYLE.sub(lambda m: block, out, count=1)
+    else:
+        out = out.replace("</head>", block + "</head>", 1)
+    return out
 
 # the sub-sites live on their own domains, so their links must be absolute
 SUBS = [("options-site", "https://options.zxcapitalgroup.com/"),
@@ -84,6 +101,7 @@ def patch_main():
             other = own[3:] if own.startswith("/zh/") else "/zh" + own
             out = TOGGLE.sub(
                 lambda m: f'<a href="{other}" class="lbtn">{m.group(1)}</a>', out, count=1)
+            out = chrome(out, lang)
             if out != src:
                 if not CHECK:
                     open(full, "w", encoding="utf-8", newline="").write(out)

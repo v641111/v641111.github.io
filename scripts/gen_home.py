@@ -1,0 +1,800 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Build the portal pages: the homepage, the three market hubs, About, and the
+sitemap — each in English and under /zh/.
+
+    /    /a-share/    /hk/    /us/    /about.html    sitemap.xml
+
+The homepage used to be generate_site.gen_homepage(): a generic hero, a stats
+row counting pages, and an ETF table typed in by hand in March that nobody
+ever refreshed. It said nothing about the A-share or Hong Kong sections. Now
+every number on it is read from the same data files the section pages use,
+and it is rebuilt by the same daily workflow.
+
+How fresh each tool is gets shown in the browser instead of baked in: every
+tool row fetches that tool's own data file (they are all 3–20 KB gzipped, and
+GitHub Pages sends Access-Control-Allow-Origin: *, so the sub-domains work
+too) and prints when it last updated, amber if it has gone quiet.
+
+    python scripts/gen_home.py
+"""
+import datetime
+import json
+import os
+import statistics
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+_argv, sys.argv = sys.argv, ["gen_home"]
+os.chdir(ROOT)
+import generate_site as g  # noqa: E402
+sys.argv = _argv
+
+
+def esc(s):
+    return g.e(str(s))
+
+
+def load(rel):
+    try:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------------------------------------------------------- tool catalogue
+# Every tool in the nav, with what it is for and where its freshness comes
+# from. `src` is fetched by the browser; `ts` is the dotted path to the
+# timestamp inside it; `stale` is how many hours of silence before the chip
+# turns amber (generous, because weekends are quiet). `src=None` means the page
+# pulls its numbers live in the browser, so there is no file to date.
+LOF = "https://lof.zxcapitalgroup.com/"
+OPT = "https://options.zxcapitalgroup.com/"
+USO = "https://usoption.zxcapitalgroup.com/"
+
+TOOLS = {
+    "/a-share/unlock/": dict(
+        en=("Lockup Expiries", "Restricted stock coming free, month by month and by board, "
+                               "against each board's float."),
+        zh=("解禁日历", "前后各 12 个月的限售解禁规模，按板块拆分，并对照各板块流通市值。"),
+        src="/data/unlock.json", ts="fetched_utc", stale=80),
+    LOF: dict(
+        en=("LOF Arbitrage", "Premium and discount to NAV across 350 listed funds, "
+                             "with subscription limits."),
+        zh=("LOF 套利", "350 只 LOF 的场内溢价与折价，附申购限额与净值日期。"),
+        src=LOF + "data/limits.json", ts="_meta.updated", stale=80),
+    OPT: dict(
+        en=("ETF Options", "Seller yields on the nine A-share ETF option chains."),
+        zh=("A股期权", "九条 A 股 ETF 期权链的卖方年化收益率与隐含波动率。"),
+        src=OPT + "data/index.json", ts="updated", stale=80),
+    "/cb/": dict(
+        en=("Convertible Bonds", "Seven convertible-bond screens on live quotes."),
+        zh=("可转债", "七套可转债策略筛选，行情实时取数。"),
+        src=None),
+    "/hk/ipo/": dict(
+        en=("IPO Calendar", "What is open now, entry cost and dates, and how the last three "
+                            "months of listings traded."),
+        zh=("打新日历", "正在招股的新股与入场费，以及近三个月上市新股的超购、中签与首日表现。"),
+        src="/data/hkipo.json", ts="fetched_utc", stale=80),
+    "/valuation/": dict(
+        en=("Valuation Dashboard", "PE, forward PE, PEG, PB, ROE, yield and leverage for "
+                                   "138 large caps in nine sectors."),
+        zh=("估值看板", "138 只大盘股、九个板块的 PE、远期 PE、PEG、PB、ROE、股息与负债率。"),
+        src="/valuation/data.json", ts="updated", stale=80),
+    USO: dict(
+        en=("Options Yield", "Seller yields across 60 US names, every expiry, with IV history."),
+        zh=("美股期权", "60 只美股、全部到期日的期权卖方收益率，附隐含波动率历史。"),
+        src=USO + "data/index.json", ts="updated", stale=80),
+    "/us-stock/": dict(
+        en=("Technical Screener", "Seven classic technical screens over 50 US stocks."),
+        zh=("技术面筛选", "50 只美股上的七套经典技术面选股。"),
+        src=None),
+    "/etf/": dict(
+        en=("ETFs", "81 ETFs: expense, yield, size and returns from one month to ten years."),
+        zh=("ETF", "81 只 ETF 的费率、股息、规模，以及 1 个月到 10 年的回报。"),
+        src="/data/market.json", ts="fetched_utc", stale=80),
+    "/stock/": dict(
+        en=("Stocks", "63 US companies: multiples, margins, growth and quarterly revenue."),
+        zh=("个股", "63 家美国公司的估值倍数、利润率、增速与季度营收。"),
+        src="/data/market.json", ts="fetched_utc", stale=80),
+    "/crypto/": dict(
+        en=("Crypto Prices", "35 assets: price, market cap and returns."),
+        zh=("加密行情", "35 种加密资产的价格、市值与区间回报。"),
+        src="/data/market.json", ts="fetched_utc", stale=80),
+    "/defi/": dict(
+        en=("DeFi Yields", "Pool APYs across chains and protocols, live from DeFiLlama."),
+        zh=("DeFi 收益", "各链、各协议的流动性池年化收益，DeFiLlama 实时数据。"),
+        src=None),
+    "/calculator/": dict(
+        en=("Calculators", "Portfolio, compounding, FIRE and cost of living."),
+        zh=("计算器", "组合模拟、复利、FIRE 与城市生活成本。"),
+        src=None, static=True),
+}
+
+MARKETS = {k: (en, zh, [h for h, *_ in items if h != "/hk/"])
+           for k, en, zh, items in g.SECTIONS}
+
+
+def href(h, p):
+    return p + h if h.startswith("/") else h
+
+
+def fresh_chip(h, zh):
+    t = TOOLS[h]
+    if t.get("static"):
+        return ''
+    if not t.get("src"):
+        return f'<span class="fr live">{"实时" if zh else "Live"}</span>'
+    return (f'<span class="fr" data-fresh="{t["src"]}" data-ts="{t["ts"]}" '
+            f'data-stale="{t["stale"]}">{"更新时间…" if zh else "Updated…"}</span>')
+
+
+def tool_row(h, p, zh):
+    name, desc = TOOLS[h]["zh" if zh else "en"]
+    ext = '' if h.startswith('/') else ' <span class="ext">↗</span>'
+    return (f'<a class="tl" href="{href(h, p)}"><div class="tx">'
+            f'<div class="n">{esc(name)}{ext}{fresh_chip(h, zh)}</div>'
+            f'<div class="d">{esc(desc)}</div></div><span class="ar">→</span></a>')
+
+
+# ---------------------------------------------------------------- numbers
+def yi(v, zh):
+    """Amounts in 亿元 (1e8 RMB)."""
+    if v is None:
+        return "—"
+    if zh:
+        return f"{v / 1e4:.2f} 万亿" if v >= 1e4 else f"{v:,.0f} 亿"
+    bn = v / 10
+    return f"RMB {bn / 1000:.2f}tn" if bn >= 1000 else f"RMB {bn:,.0f}bn"
+
+
+def unlock_facts():
+    d = load("data/unlock.json")
+    if not d:
+        return None
+    this_m = d["window"]["this_month"]
+    months = sorted(m for m in d["month_total"] if m >= this_m)[:12]
+    vals = [d["month_total"][m] for m in months]
+    peak = max(range(len(vals)), key=lambda i: vals[i]) if vals else 0
+    return dict(asof=d["asof"], months=months, vals=vals, peak=peak,
+                this_month=d["month_total"].get(this_m), fwd=d["grand_total"],
+                past=d["past_total"], board_share=d["board_share"],
+                float_ratio=d["float_ratio"], boards_en=d["boards_en"])
+
+
+def hk_date(s):
+    try:
+        return datetime.date(*map(int, s.split("/")))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def hk_facts(today):
+    d = load("data/hkipo.json")
+    if not d:
+        return None
+    rows = []
+    for r in d.get("upcoming", []):
+        c, l_ = hk_date(r.get("close_date") or ""), hk_date(r.get("list_date") or "")
+        if l_ and l_ < today:
+            continue                      # already trading; it is in "listed" now
+        rows.append(dict(r, _close=c, _list=l_, _open=bool(c and c >= today)))
+    rows.sort(key=lambda r: (not r["_open"], r["_close"] or datetime.date.max))
+    listed = sorted((r for r in d.get("listed", []) if r.get("day1") is not None),
+                    key=lambda r: r.get("list_date") or "")
+    return dict(asof=d["asof"], rows=rows, stats=d.get("stats", {}), listed=listed,
+                n_open=sum(r["_open"] for r in rows))
+
+
+def day1_strip(hk, zh):
+    """First-day move of every recent listing, oldest first. One linear scale
+    for gains and losses; the few that more than doubled are capped at +100%
+    and carry their real figure, or they would flatten everything else."""
+    rows = hk.get("listed") or []
+    if not rows:
+        return ''
+    up_px, cap = 56, 100.0
+    cols = []
+    for r in rows:
+        v = r["day1"]
+        tip = (f'{r["name"]} {r["code"]} · {r.get("list_date", "")} · '
+               f'{"首日" if zh else "day one"} {v:+.1f}%'
+               + (f' · {"超购" if zh else "book"} {r["oversub"]:,.0f}x' if r.get("oversub") else ''))
+        if v >= 0:
+            hpx = min(v, cap) / cap * up_px
+            lab = f'<em>{v:+.0f}%</em>' if v > cap else ''
+            cols.append(f'<span class="d1" title="{esc(tip)}"><span class="u">'
+                        f'<i style="height:{max(hpx, 1.5):.1f}px">{lab}</i></span><span class="dn"></span></span>')
+        else:
+            hpx = min(-v / cap * up_px, 16)
+            cols.append(f'<span class="d1" title="{esc(tip)}"><span class="u"></span>'
+                        f'<span class="dn"><i style="height:{max(hpx, 1.5):.1f}px"></i></span></span>')
+    cap_txt = ("近三个月上市首日涨跌，按上市日期" if zh else "Day-one move, last three months, by listing date")
+    note = ("超过 +100% 截顶" if zh else "capped at +100%")
+    return (f'<div class="cap" style="margin-top:4px"><span>{cap_txt}</span><span>{note}</span></div>'
+            f'<div class="d1s">{"".join(cols)}</div>')
+
+
+def us_facts():
+    d = load("valuation/data.json")
+    if not d:
+        return None
+    out, allf = [], []
+    for s in d["sectors"]:
+        f = [r["fpe"] for r in s["rows"] if r.get("fpe") and r["fpe"] > 0]
+        allf += f
+        if s["key"] == "reit" or not f:
+            continue                      # REITs are priced on P/FFO, not earnings
+        out.append(dict(key=s["key"], en=s["en"], zh=s["zh"].split("·")[0],
+                        med=statistics.median(f)))
+    out.sort(key=lambda x: -x["med"])
+    n = sum(len(s["rows"]) for s in d["sectors"])
+    return dict(updated=d["updated"], sectors=out, n=n,
+                med=statistics.median(allf) if allf else None)
+
+
+# ---------------------------------------------------------------- mini charts
+def viz_unlock(u, zh, big=False):
+    if not u:
+        return ''
+    top = max(u["vals"]) or 1
+    bars = []
+    for i, (m, v) in enumerate(zip(u["months"], u["vals"])):
+        cls = "b cur" if i == 0 else ("b pk" if i == u["peak"] else "b")
+        tip = f'{m} · {yi(v, zh)}'
+        lab = ''
+        if i == u["peak"]:
+            lab = f'<em>{esc(yi(v, zh))}</em>'
+        bars.append(f'<div class="{cls}" title="{esc(tip)}" style="--h:{max(v / top * 100, 2):.1f}%">'
+                    f'{lab}</div>')
+    cap = ("未来 12 个月每月解禁市值" if zh else "Lockup expiries, next 12 months")
+    m0, m1 = u["months"][0], u["months"][-1]
+    return (f'<div class="cap"><span>{cap}</span><span class="mono">{esc(yi(u["fwd"], zh))}</span></div>'
+            f'<div class="vbars{" big" if big else ""}">{"".join(bars)}</div>'
+            f'<div class="vlab mono"><span>{m0}</span><span>{m1}</span></div>')
+
+
+def viz_hk(hk, zh, limit=6):
+    if not hk:
+        return ''
+    rows = hk["rows"][:limit]
+    if rows:
+        body = []
+        for r in rows:
+            st_open = ("招股中" if zh else "Open")
+            st_wait = ("待上市" if zh else "Listing")
+            close = r["_close"].strftime("%m/%d") if r["_close"] else ""
+            lst = r["_list"].strftime("%m/%d") if r["_list"] else ""
+            chip = (f'<span class="st on">{st_open} · {"截止" if zh else "to"} {close}</span>'
+                    if r["_open"] else f'<span class="st">{st_wait} {lst}</span>')
+            fee = f'HK${r["entry_fee"]:,.0f}' if r.get("entry_fee") else "—"
+            body.append(f'<div class="ipo" data-close="{r["_close"] or ""}" data-list="{r["_list"] or ""}">'
+                        f'<span class="nm">{esc(r["name"])} <i class="mono">{r["code"]}</i></span>'
+                        f'{chip}<span class="fee mono">{fee}</span></div>')
+        listing = ''.join(body)
+    else:
+        listing = (f'<p class="empty">{"眼下没有正在招股的新股。" if zh else "Nothing is open for subscription right now."}</p>')
+    s = hk["stats"]
+    foot = ''
+    if s.get("scored_n"):
+        foot = (f'<p class="hkst">{"近三个月" if zh else "Last three months"}: '
+                f'<b class="mono">{s["scored_n"]}</b> {"只" if zh else "listings"} · '
+                f'{"首日上涨" if zh else "up on day one"} <b class="mono">{s["win_rate"]:.0f}%</b> · '
+                f'{"超购≥100倍的平均首日" if zh else "books ≥100x averaged"} '
+                f'<b class="mono">{s["hot_avg_day1"]:+.0f}%</b></p>')
+    cap = "正在招股与待上市" if zh else "Open and about to list"
+    feeh = "入场费" if zh else "Entry"
+    return (f'<div class="cap"><span>{cap}</span><span>{feeh}</span></div>'
+            f'<div class="ipos">{listing}</div>{day1_strip(hk, zh)}{foot}')
+
+
+def viz_float(u, zh):
+    """The measure that matters on the lockup page: next-12-month expiries as a
+    share of each board's own float. Beijing has no float figure (its site's
+    certificate chain does not verify), so it is left out rather than guessed."""
+    if not u:
+        return ''
+    rows = [(b, r) for b, r in u["float_ratio"].items() if r is not None]
+    if not rows:
+        return ''
+    rows.sort(key=lambda x: -x[1])
+    top = rows[0][1] or 1
+    body = ''.join(
+        f'<div class="hb"><span class="k">{esc(b if zh else u["boards_en"].get(b, b))}</span>'
+        f'<span class="t"><i style="width:{r / top * 100:.1f}%"></i></span>'
+        f'<span class="v mono">{r:.1f}%</span></div>' for b, r in rows)
+    cap = "未来 12 个月解禁占本板块流通市值" if zh else "Next 12 months as a share of the board's float"
+    note = "北交所暂缺" if zh else "Beijing n/a"
+    return (f'<div class="cap" style="margin-top:26px"><span>{cap}</span><span>{note}</span></div>'
+            f'<div class="hbars">{body}</div>')
+
+
+def viz_us(us, zh):
+    if not us:
+        return ''
+    top = max(x["med"] for x in us["sectors"])
+    rows = ''.join(
+        f'<div class="hb"><span class="k">{esc(x["zh"] if zh else x["en"])}</span>'
+        f'<span class="t"><i style="width:{x["med"] / top * 100:.1f}%"></i></span>'
+        f'<span class="v mono">{x["med"]:.1f}x</span></div>' for x in us["sectors"])
+    cap = "各板块远期 PE 中位数" if zh else "Median forward PE by sector"
+    note = "不含 REITs" if zh else "excl. REITs"
+    return (f'<div class="cap"><span>{cap}</span><span>{note}</span></div>'
+            f'<div class="hbars">{rows}</div>')
+
+
+# ---------------------------------------------------------------- styles + script
+HOME_CSS = """
+body{overflow-x:clip}
+.hx{max-width:1160px;margin:0 auto;padding:0 24px}
+.hhero{position:relative;padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hhero>.hglow{position:absolute;z-index:0;left:50%;top:0;width:100vw;transform:translateX(-50%);height:640px;pointer-events:none;
+ background:radial-gradient(560px 320px at 24% 36%,rgba(0,220,130,.10),transparent 70%),
+ radial-gradient(420px 260px at 80% 20%,rgba(95,240,180,.05),transparent 70%),
+ radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0) 0 0/36px 36px;
+ -webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hhero>div:not(.hglow){position:relative}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:12px;color:#5ff0b4;background:rgba(0,220,130,.07);
+ border:1px solid rgba(0,220,130,.22);padding:6px 13px;border-radius:999px;font-weight:600;letter-spacing:.06em}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#00dc82;box-shadow:0 0 0 3px rgba(0,220,130,.18);animation:zp 2.4s infinite}
+@keyframes zp{0%,100%{box-shadow:0 0 0 3px rgba(0,220,130,.18)}50%{box-shadow:0 0 0 6px rgba(0,220,130,.04)}}
+.hhero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
+.hhero h1 b{font-weight:700;background:linear-gradient(120deg,#00dc82 10%,#5ff0b4 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hhero .lede{color:#94a3b8;font-size:16px;line-height:1.85;max-width:540px}
+.hcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hcta .bp,.hcta .bo{padding:12px 24px}
+.snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
+ box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
+.snap-h{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:11px;color:#64748b;
+ letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #161d2a;background:rgba(255,255,255,.012)}
+.snap-h b{color:#94a3b8;font-weight:600;font-family:'Space Mono',monospace;letter-spacing:0;text-transform:none}
+.snap-r{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:16px 22px;border-top:1px solid rgba(22,29,42,.75);
+ align-items:center;transition:background .15s;color:inherit}
+.snap-r:first-of-type{border-top:none}
+.snap-r:hover{background:rgba(0,220,130,.035)}
+.snap-m{font-size:11px;font-weight:700;color:#5ff0b4;background:rgba(0,220,130,.08);border-radius:6px;padding:3px 0;text-align:center}
+.snap-k{font-size:12px;color:#94a3b8}
+.snap-s{font-size:11.5px;color:#64748b;margin-top:3px}
+.snap-v{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:#f1f5f9;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
+.shd h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#f1f5f9}
+.shd p{color:#64748b;font-size:13.5px;margin-top:6px}
+.mkts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:64px}
+.mk{background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;display:flex;flex-direction:column;
+ overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.mk:hover{border-color:#223049;box-shadow:0 24px 60px -30px rgba(0,220,130,.18)}
+.mk-h{padding:22px 22px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mk-h .en{font-size:10.5px;color:#64748b;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.mk-h h3{font-size:24px;font-weight:700;letter-spacing:-.02em;color:#f1f5f9;margin-top:2px}
+.mk-go{font-size:12px;color:#94a3b8;border:1px solid #1e2636;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:all .15s}
+.mk-go:hover{color:#00dc82;border-color:rgba(0,220,130,.45)}
+.mk-viz{padding:14px 22px 20px;min-height:196px;flex:1;display:flex;flex-direction:column}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#64748b;margin-bottom:12px}
+.cap .mono{color:#94a3b8;font-weight:700}
+.vbars{display:flex;align-items:flex-end;gap:5px;flex:1;min-height:118px;padding-top:18px}
+.vbars.big{height:220px;flex:none}
+.vbars .b{flex:1;height:var(--h);background:rgba(0,220,130,.30);border-radius:3px 3px 1px 1px;position:relative;min-height:2px;transition:background .15s}
+.vbars .b:hover{background:rgba(0,220,130,.6)}
+.vbars .b.cur{background:#00dc82}
+.vbars .b.pk{background:rgba(0,220,130,.62)}
+.vbars .b em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;font-style:normal;font-size:10px;
+ color:#e2e8f0;white-space:nowrap;font-family:'Space Mono',monospace}
+.vbars .b:last-child em,.vbars .b:nth-last-child(2) em{left:auto;right:0;transform:none}
+.vlab{display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-top:7px}
+.ipos{display:flex;flex-direction:column;margin-bottom:14px}
+.ipo{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(22,29,42,.7);font-size:13px}
+.ipo:first-child{border-top:none;padding-top:2px}
+.ipo .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e8f0;font-weight:600}
+.ipo .nm i{font-style:normal;color:#64748b;font-weight:400;font-size:11px;margin-left:3px}
+.ipo .fee{text-align:right;color:#94a3b8;font-size:12px}
+.st{font-size:10.5px;padding:3px 8px;border-radius:999px;background:#161d2a;color:#94a3b8;white-space:nowrap}
+.st.on{background:rgba(0,220,130,.12);color:#5ff0b4}
+.hkst{font-size:11.5px;color:#64748b;line-height:1.7;margin-top:auto;padding-top:11px;border-top:1px dashed #1e2636}
+.hkst b{color:#e2e8f0}
+.empty{color:#64748b;font-size:13px;padding:24px 0}
+.d1s{display:flex;gap:3px;align-items:stretch;margin-bottom:6px;padding-top:14px}
+.d1{flex:1;display:flex;flex-direction:column;cursor:default}
+.d1 .u{height:56px;display:flex;align-items:flex-end;border-bottom:1px solid #2a3446}
+.d1 .dn{height:16px;display:flex;align-items:flex-start}
+.d1 i{display:block;width:100%;border-radius:2px 2px 0 0;background:rgba(95,240,180,.75);position:relative}
+.d1 .dn i{background:rgba(244,92,116,.8);border-radius:0 0 2px 2px}
+.d1:hover i{filter:brightness(1.25)}
+.d1 em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font-style:normal;font-size:9px;color:#5ff0b4;font-family:'Space Mono',monospace;white-space:nowrap}
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:88px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:11.5px}
+.hb .k{color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:9px;background:rgba(255,255,255,.03);border-radius:3px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:rgba(0,220,130,.55);border-radius:3px}
+.hb:first-child .t i{background:#00dc82}
+.hb .v{color:#e2e8f0;text-align:right;font-size:11px}
+.tools{border-top:1px solid #161d2a;margin-top:auto;background:rgba(0,0,0,.12)}
+.tl{display:flex;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid rgba(22,29,42,.75);transition:background .15s;color:inherit}
+.tl:first-child{border-top:none}
+.tl:hover{background:rgba(0,220,130,.045)}
+.tl .tx{min-width:0}
+.tl .n{font-size:14px;font-weight:600;color:#e2e8f0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tl .ext{color:#64748b;font-size:11px;font-weight:400}
+.tl .d{font-size:12px;color:#64748b;line-height:1.55;margin-top:3px}
+.tl .ar{margin-left:auto;color:#3a4556;transition:transform .15s,color .15s;flex-shrink:0}
+.tl:hover .ar{color:#00dc82;transform:translateX(3px)}
+.fr{font-size:10px;font-family:'Space Mono',monospace;font-weight:400;color:#64748b;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+ border:1px solid #1b2333;border-radius:999px;padding:1px 8px 1px 7px}
+.fr::before{content:"";width:5px;height:5px;border-radius:50%;background:#3a4556}
+.fr.ok::before,.fr.live::before{background:#00dc82}
+.fr.live::before{animation:zp 2.4s infinite}
+.fr.old{color:#f0a050;border-color:rgba(240,160,80,.3)}
+.fr.old::before{background:#f0a050}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:56px}
+.mo{background:#0d1117;border:1px solid #161d2a;border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s;color:inherit;display:block}
+.mo:hover{border-color:rgba(0,220,130,.4);transform:translateY(-2px)}
+.mo .n{font-size:14.5px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mo .d{font-size:12px;color:#64748b;line-height:1.6;margin-top:6px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #161d2a;border-radius:16px;overflow:hidden;margin-bottom:28px}
+.trust>div{padding:20px 22px;border-left:1px solid #161d2a}
+.trust>div:first-child{border-left:none}
+.trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
+.trust p{font-size:12.5px;color:#64748b;line-height:1.7}
+.fine{font-size:11.5px;color:#4b5567;line-height:1.7;margin-bottom:60px}
+.fine a{color:#64748b;text-decoration:underline;text-underline-offset:2px}
+.hub-h{padding:44px 0 26px}
+.hub-h h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.035em;color:#f1f5f9;margin:14px 0 12px}
+.hub-h p{color:#94a3b8;font-size:15px;line-height:1.8;max-width:720px}
+.hubgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-bottom:56px;align-items:start}
+.panel{background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;overflow:hidden}
+.panel .mk-viz{min-height:0;padding:22px}
+.plan{padding:18px 22px;border-top:1px solid #161d2a}
+.plan h4{font-size:12px;color:#f0a050;margin-bottom:8px;letter-spacing:.04em}
+.plan li{font-size:12.5px;color:#64748b;line-height:1.9;margin-left:16px}
+.src{width:100%;border-collapse:collapse;font-size:13px}
+.src th{text-align:left;font-size:10.5px;color:#64748b;letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;border-bottom:1px solid #161d2a;background:#0a0e15;white-space:nowrap}
+.src td{padding:12px 14px;border-bottom:1px solid rgba(22,29,42,.7);vertical-align:top;white-space:normal;color:#94a3b8;line-height:1.6}
+.src td:first-child{color:#e2e8f0;font-weight:600;white-space:nowrap}
+.src tr:hover td{background:transparent}
+.prose{max-width:760px}
+.prose p{color:#94a3b8;font-size:14.5px;line-height:1.9;margin-bottom:14px}
+.prose h2{font-size:20px;color:#f1f5f9;margin:36px 0 12px;letter-spacing:-.02em}
+@media(max-width:980px){
+ .hhero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
+ .mkts{grid-template-columns:1fr}
+ .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hubgrid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .hx{padding:0 16px}
+ .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
+ .more{grid-template-columns:1fr}
+ .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
+ .tl .d{display:none}
+ .src td:first-child{white-space:normal}
+}
+"""
+
+# Freshness chips and IPO status are worked out in the browser: the page is
+# rebuilt once a day, but "3 hours ago" and "closes today" go stale by the hour.
+HOME_JS = r"""
+(function(){
+var zh=document.documentElement.lang==='zh',cache={};
+function pick(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
+function ago(ms){var m=Math.max(1,Math.round(ms/6e4));
+ if(m<60)return zh?m+' 分钟前':m+'m ago';var h=Math.round(m/60);
+ if(h<48)return zh?h+' 小时前':h+'h ago';var d=Math.round(h/24);return zh?d+' 天前':d+'d ago'}
+document.querySelectorAll('[data-fresh]').forEach(function(el){
+ var u=el.getAttribute('data-fresh');
+ cache[u]=cache[u]||fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null});
+ cache[u].then(function(j){if(!j)throw 0;var t=Date.parse(pick(j,el.getAttribute('data-ts')));if(!t)throw 0;
+  var age=Date.now()-t;el.textContent=(zh?'更新于 ':'updated ')+ago(age);
+  el.classList.add(age>(+el.getAttribute('data-stale'))*3.6e6?'old':'ok');
+  el.title=new Date(t).toLocaleString(zh?'zh-CN':'en-US')}).catch(function(){
+  el.textContent=zh?'未取到':'unavailable';el.classList.add('old')})});
+// Hong Kong date, so an offer closing "today" stays open until HK midnight
+var hk=new Date(Date.now()+8*3.6e6).toISOString().slice(0,10),open=0;
+document.querySelectorAll('.ipo[data-close]').forEach(function(r){
+ var c=r.getAttribute('data-close'),l=r.getAttribute('data-list');
+ if(l&&l<hk){r.style.display='none';return}
+ var st=r.querySelector('.st');if(!st)return;
+ if(c&&c>=hk){open++;}else if(st.classList.contains('on')){st.classList.remove('on');
+  st.textContent=(zh?'待上市 ':'Listing ')+(l?l.slice(5).replace('-','/'):'')}});
+var n=document.getElementById('hk-open');if(n)n.textContent=open;
+})();
+"""
+
+
+def shell(lang, title, desc, path, current=None):
+    h = g.head(title, desc, path, lang)
+    h = h.replace("</head>", f"<style>{HOME_CSS}</style></head>")
+    h += g.nav(lang, current=current, path=path)
+    return h
+
+
+def close(h, lang, ld=None):
+    h += g.footer(lang)
+    h += f'<script>{HOME_JS}</script>'
+    if ld:
+        h += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+    return h + '</body></html>'
+
+
+def market_panel(key, p, zh, u, hk, us):
+    en, zhn, items = MARKETS[key]
+    hub = {"ashare": "/a-share/", "hk": "/hk/", "us": "/us/"}[key]
+    viz = {"ashare": lambda: viz_unlock(u, zh), "hk": lambda: viz_hk(hk, zh),
+           "us": lambda: viz_us(us, zh)}[key]()
+    rows = ''.join(tool_row(h, p, zh) for h in items)
+    tag = {"ashare": "Shanghai · Shenzhen · Beijing", "hk": "HKEX",
+           "us": "NYSE · Nasdaq"}[key]
+    return (f'<article class="mk"><div class="mk-h"><div><div class="en">{tag}</div>'
+            f'<h3>{zhn if zh else en}</h3></div>'
+            f'<a class="mk-go" href="{p}{hub}">{"板块首页" if zh else "Overview"} →</a></div>'
+            f'<div class="mk-viz">{viz}</div><div class="tools">{rows}</div></article>')
+
+
+# ---------------------------------------------------------------- homepage
+def gen_home(lang, today):
+    zh = lang == 'zh'
+    p = '/zh' if zh else ''
+    path = f'{p}/'
+    u, hk, us = unlock_facts(), hk_facts(today), us_facts()
+
+    title = ("ZX Capital 珍兴资本 - A股、港股、美股数据与工具" if zh else
+             "ZX Capital - Data and Tools for A-Shares, Hong Kong and US Markets")
+    desc = ("A股解禁日历与 LOF 套利、港股打新日历、美股估值看板与期权收益率。数据取自交易所与行情源，每日自动更新，每页标注数据日期。"
+            if zh else
+            "A-share lockup expiries and LOF arbitrage, Hong Kong IPO calendar, US valuation "
+            "dashboard and options yields. Primary-source data, rebuilt daily, every page dated.")
+    h = shell(lang, title, desc, path)
+    h += '<div class="hx">'
+
+    # --- hero
+    h += '<section class="hhero"><div class="hglow"></div><div>'
+    h += f'<span class="eyebrow"><i></i>{"A股 · 港股 · 美股" if zh else "A-SHARES · HONG KONG · US"}</span>'
+    h += ('<h1>三个市场的一手数据，<br><b>每天自动更新</b></h1>' if zh else
+          '<h1>Three markets,<br><b>primary data, daily</b></h1>')
+    h += ('<p class="lede">解禁日历、LOF 套利、港股打新、美股估值与期权收益率。数据直接取自交易所与行情源，'
+          '每一页都写明数据截至何时；某项取不到就标黄，不拿旧数字冒充新的。</p>' if zh else
+          '<p class="lede">Lockup expiries, LOF arbitrage, Hong Kong IPOs, US valuations and '
+          'options yields. Numbers come straight from exchanges and market feeds, every page '
+          'says when they were taken, and anything that failed to refresh is flagged rather '
+          'than passed off as current.</p>')
+    h += (f'<div class="hcta"><a class="bp" href="#markets">{"看今天的数据" if zh else "See today’s data"} ↓</a>'
+          f'<a class="bo" href="{p}/about.html">{"数据来源说明" if zh else "Where the data comes from"}</a></div>')
+    h += '</div>'
+
+    # --- snapshot
+    snap = []
+    if hk:
+        first = next((r for r in hk["rows"] if r["_open"]), None)
+        sub = ((f'{"最早" if zh else "first closes"} {first["_close"].strftime("%m/%d")}'
+                f'{" 截止" if zh else ""} · {esc(first["name"])}') if first else
+               ("眼下没有正在招股的新股" if zh else "nothing open right now"))
+        snap.append((f'{p}/hk/ipo/', "港股" if zh else "HK",
+                     "正在招股" if zh else "Open for subscription", sub,
+                     f'<span id="hk-open">{hk["n_open"]}</span>{" 只" if zh else ""}'))
+    if u:
+        snap.append((f'{p}/a-share/unlock/', "A股" if zh else "CN",
+                     "本月解禁市值" if zh else "Unlocking this month",
+                     (f'未来 12 个月合计 {yi(u["fwd"], zh)}' if zh else
+                      f'next 12 months {yi(u["fwd"], zh)}'),
+                     esc(yi(u["this_month"], zh))))
+    if us:
+        snap.append((f'{p}/valuation/', "美股" if zh else "US",
+                     "大盘股远期 PE 中位数" if zh else "Median forward PE, large caps",
+                     (f'{us["n"]} 只 · 最贵板块 {us["sectors"][0]["zh"]} {us["sectors"][0]["med"]:.1f}x'
+                      if zh else
+                      f'{us["n"]} names · richest sector {us["sectors"][0]["en"]} '
+                      f'{us["sectors"][0]["med"]:.1f}x'),
+                     f'{us["med"]:.1f}x'))
+    if hk and hk["stats"].get("scored_n"):
+        s = hk["stats"]
+        snap.append((f'{p}/hk/ipo/', "港股" if zh else "HK",
+                     "近三个月新股首日平均" if zh else "HK IPOs, avg day one (3 mo)",
+                     (f'{s["scored_n"]} 只中 {s["win_rate"]:.0f}% 首日上涨' if zh else
+                      f'{s["win_rate"]:.0f}% of {s["scored_n"]} rose on day one'),
+                     f'{s["avg_day1"]:+.1f}%'))
+    h += ('<div><div class="snap"><div class="snap-h"><span>'
+          + ("今日快照" if zh else "Today") + f'</span><b>{today.isoformat()}</b></div>')
+    for hr, m, k, s, v in snap:
+        h += (f'<a class="snap-r" href="{hr}"><span class="snap-m">{m}</span>'
+              f'<span><div class="snap-k">{k}</div><div class="snap-s">{s}</div></span>'
+              f'<span class="snap-v">{v}</span></a>')
+    h += '</div></div></section>'
+
+    # --- markets
+    h += (f'<div class="shd" id="markets"><div><h2>{"按市场" if zh else "By market"}</h2>'
+          f'<p>{"每个市场一张图看当下，下面是该市场的全部工具。" if zh else "One chart per market for where things stand, then every tool for that market."}</p></div></div>')
+    h += '<div class="mkts">'
+    for key in ("ashare", "hk", "us"):
+        h += market_panel(key, p, zh, u, hk, us)
+    h += '</div>'
+
+    # --- the rest
+    h += (f'<div class="shd"><div><h2>{"加密与工具" if zh else "Crypto and tools"}</h2></div></div>'
+          '<div class="more">')
+    for hr in ("/crypto/", "/defi/", "/calculator/"):
+        name, d = TOOLS[hr]["zh" if zh else "en"]
+        h += (f'<a class="mo" href="{p}{hr}"><div class="n">{esc(name)}{fresh_chip(hr, zh)}</div>'
+              f'<div class="d">{esc(d)}</div></a>')
+    h += (f'<a class="mo" href="{p}/about.html"><div class="n">{"关于与数据来源" if zh else "About and sources"}</div>'
+          f'<div class="d">{"每个工具用什么数据源、多久更新一次。" if zh else "Which source feeds each tool, and how often it refreshes."}</div></a>')
+    h += '</div>'
+
+    trust = ([("写明日期", "每一页都印出数据截至的日期。上面每个工具旁的小标签是在你打开页面时现查的。"),
+              ("宁可标黄", "某只标的或某个数据源这次没取到，页面会用琥珀色说明，而不是沿用旧数字假装是今天的。"),
+              ("一手来源", "解禁取自东方财富数据中心并对照沪深交易所的流通市值；港股招股书字段直接读港交所披露易的招股章程。")]
+             if zh else
+             [("Dated", "Every page prints the date its numbers were taken. The chips beside each "
+                        "tool above are checked live when you open this page."),
+              ("Flagged, not faked", "If a ticker or a source fails to refresh, the page says so in "
+                                     "amber instead of carrying old numbers under today's date."),
+              ("Primary sources", "Lockups come from Eastmoney's data centre, measured against "
+                                  "exchange float; prospectus fields are read from HKEX filings.")])
+    h += '<div class="trust">' + ''.join(
+        f'<div><h4>{a}</h4><p>{b}</p></div>' for a, b in trust) + '</div>'
+    h += (f'<p class="fine">{"本站所有内容仅供研究与学习参考，不构成任何投资建议或买卖证券的要约。投资有风险，过往表现不代表未来。" if zh else "Everything here is for research and education only. It is not investment advice or an offer to buy or sell securities. Investing involves risk; past performance does not predict future results."}'
+          f' <a href="{p}/about.html">{"了解更多" if zh else "More"}</a></p>')
+    h += '</div>'
+    h = close(h, lang, {"@context": "https://schema.org", "@type": "WebSite",
+                        "name": "ZX Capital", "url": "https://zxcapitalgroup.com" + path,
+                        "description": desc, "inLanguage": "zh-CN" if zh else "en"})
+    g.page(f"{'zh/' if zh else ''}index.html", h)
+    return path
+
+
+# ---------------------------------------------------------------- hubs
+HUB = {
+    "ashare": dict(path="/a-share/",
+                   en=("A-Shares", "Mainland tools: how much restricted stock is coming free, "
+                                   "where LOF funds trade away from NAV, what selling ETF options "
+                                   "pays, and convertible-bond screens."),
+                   zh=("A股", "A股工具：限售股解禁的供给压力、LOF 基金场内外价差、ETF 期权卖方收益，以及可转债策略筛选。")),
+    "hk": dict(path="/hk/",
+               en=("Hong Kong", "What is open for subscription on HKEX, what it costs to apply, and "
+                                "how the last three months of listings actually traded."),
+               zh=("港股", "港交所正在招股的新股、申购成本，以及近三个月新股上市后的真实表现。")),
+    "us": dict(path="/us/",
+               en=("US Markets", "Valuation across 138 large caps, options seller yields on 60 "
+                                 "names, technical screens, and ETF and single-stock pages."),
+               zh=("美股", "138 只大盘股的估值对比、60 只标的的期权卖方收益、技术面筛选，以及 ETF 与个股资料页。")),
+}
+
+
+def gen_hub(lang, key, today):
+    zh = lang == 'zh'
+    p = '/zh' if zh else ''
+    meta = HUB[key]
+    name, lede = meta["zh" if zh else "en"]
+    path = p + meta["path"]
+    u, hk, us = unlock_facts(), hk_facts(today), us_facts()
+    viz = {"ashare": lambda: viz_unlock(u, zh, big=True) + viz_float(u, zh),
+           "hk": lambda: viz_hk(hk, zh, limit=8),
+           "us": lambda: viz_us(us, zh)}[key]()
+    h = shell(lang, f'{name} - ZX Capital', lede, path, key)
+    h += '<div class="hx"><header class="hub-h">'
+    h += (f'<div class="bc" style="margin:0"><a href="{p}/">{"首页" if zh else "Home"}</a> '
+          f'<span>/</span> <span>{esc(name)}</span></div>')
+    h += f'<h1>{esc(name)}</h1><p>{esc(lede)}</p></header>'
+    h += '<div class="hubgrid"><div class="panel"><div class="mk-viz">' + viz + '</div>'
+    if key == "hk":
+        items = (["招股书要点：基石、绿鞋、公配比例与承销团（模型从招股章程读取，逐步积累中）",
+                  "暗盘表现：现有数据源为脚本渲染，尚未接入",
+                  "港股通标的与南向资金"] if zh else
+                 ["Prospectus essentials: cornerstones, greenshoe, public tranche, syndicate "
+                  "(read from the prospectus, building up listing by listing)",
+                  "Grey-market trading: the available source renders in script, not yet wired in",
+                  "Southbound Connect eligibility and flows"])
+        h += (f'<div class="plan"><h4>{"在做" if zh else "In progress"}</h4><ul>'
+              + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul></div>')
+    h += '</div>'
+    h += '<div class="panel"><div class="tools" style="margin:0;background:none">'
+    h += ''.join(tool_row(x, p, zh) for x in MARKETS[key][2])
+    h += '</div></div></div></div>'
+    h = close(h, lang, {"@context": "https://schema.org", "@type": "CollectionPage",
+                        "name": name, "description": lede,
+                        "url": "https://zxcapitalgroup.com" + path})
+    g.page(path.strip('/') + '/index.html', h)
+    return path
+
+
+# ---------------------------------------------------------------- about
+SOURCES = [
+    # tool, (en source, zh source), (en cadence, zh cadence)
+    ("/a-share/unlock/", ("Eastmoney data centre (lockup schedule); SSE and SZSE market overviews (float)",
+                          "东方财富数据中心（限售解禁）；上交所、深交所市场概况（流通市值）"),
+     ("Daily", "每日")),
+    (LOF, ("Eastmoney fund notices and NAV; Tencent quotes; Sina index quotes",
+           "东方财富基金公告与净值；腾讯行情；新浪指数"), ("Every 10 min in session", "盘中每 10 分钟")),
+    (OPT, ("Eastmoney option quotes", "东方财富期权行情"), ("Intraday", "盘中")),
+    ("/cb/", ("Eastmoney, fetched in your browser", "东方财富，在浏览器里实时取数"), ("Live", "实时")),
+    ("/hk/ipo/", ("AAStocks IPO pages; HKEX prospectuses, read by a language model",
+                  "AAStocks 新股页面；港交所披露易招股章程（由大模型读取）"), ("Daily", "每日")),
+    ("/valuation/", ("Yahoo Finance", "Yahoo Finance"), ("Hourly in session", "盘中每小时")),
+    (USO, ("Yahoo Finance option chains", "Yahoo Finance 期权链"), ("Each trading day", "每个交易日")),
+    ("/us-stock/", ("Financial Modeling Prep, fetched in your browser",
+                    "Financial Modeling Prep，在浏览器里实时取数"), ("Live", "实时")),
+    ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
+    ("/stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
+    ("/crypto/", ("CoinGecko", "CoinGecko"), ("Daily", "每日")),
+    ("/defi/", ("DeFiLlama, fetched in your browser", "DeFiLlama，在浏览器里实时取数"), ("Live", "实时")),
+]
+
+
+def gen_about(lang):
+    zh = lang == 'zh'
+    p = '/zh' if zh else ''
+    path = f'{p}/about.html'
+    title = "关于与数据来源 | ZX Capital" if zh else "About and Data Sources | ZX Capital"
+    desc = ("ZX Capital 每个工具的数据来源、更新频率与口径说明。" if zh else
+            "Where each ZX Capital tool gets its data, how often it refreshes, and how to read it.")
+    h = shell(lang, title, desc, path)
+    h += '<div class="hx"><header class="hub-h">'
+    h += (f'<div class="bc" style="margin:0"><a href="{p}/">{"首页" if zh else "Home"}</a> '
+          f'<span>/</span> <span>{"关于" if zh else "About"}</span></div>')
+    h += f'<h1>{"关于与数据来源" if zh else "About and data sources"}</h1></header>'
+    h += '<div class="prose">'
+    paras = (["ZX Capital（珍兴资本）是一个个人维护的投资研究站，按市场分为 A股、港股、美股三块，外加加密资产与几个计算器。全部免费，无需注册。",
+              "这里的原则只有一条：数字要能追到出处，并且说清楚是什么时候取的。所以每个页面都印出数据日期；某项数据这次没取到，页面会用琥珀色标出来，而不是沿用旧值。",
+              "下表列出每个工具的数据源与更新频率。“实时”表示页面在你的浏览器里直接向数据源取数，不经过本站。"]
+             if zh else
+             ["ZX Capital is an independently run research site, organised by market: A-shares, "
+              "Hong Kong and the US, plus crypto and a few calculators. Everything is free and "
+              "needs no account.",
+              "There is one rule: every number should trace back to a source and say when it was "
+              "taken. So each page prints its data date, and anything that failed to refresh is "
+              "flagged in amber rather than carried forward.",
+              "The table lists the source and refresh cadence behind each tool. “Live” means the "
+              "page asks the source directly from your browser, without going through this site."])
+    h += ''.join(f'<p>{x}</p>' for x in paras)
+    h += '</div>'
+    h += '<div class="tw" style="margin:22px 0 40px"><table class="src"><thead><tr>'
+    h += ''.join(f'<th>{x}</th>' for x in (["工具", "数据来源", "更新频率", "当前"] if zh else
+                                           ["Tool", "Source", "Refresh", "Now"]))
+    h += '</tr></thead><tbody>'
+    for hr, src, cad in SOURCES:
+        name = TOOLS[hr]["zh" if zh else "en"][0]
+        h += (f'<tr><td><a href="{href(hr, p)}">{esc(name)}</a></td>'
+              f'<td>{esc(src[1] if zh else src[0])}</td>'
+              f'<td style="white-space:nowrap">{esc(cad[1] if zh else cad[0])}</td>'
+              f'<td>{fresh_chip(hr, zh)}</td></tr>')
+    h += '</tbody></table></div>'
+    h += '<div class="prose">'
+    h += f'<h2>{"免责声明" if zh else "Disclaimer"}</h2>'
+    h += ''.join(f'<p>{x}</p>' for x in (
+        ["本站所有内容仅供研究与学习参考，不构成任何投资建议，也不是买卖任何证券的要约或招揽。",
+         "数据来自第三方，可能存在延迟、遗漏或错误；港股招股书字段由大模型从招股章程中读取，页面上会注明来源页码，使用前请以原文为准。",
+         "投资有风险，可能损失本金。过往表现不代表未来结果。"] if zh else
+        ["Everything on this site is for research and education. It is not investment advice, "
+         "and not an offer or solicitation to buy or sell any security.",
+         "Data comes from third parties and may be delayed, incomplete or wrong. Hong Kong "
+         "prospectus fields are read from the filing by a language model; the page cites the "
+         "source pages, and the filing itself is authoritative.",
+         "Investing involves risk, including loss of principal. Past performance does not "
+         "predict future results."]))
+    h += '</div><div style="height:50px"></div></div>'
+    h = close(h, lang, {"@context": "https://schema.org", "@type": "AboutPage",
+                        "name": title, "url": "https://zxcapitalgroup.com" + path})
+    g.page(f"{'zh/' if zh else ''}about.html", h)
+    return path
+
+
+def main():
+    g.OUT = ROOT
+    # Hong Kong date: the daily run lands around 06:30 HKT, and IPO close
+    # dates are HK dates
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+    made = []
+    for lang in ("en", "zh"):
+        made.append(gen_home(lang, today))
+        for key in ("ashare", "hk", "us"):
+            made.append(gen_hub(lang, key, today))
+        made.append(gen_about(lang))
+    g.gen_sitemap()
+    for m in made:
+        print(f"  wrote {m}")
+    print(f"  wrote /sitemap.xml\n\n{len(made)} pages")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

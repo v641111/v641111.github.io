@@ -139,7 +139,20 @@ white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
 .mmenu .ndgrp{display:block;padding:10px 0 4px;font-size:10px;letter-spacing:.09em;
 text-transform:uppercase;color:#64748b}
 @media(max-width:768px){.ndrop{display:none!important}}
-</style></head><body><nav class="nav"><div class="nav-in">
+</style><style id="zx-site">::selection{background:rgba(0,220,130,.28);color:#fff}
+html{scrollbar-color:#1e2636 #06080d}
+:focus-visible{outline:2px solid #00dc82;outline-offset:2px;border-radius:4px}
+footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-gradient(180deg,#06080d,#04060a)}
+.zf-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 3fr;gap:44px}
+.zf-brand .logo{font-size:15px}
+.zf-brand p{color:#64748b;font-size:12.5px;line-height:1.75;margin-top:14px;max-width:270px}
+.zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
+.zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
+.zf-cols a:hover{color:#00dc82}
+.zf-bot{max-width:1100px;margin:34px auto 0;padding-top:18px;border-top:1px solid #161d2a;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#4b5567;font-size:11.5px}
+@media(max-width:860px){.zf-in{grid-template-columns:1fr;gap:28px}.zf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.zf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><nav class="nav"><div class="nav-in">
 <a href="/zh/" class="logo"><span class="logo-i">ZX</span>ZX Capital</a>
 <div class="nlinks"><span class="ndrop" tabindex="0"><span class="ndt">A股<i>&#9662;</i></span><span class="ndm"><a href="/zh/a-share/unlock/">解禁日历</a><a href="https://lof.zxcapitalgroup.com/">LOF套利</a><a href="https://options.zxcapitalgroup.com/">A股期权</a><a href="/zh/cb/" class="ndcur">可转债</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">港股<i>&#9662;</i></span><span class="ndm"><a href="/zh/hk/ipo/">打新日历</a><a href="/zh/hk/">板块概览</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">美股<i>&#9662;</i></span><span class="ndm"><a href="/zh/valuation/">估值看板</a><a href="https://usoption.zxcapitalgroup.com/">美股期权</a><a href="/zh/us-stock/">技术面筛选</a><a href="/zh/etf/">ETF</a><a href="/zh/stock/">个股</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">加密<i>&#9662;</i></span><span class="ndm"><a href="/zh/crypto/">行情</a><a href="/zh/defi/">DeFi 收益</a></span></span><a href="/zh/calculator/">工具</a><a href="/zh/about.html">关于</a></div>
 <div style="display:flex;gap:10px;align-items:center"><a href="/cb/huishou.html" class="lbtn">EN</a><button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">&#9776;</button></div>
@@ -148,10 +161,7 @@ text-transform:uppercase;color:#64748b}
 <p style="color:var(--td);font-size:14px">关注正股接近回售触发价的转债防守机会</p></div>
 <button class="cb-refresh" id="cb-refresh">&#8635; 刷新数据</button></div><div class="cb-stats"><div class="cb-stat"><div class="cb-stat-l" data-metric="putDistance">监控数量</div><div class="cb-stat-v">-</div></div><div class="cb-stat"><div class="cb-stat-l" data-metric="putDistance">高危</div><div class="cb-stat-v">-</div></div><div class="cb-stat"><div class="cb-stat-l" data-metric="putDistance">最近距离</div><div class="cb-stat-v">-</div></div><div class="cb-stat"><div class="cb-stat-l" data-metric="putDistance">已破位</div><div class="cb-stat-v">-</div></div></div><div class="cb-filter"><label>距离阈值</label>
 <input type="range" id="cb-dist-slider" min="5" max="80" value="40" step="5"><span class="cb-range-val" id="cb-dist-val">40%</span></div><div id="cb-main"><div id="cb-table-area"></div></div><div class="disc" style="margin-top:40px"><h3>&#9888;&#65039; 免责声明</h3>
-<p>本页面仅供参考和学习，不构成任何投资建议。可转债交易存在价格波动风险，转股套利存在隔日价格变动风险。数据来源于公开市场接口，可能存在延迟或误差。投资有风险，入市需谨慎。</p></div></section><footer><div class="fi">
-<div class="fb"><span class="logo-i" style="width:28px;height:28px;font-size:10px">ZX</span><span style="font-weight:600;font-size:14px">ZX Capital</span></div>
-<nav style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;color:var(--td)"><a href="/zh/etf/">ETF</a><a href="/zh/stock/">股票</a><a href="/zh/crypto/">加密货币</a><a href="/zh/defi/">DeFi</a><a href="/zh/cb/">可转债</a><span class="ndgrp">筛选器</span><a href="/zh/valuation/" class="ndcur">估值看板</a><a href="https://options.zxcapitalgroup.com/">A股期权</a><a href="https://usoption.zxcapitalgroup.com/">美股期权</a><a href="https://lof.zxcapitalgroup.com/">LOF套利</a><a href="/zh/calculator/">工具</a></nav>
-<div class="fc">&copy; 2026 ZX Capital. All rights reserved.</div></div></footer><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "\u56de\u552e\u535a\u5f08", "url": "https://zxcapitalgroup.com/zh/cb/huishou.html"}</script><script>
+<p>本页面仅供参考和学习，不构成任何投资建议。可转债交易存在价格波动风险，转股套利存在隔日价格变动风险。数据来源于公开市场接口，可能存在延迟或误差。投资有风险，入市需谨慎。</p></div></section><footer class="zf"><div class="zf-in"><div class="zf-brand"><a href="/zh/" class="logo"><span class="logo-i" style="width:30px;height:30px;font-size:11px">ZX</span>ZX Capital</a><p>A股、港股、美股的一手数据与工具。每一页都写明数据截至何时。</p></div><div class="zf-cols"><div><h4>A股</h4><a href="/zh/a-share/unlock/">解禁日历</a><a href="https://lof.zxcapitalgroup.com/">LOF套利</a><a href="https://options.zxcapitalgroup.com/">A股期权</a><a href="/zh/cb/">可转债</a></div><div><h4>港股</h4><a href="/zh/hk/ipo/">打新日历</a></div><div><h4>美股</h4><a href="/zh/valuation/">估值看板</a><a href="https://usoption.zxcapitalgroup.com/">美股期权</a><a href="/zh/us-stock/">技术面筛选</a><a href="/zh/etf/">ETF</a><a href="/zh/stock/">个股</a></div><div><h4>加密</h4><a href="/zh/crypto/">行情</a><a href="/zh/defi/">DeFi 收益</a></div><div><h4>更多</h4><a href="/zh/calculator/">计算器</a><a href="/zh/about.html">关于与数据来源</a></div></div></div><div class="zf-bot"><span>© 2026 ZX Capital</span><span>仅供研究参考，不构成投资建议</span></div></footer><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "\u56de\u552e\u535a\u5f08", "url": "https://zxcapitalgroup.com/zh/cb/huishou.html"}</script><script>
 (function(){
 'use strict';
 window.CB = window.CB || {};

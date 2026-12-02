@@ -135,12 +135,50 @@ def nav(lang='en', prefix='', current=None, path=None):
 <div style="display:flex;gap:10px;align-items:center">{toggle}<button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
 </div><div id="mm" class="mmenu">{section_links(lang, p, True, current)}</div></nav>'''
 
+# Shared by every page, including the hand-written cb/ and us-stock/ ones and
+# the pages that are only rebuilt on a full regeneration: those embed an old
+# copy of CSS, so anything new site-wide goes here and patch_section_nav.py
+# keeps a <style id="zx-site"> block in sync on all of them.
+SITE_CSS = """::selection{background:rgba(0,220,130,.28);color:#fff}
+html{scrollbar-color:#1e2636 #06080d}
+:focus-visible{outline:2px solid #00dc82;outline-offset:2px;border-radius:4px}
+footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-gradient(180deg,#06080d,#04060a)}
+.zf-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 3fr;gap:44px}
+.zf-brand .logo{font-size:15px}
+.zf-brand p{color:#64748b;font-size:12.5px;line-height:1.75;margin-top:14px;max-width:270px}
+.zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
+.zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
+.zf-cols a:hover{color:#00dc82}
+.zf-bot{max-width:1100px;margin:34px auto 0;padding-top:18px;border-top:1px solid #161d2a;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#4b5567;font-size:11.5px}
+@media(max-width:860px){.zf-in{grid-template-columns:1fr;gap:28px}.zf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.zf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}"""
+
+
 def footer(lang='en'):
-    p = '/zh' if lang=='zh' else ''
-    return f'''<footer><div class="fi">
-<div class="fb"><span class="logo-i" style="width:28px;height:28px;font-size:10px">ZX</span><span style="font-weight:600;font-size:14px">ZX Capital</span></div>
-<nav style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;color:var(--td)"><a href="{p}/etf/">ETF</a><a href="{p}/stock/">{"股票" if lang=="zh" else "Stocks"}</a><a href="{p}/crypto/">{"加密货币" if lang=="zh" else "Crypto"}</a><a href="{p}/defi/">DeFi</a><a href="{p}/cb/">{"可转债" if lang=="zh" else "CB"}</a><a href="{p}/us-stock/">{"美股策略" if lang=="zh" else "US Tech"}</a><a href="{p}/valuation/">{"估值" if lang=="zh" else "Valuation"}</a><a href="https://options.zxcapitalgroup.com/">{"A股期权" if lang=="zh" else "A-Share Options"}</a><a href="https://usoption.zxcapitalgroup.com/">{"美股期权" if lang=="zh" else "US Options"}</a><a href="https://lof.zxcapitalgroup.com/">{"LOF套利" if lang=="zh" else "LOF Arbitrage"}</a><a href="{p}/calculator/">{"工具" if lang=="zh" else "Tools"}</a><a href="{p}/about.html">{"关于" if lang=="zh" else "About"}</a></nav>
-<div class="fc">© 2026 ZX Capital. All rights reserved.</div></div></footer>'''
+    """Grouped the same way as the nav, so the two never disagree."""
+    p = '/zh' if lang == 'zh' else ''
+    zh = lang == 'zh'
+    cols = []
+    for key, en, zhn, items in SECTIONS:
+        links = ''.join(
+            f'<a href="{(p + href) if href.startswith("/") else href}">{lzh if zh else len_}</a>'
+            for href, len_, lzh in items if not (key == 'hk' and href == '/hk/'))
+        cols.append(f'<div><h4>{zhn if zh else en}</h4>{links}</div>')
+    cols.append(f'<div><h4>{"更多" if zh else "More"}</h4>'
+                f'<a href="{p}/calculator/">{"计算器" if zh else "Calculators"}</a>'
+                f'<a href="{p}/about.html">{"关于与数据来源" if zh else "About & sources"}</a></div>')
+    blurb = ('A股、港股、美股的一手数据与工具。每一页都写明数据截至何时。' if zh else
+             'Primary-source data and tools for A-shares, Hong Kong and US markets. '
+             'Every page says when its data was taken.')
+    note = ('仅供研究参考，不构成投资建议' if zh else
+            'For research only. Not investment advice.')
+    return (f'<footer class="zf"><div class="zf-in"><div class="zf-brand">'
+            f'<a href="{p}/" class="logo"><span class="logo-i" style="width:30px;height:30px;'
+            f'font-size:11px">ZX</span>ZX Capital</a><p>{blurb}</p></div>'
+            f'<div class="zf-cols">{"".join(cols)}</div></div>'
+            f'<div class="zf-bot"><span>© 2026 ZX Capital</span><span>{note}</span></div></footer>')
+
 
 def head(title, desc, path, lang='en'):
     alt_path = f'/zh{path}' if lang=='en' else path.replace('/zh','',1)
@@ -157,7 +195,7 @@ def head(title, desc, path, lang='en'):
 <meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc[:160])}">
 {FONTS}
-<style>{CSS}</style></head><body>'''
+<style>{CSS}</style><style id="zx-site">{SITE_CSS}</style></head><body>'''
 
 # Set by scripts/refresh_market.py to the date the ETF / stock / crypto figures
 # were pulled. Those pages carried hardcoded numbers with no date on them for

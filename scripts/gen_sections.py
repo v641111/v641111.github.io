@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Build the three market sections and the A-share lockup-expiry page.
+Build the A-share lockup-expiry and Hong Kong IPO pages.
 
-    /a-share/          /a-share/unlock/          /hk/          /us/
-    plus the /zh/ mirror of each.
+    /a-share/unlock/          /hk/ipo/
+    plus the /zh/ mirror of each. The hubs, homepage and About are built by
+    gen_home.py.
 
 The charts are server-rendered SVG: the data changes once a day, so there is
 nothing for the browser to fetch, the numbers are in the HTML for search
@@ -808,12 +809,6 @@ def shell(lang, title, desc, path, current):
     return h
 
 
-def card(href, title, sub, lang):
-    return (f'<a href="{href}" class="card" style="text-decoration:none;display:block">'
-            f'<h3 style="font-size:16px;font-weight:700;margin-bottom:6px">{esc(title)}</h3>'
-            f'<p style="color:var(--td);font-size:13px;line-height:1.6">{esc(sub)}</p></a>')
-
-
 def gen_unlock(lang):
     L = T[lang]
     p = '/zh' if lang == 'zh' else ''
@@ -889,35 +884,6 @@ def gen_unlock(lang):
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
     }, ensure_ascii=False) + '</script></body></html>')
-    g.page(path.strip('/') + '/index.html', h)
-    return path
-
-
-def gen_hub(lang, key):
-    L = T[lang]
-    p = '/zh' if lang == 'zh' else ''
-    zh = lang == 'zh'
-    sect = next(s for s in SECT_BY_KEY if s[0] == key)
-    _, en, zhn, items = sect
-    name = zhn if zh else en
-    path = f'{p}/a-share/' if key == 'ashare' else f'{p}/us/'
-    lede = L["hub_a_lede"] if key == 'ashare' else L["hub_u_lede"]
-    title = f'{name} - ZX Capital'
-    h = shell(lang, title, lede, path, key)
-    h += '<section class="sec" style="max-width:1100px;margin:0 auto;padding:40px 24px 70px">'
-    h += (f'<div class="bc"><a href="{p}/">{esc(L["back"])}</a> <span>/</span> '
-          f'<span>{esc(name)}</span></div>')
-    h += (f'<h1 style="font-size:clamp(28px,4vw,40px);font-weight:700;'
-          f'letter-spacing:-.03em;margin:14px 0 12px">{esc(name)}</h1>'
-          f'<p style="color:var(--tm);font-size:14.5px;line-height:1.75;'
-          f'max-width:720px;margin-bottom:30px">{esc(lede)}</p>')
-    h += '<div class="g2">'
-    for href, len_, lzh in items:
-        hh = f'{p}{href}' if href.startswith('/') else href
-        h += card(hh, lzh if zh else len_, DESCS[lang].get(href, ''), lang)
-    h += '</div></section>'
-    h += g.footer(lang)
-    h += '</body></html>'
     g.page(path.strip('/') + '/index.html', h)
     return path
 
@@ -1010,76 +976,11 @@ def gen_hkipo(lang):
     return path
 
 
-def gen_hk(lang):
-    """The Hong Kong hub. One tool so far, with the rest named honestly."""
-    L = T[lang]
-    p = '/zh' if lang == 'zh' else ''
-    zh = lang == 'zh'
-    path = f'{p}/hk/'
-    lede = L["hk_lede"]
-    h = shell(lang, f'{L["hub_h"]} - ZX Capital', lede, path, 'hk')
-    h += '<section class="sec" style="max-width:1100px;margin:0 auto;padding:40px 24px 70px">'
-    h += (f'<div class="bc"><a href="{p}/">{esc(L["back"])}</a> <span>/</span> '
-          f'<span>{esc(L["hub_h"])}</span></div>')
-    h += (f'<h1 style="font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;'
-          f'margin:14px 0 12px">{esc(L["hub_h"])}</h1>'
-          f'<p style="color:var(--tm);font-size:14.5px;line-height:1.75;max-width:720px;'
-          f'margin-bottom:30px">{esc(lede)}</p>')
-    h += '<div class="g2">'
-    h += card(f'{p}/hk/ipo/', L["hk_h1b"],
-              ("港股正在招股的新股、入场费与关键日期，以及近期上市的超购倍数与首日表现。" if zh
-               else "What is open for subscription now, with entry cost and dates, plus "
-                    "how recent listings did on day one."), lang)
-    h += '</div>'
-    h += ('<div class="card" style="padding:24px 26px;margin-top:22px">'
-          f'<h2 style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--amb)">'
-          f'{esc(L["hk_plan"])}</h2><ul style="margin:0;padding-left:18px;color:var(--tm);'
-          f'font-size:13.5px;line-height:2">')
-    for it in L["hk_items"][1:]:
-        h += f'<li>{esc(it)}</li>'
-    h += '</ul></div></section>'
-    h += g.footer(lang)
-    h += '</body></html>'
-    g.page(path.strip('/') + '/index.html', h)
-    return path
-
-
-DESCS = {
-    "en": {
-        "/a-share/unlock/": "How much restricted stock comes free each month, by board.",
-        "https://lof.zxcapitalgroup.com/": "Live premium and discount across 350 LOF funds.",
-        "https://options.zxcapitalgroup.com/": "Seller yields on A-share ETF options.",
-        "/cb/": "Seven convertible-bond strategies on live Eastmoney data.",
-        "/valuation/": "PE, PEG, ROE and leverage for 138 US large caps.",
-        "https://usoption.zxcapitalgroup.com/": "Seller yields across 60 US names, every expiry.",
-        "/us-stock/": "Seven classic technical screens over 50 US stocks.",
-        "/etf/": "81 ETFs: expense, yield, flows and returns.",
-        "/stock/": "63 US companies: multiples, margins and growth.",
-    },
-    "zh": {
-        "/a-share/unlock/": "未来 12 个月各板块每月解禁规模与占比。",
-        "https://lof.zxcapitalgroup.com/": "350 只 LOF 基金的实时溢价与套利空间。",
-        "https://options.zxcapitalgroup.com/": "A股 ETF 期权卖方收益率。",
-        "/cb/": "七套可转债策略，东方财富实时数据。",
-        "/valuation/": "138 只美股大盘股的 PE、PEG、ROE 与负债率。",
-        "https://usoption.zxcapitalgroup.com/": "60 只美股、全部到期日的期权卖方收益率。",
-        "/us-stock/": "50 只美股上的七套经典技术面筛选。",
-        "/etf/": "81 只 ETF 的费率、收益率、规模与历史回报。",
-        "/stock/": "63 家美国公司的估值倍数、利润率与增速。",
-    },
-}
-
-SECT_BY_KEY = g.SECTIONS
-
-
 def main():
     g.OUT = ROOT
     made = []
     for lang in ("en", "zh"):
         made.append(gen_unlock(lang))
-        made.append(gen_hub(lang, "ashare"))
-        made.append(gen_hub(lang, "us"))
-        made.append(gen_hk(lang))
         made.append(gen_hkipo(lang))
     for m in made:
         print(f"  wrote {m}")
