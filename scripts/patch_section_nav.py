@@ -26,6 +26,9 @@ sys.argv = _argv
 
 NLINKS = re.compile(r'(<div class="nlinks">)(.*?)(</div>)', re.S)
 MMENU = re.compile(r'(<div id="mm" class="mmenu">)(.*?)(</div>)', re.S)
+# two spellings exist: the generated one, and a hand-written variant on the
+# cb / us-stock pages that leaves href at /zh/ and fixes it with an onclick
+TOGGLE = re.compile(r'<a\s[^>]*class="lbtn"[^>]*>([^<]*)</a>')
 
 # the sub-sites live on their own domains, so their links must be absolute
 SUBS = [("options-site", "https://options.zxcapitalgroup.com/"),
@@ -74,6 +77,13 @@ def patch_main():
             flat = g.section_links(lang, p, True, cur)
             out = NLINKS.sub(lambda m: m.group(1) + desk + m.group(3), src, count=1)
             out = MMENU.sub(lambda m: m.group(1) + flat + m.group(3), out, count=1)
+            # repoint the language toggle at this page's counterpart instead of
+            # the other homepage, which made every page look untranslated
+            own = "/" + rel
+            own = own[:-len("index.html")] if own.endswith("/index.html") else own
+            other = own[3:] if own.startswith("/zh/") else "/zh" + own
+            out = TOGGLE.sub(
+                lambda m: f'<a href="{other}" class="lbtn">{m.group(1)}</a>', out, count=1)
             if out != src:
                 if not CHECK:
                     open(full, "w", encoding="utf-8", newline="").write(out)

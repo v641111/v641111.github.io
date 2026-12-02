@@ -35,17 +35,60 @@ INK_DIM = "rgba(0,220,130,.28)"
 
 
 PAGE_CSS = """
-.statbar .k{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.07em;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.statbar .v{font-size:19px;font-weight:700;margin-top:7px;color:var(--tb);
- font-family:'Space Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrapx{max-width:1120px;margin:0 auto;padding:0 24px}
+.uhero{padding:30px 0 6px;position:relative}
+.uhero::after{content:"";position:absolute;left:0;top:-24px;width:min(420px,100%);
+ height:200px;background:radial-gradient(ellipse,rgba(0,220,130,.07),transparent 70%);pointer-events:none}
+.uhero h1{position:relative;z-index:1;font-size:clamp(28px,4.4vw,44px);font-weight:700;
+ letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.uhero h1 em{font-style:normal;background:linear-gradient(135deg,#f1f5f9 25%,#7c8798);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.uhero h1 b{background:linear-gradient(135deg,var(--g),#39b98a);-webkit-background-clip:text;
+ background-clip:text;-webkit-text-fill-color:transparent}
+.uhero .lede{position:relative;z-index:1;color:var(--tm);font-size:14.5px;line-height:1.78;max-width:730px}
+.ufind{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(0,220,130,.07),rgba(0,220,130,.015));
+ border:1px solid rgba(0,220,130,.22);border-radius:13px;padding:16px 18px;margin:24px 0 24px}
+.ufind .ic{font-size:17px;line-height:1.3}
+.ufind p{margin:0;color:var(--t);font-size:13.5px;line-height:1.75}
+.ufind b{color:var(--g);font-family:'Space Mono',monospace}
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);
+ border:1px solid var(--bdr);border-radius:14px;overflow:hidden;margin-bottom:26px}
 .statbar > div{padding:16px 18px;border-left:1px solid var(--bdr)}
 .statbar > div:first-child{border-left:none}
+.statbar .k{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.07em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statbar .v{font-size:20px;font-weight:700;margin-top:7px;color:var(--tb);
+ font-family:'Space Mono',monospace;letter-spacing:-.02em;white-space:nowrap}
+.statbar .s{font-size:11px;color:var(--td);margin-top:3px;font-family:'Space Mono',monospace}
+.ucard{background:var(--card);border:1px solid var(--bdr);border-radius:14px;
+ padding:20px 22px;margin-bottom:20px}
+.ucard h2{font-size:16px;font-weight:700;margin:0 0 3px;letter-spacing:-.01em}
+.ucard .sub{color:var(--td);font-size:12px;margin:0 0 16px;line-height:1.6}
+.ucard .svgwrap{overflow-x:auto}
+.ucard svg{display:block;width:100%;height:auto;min-width:580px}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:11.5px;color:var(--tm)}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.unote{color:var(--td);font-size:11.5px;line-height:1.75;margin:4px 0 0}
+table.ut{width:100%;border-collapse:collapse;font-size:12.5px}
+table.ut th{background:#0a0e15;color:var(--td);font-weight:600;font-size:10px;
+ text-transform:uppercase;letter-spacing:.05em;padding:10px 9px;white-space:nowrap;
+ border-bottom:1px solid var(--bdr)}
+table.ut td{padding:9px 9px;border-bottom:1px solid rgba(22,29,42,.6);white-space:nowrap}
+table.ut tbody tr:hover td{background:rgba(255,255,255,.022)}
+table.ut .num{text-align:right;font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums}
+table.ut .nm{font-weight:600;position:sticky;left:0;background:var(--card)}
+table.ut tbody tr:hover .nm{background:#11161f}
+table.ut .tot td{font-weight:700;border-top:1px solid var(--bdr);background:rgba(255,255,255,.015)}
+table.ut .past{color:#5a6678}
+table.ut .div{border-left:2px solid rgba(0,220,130,.35)}
 @media(max-width:760px){
-  .statbar{grid-template-columns:repeat(2,1fr)!important}
+  .wrapx{padding:0 16px}
+  .statbar{grid-template-columns:repeat(2,1fr)}
   .statbar > div:nth-child(odd){border-left:none}
   .statbar > div:nth-child(-n+2){border-bottom:1px solid var(--bdr)}
-  .statbar .v{font-size:16px}
+  .statbar .v{font-size:17px}
+  .ucard{padding:16px 14px}
 }
 """
 
@@ -54,18 +97,32 @@ def esc(s):
     return g.e(str(s))
 
 
-# ----------------------------------------------------------------- charts
-def bar_chart_months(d, lang):
-    """Monthly totals: when the supply actually lands."""
+def fmt(v, dp=0):
+    return f"{v:,.{dp}f}"
+
+
+# One hue throughout. Five boards cannot be told apart by colour on this dark
+# surface — no five-way subset of a validated categorical palette clears the
+# colour-blindness threshold — so identity is carried by position and labels.
+INK = "#00dc82"
+
+
+def chart_months(d, lang):
+    """Twenty-four months: the year behind, then the year ahead.
+
+    The past half is drawn hollow and the future solid, with a marker at the
+    turn, so the comparison the user actually makes — is the coming year heavy
+    or light — is the first thing the shape says.
+    """
     months, totals = d["months"], d["month_total"]
-    W, H = 920, 300
-    ml, mr, mt, mb = 56, 16, 22, 46
+    this_m = d["window"]["this_month"]
+    W, H = 980, 320
+    ml, mr, mt, mb = 58, 14, 26, 50
     iw, ih = W - ml - mr, H - mt - mb
     top = max(totals.values()) or 1
     step = iw / len(months)
-    bw = min(44, step * 0.62)
+    bw = min(28, step * 0.64)
 
-    # aim for four to six gridlines, not the two a bare power of ten gives
     import math
     raw = top / 5
     mag = 10 ** math.floor(math.log10(raw)) if raw > 0 else 1
@@ -75,122 +132,191 @@ def bar_chart_months(d, lang):
         ticks.append(t)
         t += tstep
 
+    zh = lang == "zh"
     s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="'
-         f'{"每月解禁规模" if lang == "zh" else "Monthly lockup expiries"}">']
+         f'{"每月解禁规模" if zh else "Monthly lockup expiries"}">']
     for v in ticks:
         y = mt + ih - v / top * ih
         s.append(f'<line x1="{ml}" y1="{y:.1f}" x2="{ml+iw}" y2="{y:.1f}" '
-                 f'stroke="rgba(255,255,255,.055)" stroke-width="1"/>')
-        s.append(f'<text x="{ml-9}" y="{y+3.5:.1f}" text-anchor="end" '
-                 f'fill="#64748b" font-size="10" font-family="monospace">'
-                 f'{v:,.0f}</text>')
+                 f'stroke="rgba(255,255,255,.05)"/>')
+        s.append(f'<text x="{ml-9}" y="{y+3.5:.1f}" text-anchor="end" fill="#64748b" '
+                 f'font-size="10" font-family="monospace">{fmt(v)}</text>')
+
+    # the turn between past and future
+    idx = months.index(this_m) if this_m in months else len(months) // 2
+    dx = ml + idx * step
+    s.append(f'<line x1="{dx:.1f}" y1="{mt-6}" x2="{dx:.1f}" y2="{mt+ih}" '
+             f'stroke="rgba(0,220,130,.45)" stroke-width="1.5" stroke-dasharray="4 4"/>')
+    s.append(f'<text x="{dx+6:.1f}" y="{mt-11:.1f}" fill="{INK}" font-size="10.5" '
+             f'font-weight="700">{"今天" if zh else "today"}</text>')
+
     for i, mo in enumerate(months):
         v = totals[mo]
         h = v / top * ih
         x = ml + i * step + (step - bw) / 2
         y = mt + ih - h
-        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" '
-                 f'height="{max(h,1):.1f}" rx="4" fill="{INK}" opacity=".82">'
-                 f'<title>{mo}  {v:,.0f} {"亿元" if lang=="zh" else "亿 CNY"}</title></rect>')
-        if v > top * 0.06:
-            s.append(f'<text x="{x+bw/2:.1f}" y="{y-6:.1f}" text-anchor="middle" '
-                     f'fill="#cbd5e1" font-size="10" font-family="monospace">'
-                     f'{v:,.0f}</text>')
-        s.append(f'<text x="{x+bw/2:.1f}" y="{mt+ih+16:.1f}" text-anchor="middle" '
-                 f'fill="#64748b" font-size="9.5" font-family="monospace">'
-                 f'{mo[2:]}</text>')
-    s.append(f'<line x1="{ml}" y1="{mt+ih}" x2="{ml+iw}" y2="{mt+ih}" '
-             f'stroke="rgba(255,255,255,.14)"/>')
-    s.append(f'<text x="{ml+iw/2}" y="{H-8}" text-anchor="middle" fill="#94a3b8" '
-             f'font-size="11">{"解禁市值（亿元）" if lang=="zh" else "Unlock value (100M CNY)"}</text>')
+        past = mo < this_m
+        if past:
+            s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{max(h,1):.1f}" '
+                     f'rx="3" fill="rgba(0,220,130,.13)" stroke="rgba(0,220,130,.45)" '
+                     f'stroke-width="1"><title>{mo}  {fmt(v)}{"亿元" if zh else "亿 CNY"}'
+                     f'{"（已过）" if zh else " (past)"}</title></rect>')
+        else:
+            s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{max(h,1):.1f}" '
+                     f'rx="3" fill="{INK}" opacity=".85">'
+                     f'<title>{mo}  {fmt(v)}{"亿元" if zh else "亿 CNY"}</title></rect>')
+        if v > top * 0.55:
+            s.append(f'<text x="{x+bw/2:.1f}" y="{y-7:.1f}" text-anchor="middle" '
+                     f'fill="#e2e8f0" font-size="10" font-weight="700" '
+                     f'font-family="monospace">{fmt(v)}</text>')
+        if i % 2 == 0 or len(months) <= 14:
+            s.append(f'<text x="{x+bw/2:.1f}" y="{mt+ih+16:.1f}" text-anchor="middle" '
+                     f'fill="#64748b" font-size="9" font-family="monospace">{mo[2:]}</text>')
+    s.append(f'<line x1="{ml}" y1="{mt+ih}" x2="{ml+iw}" y2="{mt+ih}" stroke="rgba(255,255,255,.14)"/>')
+    s.append(f'<text x="{ml+iw/2}" y="{H-8}" text-anchor="middle" fill="#94a3b8" font-size="11">'
+             f'{"解禁市值（亿元）" if zh else "Unlock value (100M CNY)"}</text>')
     s.append('</svg>')
     return ''.join(s)
 
 
-def bar_chart_boards(d, lang):
-    """Twelve-month total per board, with each board's share spelled out."""
-    boards = sorted(d["boards"], key=lambda b: -d["board_total"][b])
-    W = 920
-    row, gap = 42, 12
-    ml, mr, mt = 108, 150, 10
-    H = mt + len(boards) * (row + gap)
-    iw = W - ml - mr
-    top = max(d["board_total"].values()) or 1
-
-    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="'
-         f'{"各板块解禁规模" if lang == "zh" else "Lockup expiries by board"}">']
-    for i, b in enumerate(boards):
-        v = d["board_total"][b]
-        share = d["board_share"][b]
-        y = mt + i * (row + gap)
-        w = max(v / top * iw, 2)
-        name = b if lang == "zh" else d["boards_en"][b]
-        s.append(f'<text x="{ml-12}" y="{y+row/2+4:.1f}" text-anchor="end" '
-                 f'fill="#e2e8f0" font-size="12.5">{esc(name)}</text>')
-        s.append(f'<rect x="{ml}" y="{y}" width="{iw}" height="{row}" rx="5" '
-                 f'fill="rgba(255,255,255,.035)"/>')
-        s.append(f'<rect x="{ml}" y="{y}" width="{w:.1f}" height="{row}" rx="5" '
-                 f'fill="{INK}" opacity=".8"><title>{esc(name)}  {v:,.0f} '
-                 f'{"亿元" if lang=="zh" else "亿 CNY"}  {share:.1f}%</title></rect>')
-        s.append(f'<text x="{ml+iw+12}" y="{y+row/2+5:.1f}" fill="#f1f5f9" '
-                 f'font-size="13" font-family="monospace" font-weight="700">'
-                 f'{v:,.0f}</text>')
-        s.append(f'<text x="{ml+iw+96}" y="{y+row/2+5:.1f}" fill="{INK}" '
-                 f'font-size="12" font-family="monospace">{share:.1f}%</text>')
-    s.append('</svg>')
-    return ''.join(s)
-
-
-def matrix_table(d, lang):
-    boards = sorted(d["boards"], key=lambda b: -d["board_total"][b])
+def chart_boards(d, lang, metric):
+    """metric 'abs' = 12-month total; 'ratio' = that total over the board's float."""
     zh = lang == "zh"
-    h = ['<div class="tw"><table><thead><tr>']
-    h.append(f'<th style="text-align:left">{"板块" if zh else "Board"}</th>')
-    for mo in d["months"]:
-        h.append(f'<th style="text-align:right">{mo[2:]}</th>')
-    h.append(f'<th style="text-align:right">{"合计" if zh else "Total"}</th>')
-    h.append(f'<th style="text-align:right">{"占比" if zh else "Share"}</th>')
-    h.append('</tr></thead><tbody>')
-    for b in boards:
+    if metric == "ratio":
+        vals = {b: d["float_ratio"].get(b) for b in d["boards"]}
+        have = [b for b in d["boards"] if vals[b] is not None]
+        order = sorted(have, key=lambda b: -vals[b]) + [b for b in d["boards"] if vals[b] is None]
+    else:
+        vals = d["board_total"]
+        order = sorted(d["boards"], key=lambda b: -vals[b])
+    top = max([v for v in vals.values() if v] or [1])
+
+    W, row, gap = 980, 40, 11
+    ml, mr, mt = 112, 186, 8
+    H = mt + len(order) * (row + gap)
+    iw = W - ml - mr
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="'
+         f'{"分板块解禁" if zh else "Lockup expiries by board"}">']
+    for i, b in enumerate(order):
+        v = vals[b]
+        y = mt + i * (row + gap)
         name = b if zh else d["boards_en"][b]
-        h.append(f'<tr><td style="font-weight:600">{esc(name)}</td>')
-        for mo in d["months"]:
-            v = d["matrix"][b][mo]
-            cls = '' if v else ' style="color:#3f4a5a"'
-            h.append(f'<td class="mono" style="text-align:right"{cls}>'
-                     f'{v:,.0f}</td>' if v else '<td class="mono" '
-                     'style="text-align:right;color:#3f4a5a">—</td>')
-        h.append(f'<td class="mono" style="text-align:right;font-weight:700">'
-                 f'{d["board_total"][b]:,.0f}</td>')
-        h.append(f'<td class="mono" style="text-align:right;color:var(--g)">'
-                 f'{d["board_share"][b]:.1f}%</td></tr>')
-    h.append(f'<tr><td style="font-weight:700">{"合计" if zh else "Total"}</td>')
-    for mo in d["months"]:
-        h.append(f'<td class="mono" style="text-align:right;font-weight:700">'
-                 f'{d["month_total"][mo]:,.0f}</td>')
-    h.append(f'<td class="mono" style="text-align:right;font-weight:700">'
-             f'{d["grand_total"]:,.0f}</td><td></td></tr>')
+        s.append(f'<text x="{ml-12}" y="{y+row/2+4.5:.1f}" text-anchor="end" fill="#e2e8f0" '
+                 f'font-size="12.5">{esc(name)}</text>')
+        s.append(f'<rect x="{ml}" y="{y}" width="{iw}" height="{row}" rx="5" '
+                 f'fill="rgba(255,255,255,.032)"/>')
+        if v is None:
+            s.append(f'<text x="{ml+14}" y="{y+row/2+4.5:.1f}" fill="#5a6678" font-size="11.5">'
+                     f'{"交易所数据不可得" if zh else "exchange data unavailable"}</text>')
+            continue
+        w = max(v / top * iw, 3)
+        s.append(f'<rect x="{ml}" y="{y}" width="{w:.1f}" height="{row}" rx="5" '
+                 f'fill="{INK}" opacity=".82"/>')
+        if metric == "ratio":
+            s.append(f'<text x="{ml+iw+12}" y="{y+row/2+5:.1f}" fill="#f1f5f9" font-size="14" '
+                     f'font-weight="700" font-family="monospace">{v:.2f}%</text>')
+            mvv = (d["market_value"].get(b) or {}).get("float")
+            if mvv:
+                s.append(f'<text x="{ml+iw+76}" y="{y+row/2+5:.1f}" fill="#64748b" '
+                         f'font-size="10.5" font-family="monospace">'
+                         f'/ {fmt(mvv)}{"亿" if zh else "亿"}</text>')
+        else:
+            s.append(f'<text x="{ml+iw+12}" y="{y+row/2+5:.1f}" fill="#f1f5f9" font-size="13.5" '
+                     f'font-weight="700" font-family="monospace">{fmt(v)}</text>')
+            s.append(f'<text x="{ml+iw+104}" y="{y+row/2+5:.1f}" fill="{INK}" font-size="12" '
+                     f'font-family="monospace">{d["board_share"][b]:.1f}%</text>')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def summary_table(d, lang):
+    zh = lang == "zh"
+    order = sorted(d["boards"], key=lambda b: -d["board_total"][b])
+    hdr = (["板块", "未来12个月", "占解禁总量", "流通市值", "占流通市值", "过去12个月"] if zh else
+           ["Board", "Next 12m", "Share of total", "Free float", "% of float", "Past 12m"])
+    this_m = d["window"]["this_month"]
+    past = {b: sum(v for mo, v in d["matrix"][b].items() if mo < this_m) for b in d["boards"]}
+    h = ['<div class="tw"><table class="ut"><thead><tr>']
+    h.append(f'<th style="text-align:left">{hdr[0]}</th>')
+    for x in hdr[1:]:
+        h.append(f'<th style="text-align:right">{x}</th>')
+    h.append('</tr></thead><tbody>')
+    for b in order:
+        name = b if zh else d["boards_en"][b]
+        r = d["float_ratio"].get(b)
+        mv = (d["market_value"].get(b) or {}).get("float")
+        h.append(f'<tr><td class="nm">{esc(name)}</td>'
+                 f'<td class="num">{fmt(d["board_total"][b])}</td>'
+                 f'<td class="num" style="color:var(--g)">{d["board_share"][b]:.1f}%</td>'
+                 f'<td class="num">{fmt(mv) if mv else "—"}</td>'
+                 f'<td class="num" style="font-weight:700">{f"{r:.2f}%" if r is not None else "—"}</td>'
+                 f'<td class="num past">{fmt(past[b])}</td></tr>')
+    h.append(f'<tr class="tot"><td class="nm">{"合计" if zh else "Total"}</td>'
+             f'<td class="num">{fmt(d["grand_total"])}</td><td class="num">100%</td>'
+             f'<td class="num"></td><td class="num"></td>'
+             f'<td class="num past">{fmt(d["past_total"])}</td></tr>')
     h.append('</tbody></table></div>')
     return ''.join(h)
 
 
-# ----------------------------------------------------------------- pages
+def matrix_table(d, lang):
+    zh = lang == "zh"
+    order = sorted(d["boards"], key=lambda b: -d["board_total"][b])
+    this_m = d["window"]["this_month"]
+    h = ['<div class="tw"><table class="ut"><thead><tr>']
+    h.append(f'<th style="text-align:left">{"板块" if zh else "Board"}</th>')
+    for mo in d["months"]:
+        cls = ' class="div"' if mo == this_m else ''
+        col = '#64748b' if mo < this_m else '#94a3b8'
+        h.append(f'<th{cls} style="text-align:right;color:{col}">{mo[2:]}</th>')
+    h.append('</tr></thead><tbody>')
+    for b in order:
+        name = b if zh else d["boards_en"][b]
+        h.append(f'<tr><td class="nm">{esc(name)}</td>')
+        for mo in d["months"]:
+            v = d["matrix"][b][mo]
+            cls = "num" + (" past" if mo < this_m else "") + (" div" if mo == this_m else "")
+            h.append(f'<td class="{cls}">{fmt(v) if v else "—"}</td>')
+        h.append('</tr>')
+    h.append(f'<tr class="tot"><td class="nm">{"合计" if zh else "Total"}</td>')
+    for mo in d["months"]:
+        cls = "num" + (" past" if mo < this_m else "") + (" div" if mo == this_m else "")
+        h.append(f'<td class="{cls}">{fmt(d["month_total"][mo])}</td>')
+    h.append('</tr></tbody></table></div>')
+    return ''.join(h)
+
+
 T = {
     "en": dict(
-        u_title="A-Share Lockup Expiries - Next 12 Months | ZX Capital",
-        u_desc="How much restricted A-share stock unlocks over the next 12 months, "
-               "split across the Shanghai and Shenzhen main boards, ChiNext, the "
-               "STAR Market and the BSE.",
+        u_title="A-Share Lockup Expiries - 12 Months Back and Forward | ZX Capital",
+        u_desc="Restricted A-share stock unlocking over the next twelve months set "
+               "against the twelve behind it, by board, and measured against each "
+               "board's free float.",
         u_h1a="Lockup", u_h1b="Expiries",
-        u_lede="Restricted shares coming free over the next twelve months, by board. "
+        u_lede="Restricted shares coming free, twelve months back and twelve forward. "
                "Size is the market value on the expiry date, so it moves with prices; "
-               "treat it as the scale of potential supply, not as shares that will be sold.",
-        u_c1="When it lands", u_c1s="Monthly total across all boards, 100M CNY",
-        u_c2="Where it comes from", u_c2s="Twelve-month total per board, with each board's share",
-        u_tbl="Board by month", u_tblsub="100M CNY; — means nothing scheduled",
-        kpi=["12-month total", "Heaviest month", "Largest board", "Companies"],
-        src="Source: Eastmoney 限售股解禁. Rebuilt daily; expiry dates and sizes are "
-            "revised by the exchanges as company announcements land.",
+               "read it as the scale of potential supply, not as shares that will be sold.",
+        u_c1="The year behind and the year ahead",
+        u_c1s="Monthly total across all boards, 100M CNY. Hollow bars are months already past.",
+        u_lg_past="already past", u_lg_next="still to come",
+        u_c2="Which board it comes from",
+        u_c2s="Next twelve months, 100M CNY, with each board's share of the total",
+        u_c3="Measured against the board's own size",
+        u_c3s="Next twelve months as a percentage of that board's free-float market value "
+              "— the number that says where the pressure is actually heaviest",
+        u_tbl1="Board summary", u_tbl1s="100M CNY",
+        u_tbl2="Board by month", u_tbl2s="100M CNY; greyed columns are already past, — means nothing scheduled",
+        kpi=["Next 12 months", "Past 12 months", "Heaviest month", "Companies"],
+        kpi_sub=["", "", "", "in the next 12 months"],
+        find_more="The coming year is <b>{pct}% heavier</b> than the one behind it "
+                  "({fwd} vs {past} 亿). The STAR Market alone carries <b>{top}%</b> of it, "
+                  "equal to <b>{ratio}%</b> of its entire free float.",
+        find_less="The coming year is <b>{pct}% lighter</b> than the one behind it "
+                  "({fwd} vs {past} 亿). The largest share sits with {topname}, at <b>{top}%</b>.",
+        src="Expiry data: Eastmoney 限售股解禁. Board market value: Shanghai and Shenzhen "
+            "stock exchange daily summaries. Rebuilt daily. The Beijing exchange publishes "
+            "its own figures behind a certificate chain this build cannot verify, so its "
+            "float ratio is left blank rather than guessed.",
         hub_a="A-Shares", hub_h="Hong Kong", hub_u="US Markets",
         hub_a_lede="Mainland China tools: lockup supply, LOF arbitrage, ETF options and convertible bonds.",
         hub_u_lede="US tools: a valuation screener across 138 large caps, options seller yields, "
@@ -204,16 +330,29 @@ T = {
         back="Back to home", explore="Open",
     ),
     "zh": dict(
-        u_title="A股限售解禁日历 - 未来12个月 | ZX Capital",
-        u_desc="未来 12 个月 A 股限售股解禁规模，按沪市主板、深市主板、创业板、科创板、北交所分板块统计。",
+        u_title="A股限售解禁日历 - 前后各12个月 | ZX Capital",
+        u_desc="A股限售股解禁规模，未来 12 个月与过去 12 个月对照，按沪深主板、创业板、科创板、"
+               "北交所分板块，并折算为占各板块流通市值的比例。",
         u_h1a="A股", u_h1b="解禁日历",
-        u_lede="未来十二个月将要解除限售的股份，按板块拆分。规模按解禁当日市值计算，会随股价变动；"
-               "它衡量的是潜在供给的量级，不代表这些股份一定会被卖出。",
-        u_c1="什么时候来", u_c1s="全市场每月合计，单位亿元",
-        u_c2="来自哪个板块", u_c2s="各板块 12 个月合计及占比",
-        u_tbl="板块 × 月份明细", u_tblsub="单位亿元；— 表示该月无解禁安排",
-        kpi=["12个月合计", "最重的月份", "规模最大板块", "涉及公司"],
-        src="数据来源：东方财富「限售股解禁」。每日重建；解禁日期与规模会随上市公司公告调整。",
+        u_lede="限售股解除限售的节奏，往前看十二个月，往后看十二个月。规模按解禁当日市值计算，"
+               "会随股价变动；它衡量的是潜在供给的量级，不代表这些股份一定会被卖出。",
+        u_c1="过去一年与未来一年",
+        u_c1s="全市场每月合计，单位亿元。空心柱是已经过去的月份。",
+        u_lg_past="已过去", u_lg_next="未发生",
+        u_c2="来自哪个板块",
+        u_c2s="未来 12 个月，单位亿元，并标出各板块占解禁总量的份额",
+        u_c3="相对板块自身体量有多大",
+        u_c3s="未来 12 个月解禁规模占该板块流通市值的比例——这个数才真正说明压力落在哪里",
+        u_tbl1="分板块汇总", u_tbl1s="单位亿元",
+        u_tbl2="板块 × 月份明细", u_tbl2s="单位亿元；灰色列为已过去的月份，— 表示该月无解禁安排",
+        kpi=["未来12个月", "过去12个月", "最重的月份", "涉及公司"],
+        kpi_sub=["", "", "", "未来12个月内"],
+        find_more="未来一年比过去一年重 <b>{pct}%</b>（{fwd} 亿 对 {past} 亿）。"
+                  "其中科创板独占 <b>{top}%</b>，相当于它整个流通市值的 <b>{ratio}%</b>。",
+        find_less="未来一年比过去一年轻 <b>{pct}%</b>（{fwd} 亿 对 {past} 亿）。"
+                  "占比最大的是{topname}，为 <b>{top}%</b>。",
+        src="解禁数据：东方财富「限售股解禁」。板块市值：上交所、深交所每日市场总貌。每日重建。"
+            "北交所官网的证书链本机无法验证，所以它的流通市值占比留空，而不是用估算数字填上。",
         hub_a="A股", hub_h="港股", hub_u="美股",
         hub_a_lede="A股工具：解禁供给、LOF 溢价套利、ETF 期权卖方收益率、可转债策略。",
         hub_u_lede="美股工具：138 只大盘股估值筛选、期权卖方收益率、技术面选股，以及 ETF 与个股资料页。",
@@ -228,7 +367,7 @@ T = {
 def shell(lang, title, desc, path, current):
     h = g.head(title, desc, path, lang)
     h = h.replace("</head>", f"<style>{PAGE_CSS}</style></head>")
-    h += g.nav(lang, current=current)
+    h += g.nav(lang, current=current, path=path)
     return h
 
 
@@ -244,52 +383,66 @@ def gen_unlock(lang):
     path = f'{p}/a-share/unlock/'
     d = json.load(open(UNLOCK, encoding="utf-8"))
     zh = lang == 'zh'
+    this_m = d["window"]["this_month"]
 
-    heaviest = max(d["month_total"], key=lambda m: d["month_total"][m])
+    fut = {mo: v for mo, v in d["month_total"].items() if mo >= this_m}
+    heaviest = max(fut, key=lambda m: fut[m]) if fut else this_m
     biggest = max(d["board_total"], key=lambda b: d["board_total"][b])
-    firms = sum(sum(v.values()) for v in d["counts"].values())  # batches
+    fwd, past = d["grand_total"], d["past_total"]
+    delta = (fwd / past - 1) * 100 if past else 0
+
     kpis = [
-        f'{d["grand_total"]:,.0f}' + (" 亿元" if zh else " 亿 CNY"),
-        f'{heaviest[2:]} · {d["month_total"][heaviest]:,.0f}',
-        (biggest if zh else d["boards_en"][biggest]) + f' · {d["board_share"][biggest]:.0f}%',
-        f'{d.get("companies", firms):,}',
+        (fmt(fwd) + ("亿" if zh else "亿"), ""),
+        (fmt(past) + ("亿" if zh else "亿"), ""),
+        (heaviest[2:] + " · " + fmt(fut.get(heaviest, 0)), ""),
+        (fmt(d.get("companies_fwd", d.get("companies", 0))), L["kpi_sub"][3]),
     ]
 
-    h = shell(lang, L["u_title"], L["u_desc"], path, '/a-share/unlock/')
-    h += '<div class="vp" style="max-width:1100px;margin:0 auto;padding:0 24px">'
-    h += (f'<div class="bc" style="margin:22px 0 0"><a href="{p}/">'
-          f'{esc(L["back"])}</a> <span>/</span> <span>{esc(L["hub_a"])}</span>'
-          f' <span>/</span> <span>{esc(L["u_h1b"])}</span></div>')
-    h += ('<header style="padding:26px 0 24px">'
-          f'<h1 style="font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;'
-          f'line-height:1.12;margin-bottom:12px">{esc(L["u_h1a"])} '
-          f'<span style="color:var(--g)">{esc(L["u_h1b"])}</span></h1>'
-          f'<p style="color:var(--tm);font-size:14.5px;line-height:1.75;max-width:720px">'
-          f'{esc(L["u_lede"])}</p></header>')
+    tmpl = L["find_more"] if delta >= 0 else L["find_less"]
+    ratio = d["float_ratio"].get(biggest)
+    finding = tmpl.format(pct=f"{abs(delta):.0f}", fwd=fmt(fwd), past=fmt(past),
+                          top=f"{d['board_share'][biggest]:.0f}",
+                          topname=(biggest if zh else d["boards_en"][biggest]),
+                          ratio=(f"{ratio:.0f}" if ratio is not None else "—"))
 
-    h += '<div class="statbar" style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;margin-bottom:26px">'
-    for lab, val in zip(L["kpi"], kpis):
-        h += (f'<div><div class="k">{esc(lab)}</div>'
-              f'<div class="v">{esc(val)}</div></div>')
+    h = shell(lang, L["u_title"], L["u_desc"], path, '/a-share/unlock/')
+    h += '<div class="wrapx">'
+    h += (f'<div class="bc" style="margin:22px 0 0"><a href="{p}/">{esc(L["back"])}</a> '
+          f'<span>/</span> <a href="{p}/a-share/">{esc(L["hub_a"])}</a> <span>/</span> '
+          f'<span>{esc(L["u_h1b"])}</span></div>')
+    h += (f'<header class="uhero"><h1><em>{esc(L["u_h1a"])}</em> <b>{esc(L["u_h1b"])}</b></h1>'
+          f'<p class="lede">{esc(L["u_lede"])}</p></header>')
+    h += f'<div class="ufind"><span class="ic">📌</span><p>{finding}</p></div>'
+
+    h += '<div class="statbar">'
+    for lab, (val, sub) in zip(L["kpi"], kpis):
+        h += (f'<div><div class="k">{esc(lab)}</div><div class="v">{esc(val)}</div>'
+              + (f'<div class="s">{esc(sub)}</div>' if sub else '') + '</div>')
     h += '</div>'
 
-    for title, sub, svg in ((L["u_c1"], L["u_c1s"], bar_chart_months(d, lang)),
-                            (L["u_c2"], L["u_c2s"], bar_chart_boards(d, lang))):
-        h += ('<section class="card" style="margin-bottom:22px;padding:20px 22px">'
-              f'<h2 style="font-size:16px;font-weight:700;margin-bottom:3px">{esc(title)}</h2>'
-              f'<p style="color:var(--td);font-size:12px;margin-bottom:14px">{esc(sub)}</p>'
-              f'<div style="overflow-x:auto">{svg}</div></section>')
+    legend = (f'<div class="lgd"><span><i style="background:{INK};opacity:.85"></i>'
+              f'{esc(L["u_lg_next"])}</span><span>'
+              f'<i style="background:rgba(0,220,130,.13);border:1px solid rgba(0,220,130,.45)"></i>'
+              f'{esc(L["u_lg_past"])}</span></div>')
 
-    h += ('<section class="card" style="margin-bottom:22px;padding:20px 22px">'
-          f'<h2 style="font-size:16px;font-weight:700;margin-bottom:3px">{esc(L["u_tbl"])}</h2>'
-          f'<p style="color:var(--td);font-size:12px;margin-bottom:14px">{esc(L["u_tblsub"])}</p>'
-          + matrix_table(d, lang) + '</section>')
+    blocks = [
+        (L["u_c1"], L["u_c1s"], legend + chart_months(d, lang)),
+        (L["u_c3"], L["u_c3s"], chart_boards(d, lang, "ratio")),
+        (L["u_c2"], L["u_c2s"], chart_boards(d, lang, "abs")),
+        (L["u_tbl1"], L["u_tbl1s"], summary_table(d, lang)),
+        (L["u_tbl2"], L["u_tbl2s"], matrix_table(d, lang)),
+    ]
+    for title, sub, body in blocks:
+        inner = body if body.startswith("<div class=\"tw\"") or body.startswith("<div class=\"lgd\"") \
+            else body
+        wrap = ('<div class="svgwrap">' + inner + '</div>') if '<svg' in inner and '<table' not in inner else inner
+        h += (f'<section class="ucard"><h2>{esc(title)}</h2>'
+              f'<p class="sub">{esc(sub)}</p>{wrap}</section>')
 
-    h += (f'<p style="color:var(--td);font-size:11.5px;line-height:1.7;margin:0 0 10px">'
-          f'{esc(L["src"])}</p>'
-          f'<p style="color:var(--td);font-size:11.5px;margin:0">'
-          f'{"数据截至" if zh else "Data as of"} {d["asof"]} · '
-          f'{d["records"]:,} {"条解禁记录" if zh else "expiry records"}</p>')
+    h += f'<p class="unote">{esc(L["src"])}</p>'
+    h += (f'<p class="unote">{"数据截至" if zh else "Data as of"} {d["asof"]} · '
+          f'{d["records"]:,} {"条解禁记录" if zh else "expiry records"} · '
+          f'{d["window"]["start"][:7]} → {d["window"]["end"][:7]}</p>')
     h += '</div>'
     h += g.footer(lang)
     h += ('<script type="application/ld+json">' + json.dumps({
@@ -299,8 +452,7 @@ def gen_unlock(lang):
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
     }, ensure_ascii=False) + '</script></body></html>')
-    g.page(path.strip('/') + '/index.html' if lang == 'en'
-           else path.strip('/') + '/index.html', h)
+    g.page(path.strip('/') + '/index.html', h)
     return path
 
 

@@ -117,9 +117,17 @@ def section_links(lang, p, flat=False, current=None):
     return ''.join(out)
 
 
-def nav(lang='en', prefix='', current=None):
+def nav(lang='en', prefix='', current=None, path=None):
     p = '/zh' if lang=='zh' else ''
-    toggle = f'<a href="/" class="lbtn">EN</a>' if lang=='zh' else f'<a href="/zh/" class="lbtn">中文</a>'
+    # The toggle used to be a fixed link to / or /zh/, so clicking 中文 from any
+    # page dropped you on the Chinese homepage and the page you were reading
+    # looked as though it had no Chinese version. Point it at the counterpart.
+    if path:
+        other = path[3:] if path.startswith('/zh/') else '/zh' + path
+    else:
+        other = '/' if lang == 'zh' else '/zh/'
+    toggle = (f'<a href="{other}" class="lbtn">EN</a>' if lang == 'zh'
+              else f'<a href="{other}" class="lbtn">中文</a>')
     return f'''<nav class="nav"><div class="nav-in">
 <a href="{p}/" class="logo"><span class="logo-i">ZX</span>ZX Capital</a>
 <div class="nlinks">{section_links(lang, p, False, current)}</div>

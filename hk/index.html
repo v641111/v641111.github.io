@@ -46,22 +46,65 @@ footer{border-top:1px solid var(--bdr);padding:40px 20px 24px;background:var(--b
 @keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.fu{animation:fadeup .6s ease both}.fd1{animation-delay:.1s}.fd2{animation-delay:.2s}.fd3{animation-delay:.3s}
 .ndrop{position:relative;display:inline-block}.ndrop .ndt{color:#94a3b8;font-size:13px;font-weight:500;cursor:default;white-space:nowrap;transition:color .2s}.ndrop .ndt i{font-style:normal;font-size:9px;margin-left:4px;opacity:.75}.ndrop:hover .ndt,.ndrop:focus-within .ndt{color:#00dc82}.ndrop::after{content:"";position:absolute;top:100%;left:0;right:0;height:12px}.ndm{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%) translateY(-5px);min-width:178px;background:#0d1117;border:1px solid #1e2636;border-radius:11px;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}.ndrop:hover .ndm,.ndrop:focus-within .ndm{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.ndm a{display:block;padding:9px 13px;border-radius:8px;font-size:13px;color:#94a3b8;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}.ndm a:hover{background:rgba(0,220,130,.1);color:#00dc82}.ndm a.ndcur{color:#00dc82;font-weight:700;background:rgba(0,220,130,.07)}.mmenu .ndgrp{display:block;padding:10px 0 4px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b}@media(max-width:768px){.ndrop{display:none!important}}@media(max-width:768px){.nlinks{display:none!important}.mbtn{display:flex!important}.g4,.sg{grid-template-columns:repeat(2,1fr)}.dh{flex-direction:column;align-items:flex-start}.dp{margin-left:0;text-align:left}.hero h1{font-size:32px!important}.mmenu.open{display:block!important}}
 @media(max-width:500px){td,th{padding:10px;font-size:12px}.g3{grid-template-columns:repeat(2,1fr)}}</style><style>
-.statbar .k{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.07em;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.statbar .v{font-size:19px;font-weight:700;margin-top:7px;color:var(--tb);
- font-family:'Space Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrapx{max-width:1120px;margin:0 auto;padding:0 24px}
+.uhero{padding:30px 0 6px;position:relative}
+.uhero::after{content:"";position:absolute;left:0;top:-24px;width:min(420px,100%);
+ height:200px;background:radial-gradient(ellipse,rgba(0,220,130,.07),transparent 70%);pointer-events:none}
+.uhero h1{position:relative;z-index:1;font-size:clamp(28px,4.4vw,44px);font-weight:700;
+ letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.uhero h1 em{font-style:normal;background:linear-gradient(135deg,#f1f5f9 25%,#7c8798);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.uhero h1 b{background:linear-gradient(135deg,var(--g),#39b98a);-webkit-background-clip:text;
+ background-clip:text;-webkit-text-fill-color:transparent}
+.uhero .lede{position:relative;z-index:1;color:var(--tm);font-size:14.5px;line-height:1.78;max-width:730px}
+.ufind{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(0,220,130,.07),rgba(0,220,130,.015));
+ border:1px solid rgba(0,220,130,.22);border-radius:13px;padding:16px 18px;margin:24px 0 24px}
+.ufind .ic{font-size:17px;line-height:1.3}
+.ufind p{margin:0;color:var(--t);font-size:13.5px;line-height:1.75}
+.ufind b{color:var(--g);font-family:'Space Mono',monospace}
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);
+ border:1px solid var(--bdr);border-radius:14px;overflow:hidden;margin-bottom:26px}
 .statbar > div{padding:16px 18px;border-left:1px solid var(--bdr)}
 .statbar > div:first-child{border-left:none}
+.statbar .k{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.07em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statbar .v{font-size:20px;font-weight:700;margin-top:7px;color:var(--tb);
+ font-family:'Space Mono',monospace;letter-spacing:-.02em;white-space:nowrap}
+.statbar .s{font-size:11px;color:var(--td);margin-top:3px;font-family:'Space Mono',monospace}
+.ucard{background:var(--card);border:1px solid var(--bdr);border-radius:14px;
+ padding:20px 22px;margin-bottom:20px}
+.ucard h2{font-size:16px;font-weight:700;margin:0 0 3px;letter-spacing:-.01em}
+.ucard .sub{color:var(--td);font-size:12px;margin:0 0 16px;line-height:1.6}
+.ucard .svgwrap{overflow-x:auto}
+.ucard svg{display:block;width:100%;height:auto;min-width:580px}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:11.5px;color:var(--tm)}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.unote{color:var(--td);font-size:11.5px;line-height:1.75;margin:4px 0 0}
+table.ut{width:100%;border-collapse:collapse;font-size:12.5px}
+table.ut th{background:#0a0e15;color:var(--td);font-weight:600;font-size:10px;
+ text-transform:uppercase;letter-spacing:.05em;padding:10px 9px;white-space:nowrap;
+ border-bottom:1px solid var(--bdr)}
+table.ut td{padding:9px 9px;border-bottom:1px solid rgba(22,29,42,.6);white-space:nowrap}
+table.ut tbody tr:hover td{background:rgba(255,255,255,.022)}
+table.ut .num{text-align:right;font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums}
+table.ut .nm{font-weight:600;position:sticky;left:0;background:var(--card)}
+table.ut tbody tr:hover .nm{background:#11161f}
+table.ut .tot td{font-weight:700;border-top:1px solid var(--bdr);background:rgba(255,255,255,.015)}
+table.ut .past{color:#5a6678}
+table.ut .div{border-left:2px solid rgba(0,220,130,.35)}
 @media(max-width:760px){
-  .statbar{grid-template-columns:repeat(2,1fr)!important}
+  .wrapx{padding:0 16px}
+  .statbar{grid-template-columns:repeat(2,1fr)}
   .statbar > div:nth-child(odd){border-left:none}
   .statbar > div:nth-child(-n+2){border-bottom:1px solid var(--bdr)}
-  .statbar .v{font-size:16px}
+  .statbar .v{font-size:17px}
+  .ucard{padding:16px 14px}
 }
 </style></head><body><nav class="nav"><div class="nav-in">
 <a href="/" class="logo"><span class="logo-i">ZX</span>ZX Capital</a>
 <div class="nlinks"><span class="ndrop" tabindex="0"><span class="ndt">A-Shares<i>&#9662;</i></span><span class="ndm"><a href="/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/cb/">Convertible Bonds</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Hong Kong<i>&#9662;</i></span><span class="ndm"><a href="/hk/" class="ndcur">Overview</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">US Markets<i>&#9662;</i></span><span class="ndm"><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETFs</a><a href="/stock/">Stocks</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Crypto<i>&#9662;</i></span><span class="ndm"><a href="/crypto/">Prices</a><a href="/defi/">DeFi Yields</a></span></span><a href="/calculator/">Tools</a><a href="/about.html">About</a></div>
-<div style="display:flex;gap:10px;align-items:center"><a href="/zh/" class="lbtn">中文</a><button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
+<div style="display:flex;gap:10px;align-items:center"><a href="/zh/hk/" class="lbtn">中文</a><button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
 </div><div id="mm" class="mmenu"><span class="ndgrp">A-Shares</span><a href="/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/cb/">Convertible Bonds</a><span class="ndgrp">Hong Kong</span><a href="/hk/" class="ndcur">Overview</a><span class="ndgrp">US Markets</span><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETFs</a><a href="/stock/">Stocks</a><span class="ndgrp">Crypto</span><a href="/crypto/">Prices</a><a href="/defi/">DeFi Yields</a><a href="/calculator/">Tools</a><a href="/about.html">About</a></div></nav><section class="sec" style="max-width:860px;margin:0 auto;padding:40px 24px 80px"><div class="bc"><a href="/">Back to home</a> <span>/</span> <span>Hong Kong</span></div><h1 style="font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;margin:14px 0 12px">Hong Kong <span style="color:var(--amb)">Coming soon</span></h1><p style="color:var(--tm);font-size:14.5px;line-height:1.8;margin-bottom:28px">This section is being built. The first tool will cover Hong Kong IPO subscriptions — allocation odds, margin cost and the grey market.</p><div class="card" style="padding:24px 26px"><h2 style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--amb)">Planned</h2><ul style="margin:0;padding-left:18px;color:var(--tm);font-size:13.5px;line-height:2"><li>IPO subscription analysis and allocation odds</li><li>Southbound Stock Connect eligibility</li><li>AH premium tracking</li></ul></div></section><footer><div class="fi">
 <div class="fb"><span class="logo-i" style="width:28px;height:28px;font-size:10px">ZX</span><span style="font-weight:600;font-size:14px">ZX Capital</span></div>
 <nav style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;color:var(--td)"><a href="/etf/">ETF</a><a href="/stock/">Stocks</a><a href="/crypto/">Crypto</a><a href="/defi/">DeFi</a><a href="/cb/">CB</a><a href="/us-stock/">US Tech</a><a href="/valuation/">Valuation</a><a href="https://options.zxcapitalgroup.com/">A-Share Options</a><a href="https://usoption.zxcapitalgroup.com/">US Options</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="/calculator/">Tools</a><a href="/about.html">About</a></nav>
