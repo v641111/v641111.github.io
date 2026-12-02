@@ -118,6 +118,37 @@ INK = "#00dc82"
 
 
 HKIPO = os.path.join(ROOT, "data", "hkipo.json")
+HKFACTS = os.path.join(ROOT, "data", "hkipo_facts.json")
+
+
+def load_facts():
+    """Prospectus fields read by Claude (scripts/extract_hkipo_facts.py).
+
+    Absent or partial is normal: the HKEX index only carries prospectuses for
+    stocks in or near their offer period, so the back catalogue fills in as
+    today's subscriptions become history.
+    """
+    try:
+        return json.load(open(HKFACTS, encoding="utf-8")).get("facts", {})
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def merge_facts(d):
+    f = load_facts()
+    for bucket in ("upcoming", "listed"):
+        for r in d.get(bucket, []):
+            g = f.get(r["code"])
+            if not g:
+                continue
+            r["cornerstone_pct"] = g.get("cornerstone_pct")
+            r["greenshoe"] = g.get("has_greenshoe")
+            r["public_pct"] = g.get("public_tranche_pct")
+            r["sponsors_list"] = g.get("sponsors") or []
+            r["facts_conf"] = g.get("confidence")
+            r["facts_pages"] = g.get("_source_pages")
+            r["facts_total"] = g.get("_total_pages")
+    return d
 
 
 
@@ -326,11 +357,36 @@ def chart_oversub(d, lang):
     return ''.join(s)
 
 
+def fact_cells(r, zh):
+    """The three prospectus fields, marked as model-read with their page refs.
+
+    These are not scraped from a feed — a model read them out of the PDF, so a
+    wrong one can look perfectly plausible. The title carries the pages it came
+    from so any figure can be checked against the prospectus.
+    """
+    if not r.get("facts_conf"):
+        return '<td class="num">—</td>' * 3
+    pg = r.get("facts_pages") or []
+    ref = (f'招股章程第 {", ".join(str(x) for x in pg[:6])} 頁（共 {r.get("facts_total")} 頁）· 由模型讀取'
+           if zh else
+           f'prospectus pp. {", ".join(str(x) for x in pg[:6])} of {r.get("facts_total")} · read by a model')
+    dim = ';opacity:.65' if r.get("facts_conf") == "low" else ''
+    cs, gs, pp = r.get("cornerstone_pct"), r.get("greenshoe"), r.get("public_pct")
+    gstxt = ('—' if gs is None else (('有' if zh else 'yes') if gs else ('無' if zh else 'no')))
+    return (f'<td class="num" title="{ref}" style="border-left:1px dotted rgba(0,220,130,.3){dim}">'
+            f'{f"{cs:.1f}%" if cs is not None else "—"}</td>'
+            f'<td class="num" title="{ref}" style="{dim[1:] if dim else ""}">{gstxt}</td>'
+            f'<td class="num" title="{ref}" style="{dim[1:] if dim else ""}">'
+            f'{f"{pp:.1f}%" if pp is not None else "—"}</td>')
+
+
 def table_upcoming(d, lang):
     zh = lang == "zh"
-    hdr = (["代號", "公司", "行業", "招股價", "每手", "一手股價", "入場費", "上市市值", "截止日", "暗盤", "上市日"] if zh
-           else ["Code", "Company", "Sector", "Range", "Lot", "1 lot", "Entry fee",
-                 "Mkt cap", "Closes", "Grey", "Lists"])
+    facts = any(r.get("facts_conf") for r in d["upcoming"])
+    hdr = (["代號", "公司", "行業", "招股價", "每手", "一手股價", "入場費", "上市市值"] if zh
+           else ["Code", "Company", "Sector", "Range", "Lot", "1 lot", "Entry fee", "Mkt cap"])
+    hdr += (["基石%", "綠鞋", "公配%"] if zh else ["Cornerstone", "Greenshoe", "Public"]) if facts else []
+    hdr += (["截止日", "暗盤", "上市日"] if zh else ["Closes", "Grey", "Lists"])
     h = ['<div class="tw"><table class="ut"><thead><tr>']
     for i, x in enumerate(hdr):
         h.append(f'<th style="text-align:{"left" if i < 3 else "right"}">{x}</th>')
@@ -351,6 +407,7 @@ def table_upcoming(d, lang):
                  f'<td class="num" style="font-weight:700">'
                  f'{fmt(r["entry_fee"]) if r.get("entry_fee") else "—"}</td>'
                  f'<td class="num" style="color:var(--tm)">{esc(r.get("mcap") or "—")}</td>'
+                 + (fact_cells(r, zh) if facts else '') +
                  f'<td class="num">{esc(r.get("close_date") or "—")}</td>'
                  f'<td class="num" style="color:var(--tm)">{esc(r.get("grey_date") or "—")}</td>'
                  f'<td class="num">{esc(r.get("list_date") or "—")}</td></tr>')
@@ -869,9 +926,10 @@ def gen_hkipo(lang):
     L = T[lang]
     p = '/zh' if lang == 'zh' else ''
     path = f'{p}/hk/ipo/'
-    d = json.load(open(HKIPO, encoding="utf-8"))
+    d = merge_facts(json.load(open(HKIPO, encoding="utf-8")))
     zh = lang == 'zh'
     st = d["stats"]
+    has_facts = any(r.get("facts_conf") for r in d["upcoming"] + d["listed"])
 
     kpis = [str(len(d["upcoming"])), str(st["listed_n"]),
             (f'{st["win_rate"]:.0f}%' if st["win_rate"] is not None else "—"),
