@@ -66,6 +66,15 @@ PAGE_CSS = """
 .ucard .sub{color:var(--td);font-size:12px;margin:0 0 16px;line-height:1.6}
 .ucard .svgwrap{overflow-x:auto}
 .ucard svg{display:block;width:100%;height:auto;min-width:580px}
+.fxbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.seg2{display:inline-flex;background:#0a0e15;border:1px solid var(--bdr);border-radius:9px;overflow:hidden}
+.seg2 button{background:none;border:none;color:var(--tm);padding:7px 13px;font-size:12px;
+ cursor:pointer;font-family:inherit;transition:all .16s;white-space:nowrap}
+.seg2 button+button{border-left:1px solid var(--bdr)}
+.seg2 button:hover{color:var(--t)}
+.seg2 button.on{background:var(--g);color:#06080d;font-weight:700}
+.fxnote{color:var(--tm);font-size:12px;margin:0 0 10px;font-family:'Space Mono',monospace}
+@media(max-width:760px){.seg2{width:100%;overflow-x:auto}.fxbar .seg2:last-child{margin-left:0!important}}
 .lgd{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:11.5px;color:var(--tm)}
 .lgd span{display:inline-flex;align-items:center;gap:6px}
 .lgd i{width:11px;height:11px;border-radius:3px;display:inline-block}
@@ -109,6 +118,133 @@ INK = "#00dc82"
 
 
 HKIPO = os.path.join(ROOT, "data", "hkipo.json")
+
+
+
+# ── interactive factor explorer ───────────────────────────────────────────
+# The tables answer "what is on offer"; this answers "what has actually
+# predicted a first-day gain". It runs in the browser over the same JSON the
+# page is built from, so picking a different factor costs no round trip.
+FACTOR_JS = r"""
+(function(){
+const L=__L__, D=__D__;
+const $=s=>document.querySelector(s);
+const INK='#00dc82', BAD='#f45c74';
+const FACTORS=__F__;
+let fx=FACTORS[0].k, fy='day1';
+
+const val=(r,k)=>{const v=r[k];return (v===null||v===undefined||v==='')?null:v;};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const fmt=(v,d)=>v==null?'—':(+v).toFixed(d==null?1:d);
+
+function rows(){
+  const f=FACTORS.find(x=>x.k===fx);
+  return D.listed.filter(r=>val(r,fx)!==null && val(r,fy)!==null)
+    .map(r=>({x:f.cat?String(r[fx]):+r[fx], y:+r[fy], name:r.name, code:r.code}));
+}
+
+function pearson(a){
+  const n=a.length; if(n<3) return null;
+  const mx=a.reduce((s,p)=>s+p.x,0)/n, my=a.reduce((s,p)=>s+p.y,0)/n;
+  let sxy=0,sxx=0,syy=0;
+  a.forEach(p=>{const dx=p.x-mx,dy=p.y-my;sxy+=dx*dy;sxx+=dx*dx;syy+=dy*dy;});
+  return (sxx&&syy)?sxy/Math.sqrt(sxx*syy):null;
+}
+
+function buckets(a,f){
+  if(f.cat){
+    const m=new Map();
+    a.forEach(p=>{if(!m.has(p.x))m.set(p.x,[]);m.get(p.x).push(p.y);});
+    return [...m.entries()].filter(e=>e[1].length>=2)
+      .map(([lab,ys])=>({lab,ys})).sort((p,q)=>q.ys.length-p.ys.length).slice(0,8);
+  }
+  const xs=a.map(p=>p.x).sort((u,v)=>u-v);
+  const cuts=f.cuts||[xs[Math.floor(xs.length/3)],xs[Math.floor(xs.length*2/3)]];
+  const names=f.labels||['低','中','高'];
+  const out=names.map(n=>({lab:n,ys:[]}));
+  a.forEach(p=>{
+    let i=0; while(i<cuts.length && p.x>=cuts[i]) i++;
+    out[Math.min(i,out.length-1)].ys.push(p.y);
+  });
+  return out.filter(b=>b.ys.length);
+}
+
+function scatter(a,f){
+  const W=920,H=300,ml=58,mr=18,mt=16,mb=46,iw=W-ml-mr,ih=H-mt-mb;
+  if(a.length<2) return '<div style="padding:40px;text-align:center;color:#64748b">'+L.few+'</div>';
+  const logx=!!f.log && a.every(p=>p.x>0);
+  const xs=a.map(p=>p.x);
+  let lo=Math.min(...xs),hi=Math.max(...xs);
+  if(logx){lo=Math.max(lo*0.7,1e-6);hi=hi*1.4;}else{const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;}
+  const X=v=>ml+(logx?(Math.log10(Math.min(hi,Math.max(lo,v)))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))
+                      :(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo))*iw;
+  const ys=a.map(p=>p.y);
+  const ylo=Math.min(-15,Math.min(...ys)*1.12), yhi=Math.max(15,Math.max(...ys)*1.12);
+  const Y=v=>mt+ih-(Math.min(yhi,Math.max(ylo,v))-ylo)/(yhi-ylo)*ih;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(f.label)+'">';
+  const step=(yhi-ylo)<=160?20:50;
+  for(let v=Math.ceil(ylo/step)*step;v<=yhi;v+=step){
+    const y=Y(v);
+    s+='<line x1="'+ml+'" y1="'+y.toFixed(1)+'" x2="'+(ml+iw)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.05)"/>';
+    s+='<text x="'+(ml-9)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">'+(v>0?'+':'')+v+'%</text>';
+  }
+  const ticks=[];
+  if(logx){[1,2,5,10,25,50,100,250,500,1000,2500,5000,10000].forEach(v=>{if(v>=lo&&v<=hi)ticks.push(v);});}
+  else{for(let i=0;i<=4;i++)ticks.push(lo+(hi-lo)*i/4);}
+  ticks.forEach(v=>{const x=X(v);
+    s+='<line x1="'+x.toFixed(1)+'" y1="'+mt+'" x2="'+x.toFixed(1)+'" y2="'+(mt+ih)+'" stroke="rgba(255,255,255,.04)"/>';
+    s+='<text x="'+x.toFixed(1)+'" y="'+(mt+ih+16)+'" text-anchor="middle" fill="#64748b" font-size="9.5" font-family="monospace">'+
+       (Math.abs(v)>=1000?(v/1000).toFixed(v%1000?1:0)+'k':(+v).toFixed(v<10&&v%1?1:0))+'</text>';});
+  const y0=Y(0);
+  s+='<line x1="'+ml+'" y1="'+y0.toFixed(1)+'" x2="'+(ml+iw)+'" y2="'+y0.toFixed(1)+'" stroke="rgba(148,163,184,.5)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  s+='<text x="'+(ml+iw-4)+'" y="'+(y0-7).toFixed(1)+'" text-anchor="end" fill="#94a3b8" font-size="10">'+esc(L.breakeven)+'</text>';
+  a.forEach(p=>{const x=X(p.x),y=Y(p.y),up=p.y>=0;
+    s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="'+(up?'rgba(0,220,130,.45)':'rgba(244,92,116,.4)')+
+       '" stroke="'+(up?INK:BAD)+'" stroke-width="1.5"><title>'+esc(p.name)+' '+p.code+'  '+esc(f.label)+' '+
+       fmt(p.x,2)+'  '+fmt(p.y)+'%</title></circle>';});
+  s+='<line x1="'+ml+'" y1="'+(mt+ih)+'" x2="'+(ml+iw)+'" y2="'+(mt+ih)+'" stroke="rgba(255,255,255,.14)"/>';
+  s+='<text x="'+(ml+iw/2)+'" y="'+(H-8)+'" text-anchor="middle" fill="#94a3b8" font-size="11">'+
+     esc(f.label)+(logx?' ('+L.logaxis+')':'')+'</text></svg>';
+  return s;
+}
+
+function bucketTable(bs){
+  let h='<table class="ut" style="margin-top:4px"><thead><tr><th style="text-align:left">'+esc(L.bucket)+
+        '</th><th style="text-align:right">'+esc(L.count)+'</th><th style="text-align:right">'+esc(L.winrate)+
+        '</th><th style="text-align:right">'+esc(L.avg)+'</th><th style="text-align:right">'+esc(L.median)+'</th></tr></thead><tbody>';
+  bs.forEach(b=>{
+    const n=b.ys.length, up=b.ys.filter(v=>v>0).length;
+    const avg=b.ys.reduce((s,v)=>s+v,0)/n;
+    const sorted=b.ys.slice().sort((u,v)=>u-v);
+    const med=n%2?sorted[n>>1]:(sorted[n/2-1]+sorted[n/2])/2;
+    const wr=up/n*100;
+    h+='<tr><td class="nm">'+esc(b.lab)+'</td><td class="num">'+n+'</td>'+
+       '<td class="num" style="color:'+(wr>=50?INK:BAD)+'">'+wr.toFixed(0)+'%</td>'+
+       '<td class="num" style="color:'+(avg>=0?INK:BAD)+';font-weight:700">'+(avg>=0?'+':'')+avg.toFixed(1)+'%</td>'+
+       '<td class="num" style="color:'+(med>=0?INK:BAD)+'">'+(med>=0?'+':'')+med.toFixed(1)+'%</td></tr>';
+  });
+  return h+'</tbody></table>';
+}
+
+function render(){
+  const f=FACTORS.find(x=>x.k===fx), a=rows();
+  $('#fx-chart').innerHTML=scatter(a,f);
+  $('#fx-buckets').innerHTML=bucketTable(buckets(a,f));
+  const r=f.cat?null:pearson(a);
+  $('#fx-note').innerHTML = L.nsample.replace('{n}',a.length) +
+    (r!=null ? ' · '+L.corr.replace('{r}',r.toFixed(2))+
+      ' <span style="color:#64748b">'+(Math.abs(r)<0.3?L.weak:Math.abs(r)<0.6?L.moderate:L.strong)+'</span>' : '');
+  document.querySelectorAll('#fx-pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===fx));
+  document.querySelectorAll('#fx-out button').forEach(b=>b.classList.toggle('on',b.dataset.y===fy));
+}
+
+$('#fx-pick').innerHTML=FACTORS.map(f=>'<button data-k="'+f.k+'">'+esc(f.label)+'</button>').join('');
+$('#fx-out').innerHTML=[['day1',L.day1],['cum',L.cum]].map(([k,v])=>'<button data-y="'+k+'">'+esc(v)+'</button>').join('');
+$('#fx-pick').onclick=e=>{const b=e.target.closest('button');if(b){fx=b.dataset.k;render();}};
+$('#fx-out').onclick=e=>{const b=e.target.closest('button');if(b){fy=b.dataset.y;render();}};
+render();
+})();
+"""
 
 
 def chart_oversub(d, lang):
@@ -192,9 +328,9 @@ def chart_oversub(d, lang):
 
 def table_upcoming(d, lang):
     zh = lang == "zh"
-    hdr = (["代號", "公司", "行業", "招股價", "每手", "入場費(HK$)", "截止日", "暗盤", "上市日"] if zh
-           else ["Code", "Company", "Sector", "Price", "Lot", "Entry (HK$)",
-                 "Closes", "Grey mkt", "Lists"])
+    hdr = (["代號", "公司", "行業", "招股價", "每手", "一手股價", "入場費", "上市市值", "截止日", "暗盤", "上市日"] if zh
+           else ["Code", "Company", "Sector", "Range", "Lot", "1 lot", "Entry fee",
+                 "Mkt cap", "Closes", "Grey", "Lists"])
     h = ['<div class="tw"><table class="ut"><thead><tr>']
     for i, x in enumerate(hdr):
         h.append(f'<th style="text-align:{"left" if i < 3 else "right"}">{x}</th>')
@@ -203,13 +339,18 @@ def table_upcoming(d, lang):
         h.append(f'<tr><td colspan="{len(hdr)}" style="text-align:center;color:var(--td);'
                  f'padding:26px">{"当前没有正在招股的新股" if zh else "Nothing in subscription right now"}</td></tr>')
     for r in d["upcoming"]:
+        lot_cost = ("—" if not r.get("lot_cost_lo") else
+                    (fmt(r["lot_cost_lo"]) if r["lot_cost_lo"] == r["lot_cost_hi"]
+                     else f'{fmt(r["lot_cost_lo"])}–{fmt(r["lot_cost_hi"])}'))
         h.append(f'<tr><td class="nm" style="color:var(--g)">{esc(r["code"])}</td>'
                  f'<td>{esc(r["name"])}</td>'
                  f'<td style="color:var(--tm)">{esc(r.get("industry") or "—")}</td>'
                  f'<td class="num">{esc(r.get("price") or "—")}</td>'
                  f'<td class="num">{fmt(r["lot"]) if r.get("lot") else "—"}</td>'
+                 f'<td class="num">{lot_cost}</td>'
                  f'<td class="num" style="font-weight:700">'
                  f'{fmt(r["entry_fee"]) if r.get("entry_fee") else "—"}</td>'
+                 f'<td class="num" style="color:var(--tm)">{esc(r.get("mcap") or "—")}</td>'
                  f'<td class="num">{esc(r.get("close_date") or "—")}</td>'
                  f'<td class="num" style="color:var(--tm)">{esc(r.get("grey_date") or "—")}</td>'
                  f'<td class="num">{esc(r.get("list_date") or "—")}</td></tr>')
@@ -219,9 +360,10 @@ def table_upcoming(d, lang):
 
 def table_listed(d, lang):
     zh = lang == "zh"
-    hdr = (["代號", "公司", "上市日", "招股價", "超購", "中籤率", "穩中一手", "首日", "累積"] if zh
-           else ["Code", "Company", "Listed", "Offer", "Sub x", "Allocation",
-                 "1 lot odds", "Day 1", "Since"])
+    hdr = (["代號", "公司", "上市日", "招股價", "上市市值", "一手股價", "超購", "中籤率",
+            "穩中一手", "首日", "累積"] if zh
+           else ["Code", "Company", "Listed", "Offer", "Mkt cap", "1 lot", "Sub x",
+                 "Allocation", "1 lot odds", "Day 1", "Since"])
     h = ['<div class="tw"><table class="ut"><thead><tr>']
     for i, x in enumerate(hdr):
         h.append(f'<th style="text-align:{"left" if i < 3 else "right"}">{x}</th>')
@@ -231,11 +373,13 @@ def table_listed(d, lang):
             if v is None:
                 return '<td class="num">—</td>'
             col = "#5ff0b4" if v > 0 else ("#f45c74" if v < 0 else "var(--t)")
-            return f'<td class="num" style="color:{col}">{v:+.1f}%</td>'
+            return f'<td class="num" style="color:{col};font-weight:600">{v:+.1f}%</td>'
         h.append(f'<tr><td class="nm" style="color:var(--g)">{esc(r["code"])}</td>'
                  f'<td>{esc(r["name"])}</td>'
                  f'<td class="num" style="color:var(--tm)">{esc(r.get("list_date") or "—")}</td>'
                  f'<td class="num">{esc(r.get("offer_price") or "—")}</td>'
+                 f'<td class="num" style="color:var(--tm)">{esc(r.get("mcap") or "—")}</td>'
+                 f'<td class="num">{fmt(r["lot_cost"]) if r.get("lot_cost") else "—"}</td>'
                  f'<td class="num" style="font-weight:700">'
                  f'{fmt(r["oversub"], 1) + "x" if r.get("oversub") else "—"}</td>'
                  f'<td class="num">{str(r["hit_rate"]) + "%" if r.get("hit_rate") is not None else "—"}</td>'
@@ -243,6 +387,36 @@ def table_listed(d, lang):
                  + pc(r.get("day1")) + pc(r.get("cum")) + '</tr>')
     h.append('</tbody></table></div>')
     return ''.join(h)
+
+
+def table_sponsors(d, lang):
+    zh = lang == "zh"
+    hdr = (["保薦人", "參與", "首日勝率", "平均首日", "平均累積", "最佳", "最差"] if zh
+           else ["Sponsor", "Deals", "Day-1 win rate", "Avg day 1", "Avg since",
+                 "Best", "Worst"])
+    h = ['<div class="tw"><table class="ut"><thead><tr>']
+    for i, x in enumerate(hdr):
+        h.append(f'<th style="text-align:{"left" if i == 0 or i >= 5 else "right"}">{x}</th>')
+    h.append('</tr></thead><tbody>')
+    for r in d.get("sponsors", []):
+        def pc(v):
+            if v is None:
+                return '<td class="num">—</td>'
+            col = "#5ff0b4" if v > 0 else "#f45c74"
+            return f'<td class="num" style="color:{col};font-weight:600">{v:+.1f}%</td>'
+        wr = r.get("win_rate")
+        wrc = "#5ff0b4" if (wr or 0) >= 50 else "#f45c74"
+        h.append(f'<tr><td class="nm">{esc(r["name"])}</td>'
+                 f'<td class="num">{r["deals"]}</td>'
+                 f'<td class="num" style="color:{wrc}">{wr:.0f}%</td>'
+                 + pc(r.get("avg_day1")) + pc(r.get("avg_cum")) +
+                 f'<td style="color:var(--tm);font-size:11.5px">{esc(r.get("best") or "—")}'
+                 f'{f" {r['best_day1']:+.0f}%" if r.get("best_day1") is not None else ""}</td>'
+                 f'<td style="color:var(--tm);font-size:11.5px">{esc(r.get("worst") or "—")}'
+                 f'{f" {r['worst_day1']:+.0f}%" if r.get("worst_day1") is not None else ""}</td></tr>')
+    h.append('</tbody></table></div>')
+    return ''.join(h)
+
 
 def chart_months(d, lang):
     """Twenty-four months: the year behind, then the year ahead.
@@ -471,7 +645,25 @@ T = {
         hk_c_scat="Does a hot book pay off?",
         hk_c_scats="Subscription multiple against the first-day move, one dot per listing. "
                    "Above the dashed line the IPO opened up.",
-        hk_c_hist="Recent listings", hk_c_hists="Most recent first",
+        hk_c_hist="Listings of the last three months",
+        hk_c_hists="Most recent first. 1 lot is the share cost at the top of the range; "
+                   "the entry fee adds brokerage and levies on top.",
+        hk_c_fx="Which factor actually predicted a gain?",
+        hk_c_fxs="Pick a factor and an outcome. Every dot is one listing of the last "
+                 "three months; the table under it buckets the same data.",
+        hk_c_sp="Sponsor track record",
+        hk_c_sps="Every deal the bank has sponsored, not only the last three months. "
+                 "Per-IPO underwriter lists are not published in any free feed, so this "
+                 "aggregate stands in for the sponsor factor.",
+        fx=dict(few="Not enough listings with this factor to plot.",
+                breakeven="break-even", logaxis="log scale",
+                bucket="Bucket", count="n", winrate="Win rate", avg="Average",
+                median="Median", day1="Day 1", cum="Since listing",
+                nsample="{n} listings", corr="correlation {r}",
+                weak="(weak)", moderate="(moderate)", strong="(strong)"),
+        f_over="Subscription multiple", f_hit="Allocation rate", f_lot="1-lot cost",
+        f_mcap="Market cap", f_lotsz="Shares per lot", f_price="Offer price",
+        low="Low", mid="Mid", high="High",
         hk_kpi=["Open now", "Recent listings", "Up on day one", "Average day one"],
         hk_find="Of the last {n} listings with a published book, the {hot} that drew "
                 "<b>100x or more</b> averaged <b>{hotd:+.0f}%</b> on day one; the {cold} "
@@ -523,7 +715,22 @@ T = {
         hk_c_opens="入场费按招股价上限一手计算",
         hk_c_scat="超购高就一定赚吗",
         hk_c_scats="超购倍数与首日涨跌的对照，一个点是一只新股。虚线以上为首日高开。",
-        hk_c_hist="近期上市回顾", hk_c_hists="按上市日期倒序",
+        hk_c_hist="最近三个月上市",
+        hk_c_hists="按上市日期倒序。一手股价是按招股价上限算的纯股票成本，入场费在此之上还要加佣金与征费。",
+        hk_c_fx="哪个因子真的预测了上涨",
+        hk_c_fxs="选一个因子和一个结果口径。每个点是最近三个月上市的一只新股，下面的表把同一批数据分组统计。",
+        hk_c_sp="保荐人战绩",
+        hk_c_sps="统计的是该保荐人经手的全部项目，不限于最近三个月。每只新股的承销团名单没有免费可解析的来源，"
+                 "所以用这个汇总口径代表「承销券商」这个因子。",
+        fx=dict(few="这个因子可用的样本太少，画不出来。",
+                breakeven="首日打平", logaxis="对数轴",
+                bucket="分组", count="样本", winrate="上涨比例", avg="平均",
+                median="中位", day1="首日", cum="上市至今",
+                nsample="{n} 只样本", corr="相关系数 {r}",
+                weak="（弱）", moderate="（中等）", strong="（强）"),
+        f_over="超购倍数", f_hit="中签率", f_lot="一手股价",
+        f_mcap="上市市值", f_lotsz="每手股数", f_price="招股价",
+        low="低", mid="中", high="高",
         hk_kpi=["正在招股", "近期上市", "首日上涨", "平均首日"],
         hk_find="最近 {n} 只有公开超购数据的新股里，超购 <b>100 倍以上</b>的 {hot} 只平均首日 "
                 "<b>{hotd:+.0f}%</b>；不足 100 倍的 {cold} 只平均只有 <b>{coldd:+.0f}%</b>。"
@@ -694,6 +901,15 @@ def gen_hkipo(lang):
     if sc:
         blocks.append((L["hk_c_scat"], L["hk_c_scats"], '<div class="svgwrap">' + sc + '</div>'))
     blocks.append((L["hk_c_hist"], L["hk_c_hists"], table_listed(d, lang)))
+    tool = (f'<div class="fxbar"><span class="fxlab">{esc(L["f_over"][:0] or "")}</span>'
+            f'<div class="seg2" id="fx-pick"></div>'
+            f'<div class="seg2" id="fx-out" style="margin-left:auto"></div></div>'
+            f'<p class="fxnote" id="fx-note"></p>'
+            f'<div class="svgwrap" id="fx-chart"></div>'
+            f'<div class="tw" id="fx-buckets"></div>')
+    blocks.append((L["hk_c_fx"], L["hk_c_fxs"], tool))
+    if d.get("sponsors"):
+        blocks.append((L["hk_c_sp"], L["hk_c_sps"], table_sponsors(d, lang)))
     for title, sub, body in blocks:
         h += (f'<section class="ucard"><h2>{esc(title)}</h2>'
               f'<p class="sub">{esc(sub)}</p>{body}</section>')
@@ -702,6 +918,29 @@ def gen_hkipo(lang):
     h += (f'<p class="unote">{"数据截至" if zh else "Data as of"} {d["asof"]}</p>')
     h += '</div>'
     h += g.footer(lang)
+
+    factors = [
+        dict(k="oversub", label=L["f_over"], log=True,
+             cuts=[10, 100], labels=[f'<10x', '10-100x', '>100x']),
+        dict(k="hit_rate", label=L["f_hit"],
+             cuts=[10, 50], labels=['<10%', '10-50%', '>50%']),
+        dict(k="lot_cost", label=L["f_lot"],
+             cuts=[3000, 6000], labels=['<3k', '3-6k', '>6k']),
+        dict(k="mcap_hi", label=L["f_mcap"], log=True,
+             cuts=[50, 200], labels=[f'<50{"亿" if lang == "zh" else "e8"}',
+                                     '50-200', '>200']),
+        dict(k="lot", label=L["f_lotsz"],
+             cuts=[100, 500], labels=['<100', '100-500', '>500']),
+        # the listed table carries no sector column, so the sixth factor is
+        # the offer price itself, which it does carry
+        dict(k="offer_hi", label=L["f_price"],
+             cuts=[10, 50], labels=['<10', '10-50', '>50']),
+    ]
+    tooljs = (FACTOR_JS.replace("__L__", json.dumps(L["fx"], ensure_ascii=False))
+                       .replace("__D__", json.dumps({"listed": d["listed"]},
+                                                    ensure_ascii=False))
+                       .replace("__F__", json.dumps(factors, ensure_ascii=False)))
+    h += f'<script>{tooljs}</script>'
     h += ('<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "Dataset",
         "name": L["hk_i_title"].split(" | ")[0], "description": L["hk_i_desc"],
