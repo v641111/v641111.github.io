@@ -155,6 +155,47 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 @media(max-width:480px){.zf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}"""
 
 
+# Traffic measurement, on every page of the main site and the three
+# sub-domains (patch_section_nav.py keeps this block in sync on all of them).
+#   GA4 — the main report, but googletagmanager.com is blocked in mainland
+#         China, so mainland readers never reach it.
+#   Cloudflare Web Analytics — cookieless, reachable from the mainland, so it
+#         is the count to trust for the A-share and HK audience.
+# Both load only on *.zxcapitalgroup.com, so local previews send nothing
+# (append ?zxa=1 to force it while testing). Pages are grouped by market via
+# content_group, and a few events say which tools people actually use:
+#   nav_click     a link clicked, with where it sat (nav/footer/home/hub/content)
+#   lang_switch   the 中文 / EN toggle
+#   ui_interact   any button: tabs, filters, the IPO factor tool, calculators
+GA_ID = "G-PLLR9YHTZ0"
+CF_TOKEN = "04122e264ccb4267a6467b62e536078f"
+ANALYTICS = ("<!--zx-analytics--><script>(function(){var h=location.hostname,"
+"on=/(^|\\.)zxcapitalgroup\\.com$/.test(h),dbg=/[?&]zxa=1/.test(location.search);"
+"if(!on&&!dbg)return;"
+"var s=document.createElement('script');s.async=1;"
+"s.src='https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "';document.head.appendChild(s);"
+"var c=document.createElement('script');c.defer=1;"
+"c.src='https://static.cloudflareinsights.com/beacon.min.js';"
+"c.setAttribute('data-cf-beacon','{\"token\":\"" + CF_TOKEN + "\"}');document.head.appendChild(c);"
+"window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};"
+"var p=location.pathname.replace(/^\\/zh(?=\\/)/,''),g="
+"/^(lof|options)\\./.test(h)||/^\\/(a-share|cb)\\//.test(p)?'A股':"
+"/^usoption\\./.test(h)||/^\\/(us|valuation|us-stock|etf|stock)\\//.test(p)?'美股':"
+"/^\\/hk\\//.test(p)?'港股':/^\\/(crypto|defi)\\//.test(p)?'加密':"
+"/^\\/calculator\\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';"
+"gtag('js',new Date());gtag('config','" + GA_ID + "',{content_group:g,"
+"page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});"
+"function area(el){return el.closest('nav')?'nav':el.closest('footer')?'footer':"
+"el.closest('.snap,.mk,.mo,.trust')?'home':el.closest('.panel')?'hub':'content'}"
+"function txt(el){return (el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim().slice(0,60)}"
+"document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;"
+"var a=t.closest('a[href]');if(a){if(a.classList.contains('lbtn')){"
+"gtag('event','lang_switch',{to:txt(a)});return}"
+"gtag('event','nav_click',{link_text:txt(a),link_url:a.href,area:area(a),content_group:g});return}"
+"var b=t.closest('button');if(b)gtag('event','ui_interact',{control:txt(b)||b.getAttribute('aria-label')||'',"
+"area:area(b),content_group:g})},true)})();</script><!--/zx-analytics-->")
+
+
 def footer(lang='en'):
     """Grouped the same way as the nav, so the two never disagree."""
     p = '/zh' if lang == 'zh' else ''
@@ -195,7 +236,7 @@ def head(title, desc, path, lang='en'):
 <meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc[:160])}">
 {FONTS}
-<style>{CSS}</style><style id="zx-site">{SITE_CSS}</style></head><body>'''
+<style>{CSS}</style><style id="zx-site">{SITE_CSS}</style>{ANALYTICS}</head><body>'''
 
 # Set by scripts/refresh_market.py to the date the ETF / stock / crypto figures
 # were pulled. Those pages carried hardcoded numbers with no date on them for

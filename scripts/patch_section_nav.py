@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 Push the shared chrome onto every page: the A-shares / Hong Kong / US
-navigation, the footer (grouped the same way), and the site-wide
-<style id="zx-site"> block.
+navigation, the footer (grouped the same way), the site-wide
+<style id="zx-site"> block, and the analytics block (main site and the three
+sub-domains).
 
 Replaces whatever is inside .nlinks and #mm.mmenu with the groups defined by
 generate_site.SECTIONS, so the main site and the three sub-domains carry the
@@ -33,6 +34,14 @@ MMENU = re.compile(r'(<div id="mm" class="mmenu">)(.*?)(</div>)', re.S)
 TOGGLE = re.compile(r'<a\s[^>]*class="lbtn"[^>]*>([^<]*)</a>')
 FOOTER = re.compile(r'<footer[^>]*>.*?</footer>', re.S)
 SITE_STYLE = re.compile(r'<style id="zx-site">.*?</style>', re.S)
+ANALYTICS = re.compile(r'<!--zx-analytics-->.*?<!--/zx-analytics-->', re.S)
+
+
+def analytics(src):
+    """Insert or refresh the GA4 + Cloudflare block, just before </head>."""
+    if ANALYTICS.search(src):
+        return ANALYTICS.sub(lambda m: g.ANALYTICS, src, count=1)
+    return src.replace("</head>", g.ANALYTICS + "</head>", 1)
 
 
 def chrome(src, lang):
@@ -45,7 +54,7 @@ def chrome(src, lang):
         out = SITE_STYLE.sub(lambda m: block, out, count=1)
     else:
         out = out.replace("</head>", block + "</head>", 1)
-    return out
+    return analytics(out)
 
 # the sub-sites live on their own domains, so their links must be absolute
 SUBS = [("options-site", "https://options.zxcapitalgroup.com/"),
@@ -126,12 +135,13 @@ def patch_subs():
         flat = flat.replace(f'<a href="{own}"', f'<a href="{own}" class="ndcur"')
         out = NLINKS.sub(lambda m: m.group(1) + desk + m.group(3), src, count=1)
         out = MMENU.sub(lambda m: m.group(1) + flat + m.group(3), out, count=1)
+        out = analytics(out)
         if out == src:
             print(f"{folder}: unchanged")
             continue
         if not CHECK:
             open(path, "w", encoding="utf-8", newline="").write(out)
-        print(f"{folder}: nav replaced")
+        print(f"{folder}: nav and analytics updated")
 
 
 if __name__ == "__main__":
