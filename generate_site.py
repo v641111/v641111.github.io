@@ -201,7 +201,10 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 #   Cloudflare Web Analytics — cookieless, reachable from the mainland, so it
 #         is the count to trust for the A-share and HK audience.
 # Both load only on *.zxcapitalgroup.com, so local previews send nothing
-# (append ?zxa=1 to force it while testing). Pages are grouped by market via
+# (append ?zxa=1 to force it while testing). ?zxa=off stops both for this
+# browser (localStorage, plus a .zxcapitalgroup.com cookie so the sub-domains
+# follow) and ?zxa=on undoes it: that keeps the owner's own visits out.
+# Pages are grouped by market via
 # content_group, and a few events say which tools people actually use:
 #   nav_click     a link clicked, with where it sat (nav/footer/home/hub/content)
 #   lang_switch   the 中文 / EN toggle
@@ -210,7 +213,18 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 GA_ID = "G-PLLR9YHTZ0"
 CF_TOKEN = "04122e264ccb4267a6467b62e536078f"
 ANALYTICS = ("<!--zx-analytics--><script>(function(){var h=location.hostname,"
-"on=/(^|\\.)zxcapitalgroup\\.com$/.test(h),dbg=/[?&]zxa=1/.test(location.search);"
+"on=/(^|\\.)zxcapitalgroup\\.com$/.test(h),q=location.search,dbg=/[?&]zxa=1/.test(q),k='zx_noga',off=0;"
+"function note(t){var f=function(){var d=document.createElement('div');d.textContent=t;"
+"d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0e131b;"
+"color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px 16px;font:13px/1.5 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';"
+"document.body.appendChild(d);setTimeout(function(){d.remove()},6000)};document.body?f():document.addEventListener('DOMContentLoaded',f)}"
+"try{var dm=on?';domain=.zxcapitalgroup.com':'';"
+"if(/[?&]zxa=off/.test(q)){localStorage.setItem(k,'1');document.cookie=k+'=1'+dm+';path=/;max-age=34560000;SameSite=Lax';"
+"note('已关闭本浏览器的统计 · Analytics off for this browser')}"
+"if(/[?&]zxa=on/.test(q)){localStorage.removeItem(k);document.cookie=k+'='+dm+';path=/;max-age=0';"
+"note('已恢复本浏览器的统计 · Analytics back on for this browser')}"
+"off=localStorage.getItem(k)||/(^|; )zx_noga=1/.test(document.cookie)}catch(e){}"
+"if(off&&!dbg)return;"
 "if(!on&&!dbg)return;"
 "var s=document.createElement('script');s.async=1;"
 "s.src='https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "';document.head.appendChild(s);"
