@@ -45,7 +45,9 @@ sys.argv = _argv
 GECKO_IDS = {"MKR": "maker"}
 
 # The site uses the exchange spelling in its URLs; Yahoo wants a dash.
-YAHOO_ALIAS = {"BRK.B": "BRK-B", "BRK.A": "BRK-A", "BF.B": "BF-B"}
+YAHOO_ALIAS = {"BRK.B": "BRK-B", "BRK.A": "BRK-A", "BF.B": "BF-B",
+               # SPDR renamed SPLG to SPYM in Oct 2025; the page keeps its old URL
+               "SPLG": "SPYM"}
 
 
 # ---------------------------------------------------------------- formatting
@@ -151,6 +153,38 @@ def quarterly_revenue(tk):
         return None
 
 
+SECTOR_LABEL = {"technology": "Technology", "financial_services": "Financials",
+                "healthcare": "Healthcare", "consumer_cyclical": "Consumer Disc.",
+                "communication_services": "Communication", "industrials": "Industrials",
+                "consumer_defensive": "Consumer Stap.", "energy": "Energy",
+                "utilities": "Utilities", "realestate": "Real Estate",
+                "basic_materials": "Materials"}
+
+
+def fund_mix(tk):
+    """Top-10 holdings and sector weights from the fund's latest filing.
+
+    Bond and commodity funds have no equity holdings / sectors; those come back
+    empty and the page keeps what it had."""
+    out = {}
+    try:
+        fd = tk.funds_data
+        th = fd.top_holdings
+        if th is not None and len(th):
+            top = [(str(sym), round(float(w) * 100, 1))
+                   for sym, w in th["Holding Percent"].head(10).items() if w and w > 0]
+            if len(top) >= 5:
+                out["top"] = top
+        sw = fd.sector_weightings or {}
+        sec = sorted(((SECTOR_LABEL.get(k, k), round(float(v) * 100, 1))
+                      for k, v in sw.items() if v and v > 0.005), key=lambda x: -x[1])[:8]
+        if len(sec) >= 3:
+            out["sec"] = sec
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
 def fetch_yahoo(ticker, kind):
     import yfinance as yf
     symbol = YAHOO_ALIAS.get(ticker, ticker)
@@ -173,6 +207,7 @@ def fetch_yahoo(ticker, kind):
                     "yld": ok(info.get("trailingAnnualDividendYield")),
                     "beta": ok(info.get("beta3Year")) or ok(info.get("beta")),
                 })
+                row.update(fund_mix(tk))
             else:
                 row.update({
                     "ch": ok(info.get("regularMarketChangePercent")),
@@ -271,9 +306,9 @@ def fetch_crypto(symbols):
 def overlay():
     """Write the fetched numbers over the literals in generate_site.py.
 
-    Only fields that actually move are replaced. Descriptions, issuer,
-    inception, CEO, headquarters and holdings mix stay as written — they are
-    profile copy, not quotes, and nothing in market.json covers them.
+    Only fields that actually move are replaced, plus ETF top holdings and
+    sector mix from the latest filing. Descriptions, issuer, inception, CEO and
+    headquarters stay as written — they are profile copy, not quotes.
     """
     d = json.load(open(DATA, encoding="utf-8"))
     etf = {r["t"]: r for r in d["etfs"] if "err" not in r}
@@ -304,6 +339,11 @@ def overlay():
         if r.get("ret"):
             # replace wholesale: a window we could not compute becomes N/A
             e_["ret"] = {k: v for k, v in r["ret"].items() if v}
+        # holdings were hand-written once and never moved; take the filing's
+        if r.get("top"):
+            e_["top"] = [tuple(x) for x in r["top"]]
+        if r.get("sec"):
+            e_["sec"] = [tuple(x) for x in r["sec"]]
         n += 1
 
     m = 0

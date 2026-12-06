@@ -45,6 +45,13 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/refresh_market.py
 
+      # The /us-stock/ screens read this one file instead of calling a paid API
+      # from the browser (which needed the key inside the page).
+      - name: Prefetch US stock screener data
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/update_usstock.py || echo "::warning::us-stock data not refreshed"
+
       # Expiry dates are known months ahead, but the size is a market value,
       # so it moves with prices and is worth rebuilding on the same cadence.
       - name: Refresh A-share unlocks and HK IPOs
@@ -79,7 +86,7 @@ jobs:
           # one path at a time: a single missing path (hkipo_facts.json does
           # not exist until the first prospectus is read) fails a whole
           # `git add` and nothing gets committed
-          for f in data/market.json data/unlock.json data/hkipo.json data/hkipo_facts.json                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml; do
+          for f in data/market.json us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then

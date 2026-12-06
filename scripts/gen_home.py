@@ -91,7 +91,7 @@ TOOLS = {
     "/us-stock/": dict(
         en=("Technical Screener", "Seven classic technical screens over 50 US stocks."),
         zh=("技术面筛选", "50 只美股上的七套经典技术面选股。"),
-        src=None),
+        src="/us-stock/data.json", ts="fetched_utc", stale=80),
     "/etf/": dict(
         en=("ETFs", "81 ETFs: expense, yield, size and returns from one month to ten years."),
         zh=("ETF", "81 只 ETF 的费率、股息、规模，以及 1 个月到 10 年的回报。"),
@@ -437,6 +437,17 @@ body{overflow-x:clip}
 .trust>div:first-child{border-left:none}
 .trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
 .trust p{font-size:12.5px;color:#64748b;line-height:1.7}
+.bookband{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;margin-bottom:28px;padding:26px 30px;border:1px solid #1c2433;border-radius:16px;color:inherit;background:radial-gradient(120% 140% at 0% 0%,rgba(0,220,130,.07),transparent 55%),#0b0f16;transition:border-color .2s}
+.bookband:hover{border-color:#00dc82}
+.bookband.hub{margin-top:22px}
+.bookband img{width:120px;height:192px;object-fit:cover;border-radius:5px;box-shadow:0 14px 30px -8px rgba(0,0,0,.7)}
+.bk-e{font-size:11.5px;letter-spacing:.08em;color:#00dc82;font-weight:700}
+.bookband h3{font-size:22px;color:#f1f5f9;margin:6px 0 2px}
+.bk-s{font-size:13px;color:#94a3b8}
+.bookband p{font-size:13.5px;color:#94a3b8;line-height:1.8;margin:12px 0 16px;max-width:640px}
+.bk-f{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bk-c{background:#00dc82;color:#04120b;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:9px}
+.bk-m{font-size:12px;color:#64748b}
 .fine{font-size:11.5px;color:#4b5567;line-height:1.7;margin-bottom:60px}
 .fine a{color:#64748b;text-decoration:underline;text-underline-offset:2px}
 .hub-h{padding:44px 0 26px}
@@ -466,6 +477,7 @@ body{overflow-x:clip}
  .hx{padding:0 16px}
  .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
  .more{grid-template-columns:1fr}
+ .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
  .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
  .tl .d{display:none}
  .src td:first-child{white-space:normal}
@@ -630,6 +642,7 @@ def gen_home(lang, today):
                                      "amber instead of carrying old numbers under today's date."),
               ("Primary sources", "Lockups come from Eastmoney's data centre, measured against "
                                   "exchange float; prospectus fields are read from HKEX filings.")])
+    h += book_band(zh)
     h += '<div class="trust">' + ''.join(
         f'<div><h4>{a}</h4><p>{b}</p></div>' for a, b in trust) + '</div>'
     h += (f'<p class="fine">{"本站所有内容仅供研究与学习参考，不构成任何投资建议或买卖证券的要约。投资有风险，过往表现不代表未来。" if zh else "Everything here is for research and education only. It is not investment advice or an offer to buy or sell securities. Investing involves risk; past performance does not predict future results."}'
@@ -640,6 +653,28 @@ def gen_home(lang, today):
                         "description": desc, "inLanguage": "zh-CN" if zh else "en"})
     g.page(f"{'zh/' if zh else ''}index.html", h)
     return path
+
+
+# ---------------------------------------------------------------- book
+def book_band(zh, area="home"):
+    bk = g.BOOK["zh" if zh else "en"]
+    if zh:
+        eyebrow, title, sub = "作者著作", f"《{bk['title']}》", bk["sub"]
+        body = ("从科网泡沫、2008 年金融危机、量化宽松、新冠熔断到 AI 浪潮，十一篇、三十七章，"
+                "把美国股市整整三十年按时间顺序重新走一遍。不荐股，只帮你建立看市场周期的历史坐标。")
+        meta, cta = "Kindle 电子书 · 约 19.5 万字 · 2026 年第二版", "在 Amazon 查看"
+    else:
+        eyebrow, title, sub = "From the author", bk["title"], bk["sub"]
+        body = ("The dot-com bubble, 2008, QE, the Covid crash and the AI boom: three decades of "
+                "the US stock market, retold in thirty-seven chapters. No stock tips, just the "
+                "historical frame for reading market cycles.")
+        meta, cta = "Kindle edition · Second edition, 2026", "View on Amazon"
+    tag = "meigu30" if zh else "30years"
+    return (f'<a class="bookband {area}" data-book="{tag}" href="{bk["url"]}" target="_blank" rel="noopener">'
+            f'<img src="/assets/{bk["cover"].rsplit("/", 1)[1]}" alt="{esc(title)}" width="120" height="192" loading="lazy">'
+            f'<div><div class="bk-e">{eyebrow}</div><h3>{esc(title)}</h3><div class="bk-s">{esc(sub)}</div>'
+            f'<p>{esc(body)}</p><div class="bk-f"><span class="bk-c">{cta} →</span>'
+            f'<span class="bk-m">{meta}</span></div></div></a>')
 
 
 # ---------------------------------------------------------------- hubs
@@ -689,7 +724,10 @@ def gen_hub(lang, key, today):
     h += '</div>'
     h += '<div class="panel"><div class="tools" style="margin:0;background:none">'
     h += ''.join(tool_row(x, p, zh) for x in MARKETS[key][2])
-    h += '</div></div></div></div>'
+    h += '</div></div></div>'
+    if key == "us":
+        h += book_band(zh, "hub")
+    h += '</div>'
     h = close(h, lang, {"@context": "https://schema.org", "@type": "CollectionPage",
                         "name": name, "description": lede,
                         "url": "https://zxcapitalgroup.com" + path})
@@ -711,8 +749,7 @@ SOURCES = [
                   "AAStocks 新股页面；港交所披露易招股章程（由大模型读取）"), ("Daily", "每日")),
     ("/valuation/", ("Yahoo Finance", "Yahoo Finance"), ("Hourly in session", "盘中每小时")),
     (USO, ("Yahoo Finance option chains", "Yahoo Finance 期权链"), ("Each trading day", "每个交易日")),
-    ("/us-stock/", ("Financial Modeling Prep, fetched in your browser",
-                    "Financial Modeling Prep，在浏览器里实时取数"), ("Live", "实时")),
+    ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/crypto/", ("CoinGecko", "CoinGecko"), ("Daily", "每日")),

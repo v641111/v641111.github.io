@@ -146,6 +146,13 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 .zf-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 3fr;gap:44px}
 .zf-brand .logo{font-size:15px}
 .zf-brand p{color:#64748b;font-size:12.5px;line-height:1.75;margin-top:14px;max-width:270px}
+.zf-book{display:flex;gap:12px;align-items:center;margin-top:18px;padding:10px 12px;max-width:270px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-book:hover{border-color:#00dc82}
+.zf-book img{width:38px;height:61px;border-radius:3px;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.5);flex:none}
+.zf-book span{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.zf-book small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
+.zf-book b{font-size:13px;color:#e2e8f0}
+.zf-book em{font-style:normal;font-size:11px;color:#00dc82}
 .zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
 .zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
 .zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
@@ -166,6 +173,7 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 # content_group, and a few events say which tools people actually use:
 #   nav_click     a link clicked, with where it sat (nav/footer/home/hub/content)
 #   lang_switch   the 中文 / EN toggle
+#   book_click    the author's book (footer card, home band, US hub)
 #   ui_interact   any button: tabs, filters, the IPO factor tool, calculators
 GA_ID = "G-PLLR9YHTZ0"
 CF_TOKEN = "04122e264ccb4267a6467b62e536078f"
@@ -186,14 +194,29 @@ ANALYTICS = ("<!--zx-analytics--><script>(function(){var h=location.hostname,"
 "gtag('js',new Date());gtag('config','" + GA_ID + "',{content_group:g,"
 "page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});"
 "function area(el){return el.closest('nav')?'nav':el.closest('footer')?'footer':"
-"el.closest('.snap,.mk,.mo,.trust')?'home':el.closest('.panel')?'hub':'content'}"
+"el.closest('.snap,.mk,.mo,.trust,.bookband')?'home':el.closest('.panel')?'hub':'content'}"
 "function txt(el){return (el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim().slice(0,60)}"
 "document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;"
-"var a=t.closest('a[href]');if(a){if(a.classList.contains('lbtn')){"
+"var a=t.closest('a[href]');if(a){if(a.hasAttribute('data-book')){"
+"gtag('event','book_click',{book:a.getAttribute('data-book'),area:area(a),content_group:g});return}"
+"if(a.classList.contains('lbtn')){"
 "gtag('event','lang_switch',{to:txt(a)});return}"
 "gtag('event','nav_click',{link_text:txt(a),link_url:a.href,area:area(a),content_group:g});return}"
 "var b=t.closest('button');if(b)gtag('event','ui_interact',{control:txt(b)||b.getAttribute('aria-label')||'',"
 "area:area(b),content_group:g})},true)})();</script><!--/zx-analytics-->")
+
+
+# The author's book, promoted in the footer of every page (and on the home
+# page and US hub via gen_home.py). zh pages link the Chinese Kindle edition,
+# en pages the English one. Absolute URLs so the subsites' footers work too.
+BOOK = {
+    "zh": dict(url="https://www.amazon.com/dp/B0GS917GT1",
+               cover="https://zxcapitalgroup.com/assets/book-meigu30.jpg",
+               title="美股30年", sub="1996—2026美国股市行情复盘"),
+    "en": dict(url="https://www.amazon.com/dp/B0GSJ5MQN1",
+               cover="https://zxcapitalgroup.com/assets/book-30years.jpg",
+               title="30 Years of US Stocks", sub="The US market, 1996–2026"),
+}
 
 
 def footer(lang='en'):
@@ -216,7 +239,12 @@ def footer(lang='en'):
             'For research only. Not investment advice.')
     return (f'<footer class="zf"><div class="zf-in"><div class="zf-brand">'
             f'<a href="{p}/" class="logo"><span class="logo-i" style="width:30px;height:30px;'
-            f'font-size:11px">ZX</span>ZX Capital</a><p>{blurb}</p></div>'
+            f'font-size:11px">ZX</span>ZX Capital</a><p>{blurb}</p>'
+            f'<a class="zf-book" data-book="{"meigu30" if zh else "30years"}" href="{BOOK["zh" if zh else "en"]["url"]}" '
+            f'target="_blank" rel="noopener"><img src="{BOOK["zh" if zh else "en"]["cover"]}" alt="" width="38" height="61" loading="lazy">'
+            f'<span><small>{"作者著作" if zh else "By the author"}</small>'
+            f'<b>{"《" + BOOK["zh"]["title"] + "》" if zh else BOOK["en"]["title"]}</b>'
+            f'<em>{"Kindle 电子书 · 在 Amazon 查看 →" if zh else "Kindle edition on Amazon →"}</em></span></a></div>'
             f'<div class="zf-cols">{"".join(cols)}</div></div>'
             f'<div class="zf-bot"><span>© 2026 ZX Capital</span><span>{note}</span></div></footer>')
 
@@ -307,10 +335,14 @@ def metric(label, value, cls=''):
 # ============================================================
 # DATA
 # ============================================================
+SECTOR_ZH = {"Technology": "科技", "Financials": "金融", "Healthcare": "医疗", "Consumer Disc.": "可选消费",
+             "Communication": "通信", "Industrials": "工业", "Consumer Stap.": "必需消费", "Energy": "能源",
+             "Utilities": "公用事业", "Real Estate": "房地产", "Materials": "原材料"}
+
 ETFS = [
     {"t":"SPY","n":"SPDR S&P 500 ETF Trust","n_zh":"SPDR标普500ETF","exp":"0.09%","yld":"1.22%","ytd":"+12.4%","aum":"$562B","pe":"22.8","beta":"1.0","hold":503,"cat":"Large Blend","iss":"State Street","inc":"1993-01-22","price":"$528.32",
-     "desc":"SPY tracks the S&P 500 index, providing broad exposure to large-cap U.S. equities. It is the world's largest and most liquid ETF with over $560 billion in assets under management.",
-     "desc_zh":"SPY追踪标普500指数，提供对美国大盘股的广泛敞口。它是全球最大、流动性最强的ETF，管理资产超过5600亿美元。",
+     "desc":"SPY tracks the S&P 500 index, providing broad exposure to large-cap U.S. equities. It is the world's largest and most liquid ETF.",
+     "desc_zh":"SPY追踪标普500指数，提供对美国大盘股的广泛敞口。它是全球最大、流动性最强的ETF。",
      "top":[("AAPL",7.1),("MSFT",6.8),("NVDA",6.2),("AMZN",3.8),("GOOGL",2.1),("META",2.0),("BRK.B",1.8),("TSLA",1.6),("UNH",1.4),("JPM",1.3)],
      "sec":[("Technology",31.2),("Financials",13.4),("Healthcare",12.8),("Consumer Disc.",10.6),("Communication",9.1),("Industrials",8.7),("Consumer Stap.",5.9),("Energy",3.6)],
      "ret":{"1m":"+2.1%","3m":"+5.8%","6m":"+9.2%","1y":"+12.4%","3y":"+10.2%","5y":"+14.8%","10y":"+12.6%"}},
@@ -565,8 +597,8 @@ print(f"ETF data: {len(ETFS)} ETFs")
 # ============================================================
 STOCKS = [
     {"t":"AAPL","n":"Apple Inc.","n_zh":"苹果公司","p":"$228.52","ch":"+1.34%","sec":"Technology","ind":"Consumer Electronics","emp":"164K","founded":"1976","hq":"Cupertino, CA","ceo":"Tim Cook","mcap":"$3.48T","pe":"33.2","ps":"8.9","pb":"52.4","rev":"$391B","rg":"+6.1%","eps":"$6.88","dy":"1.0%","beta":"1.21",
-     "desc":"Apple designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories worldwide. The iPhone, Mac, iPad, Apple Watch, and services ecosystem generate over $390B in annual revenue.",
-     "desc_zh":"苹果公司设计、制造和销售智能手机、个人电脑、平板电脑、可穿戴设备。iPhone、Mac、iPad、Apple Watch及服务生态系统年收入超过3900亿美元。",
+     "desc":"Apple designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories worldwide. The iPhone, Mac, iPad, Apple Watch, and a fast-growing services business.",
+     "desc_zh":"苹果公司设计、制造和销售智能手机、个人电脑、平板电脑、可穿戴设备。iPhone、Mac、iPad、Apple Watch以及快速增长的服务业务。",
      "qr":[("Q1'26","$124.3B",120),("Q4'25","$94.9B",92),("Q3'25","$85.8B",83),("Q2'25","$90.8B",88)]},
     {"t":"NVDA","n":"NVIDIA Corporation","n_zh":"英伟达","p":"$878.40","ch":"+2.86%","sec":"Technology","ind":"Semiconductors","emp":"32K","founded":"1993","hq":"Santa Clara, CA","ceo":"Jensen Huang","mcap":"$2.16T","pe":"62.4","ps":"36.2","pb":"48.6","rev":"$60.9B","rg":"+122%","eps":"$14.08","dy":"0.02%","beta":"1.68",
      "desc":"NVIDIA designs GPUs and accelerated computing platforms that power AI, gaming, data centers, and autonomous vehicles. The undisputed leader in AI training hardware.",
@@ -735,7 +767,7 @@ def gen_etf_detail(etf, lang='en'):
     n = etf['n_zh'] if lang=='zh' else etf['n']
     prefix = '/zh' if lang=='zh' else ''
     path = f"{prefix}/etf/{t}.html"
-    title = f"{t} ETF Analysis - {n} | ZX Capital"
+    title = f"{t} {n}：费率、持仓与历史回报 | 珍兴资本 ZX Capital" if lang=="zh" else f"{t} ETF Analysis - {n} | ZX Capital"
     desc_text = etf['desc_zh'] if lang=='zh' else etf['desc']
     desc = f"{t} ({n}): {desc_text}"
     
@@ -790,7 +822,7 @@ def gen_etf_detail(etf, lang='en'):
     max_sec = max((s[1] for s in etf.get('sec',[])), default=1)
     for sn, sp in etf.get('sec',[]):
         w = (sp / max_sec) * 100
-        h += f'<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>{e(sn)}</span><span class="mono" style="font-size:11px;color:var(--tm)">{sp}%</span></div><div class="bar-t"><div class="bar-f" style="width:{w}%"></div></div></div>'
+        h += f'<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>{e(SECTOR_ZH.get(sn, sn) if lang=="zh" else sn)}</span><span class="mono" style="font-size:11px;color:var(--tm)">{sp}%</span></div><div class="bar-t"><div class="bar-f" style="width:{w}%"></div></div></div>'
     h += '</div></div>'
     
     h += '</section>'
@@ -805,7 +837,7 @@ def gen_stock_detail(stock, lang='en'):
     n = stock['n_zh'] if lang=='zh' else stock['n']
     prefix = '/zh' if lang=='zh' else ''
     path = f"{prefix}/stock/{t}.html"
-    title = f"{t} Stock Analysis - {n} | ZX Capital"
+    title = f"{t} {n}：估值、财务与股价 | 珍兴资本 ZX Capital" if lang=="zh" else f"{t} Stock Analysis - {n} | ZX Capital"
     desc_text = stock['desc_zh'] if lang=='zh' else stock['desc']
     
     h = head(title, f"{t} ({n}): {desc_text}", path, lang)
@@ -848,7 +880,7 @@ def gen_crypto_detail(crypto, lang='en'):
     n = crypto['n_zh'] if lang=='zh' else crypto['n']
     prefix = '/zh' if lang=='zh' else ''
     path = f"{prefix}/crypto/{s}.html"
-    title = f"{s} Analysis - {n} Price & Data | ZX Capital"
+    title = f"{s} {n}：价格、市值与涨跌 | 珍兴资本 ZX Capital" if lang=="zh" else f"{s} Analysis - {n} Price & Data | ZX Capital"
     desc_text = crypto['desc_zh'] if lang=='zh' else crypto['desc']
     
     h = head(title, f"{n} ({s}): {crypto['p']}, Market cap {crypto['mc']}.", path, lang)
@@ -1160,17 +1192,6 @@ function showModal(p){
   h+='<div style="margin-bottom:20px"><div style="font-size:12px;color:var(--td);margin-bottom:8px">'+T.score+' ('+sc+'/6)</div>'+relDots(sc)+'<div style="margin-top:6px">'+badges(p)+'</div></div>';
   h+='<div id="df-chart-container" style="margin-bottom:20px"><div style="font-size:12px;color:var(--td);margin-bottom:8px">'+T.history+'</div><div class="df-skel" style="height:160px;width:100%"></div></div>';
 
-  // Affiliate CTA
-  var tokens=(p.symbol||'').split('-');
-  h+='<div style="border-top:1px solid var(--bdr);padding-top:16px;margin-top:16px">';
-  h+='<div style="font-size:13px;font-weight:600;margin-bottom:10px">'+T.buyOn+'</div>';
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap">';
-  tokens.forEach(function(tk){
-    tk=tk.trim();if(!tk)return;
-    h+='<a href="https://www.binance.com/en/trade/'+tk+'_USDT?ref=ZX2024" target="_blank" rel="nofollow sponsored" class="bo" style="padding:8px 16px;font-size:12px">'+tk+' on Binance</a>';
-    h+='<a href="https://www.okx.com/trade-spot/'+tk.toLowerCase()+'-usdt?channelid=ZX2024" target="_blank" rel="nofollow sponsored" class="bo" style="padding:8px 16px;font-size:12px">'+tk+' on OKX</a>';
-  });
-  h+='</div></div>';
 
   var overlay=document.getElementById('df-modal-overlay');
   var modal=document.getElementById('df-modal');
@@ -1387,11 +1408,6 @@ DEFI_GUIDES = [
      "icon":"📋"},
 ]
 
-AFFILIATE_LINKS = {
-    'Binance': 'https://www.binance.com/en/register?ref=ZX2024',
-    'OKX': 'https://www.okx.com/join/ZX2024',
-    'Bybit': 'https://www.bybit.com/register?affiliate_id=ZX2024',
-}
 
 # ============================================================
 # DEFI GENERATOR FUNCTIONS
@@ -1442,15 +1458,8 @@ def defi_modal():
     return '<div class="df-modal-overlay" id="df-modal-overlay"><div class="df-modal" id="df-modal"></div></div><div class="df-compare-bar" id="df-compare-bar"></div>'
 
 def defi_cta(lang='en'):
-    is_zh = lang=='zh'
-    return f'''<div class="df-cta">
-<h3>{"开始提供流动性" if is_zh else "Start Providing Liquidity"}</h3>
-<p>{"在安全交易所购买代币，为流动性池提供资金" if is_zh else "Buy tokens on trusted exchanges to fund your liquidity pool positions"}</p>
-<div class="df-cta-links">
-<a href="{AFFILIATE_LINKS['Binance']}" target="_blank" rel="nofollow sponsored">Binance</a>
-<a href="{AFFILIATE_LINKS['OKX']}" target="_blank" rel="nofollow sponsored">OKX</a>
-<a href="{AFFILIATE_LINKS['Bybit']}" target="_blank" rel="nofollow sponsored">Bybit</a>
-</div></div>'''
+    # exchange sign-up links removed 2026-12: placeholder referral codes, not ours
+    return ''
 
 def defi_disclaimer(lang='en'):
     is_zh = lang=='zh'
@@ -1474,7 +1483,6 @@ def gen_defi_dashboard(lang='en'):
     h += breadcrumb_json([("首页" if is_zh else "Home", f"{prefix}/"), ("DeFi", None)], lang)
 
     # Ad slot top
-    h += '<div class="df-ad" style="height:90px;margin-bottom:24px">Ad Space</div>'
 
     h += f'''<h1 style="font-size:36px;font-weight:700;margin-bottom:8px">{"DeFi 收益仪表盘" if is_zh else "DeFi Yield Dashboard"}</h1>
 <p class="sub" style="max-width:600px">{"实时追踪流动性池APY，筛选可靠协议，比较最佳收益机会" if is_zh else "Track live APY across liquidity pools. Filter by reliability. Compare the best yield opportunities."}</p>'''
@@ -1496,7 +1504,6 @@ def gen_defi_dashboard(lang='en'):
     h += defi_cta(lang)
 
     # Ad slot mid
-    h += '<div class="df-ad" style="height:250px;margin-bottom:24px">Ad Space</div>'
 
     # Quick links
     h += f'<div style="margin-bottom:32px"><h2 style="font-size:22px;margin-bottom:16px">{"按链浏览" if is_zh else "Browse by Chain"}</h2><div class="df-chain-grid">'
@@ -1571,7 +1578,6 @@ def gen_defi_chain_page(chain, lang='en'):
 <div class="bc"><a href="{prefix}/">{"首页" if is_zh else "Home"}</a> <span>/</span> <a href="{prefix}/defi/">DeFi</a> <span>/</span> <a href="{prefix}/defi/chain/">{"链" if is_zh else "Chains"}</a> <span>/</span> <span style="color:var(--t)">{cn}</span></div>'''
     h += breadcrumb_json([("首页" if is_zh else "Home", f"{prefix}/"), ("DeFi", f"{prefix}/defi/"), ("链" if is_zh else "Chains", f"{prefix}/defi/chain/"), (cn, None)], lang)
 
-    h += '<div class="df-ad" style="height:90px;margin-bottom:24px">Ad Space</div>'
     h += f'<h1 style="font-size:32px;font-weight:700;margin-bottom:8px">{cn} DeFi {"收益" if is_zh else "Yields"}</h1>'
     h += f'<div class="card" style="margin-bottom:24px"><p style="color:var(--tm);font-size:14px;line-height:1.7">{cd}</p></div>'
 
@@ -1634,7 +1640,6 @@ def gen_defi_protocol_page(proto, lang='en'):
 <div class="bc"><a href="{prefix}/">{"首页" if is_zh else "Home"}</a> <span>/</span> <a href="{prefix}/defi/">DeFi</a> <span>/</span> <a href="{prefix}/defi/protocol/">{"协议" if is_zh else "Protocols"}</a> <span>/</span> <span style="color:var(--t)">{pname}</span></div>'''
     h += breadcrumb_json([("首页" if is_zh else "Home", f"{prefix}/"), ("DeFi", f"{prefix}/defi/"), ("协议" if is_zh else "Protocols", f"{prefix}/defi/protocol/"), (pname, None)], lang)
 
-    h += '<div class="df-ad" style="height:90px;margin-bottom:24px">Ad Space</div>'
     h += f'<div style="display:flex;align-items:center;gap:16px;margin-bottom:20px"><div><h1 style="font-size:32px;font-weight:700">{pname}</h1><div style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="tag">{proto["cat"]}</span><a href="{proto["url"]}" target="_blank" rel="nofollow" style="font-size:12px;color:var(--g)">{"访问官网 →" if is_zh else "Visit Protocol →"}</a></div></div></div>'
     h += f'<div class="card" style="margin-bottom:24px"><p style="color:var(--tm);font-size:14px;line-height:1.7">{pd}</p></div>'
 
