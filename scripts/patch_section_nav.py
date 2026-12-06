@@ -148,14 +148,17 @@ def patch_subs():
             continue
         src = open(path, encoding="utf-8").read()
         cur = {"options-site": "/", "usoption-site": "/", "lof-site": "/"}  # marked below
-        desk = absolute(g.section_links("zh", "", False, None))
-        flat = absolute(g.section_links("zh", "", True, None))
+        # the sub-sites are Chinese, so their menu points at the Chinese pages
+        desk = absolute(g.section_links("zh", "/zh", False, None))
+        flat = absolute(g.section_links("zh", "/zh", True, None))
         # mark the sub-site you are on
         desk = desk.replace(f'<a href="{own}"', f'<a href="{own}" class="ndcur"')
         flat = flat.replace(f'<a href="{own}"', f'<a href="{own}" class="ndcur"')
         out = NLINKS.sub(lambda m: m.group(1) + desk + m.group(3), src, count=1)
         out = MMENU.sub(lambda m: m.group(1) + flat + m.group(3), out, count=1)
         out = icons(analytics(logo(out, g.logo_img(src=ABS_LOGO))))
+        out = out.replace('<a href="https://zxcapitalgroup.com/" class="logo">',
+                          '<a href="https://zxcapitalgroup.com/zh/" class="logo">')
         out = FOOT_LOGO.sub(lambda m: f'<div class="logo">{g.logo_img(32, ABS_LOGO)}</div>', out, count=1)
         if out == src:
             print(f"{folder}: unchanged")

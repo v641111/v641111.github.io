@@ -88,6 +88,21 @@ SECTIONS = [
 ]
 
 
+# The A-share tools are written for Chinese readers. Their English pages stay
+# up for completeness, but every link into them, from either language, opens
+# the Chinese page so nobody is dropped from a Chinese menu into English.
+ZH_ONLY = ("/a-share/", "/cb/")
+
+
+def loc(href, p):
+    """Site path for a link on a page whose language prefix is p ('' or '/zh')."""
+    if not href.startswith("/"):
+        return href
+    if href.startswith(ZH_ONLY):
+        return "/zh" + href
+    return p + href
+
+
 def section_links(lang, p, flat=False, current=None):
     """Build the nav groups.
 
@@ -100,7 +115,7 @@ def section_links(lang, p, flat=False, current=None):
         label = zh if lang == 'zh' else en
         links = []
         for href, len_, lzh in items:
-            h = f"{p}{href}" if href.startswith('/') else href
+            h = loc(href, p)
             cur = ' class="ndcur"' if current and current in (key, href) else ''
             links.append(f'<a href="{h}"{cur}>{lzh if lang == "zh" else len_}</a>')
         body = ''.join(links)
@@ -243,7 +258,7 @@ def footer(lang='en'):
     cols = []
     for key, en, zhn, items in SECTIONS:
         links = ''.join(
-            f'<a href="{(p + href) if href.startswith("/") else href}">{lzh if zh else len_}</a>'
+            f'<a href="{loc(href, p)}">{lzh if zh else len_}</a>'
             for href, len_, lzh in items if not (key == 'hk' and href == '/hk/'))
         cols.append(f'<div><h4>{zhn if zh else en}</h4>{links}</div>')
     cols.append(f'<div><h4>{"更多" if zh else "More"}</h4>'

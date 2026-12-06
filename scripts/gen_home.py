@@ -71,9 +71,10 @@ TOOLS = {
         zh=("A股期权", "九条 A 股 ETF 期权链的卖方年化收益率与隐含波动率。"),
         src=OPT + "data/index.json", ts="updated", stale=80),
     "/cb/": dict(
-        en=("Convertible Bonds", "Seven convertible-bond screens on live quotes."),
-        zh=("可转债", "七套可转债策略筛选，行情实时取数。"),
-        src=None),
+        en=("Convertible Bonds", "Price, premium and yield to maturity for every listed convertible, "
+                                 "with seven common screens."),
+        zh=("可转债", "全市场转债的价格、转股溢价率与到期收益率，附双低、强赎、下修等七种筛选。"),
+        src="/data/cb.json", ts="fetched_utc", stale=80),
     "/hk/ipo/": dict(
         en=("IPO Calendar", "What is open now, entry cost and dates, and how the last three "
                             "months of listings traded."),
@@ -119,7 +120,7 @@ MARKETS = {k: (en, zh, [h for h, *_ in items if h != "/hk/"])
 
 
 def href(h, p):
-    return p + h if h.startswith("/") else h
+    return g.loc(h, p)
 
 
 def fresh_chip(h, zh):
@@ -539,7 +540,7 @@ def market_panel(key, p, zh, u, hk, us):
            "us": "NYSE · Nasdaq"}[key]
     return (f'<article class="mk"><div class="mk-h"><div><div class="en">{tag}</div>'
             f'<h3>{zhn if zh else en}</h3></div>'
-            f'<a class="mk-go" href="{p}{hub}">{"板块首页" if zh else "Overview"} →</a></div>'
+            f'<a class="mk-go" href="{href(hub, p)}">{"板块首页" if zh else "Overview"} →</a></div>'
             f'<div class="mk-viz">{viz}</div><div class="tools">{rows}</div></article>')
 
 
@@ -585,7 +586,7 @@ def gen_home(lang, today):
                      "正在招股" if zh else "Open for subscription", sub,
                      f'<span id="hk-open">{hk["n_open"]}</span>{" 只" if zh else ""}'))
     if u:
-        snap.append((f'{p}/a-share/unlock/', "A股" if zh else "CN",
+        snap.append((href('/a-share/unlock/', p), "A股" if zh else "CN",
                      "本月解禁市值" if zh else "Unlocking this month",
                      (f'未来 12 个月合计 {yi(u["fwd"], zh)}' if zh else
                       f'next 12 months {yi(u["fwd"], zh)}'),
@@ -744,7 +745,8 @@ SOURCES = [
     (LOF, ("Eastmoney fund notices and NAV; Tencent quotes; Sina index quotes",
            "东方财富基金公告与净值；腾讯行情；新浪指数"), ("Every 10 min in session", "盘中每 10 分钟")),
     (OPT, ("Eastmoney option quotes", "东方财富期权行情"), ("Intraday", "盘中")),
-    ("/cb/", ("Eastmoney, fetched in your browser", "东方财富，在浏览器里实时取数"), ("Live", "实时")),
+    ("/cb/", ("Eastmoney data centre; yield to maturity computed from each prospectus",
+              "东方财富数据中心；到期收益率按募集说明书的票息和赎回价计算"), ("Each trading day", "每个交易日")),
     ("/hk/ipo/", ("AAStocks IPO pages; HKEX prospectuses, read by a language model",
                   "AAStocks 新股页面；港交所披露易招股章程（由大模型读取）"), ("Daily", "每日")),
     ("/valuation/", ("Yahoo Finance", "Yahoo Finance"), ("Hourly in session", "盘中每小时")),

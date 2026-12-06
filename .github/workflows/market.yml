@@ -61,6 +61,14 @@ jobs:
           python scripts/update_unlock.py
           python scripts/update_hkipo.py
 
+      # Convertible bonds: Eastmoney's data centre answers from outside China
+      # (the push2 quote servers do not), and A-shares closed hours ago, so
+      # this is the previous session's close.
+      - name: Rebuild convertible-bond pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_cb.py || echo "::warning::convertible-bond pages not refreshed"
+
       # Prospectus-only fields (cornerstone, greenshoe, public tranche,
       # syndicate) are read out of the PDF by Claude — once per stock, then
       # cached forever, because a prospectus is final the day it is published.
@@ -86,13 +94,13 @@ jobs:
           # one path at a time: a single missing path (hkipo_facts.json does
           # not exist until the first prospectus is read) fails a whole
           # `git add` and nothing gets committed
-          for f in data/market.json us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml; do
+          for f in data/market.json us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then
             echo "No changes."
           else
-            git commit -q -m "data: refresh market, unlock, HK IPO and home pages ($(date -u +%Y-%m-%d))"
+            git commit -q -m "data: refresh market, unlock, HK IPO, convertible and home pages ($(date -u +%Y-%m-%d))"
             for i in 1 2 3; do
               git pull -q --rebase -X theirs || git rebase --abort || true
               git push -q && break
