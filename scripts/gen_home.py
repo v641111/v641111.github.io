@@ -90,8 +90,8 @@ TOOLS = {
         zh=("美股期权", "60 只美股、全部到期日的期权卖方收益率，附隐含波动率历史。"),
         src=USO + "data/index.json", ts="updated", stale=80),
     "/us-stock/": dict(
-        en=("Technical Screener", "Seven classic technical screens over 50 US stocks."),
-        zh=("技术面筛选", "50 只美股上的七套经典技术面选股。"),
+        en=("Technical Screener", "13 technical patterns on 105 US large caps, each backtested over 3 months and a year."),
+        zh=("技术面筛选", "105 只美股、13 种技术形态，逐一回测近三个月和一年的真实胜率。"),
         src="/us-stock/data.json", ts="fetched_utc", stale=80),
     "/etf/": dict(
         en=("ETFs", "81 ETFs: expense, yield, size and returns from one month to ten years."),
