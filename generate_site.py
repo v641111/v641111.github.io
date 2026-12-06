@@ -118,6 +118,23 @@ def section_links(lang, p, flat=False, current=None):
     return ''.join(out)
 
 
+# The owner's own mark (pinwheel + 珍興資本 / ZX Capital), redrawn as outlines in
+# assets/logo.svg so it needs no web font. Width/height are set inline so the
+# hand-written pages and sub-sites size it right without the site CSS.
+LOGO_ALT = "珍興資本 ZX Capital"
+
+
+def logo_img(h=42, src="/assets/logo.svg"):
+    return f'<img src="{src}" alt="{LOGO_ALT}" width="{round(h * 2.486)}" height="{h}" style="display:block;height:{h}px;width:auto">'
+
+
+# Favicons, kept in sync on every page by patch_section_nav.py (absolute URLs
+# so the sub-domains can share them).
+ICONS = ('<!--zx-icon--><link rel="icon" href="https://zxcapitalgroup.com/favicon.svg" type="image/svg+xml">'
+         '<link rel="icon" href="https://zxcapitalgroup.com/favicon.ico" sizes="48x48">'
+         '<link rel="apple-touch-icon" href="https://zxcapitalgroup.com/apple-touch-icon.png"><!--/zx-icon-->')
+
+
 def nav(lang='en', prefix='', current=None, path=None):
     p = '/zh' if lang=='zh' else ''
     # The toggle used to be a fixed link to / or /zh/, so clicking 中文 from any
@@ -130,7 +147,7 @@ def nav(lang='en', prefix='', current=None, path=None):
     toggle = (f'<a href="{other}" class="lbtn">EN</a>' if lang == 'zh'
               else f'<a href="{other}" class="lbtn">中文</a>')
     return f'''<nav class="nav"><div class="nav-in">
-<a href="{p}/" class="logo"><span class="logo-i">ZX</span>ZX Capital</a>
+<a href="{p}/" class="logo">{logo_img()}</a>
 <div class="nlinks">{section_links(lang, p, False, current)}</div>
 <div style="display:flex;gap:10px;align-items:center">{toggle}<button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
 </div><div id="mm" class="mmenu">{section_links(lang, p, True, current)}</div></nav>'''
@@ -238,8 +255,7 @@ def footer(lang='en'):
     note = ('仅供研究参考，不构成投资建议' if zh else
             'For research only. Not investment advice.')
     return (f'<footer class="zf"><div class="zf-in"><div class="zf-brand">'
-            f'<a href="{p}/" class="logo"><span class="logo-i" style="width:30px;height:30px;'
-            f'font-size:11px">ZX</span>ZX Capital</a><p>{blurb}</p>'
+            f'<a href="{p}/" class="logo">{logo_img(36)}</a><p>{blurb}</p>'
             f'<a class="zf-book" data-book="{"meigu30" if zh else "30years"}" href="{BOOK["zh" if zh else "en"]["url"]}" '
             f'target="_blank" rel="noopener"><img src="{BOOK["zh" if zh else "en"]["cover"]}" alt="" width="38" height="61" loading="lazy">'
             f'<span><small>{"作者著作" if zh else "By the author"}</small>'
@@ -264,7 +280,7 @@ def head(title, desc, path, lang='en'):
 <meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc[:160])}">
 {FONTS}
-<style>{CSS}</style><style id="zx-site">{SITE_CSS}</style>{ANALYTICS}</head><body>'''
+<style>{CSS}</style><style id="zx-site">{SITE_CSS}</style>{ICONS}{ANALYTICS}</head><body>'''
 
 # Set by scripts/refresh_market.py to the date the ETF / stock / crypto figures
 # were pulled. Those pages carried hardcoded numbers with no date on them for

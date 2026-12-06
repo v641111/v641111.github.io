@@ -35,6 +35,11 @@ TOGGLE = re.compile(r'<a\s[^>]*class="lbtn"[^>]*>([^<]*)</a>')
 FOOTER = re.compile(r'<footer[^>]*>.*?</footer>', re.S)
 SITE_STYLE = re.compile(r'<style id="zx-site">.*?</style>', re.S)
 ANALYTICS = re.compile(r'<!--zx-analytics-->.*?<!--/zx-analytics-->', re.S)
+ICONS = re.compile(r'<!--zx-icon-->.*?<!--/zx-icon-->', re.S)
+# the old green "ZX" badge or an earlier copy of the logo image
+NAV_LOGO = re.compile(r'(<a href="[^"]*" class="logo">)(?:<span class="logo-i"[^>]*>ZX</span>ZX Capital|<img [^>]*>)(</a>)')
+FOOT_LOGO = re.compile(r'<div class="logo"[^>]*>(?:<span class="logo-i"[^>]*>ZX</span>ZX Capital|<img [^>]*>)</div>')
+ABS_LOGO = "https://zxcapitalgroup.com/assets/logo.svg"
 
 
 def analytics(src):
@@ -42,6 +47,20 @@ def analytics(src):
     if ANALYTICS.search(src):
         return ANALYTICS.sub(lambda m: g.ANALYTICS, src, count=1)
     return src.replace("</head>", g.ANALYTICS + "</head>", 1)
+
+
+def icons(src):
+    """Favicon links, kept just before the analytics block."""
+    src = re.sub(r'<link rel="icon" href="favicon\.svg"[^>]*>', '', src)
+    if ICONS.search(src):
+        return ICONS.sub(lambda m: g.ICONS, src, count=1)
+    if "<!--zx-analytics-->" in src:
+        return src.replace("<!--zx-analytics-->", g.ICONS + "<!--zx-analytics-->", 1)
+    return src.replace("</head>", g.ICONS + "</head>", 1)
+
+
+def logo(src, img):
+    return NAV_LOGO.sub(lambda m: m.group(1) + img + m.group(2), src, count=1)
 
 
 def chrome(src, lang):
@@ -54,7 +73,8 @@ def chrome(src, lang):
         out = SITE_STYLE.sub(lambda m: block, out, count=1)
     else:
         out = out.replace("</head>", block + "</head>", 1)
-    return analytics(out)
+    return icons(analytics(logo(out, g.logo_img())))
+
 
 # the sub-sites live on their own domains, so their links must be absolute
 SUBS = [("options-site", "https://options.zxcapitalgroup.com/"),
@@ -135,7 +155,8 @@ def patch_subs():
         flat = flat.replace(f'<a href="{own}"', f'<a href="{own}" class="ndcur"')
         out = NLINKS.sub(lambda m: m.group(1) + desk + m.group(3), src, count=1)
         out = MMENU.sub(lambda m: m.group(1) + flat + m.group(3), out, count=1)
-        out = analytics(out)
+        out = icons(analytics(logo(out, g.logo_img(src=ABS_LOGO))))
+        out = FOOT_LOGO.sub(lambda m: f'<div class="logo">{g.logo_img(32, ABS_LOGO)}</div>', out, count=1)
         if out == src:
             print(f"{folder}: unchanged")
             continue
