@@ -110,8 +110,8 @@ TOOLS = {
         zh=("DeFi 收益", "各链、各协议的流动性池年化收益，DeFiLlama 实时数据。"),
         src=None),
     "/calculator/": dict(
-        en=("Calculators", "Portfolio, compounding, FIRE and cost of living."),
-        zh=("计算器", "组合模拟、复利、FIRE 与城市生活成本。"),
+        en=("Calculators", "Compounding, portfolio backtests on real returns, FIRE and cost of living."),
+        zh=("计算器", "复利、真实数据组合回测、FIRE 与各地生活成本。"),
         src=None, static=True),
 }
 

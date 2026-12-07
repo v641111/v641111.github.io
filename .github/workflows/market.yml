@@ -53,6 +53,12 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/gen_usstock.py || echo "::warning::us-stock pages not refreshed"
 
+      # Calculators: monthly asset returns, US CPI and World Bank PPP.
+      - name: Rebuild calculators
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_tools.py || echo "::warning::calculator pages not refreshed"
+
       # Expiry dates are known months ahead, but the size is a market value,
       # so it moves with prices and is worth rebuilding on the same cadence.
       - name: Refresh A-share unlocks and HK IPOs
