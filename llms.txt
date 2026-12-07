@@ -1,0 +1,37 @@
+# 珍兴资本 ZX Capital
+
+> 面向中文投资者的市场数据与研究网站：A股、港股、美股的一手数据、真实回测与计算器。每个页面都写明数据来源和截止时间，数据每日自动更新。网站免费、无需注册，内容仅供研究参考，不构成投资建议。
+
+English pages exist for most sections under the same paths without /zh. Data comes from exchanges, company filings, Yahoo Finance, FRED and the World Bank, as stated on each page.
+
+## 港股
+- [港股打新日历](https://zxcapitalgroup.com/zh/hk/ipo/): 正在招股的新股（入场费、招股价、关键日期）与近期新股的超购倍数、中签率和首日表现
+- [港股板块概览](https://zxcapitalgroup.com/zh/hk/)
+
+## A股
+- [A股解禁日历](https://zxcapitalgroup.com/zh/a-share/unlock/): A股限售股解禁规模，未来与过去 12 个月对照，分板块并折算为占流通市值比例
+- [可转债](https://zxcapitalgroup.com/zh/cb/): 沪深在市可转债的价格、转股溢价率、到期收益率与七种常用筛选（双低、强赎、下修等）
+- [LOF 套利](https://lof.zxcapitalgroup.com/): LOF 基金场内溢价率实时监控
+- [A股 ETF 期权](https://options.zxcapitalgroup.com/): 9 只 A 股 ETF 期权卖出认沽/认购的年化收益率、安全垫与行权概率
+
+## 美股
+- [美股估值看板](https://zxcapitalgroup.com/zh/valuation/): 138 只美股、9 大板块的估值筛选：PE、预期PE、PEG、PB、ROE、股息率
+- [美股技术面筛选](https://zxcapitalgroup.com/zh/us-stock/): 13 种技术形态在约 100 只大盘股上的真实回测胜率（近三个月、近一年）
+- [美股期权收益率](https://usoption.zxcapitalgroup.com/): 60 个美股标的卖出期权的年化收益率
+- [美股 ETF](https://zxcapitalgroup.com/zh/etf/) 与 [个股](https://zxcapitalgroup.com/zh/stock/): 费率、估值、历史回报
+
+## 工具
+- [复利计算器](https://zxcapitalgroup.com/zh/calculator/compound.html): 终值、所需年限、月供、收益率四种反推
+- [投资组合回测](https://zxcapitalgroup.com/zh/calculator/portfolio.html): 8 类资产真实月度总回报回测，含回撤与滚动收益
+- [FIRE 计算器](https://zxcapitalgroup.com/zh/calculator/fire.html): 财务自由目标与基于真实历史的退休成功率
+- [生活成本比较](https://zxcapitalgroup.com/zh/calculator/cost-of-living.html): 世界银行购买力平价，70 个国家和地区
+
+## 加密
+- [加密行情](https://zxcapitalgroup.com/zh/crypto/) 与 [DeFi 收益](https://zxcapitalgroup.com/zh/defi/)
+
+## 博客
+- [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法
+
+## 关于
+- [关于与数据来源](https://zxcapitalgroup.com/zh/about.html)
+- [站点地图](https://zxcapitalgroup.com/sitemap.xml)

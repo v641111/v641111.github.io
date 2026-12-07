@@ -1,0 +1,49 @@
+name: Build blog
+
+# A new or edited post in content/blog/ is all it takes: this builds the post
+# pages, the list, RSS, llms.txt and the sitemap entries, commits them, and
+# tells Bing & co. through IndexNow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/blog/**'
+      - 'assets/blog/**'
+      - 'scripts/gen_blog.py'
+      - 'scripts/blog_ui.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-market   # same group as the data job, so the two never race on a push
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet markdown
+      - name: Build
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_blog.py
+      - name: Commit and notify
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A zh/blog blog llms.txt sitemap.xml
+          if git diff --quiet --staged; then echo "No changes."; exit 0; fi
+          git commit -q -m "blog: rebuild ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs || git rebase --abort || true
+            git push -q && break
+            sleep $((5 * i))
+          done
+          python scripts/indexnow.py || true

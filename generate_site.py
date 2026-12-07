@@ -91,7 +91,7 @@ SECTIONS = [
 # The A-share tools are written for Chinese readers. Their English pages stay
 # up for completeness, but every link into them, from either language, opens
 # the Chinese page so nobody is dropped from a Chinese menu into English.
-ZH_ONLY = ("/a-share/", "/cb/")
+ZH_ONLY = ("/a-share/", "/cb/", "/blog/")
 
 
 def loc(href, p):
@@ -125,11 +125,12 @@ def section_links(lang, p, flat=False, current=None):
             out.append('<span class="ndrop" tabindex="0"><span class="ndt">'
                        + label + '<i>&#9662;</i></span><span class="ndm">'
                        + body + '</span></span>')
-    tail_en = ('Tools', 'About')
-    tail_zh = ('工具', '关于')
+    tail_en = ('Tools', 'Blog', 'About')
+    tail_zh = ('工具', '博客', '关于')
     t = tail_zh if lang == 'zh' else tail_en
     out.append(f'<a href="{p}/calculator/">{t[0]}</a>'
-               f'<a href="{p}/about.html">{t[1]}</a>')
+               f'<a href="{loc("/blog/", p)}">{t[1]}</a>'
+               f'<a href="{p}/about.html">{t[2]}</a>')
     return ''.join(out)
 
 
@@ -295,6 +296,7 @@ def footer(lang='en'):
         cols.append(f'<div><h4>{zhn if zh else en}</h4>{links}</div>')
     cols.append(f'<div><h4>{"更多" if zh else "More"}</h4>'
                 f'<a href="{p}/calculator/">{"计算器" if zh else "Calculators"}</a>'
+                f'<a href="{loc("/blog/", p)}">{"博客" if zh else "Blog (Chinese)"}</a>'
                 f'<a href="{p}/about.html">{"关于与数据来源" if zh else "About & sources"}</a></div>')
     blurb = ('A股、港股、美股的一手数据与工具。每一页都写明数据截至何时。' if zh else
              'Primary-source data and tools for A-shares, Hong Kong and US markets. '
@@ -2647,6 +2649,14 @@ def gen_sitemap():
         for us_slug in ['rsi','golden-cross','macd-rsi','bollinger','volume','oversold','kline']:
             add(f'{p}/us-stock/{us_slug}.html', 'daily')
 
+    # Blog posts are written by hand in content/blog/ and built by
+    # scripts/gen_blog.py; list whatever it has produced.
+    blog_dir = os.path.join(OUT, 'zh', 'blog')
+    if os.path.isdir(blog_dir):
+        add('/zh/blog/', 'weekly', '0.8')
+        for fn in sorted(os.listdir(blog_dir)):
+            if fn.endswith('.html') and fn != 'index.html':
+                add(f'/zh/blog/{fn}', 'monthly', '0.7')
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>'
     page('sitemap.xml', xml)
 
