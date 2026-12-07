@@ -185,6 +185,13 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 .zf-book small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
 .zf-book b{font-size:13px;color:#e2e8f0}
 .zf-book em{font-style:normal;font-size:11px;color:#00dc82}
+.zf-wx{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;max-width:270px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-wx:hover{border-color:#00dc82}
+.zf-wx img{width:76px;height:76px;border-radius:6px;background:#fff;flex:none}
+.zf-wx span{display:flex;flex-direction:column;gap:3px;line-height:1.4}
+.zf-wx small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
+.zf-wx b{font-size:13px;color:#e2e8f0}
+.zf-wx em{font-style:normal;font-size:11px;color:#94a3b8}
 .zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
 .zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
 .zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
@@ -265,6 +272,17 @@ BOOK = {
 }
 
 
+# The WeChat official account, on Chinese pages only (English readers are
+# rarely on WeChat). The QR is regenerated from the account's follow link as
+# plain square modules at error level H so it scans small; clicking it opens
+# the full-size image, for phones that cannot scan their own screen.
+WECHAT_QR = "https://zxcapitalgroup.com/assets/wechat-qr.png"
+WECHAT_CARD = (f'<a class="zf-wx" data-wx="footer" href="{WECHAT_QR}" target="_blank" rel="noopener">'
+               f'<img src="{WECHAT_QR}" alt="微信公众号「珍兴资本」二维码" width="76" height="76" loading="lazy">'
+               '<span><small>微信公众号</small><b>珍兴资本</b>'
+               '<em>美股复盘 · 港股打新分析<br>微信扫码，或搜索「珍兴资本」</em></span></a>')
+
+
 def footer(lang='en'):
     """Grouped the same way as the nav, so the two never disagree."""
     p = '/zh' if lang == 'zh' else ''
@@ -289,7 +307,8 @@ def footer(lang='en'):
             f'target="_blank" rel="noopener"><img src="{BOOK["zh" if zh else "en"]["cover"]}" alt="" width="38" height="61" loading="lazy">'
             f'<span><small>{"作者著作" if zh else "By the author"}</small>'
             f'<b>{"《" + BOOK["zh"]["title"] + "》" if zh else BOOK["en"]["title"]}</b>'
-            f'<em>{"Kindle 电子书 · 在 Amazon 查看 →" if zh else "Kindle edition on Amazon →"}</em></span></a></div>'
+            f'<em>{"Kindle 电子书 · 在 Amazon 查看 →" if zh else "Kindle edition on Amazon →"}</em></span></a>'
+            + (WECHAT_CARD if zh else '') + '</div>'
             f'<div class="zf-cols">{"".join(cols)}</div></div>'
             f'<div class="zf-bot"><span>© 2026 ZX Capital</span><span>{note}</span></div></footer>')
 

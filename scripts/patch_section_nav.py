@@ -40,6 +40,21 @@ ICONS = re.compile(r'<!--zx-icon-->.*?<!--/zx-icon-->', re.S)
 NAV_LOGO = re.compile(r'(<a href="[^"]*" class="logo">)(?:<span class="logo-i"[^>]*>ZX</span>ZX Capital|<img [^>]*>)(</a>)')
 FOOT_LOGO = re.compile(r'<div class="logo"[^>]*>(?:<span class="logo-i"[^>]*>ZX</span>ZX Capital|<img [^>]*>)</div>')
 ABS_LOGO = "https://zxcapitalgroup.com/assets/logo.svg"
+# the sub-sites have their own small footers: a self-styled WeChat block goes
+# right after the footer logo (refreshed in place on later runs)
+WX_SUB = re.compile(r'<!--zx-wx-->.*?<!--/zx-wx-->', re.S)
+
+
+def wx_sub():
+    return ('<!--zx-wx--><a href="' + g.WECHAT_QR + '" target="_blank" rel="noopener" data-wx="sub" '
+            'style="display:inline-flex;gap:10px;align-items:center;text-align:left;margin:10px 0;padding:8px 10px;'
+            'border:1px solid #1c2433;border-radius:10px;background:#0b0f16;text-decoration:none">'
+            '<img src="' + g.WECHAT_QR + '" alt="微信公众号「珍兴资本」二维码" width="64" height="64" loading="lazy" '
+            'style="width:64px;height:64px;border-radius:5px;background:#fff;flex:none">'
+            '<span style="display:flex;flex-direction:column;gap:2px;line-height:1.4">'
+            '<small style="font-size:10.5px;color:#64748b">微信公众号</small>'
+            '<b style="font-size:13px;color:#e2e8f0">珍兴资本</b>'
+            '<em style="font-style:normal;font-size:11px;color:#94a3b8">微信扫码，或搜索「珍兴资本」</em></span></a><!--/zx-wx-->')
 
 
 def analytics(src):
@@ -160,6 +175,10 @@ def patch_subs():
         out = out.replace('<a href="https://zxcapitalgroup.com/" class="logo">',
                           '<a href="https://zxcapitalgroup.com/zh/" class="logo">')
         out = FOOT_LOGO.sub(lambda m: f'<div class="logo">{g.logo_img(32, ABS_LOGO)}</div>', out, count=1)
+        if WX_SUB.search(out):
+            out = WX_SUB.sub(lambda m: wx_sub(), out, count=1)
+        else:
+            out = re.sub(r'(<footer>.*?<div class="logo">.*?</div>)', lambda m: m.group(1) + wx_sub(), out, count=1, flags=re.S)
         if out == src:
             print(f"{folder}: unchanged")
             continue
