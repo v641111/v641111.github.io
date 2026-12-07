@@ -27,6 +27,10 @@ English pages exist for most sections under the same paths without /zh. Data com
 - [生活成本比较](https://zxcapitalgroup.com/zh/calculator/cost-of-living.html): 世界银行购买力平价，70 个国家和地区
 
 ## 加密
+- [金价看板](https://zxcapitalgroup.com/zh/gold/): 国际金价与人民币克价、历次回撤、实际利率、金银比，和标普500、比特币对比
+- [黄金 ETF](https://zxcapitalgroup.com/zh/gold/etf.html): 美股、港股、A股黄金 ETF 与金矿股 ETF 的费率、规模、收益
+- [比特币看板](https://zxcapitalgroup.com/zh/btc/): 价格与 200 周均线、四年减半周期、梅耶倍数、历次回撤
+- [比特币 ETF](https://zxcapitalgroup.com/zh/btc/etf.html): 美股、港股现货比特币 ETF、期货 ETF 与比特币概念股
 - [加密行情](https://zxcapitalgroup.com/zh/crypto/) 与 [DeFi 收益](https://zxcapitalgroup.com/zh/defi/)
 
 ## 博客

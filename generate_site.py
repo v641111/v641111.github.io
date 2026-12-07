@@ -81,8 +81,14 @@ SECTIONS = [
         ("/etf/", "ETFs", "ETF"),
         ("/stock/", "Stocks", "个股"),
     ]),
-    ("crypto", "Crypto", "加密", [
-        ("/crypto/", "Prices", "行情"),
+    ("gold", "Gold", "黄金", [
+        ("/gold/", "Gold Dashboard", "金价看板"),
+        ("/gold/etf.html", "Gold ETFs", "黄金ETF"),
+    ]),
+    ("btc", "Bitcoin", "比特币", [
+        ("/btc/", "Bitcoin Dashboard", "比特币看板"),
+        ("/btc/etf.html", "Bitcoin ETFs", "比特币ETF"),
+        ("/crypto/", "Crypto Prices", "加密行情"),
         ("/defi/", "DeFi Yields", "DeFi 收益"),
     ]),
 ]
@@ -243,7 +249,7 @@ ANALYTICS = ("<!--zx-analytics--><script>(function(){var h=location.hostname,"
 "var p=location.pathname.replace(/^\\/zh(?=\\/)/,''),g="
 "/^(lof|options)\\./.test(h)||/^\\/(a-share|cb)\\//.test(p)?'A股':"
 "/^usoption\\./.test(h)||/^\\/(us|valuation|us-stock|etf|stock)\\//.test(p)?'美股':"
-"/^\\/hk\\//.test(p)?'港股':/^\\/(crypto|defi)\\//.test(p)?'加密':"
+"/^\\/hk\\//.test(p)?'港股':/^\\/gold\\//.test(p)?'黄金':/^\\/(btc|crypto|defi)\\//.test(p)?'加密':"
 "/^\\/calculator\\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';"
 "gtag('js',new Date());gtag('config','" + GA_ID + "',{content_group:g,"
 "page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});"
@@ -2623,6 +2629,9 @@ def gen_sitemap():
         add(f'{p}/crypto/', 'daily', '0.9')
         for c in CRYPTOS: add(f'{p}/crypto/{c["s"]}.html')
         add(f'{p}/valuation/', 'hourly', '0.9')
+        for a in ('gold', 'btc'):
+            add(f'{p}/{a}/', 'daily', '0.9')
+            add(f'{p}/{a}/etf.html', 'daily', '0.8')
         add(f'{p}/a-share/', 'weekly', '0.9')
         add(f'{p}/a-share/unlock/', 'daily', '0.9')
         add(f'{p}/hk/', 'monthly', '0.6')

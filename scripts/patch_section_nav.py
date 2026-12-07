@@ -110,6 +110,8 @@ def current_for(path):
     for seg, key in (("/a-share/", "ashare"), ("/cb/", "/cb/"), ("/hk/", "hk"),
                      ("/valuation/", "/valuation/"), ("/us-stock/", "/us-stock/"),
                      ("/etf/", "/etf/"), ("/stock/", "/stock/"), ("/us/", "us"),
+                     ("/gold/etf", "/gold/etf.html"), ("/gold/", "/gold/"),
+                     ("/btc/etf", "/btc/etf.html"), ("/btc/", "/btc/"),
                      ("/crypto/", "/crypto/"), ("/defi/", "/defi/")):
         if p.startswith(seg):
             return key

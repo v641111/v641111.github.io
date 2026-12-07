@@ -53,6 +53,12 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/gen_usstock.py || echo "::warning::us-stock pages not refreshed"
 
+      # Gold and bitcoin: daily closes from Yahoo, real yields from FRED.
+      - name: Rebuild gold and bitcoin pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_assets.py || echo "::warning::gold/btc pages not refreshed"
+
       # Calculators: monthly asset returns, US CPI and World Bank PPP.
       - name: Rebuild calculators
         env:
@@ -101,7 +107,7 @@ jobs:
           # one path at a time: a single missing path (hkipo_facts.json does
           # not exist until the first prospectus is read) fails a whole
           # `git add` and nothing gets committed
-          for f in data/market.json us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator; do
+          for f in data/market.json us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then

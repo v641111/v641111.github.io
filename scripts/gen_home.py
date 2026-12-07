@@ -101,6 +101,22 @@ TOOLS = {
         en=("Stocks", "63 US companies: multiples, margins, growth and quarterly revenue."),
         zh=("个股", "63 家美国公司的估值倍数、利润率、增速与季度营收。"),
         src="/data/market.json", ts="fetched_utc", stale=80),
+    "/gold/": dict(
+        en=("Gold Dashboard", "Gold in dollars and yuan, drawdowns, real rates, the silver ratio, against stocks and bitcoin."),
+        zh=("金价看板", "国际金价与人民币克价、历次回撤、实际利率、金银比，和股票、比特币对比。"),
+        src="/gold/data.json", ts="fetched_utc", stale=80),
+    "/gold/etf.html": dict(
+        en=("Gold ETFs", "Gold and miner ETFs in New York, Hong Kong and China: fees, size, returns."),
+        zh=("黄金 ETF", "美股、港股、A股黄金 ETF 和金矿股 ETF 的费率、规模与收益。"),
+        src="/gold/data.json", ts="fetched_utc", stale=80),
+    "/btc/": dict(
+        en=("Bitcoin Dashboard", "Price and 200-week average, halving cycles, drawdowns, against gold and stocks."),
+        zh=("比特币看板", "价格与 200 周均线、四年减半周期、历次回撤，和黄金、美股对比。"),
+        src="/btc/data.json", ts="fetched_utc", stale=80),
+    "/btc/etf.html": dict(
+        en=("Bitcoin ETFs", "Spot bitcoin ETFs in the US and Hong Kong, a futures ETF and bitcoin stocks."),
+        zh=("比特币 ETF", "美股、港股现货比特币 ETF，期货 ETF 和比特币概念股。"),
+        src="/btc/data.json", ts="fetched_utc", stale=80),
     "/crypto/": dict(
         en=("Crypto Prices", "35 assets: price, market cap and returns."),
         zh=("加密行情", "35 种加密资产的价格、市值与区间回报。"),
@@ -623,9 +639,9 @@ def gen_home(lang, today):
     h += '</div>'
 
     # --- the rest
-    h += (f'<div class="shd"><div><h2>{"加密与工具" if zh else "Crypto and tools"}</h2></div></div>'
+    h += (f'<div class="shd"><div><h2>{"黄金、比特币与工具" if zh else "Gold, bitcoin and tools"}</h2></div></div>'
           '<div class="more">')
-    for hr in ("/crypto/", "/defi/", "/calculator/"):
+    for hr in ("/gold/", "/btc/", "/gold/etf.html", "/btc/etf.html", "/crypto/", "/defi/", "/calculator/"):
         name, d = TOOLS[hr]["zh" if zh else "en"]
         h += (f'<a class="mo" href="{p}{hr}"><div class="n">{esc(name)}{fresh_chip(hr, zh)}</div>'
               f'<div class="d">{esc(d)}</div></a>')
@@ -754,6 +770,8 @@ SOURCES = [
     ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
+    ("/gold/", ("Yahoo Finance (COMEX gold futures), FRED real yields", "Yahoo Finance（COMEX 黄金期货）、FRED 实际利率"), ("Daily", "每日")),
+    ("/btc/", ("Yahoo Finance", "Yahoo Finance"), ("Daily", "每日")),
     ("/crypto/", ("CoinGecko", "CoinGecko"), ("Daily", "每日")),
     ("/defi/", ("DeFiLlama, fetched in your browser", "DeFiLlama，在浏览器里实时取数"), ("Live", "实时")),
 ]

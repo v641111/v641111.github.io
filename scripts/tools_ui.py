@@ -158,7 +158,9 @@ function frame(el,o){el.innerHTML='';var W=el.clientWidth||700,sm=W<560,H=o.h||(
  m={l:sm?50:62,r:sm?8:16,t:12,b:26},svg=mk('svg',{'class':'sv',width:W,height:H,viewBox:'0 0 '+W+' '+H});
  el.appendChild(svg);var tip=document.createElement('div');tip.className='tip';el.appendChild(tip);
  return {W:W,H:H,m:m,svg:svg,tip:tip,sm:sm}}
-function yaxis(f,lo,hi,fmt){var T=ticks(lo,hi,f.sm?4:5);lo=Math.min(lo,T[0]);hi=Math.max(hi,T[T.length-1]);
+function logticks(lo,hi){var a=[];for(var e=Math.floor(lo)-1;e<=Math.ceil(hi);e++)[1,2,5].forEach(function(m){var v=e+Math.log10(m);if(v>=lo-1e-9&&v<=hi+1e-9)a.push(v)});
+ if(a.length>7)a=a.filter(function(v){return Math.abs(v-Math.round(v))<1e-9});if(a.length<2)a=ticks(lo,hi,4);return a}
+function yaxis(f,lo,hi,fmt,lg){var T=lg?logticks(lo,hi):ticks(lo,hi,f.sm?4:5);if(lg){fmt=(function(g){return function(v){return g(Math.pow(10,v))}})(fmt)}lo=Math.min(lo,T[0]);hi=Math.max(hi,T[T.length-1]);
  var y=function(v){v=Math.min(Math.max(v,lo),hi);return f.m.t+(hi-v)/(hi-lo||1)*(f.H-f.m.t-f.m.b)};
  T.forEach(function(v){f.svg.appendChild(mk('line',{'class':'gl',x1:f.m.l,x2:f.W-f.m.r,y1:y(v),y2:y(v)}));
   f.svg.appendChild(mk('text',{x:f.m.l-7,y:y(v)+4,'text-anchor':'end'},fmt(v)))});return y}
@@ -178,12 +180,15 @@ function hover(f,n,x,fn,marks){var vl=mk('line',{'class':'vl',y1:f.m.t,y2:f.H-f.
  r.addEventListener('mouseleave',out)}
 var COL={s1:'#00dc82',s2:'#60a5fa',s3:'#f0a050',s4:'#a78bfa',s5:'#94a3b8',a1:'#60a5fa',a2:'#00dc82',a3:'#f04a5a'};
 /* line chart. o={n, xfmt(i), yfmt(v), series:[{ys,cls,area:true,base:[...]}], band:{lo,hi}, refs:[{y,t}], tip(i), zero, h} */
-function line(el,o){var f=frame(el,o),n=o.n,lo=Infinity,hi=-Infinity;
+function line(el,o){if(o.log){var L=function(a){return a.map(function(v){return v>0?Math.log10(v):NaN})};
+ o=Object.assign({},o,{zero:false,series:o.series.map(function(s){return Object.assign({},s,{ys:L(s.ys),base:s.base?L(s.base):s.base})}),
+ band:o.band?{lo:L(o.band.lo),hi:L(o.band.hi)}:null,refs:(o.refs||[]).map(function(r){return {y:Math.log10(r.y),t:r.t}}),ymax:undefined})}
+ var f=frame(el,o),n=o.n,lo=Infinity,hi=-Infinity;
  function sc(a){a.forEach(function(v){if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}})}
  o.series.forEach(function(s){sc(s.ys);if(s.base)sc(s.base)});if(o.band){sc(o.band.lo);sc(o.band.hi)}
  (o.refs||[]).forEach(function(r){sc([r.y])});if(o.zero!==false){lo=Math.min(lo,0)}if(!isFinite(lo)){lo=0;hi=1}
  if(o.ymax!==undefined)hi=Math.min(hi,o.ymax);hi+=(hi-lo)*.04;
- var y=yaxis(f,lo,hi,o.yfmt),x=function(i){return f.m.l+i/Math.max(1,n-1)*(f.W-f.m.l-f.m.r)};
+ var y=yaxis(f,lo,hi,o.yfmt,o.log),x=function(i){return f.m.l+i/Math.max(1,n-1)*(f.W-f.m.l-f.m.r)};
  function pts(a){var s=[];a.forEach(function(v,i){if(isFinite(v))s.push(x(i).toFixed(1)+','+y(v).toFixed(1))});return s}
  if(o.band){var p=pts(o.band.hi).concat(pts(o.band.lo).reverse());f.svg.appendChild(mk('polygon',{'class':'bd',points:p.join(' ')}))}
  o.series.forEach(function(s){if(s.area){var b=s.base||s.ys.map(function(){return 0});
