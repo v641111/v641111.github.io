@@ -199,6 +199,11 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 .zf-wx small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
 .zf-wx b{font-size:13px;color:#e2e8f0}
 .zf-wx em{font-style:normal;font-size:11px;color:#94a3b8}
+.zf-wxa{display:block;margin-top:8px;max-width:270px;padding:9px 12px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-wxa:hover{border-color:#00dc82}
+.zf-wxa small{display:block;font-size:10.5px;color:#64748b;margin-bottom:3px}
+.zf-wxa b{font-size:13px;color:#e2e8f0;font-weight:600;line-height:1.5}
+.zf-wxa[hidden]{display:none}
 .zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
 .zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
 .zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
@@ -223,6 +228,7 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 #   nav_click     a link clicked, with where it sat (nav/footer/home/hub/content)
 #   lang_switch   the 中文 / EN toggle
 #   book_click    the author's book (footer card, home band, US hub)
+#   wechat_click  a WeChat article (home cards, footer 'latest' line)
 #   ui_interact   any button: tabs, filters, the IPO factor tool, calculators
 GA_ID = "G-PLLR9YHTZ0"
 CF_TOKEN = "04122e264ccb4267a6467b62e536078f"
@@ -261,10 +267,12 @@ ANALYTICS = ("<!--zx-analytics--><script>(function(){var h=location.hostname,"
 "used=1;gtag('event','tool_use',{content_group:g})},true);"
 "var cp=0;document.addEventListener('copy',function(){if(cp)return;cp=1;gtag('event','copy_text',{content_group:g})});"
 "function area(el){return el.closest('nav')?'nav':el.closest('footer')?'footer':"
-"el.closest('.snap,.mk,.mo,.trust,.bookband')?'home':el.closest('.panel')?'hub':'content'}"
+"el.closest('.snap,.mk,.mo,.trust,.bookband,.wxs')?'home':el.closest('.panel')?'hub':'content'}"
 "function txt(el){return (el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim().slice(0,60)}"
 "document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;"
-"var a=t.closest('a[href]');if(a){if(a.hasAttribute('data-book')){"
+"var a=t.closest('a[href]');if(a){if(a.hasAttribute('data-wxa')){"
+"gtag('event','wechat_click',{article:a.getAttribute('data-wxa'),link_text:txt(a),area:area(a),content_group:g});return}"
+"if(a.hasAttribute('data-book')){"
 "gtag('event','book_click',{book:a.getAttribute('data-book'),area:area(a),content_group:g});return}"
 "if(a.classList.contains('lbtn')){"
 "gtag('event','lang_switch',{to:txt(a)});return}"
@@ -294,7 +302,11 @@ WECHAT_QR = "https://zxcapitalgroup.com/assets/wechat-qr.png"
 WECHAT_CARD = (f'<a class="zf-wx" data-wx="footer" href="{WECHAT_QR}" target="_blank" rel="noopener">'
                f'<img src="{WECHAT_QR}" alt="微信公众号「珍兴资本」二维码" width="76" height="76" loading="lazy">'
                '<span><small>微信公众号</small><b>珍兴资本</b>'
-               '<em>美股复盘 · 港股打新分析<br>微信扫码，或搜索「珍兴资本」</em></span></a>')
+               '<em>美股复盘 · 港股打新分析<br>微信扫码，或搜索「珍兴资本」</em></span></a>'
+               '<a class="zf-wxa" data-wxa="" href="#" target="_blank" rel="noopener" hidden><small>公众号最新文章</small><b></b></a>'
+               "<script>(function(){var a=document.currentScript.previousElementSibling;"
+               "fetch('/data/wechat.json').then(function(r){return r.json()}).then(function(d){var x=d.articles&&d.articles[0];if(!x)return;"
+               "a.href=x.url;a.setAttribute('data-wxa',x.id);a.querySelector('b').textContent=x.title;a.hidden=false}).catch(function(){})})()</script>")
 
 
 def footer(lang='en'):

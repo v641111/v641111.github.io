@@ -454,6 +454,16 @@ body{overflow-x:clip}
 .trust>div:first-child{border-left:none}
 .trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
 .trust p{font-size:12.5px;color:#64748b;line-height:1.7}
+.wxs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.wxc{display:flex;flex-direction:column;border:1px solid #1c2433;border-radius:14px;overflow:hidden;background:#0b0f16;color:inherit;transition:border-color .2s,transform .2s}
+.wxc:hover{border-color:#00dc82;transform:translateY(-2px)}
+.wxc img{width:100%;aspect-ratio:2.35/1;object-fit:cover;display:block;background:#111827}
+.wxc div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.wxc small{font-size:11.5px;color:#64748b;font-family:'Space Mono',monospace}
+.wxc h3{font-size:16px;color:#f1f5f9;margin:0;line-height:1.45}
+.wxc p{font-size:13px;color:#94a3b8;line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wxc span{font-size:12.5px;color:#00dc82;margin-top:auto}
+.shd .sub a{color:#00dc82;margin-left:6px}
 .bookband{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;margin-bottom:28px;padding:26px 30px;border:1px solid #1c2433;border-radius:16px;color:inherit;background:radial-gradient(120% 140% at 0% 0%,rgba(0,220,130,.07),transparent 55%),#0b0f16;transition:border-color .2s}
 .bookband:hover{border-color:#00dc82}
 .bookband.hub{margin-top:22px}
@@ -494,6 +504,7 @@ body{overflow-x:clip}
  .hx{padding:0 16px}
  .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
  .more{grid-template-columns:1fr}
+ .wxs{grid-template-columns:1fr}
  .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
  .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
  .tl .d{display:none}
@@ -659,6 +670,7 @@ def gen_home(lang, today):
                                      "amber instead of carrying old numbers under today's date."),
               ("Primary sources", "Lockups come from Eastmoney's data centre, measured against "
                                   "exchange float; prospectus fields are read from HKEX filings.")])
+    h += wechat_band(zh, p)
     h += book_band(zh)
     h += '<div class="trust">' + ''.join(
         f'<div><h4>{a}</h4><p>{b}</p></div>' for a, b in trust) + '</div>'
@@ -670,6 +682,27 @@ def gen_home(lang, today):
                         "description": desc, "inLanguage": "zh-CN" if zh else "en"})
     g.page(f"{'zh/' if zh else ''}index.html", h)
     return path
+
+
+# ---------------------------------------------------------------- wechat
+def wechat_band(zh, p, n=3):
+    """Latest articles from the WeChat account (data/wechat.json, scripts/update_wechat.py). Chinese home only."""
+    if not zh:
+        return ""
+    try:
+        arts = json.load(open(os.path.join(ROOT, "data", "wechat.json"), encoding="utf-8"))["articles"][:n]
+    except Exception:
+        return ""
+    if not arts:
+        return ""
+    cards = "".join(
+        f'<a class="wxc" data-wxa="{esc(a["id"])}" href="{esc(a["url"])}" target="_blank" rel="noopener">'
+        + (f'<img src="{a["cover"]}" alt="" width="360" height="153" loading="lazy">' if a.get("cover") else "")
+        + f'<div><small>{a["date"]}</small><h3>{esc(a["title"])}</h3><p>{esc(a["desc"])}</p><span>阅读全文 →</span></div></a>'
+        for a in arts)
+    return (f'<div class="shd"><div><h2>公众号文章</h2><p class="sub">「珍兴资本」最新推送：美股复盘、港股打新分析。'
+            f'<a href="{g.WECHAT_QR}" target="_blank" rel="noopener" data-wx="home">扫码关注 →</a></p></div></div>'
+            f'<div class="wxs">{cards}</div>')
 
 
 # ---------------------------------------------------------------- book
