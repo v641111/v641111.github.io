@@ -1,0 +1,50 @@
+{
+ "AAPL": {
+  "file": "Aerial_view_of_Apple_Park_dllu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
+  "artist": "Daniel L. Lu (user:dllu)",
+  "license": "CC BY-SA 4.0"
+ },
+ "GOOGL": {
+  "file": "Google_Campus,_Mountain_View,_CA.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Google_Campus,_Mountain_View,_CA.jpg",
+  "artist": "Austin McKinley",
+  "license": "CC BY 3.0"
+ },
+ "META": {
+  "file": "Meta_HQ_2023.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Meta_HQ_2023.png",
+  "artist": "InvadingInvader",
+  "license": "CC BY-SA 4.0"
+ },
+ "TSLA": {
+  "file": "Gigafactory_Texas_Building_1_June_2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gigafactory_Texas_Building_1_June_2022.jpg",
+  "artist": "Larry D. Moore",
+  "license": "CC BY 4.0"
+ },
+ "JPM": {
+  "file": "270parkave_from_empirestate_03_14_2025_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:270parkave_from_empirestate_03_14_2025_(cropped).jpg",
+  "artist": "Jfendi",
+  "license": "CC BY-SA 4.0"
+ },
+ "BRK.B": {
+  "file": "OmahaKiewitPlaza.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:OmahaKiewitPlaza.jpg",
+  "artist": "JonClee86",
+  "license": "CC BY-SA 3.0"
+ },
+ "JNJ": {
+  "file": "Johnson_&_Johnson_(J&J)_(55143119004).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Johnson_%26_Johnson_(J%26J)_(55143119004).jpg",
+  "artist": "ajay_suresh",
+  "license": "CC BY 4.0"
+ },
+ "MAR": {
+  "file": "Marriott_International_Headquarters_01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Marriott_International_Headquarters_01.jpg",
+  "artist": "Farragutful",
+  "license": "CC BY-SA 4.0"
+ }
+}

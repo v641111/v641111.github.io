@@ -45,6 +45,13 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/refresh_market.py
 
+      # The curated ETF and stock pages (and the /etf/, /stock/ indexes):
+      # full price history, distributions, holdings and annual financials.
+      - name: Rebuild curated ETF and stock pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_picks.py || echo "::warning::curated etf/stock pages not refreshed"
+
       # /us-stock/: three years of daily bars for ~105 large caps, every
       # pattern backtested over the last 3 months and year, pages written
       # with the numbers and charts already in them.
@@ -107,7 +114,7 @@ jobs:
           # one path at a time: a single missing path (hkipo_facts.json does
           # not exist until the first prospectus is read) fails a whole
           # `git add` and nothing gets committed
-          for f in data/market.json us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
+          for f in data/market.json data/picks.json assets/picks us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then

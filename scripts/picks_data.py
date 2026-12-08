@@ -1,0 +1,184 @@
+"""Data for the curated ETF and stock pages (/etf/<T>.html, /stock/<T>.html).
+
+    load() -> dict(px, pr, div, info, hold, fin, fetched)
+      px   total-return closes (dividends reinvested), one column per ticker
+      pr   price-only closes
+      div  {ticker: Series of cash distributions per share}
+      info {ticker: yfinance .info subset}
+      hold {etf: dict(top=[(sym, name, pct)], sec=[(sector, pct)])}
+      fin  {stock: dict(years=[...], rev=[...], ni=[...], fcf=[...])}
+    PICKS_CACHE=path.pkl reuses / saves a download.
+
+Logos and headquarters photos are fetched once into assets/picks/ and then
+committed, so the daily build never depends on those hosts.
+"""
+import datetime
+import json
+import os
+import pickle
+import urllib.parse
+import urllib.request
+import warnings
+
+import pandas as pd
+
+warnings.filterwarnings("ignore")
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSET_DIR = os.path.join(ROOT, "assets", "picks")
+
+ETF_T = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPQ", "SOXX", "SMH", "SGOV"]
+STOCK_T = ["AAPL", "GOOGL", "META", "TSLA", "JPM", "BRK.B", "JNJ", "MAR"]
+BENCH = ["SPY"]
+YAHOO = {"BRK.B": "BRK-B"}
+
+# Wikimedia Commons file for each company's headquarters / campus.
+PHOTOS = {
+    "AAPL": "Aerial_view_of_Apple_Park_dllu.jpg",
+    "GOOGL": "Google_Campus,_Mountain_View,_CA.jpg",
+    "META": "Meta_HQ_2023.png",
+    "TSLA": "Gigafactory_Texas_Building_1_June_2022.jpg",
+    "JPM": "270parkave_from_empirestate_03_14_2025_(cropped).jpg",
+    "BRK.B": "OmahaKiewitPlaza.jpg",
+    "JNJ": "Johnson_&_Johnson_(J&J)_(55143119004).jpg",
+    "MAR": "Marriott_International_Headquarters_01.jpg",
+}
+UA = {"User-Agent": "ZXCapitalSiteBuilder/1.0 (static site build script)"}
+
+INFO_KEYS = ["longName", "netExpenseRatio", "totalAssets", "fundInceptionDate", "fundFamily", "category",
+             "marketCap", "trailingPE", "forwardPE", "dividendYield", "trailingAnnualDividendRate", "payoutRatio",
+             "totalRevenue", "revenueGrowth", "profitMargins", "operatingMargins", "returnOnEquity",
+             "fiftyTwoWeekHigh", "fiftyTwoWeekLow", "beta", "fullTimeEmployees", "priceToBook", "bookValue",
+             "regularMarketPrice", "previousClose", "sector", "industry", "website", "city", "state"]
+
+
+def ysym(t):
+    return YAHOO.get(t, t)
+
+
+def _get(url, timeout=30):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
+def fetch_assets():
+    """Download any logo / photo not yet on disk. Returns photo credits."""
+    os.makedirs(os.path.join(ASSET_DIR, "logo"), exist_ok=True)
+    os.makedirs(os.path.join(ASSET_DIR, "photo"), exist_ok=True)
+    cred_path = os.path.join(ASSET_DIR, "credits.json")
+    cred = json.load(open(cred_path, encoding="utf-8")) if os.path.exists(cred_path) else {}
+    for t in ETF_T + STOCK_T:
+        f = os.path.join(ASSET_DIR, "logo", t.replace(".", "-") + ".png")
+        if not os.path.exists(f):
+            try:
+                b = _get(f"https://financialmodelingprep.com/image-stock/{ysym(t)}.png")
+                if b[:4] == b"\x89PNG":
+                    open(f, "wb").write(b)
+            except Exception as e:  # a missing logo falls back to a letter badge
+                print("  logo", t, e)
+    for t, fn in PHOTOS.items():
+        f = os.path.join(ASSET_DIR, "photo", t.replace(".", "-") + ".jpg")
+        if os.path.exists(f) and t in cred:
+            continue
+        try:
+            q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
+                 "&iiprop=url|extmetadata&iiurlwidth=1400&titles=" + urllib.parse.quote("File:" + fn))
+            pg = next(iter(json.loads(_get(q))["query"]["pages"].values()))
+            ii = pg["imageinfo"][0]
+            md = ii.get("extmetadata", {})
+            import re
+            strip = lambda s: re.sub(r"<[^>]+>", "", s or "").strip()
+            b = _get(ii["thumburl"])
+            if fn.lower().endswith(".png"):  # re-encode as jpeg to keep the page light
+                from PIL import Image
+                import io
+                im = Image.open(io.BytesIO(b)).convert("RGB")
+                buf = io.BytesIO()
+                im.save(buf, "JPEG", quality=82)
+                b = buf.getvalue()
+            open(f, "wb").write(b)
+            cred[t] = dict(file=fn, page=ii["descriptionurl"], artist=strip(md.get("Artist", {}).get("value"))[:80],
+                           license=strip(md.get("LicenseShortName", {}).get("value")))
+        except Exception as e:
+            print("  photo", t, e)
+    json.dump(cred, open(cred_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return cred
+
+
+def _holdings(tk):
+    try:
+        fd = tk.funds_data
+        th = fd.top_holdings
+        top = [(str(i), str(r.get("Name", i)), float(r.get("Holding Percent", 0)) * 100) for i, r in th.iterrows()]
+        sw = fd.sector_weightings or {}
+        sec = sorted(((k, float(v) * 100) for k, v in sw.items() if v), key=lambda x: -x[1])
+        return dict(top=top, sec=sec)
+    except Exception as e:
+        print("  holdings", tk.ticker, e)
+        return dict(top=[], sec=[])
+
+
+def _fin(tk):
+    try:
+        inc = tk.income_stmt
+        cf = tk.cashflow
+        cols = sorted(inc.columns)[-4:]
+
+        def row(df, names, c):
+            for n in names:
+                if n in df.index and c in df.columns:
+                    v = df.loc[n, c]
+                    if v == v:
+                        return float(v)
+            return None
+        return dict(years=[c.year for c in cols],
+                    rev=[row(inc, ["Total Revenue", "Operating Revenue"], c) for c in cols],
+                    ni=[row(inc, ["Net Income", "Net Income Common Stockholders"], c) for c in cols],
+                    fcf=[row(cf, ["Free Cash Flow"], c) for c in cols])
+    except Exception as e:
+        print("  financials", tk.ticker, e)
+        return None
+
+
+def load():
+    cache = os.environ.get("PICKS_CACHE")
+    if cache and os.path.exists(cache):
+        return pickle.load(open(cache, "rb"))
+    import yfinance as yf
+    tick = ETF_T + STOCK_T + BENCH
+    syms = [ysym(t) for t in tick]
+    raw = yf.download(syms, period="max", auto_adjust=False, actions=True, progress=False, threads=True)
+    back = {ysym(t): t for t in tick}
+    adj = raw["Adj Close"].rename(columns=back)
+    cl = raw["Close"].rename(columns=back)
+    dv = raw["Dividends"].rename(columns=back)
+    px = adj[tick].dropna(how="all")
+    pr = cl[tick].dropna(how="all")
+    div = {t: dv[t][dv[t] > 0].dropna() for t in tick}
+    info, hold, fin = {}, {}, {}
+    for t in ETF_T + STOCK_T:
+        tk = yf.Ticker(ysym(t))
+        try:
+            i = tk.info
+        except Exception:
+            i = {}
+        info[t] = {k: i.get(k) for k in INFO_KEYS}
+        if t in ETF_T:
+            hold[t] = _holdings(tk)
+        else:
+            fin[t] = _fin(tk)
+    d = dict(px=px, pr=pr, div=div, info=info, hold=hold, fin=fin,
+             fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    if cache:
+        pickle.dump(d, open(cache, "wb"))
+    return d
+
+
+if __name__ == "__main__":
+    print(fetch_assets())
+    d = load()
+    print(d["px"].tail(2).T)
+    for t in ETF_T:
+        print(t, d["hold"][t]["top"][:3], d["hold"][t]["sec"][:2], len(d["div"][t]))
+    for t in STOCK_T:
+        print(t, d["fin"][t])

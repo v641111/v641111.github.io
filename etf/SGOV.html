@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGOV iShares 0-3 Month Treasury Bond ETF: features, backtest and tax | ZX Capital</title><meta name="description" content="SGOV (iShares 0-3 Month Treasury Bond ETF): Treasury bills you can use like cash. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, hol">
+<link rel="canonical" href="https://zxcapitalgroup.com/etf/SGOV.html">
+<link rel="alternate" hreflang="en" href="https://zxcapitalgroup.com/etf/SGOV.html">
+<link rel="alternate" hreflang="zh" href="https://zxcapitalgroup.com/zh/etf/SGOV.html">
+<link rel="alternate" hreflang="x-default" href="https://zxcapitalgroup.com/etf/SGOV.html">
+<meta property="og:title" content="SGOV iShares 0-3 Month Treasury Bond ETF: features, backtest and tax | ZX Capital"><meta property="og:description" content="SGOV (iShares 0-3 Month Treasury Bond ETF): Treasury bills you can use like cash. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, hol">
+<meta property="og:url" content="https://zxcapitalgroup.com/etf/SGOV.html"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="SGOV iShares 0-3 Month Treasury Bond ETF: features, backtest and tax | ZX Capital"><meta name="twitter:description" content="SGOV (iShares 0-3 Month Treasury Bond ETF): Treasury bills you can use like cash. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, hol">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#06080d;--bg2:#080b12;--card:#0d1117;--bdr:#161d2a;--g:#00dc82;--gd:#00b36b;--r:#ff4d6a;--amb:#f0a050;--t:#e2e8f0;--tm:#94a3b8;--td:#64748b;--tb:#f1f5f9}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans','Noto Sans SC',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.mono{font-family:'Space Mono','Courier New',monospace}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:100;background:rgba(6,8,13,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1100px;margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--tb)}.logo-i{width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,var(--g),var(--gd));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--bg);font-family:'Space Mono',monospace}
+.nlinks{display:flex;gap:24px;align-items:center}.nlinks a{color:var(--tm);font-size:13px;font-weight:500;transition:color .2s}.nlinks a:hover,.nlinks a.on{color:var(--g)}
+.lbtn{background:var(--bdr);color:var(--tm);border:none;padding:5px 12px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Space Mono',monospace;text-decoration:none}
+.mbtn{display:none;background:none;border:none;color:var(--t);font-size:22px;cursor:pointer}.mmenu{display:none;background:var(--bg2);border-top:1px solid var(--bdr);padding:12px 20px}.mmenu a{display:block;padding:10px 0;color:var(--tm);font-size:14px}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px}.hero-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.03) 1px,transparent 0);background-size:40px 40px;pointer-events:none}
+.hero-glow{position:absolute;top:15%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,130,.07),transparent 70%);pointer-events:none;animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+.hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1.12;letter-spacing:-.025em;background:linear-gradient(135deg,#f1f5f9,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0}
+.hero p{font-size:17px;color:var(--td);max-width:560px;margin:0 auto 32px}
+.bp{display:inline-block;background:linear-gradient(135deg,var(--g),var(--gd));color:var(--bg);padding:13px 30px;border-radius:8px;font-weight:700;font-size:14px;transition:all .3s;border:none;cursor:pointer}.bp:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,220,130,.3)}
+.bo{display:inline-block;background:transparent;color:var(--t);border:1px solid var(--bdr);padding:13px 30px;border-radius:8px;font-weight:500;font-size:14px;transition:all .3s}.bo:hover{border-color:var(--g);color:var(--g)}
+.tag{display:inline-block;background:rgba(0,220,130,.12);color:var(--g);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:26px;transition:all .3s}.card:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,220,130,.06)}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:32px;border-top:1px solid var(--bdr);margin-top:48px}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--bdr)}table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--card);color:var(--td);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.06em;padding:13px 16px;text-align:left;border-bottom:1px solid var(--bdr);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid var(--bg);white-space:nowrap}tr:hover td{background:var(--card)}.tk{font-family:'Space Mono',monospace;color:var(--g);font-weight:700}.pos{color:var(--g)}.neg{color:var(--r)}
+.met{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:18px 20px}.met-l{font-size:11px;color:var(--td);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.met-v{font-size:20px;font-weight:700;font-family:'Space Mono',monospace}
+.bar-t{height:6px;background:var(--bdr);border-radius:3px;margin-top:4px}.bar-f{height:100%;border-radius:3px;background:var(--g)}
+.sec{padding:70px 20px;max-width:1100px;margin:0 auto}.sec-a{background:var(--bg2);padding:70px 0}.sec h2{font-size:32px;font-weight:700;margin-bottom:8px}.sub{color:var(--td);margin-bottom:32px}
+.bc{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--td);margin-bottom:24px;flex-wrap:wrap}.bc a{color:var(--tm)}.bc a:hover{color:var(--g)}
+.disc{background:var(--card);border:1px solid #2a1c1c;border-radius:14px;padding:28px 32px;max-width:900px;margin:0 auto}.disc h3{font-size:15px;font-weight:700;color:var(--amb);margin-bottom:12px}.disc p{font-size:12px;color:var(--td);line-height:1.7;margin-bottom:8px}
+.dh{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}.di{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,rgba(0,220,130,.15),var(--card));border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;color:var(--g)}.dp{margin-left:auto;text-align:right}
+footer{border-top:1px solid var(--bdr);padding:40px 20px 24px;background:var(--bg)}.fi{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}.fb{display:flex;align-items:center;gap:8px}.fc{color:var(--td);font-size:11px}
+.calc-box{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:32px}.calc-box label{display:block;font-size:12px;color:var(--td);margin-bottom:6px;font-weight:500}
+.calc-box input,.calc-box select{width:100%;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:12px 14px;color:var(--t);font-size:15px;font-family:'Space Mono',monospace;outline:none;margin-bottom:16px}
+.calc-box select{font-family:'DM Sans',sans-serif;cursor:pointer}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:24px}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.fu{animation:fadeup .6s ease both}.fd1{animation-delay:.1s}.fd2{animation-delay:.2s}.fd3{animation-delay:.3s}
+.ndrop{position:relative;display:inline-block}.ndrop .ndt{color:#94a3b8;font-size:13px;font-weight:500;cursor:default;white-space:nowrap;transition:color .2s}.ndrop .ndt i{font-style:normal;font-size:9px;margin-left:4px;opacity:.75}.ndrop:hover .ndt,.ndrop:focus-within .ndt{color:#00dc82}.ndrop::after{content:"";position:absolute;top:100%;left:0;right:0;height:12px}.ndm{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%) translateY(-5px);min-width:178px;background:#0d1117;border:1px solid #1e2636;border-radius:11px;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}.ndrop:hover .ndm,.ndrop:focus-within .ndm{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.ndm a{display:block;padding:9px 13px;border-radius:8px;font-size:13px;color:#94a3b8;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}.ndm a:hover{background:rgba(0,220,130,.1);color:#00dc82}.ndm a.ndcur{color:#00dc82;font-weight:700;background:rgba(0,220,130,.07)}.mmenu .ndgrp{display:block;padding:10px 0 4px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b}@media(max-width:768px){.ndrop{display:none!important}}@media(max-width:768px){.nlinks{display:none!important}.mbtn{display:flex!important}.g4,.sg{grid-template-columns:repeat(2,1fr)}.dh{flex-direction:column;align-items:flex-start}.dp{margin-left:0;text-align:left}.hero h1{font-size:32px!important}.mmenu.open{display:block!important}}
+@media(max-width:500px){td,th{padding:10px;font-size:12px}.g3{grid-template-columns:repeat(2,1fr)}}</style><style id="zx-site">::selection{background:rgba(0,220,130,.28);color:#fff}
+html{scrollbar-color:#1e2636 #06080d}
+:focus-visible{outline:2px solid #00dc82;outline-offset:2px;border-radius:4px}
+footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-gradient(180deg,#06080d,#04060a)}
+.zf-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 3fr;gap:44px}
+.zf-brand .logo{font-size:15px}
+.zf-brand p{color:#64748b;font-size:12.5px;line-height:1.75;margin-top:14px;max-width:270px}
+.zf-book{display:flex;gap:12px;align-items:center;margin-top:18px;padding:10px 12px;max-width:270px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-book:hover{border-color:#00dc82}
+.zf-book img{width:38px;height:61px;border-radius:3px;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.5);flex:none}
+.zf-book span{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.zf-book small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
+.zf-book b{font-size:13px;color:#e2e8f0}
+.zf-book em{font-style:normal;font-size:11px;color:#00dc82}
+.zf-wx{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;max-width:270px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-wx:hover{border-color:#00dc82}
+.zf-wx img{width:76px;height:76px;border-radius:6px;background:#fff;flex:none}
+.zf-wx span{display:flex;flex-direction:column;gap:3px;line-height:1.4}
+.zf-wx small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
+.zf-wx b{font-size:13px;color:#e2e8f0}
+.zf-wx em{font-style:normal;font-size:11px;color:#94a3b8}
+.zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
+.zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
+.zf-cols a:hover{color:#00dc82}
+.zf-bot{max-width:1100px;margin:34px auto 0;padding-top:18px;border-top:1px solid #161d2a;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#4b5567;font-size:11.5px}
+@media(max-width:860px){.zf-in{grid-template-columns:1fr;gap:28px}.zf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.zf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><!--zx-icon--><link rel="icon" href="https://zxcapitalgroup.com/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://zxcapitalgroup.com/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://zxcapitalgroup.com/apple-touch-icon.png"><!--/zx-icon--><!--zx-analytics--><script>(function(){var h=location.hostname,on=/(^|\.)zxcapitalgroup\.com$/.test(h),q=location.search,dbg=/[?&]zxa=1/.test(q),k='zx_noga',off=0;function note(t){var f=function(){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0e131b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px 16px;font:13px/1.5 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)};document.body?f():document.addEventListener('DOMContentLoaded',f)}try{var dm=on?';domain=.zxcapitalgroup.com':'';if(/[?&]zxa=off/.test(q)){localStorage.setItem(k,'1');document.cookie=k+'=1'+dm+';path=/;max-age=34560000;SameSite=Lax';note('已关闭本浏览器的统计 · Analytics off for this browser')}if(/[?&]zxa=on/.test(q)){localStorage.removeItem(k);document.cookie=k+'='+dm+';path=/;max-age=0';note('已恢复本浏览器的统计 · Analytics back on for this browser')}off=localStorage.getItem(k)||/(^|; )zx_noga=1/.test(document.cookie)}catch(e){}if(off&&!dbg)return;if(!on&&!dbg)return;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-PLLR9YHTZ0';document.head.appendChild(s);var c=document.createElement('script');c.defer=1;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon','{"token":"04122e264ccb4267a6467b62e536078f"}');document.head.appendChild(c);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var p=location.pathname.replace(/^\/zh(?=\/)/,''),g=/^(lof|options)\./.test(h)||/^\/(a-share|cb)\//.test(p)?'A股':/^usoption\./.test(h)||/^\/(us|valuation|us-stock|etf|stock)\//.test(p)?'美股':/^\/hk\//.test(p)?'港股':/^\/gold\//.test(p)?'黄金':/^\/(btc|crypto|defi)\//.test(p)?'加密':/^\/calculator\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';gtag('js',new Date());gtag('config','G-PLLR9YHTZ0',{content_group:g,page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});var ua=navigator.userAgent||'';if(navigator.webdriver||/HeadlessChrome|bot|spider|crawl|Lighthouse|PhantomJS|Python|curl/i.test(ua))gtag('event','bot_suspect',{content_group:g});var vt=0,rd={30:'read_30s',90:'read_90s',180:'read_3min'};setInterval(function(){if(document.visibilityState!=='visible')return;vt+=5;if(rd[vt])gtag('event',rd[vt],{content_group:g})},5000);var used=0;document.addEventListener('input',function(e){if(used||!e.target.closest||!e.target.closest('input,select,textarea'))return;used=1;gtag('event','tool_use',{content_group:g})},true);var cp=0;document.addEventListener('copy',function(){if(cp)return;cp=1;gtag('event','copy_text',{content_group:g})});function area(el){return el.closest('nav')?'nav':el.closest('footer')?'footer':el.closest('.snap,.mk,.mo,.trust,.bookband')?'home':el.closest('.panel')?'hub':'content'}function txt(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)}document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var a=t.closest('a[href]');if(a){if(a.hasAttribute('data-book')){gtag('event','book_click',{book:a.getAttribute('data-book'),area:area(a),content_group:g});return}if(a.classList.contains('lbtn')){gtag('event','lang_switch',{to:txt(a)});return}gtag('event','nav_click',{link_text:txt(a),link_url:a.href,area:area(a),content_group:g});return}var b=t.closest('button');if(b)gtag('event','ui_interact',{control:txt(b)||b.getAttribute('aria-label')||'',area:area(b),content_group:g})},true)})();</script><!--/zx-analytics--><style>
+body{overflow-x:clip}
+.hx{max-width:1160px;margin:0 auto;padding:0 24px}
+.hhero{position:relative;padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hhero>.hglow{position:absolute;z-index:0;left:50%;top:0;width:100vw;transform:translateX(-50%);height:640px;pointer-events:none;
+ background:radial-gradient(560px 320px at 24% 36%,rgba(0,220,130,.10),transparent 70%),
+ radial-gradient(420px 260px at 80% 20%,rgba(95,240,180,.05),transparent 70%),
+ radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0) 0 0/36px 36px;
+ -webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hhero>div:not(.hglow){position:relative}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:12px;color:#5ff0b4;background:rgba(0,220,130,.07);
+ border:1px solid rgba(0,220,130,.22);padding:6px 13px;border-radius:999px;font-weight:600;letter-spacing:.06em}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#00dc82;box-shadow:0 0 0 3px rgba(0,220,130,.18);animation:zp 2.4s infinite}
+@keyframes zp{0%,100%{box-shadow:0 0 0 3px rgba(0,220,130,.18)}50%{box-shadow:0 0 0 6px rgba(0,220,130,.04)}}
+.hhero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
+.hhero h1 b{font-weight:700;background:linear-gradient(120deg,#00dc82 10%,#5ff0b4 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hhero .lede{color:#94a3b8;font-size:16px;line-height:1.85;max-width:540px}
+.hcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hcta .bp,.hcta .bo{padding:12px 24px}
+.snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
+ box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
+.snap-h{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:11px;color:#64748b;
+ letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #161d2a;background:rgba(255,255,255,.012)}
+.snap-h b{color:#94a3b8;font-weight:600;font-family:'Space Mono',monospace;letter-spacing:0;text-transform:none}
+.snap-r{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:16px 22px;border-top:1px solid rgba(22,29,42,.75);
+ align-items:center;transition:background .15s;color:inherit}
+.snap-r:first-of-type{border-top:none}
+.snap-r:hover{background:rgba(0,220,130,.035)}
+.snap-m{font-size:11px;font-weight:700;color:#5ff0b4;background:rgba(0,220,130,.08);border-radius:6px;padding:3px 0;text-align:center}
+.snap-k{font-size:12px;color:#94a3b8}
+.snap-s{font-size:11.5px;color:#64748b;margin-top:3px}
+.snap-v{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:#f1f5f9;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
+.shd h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#f1f5f9}
+.shd p{color:#64748b;font-size:13.5px;margin-top:6px}
+.mkts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:64px}
+.mk{background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;display:flex;flex-direction:column;
+ overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.mk:hover{border-color:#223049;box-shadow:0 24px 60px -30px rgba(0,220,130,.18)}
+.mk-h{padding:22px 22px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mk-h .en{font-size:10.5px;color:#64748b;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.mk-h h3{font-size:24px;font-weight:700;letter-spacing:-.02em;color:#f1f5f9;margin-top:2px}
+.mk-go{font-size:12px;color:#94a3b8;border:1px solid #1e2636;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:all .15s}
+.mk-go:hover{color:#00dc82;border-color:rgba(0,220,130,.45)}
+.mk-viz{padding:14px 22px 20px;min-height:196px;flex:1;display:flex;flex-direction:column}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#64748b;margin-bottom:12px}
+.cap .mono{color:#94a3b8;font-weight:700}
+.vbars{display:flex;align-items:flex-end;gap:5px;flex:1;min-height:118px;padding-top:18px}
+.vbars.big{height:220px;flex:none}
+.vbars .b{flex:1;height:var(--h);background:rgba(0,220,130,.30);border-radius:3px 3px 1px 1px;position:relative;min-height:2px;transition:background .15s}
+.vbars .b:hover{background:rgba(0,220,130,.6)}
+.vbars .b.cur{background:#00dc82}
+.vbars .b.pk{background:rgba(0,220,130,.62)}
+.vbars .b em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;font-style:normal;font-size:10px;
+ color:#e2e8f0;white-space:nowrap;font-family:'Space Mono',monospace}
+.vbars .b:last-child em,.vbars .b:nth-last-child(2) em{left:auto;right:0;transform:none}
+.vlab{display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-top:7px}
+.ipos{display:flex;flex-direction:column;margin-bottom:14px}
+.ipo{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(22,29,42,.7);font-size:13px}
+.ipo:first-child{border-top:none;padding-top:2px}
+.ipo .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e8f0;font-weight:600}
+.ipo .nm i{font-style:normal;color:#64748b;font-weight:400;font-size:11px;margin-left:3px}
+.ipo .fee{text-align:right;color:#94a3b8;font-size:12px}
+.st{font-size:10.5px;padding:3px 8px;border-radius:999px;background:#161d2a;color:#94a3b8;white-space:nowrap}
+.st.on{background:rgba(0,220,130,.12);color:#5ff0b4}
+.hkst{font-size:11.5px;color:#64748b;line-height:1.7;margin-top:auto;padding-top:11px;border-top:1px dashed #1e2636}
+.hkst b{color:#e2e8f0}
+.empty{color:#64748b;font-size:13px;padding:24px 0}
+.d1s{display:flex;gap:3px;align-items:stretch;margin-bottom:6px;padding-top:14px}
+.d1{flex:1;display:flex;flex-direction:column;cursor:default}
+.d1 .u{height:56px;display:flex;align-items:flex-end;border-bottom:1px solid #2a3446}
+.d1 .dn{height:16px;display:flex;align-items:flex-start}
+.d1 i{display:block;width:100%;border-radius:2px 2px 0 0;background:rgba(95,240,180,.75);position:relative}
+.d1 .dn i{background:rgba(244,92,116,.8);border-radius:0 0 2px 2px}
+.d1:hover i{filter:brightness(1.25)}
+.d1 em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font-style:normal;font-size:9px;color:#5ff0b4;font-family:'Space Mono',monospace;white-space:nowrap}
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:88px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:11.5px}
+.hb .k{color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:9px;background:rgba(255,255,255,.03);border-radius:3px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:rgba(0,220,130,.55);border-radius:3px}
+.hb:first-child .t i{background:#00dc82}
+.hb .v{color:#e2e8f0;text-align:right;font-size:11px}
+.tools{border-top:1px solid #161d2a;margin-top:auto;background:rgba(0,0,0,.12)}
+.tl{display:flex;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid rgba(22,29,42,.75);transition:background .15s;color:inherit}
+.tl:first-child{border-top:none}
+.tl:hover{background:rgba(0,220,130,.045)}
+.tl .tx{min-width:0}
+.tl .n{font-size:14px;font-weight:600;color:#e2e8f0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tl .ext{color:#64748b;font-size:11px;font-weight:400}
+.tl .d{font-size:12px;color:#64748b;line-height:1.55;margin-top:3px}
+.tl .ar{margin-left:auto;color:#3a4556;transition:transform .15s,color .15s;flex-shrink:0}
+.tl:hover .ar{color:#00dc82;transform:translateX(3px)}
+.fr{font-size:10px;font-family:'Space Mono',monospace;font-weight:400;color:#64748b;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+ border:1px solid #1b2333;border-radius:999px;padding:1px 8px 1px 7px}
+.fr::before{content:"";width:5px;height:5px;border-radius:50%;background:#3a4556}
+.fr.ok::before,.fr.live::before{background:#00dc82}
+.fr.live::before{animation:zp 2.4s infinite}
+.fr.old{color:#f0a050;border-color:rgba(240,160,80,.3)}
+.fr.old::before{background:#f0a050}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:56px}
+.mo{background:#0d1117;border:1px solid #161d2a;border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s;color:inherit;display:block}
+.mo:hover{border-color:rgba(0,220,130,.4);transform:translateY(-2px)}
+.mo .n{font-size:14.5px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mo .d{font-size:12px;color:#64748b;line-height:1.6;margin-top:6px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #161d2a;border-radius:16px;overflow:hidden;margin-bottom:28px}
+.trust>div{padding:20px 22px;border-left:1px solid #161d2a}
+.trust>div:first-child{border-left:none}
+.trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
+.trust p{font-size:12.5px;color:#64748b;line-height:1.7}
+.bookband{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;margin-bottom:28px;padding:26px 30px;border:1px solid #1c2433;border-radius:16px;color:inherit;background:radial-gradient(120% 140% at 0% 0%,rgba(0,220,130,.07),transparent 55%),#0b0f16;transition:border-color .2s}
+.bookband:hover{border-color:#00dc82}
+.bookband.hub{margin-top:22px}
+.bookband img{width:120px;height:192px;object-fit:cover;border-radius:5px;box-shadow:0 14px 30px -8px rgba(0,0,0,.7)}
+.bk-e{font-size:11.5px;letter-spacing:.08em;color:#00dc82;font-weight:700}
+.bookband h3{font-size:22px;color:#f1f5f9;margin:6px 0 2px}
+.bk-s{font-size:13px;color:#94a3b8}
+.bookband p{font-size:13.5px;color:#94a3b8;line-height:1.8;margin:12px 0 16px;max-width:640px}
+.bk-f{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bk-c{background:#00dc82;color:#04120b;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:9px}
+.bk-m{font-size:12px;color:#64748b}
+.fine{font-size:11.5px;color:#4b5567;line-height:1.7;margin-bottom:60px}
+.fine a{color:#64748b;text-decoration:underline;text-underline-offset:2px}
+.hub-h{padding:44px 0 26px}
+.hub-h h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.035em;color:#f1f5f9;margin:14px 0 12px}
+.hub-h p{color:#94a3b8;font-size:15px;line-height:1.8;max-width:720px}
+.hubgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-bottom:56px;align-items:start}
+.panel{background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;overflow:hidden}
+.panel .mk-viz{min-height:0;padding:22px}
+.plan{padding:18px 22px;border-top:1px solid #161d2a}
+.plan h4{font-size:12px;color:#f0a050;margin-bottom:8px;letter-spacing:.04em}
+.plan li{font-size:12.5px;color:#64748b;line-height:1.9;margin-left:16px}
+.src{width:100%;border-collapse:collapse;font-size:13px}
+.src th{text-align:left;font-size:10.5px;color:#64748b;letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;border-bottom:1px solid #161d2a;background:#0a0e15;white-space:nowrap}
+.src td{padding:12px 14px;border-bottom:1px solid rgba(22,29,42,.7);vertical-align:top;white-space:normal;color:#94a3b8;line-height:1.6}
+.src td:first-child{color:#e2e8f0;font-weight:600;white-space:nowrap}
+.src tr:hover td{background:transparent}
+.prose{max-width:760px}
+.prose p{color:#94a3b8;font-size:14.5px;line-height:1.9;margin-bottom:14px}
+.prose h2{font-size:20px;color:#f1f5f9;margin:36px 0 12px;letter-spacing:-.02em}
+@media(max-width:980px){
+ .hhero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
+ .mkts{grid-template-columns:1fr}
+ .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hubgrid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .hx{padding:0 16px}
+ .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
+ .more{grid-template-columns:1fr}
+ .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
+ .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
+ .tl .d{display:none}
+ .src td:first-child{white-space:normal}
+}
+</style><style>
+.zt .hub-h{padding:40px 0 20px}
+.zt .meta{font-size:12.5px;color:#64748b;margin-top:10px;line-height:1.7}
+.zt .meta b{color:#94a3b8;font-weight:500}
+.tnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px;padding-bottom:18px;border-bottom:1px solid #161d2a}
+.tnav a{font-size:13px;color:#94a3b8;padding:7px 14px;border-radius:999px;border:1px solid #1c2433;background:#0b0f16;transition:all .15s}
+.tnav a:hover{color:#e2e8f0;border-color:#2a3446}
+.tnav a.on{color:#06080d;background:#e2e8f0;border-color:#e2e8f0;font-weight:600}
+.tlx{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+.tlin{position:sticky;top:78px;background:#0b0f16;border:1px solid #161d2a;border-radius:16px;padding:18px 18px 8px}
+.tlin h3{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:600;margin:4px 0 12px;text-transform:uppercase}
+.tlin hr{border:0;border-top:1px solid #161d2a;margin:6px 0 16px}
+.fld{margin-bottom:14px}
+.fld>label{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#94a3b8;margin-bottom:6px}
+.fld>label em{font-style:normal;color:#64748b;font-size:11.5px}
+.inp{display:flex;align-items:center;background:#06080d;border:1px solid #1c2433;border-radius:10px;padding:0 12px;transition:border-color .15s}
+.inp:focus-within{border-color:#00dc82}
+.inp span{color:#64748b;font-size:13px;font-family:'Space Mono',monospace;white-space:nowrap}
+.inp input,.inp select{flex:1;min-width:0;width:auto;height:auto;background:none;border:0;outline:0;color:#f1f5f9;font:500 15px 'Space Mono',monospace;padding:11px 6px}
+.inp select{font-family:'DM Sans','Noto Sans SC',sans-serif;cursor:pointer;padding-left:0}
+.inp select option{background:#0b0f16}
+.inp input:disabled{color:#00dc82}
+.zt input[type=range]{width:100%;height:4px;accent-color:#00dc82;margin:9px 0 2px;cursor:pointer}
+.seg{display:flex;background:#06080d;border:1px solid #1c2433;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;font:inherit;font-size:12.5px;color:#94a3b8;background:none;border:0;border-radius:7px;padding:7px 8px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:#e2e8f0}
+.seg button.on{background:#1c2433;color:#f1f5f9;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{font:inherit;font-size:12px;color:#cbd5e1;background:#0e131b;border:1px solid #1c2433;border-radius:999px;padding:5px 11px;cursor:pointer}
+.chips button:hover,.chips button.on{border-color:#00dc82;color:#00dc82}
+.wrow{display:grid;grid-template-columns:88px 1fr 58px;gap:8px;align-items:center;margin-bottom:8px;font-size:12.5px;color:#cbd5e1}
+.wrow input[type=range]{margin:0}
+.wrow .inp{padding:0 6px}.wrow .inp input{padding:6px 2px;font-size:13px;text-align:right}
+.wsum{font-size:12px;color:#64748b;margin:4px 0 14px}.wsum b{color:#e2e8f0}.wsum.bad b{color:#f0a050}
+.tlout{min-width:0}
+.verdict{font-size:15.5px;color:#e2e8f0;line-height:1.85;background:#0b0f16;border:1px solid #161d2a;border-left:3px solid #00dc82;border-radius:12px;padding:15px 18px;margin:0 0 16px}
+.verdict b{color:#fff;font-family:'Space Mono',monospace;font-weight:700}
+.verdict.warn{border-left-color:#f0a050}
+.ukp{display:grid;grid-template-columns:repeat(4,1fr);background:#0b0f16;border:1px solid #161d2a;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.ukp div{padding:15px 16px;box-shadow:inset -1px -1px 0 #161d2a;min-width:0}
+.ukp small{display:block;font-size:12px;color:#64748b;margin-bottom:6px}
+.ukp b{display:block;font-family:'Space Mono',monospace;font-size:20px;color:#f1f5f9;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ukp em{display:block;font-style:normal;font-size:11.5px;color:#64748b;margin-top:4px}
+.ukp b.g{color:#00dc82}
+.uch{border:1px solid #161d2a;border-radius:14px;background:#0b0f16;padding:14px 14px 8px;margin-bottom:16px}
+.uch h4{font-size:13.5px;color:#cbd5e1;font-weight:600;margin:2px 2px 4px}
+.zt .tcap{font-size:12.5px;color:#64748b;margin:0 2px 8px;line-height:1.7}
+.ct{position:relative;min-height:120px}
+.ct svg{display:block;width:100%;overflow:visible}
+.sv .gl{stroke:#161d2a}.sv .ax{stroke:#334155}
+.sv text{fill:#64748b;font-size:11px;font-family:'Space Mono',monospace}
+.sv .s1{fill:none;stroke:#00dc82;stroke-width:2.2}.sv .s2{fill:none;stroke:#60a5fa;stroke-width:1.8}
+.sv .s3{fill:none;stroke:#f0a050;stroke-width:1.6;stroke-dasharray:5 4}.sv .s4{fill:none;stroke:#a78bfa;stroke-width:1.5}
+.sv .s5{fill:none;stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:3 3}
+.sv .a1{fill:rgba(96,165,250,.28)}.sv .a2{fill:rgba(0,220,130,.30)}.sv .a3{fill:rgba(240,74,90,.30)}
+.sv .bd{fill:rgba(0,220,130,.12)}
+.sv .rf{stroke:#f0a050;stroke-dasharray:4 4}.sv .rft{fill:#f0a050;font-size:11px}
+.sv .vl{stroke:#475569;stroke-dasharray:3 3}.sv .dot{stroke:#06080d;stroke-width:2}
+.sv .b1{fill:#60a5fa}
+html[lang=zh] .sv .up{fill:#f04a5a}html[lang=zh] .sv .dn{fill:#16c784}
+html[lang=en] .sv .up{fill:#16c784}html[lang=en] .sv .dn{fill:#f04a5a}
+html[lang=zh] .up{color:#f04a5a}html[lang=zh] .dn{color:#16c784}
+html[lang=en] .up{color:#16c784}html[lang=en] .dn{color:#f04a5a}
+.tip{position:absolute;top:6px;pointer-events:none;background:rgba(11,15,22,.96);border:1px solid #2a3446;border-radius:10px;padding:8px 11px;font-size:12px;color:#cbd5e1;line-height:1.7;white-space:nowrap;z-index:5;display:none;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.tip b{color:#f1f5f9;font-family:'Space Mono',monospace}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#94a3b8;margin:0 2px 6px}
+.lg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.c1{background:#00dc82}.c2{background:#60a5fa}.c3{background:#f0a050}.c4{background:#a78bfa}.c5{background:#94a3b8}
+.ca1{background:rgba(96,165,250,.55)}.ca2{background:rgba(0,220,130,.55)}.cbd{background:rgba(0,220,130,.25)}
+.ut{border:1px solid #161d2a;border-radius:14px;overflow:auto;background:#0b0f16;margin-bottom:16px}
+.ut table{width:100%;border-collapse:collapse;font-size:13px}
+.ut th{position:sticky;top:0;background:#0e131b;text-align:right;font-size:12px;font-weight:500;color:#64748b;padding:10px 12px;border-bottom:1px solid #1c2433;white-space:nowrap;text-transform:none;letter-spacing:0}
+.ut th:first-child,.ut td:first-child{text-align:left}
+.ut td{text-align:right;padding:9px 12px;border-bottom:1px solid rgba(22,29,42,.8);color:#cbd5e1;font-family:'Space Mono',monospace;font-size:12.5px;white-space:nowrap}
+.ut td:first-child{font-family:inherit;color:#e2e8f0}
+.ut tr:hover td{background:#0f141d}
+.ut tr.me td{background:rgba(0,220,130,.07);color:#f1f5f9}
+.ut td.hl{background:rgba(0,220,130,.14);color:#fff;font-weight:700}
+.ut .mut{color:#64748b}
+details.yt{margin-bottom:16px}
+details.yt summary{cursor:pointer;font-size:13px;color:#94a3b8;padding:10px 2px;list-style:none}
+details.yt summary::before{content:"▸ ";color:#00dc82}details.yt[open] summary::before{content:"▾ "}
+details.yt .ut{max-height:420px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:13.5px;color:#94a3b8;line-height:1.85;margin:28px 0 8px}
+.notes h2{grid-column:1/-1;font-size:18px;color:#f1f5f9;margin:0 0 2px}
+.notes b{color:#e2e8f0;font-weight:600;display:block;margin-bottom:2px}
+.tdisc{font-size:12.5px;color:#64748b;line-height:1.8;border-top:1px solid #161d2a;padding-top:18px;margin:26px 0 50px}
+.cbar{display:grid;grid-template-columns:108px 1fr 54px;gap:8px;align-items:center;font-size:12.5px;color:#94a3b8;padding:3px 4px;border-radius:6px;cursor:pointer}
+.cbar:hover{background:#0f141d}
+.cbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .bar{height:9px;border-radius:3px;background:#334155}
+.cbar b{font-family:'Space Mono',monospace;font-weight:400;text-align:right;color:#cbd5e1}
+.cbar.a .bar{background:#00dc82}.cbar.b .bar{background:#60a5fa}.cbar.a span,.cbar.b span{color:#f1f5f9;font-weight:600}
+.cbar.us .bar{background:#64748b}
+.clist{columns:2;column-gap:26px}
+.clist .cbar{break-inside:avoid}
+.swap{display:block;margin:-4px auto 10px;font:inherit;font-size:12px;color:#94a3b8;background:#0e131b;border:1px solid #1c2433;border-radius:999px;padding:4px 14px;cursor:pointer}
+.swap:hover{color:#00dc82;border-color:#00dc82}
+.hubg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 30px}
+.hc{display:flex;flex-direction:column;border:1px solid #161d2a;border-radius:18px;background:linear-gradient(180deg,#0d1219,#0a0d13);padding:22px 22px 18px;transition:border-color .2s,transform .2s;text-decoration:none}
+.hc:hover{border-color:#2a3a4c;transform:translateY(-2px)}
+.hc .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(0,220,130,.1);color:#00dc82;margin-bottom:14px}
+.hc h3{font-size:19px;color:#f1f5f9;margin:0 0 6px;letter-spacing:-.01em}
+.hc p{font-size:13.5px;color:#94a3b8;line-height:1.75;margin:0 0 12px}
+.hc ul{list-style:none;padding:0;margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.9}
+.hc li::before{content:"→ ";color:#00dc82}
+.hc .spark{height:64px;margin:auto 0 12px}
+.hc .spark svg{width:100%;height:64px;display:block}
+.hc .hsrc{font-size:11.5px;color:#64748b;border-top:1px solid #161d2a;padding-top:10px;display:flex;justify-content:space-between;gap:10px}
+.hc .hsrc b{color:#00dc82;font-weight:500;white-space:nowrap}
+@media(max-width:980px){.tlx{grid-template-columns:1fr}.tlin{position:static}.hubg{grid-template-columns:1fr}}
+@media(max-width:640px){.ukp{grid-template-columns:repeat(2,1fr)}.ukp b{font-size:17px}.notes{grid-template-columns:1fr}
+.clist{columns:1}.uch{padding:12px 8px 6px}.verdict{font-size:14.5px}}
+
+.zt .ph2{font-size:20px;color:#f1f5f9;margin:40px 2px 8px;letter-spacing:-.01em;scroll-margin-top:80px}
+.lt{display:inline-grid;place-items:center;border-radius:16px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.lt img{object-fit:contain;display:block}
+.phero{position:relative;border:1px solid #1c2433;border-radius:22px;overflow:hidden;margin:18px 0 22px;background:radial-gradient(120% 140% at 0% 0%,#0f2a22 0%,#0b1119 45%,#090c12 100%)}
+.phero.ph{background:#090c12}
+.phero .bgp{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.8}
+.phero .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,13,.96) 0%,rgba(6,8,13,.82) 40%,rgba(6,8,13,.15) 100%)}
+.phero.ph .in{min-height:250px;align-items:center}
+.phero .in{position:relative;display:flex;gap:22px;align-items:flex-start;padding:30px 30px 26px;flex-wrap:wrap}
+.phero .tx{flex:1;min-width:260px}
+.phero h1{font-size:30px;margin:0;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.phero h1 small{display:block;font-size:14px;color:#94a3b8;font-weight:500;letter-spacing:0;margin-top:4px}
+.phero .tg{font-size:16px;color:#e2e8f0;margin:12px 0 14px;line-height:1.6}
+.phero .chips2{display:flex;flex-wrap:wrap;gap:6px}
+.phero .chips2 span{font-size:12px;color:#cbd5e1;background:rgba(15,20,29,.8);border:1px solid #1f2937;border-radius:999px;padding:4px 11px}
+.phero .px{text-align:right;min-width:170px}
+.phero .px b{display:block;font:700 32px 'Space Mono',monospace;color:#fff;letter-spacing:-.03em}
+.phero .px em{font-style:normal;font-size:14px;font-family:'Space Mono',monospace}
+.phero .px small{display:block;font-size:11.5px;color:#64748b;margin-top:6px}
+.phero .cr{position:absolute;right:12px;bottom:8px;font-size:10.5px;color:rgba(203,213,225,.55)}
+.phero .cr a{color:inherit}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.toc a{font-size:12.5px;color:#94a3b8;border:1px solid #1c2433;border-radius:999px;padding:5px 12px;background:#0b0f16}
+.toc a:hover{color:#00dc82;border-color:#00dc82}
+.pz p{font-size:15.5px;color:#cbd5e1;line-height:1.95;margin:0 0 14px}
+.pz a.tk,.ut a.tk,.fitb a.tk{color:#00dc82;font-family:'Space Mono',monospace;font-weight:700;border-bottom:1px dashed rgba(0,220,130,.45)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
+.feat div{background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:13px 15px;font-size:14px;color:#e2e8f0;line-height:1.7}
+.feat div:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#00dc82;margin-right:9px;vertical-align:2px}
+.feat.neg div:before{background:#f0a050}
+.fitb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 10px}
+.fitb div{border-radius:14px;padding:15px 17px;font-size:14.5px;line-height:1.85;color:#cbd5e1;background:#0b0f16;border:1px solid #161d2a}
+.fitb b{display:block;font-size:13px;margin-bottom:4px}
+.fitb .y{border-left:3px solid #00dc82}.fitb .y b{color:#00dc82}
+.fitb .n{border-left:3px solid #f0a050}.fitb .n b{color:#f0a050}
+.taxb{background:#0b0f16;border:1px solid #161d2a;border-radius:16px;padding:20px 22px 8px;margin-bottom:12px}
+.taxb h3{font-size:14px;color:#00dc82;margin:0 0 10px;font-weight:600}
+.taxb.cn h3{color:#60a5fa}
+.taxb p{font-size:14.5px;color:#cbd5e1;line-height:1.9;margin:0 0 12px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 20px}
+.pcard{display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#0d1219,#0a0d13);border:1px solid #161d2a;border-radius:18px;padding:16px;transition:border-color .2s,transform .2s;color:inherit;text-decoration:none;position:relative;overflow:hidden}
+.pcard:hover{border-color:#2a3a4c;transform:translateY(-2px)}
+.pcard .top{display:flex;gap:12px;align-items:center}
+.pcard .top b{font:700 17px 'Space Mono',monospace;color:#fff;display:block}
+.pcard .top small{font-size:12px;color:#94a3b8;display:block;line-height:1.4}
+.pcard p{font-size:13px;color:#cbd5e1;line-height:1.65;margin:0;min-height:42px}
+.pcard .sp{height:44px}.pcard .sp svg{width:100%;height:44px;display:block}
+.sp-u{fill:none;stroke:#00dc82;stroke-width:1.8}.sp-d{fill:none;stroke:#f04a5a;stroke-width:1.8}
+html[lang=zh] .sp-u{stroke:#f04a5a}html[lang=zh] .sp-d{stroke:#16c784}
+.pcard .mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid #161d2a;padding-top:10px}
+.pcard .mt span{font-size:11px;color:#64748b;display:block}
+.pcard .mt i{font:normal 600 13px 'Space Mono',monospace;color:#e2e8f0}
+.pcard.ph .bgp{position:absolute;inset:0 0 auto 0;height:86px;background-size:cover;background-position:center;opacity:.35}
+.pcard.ph .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,19,.2),#0b1018)}
+.pcard.ph>*:not(.bgp){position:relative}
+.pcard.soon{border-style:dashed;justify-content:center;text-align:center;color:#64748b;min-height:180px}
+.grp{margin:30px 0 4px}
+.grp h2{font-size:19px;color:#f1f5f9;margin:0 2px 4px}
+.grp p{font-size:13px;color:#64748b;margin:0 2px 12px}
+.srch{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+.srch input{flex:1;max-width:320px;background:#06080d;border:1px solid #1c2433;border-radius:10px;color:#f1f5f9;padding:9px 12px;font:inherit;font-size:13.5px;outline:0}
+.srch input:focus{border-color:#00dc82}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#161d2a;border:1px solid #161d2a;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.mgrid div{background:#0b0f16;padding:12px 14px}
+.mgrid small{display:block;font-size:11.5px;color:#64748b;margin-bottom:4px}
+.mgrid b{font:600 14.5px 'Space Mono',monospace;color:#e2e8f0}
+@media(max-width:760px){.feat,.fitb{grid-template-columns:1fr}.phero .in{padding:22px 18px}.phero h1{font-size:24px}.phero .px{text-align:left}.mgrid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><nav class="nav"><div class="nav-in">
+<a href="/" class="logo"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="104" height="42" style="display:block;height:42px;width:auto"></a>
+<div class="nlinks"><span class="ndrop" tabindex="0"><span class="ndt">A-Shares<i>&#9662;</i></span><span class="ndm"><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Hong Kong<i>&#9662;</i></span><span class="ndm"><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/">Overview</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">US Markets<i>&#9662;</i></span><span class="ndm"><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/" class="ndcur">ETF Picks</a><a href="/stock/">Stock Picks</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Gold<i>&#9662;</i></span><span class="ndm"><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Bitcoin<i>&#9662;</i></span><span class="ndm"><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></span></span><a href="/calculator/">Tools</a><a href="/zh/blog/">Blog</a><a href="/about.html">About</a></div>
+<div style="display:flex;gap:10px;align-items:center"><a href="/zh/etf/SGOV.html" class="lbtn">中文</a><button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
+</div><div id="mm" class="mmenu"><span class="ndgrp">A-Shares</span><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a><span class="ndgrp">Hong Kong</span><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/">Overview</a><span class="ndgrp">US Markets</span><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/" class="ndcur">ETF Picks</a><a href="/stock/">Stock Picks</a><span class="ndgrp">Gold</span><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a><span class="ndgrp">Bitcoin</span><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a><a href="/calculator/">Tools</a><a href="/zh/blog/">Blog</a><a href="/about.html">About</a></div></nav><div class="hx zt"><div class="bc" style="margin:26px 0 0"><a href="/">Home</a> <span>/</span> <a href="/etf/">ETF picks</a> <span>/</span> <span style="color:var(--t)">SGOV</span></div><div class="phero"><div class="in"><span class="lt" style="width:76px;height:76px;background:#fff"><img src="/assets/picks/logo/SGOV.png" alt="SGOV logo" width="54" height="54" loading="lazy"></span><div class="tx"><h1>SGOV · iShares 0-3 Month Treasury Bond ETF<small>iShares 0-3 Month Treasury Bond ETF</small></h1><p class="tg">Treasury bills you can use like cash</p><div class="chips2"><span>Cash</span><span>Issuer iShares</span><span>Launched 2020-05-26</span><span>Fee 0.09%</span><span>Monthly</span></div></div><div class="px"><b>$100.47</b><em><span>0.00%</span></em><small>Close · 2026-12-07</small></div></div></div><nav class="toc"><a href="#ov">Overview</a><a href="#bt">Backtest</a><a href="#tx">Tax</a><a href="#cmp">Compare</a></nav><div class="ukp"><div><small>1-year total return</small><b class="g">+3.4%</b><em>dividends reinvested</em></div><div><small>5-year annual</small><b class="">+3.9%</b><em>since launch +3.0%</em></div><div><small>Trailing 12-month yield</small><b class="">3.32%</b><em>$3.34 a share over the year</em></div><div><small>Worst drawdown</small><b class="">-0.3%</b><em>2026-12; now -0.2% from peak</em></div><div><small>Expense ratio</small><b class="">0.09%</b><em>about $9 a year per $10k</em></div><div><small>Fund assets</small><b class="">$121.5B</b><em>per Yahoo Finance</em></div><div><small>1-year volatility</small><b class="">0%</b><em>annualised</em></div><div><small>52-week range</small><b class="">$100–101</b><em>closing prices</em></div></div><h2 class="ph2" id="ov">What it is</h2><div class="pz"><p>SGOV holds only US Treasury bills maturing within three months, so it carries almost no rate or credit risk. The price barely moves, the return is essentially the T-bill rate, and it pays monthly.</p><p>It is a place for cash you&#x27;ll need soon: a house deposit, an emergency fund, money waiting for an opportunity. Its yield usually tracks the Fed&#x27;s rate more closely than bank deposits do, and you can sell it any trading day. The yield falls when the Fed cuts.</p></div><div class="feat"><div>Price nearly flat, monthly payouts</div><div>Yield follows T-bill rates and falls after cuts</div><div>0.09% fee</div><div>Treasury interest is exempt from US state and local income tax</div></div><div class="fitb"><div class="y"><b>Good fit</b>Anyone parking short-term cash who needs safety and liquidity.</div><div class="n"><b>Less suited</b>Long-term growth money; its long-run return is far below stocks.</div></div><h2 class="ph2" id="bt">Backtest</h2><p class="tcap" style="margin:0 2px 12px">Distributions reinvested. </p><div class="uch"><h4>Growth of $10,000</h4><div class="seg" id="gc_r" style="display:inline-flex;margin:0 8px 10px 0"><button type="button" data-v="all" class="on">All</button><button type="button" data-v="5" class="">5Y</button><button type="button" data-v="3" class="">3Y</button><button type="button" data-v="1" class="">1Y</button></div><div class="lg"><span><i class="c1"></i>SGOV</span></div><div class="ct" id="gc"></div></div><div class="ut"><table><thead><tr><th>Period</th><th>$10k lump sum →</th><th>Per year</th><th>Worst fall</th><th>$500/mo: paid in</th><th>DCA value</th><th>DCA gain</th></tr></thead><tbody><tr><td>Since launch (2020-06)</td><td>$12,097</td><td><span class="up">+3.0%</span></td><td><span class="dn">-0.3%</span></td><td>$39,500</td><td>$44,742</td><td><span class="up">+13.3%</span></td></tr><tr><td>5 years</td><td>$12,087</td><td><span class="up">+3.9%</span></td><td><span class="dn">-0.3%</span></td><td>$30,500</td><td>$33,860</td><td><span class="up">+11.0%</span></td></tr><tr><td>3 years</td><td>$11,355</td><td><span class="up">+4.3%</span></td><td><span class="dn">-0.3%</span></td><td>$18,500</td><td>$19,611</td><td><span class="up">+6.0%</span></td></tr><tr><td>1 year</td><td>$10,338</td><td><span class="up">+3.4%</span></td><td><span class="dn">-0.3%</span></td><td>$6,500</td><td>$6,605</td><td><span class="up">+1.6%</span></td></tr></tbody></table></div><div class="uch"><h4>Total return vs price only (start = 100)</h4><p class="tcap">The gap is the cash paid out. A high-payout fund's price can drift sideways or down, so price alone understates its return and the payout rate alone overstates it.</p><div class="lg"><span><i class="c1"></i>Total return</span><span><i class="c3"></i>Price only</span></div><div class="ct" id="pt"></div></div><div class="uch"><h4>Calendar-year returns</h4><p class="tcap">First and current years are partial.</p><div class="ct" id="yr"></div></div><div class="uch"><h4>Drawdown from peak</h4><div class="ct" id="dd"></div></div><div class="uch"><h4>Distributions per share (last 24)</h4><div class="ct" id="dv"></div></div><h2 class="ph2" id="tx">Tax: how US investors are taxed</h2><p class="tcap" style="margin:0 2px 12px">General information; the fund's year-end tax documents and your own situation govern.</p><div class="taxb"><h3>US tax view</h3><p>Distributions are ordinary income federally, not qualified dividends.</p><p>Its big advantage is that nearly everything comes from Treasury interest, which most states exempt from income tax. For residents of high-tax states such as California and New York, that lifts SGOV&#x27;s after-tax yield well above bank deposits and most money funds. California requires a fund to hold at least half its assets in US government obligations at each quarter end; SGOV qualifies. You claim the exempt share using the percentage the fund publishes.</p></div><div class="taxb cn"><h3>If you invest from China</h3><p>For investors in China, the interest may qualify as interest-related dividends exempt from withholding, but that depends on the fund&#x27;s designation and the broker; many still withhold 10% or 30%. China taxes interest at 20% in principle.</p></div><h2 class="ph2" id="cmp">Compare</h2><p class="tcap" style="margin:0 2px 12px">Click a ticker to open its page.</p><div class="ut"><table><thead><tr><th>ETF</th><th>Fee</th><th>Yield</th><th>1Y</th><th>3Y /yr</th><th>5Y /yr</th><th>Max fall</th><th>Since</th></tr></thead><tbody><tr class="me"><td><a class="tk" href="/etf/SGOV.html">SGOV</a> <span class="mut">iShares 0-3 Month Treasury Bond ETF</span></td><td>0.09%</td><td>3.32%</td><td><span class="up">+3.4%</span></td><td><span class="up">+4.3%</span></td><td><span class="up">+3.9%</span></td><td><span class="dn">-0.3%</span></td><td>2020</td></tr><tr><td><a class="tk" href="/etf/VOO.html">VOO</a> <span class="mut">Vanguard S&amp;P 500 ETF</span></td><td>0.03%</td><td>1.12%</td><td><span class="up">+6.4%</span></td><td><span class="up">+17.8%</span></td><td><span class="up">+10.6%</span></td><td><span class="dn">-34.0%</span></td><td>2010</td></tr></tbody></table></div><div class="pcards"><a class="pcard" href="/etf/VOO.html"><div class="top"><span class="lt" style="width:46px;height:46px;background:#fff"><img src="/assets/picks/logo/VOO.png" alt="VOO logo" width="33" height="33" loading="lazy"></span><div><b>VOO</b><small>Vanguard S&amp;P 500 ETF</small></div></div><p>America&#x27;s 500 largest companies in one fund</p><div class="sp"><svg viewBox="0 0 220 48" preserveAspectRatio="none"><polyline points="0.0,32.6 4.2,32.4 8.5,29.7 12.7,31.7 16.9,28.6 21.2,29.3 25.4,30.0 29.6,29.2 33.8,29.5 38.1,32.1 42.3,29.9 46.5,30.8 50.8,34.7 55.0,37.6 59.2,41.0 63.5,45.0 67.7,38.8 71.9,32.2 76.2,23.5 80.4,22.4 84.6,20.5 88.8,15.8 93.1,15.3 97.3,13.4 101.5,10.4 105.8,15.8 110.0,14.6 114.2,12.7 118.5,17.5 122.7,13.1 126.9,10.3 131.2,13.6 135.4,14.8 139.6,12.5 143.8,5.1 148.1,4.2 152.3,7.2 156.5,6.1 160.8,5.9 165.0,7.6 169.2,7.8 173.5,5.0 177.7,5.5 181.9,3.0 186.2,7.3 190.4,8.3 194.6,9.4 198.8,15.2 203.1,9.9 207.3,27.8 211.5,17.2 215.8,17.3 220.0,19.3" class="sp-u"/></svg></div><div class="mt"><div><span>1Y</span><i><span class="up">+6.4%</span></i></div><div><span>Yield</span><i>1.12%</i></div><div><span>Fee</span><i>0.03%</i></div></div></a></div><p class="tdisc">Prices, distributions and financials from Yahoo Finance, refreshed after each close. Backtests reinvest distributions and ignore costs and taxes. Fund and tax notes are general information; check the fund's documents, your broker and a tax adviser. For research only, not investment advice.</p></div><footer class="zf"><div class="zf-in"><div class="zf-brand"><a href="/" class="logo"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="89" height="36" style="display:block;height:36px;width:auto"></a><p>Primary-source data and tools for A-shares, Hong Kong and US markets. Every page says when its data was taken.</p><a class="zf-book" data-book="30years" href="https://www.amazon.com/dp/B0GSJ5MQN1" target="_blank" rel="noopener"><img src="https://zxcapitalgroup.com/assets/book-30years.jpg" alt="" width="38" height="61" loading="lazy"><span><small>By the author</small><b>30 Years of US Stocks</b><em>Kindle edition on Amazon →</em></span></a></div><div class="zf-cols"><div><h4>A-Shares</h4><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></div><div><h4>Hong Kong</h4><a href="/hk/ipo/">IPO Subscriptions</a></div><div><h4>US Markets</h4><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETF Picks</a><a href="/stock/">Stock Picks</a></div><div><h4>Gold</h4><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></div><div><h4>Bitcoin</h4><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></div><div><h4>More</h4><a href="/calculator/">Calculators</a><a href="/zh/blog/">Blog (Chinese)</a><a href="/about.html">About & sources</a></div></div></div><div class="zf-bot"><span>© 2026 ZX Capital</span><span>For research only. Not investment advice.</span></div></footer><script>
+(function(){
+var zh=document.documentElement.lang==='zh',cache={};
+function pick(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
+function ago(ms){var m=Math.max(1,Math.round(ms/6e4));
+ if(m<60)return zh?m+' 分钟前':m+'m ago';var h=Math.round(m/60);
+ if(h<48)return zh?h+' 小时前':h+'h ago';var d=Math.round(h/24);return zh?d+' 天前':d+'d ago'}
+document.querySelectorAll('[data-fresh]').forEach(function(el){
+ var u=el.getAttribute('data-fresh');
+ cache[u]=cache[u]||fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null});
+ cache[u].then(function(j){if(!j)throw 0;var t=Date.parse(pick(j,el.getAttribute('data-ts')));if(!t)throw 0;
+  var age=Date.now()-t;el.textContent=(zh?'更新于 ':'updated ')+ago(age);
+  el.classList.add(age>(+el.getAttribute('data-stale'))*3.6e6?'old':'ok');
+  el.title=new Date(t).toLocaleString(zh?'zh-CN':'en-US')}).catch(function(){
+  el.textContent=zh?'未取到':'unavailable';el.classList.add('old')})});
+// Hong Kong date, so an offer closing "today" stays open until HK midnight
+var hk=new Date(Date.now()+8*3.6e6).toISOString().slice(0,10),open=0;
+document.querySelectorAll('.ipo[data-close]').forEach(function(r){
+ var c=r.getAttribute('data-close'),l=r.getAttribute('data-list');
+ if(l&&l<hk){r.style.display='none';return}
+ var st=r.querySelector('.st');if(!st)return;
+ if(c&&c>=hk){open++;}else if(st.classList.contains('on')){st.classList.remove('on');
+  st.textContent=(zh?'待上市 ':'Listing ')+(l?l.slice(5).replace('-','/'):'')}});
+var n=document.getElementById('hk-open');if(n)n.textContent=open;
+})();
+</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialProduct", "name": "SGOV iShares 0-3 Month Treasury Bond ETF", "description": "SGOV (iShares 0-3 Month Treasury Bond ETF): Treasury bills you can use like cash. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, holdings and US tax treatment.", "url": "https://zxcapitalgroup.com/etf/SGOV.html", "provider": {"@type": "Organization", "name": "iShares"}}</script><script>window.PD={"gc":{"d":["2020-06-05","2020-06-12","2020-06-19","2020-06-26","2020-07-03","2020-07-10","2020-07-17","2020-07-24","2020-07-31","2020-08-07","2020-08-14","2020-08-21","2020-08-28","2020-09-04","2020-09-11","2020-09-18","2020-09-25","2020-10-02","2020-10-09","2020-10-16","2020-10-23","2020-10-30","2020-11-06","2020-11-13","2020-11-20","2020-11-27","2020-12-04","2020-12-11","2020-12-18","2020-12-25","2021-01-01","2021-01-08","2021-01-15","2021-01-22","2021-01-29","2021-02-05","2021-02-12","2021-02-19","2021-02-26","2021-03-05","2021-03-12","2021-03-19","2021-03-26","2021-04-02","2021-04-09","2021-04-16","2021-04-23","2021-04-30","2021-05-07","2021-05-14","2021-05-21","2021-05-28","2021-06-04","2021-06-11","2021-06-18","2021-06-25","2021-07-02","2021-07-09","2021-07-16","2021-07-23","2021-07-30","2021-08-06","2021-08-13","2021-08-20","2021-08-27","2021-09-03","2021-09-10","2021-09-17","2021-09-24","2021-10-01","2021-10-08","2021-10-15","2021-10-22","2021-10-29","2021-11-05","2021-11-12","2021-11-19","2021-11-26","2021-12-03","2021-12-10","2021-12-17","2021-12-24","2021-12-31","2022-01-07","2022-01-14","2022-01-21","2022-01-28","2022-02-04","2022-02-11","2022-02-18","2022-02-25","2022-03-04","2022-03-11","2022-03-18","2022-03-25","2022-04-01","2022-04-08","2022-04-15","2022-04-22","2022-04-29","2022-05-06","2022-05-13","2022-05-20","2022-05-27","2022-06-03","2022-06-10","2022-06-17","2022-06-24","2022-07-01","2022-07-08","2022-07-15","2022-07-22","2022-07-29","2022-08-05","2022-08-12","2022-08-19","2022-08-26","2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11"],"a":[83.053,83.057,83.065,83.057,83.067,83.074,83.066,83.066,83.07,83.075,83.079,83.075,83.075,83.077,83.077,83.077,83.081,83.077,83.081,83.081,83.085,83.085,83.085,83.085,83.085,83.089,83.089,83.089,83.094,83.09,83.094,83.094,83.094,83.094,83.098,83.098,83.098,83.098,83.098,83.103,83.098,83.107,83.107,83.108,83.103,83.112,83.112,83.112,83.108,83.111,83.107,83.115,83.108,83.113,83.104,83.117,83.111,83.11,83.114,83.118,83.114,83.116,83.116,83.12,83.116,83.118,83.123,83.118,83.118,83.113,83.122,83.117,83.122,83.117,83.119,83.119,83.119,83.119,83.122,83.126,83.126,83.133,83.13,83.13,83.13,83.126,83.133,83.127,83.119,83.136,83.136,83.143,83.143,83.143,83.143,83.157,83.157,83.164,83.166,83.182,83.187,83.187,83.195,83.22,83.229,83.229,83.246,83.246,83.278,83.295,83.295,83.336,83.328,83.391,83.425,83.45,83.496,83.531,83.565,83.606,83.665,83.707,83.754,83.788,83.83,83.871,83.939,83.998,84.031,84.098,84.168,84.244,84.309,84.376,84.444,84.503,84.57,84.621,84.688,84.776,84.844,84.92,84.996,85.079,85.147,85.249,85.343,85.385,85.472,85.557,85.642,85.676,85.755,85.858,85.918,86.02,86.099,86.194,86.28,86.365,86.443,86.535,86.613,86.699,86.794,86.882,86.96,87.056,87.142,87.247,87.325,87.412,87.499,87.595,87.693,87.763,87.868,87.946,88.04,88.119,88.224,88.321,88.411,88.491,88.583,88.69,88.769,88.849,88.964,89.044,89.123,89.219,89.317,89.406,89.495,89.584,89.673,89.763,89.852,89.932,90.04,90.13,90.228,90.318,90.415,90.505,90.587,90.695,90.758,90.848,90.957,91.038,91.12,91.228,91.328,91.409,91.491,91.603,91.686,91.786,91.868,91.959,92.073,92.165,92.266,92.348,92.431,92.523,92.597,92.689,92.776,92.869,92.943,93.008,93.091,93.191,93.275,93.342,93.426,93.5,93.575,93.658,93.724,93.789,93.876,93.96,94.035,94.1,94.187,94.262,94.328,94.412,94.493,94.569,94.644,94.719,94.799,94.875,94.941,95.026,95.092,95.175,95.261,95.327,95.412,95.486,95.571,95.647,95.714,95.801,95.887,95.954,96.04,96.135,96.193,96.279,96.365,96.432,96.506,96.593,96.65,96.727,96.795,96.879,96.947,97.014,97.082,97.182,97.249,97.32,97.378,97.446,97.504,97.592,97.64,97.699,97.766,97.853,97.902,97.97,98.05,98.118,98.177,98.245,98.317,98.385,98.444,98.522,98.589,98.658,98.727,98.805,98.844,98.922,98.981,99.06,99.119,99.204,99.263,99.342,99.402,99.471,99.547,99.626,99.696,99.755,99.841,99.891,99.961,100.03,100.11,100.18,100.26,100.33,100.4,100.49,100.56,100.64,100.71,100.47,100.47],"na":"SGOV","nb":null},"pt":{"d":["2020-06-05","2020-06-12","2020-06-19","2020-06-26","2020-07-03","2020-07-10","2020-07-17","2020-07-24","2020-07-31","2020-08-07","2020-08-14","2020-08-21","2020-08-28","2020-09-04","2020-09-11","2020-09-18","2020-09-25","2020-10-02","2020-10-09","2020-10-16","2020-10-23","2020-10-30","2020-11-06","2020-11-13","2020-11-20","2020-11-27","2020-12-04","2020-12-11","2020-12-18","2020-12-25","2021-01-01","2021-01-08","2021-01-15","2021-01-22","2021-01-29","2021-02-05","2021-02-12","2021-02-19","2021-02-26","2021-03-05","2021-03-12","2021-03-19","2021-03-26","2021-04-02","2021-04-09","2021-04-16","2021-04-23","2021-04-30","2021-05-07","2021-05-14","2021-05-21","2021-05-28","2021-06-04","2021-06-11","2021-06-18","2021-06-25","2021-07-02","2021-07-09","2021-07-16","2021-07-23","2021-07-30","2021-08-06","2021-08-13","2021-08-20","2021-08-27","2021-09-03","2021-09-10","2021-09-17","2021-09-24","2021-10-01","2021-10-08","2021-10-15","2021-10-22","2021-10-29","2021-11-05","2021-11-12","2021-11-19","2021-11-26","2021-12-03","2021-12-10","2021-12-17","2021-12-24","2021-12-31","2022-01-07","2022-01-14","2022-01-21","2022-01-28","2022-02-04","2022-02-11","2022-02-18","2022-02-25","2022-03-04","2022-03-11","2022-03-18","2022-03-25","2022-04-01","2022-04-08","2022-04-15","2022-04-22","2022-04-29","2022-05-06","2022-05-13","2022-05-20","2022-05-27","2022-06-03","2022-06-10","2022-06-17","2022-06-24","2022-07-01","2022-07-08","2022-07-15","2022-07-22","2022-07-29","2022-08-05","2022-08-12","2022-08-19","2022-08-26","2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11"],"t":[100.0,100.01,100.02,100.01,100.02,100.03,100.02,100.02,100.02,100.03,100.03,100.03,100.03,100.03,100.03,100.03,100.03,100.03,100.03,100.03,100.04,100.04,100.04,100.04,100.04,100.04,100.04,100.04,100.05,100.05,100.05,100.05,100.05,100.05,100.06,100.06,100.06,100.06,100.06,100.06,100.06,100.07,100.07,100.07,100.06,100.07,100.07,100.07,100.07,100.07,100.07,100.08,100.07,100.07,100.06,100.08,100.07,100.07,100.07,100.08,100.07,100.08,100.08,100.08,100.08,100.08,100.08,100.08,100.08,100.07,100.08,100.08,100.08,100.08,100.08,100.08,100.08,100.08,100.08,100.09,100.09,100.1,100.09,100.09,100.09,100.09,100.1,100.09,100.08,100.1,100.1,100.11,100.11,100.11,100.11,100.13,100.13,100.13,100.14,100.16,100.16,100.16,100.17,100.2,100.21,100.21,100.23,100.23,100.27,100.29,100.29,100.34,100.33,100.41,100.45,100.48,100.53,100.58,100.62,100.67,100.74,100.79,100.84,100.89,100.94,100.99,101.07,101.14,101.18,101.26,101.34,101.43,101.51,101.59,101.67,101.75,101.83,101.89,101.97,102.08,102.16,102.25,102.34,102.44,102.52,102.64,102.76,102.81,102.91,103.02,103.12,103.16,103.25,103.38,103.45,103.57,103.67,103.78,103.89,103.99,104.08,104.19,104.29,104.39,104.5,104.61,104.7,104.82,104.92,105.05,105.14,105.25,105.35,105.47,105.59,105.67,105.8,105.89,106.01,106.1,106.23,106.34,106.45,106.55,106.66,106.79,106.88,106.98,107.12,107.21,107.31,107.42,107.54,107.65,107.76,107.86,107.97,108.08,108.19,108.28,108.41,108.52,108.64,108.75,108.86,108.97,109.07,109.2,109.28,109.39,109.52,109.61,109.71,109.84,109.96,110.06,110.16,110.3,110.39,110.52,110.61,110.72,110.86,110.97,111.09,111.19,111.29,111.4,111.49,111.6,111.71,111.82,111.91,111.99,112.09,112.21,112.31,112.39,112.49,112.58,112.67,112.77,112.85,112.93,113.03,113.13,113.22,113.3,113.41,113.5,113.58,113.68,113.78,113.87,113.96,114.05,114.14,114.23,114.31,114.42,114.5,114.6,114.7,114.78,114.88,114.97,115.07,115.16,115.24,115.35,115.45,115.53,115.64,115.75,115.82,115.93,116.03,116.11,116.2,116.3,116.37,116.46,116.55,116.65,116.73,116.81,116.89,117.01,117.09,117.18,117.25,117.33,117.4,117.51,117.56,117.63,117.72,117.82,117.88,117.96,118.06,118.14,118.21,118.29,118.38,118.46,118.53,118.63,118.71,118.79,118.87,118.97,119.01,119.11,119.18,119.27,119.34,119.45,119.52,119.61,119.68,119.77,119.86,119.96,120.04,120.11,120.21,120.27,120.36,120.44,120.54,120.62,120.72,120.8,120.89,121.0,121.08,121.18,121.26,120.97,120.97],"p":[100.0,100.0,100.01,100.0,100.01,100.02,100.01,100.01,100.01,100.01,100.01,100.01,100.01,100.0,100.0,100.0,100.01,100.0,100.0,100.0,100.01,100.01,100.0,100.0,100.0,100.01,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.01,100.0,100.0,100.0,100.0,100.01,100.0,100.01,100.01,100.01,100.01,100.02,100.02,100.02,100.01,100.01,100.01,100.02,100.01,100.01,100.0,100.02,100.01,100.01,100.01,100.02,100.01,100.01,100.01,100.02,100.01,100.01,100.02,100.01,100.01,100.0,100.02,100.01,100.02,100.01,100.01,100.01,100.01,100.01,100.01,100.01,100.01,100.02,100.01,100.01,100.01,100.01,100.02,100.01,100.0,100.02,100.02,100.02,100.02,100.02,100.02,100.02,100.02,100.03,100.03,100.05,100.03,100.03,100.04,100.07,100.04,100.04,100.06,100.06,100.03,100.05,100.05,100.1,100.09,100.05,100.09,100.12,100.17,100.05,100.09,100.14,100.21,100.26,100.16,100.2,100.25,100.3,100.14,100.21,100.25,100.33,100.13,100.22,99.97,100.05,100.13,100.2,100.28,100.34,100.42,100.13,100.21,100.3,100.39,100.21,100.29,100.41,100.52,100.57,100.31,100.41,100.51,100.55,100.25,100.37,100.44,100.56,100.22,100.33,100.43,100.53,100.62,100.31,100.4,100.5,100.61,100.27,100.36,100.47,100.57,100.26,100.35,100.45,100.55,100.66,100.36,100.44,100.56,100.65,100.33,100.42,100.54,100.65,100.31,100.4,100.05,100.17,100.26,100.35,100.48,100.57,100.66,100.31,100.42,100.52,100.62,100.31,100.41,100.51,100.61,100.7,100.37,100.47,100.58,100.68,100.36,100.46,100.55,100.67,100.74,100.4,100.52,100.61,100.7,100.38,100.49,100.58,100.67,100.34,100.43,100.54,100.63,100.73,100.41,100.51,100.62,100.71,100.37,100.47,100.55,100.65,100.33,100.43,100.51,100.58,100.67,100.4,100.49,100.19,100.28,100.36,100.44,100.53,100.6,100.67,100.4,100.49,100.57,100.64,100.42,100.5,100.57,100.66,100.4,100.48,100.56,100.64,100.39,100.47,100.54,100.63,100.7,100.43,100.52,100.59,100.68,100.41,100.5,100.58,100.65,100.38,100.47,100.54,100.63,100.73,100.43,100.52,100.61,100.68,100.41,100.5,100.56,100.64,100.71,100.45,100.52,100.59,100.66,100.45,100.52,100.27,100.33,100.4,100.46,100.55,100.6,100.66,100.42,100.51,100.56,100.63,100.44,100.51,100.57,100.64,100.42,100.49,100.55,100.63,100.4,100.47,100.54,100.62,100.66,100.44,100.5,100.58,100.64,100.43,100.49,100.57,100.63,100.7,100.47,100.55,100.62,100.68,100.46,100.51,100.58,100.65,100.43,100.5,100.58,100.65,100.72,100.48,100.55,100.63,100.7,100.46,100.46]},"yr":{"y":[2020,2021,2022,2023,2024,2025,2026],"v":[0.05,0.04,1.58,5.12,5.28,4.24,3.13],"part":[true,false,false,false,false,false,true],"n":"SGOV","nb":null,"b":null},"dd":{"d":["2020-06-05","2020-06-12","2020-06-19","2020-06-26","2020-07-03","2020-07-10","2020-07-17","2020-07-24","2020-07-31","2020-08-07","2020-08-14","2020-08-21","2020-08-28","2020-09-04","2020-09-11","2020-09-18","2020-09-25","2020-10-02","2020-10-09","2020-10-16","2020-10-23","2020-10-30","2020-11-06","2020-11-13","2020-11-20","2020-11-27","2020-12-04","2020-12-11","2020-12-18","2020-12-25","2021-01-01","2021-01-08","2021-01-15","2021-01-22","2021-01-29","2021-02-05","2021-02-12","2021-02-19","2021-02-26","2021-03-05","2021-03-12","2021-03-19","2021-03-26","2021-04-02","2021-04-09","2021-04-16","2021-04-23","2021-04-30","2021-05-07","2021-05-14","2021-05-21","2021-05-28","2021-06-04","2021-06-11","2021-06-18","2021-06-25","2021-07-02","2021-07-09","2021-07-16","2021-07-23","2021-07-30","2021-08-06","2021-08-13","2021-08-20","2021-08-27","2021-09-03","2021-09-10","2021-09-17","2021-09-24","2021-10-01","2021-10-08","2021-10-15","2021-10-22","2021-10-29","2021-11-05","2021-11-12","2021-11-19","2021-11-26","2021-12-03","2021-12-10","2021-12-17","2021-12-24","2021-12-31","2022-01-07","2022-01-14","2022-01-21","2022-01-28","2022-02-04","2022-02-11","2022-02-18","2022-02-25","2022-03-04","2022-03-11","2022-03-18","2022-03-25","2022-04-01","2022-04-08","2022-04-15","2022-04-22","2022-04-29","2022-05-06","2022-05-13","2022-05-20","2022-05-27","2022-06-03","2022-06-10","2022-06-17","2022-06-24","2022-07-01","2022-07-08","2022-07-15","2022-07-22","2022-07-29","2022-08-05","2022-08-12","2022-08-19","2022-08-26","2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11"],"v":[0.0,0.0,0.0,-0.01,0.0,0.0,-0.01,-0.01,-0.0,0.0,0.0,-0.01,-0.01,-0.0,-0.0,-0.0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.01,0.0,0.0,0.0,-0.01,0.0,0.0,0.0,-0.0,-0.0,-0.01,0.0,-0.01,-0.0,-0.01,0.0,-0.01,-0.01,-0.0,0.0,-0.0,-0.0,-0.0,0.0,-0.01,-0.0,0.0,-0.0,-0.0,-0.01,-0.0,-0.01,-0.0,-0.01,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,-0.01,0.0,-0.01,-0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.24,-0.24]},"dv":{"x":["24-12","24-12","25-02","25-03","25-04","25-05","25-06","25-07","25-08","25-09","25-10","25-11","25-12","25-12","26-02","26-03","26-04","26-05","26-06","26-07","26-08","26-09","26-10","26-11"],"v":[0.378,0.372,0.363,0.313,0.346,0.335,0.358,0.347,0.362,0.36,0.347,0.348,0.313,0.323,0.309,0.272,0.293,0.298,0.299,0.296,0.307,0.307,0.301,0.33]}};</script><script>
+var ZT=(function(){
+var Z=document.documentElement.lang==='zh';
+function $(id){return document.getElementById(id)}
+function num(id){var e=$(id);if(!e)return 0;var v=parseFloat(String(e.value).replace(/[, ]/g,''));return isFinite(v)?v:0}
+function sym(){var c=$('cur');return c?c.value:'$'}
+function grp(v,d){return Math.abs(v)>=1e15?v.toExponential(2):v.toLocaleString(Z?'zh-CN':'en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function money(v,d){return (v<0?'−':'')+sym()+grp(Math.abs(v),d)}
+function short(v,s){s=s===undefined?sym():s;var a=Math.abs(v),n=v<0?'−':'',t;
+ if(Z){if(a>=1e8)t=(a/1e8).toFixed(a>=1e9?1:2)+' 亿';else if(a>=1e4)t=(a/1e4).toFixed(a>=1e6?0:1)+' 万';else t=grp(a)}
+ else{if(a>=1e9)t=(a/1e9).toFixed(2)+'B';else if(a>=1e6)t=(a/1e6).toFixed(a>=1e8?0:2)+'M';else if(a>=1e4)t=(a/1e3).toFixed(0)+'K';else t=grp(a)}
+ return n+s+t}
+function pct(v,d,sg){if(!isFinite(v))return '—';d=d===undefined?1:d;return (sg&&v>0?'+':'')+(v<0?'−':'')+Math.abs(v).toFixed(d)+'%'}
+function cls(v){return v>0?'up':v<0?'dn':''}
+/* URL state: every [data-k] control is saved in the query string when it differs from its default */
+function state(fn){
+ var q=new URLSearchParams(location.search),els=document.querySelectorAll('[data-k]');
+ Array.prototype.forEach.call(els,function(e){e.dataset.def=e.value;var v=q.get(e.dataset.k);if(v!==null)e.value=v;});
+ var t=null;
+ function save(){var p=new URLSearchParams(location.search);
+  Array.prototype.forEach.call(els,function(e){if(e.value!==e.dataset.def)p.set(e.dataset.k,e.value);else p.delete(e.dataset.k)});
+  var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}
+ function run(){clearTimeout(t);t=setTimeout(function(){fn();save();syncSym()},60)}
+ document.addEventListener('input',function(e){if(e.target.closest('.tlin'))run()});
+ document.addEventListener('change',function(e){if(e.target.closest('.tlin'))run()});
+ var w=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-w)>30){w=window.innerWidth;fn()}});
+ syncSym();fn();
+ return run}
+function syncSym(){var s=sym();Array.prototype.forEach.call(document.querySelectorAll('.cs'),function(e){e.textContent=s})}
+function seg(id,fn){var el=$(id),inp=$(el.dataset.for);
+ function show(){Array.prototype.forEach.call(el.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.v===inp.value)})}
+ el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;inp.value=b.dataset.v;show();inp.dispatchEvent(new Event('change',{bubbles:true}))});
+ show();return show}
+function ticks(lo,hi,n){var r=hi-lo||Math.abs(hi)||1,s=Math.pow(10,Math.floor(Math.log10(r/n))),e=r/n/s;
+ s*=e>5?10:e>2?5:e>1?2:1;var a=[],v=Math.ceil(lo/s-1e-9)*s;for(;v<=hi+s*1e-9;v+=s)a.push(+v.toFixed(10));return a}
+function mk(tag,at,txt){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e}
+function frame(el,o){el.innerHTML='';var W=el.clientWidth||700,sm=W<560,H=o.h||(sm?230:300),
+ m={l:sm?50:62,r:sm?8:16,t:12,b:26},svg=mk('svg',{'class':'sv',width:W,height:H,viewBox:'0 0 '+W+' '+H});
+ el.appendChild(svg);var tip=document.createElement('div');tip.className='tip';el.appendChild(tip);
+ return {W:W,H:H,m:m,svg:svg,tip:tip,sm:sm}}
+function logticks(lo,hi){var a=[];for(var e=Math.floor(lo)-1;e<=Math.ceil(hi);e++)[1,2,5].forEach(function(m){var v=e+Math.log10(m);if(v>=lo-1e-9&&v<=hi+1e-9)a.push(v)});
+ if(a.length>7)a=a.filter(function(v){return Math.abs(v-Math.round(v))<1e-9});if(a.length<2)a=ticks(lo,hi,4);return a}
+function yaxis(f,lo,hi,fmt,lg){var T=lg?logticks(lo,hi):ticks(lo,hi,f.sm?4:5);if(lg){fmt=(function(g){return function(v){return g(Math.pow(10,v))}})(fmt)}lo=Math.min(lo,T[0]);hi=Math.max(hi,T[T.length-1]);
+ var y=function(v){v=Math.min(Math.max(v,lo),hi);return f.m.t+(hi-v)/(hi-lo||1)*(f.H-f.m.t-f.m.b)};
+ T.forEach(function(v){f.svg.appendChild(mk('line',{'class':'gl',x1:f.m.l,x2:f.W-f.m.r,y1:y(v),y2:y(v)}));
+  f.svg.appendChild(mk('text',{x:f.m.l-7,y:y(v)+4,'text-anchor':'end'},fmt(v)))});return y}
+function xlabels(f,n,x,fmt,every){var k=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((f.W-f.m.l)/(f.sm?64:84))))),last=-1e9;
+ for(var i=0;i<n;i+=k){var px=x(i);if(px-last<40)continue;last=px;f.svg.appendChild(mk('text',{x:px,y:f.H-7,'text-anchor':'middle'},fmt(i)))}}
+function hover(f,n,x,fn,marks){var vl=mk('line',{'class':'vl',y1:f.m.t,y2:f.H-f.m.b,style:'display:none'});f.svg.appendChild(vl);
+ var g=mk('g');f.svg.appendChild(g);
+ var r=mk('rect',{x:f.m.l,y:0,width:f.W-f.m.l-f.m.r,height:f.H,fill:'transparent'});f.svg.appendChild(r);
+ function mv(ev){var b=f.svg.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-b.left;
+  var i=Math.round((px-f.m.l)/((f.W-f.m.l-f.m.r)/Math.max(1,n-1)));i=Math.max(0,Math.min(n-1,i));
+  var X=x(i);vl.setAttribute('x1',X);vl.setAttribute('x2',X);vl.style.display='';g.innerHTML='';
+  (marks?marks(i):[]).forEach(function(p){g.appendChild(mk('circle',{'class':'dot',cx:X,cy:p[0],r:4,fill:p[1]}))});
+  f.tip.innerHTML=fn(i);f.tip.style.display='block';var tw=f.tip.offsetWidth;
+  f.tip.style.left=Math.max(0,Math.min(f.W-tw,X+(X>f.W/2?-tw-14:14)))+'px'}
+ function out(){vl.style.display='none';g.innerHTML='';f.tip.style.display='none'}
+ r.addEventListener('mousemove',mv);r.addEventListener('touchstart',mv,{passive:true});r.addEventListener('touchmove',mv,{passive:true});
+ r.addEventListener('mouseleave',out)}
+var COL={s1:'#00dc82',s2:'#60a5fa',s3:'#f0a050',s4:'#a78bfa',s5:'#94a3b8',a1:'#60a5fa',a2:'#00dc82',a3:'#f04a5a'};
+/* line chart. o={n, xfmt(i), yfmt(v), series:[{ys,cls,area:true,base:[...]}], band:{lo,hi}, refs:[{y,t}], tip(i), zero, h} */
+function line(el,o){if(o.log){var L=function(a){return a.map(function(v){return v>0?Math.log10(v):NaN})};
+ o=Object.assign({},o,{zero:false,series:o.series.map(function(s){return Object.assign({},s,{ys:L(s.ys),base:s.base?L(s.base):s.base})}),
+ band:o.band?{lo:L(o.band.lo),hi:L(o.band.hi)}:null,refs:(o.refs||[]).map(function(r){return {y:Math.log10(r.y),t:r.t}}),ymax:undefined})}
+ var f=frame(el,o),n=o.n,lo=Infinity,hi=-Infinity;
+ function sc(a){a.forEach(function(v){if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}})}
+ o.series.forEach(function(s){sc(s.ys);if(s.base)sc(s.base)});if(o.band){sc(o.band.lo);sc(o.band.hi)}
+ (o.refs||[]).forEach(function(r){sc([r.y])});if(o.zero!==false){lo=Math.min(lo,0)}if(!isFinite(lo)){lo=0;hi=1}
+ if(o.ymax!==undefined)hi=Math.min(hi,o.ymax);hi+=(hi-lo)*.04;
+ var y=yaxis(f,lo,hi,o.yfmt,o.log),x=function(i){return f.m.l+i/Math.max(1,n-1)*(f.W-f.m.l-f.m.r)};
+ function pts(a){var s=[];a.forEach(function(v,i){if(isFinite(v))s.push(x(i).toFixed(1)+','+y(v).toFixed(1))});return s}
+ if(o.band){var p=pts(o.band.hi).concat(pts(o.band.lo).reverse());f.svg.appendChild(mk('polygon',{'class':'bd',points:p.join(' ')}))}
+ o.series.forEach(function(s){if(s.area){var b=s.base||s.ys.map(function(){return 0});
+  f.svg.appendChild(mk('polygon',{'class':s.cls,points:pts(s.ys).concat(pts(b).reverse()).join(' ')}))}});
+ o.series.forEach(function(s){if(!s.area)f.svg.appendChild(mk('polyline',{'class':s.cls,points:pts(s.ys).join(' ')}))});
+ (o.refs||[]).forEach(function(r){var Y=y(r.y);f.svg.appendChild(mk('line',{'class':'rf',x1:f.m.l,x2:f.W-f.m.r,y1:Y,y2:Y}));
+  f.svg.appendChild(mk('text',{'class':'rft',x:f.W-f.m.r-4,y:Y-6,'text-anchor':'end'},r.t))});
+ xlabels(f,n,x,o.xfmt);
+ hover(f,n,x,o.tip,function(i){return o.series.filter(function(s){return !s.nodot&&isFinite(s.ys[i])}).map(function(s){return [y(s.ys[i]),COL[s.cls]||'#fff']})})}
+/* bar chart. o={n, ys, xfmt(i), yfmt, cls(i), tip(i), h} */
+function bars(el,o){var f=frame(el,o),n=o.n,lo=0,hi=0;o.ys.forEach(function(v){lo=Math.min(lo,v);hi=Math.max(hi,v)});
+ var y=yaxis(f,lo,hi,o.yfmt),bw=(f.W-f.m.l-f.m.r)/n,x=function(i){return f.m.l+bw*(i+.5)};
+ f.svg.appendChild(mk('line',{'class':'ax',x1:f.m.l,x2:f.W-f.m.r,y1:y(0),y2:y(0)}));
+ o.ys.forEach(function(v,i){var a=y(Math.max(v,0)),b=y(Math.min(v,0));
+  f.svg.appendChild(mk('rect',{'class':o.cls(i),x:x(i)-bw*.38,width:Math.max(1,bw*.76),y:a,height:Math.max(1,b-a),rx:1.5}))});
+ xlabels(f,n,x,o.xfmt);hover(f,n,x,o.tip)}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);
+ t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+return {Z:Z,$:$,num:num,sym:sym,money:money,short:short,pct:pct,cls:cls,grp:grp,state:state,seg:seg,line:line,bars:bars,rng:rng}
+})();
+</script><script>
+(function(){var Z=ZT.Z,$=ZT.$,D=window.PD,P=ZT.pct;
+function fd(s){return Z?s.slice(0,4)+'年'+(+s.slice(5,7))+'月'+(+s.slice(8,10))+'日':s}
+function yr(ds){return function(i){return ds[i].slice(0,4)}}
+function mo(ds){return function(i){return ds[i].slice(2,7)}}
+function ax(ds){return ds.length<330?mo(ds):yr(ds)}
+function tabs(id,fn){var el=$(id);if(!el)return;el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ Array.prototype.forEach.call(el.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});fn(b.dataset.v)});}
+function cutIdx(ds,r){if(r==='all')return 0;var last=ds[ds.length-1],lim=(+last.slice(0,4)-(+r))+last.slice(4),i=0;while(i<ds.length&&ds[i]<lim)i++;return i}
+var R=[],draw=function(){R.forEach(function(f){f()})};
+var w=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-w)>30){w=window.innerWidth;draw()}});
+/* growth of $10,000 vs benchmark */
+if($('gc')){var G=D.gc,gr=(document.querySelector('#gc_r button.on')||{dataset:{v:'all'}}).dataset.v;
+ function gc(){var i0=cutIdx(G.d,gr),ds=G.d.slice(i0),
+  nz=function(a){var b=null;for(var k=i0;k<a.length;k++){if(a[k]!==null){b=a[k];break}}return a.slice(i0).map(function(v){return v===null||b===null?NaN:v/b*10000})},
+  A=nz(G.a),B=G.b?nz(G.b):null,ser=[{ys:A,cls:'s1'}];if(B)ser.push({ys:B,cls:'s2'});
+  ZT.line($('gc'),{n:ds.length,log:gr==='all'||gr==='10',zero:false,xfmt:ax(ds),yfmt:function(v){return ZT.short(v,'$')},series:ser,refs:[{y:10000,t:''}],
+   tip:function(i){return fd(ds[i])+'<br><i class="c1"></i>'+G.na+' <b>$'+ZT.grp(A[i])+'</b>'+(B&&isFinite(B[i])?'<br><i class="c2"></i>'+G.nb+' <b>$'+ZT.grp(B[i])+'</b>':'')}})}
+ tabs('gc_r',function(v){gr=v;gc()});R.push(gc)}
+/* price chart */
+if($('pc')){var Q=D.pc,qr=(document.querySelector('#pc_r button.on')||{dataset:{v:'5'}}).dataset.v;
+ function pc(){var i0=cutIdx(Q.d,qr),ds=Q.d.slice(i0),ys=Q.p.slice(i0);
+  ZT.line($('pc'),{n:ds.length,log:qr==='all',zero:false,xfmt:ax(ds),yfmt:function(v){return '$'+ZT.grp(v,v<10?2:0)},series:[{ys:ys,cls:'s1'}],
+   tip:function(i){return fd(ds[i])+'<br><b>$'+ZT.grp(ys[i],2)+'</b>'}})}
+ tabs('pc_r',function(v){qr=v;pc()});R.push(pc)}
+/* price-only vs total return */
+if($('pt')){var U=D.pt;R.push(function(){ZT.line($('pt'),{n:U.d.length,h:230,zero:false,xfmt:mo(U.d),yfmt:function(v){return v.toFixed(0)},
+ series:[{ys:U.t,cls:'s1'},{ys:U.p,cls:'s3'}],refs:[{y:100,t:''}],
+ tip:function(i){return fd(U.d[i])+'<br><i class="c1"></i>'+(Z?'总回报 ':'Total return ')+'<b>'+P(U.t[i]-100,1,1)+'</b><br><i class="c3"></i>'+(Z?'只看价格 ':'Price only ')+'<b>'+P(U.p[i]-100,1,1)+'</b>'}})})}
+if($('dd')){var S=D.dd;R.push(function(){ZT.line($('dd'),{n:S.d.length,h:190,xfmt:ax(S.d),yfmt:function(v){return P(v,0)},
+ series:[{ys:S.v,cls:'a3',area:true,nodot:true},{ys:S.v,cls:'s4'}],tip:function(i){return fd(S.d[i])+'<br>'+(Z?'距前高 ':'From peak ')+'<b>'+P(S.v[i],1)+'</b>'}})})}
+if($('yr')){var Y=D.yr;R.push(function(){ZT.bars($('yr'),{n:Y.y.length,h:210,ys:Y.v,xfmt:function(i){return ''+Y.y[i]},
+ yfmt:function(x){return P(x,0)},cls:function(i){return Y.v[i]>=0?'up':'dn'},
+ tip:function(i){return Y.y[i]+(Y.part[i]?(Z?'（不完整年度）':' (partial)'):'')+'<br>'+Y.n+' <b>'+P(Y.v[i],1,1)+'</b>'+(Y.b&&Y.b[i]!==null?'<br>'+Y.nb+' <b>'+P(Y.b[i],1,1)+'</b>':'')}})})}
+if($('dv')){var V=D.dv;R.push(function(){ZT.bars($('dv'),{n:V.x.length,h:190,ys:V.v,xfmt:function(i){return V.x[i]},
+ yfmt:function(x){return '$'+x.toFixed(x<1?2:1)},cls:function(){return 'b1'},tip:function(i){return V.x[i]+'<br><b>$'+V.v[i].toFixed(4)+'</b>'+(Z?' / 股':' / share')}})})}
+if($('fin')){var F=D.fin;R.push(function(){ZT.bars($('fin'),{n:F.y.length,h:200,ys:F.r,xfmt:function(i){return ''+F.y[i]},
+ yfmt:function(x){return ZT.short(x,'$')},cls:function(){return 'b1'},
+ tip:function(i){return F.y[i]+'<br>'+(Z?'营收 ':'Revenue ')+'<b>'+ZT.short(F.r[i],'$')+'</b>'+(F.n[i]!==null?'<br>'+(Z?'净利润 ':'Net income ')+'<b>'+ZT.short(F.n[i],'$')+'</b>':'')}})})}
+var q=$('fq');if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
+ Array.prototype.forEach.call(document.querySelectorAll('#ft tbody tr'),function(r){r.style.display=!v||r.textContent.toLowerCase().indexOf(v)>=0?'':'none'})})}
+draw();
+})();
+</script></body></html>

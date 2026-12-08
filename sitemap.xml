@@ -147,6 +147,11 @@
   <url><loc>https://zxcapitalgroup.com/stock/GOLD.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/stock/NEM.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/stock/FSLR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/etf/SPYI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/etf/QQQI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/etf/SGOV.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/etf/VT.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/stock/MAR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/BTC.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/ETH.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -394,6 +399,11 @@
   <url><loc>https://zxcapitalgroup.com/zh/stock/GOLD.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/stock/NEM.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/stock/FSLR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/etf/SPYI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/etf/QQQI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/etf/SGOV.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/etf/VT.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/stock/MAR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/BTC.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/ETH.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>

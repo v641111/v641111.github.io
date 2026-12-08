@@ -18,7 +18,8 @@ English pages exist for most sections under the same paths without /zh. Data com
 - [美股估值看板](https://zxcapitalgroup.com/zh/valuation/): 138 只美股、9 大板块的估值筛选：PE、预期PE、PEG、PB、ROE、股息率
 - [美股技术面筛选](https://zxcapitalgroup.com/zh/us-stock/): 13 种技术形态在约 100 只大盘股上的真实回测胜率（近三个月、近一年）
 - [美股期权收益率](https://usoption.zxcapitalgroup.com/): 60 个美股标的卖出期权的年化收益率
-- [美股 ETF](https://zxcapitalgroup.com/zh/etf/) 与 [个股](https://zxcapitalgroup.com/zh/stock/): 费率、估值、历史回报
+- [精选 ETF](https://zxcapitalgroup.com/zh/etf/): VOO、VT、QQQ、SCHD、SPYI、QQQI、JEPQ、SOXX、SMH、SGOV 的特点、成立以来回测、定投收益、美国税务（1256 条款、ROC、ELN、州税豁免）与中国投资者的处理
+- [精选个股](https://zxcapitalgroup.com/zh/stock/): 苹果、谷歌、Meta、特斯拉、摩根大通、伯克希尔、强生、万豪的公司介绍、看点风险、10 年回测与财务
 
 ## 工具
 - [复利计算器](https://zxcapitalgroup.com/zh/calculator/compound.html): 终值、所需年限、月供、收益率四种反推

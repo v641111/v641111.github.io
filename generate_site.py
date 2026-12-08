@@ -78,8 +78,8 @@ SECTIONS = [
         ("/valuation/", "Valuation Dashboard", "估值看板"),
         ("https://usoption.zxcapitalgroup.com/", "Options Yield", "美股期权"),
         ("/us-stock/", "Technical Screener", "技术面筛选"),
-        ("/etf/", "ETFs", "ETF"),
-        ("/stock/", "Stocks", "个股"),
+        ("/etf/", "ETF Picks", "精选ETF"),
+        ("/stock/", "Stock Picks", "精选个股"),
     ]),
     ("gold", "Gold", "黄金", [
         ("/gold/", "Gold Dashboard", "金价看板"),
@@ -2633,6 +2633,9 @@ def gen_sitemap():
         for etf in ETFS: add(f'{p}/etf/{etf["t"]}.html')
         add(f'{p}/stock/', 'daily', '0.9')
         for s in STOCKS: add(f'{p}/stock/{s["t"]}.html')
+        # curated pages (scripts/gen_picks.py) whose tickers have no template page
+        for t in ('SPYI', 'QQQI', 'SGOV', 'VT'): add(f'{p}/etf/{t}.html')
+        add(f'{p}/stock/MAR.html')
         add(f'{p}/crypto/', 'daily', '0.9')
         for c in CRYPTOS: add(f'{p}/crypto/{c["s"]}.html')
         add(f'{p}/valuation/', 'hourly', '0.9')

@@ -415,14 +415,19 @@ def rebuild(asof, stale):
     g.OUT = ROOT                 # write in place; OUT points at the stale copy
     g.DATA_ASOF = asof
     g.DATA_STALE = stale
+    # /etf/, /stock/ and the curated tickers' pages belong to gen_picks.py,
+    # which runs after this; writing templates over them would undo it
+    # whenever gen_picks fails.
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from picks_content import ETF_ORDER, STOCK_ORDER
     pages = 0
     for lang in ("en", "zh"):
-        g.gen_index_page("etf", g.ETFS, lang)
         for x in g.ETFS:
-            g.gen_etf_detail(x, lang)
-        g.gen_index_page("stock", g.STOCKS, lang)
+            if x["t"] not in ETF_ORDER:
+                g.gen_etf_detail(x, lang)
         for x in g.STOCKS:
-            g.gen_stock_detail(x, lang)
+            if x["t"] not in STOCK_ORDER:
+                g.gen_stock_detail(x, lang)
         g.gen_index_page("crypto", g.CRYPTOS, lang)
         for x in g.CRYPTOS:
             g.gen_crypto_detail(x, lang)

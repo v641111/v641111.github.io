@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPYI NEOS S&amp;P 500 High Income ETF: features, backtest and tax | ZX Capital</title><meta name="description" content="SPYI (NEOS S&amp;P 500 High Income ETF): S&amp;P 500 stocks plus sold calls, paid monthly. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, ho">
+<link rel="canonical" href="https://zxcapitalgroup.com/etf/SPYI.html">
+<link rel="alternate" hreflang="en" href="https://zxcapitalgroup.com/etf/SPYI.html">
+<link rel="alternate" hreflang="zh" href="https://zxcapitalgroup.com/zh/etf/SPYI.html">
+<link rel="alternate" hreflang="x-default" href="https://zxcapitalgroup.com/etf/SPYI.html">
+<meta property="og:title" content="SPYI NEOS S&amp;P 500 High Income ETF: features, backtest and tax | ZX Capital"><meta property="og:description" content="SPYI (NEOS S&amp;P 500 High Income ETF): S&amp;P 500 stocks plus sold calls, paid monthly. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, ho">
+<meta property="og:url" content="https://zxcapitalgroup.com/etf/SPYI.html"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="SPYI NEOS S&amp;P 500 High Income ETF: features, backtest and tax | ZX Capital"><meta name="twitter:description" content="SPYI (NEOS S&amp;P 500 High Income ETF): S&amp;P 500 stocks plus sold calls, paid monthly. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, ho">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#06080d;--bg2:#080b12;--card:#0d1117;--bdr:#161d2a;--g:#00dc82;--gd:#00b36b;--r:#ff4d6a;--amb:#f0a050;--t:#e2e8f0;--tm:#94a3b8;--td:#64748b;--tb:#f1f5f9}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans','Noto Sans SC',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.mono{font-family:'Space Mono','Courier New',monospace}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:100;background:rgba(6,8,13,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1100px;margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--tb)}.logo-i{width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,var(--g),var(--gd));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--bg);font-family:'Space Mono',monospace}
+.nlinks{display:flex;gap:24px;align-items:center}.nlinks a{color:var(--tm);font-size:13px;font-weight:500;transition:color .2s}.nlinks a:hover,.nlinks a.on{color:var(--g)}
+.lbtn{background:var(--bdr);color:var(--tm);border:none;padding:5px 12px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Space Mono',monospace;text-decoration:none}
+.mbtn{display:none;background:none;border:none;color:var(--t);font-size:22px;cursor:pointer}.mmenu{display:none;background:var(--bg2);border-top:1px solid var(--bdr);padding:12px 20px}.mmenu a{display:block;padding:10px 0;color:var(--tm);font-size:14px}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px}.hero-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.03) 1px,transparent 0);background-size:40px 40px;pointer-events:none}
+.hero-glow{position:absolute;top:15%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,130,.07),transparent 70%);pointer-events:none;animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+.hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1.12;letter-spacing:-.025em;background:linear-gradient(135deg,#f1f5f9,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0}
+.hero p{font-size:17px;color:var(--td);max-width:560px;margin:0 auto 32px}
+.bp{display:inline-block;background:linear-gradient(135deg,var(--g),var(--gd));color:var(--bg);padding:13px 30px;border-radius:8px;font-weight:700;font-size:14px;transition:all .3s;border:none;cursor:pointer}.bp:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,220,130,.3)}
+.bo{display:inline-block;background:transparent;color:var(--t);border:1px solid var(--bdr);padding:13px 30px;border-radius:8px;font-weight:500;font-size:14px;transition:all .3s}.bo:hover{border-color:var(--g);color:var(--g)}
+.tag{display:inline-block;background:rgba(0,220,130,.12);color:var(--g);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:26px;transition:all .3s}.card:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,220,130,.06)}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:32px;border-top:1px solid var(--bdr);margin-top:48px}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--bdr)}table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--card);color:var(--td);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.06em;padding:13px 16px;text-align:left;border-bottom:1px solid var(--bdr);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid var(--bg);white-space:nowrap}tr:hover td{background:var(--card)}.tk{font-family:'Space Mono',monospace;color:var(--g);font-weight:700}.pos{color:var(--g)}.neg{color:var(--r)}
+.met{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:18px 20px}.met-l{font-size:11px;color:var(--td);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.met-v{font-size:20px;font-weight:700;font-family:'Space Mono',monospace}
+.bar-t{height:6px;background:var(--bdr);border-radius:3px;margin-top:4px}.bar-f{height:100%;border-radius:3px;background:var(--g)}
+.sec{padding:70px 20px;max-width:1100px;margin:0 auto}.sec-a{background:var(--bg2);padding:70px 0}.sec h2{font-size:32px;font-weight:700;margin-bottom:8px}.sub{color:var(--td);margin-bottom:32px}
+.bc{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--td);margin-bottom:24px;flex-wrap:wrap}.bc a{color:var(--tm)}.bc a:hover{color:var(--g)}
+.disc{background:var(--card);border:1px solid #2a1c1c;border-radius:14px;padding:28px 32px;max-width:900px;margin:0 auto}.disc h3{font-size:15px;font-weight:700;color:var(--amb);margin-bottom:12px}.disc p{font-size:12px;color:var(--td);line-height:1.7;margin-bottom:8px}
+.dh{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}.di{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,rgba(0,220,130,.15),var(--card));border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;color:var(--g)}.dp{margin-left:auto;text-align:right}
+footer{border-top:1px solid var(--bdr);padding:40px 20px 24px;background:var(--bg)}.fi{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}.fb{display:flex;align-items:center;gap:8px}.fc{color:var(--td);font-size:11px}
+.calc-box{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:32px}.calc-box label{display:block;font-size:12px;color:var(--td);margin-bottom:6px;font-weight:500}
+.calc-box input,.calc-box select{width:100%;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:12px 14px;color:var(--t);font-size:15px;font-family:'Space Mono',monospace;outline:none;margin-bottom:16px}
+.calc-box select{font-family:'DM Sans',sans-serif;cursor:pointer}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:24px}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.fu{animation:fadeup .6s ease both}.fd1{animation-delay:.1s}.fd2{animation-delay:.2s}.fd3{animation-delay:.3s}
+.ndrop{position:relative;display:inline-block}.ndrop .ndt{color:#94a3b8;font-size:13px;font-weight:500;cursor:default;white-space:nowrap;transition:color .2s}.ndrop .ndt i{font-style:normal;font-size:9px;margin-left:4px;opacity:.75}.ndrop:hover .ndt,.ndrop:focus-within .ndt{color:#00dc82}.ndrop::after{content:"";position:absolute;top:100%;left:0;right:0;height:12px}.ndm{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%) translateY(-5px);min-width:178px;background:#0d1117;border:1px solid #1e2636;border-radius:11px;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}.ndrop:hover .ndm,.ndrop:focus-within .ndm{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.ndm a{display:block;padding:9px 13px;border-radius:8px;font-size:13px;color:#94a3b8;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}.ndm a:hover{background:rgba(0,220,130,.1);color:#00dc82}.ndm a.ndcur{color:#00dc82;font-weight:700;background:rgba(0,220,130,.07)}.mmenu .ndgrp{display:block;padding:10px 0 4px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b}@media(max-width:768px){.ndrop{display:none!important}}@media(max-width:768px){.nlinks{display:none!important}.mbtn{display:flex!important}.g4,.sg{grid-template-columns:repeat(2,1fr)}.dh{flex-direction:column;align-items:flex-start}.dp{margin-left:0;text-align:left}.hero h1{font-size:32px!important}.mmenu.open{display:block!important}}
+@media(max-width:500px){td,th{padding:10px;font-size:12px}.g3{grid-template-columns:repeat(2,1fr)}}</style><style id="zx-site">::selection{background:rgba(0,220,130,.28);color:#fff}
+html{scrollbar-color:#1e2636 #06080d}
+:focus-visible{outline:2px solid #00dc82;outline-offset:2px;border-radius:4px}
+footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-gradient(180deg,#06080d,#04060a)}
+.zf-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 3fr;gap:44px}
+.zf-brand .logo{font-size:15px}
+.zf-brand p{color:#64748b;font-size:12.5px;line-height:1.75;margin-top:14px;max-width:270px}
+.zf-book{display:flex;gap:12px;align-items:center;margin-top:18px;padding:10px 12px;max-width:270px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-book:hover{border-color:#00dc82}
+.zf-book img{width:38px;height:61px;border-radius:3px;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.5);flex:none}
+.zf-book span{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.zf-book small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
+.zf-book b{font-size:13px;color:#e2e8f0}
+.zf-book em{font-style:normal;font-size:11px;color:#00dc82}
+.zf-wx{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;max-width:270px;border:1px solid #1c2433;border-radius:10px;background:#0b0f16;transition:border-color .2s}
+.zf-wx:hover{border-color:#00dc82}
+.zf-wx img{width:76px;height:76px;border-radius:6px;background:#fff;flex:none}
+.zf-wx span{display:flex;flex-direction:column;gap:3px;line-height:1.4}
+.zf-wx small{font-size:10.5px;color:#64748b;letter-spacing:.04em}
+.zf-wx b{font-size:13px;color:#e2e8f0}
+.zf-wx em{font-style:normal;font-size:11px;color:#94a3b8}
+.zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
+.zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
+.zf-cols a:hover{color:#00dc82}
+.zf-bot{max-width:1100px;margin:34px auto 0;padding-top:18px;border-top:1px solid #161d2a;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#4b5567;font-size:11.5px}
+@media(max-width:860px){.zf-in{grid-template-columns:1fr;gap:28px}.zf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.zf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><!--zx-icon--><link rel="icon" href="https://zxcapitalgroup.com/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://zxcapitalgroup.com/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://zxcapitalgroup.com/apple-touch-icon.png"><!--/zx-icon--><!--zx-analytics--><script>(function(){var h=location.hostname,on=/(^|\.)zxcapitalgroup\.com$/.test(h),q=location.search,dbg=/[?&]zxa=1/.test(q),k='zx_noga',off=0;function note(t){var f=function(){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0e131b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px 16px;font:13px/1.5 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)};document.body?f():document.addEventListener('DOMContentLoaded',f)}try{var dm=on?';domain=.zxcapitalgroup.com':'';if(/[?&]zxa=off/.test(q)){localStorage.setItem(k,'1');document.cookie=k+'=1'+dm+';path=/;max-age=34560000;SameSite=Lax';note('已关闭本浏览器的统计 · Analytics off for this browser')}if(/[?&]zxa=on/.test(q)){localStorage.removeItem(k);document.cookie=k+'='+dm+';path=/;max-age=0';note('已恢复本浏览器的统计 · Analytics back on for this browser')}off=localStorage.getItem(k)||/(^|; )zx_noga=1/.test(document.cookie)}catch(e){}if(off&&!dbg)return;if(!on&&!dbg)return;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-PLLR9YHTZ0';document.head.appendChild(s);var c=document.createElement('script');c.defer=1;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon','{"token":"04122e264ccb4267a6467b62e536078f"}');document.head.appendChild(c);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var p=location.pathname.replace(/^\/zh(?=\/)/,''),g=/^(lof|options)\./.test(h)||/^\/(a-share|cb)\//.test(p)?'A股':/^usoption\./.test(h)||/^\/(us|valuation|us-stock|etf|stock)\//.test(p)?'美股':/^\/hk\//.test(p)?'港股':/^\/gold\//.test(p)?'黄金':/^\/(btc|crypto|defi)\//.test(p)?'加密':/^\/calculator\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';gtag('js',new Date());gtag('config','G-PLLR9YHTZ0',{content_group:g,page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});var ua=navigator.userAgent||'';if(navigator.webdriver||/HeadlessChrome|bot|spider|crawl|Lighthouse|PhantomJS|Python|curl/i.test(ua))gtag('event','bot_suspect',{content_group:g});var vt=0,rd={30:'read_30s',90:'read_90s',180:'read_3min'};setInterval(function(){if(document.visibilityState!=='visible')return;vt+=5;if(rd[vt])gtag('event',rd[vt],{content_group:g})},5000);var used=0;document.addEventListener('input',function(e){if(used||!e.target.closest||!e.target.closest('input,select,textarea'))return;used=1;gtag('event','tool_use',{content_group:g})},true);var cp=0;document.addEventListener('copy',function(){if(cp)return;cp=1;gtag('event','copy_text',{content_group:g})});function area(el){return el.closest('nav')?'nav':el.closest('footer')?'footer':el.closest('.snap,.mk,.mo,.trust,.bookband')?'home':el.closest('.panel')?'hub':'content'}function txt(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)}document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var a=t.closest('a[href]');if(a){if(a.hasAttribute('data-book')){gtag('event','book_click',{book:a.getAttribute('data-book'),area:area(a),content_group:g});return}if(a.classList.contains('lbtn')){gtag('event','lang_switch',{to:txt(a)});return}gtag('event','nav_click',{link_text:txt(a),link_url:a.href,area:area(a),content_group:g});return}var b=t.closest('button');if(b)gtag('event','ui_interact',{control:txt(b)||b.getAttribute('aria-label')||'',area:area(b),content_group:g})},true)})();</script><!--/zx-analytics--><style>
+body{overflow-x:clip}
+.hx{max-width:1160px;margin:0 auto;padding:0 24px}
+.hhero{position:relative;padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hhero>.hglow{position:absolute;z-index:0;left:50%;top:0;width:100vw;transform:translateX(-50%);height:640px;pointer-events:none;
+ background:radial-gradient(560px 320px at 24% 36%,rgba(0,220,130,.10),transparent 70%),
+ radial-gradient(420px 260px at 80% 20%,rgba(95,240,180,.05),transparent 70%),
+ radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0) 0 0/36px 36px;
+ -webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hhero>div:not(.hglow){position:relative}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:12px;color:#5ff0b4;background:rgba(0,220,130,.07);
+ border:1px solid rgba(0,220,130,.22);padding:6px 13px;border-radius:999px;font-weight:600;letter-spacing:.06em}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#00dc82;box-shadow:0 0 0 3px rgba(0,220,130,.18);animation:zp 2.4s infinite}
+@keyframes zp{0%,100%{box-shadow:0 0 0 3px rgba(0,220,130,.18)}50%{box-shadow:0 0 0 6px rgba(0,220,130,.04)}}
+.hhero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
+.hhero h1 b{font-weight:700;background:linear-gradient(120deg,#00dc82 10%,#5ff0b4 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hhero .lede{color:#94a3b8;font-size:16px;line-height:1.85;max-width:540px}
+.hcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hcta .bp,.hcta .bo{padding:12px 24px}
+.snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
+ box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
+.snap-h{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:11px;color:#64748b;
+ letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #161d2a;background:rgba(255,255,255,.012)}
+.snap-h b{color:#94a3b8;font-weight:600;font-family:'Space Mono',monospace;letter-spacing:0;text-transform:none}
+.snap-r{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:16px 22px;border-top:1px solid rgba(22,29,42,.75);
+ align-items:center;transition:background .15s;color:inherit}
+.snap-r:first-of-type{border-top:none}
+.snap-r:hover{background:rgba(0,220,130,.035)}
+.snap-m{font-size:11px;font-weight:700;color:#5ff0b4;background:rgba(0,220,130,.08);border-radius:6px;padding:3px 0;text-align:center}
+.snap-k{font-size:12px;color:#94a3b8}
+.snap-s{font-size:11.5px;color:#64748b;margin-top:3px}
+.snap-v{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:#f1f5f9;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
+.shd h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#f1f5f9}
+.shd p{color:#64748b;font-size:13.5px;margin-top:6px}
+.mkts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:64px}
+.mk{background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;display:flex;flex-direction:column;
+ overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.mk:hover{border-color:#223049;box-shadow:0 24px 60px -30px rgba(0,220,130,.18)}
+.mk-h{padding:22px 22px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mk-h .en{font-size:10.5px;color:#64748b;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.mk-h h3{font-size:24px;font-weight:700;letter-spacing:-.02em;color:#f1f5f9;margin-top:2px}
+.mk-go{font-size:12px;color:#94a3b8;border:1px solid #1e2636;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:all .15s}
+.mk-go:hover{color:#00dc82;border-color:rgba(0,220,130,.45)}
+.mk-viz{padding:14px 22px 20px;min-height:196px;flex:1;display:flex;flex-direction:column}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#64748b;margin-bottom:12px}
+.cap .mono{color:#94a3b8;font-weight:700}
+.vbars{display:flex;align-items:flex-end;gap:5px;flex:1;min-height:118px;padding-top:18px}
+.vbars.big{height:220px;flex:none}
+.vbars .b{flex:1;height:var(--h);background:rgba(0,220,130,.30);border-radius:3px 3px 1px 1px;position:relative;min-height:2px;transition:background .15s}
+.vbars .b:hover{background:rgba(0,220,130,.6)}
+.vbars .b.cur{background:#00dc82}
+.vbars .b.pk{background:rgba(0,220,130,.62)}
+.vbars .b em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;font-style:normal;font-size:10px;
+ color:#e2e8f0;white-space:nowrap;font-family:'Space Mono',monospace}
+.vbars .b:last-child em,.vbars .b:nth-last-child(2) em{left:auto;right:0;transform:none}
+.vlab{display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-top:7px}
+.ipos{display:flex;flex-direction:column;margin-bottom:14px}
+.ipo{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(22,29,42,.7);font-size:13px}
+.ipo:first-child{border-top:none;padding-top:2px}
+.ipo .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e8f0;font-weight:600}
+.ipo .nm i{font-style:normal;color:#64748b;font-weight:400;font-size:11px;margin-left:3px}
+.ipo .fee{text-align:right;color:#94a3b8;font-size:12px}
+.st{font-size:10.5px;padding:3px 8px;border-radius:999px;background:#161d2a;color:#94a3b8;white-space:nowrap}
+.st.on{background:rgba(0,220,130,.12);color:#5ff0b4}
+.hkst{font-size:11.5px;color:#64748b;line-height:1.7;margin-top:auto;padding-top:11px;border-top:1px dashed #1e2636}
+.hkst b{color:#e2e8f0}
+.empty{color:#64748b;font-size:13px;padding:24px 0}
+.d1s{display:flex;gap:3px;align-items:stretch;margin-bottom:6px;padding-top:14px}
+.d1{flex:1;display:flex;flex-direction:column;cursor:default}
+.d1 .u{height:56px;display:flex;align-items:flex-end;border-bottom:1px solid #2a3446}
+.d1 .dn{height:16px;display:flex;align-items:flex-start}
+.d1 i{display:block;width:100%;border-radius:2px 2px 0 0;background:rgba(95,240,180,.75);position:relative}
+.d1 .dn i{background:rgba(244,92,116,.8);border-radius:0 0 2px 2px}
+.d1:hover i{filter:brightness(1.25)}
+.d1 em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font-style:normal;font-size:9px;color:#5ff0b4;font-family:'Space Mono',monospace;white-space:nowrap}
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:88px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:11.5px}
+.hb .k{color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:9px;background:rgba(255,255,255,.03);border-radius:3px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:rgba(0,220,130,.55);border-radius:3px}
+.hb:first-child .t i{background:#00dc82}
+.hb .v{color:#e2e8f0;text-align:right;font-size:11px}
+.tools{border-top:1px solid #161d2a;margin-top:auto;background:rgba(0,0,0,.12)}
+.tl{display:flex;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid rgba(22,29,42,.75);transition:background .15s;color:inherit}
+.tl:first-child{border-top:none}
+.tl:hover{background:rgba(0,220,130,.045)}
+.tl .tx{min-width:0}
+.tl .n{font-size:14px;font-weight:600;color:#e2e8f0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tl .ext{color:#64748b;font-size:11px;font-weight:400}
+.tl .d{font-size:12px;color:#64748b;line-height:1.55;margin-top:3px}
+.tl .ar{margin-left:auto;color:#3a4556;transition:transform .15s,color .15s;flex-shrink:0}
+.tl:hover .ar{color:#00dc82;transform:translateX(3px)}
+.fr{font-size:10px;font-family:'Space Mono',monospace;font-weight:400;color:#64748b;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+ border:1px solid #1b2333;border-radius:999px;padding:1px 8px 1px 7px}
+.fr::before{content:"";width:5px;height:5px;border-radius:50%;background:#3a4556}
+.fr.ok::before,.fr.live::before{background:#00dc82}
+.fr.live::before{animation:zp 2.4s infinite}
+.fr.old{color:#f0a050;border-color:rgba(240,160,80,.3)}
+.fr.old::before{background:#f0a050}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:56px}
+.mo{background:#0d1117;border:1px solid #161d2a;border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s;color:inherit;display:block}
+.mo:hover{border-color:rgba(0,220,130,.4);transform:translateY(-2px)}
+.mo .n{font-size:14.5px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mo .d{font-size:12px;color:#64748b;line-height:1.6;margin-top:6px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #161d2a;border-radius:16px;overflow:hidden;margin-bottom:28px}
+.trust>div{padding:20px 22px;border-left:1px solid #161d2a}
+.trust>div:first-child{border-left:none}
+.trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
+.trust p{font-size:12.5px;color:#64748b;line-height:1.7}
+.bookband{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;margin-bottom:28px;padding:26px 30px;border:1px solid #1c2433;border-radius:16px;color:inherit;background:radial-gradient(120% 140% at 0% 0%,rgba(0,220,130,.07),transparent 55%),#0b0f16;transition:border-color .2s}
+.bookband:hover{border-color:#00dc82}
+.bookband.hub{margin-top:22px}
+.bookband img{width:120px;height:192px;object-fit:cover;border-radius:5px;box-shadow:0 14px 30px -8px rgba(0,0,0,.7)}
+.bk-e{font-size:11.5px;letter-spacing:.08em;color:#00dc82;font-weight:700}
+.bookband h3{font-size:22px;color:#f1f5f9;margin:6px 0 2px}
+.bk-s{font-size:13px;color:#94a3b8}
+.bookband p{font-size:13.5px;color:#94a3b8;line-height:1.8;margin:12px 0 16px;max-width:640px}
+.bk-f{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bk-c{background:#00dc82;color:#04120b;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:9px}
+.bk-m{font-size:12px;color:#64748b}
+.fine{font-size:11.5px;color:#4b5567;line-height:1.7;margin-bottom:60px}
+.fine a{color:#64748b;text-decoration:underline;text-underline-offset:2px}
+.hub-h{padding:44px 0 26px}
+.hub-h h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.035em;color:#f1f5f9;margin:14px 0 12px}
+.hub-h p{color:#94a3b8;font-size:15px;line-height:1.8;max-width:720px}
+.hubgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-bottom:56px;align-items:start}
+.panel{background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;overflow:hidden}
+.panel .mk-viz{min-height:0;padding:22px}
+.plan{padding:18px 22px;border-top:1px solid #161d2a}
+.plan h4{font-size:12px;color:#f0a050;margin-bottom:8px;letter-spacing:.04em}
+.plan li{font-size:12.5px;color:#64748b;line-height:1.9;margin-left:16px}
+.src{width:100%;border-collapse:collapse;font-size:13px}
+.src th{text-align:left;font-size:10.5px;color:#64748b;letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;border-bottom:1px solid #161d2a;background:#0a0e15;white-space:nowrap}
+.src td{padding:12px 14px;border-bottom:1px solid rgba(22,29,42,.7);vertical-align:top;white-space:normal;color:#94a3b8;line-height:1.6}
+.src td:first-child{color:#e2e8f0;font-weight:600;white-space:nowrap}
+.src tr:hover td{background:transparent}
+.prose{max-width:760px}
+.prose p{color:#94a3b8;font-size:14.5px;line-height:1.9;margin-bottom:14px}
+.prose h2{font-size:20px;color:#f1f5f9;margin:36px 0 12px;letter-spacing:-.02em}
+@media(max-width:980px){
+ .hhero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
+ .mkts{grid-template-columns:1fr}
+ .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hubgrid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .hx{padding:0 16px}
+ .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
+ .more{grid-template-columns:1fr}
+ .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
+ .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
+ .tl .d{display:none}
+ .src td:first-child{white-space:normal}
+}
+</style><style>
+.zt .hub-h{padding:40px 0 20px}
+.zt .meta{font-size:12.5px;color:#64748b;margin-top:10px;line-height:1.7}
+.zt .meta b{color:#94a3b8;font-weight:500}
+.tnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px;padding-bottom:18px;border-bottom:1px solid #161d2a}
+.tnav a{font-size:13px;color:#94a3b8;padding:7px 14px;border-radius:999px;border:1px solid #1c2433;background:#0b0f16;transition:all .15s}
+.tnav a:hover{color:#e2e8f0;border-color:#2a3446}
+.tnav a.on{color:#06080d;background:#e2e8f0;border-color:#e2e8f0;font-weight:600}
+.tlx{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+.tlin{position:sticky;top:78px;background:#0b0f16;border:1px solid #161d2a;border-radius:16px;padding:18px 18px 8px}
+.tlin h3{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:600;margin:4px 0 12px;text-transform:uppercase}
+.tlin hr{border:0;border-top:1px solid #161d2a;margin:6px 0 16px}
+.fld{margin-bottom:14px}
+.fld>label{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#94a3b8;margin-bottom:6px}
+.fld>label em{font-style:normal;color:#64748b;font-size:11.5px}
+.inp{display:flex;align-items:center;background:#06080d;border:1px solid #1c2433;border-radius:10px;padding:0 12px;transition:border-color .15s}
+.inp:focus-within{border-color:#00dc82}
+.inp span{color:#64748b;font-size:13px;font-family:'Space Mono',monospace;white-space:nowrap}
+.inp input,.inp select{flex:1;min-width:0;width:auto;height:auto;background:none;border:0;outline:0;color:#f1f5f9;font:500 15px 'Space Mono',monospace;padding:11px 6px}
+.inp select{font-family:'DM Sans','Noto Sans SC',sans-serif;cursor:pointer;padding-left:0}
+.inp select option{background:#0b0f16}
+.inp input:disabled{color:#00dc82}
+.zt input[type=range]{width:100%;height:4px;accent-color:#00dc82;margin:9px 0 2px;cursor:pointer}
+.seg{display:flex;background:#06080d;border:1px solid #1c2433;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;font:inherit;font-size:12.5px;color:#94a3b8;background:none;border:0;border-radius:7px;padding:7px 8px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:#e2e8f0}
+.seg button.on{background:#1c2433;color:#f1f5f9;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{font:inherit;font-size:12px;color:#cbd5e1;background:#0e131b;border:1px solid #1c2433;border-radius:999px;padding:5px 11px;cursor:pointer}
+.chips button:hover,.chips button.on{border-color:#00dc82;color:#00dc82}
+.wrow{display:grid;grid-template-columns:88px 1fr 58px;gap:8px;align-items:center;margin-bottom:8px;font-size:12.5px;color:#cbd5e1}
+.wrow input[type=range]{margin:0}
+.wrow .inp{padding:0 6px}.wrow .inp input{padding:6px 2px;font-size:13px;text-align:right}
+.wsum{font-size:12px;color:#64748b;margin:4px 0 14px}.wsum b{color:#e2e8f0}.wsum.bad b{color:#f0a050}
+.tlout{min-width:0}
+.verdict{font-size:15.5px;color:#e2e8f0;line-height:1.85;background:#0b0f16;border:1px solid #161d2a;border-left:3px solid #00dc82;border-radius:12px;padding:15px 18px;margin:0 0 16px}
+.verdict b{color:#fff;font-family:'Space Mono',monospace;font-weight:700}
+.verdict.warn{border-left-color:#f0a050}
+.ukp{display:grid;grid-template-columns:repeat(4,1fr);background:#0b0f16;border:1px solid #161d2a;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.ukp div{padding:15px 16px;box-shadow:inset -1px -1px 0 #161d2a;min-width:0}
+.ukp small{display:block;font-size:12px;color:#64748b;margin-bottom:6px}
+.ukp b{display:block;font-family:'Space Mono',monospace;font-size:20px;color:#f1f5f9;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ukp em{display:block;font-style:normal;font-size:11.5px;color:#64748b;margin-top:4px}
+.ukp b.g{color:#00dc82}
+.uch{border:1px solid #161d2a;border-radius:14px;background:#0b0f16;padding:14px 14px 8px;margin-bottom:16px}
+.uch h4{font-size:13.5px;color:#cbd5e1;font-weight:600;margin:2px 2px 4px}
+.zt .tcap{font-size:12.5px;color:#64748b;margin:0 2px 8px;line-height:1.7}
+.ct{position:relative;min-height:120px}
+.ct svg{display:block;width:100%;overflow:visible}
+.sv .gl{stroke:#161d2a}.sv .ax{stroke:#334155}
+.sv text{fill:#64748b;font-size:11px;font-family:'Space Mono',monospace}
+.sv .s1{fill:none;stroke:#00dc82;stroke-width:2.2}.sv .s2{fill:none;stroke:#60a5fa;stroke-width:1.8}
+.sv .s3{fill:none;stroke:#f0a050;stroke-width:1.6;stroke-dasharray:5 4}.sv .s4{fill:none;stroke:#a78bfa;stroke-width:1.5}
+.sv .s5{fill:none;stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:3 3}
+.sv .a1{fill:rgba(96,165,250,.28)}.sv .a2{fill:rgba(0,220,130,.30)}.sv .a3{fill:rgba(240,74,90,.30)}
+.sv .bd{fill:rgba(0,220,130,.12)}
+.sv .rf{stroke:#f0a050;stroke-dasharray:4 4}.sv .rft{fill:#f0a050;font-size:11px}
+.sv .vl{stroke:#475569;stroke-dasharray:3 3}.sv .dot{stroke:#06080d;stroke-width:2}
+.sv .b1{fill:#60a5fa}
+html[lang=zh] .sv .up{fill:#f04a5a}html[lang=zh] .sv .dn{fill:#16c784}
+html[lang=en] .sv .up{fill:#16c784}html[lang=en] .sv .dn{fill:#f04a5a}
+html[lang=zh] .up{color:#f04a5a}html[lang=zh] .dn{color:#16c784}
+html[lang=en] .up{color:#16c784}html[lang=en] .dn{color:#f04a5a}
+.tip{position:absolute;top:6px;pointer-events:none;background:rgba(11,15,22,.96);border:1px solid #2a3446;border-radius:10px;padding:8px 11px;font-size:12px;color:#cbd5e1;line-height:1.7;white-space:nowrap;z-index:5;display:none;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.tip b{color:#f1f5f9;font-family:'Space Mono',monospace}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#94a3b8;margin:0 2px 6px}
+.lg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.c1{background:#00dc82}.c2{background:#60a5fa}.c3{background:#f0a050}.c4{background:#a78bfa}.c5{background:#94a3b8}
+.ca1{background:rgba(96,165,250,.55)}.ca2{background:rgba(0,220,130,.55)}.cbd{background:rgba(0,220,130,.25)}
+.ut{border:1px solid #161d2a;border-radius:14px;overflow:auto;background:#0b0f16;margin-bottom:16px}
+.ut table{width:100%;border-collapse:collapse;font-size:13px}
+.ut th{position:sticky;top:0;background:#0e131b;text-align:right;font-size:12px;font-weight:500;color:#64748b;padding:10px 12px;border-bottom:1px solid #1c2433;white-space:nowrap;text-transform:none;letter-spacing:0}
+.ut th:first-child,.ut td:first-child{text-align:left}
+.ut td{text-align:right;padding:9px 12px;border-bottom:1px solid rgba(22,29,42,.8);color:#cbd5e1;font-family:'Space Mono',monospace;font-size:12.5px;white-space:nowrap}
+.ut td:first-child{font-family:inherit;color:#e2e8f0}
+.ut tr:hover td{background:#0f141d}
+.ut tr.me td{background:rgba(0,220,130,.07);color:#f1f5f9}
+.ut td.hl{background:rgba(0,220,130,.14);color:#fff;font-weight:700}
+.ut .mut{color:#64748b}
+details.yt{margin-bottom:16px}
+details.yt summary{cursor:pointer;font-size:13px;color:#94a3b8;padding:10px 2px;list-style:none}
+details.yt summary::before{content:"▸ ";color:#00dc82}details.yt[open] summary::before{content:"▾ "}
+details.yt .ut{max-height:420px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:13.5px;color:#94a3b8;line-height:1.85;margin:28px 0 8px}
+.notes h2{grid-column:1/-1;font-size:18px;color:#f1f5f9;margin:0 0 2px}
+.notes b{color:#e2e8f0;font-weight:600;display:block;margin-bottom:2px}
+.tdisc{font-size:12.5px;color:#64748b;line-height:1.8;border-top:1px solid #161d2a;padding-top:18px;margin:26px 0 50px}
+.cbar{display:grid;grid-template-columns:108px 1fr 54px;gap:8px;align-items:center;font-size:12.5px;color:#94a3b8;padding:3px 4px;border-radius:6px;cursor:pointer}
+.cbar:hover{background:#0f141d}
+.cbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .bar{height:9px;border-radius:3px;background:#334155}
+.cbar b{font-family:'Space Mono',monospace;font-weight:400;text-align:right;color:#cbd5e1}
+.cbar.a .bar{background:#00dc82}.cbar.b .bar{background:#60a5fa}.cbar.a span,.cbar.b span{color:#f1f5f9;font-weight:600}
+.cbar.us .bar{background:#64748b}
+.clist{columns:2;column-gap:26px}
+.clist .cbar{break-inside:avoid}
+.swap{display:block;margin:-4px auto 10px;font:inherit;font-size:12px;color:#94a3b8;background:#0e131b;border:1px solid #1c2433;border-radius:999px;padding:4px 14px;cursor:pointer}
+.swap:hover{color:#00dc82;border-color:#00dc82}
+.hubg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 30px}
+.hc{display:flex;flex-direction:column;border:1px solid #161d2a;border-radius:18px;background:linear-gradient(180deg,#0d1219,#0a0d13);padding:22px 22px 18px;transition:border-color .2s,transform .2s;text-decoration:none}
+.hc:hover{border-color:#2a3a4c;transform:translateY(-2px)}
+.hc .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(0,220,130,.1);color:#00dc82;margin-bottom:14px}
+.hc h3{font-size:19px;color:#f1f5f9;margin:0 0 6px;letter-spacing:-.01em}
+.hc p{font-size:13.5px;color:#94a3b8;line-height:1.75;margin:0 0 12px}
+.hc ul{list-style:none;padding:0;margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.9}
+.hc li::before{content:"→ ";color:#00dc82}
+.hc .spark{height:64px;margin:auto 0 12px}
+.hc .spark svg{width:100%;height:64px;display:block}
+.hc .hsrc{font-size:11.5px;color:#64748b;border-top:1px solid #161d2a;padding-top:10px;display:flex;justify-content:space-between;gap:10px}
+.hc .hsrc b{color:#00dc82;font-weight:500;white-space:nowrap}
+@media(max-width:980px){.tlx{grid-template-columns:1fr}.tlin{position:static}.hubg{grid-template-columns:1fr}}
+@media(max-width:640px){.ukp{grid-template-columns:repeat(2,1fr)}.ukp b{font-size:17px}.notes{grid-template-columns:1fr}
+.clist{columns:1}.uch{padding:12px 8px 6px}.verdict{font-size:14.5px}}
+
+.zt .ph2{font-size:20px;color:#f1f5f9;margin:40px 2px 8px;letter-spacing:-.01em;scroll-margin-top:80px}
+.lt{display:inline-grid;place-items:center;border-radius:16px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.lt img{object-fit:contain;display:block}
+.phero{position:relative;border:1px solid #1c2433;border-radius:22px;overflow:hidden;margin:18px 0 22px;background:radial-gradient(120% 140% at 0% 0%,#0f2a22 0%,#0b1119 45%,#090c12 100%)}
+.phero.ph{background:#090c12}
+.phero .bgp{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.8}
+.phero .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,13,.96) 0%,rgba(6,8,13,.82) 40%,rgba(6,8,13,.15) 100%)}
+.phero.ph .in{min-height:250px;align-items:center}
+.phero .in{position:relative;display:flex;gap:22px;align-items:flex-start;padding:30px 30px 26px;flex-wrap:wrap}
+.phero .tx{flex:1;min-width:260px}
+.phero h1{font-size:30px;margin:0;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.phero h1 small{display:block;font-size:14px;color:#94a3b8;font-weight:500;letter-spacing:0;margin-top:4px}
+.phero .tg{font-size:16px;color:#e2e8f0;margin:12px 0 14px;line-height:1.6}
+.phero .chips2{display:flex;flex-wrap:wrap;gap:6px}
+.phero .chips2 span{font-size:12px;color:#cbd5e1;background:rgba(15,20,29,.8);border:1px solid #1f2937;border-radius:999px;padding:4px 11px}
+.phero .px{text-align:right;min-width:170px}
+.phero .px b{display:block;font:700 32px 'Space Mono',monospace;color:#fff;letter-spacing:-.03em}
+.phero .px em{font-style:normal;font-size:14px;font-family:'Space Mono',monospace}
+.phero .px small{display:block;font-size:11.5px;color:#64748b;margin-top:6px}
+.phero .cr{position:absolute;right:12px;bottom:8px;font-size:10.5px;color:rgba(203,213,225,.55)}
+.phero .cr a{color:inherit}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.toc a{font-size:12.5px;color:#94a3b8;border:1px solid #1c2433;border-radius:999px;padding:5px 12px;background:#0b0f16}
+.toc a:hover{color:#00dc82;border-color:#00dc82}
+.pz p{font-size:15.5px;color:#cbd5e1;line-height:1.95;margin:0 0 14px}
+.pz a.tk,.ut a.tk,.fitb a.tk{color:#00dc82;font-family:'Space Mono',monospace;font-weight:700;border-bottom:1px dashed rgba(0,220,130,.45)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
+.feat div{background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:13px 15px;font-size:14px;color:#e2e8f0;line-height:1.7}
+.feat div:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#00dc82;margin-right:9px;vertical-align:2px}
+.feat.neg div:before{background:#f0a050}
+.fitb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 10px}
+.fitb div{border-radius:14px;padding:15px 17px;font-size:14.5px;line-height:1.85;color:#cbd5e1;background:#0b0f16;border:1px solid #161d2a}
+.fitb b{display:block;font-size:13px;margin-bottom:4px}
+.fitb .y{border-left:3px solid #00dc82}.fitb .y b{color:#00dc82}
+.fitb .n{border-left:3px solid #f0a050}.fitb .n b{color:#f0a050}
+.taxb{background:#0b0f16;border:1px solid #161d2a;border-radius:16px;padding:20px 22px 8px;margin-bottom:12px}
+.taxb h3{font-size:14px;color:#00dc82;margin:0 0 10px;font-weight:600}
+.taxb.cn h3{color:#60a5fa}
+.taxb p{font-size:14.5px;color:#cbd5e1;line-height:1.9;margin:0 0 12px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 20px}
+.pcard{display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#0d1219,#0a0d13);border:1px solid #161d2a;border-radius:18px;padding:16px;transition:border-color .2s,transform .2s;color:inherit;text-decoration:none;position:relative;overflow:hidden}
+.pcard:hover{border-color:#2a3a4c;transform:translateY(-2px)}
+.pcard .top{display:flex;gap:12px;align-items:center}
+.pcard .top b{font:700 17px 'Space Mono',monospace;color:#fff;display:block}
+.pcard .top small{font-size:12px;color:#94a3b8;display:block;line-height:1.4}
+.pcard p{font-size:13px;color:#cbd5e1;line-height:1.65;margin:0;min-height:42px}
+.pcard .sp{height:44px}.pcard .sp svg{width:100%;height:44px;display:block}
+.sp-u{fill:none;stroke:#00dc82;stroke-width:1.8}.sp-d{fill:none;stroke:#f04a5a;stroke-width:1.8}
+html[lang=zh] .sp-u{stroke:#f04a5a}html[lang=zh] .sp-d{stroke:#16c784}
+.pcard .mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid #161d2a;padding-top:10px}
+.pcard .mt span{font-size:11px;color:#64748b;display:block}
+.pcard .mt i{font:normal 600 13px 'Space Mono',monospace;color:#e2e8f0}
+.pcard.ph .bgp{position:absolute;inset:0 0 auto 0;height:86px;background-size:cover;background-position:center;opacity:.35}
+.pcard.ph .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,19,.2),#0b1018)}
+.pcard.ph>*:not(.bgp){position:relative}
+.pcard.soon{border-style:dashed;justify-content:center;text-align:center;color:#64748b;min-height:180px}
+.grp{margin:30px 0 4px}
+.grp h2{font-size:19px;color:#f1f5f9;margin:0 2px 4px}
+.grp p{font-size:13px;color:#64748b;margin:0 2px 12px}
+.srch{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+.srch input{flex:1;max-width:320px;background:#06080d;border:1px solid #1c2433;border-radius:10px;color:#f1f5f9;padding:9px 12px;font:inherit;font-size:13.5px;outline:0}
+.srch input:focus{border-color:#00dc82}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#161d2a;border:1px solid #161d2a;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.mgrid div{background:#0b0f16;padding:12px 14px}
+.mgrid small{display:block;font-size:11.5px;color:#64748b;margin-bottom:4px}
+.mgrid b{font:600 14.5px 'Space Mono',monospace;color:#e2e8f0}
+@media(max-width:760px){.feat,.fitb{grid-template-columns:1fr}.phero .in{padding:22px 18px}.phero h1{font-size:24px}.phero .px{text-align:left}.mgrid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><nav class="nav"><div class="nav-in">
+<a href="/" class="logo"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="104" height="42" style="display:block;height:42px;width:auto"></a>
+<div class="nlinks"><span class="ndrop" tabindex="0"><span class="ndt">A-Shares<i>&#9662;</i></span><span class="ndm"><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Hong Kong<i>&#9662;</i></span><span class="ndm"><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/">Overview</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">US Markets<i>&#9662;</i></span><span class="ndm"><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/" class="ndcur">ETF Picks</a><a href="/stock/">Stock Picks</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Gold<i>&#9662;</i></span><span class="ndm"><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></span></span><span class="ndrop" tabindex="0"><span class="ndt">Bitcoin<i>&#9662;</i></span><span class="ndm"><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></span></span><a href="/calculator/">Tools</a><a href="/zh/blog/">Blog</a><a href="/about.html">About</a></div>
+<div style="display:flex;gap:10px;align-items:center"><a href="/zh/etf/SPYI.html" class="lbtn">中文</a><button class="mbtn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">☰</button></div>
+</div><div id="mm" class="mmenu"><span class="ndgrp">A-Shares</span><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a><span class="ndgrp">Hong Kong</span><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/">Overview</a><span class="ndgrp">US Markets</span><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/" class="ndcur">ETF Picks</a><a href="/stock/">Stock Picks</a><span class="ndgrp">Gold</span><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a><span class="ndgrp">Bitcoin</span><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a><a href="/calculator/">Tools</a><a href="/zh/blog/">Blog</a><a href="/about.html">About</a></div></nav><div class="hx zt"><div class="bc" style="margin:26px 0 0"><a href="/">Home</a> <span>/</span> <a href="/etf/">ETF picks</a> <span>/</span> <span style="color:var(--t)">SPYI</span></div><div class="phero"><div class="in"><span class="lt" style="width:76px;height:76px;background:#fff"><img src="/assets/picks/logo/SPYI.png" alt="SPYI logo" width="54" height="54" loading="lazy"></span><div class="tx"><h1>SPYI · NEOS S&amp;P 500 High Income ETF<small>Neos S&amp;P 500(R) High Income ETF</small></h1><p class="tg">S&amp;P 500 stocks plus sold calls, paid monthly</p><div class="chips2"><span>Dividends and option income</span><span>Issuer NEOS</span><span>Launched 2022-08-29</span><span>Fee 0.68%</span><span>Monthly</span></div></div><div class="px"><b>$50.11</b><em><span class="dn">-0.85%</span></em><small>Close · 2026-12-07</small></div></div></div><nav class="toc"><a href="#ov">Overview</a><a href="#bt">Backtest</a><a href="#hd">Holdings</a><a href="#tx">Tax</a><a href="#cmp">Compare</a></nav><div class="ukp"><div><small>1-year total return</small><b class="g">+6.8%</b><em>dividends reinvested</em></div><div><small>Annual since launch</small><b class="">+13.0%</b><em>4.3 years of history</em></div><div><small>Trailing 12-month yield</small><b class="">12.61%</b><em>$6.32 a share over the year</em></div><div><small>Worst drawdown</small><b class="">-16.5%</b><em>2025-04; now -5.6% from peak</em></div><div><small>Expense ratio</small><b class="">0.68%</b><em>about $68 a year per $10k</em></div><div><small>Fund assets</small><b class="">$12.6B</b><em>per Yahoo Finance</em></div><div><small>1-year volatility</small><b class="">13%</b><em>annualised</em></div><div><small>52-week range</small><b class="">$48–54</b><em>closing prices</em></div></div><h2 class="ph2" id="ov">What it is</h2><div class="pz"><p>SPYI holds S&amp;P 500 stocks and sells call options on the S&amp;P 500 index (SPX) for premium, using part of that premium to buy higher-strike calls and keep some upside. Premium plus dividends is paid out monthly, usually at an annual rate above 10%.</p><p>The price is a capped upside: in sharp rallies it trails <a class="tk" href="/etf/VOO.html">VOO</a> by a wide margin, while in sell-offs it falls nearly as much. It launched in August 2022 and has not been through a full cycle, so treat the backtest below as indicative.</p></div><div class="feat"><div>Monthly payouts far above a plain index fund</div><div>Index options, not single-stock options, with tax advantages (below)</div><div>Upside partly capped; total return usually below the S&amp;P 500</div><div>0.68% fee, much higher than an index fund</div></div><div class="fitb"><div class="y"><b>Good fit</b>Investors who need monthly cash flow and will trade some upside for it, such as retirees.</div><div class="n"><b>Less suited</b>Anyone still building wealth; plain <a class="tk" href="/etf/VOO.html">VOO</a> usually wins on total return.</div></div><h2 class="ph2" id="bt">Backtest</h2><p class="tcap" style="margin:0 2px 12px">Distributions reinvested. Only 4.3 years of history, not a full cycle; treat as indicative.</p><div class="uch"><h4>Growth of $10,000</h4><div class="seg" id="gc_r" style="display:inline-flex;margin:0 8px 10px 0"><button type="button" data-v="all" class="on">All</button><button type="button" data-v="3" class="">3Y</button><button type="button" data-v="1" class="">1Y</button></div><div class="lg"><span><i class="c1"></i>SPYI</span><span><i class="c2"></i>S&P 500 (SPY)</span></div><div class="ct" id="gc"></div></div><div class="ut"><table><thead><tr><th>Period</th><th>$10k lump sum →</th><th>Per year</th><th>Worst fall</th><th>$500/mo: paid in</th><th>DCA value</th><th>DCA gain</th><th>Same period: S&P 500 (SPY)</th></tr></thead><tbody><tr><td>Since launch (2022-08)</td><td>$16,870</td><td><span class="up">+13.0%</span></td><td><span class="dn">-16.5%</span></td><td>$26,500</td><td>$35,115</td><td><span class="up">+32.5%</span></td><td><span class="up">+16.4%</span></td></tr><tr><td>3 years</td><td>$15,106</td><td><span class="up">+14.7%</span></td><td><span class="dn">-16.5%</span></td><td>$18,500</td><td>$22,042</td><td><span class="up">+19.1%</span></td><td><span class="up">+17.7%</span></td></tr><tr><td>1 year</td><td>$10,708</td><td><span class="up">+7.1%</span></td><td><span class="dn">-9.9%</span></td><td>$6,500</td><td>$6,590</td><td><span class="up">+1.4%</span></td><td><span class="up">+6.6%</span></td></tr></tbody></table></div><div class="uch"><h4>Total return vs price only (start = 100)</h4><p class="tcap">The gap is the cash paid out. A high-payout fund's price can drift sideways or down, so price alone understates its return and the payout rate alone overstates it.</p><div class="lg"><span><i class="c1"></i>Total return</span><span><i class="c3"></i>Price only</span></div><div class="ct" id="pt"></div></div><div class="uch"><h4>Calendar-year returns</h4><p class="tcap">First and current years are partial.</p><div class="ct" id="yr"></div></div><div class="uch"><h4>Drawdown from peak</h4><div class="ct" id="dd"></div></div><div class="uch"><h4>Distributions per share (last 24)</h4><div class="ct" id="dv"></div></div><h2 class="ph2" id="hd">Top holdings and sectors</h2><p class="tcap" style="margin:0 2px 12px">From the fund's latest disclosure via Yahoo Finance.</p><div class="fitb" style="grid-template-columns:1.2fr 1fr"><div style="padding:0;overflow:hidden"><div class="ut" style="margin:0;border:0"><table><thead><tr><th>Holding (top 10 = 37.6%)</th><th>Weight</th></tr></thead><tbody><tr><td><a class="tk" href="/stock/AAPL.html">AAPL</a> <span class="mut">Apple Inc</span></td><td>8.07%</td></tr><tr><td><span style="font-family:Space Mono,monospace;font-weight:700;color:#e2e8f0">NVDA</span> <span class="mut">NVIDIA Corp</span></td><td>5.79%</td></tr><tr><td><span style="font-family:Space Mono,monospace;font-weight:700;color:#e2e8f0">MSFT</span> <span class="mut">Microsoft Corp</span></td><td>5.65%</td></tr><tr><td><span style="font-family:Space Mono,monospace;font-weight:700;color:#e2e8f0">AMZN</span> <span class="mut">Amazon.com Inc</span></td><td>3.97%</td></tr><tr><td><span style="font-family:Space Mono,monospace;font-weight:700;color:#e2e8f0">FXFXX</span> <span class="mut">First American Treasury Obligs X</span></td><td>2.83%</td></tr><tr><td><a class="tk" href="/stock/GOOGL.html">GOOGL</a> <span class="mut">Alphabet Inc Class A</span></td><td>2.69%</td></tr><tr><td><span style="font-family:Space Mono,monospace;font-weight:700;color:#e2e8f0">AVGO</span> <span class="mut">Broadcom Inc</span></td><td>2.40%</td></tr><tr><td><span style="font-family:Space Mono,monospace;font-weight:700;color:#e2e8f0">GOOG</span> <span class="mut">Alphabet Inc Class C</span></td><td>2.16%</td></tr><tr><td><a class="tk" href="/stock/META.html">META</a> <span class="mut">Meta Platforms Inc Class A</span></td><td>2.15%</td></tr><tr><td><a class="tk" href="/stock/TSLA.html">TSLA</a> <span class="mut">Tesla Inc</span></td><td>1.82%</td></tr></tbody></table></div></div><div><b style="color:#94a3b8">Sectors</b><div class="cbar"><span>Technology</span><div><div class="bar" style="width:100.0%;background:#00dc82"></div></div><b>36.2%</b></div><div class="cbar"><span>Financials</span><div><div class="bar" style="width:33.4%;background:#00dc82"></div></div><b>12.1%</b></div><div class="cbar"><span>Health care</span><div><div class="bar" style="width:29.0%;background:#00dc82"></div></div><b>10.5%</b></div><div class="cbar"><span>Consumer discretionary</span><div><div class="bar" style="width:27.7%;background:#00dc82"></div></div><b>10.0%</b></div><div class="cbar"><span>Communication</span><div><div class="bar" style="width:25.7%;background:#00dc82"></div></div><b>9.3%</b></div><div class="cbar"><span>Industrials</span><div><div class="bar" style="width:21.3%;background:#00dc82"></div></div><b>7.7%</b></div><div class="cbar"><span>Consumer staples</span><div><div class="bar" style="width:14.2%;background:#00dc82"></div></div><b>5.1%</b></div><div class="cbar"><span>Energy</span><div><div class="bar" style="width:9.8%;background:#00dc82"></div></div><b>3.6%</b></div></div></div><h2 class="ph2" id="tx">Tax: how US investors are taxed</h2><p class="tcap" style="margin:0 2px 12px">General information; the fund's year-end tax documents and your own situation govern.</p><div class="taxb"><h3>US tax view</h3><p>SPYI has two concrete US tax advantages. First, SPX options are Section 1256 contracts: gains are taxed 60% long-term and 40% short-term regardless of holding period, a blended rate well below ordinary income.</p><p>Second, NEOS harvests losses, and a large share of past distributions has been classified as return of capital (ROC). ROC is not taxed when received; it lowers your cost basis, and you pay capital-gains tax when you sell. Once basis reaches zero, further ROC is taxed as a gain. In a taxable account that beats receiving the same cash as ordinary income.</p><p>ROC also stays out of the year&#x27;s taxable income, which helps with income-tested benefits such as ACA premium credits. The split each year is in the fund&#x27;s 19a-1 notices and your 1099.</p></div><div class="taxb cn"><h3>If you invest from China</h3><p>The 60/40 and ROC deferral benefits are for US taxpayers. Investors in China are non-resident and owe the US no tax on gains anyway, so they gain nothing from them. Dividend-classified distributions are withheld at 10% (treaty) or 30%. ROC should not be withheld, but because the split is only known after year end many brokers withhold on the whole payment, and refunds depend on the broker. Check your broker&#x27;s handling before buying. China taxes the income at 20% in principle.</p></div><h2 class="ph2" id="cmp">Compare</h2><p class="tcap" style="margin:0 2px 12px">Click a ticker to open its page.</p><div class="ut"><table><thead><tr><th>ETF</th><th>Fee</th><th>Yield</th><th>1Y</th><th>3Y /yr</th><th>5Y /yr</th><th>Max fall</th><th>Since</th></tr></thead><tbody><tr class="me"><td><a class="tk" href="/etf/SPYI.html">SPYI</a> <span class="mut">NEOS S&amp;P 500 High Income ETF</span></td><td>0.68%</td><td>12.61%</td><td><span class="up">+6.8%</span></td><td><span class="up">+14.7%</span></td><td><span class="mut">—</span></td><td><span class="dn">-16.5%</span></td><td>2022</td></tr><tr><td><a class="tk" href="/etf/VOO.html">VOO</a> <span class="mut">Vanguard S&amp;P 500 ETF</span></td><td>0.03%</td><td>1.12%</td><td><span class="up">+6.4%</span></td><td><span class="up">+17.8%</span></td><td><span class="up">+10.6%</span></td><td><span class="dn">-34.0%</span></td><td>2010</td></tr><tr><td><a class="tk" href="/etf/QQQI.html">QQQI</a> <span class="mut">NEOS Nasdaq-100 High Income ETF</span></td><td>0.68%</td><td>15.70%</td><td><span class="up">+1.3%</span></td><td><span class="mut">—</span></td><td><span class="mut">—</span></td><td><span class="dn">-20.0%</span></td><td>2024</td></tr><tr><td><a class="tk" href="/etf/JEPQ.html">JEPQ</a> <span class="mut">JPMorgan Nasdaq Equity Premium Income ETF</span></td><td>0.35%</td><td>12.07%</td><td><span class="up">+0.5%</span></td><td><span class="up">+14.1%</span></td><td><span class="mut">—</span></td><td><span class="dn">-20.1%</span></td><td>2022</td></tr><tr><td><a class="tk" href="/etf/SCHD.html">SCHD</a> <span class="mut">Schwab U.S. Dividend Equity ETF</span></td><td>0.06%</td><td>2.97%</td><td><span class="up">+32.5%</span></td><td><span class="up">+17.5%</span></td><td><span class="up">+10.2%</span></td><td><span class="dn">-33.4%</span></td><td>2011</td></tr></tbody></table></div><div class="pcards"><a class="pcard" href="/etf/VOO.html"><div class="top"><span class="lt" style="width:46px;height:46px;background:#fff"><img src="/assets/picks/logo/VOO.png" alt="VOO logo" width="33" height="33" loading="lazy"></span><div><b>VOO</b><small>Vanguard S&amp;P 500 ETF</small></div></div><p>America&#x27;s 500 largest companies in one fund</p><div class="sp"><svg viewBox="0 0 220 48" preserveAspectRatio="none"><polyline points="0.0,32.6 4.2,32.4 8.5,29.7 12.7,31.7 16.9,28.6 21.2,29.3 25.4,30.0 29.6,29.2 33.8,29.5 38.1,32.1 42.3,29.9 46.5,30.8 50.8,34.7 55.0,37.6 59.2,41.0 63.5,45.0 67.7,38.8 71.9,32.2 76.2,23.5 80.4,22.4 84.6,20.5 88.8,15.8 93.1,15.3 97.3,13.4 101.5,10.4 105.8,15.8 110.0,14.6 114.2,12.7 118.5,17.5 122.7,13.1 126.9,10.3 131.2,13.6 135.4,14.8 139.6,12.5 143.8,5.1 148.1,4.2 152.3,7.2 156.5,6.1 160.8,5.9 165.0,7.6 169.2,7.8 173.5,5.0 177.7,5.5 181.9,3.0 186.2,7.3 190.4,8.3 194.6,9.4 198.8,15.2 203.1,9.9 207.3,27.8 211.5,17.2 215.8,17.3 220.0,19.3" class="sp-u"/></svg></div><div class="mt"><div><span>1Y</span><i><span class="up">+6.4%</span></i></div><div><span>Yield</span><i>1.12%</i></div><div><span>Fee</span><i>0.03%</i></div></div></a><a class="pcard" href="/etf/QQQI.html"><div class="top"><span class="lt" style="width:46px;height:46px;background:#fff"><img src="/assets/picks/logo/QQQI.png" alt="QQQI logo" width="33" height="33" loading="lazy"></span><div><b>QQQI</b><small>NEOS Nasdaq-100 High Income ETF</small></div></div><p>The Nasdaq-100, paid out monthly</p><div class="sp"><svg viewBox="0 0 220 48" preserveAspectRatio="none"><polyline points="0.0,33.7 4.2,32.5 8.5,30.3 12.7,33.0 16.9,30.0 21.2,30.9 25.4,30.4 29.6,30.5 33.8,33.2 38.1,35.2 42.3,33.1 46.5,33.2 50.8,35.4 55.0,36.6 59.2,39.7 63.5,45.0 67.7,38.7 71.9,32.8 76.2,25.9 80.4,23.4 84.6,21.3 88.8,14.3 93.1,14.6 97.3,12.6 101.5,9.3 105.8,16.9 110.0,13.2 114.2,8.6 118.5,16.2 122.7,13.7 126.9,10.1 131.2,17.9 135.4,21.1 139.6,20.0 143.8,11.8 148.1,9.8 152.3,13.1 156.5,12.0 160.8,11.2 165.0,11.9 169.2,10.1 173.5,4.9 177.7,3.7 181.9,3.0 186.2,13.0 190.4,14.6 194.6,18.2 198.8,26.5 203.1,20.2 207.3,39.4 211.5,27.7 215.8,26.1 220.0,28.8" class="sp-u"/></svg></div><div class="mt"><div><span>1Y</span><i><span class="up">+1.3%</span></i></div><div><span>Yield</span><i>15.70%</i></div><div><span>Fee</span><i>0.68%</i></div></div></a><a class="pcard" href="/etf/JEPQ.html"><div class="top"><span class="lt" style="width:46px;height:46px;background:#fff"><img src="/assets/picks/logo/JEPQ.png" alt="JEPQ logo" width="33" height="33" loading="lazy"></span><div><b>JEPQ</b><small>JPMorgan Nasdaq Equity Premium Income ETF</small></div></div><p>An actively managed Nasdaq-100 income fund</p><div class="sp"><svg viewBox="0 0 220 48" preserveAspectRatio="none"><polyline points="0.0,35.8 4.2,34.3 8.5,31.7 12.7,34.1 16.9,30.3 21.2,31.1 25.4,30.1 29.6,29.3 33.8,32.6 38.1,34.6 42.3,32.3 46.5,32.7 50.8,35.1 55.0,36.2 59.2,39.1 63.5,45.0 67.7,37.6 71.9,30.2 76.2,26.4 80.4,25.2 84.6,23.5 88.8,20.7 93.1,20.1 97.3,18.5 101.5,15.0 105.8,21.3 110.0,17.7 114.2,12.2 118.5,19.4 122.7,17.1 126.9,12.9 131.2,20.5 135.4,22.5 139.6,21.4 143.8,13.1 148.1,10.0 152.3,12.7 156.5,11.5 160.8,9.9 165.0,10.3 169.2,8.5 173.5,4.6 177.7,3.2 181.9,3.0 186.2,11.9 190.4,13.4 194.6,16.7 198.8,27.3 203.1,20.1 207.3,41.1 211.5,28.9 215.8,29.8 220.0,32.6" class="sp-u"/></svg></div><div class="mt"><div><span>1Y</span><i><span class="up">+0.5%</span></i></div><div><span>Yield</span><i>12.07%</i></div><div><span>Fee</span><i>0.35%</i></div></div></a><a class="pcard" href="/etf/SCHD.html"><div class="top"><span class="lt" style="width:46px;height:46px;background:#fff"><img src="/assets/picks/logo/SCHD.png" alt="SCHD logo" width="33" height="33" loading="lazy"></span><div><b>SCHD</b><small>Schwab U.S. Dividend Equity ETF</small></div></div><p>Steady dividend payers with strong cash flow</p><div class="sp"><svg viewBox="0 0 220 48" preserveAspectRatio="none"><polyline points="0.0,44.0 4.2,45.0 8.5,44.2 12.7,43.8 16.9,40.2 21.2,38.7 25.4,37.6 29.6,34.6 33.8,27.4 38.1,26.7 42.3,26.7 46.5,26.0 50.8,28.9 55.0,30.3 59.2,32.1 63.5,30.8 67.7,30.2 71.9,30.2 76.2,28.1 80.4,27.4 84.6,24.5 88.8,25.5 93.1,25.1 97.3,20.2 101.5,21.6 105.8,22.5 110.0,20.2 114.2,24.5 118.5,22.3 122.7,21.0 126.9,20.9 131.2,18.6 135.4,16.9 139.6,16.1 143.8,14.2 148.1,11.4 152.3,8.8 156.5,9.7 160.8,10.2 165.0,13.2 169.2,15.2 173.5,16.1 177.7,18.3 181.9,16.9 186.2,11.0 190.4,6.8 194.6,4.5 198.8,7.3 203.1,3.0 207.3,12.8 211.5,5.0 215.8,4.8 220.0,5.9" class="sp-u"/></svg></div><div class="mt"><div><span>1Y</span><i><span class="up">+32.5%</span></i></div><div><span>Yield</span><i>2.97%</i></div><div><span>Fee</span><i>0.06%</i></div></div></a></div><p class="tdisc">Prices, distributions and financials from Yahoo Finance, refreshed after each close. Backtests reinvest distributions and ignore costs and taxes. Fund and tax notes are general information; check the fund's documents, your broker and a tax adviser. For research only, not investment advice.</p></div><footer class="zf"><div class="zf-in"><div class="zf-brand"><a href="/" class="logo"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="89" height="36" style="display:block;height:36px;width:auto"></a><p>Primary-source data and tools for A-shares, Hong Kong and US markets. Every page says when its data was taken.</p><a class="zf-book" data-book="30years" href="https://www.amazon.com/dp/B0GSJ5MQN1" target="_blank" rel="noopener"><img src="https://zxcapitalgroup.com/assets/book-30years.jpg" alt="" width="38" height="61" loading="lazy"><span><small>By the author</small><b>30 Years of US Stocks</b><em>Kindle edition on Amazon →</em></span></a></div><div class="zf-cols"><div><h4>A-Shares</h4><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></div><div><h4>Hong Kong</h4><a href="/hk/ipo/">IPO Subscriptions</a></div><div><h4>US Markets</h4><a href="/valuation/">Valuation Dashboard</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETF Picks</a><a href="/stock/">Stock Picks</a></div><div><h4>Gold</h4><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></div><div><h4>Bitcoin</h4><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></div><div><h4>More</h4><a href="/calculator/">Calculators</a><a href="/zh/blog/">Blog (Chinese)</a><a href="/about.html">About & sources</a></div></div></div><div class="zf-bot"><span>© 2026 ZX Capital</span><span>For research only. Not investment advice.</span></div></footer><script>
+(function(){
+var zh=document.documentElement.lang==='zh',cache={};
+function pick(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
+function ago(ms){var m=Math.max(1,Math.round(ms/6e4));
+ if(m<60)return zh?m+' 分钟前':m+'m ago';var h=Math.round(m/60);
+ if(h<48)return zh?h+' 小时前':h+'h ago';var d=Math.round(h/24);return zh?d+' 天前':d+'d ago'}
+document.querySelectorAll('[data-fresh]').forEach(function(el){
+ var u=el.getAttribute('data-fresh');
+ cache[u]=cache[u]||fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null});
+ cache[u].then(function(j){if(!j)throw 0;var t=Date.parse(pick(j,el.getAttribute('data-ts')));if(!t)throw 0;
+  var age=Date.now()-t;el.textContent=(zh?'更新于 ':'updated ')+ago(age);
+  el.classList.add(age>(+el.getAttribute('data-stale'))*3.6e6?'old':'ok');
+  el.title=new Date(t).toLocaleString(zh?'zh-CN':'en-US')}).catch(function(){
+  el.textContent=zh?'未取到':'unavailable';el.classList.add('old')})});
+// Hong Kong date, so an offer closing "today" stays open until HK midnight
+var hk=new Date(Date.now()+8*3.6e6).toISOString().slice(0,10),open=0;
+document.querySelectorAll('.ipo[data-close]').forEach(function(r){
+ var c=r.getAttribute('data-close'),l=r.getAttribute('data-list');
+ if(l&&l<hk){r.style.display='none';return}
+ var st=r.querySelector('.st');if(!st)return;
+ if(c&&c>=hk){open++;}else if(st.classList.contains('on')){st.classList.remove('on');
+  st.textContent=(zh?'待上市 ':'Listing ')+(l?l.slice(5).replace('-','/'):'')}});
+var n=document.getElementById('hk-open');if(n)n.textContent=open;
+})();
+</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialProduct", "name": "SPYI NEOS S&P 500 High Income ETF", "description": "SPYI (NEOS S&P 500 High Income ETF): S&P 500 stocks plus sold calls, paid monthly. Fees, yield, backtest since launch, dollar-cost averaging, drawdowns, holdings and US tax treatment.", "url": "https://zxcapitalgroup.com/etf/SPYI.html", "provider": {"@type": "Organization", "name": "NEOS"}}</script><script>window.PD={"gc":{"b":[370.89,384.47,366.07,349.35,339.13,344.45,339.55,355.37,369.36,357.33,378.37,376.01,381.99,386.34,373.4,365.57,365.23,364.77,370.16,380.1,377.6,386.94,393.31,389.19,388.45,378.07,385.52,368.09,373.4,378.91,391.97,391.78,394.91,394.66,398.23,395.07,394.08,400.81,402.15,409.71,411.61,422.33,416.32,426.0,421.45,431.76,434.55,439.11,429.39,428.28,419.48,422.82,433.6,428.15,427.59,415.1,412.26,414.25,416.14,406.2,396.06,419.22,424.93,434.74,439.09,442.76,443.82,454.46,458.64,460.25,453.09,461.58,467.14,471.96,478.69,485.32,483.68,491.76,496.6,495.5,495.21,506.26,508.07,503.56,496.2,480.96,493.68,496.63,505.9,514.27,514.26,512.25,518.7,527.21,530.6,530.32,540.47,545.68,534.97,530.53,519.29,519.37,540.15,547.77,549.28,526.56,547.65,555.43,558.58,560.06,566.51,571.4,565.98,558.16,584.7,572.54,582.08,588.96,594.1,590.58,579.76,583.55,580.54,569.31,586.07,596.26,590.22,589.2,597.95,588.38,582.73,564.82,551.97,554.78,546.59,497.04,525.23,517.82,541.66,557.51,555.13,584.5,569.66,579.77,589.36,587.26,586.31,606.66,616.95,615.26,619.16,628.56,613.38,628.64,634.81,636.66,636.4,638.56,648.59,656.62,654.76,662.07,646.05,657.3,670.02,674.78,663.81,664.76,652.0,676.1,678.37,674.48,675.32,684.96,677.88,688.69,686.3,683.89,686.61,685.27,676.47,684.09,680.67,667.17,657.16,645.3,630.89,652.52,676.04,706.56,710.34,717.02,733.9,735.44,741.88,752.67,733.83,738.01,744.89,727.18,742.94,753.08,741.45,737.1,745.18,771.34,774.42,763.82,767.44,768.28,762.4,761.69,771.35,769.64,778.57,763.25,759.97,755.72,735.29,754.37,689.81,728.32,728.08,721.14],"d":["2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11"],"a":[29.386,30.192,29.186,27.964,27.25,27.591,27.336,28.408,28.91,28.197,29.669,29.606,29.956,30.234,29.437,29.0,28.942,28.976,29.351,29.872,29.811,29.916,30.308,30.105,30.186,29.59,29.973,28.998,29.422,29.776,30.561,30.645,30.893,30.97,31.25,31.134,31.132,31.563,31.712,32.125,32.276,32.623,32.522,32.853,32.562,33.164,33.337,33.593,33.018,32.964,32.316,32.595,33.412,33.156,33.176,32.249,32.024,32.174,32.324,31.792,31.057,32.393,32.614,32.924,33.026,33.2,33.277,33.701,33.795,33.879,33.563,34.083,34.371,34.618,34.966,35.307,35.35,35.543,35.822,35.851,35.808,36.378,36.479,36.233,35.82,34.784,35.706,35.764,36.211,36.569,36.62,36.642,36.953,37.263,37.374,37.437,37.945,38.116,37.795,37.536,36.82,36.88,38.223,38.629,38.797,37.44,38.736,39.155,39.334,39.427,39.758,40.058,39.848,39.491,40.766,40.377,40.824,41.075,41.389,41.272,40.604,40.907,40.653,40.106,41.01,41.478,41.294,41.302,41.847,41.398,41.065,40.085,39.324,39.551,38.943,35.655,37.577,37.168,38.773,39.698,39.624,40.996,40.408,40.926,41.469,41.393,41.418,42.361,42.8,42.825,43.053,43.512,42.797,43.725,44.083,44.221,44.264,44.427,44.931,45.253,45.286,45.572,44.721,45.381,46.129,46.366,45.804,45.91,45.146,46.707,46.902,46.76,46.867,47.473,47.106,47.643,47.562,47.526,47.698,47.698,47.227,47.74,47.612,46.753,46.186,45.487,44.444,45.903,47.186,48.516,48.681,48.975,49.81,49.922,50.286,50.767,49.712,50.022,50.472,49.464,50.482,51.091,50.492,50.257,50.796,52.064,52.266,51.893,52.155,52.281,52.004,52.056,52.605,52.556,53.037,52.311,52.109,51.896,50.772,51.95,47.83,50.42,50.54,50.11],"na":"SPYI","nb":"S&P 500 (SPY)"},"pt":{"d":["2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11"],"t":[100.0,102.74,99.32,95.16,92.73,93.89,93.02,96.67,98.38,95.95,100.96,100.75,101.94,102.89,100.17,98.69,98.49,98.61,99.88,101.65,101.45,101.81,103.14,102.45,102.72,100.69,102.0,98.68,100.12,101.33,104.0,104.28,105.13,105.39,106.34,105.95,105.94,107.41,107.91,109.32,109.83,111.02,110.67,111.8,110.81,112.86,113.44,114.32,112.36,112.18,109.97,110.92,113.7,112.83,112.9,109.74,108.98,109.49,110.0,108.19,105.69,110.23,110.98,112.04,112.39,112.98,113.24,114.68,115.0,115.29,114.21,115.98,116.96,117.81,118.99,120.15,120.29,120.95,121.9,122.0,121.85,123.79,124.14,123.3,121.9,118.37,121.51,121.71,123.22,124.44,124.62,124.69,125.75,126.81,127.18,127.4,129.13,129.71,128.62,127.74,125.3,125.5,130.07,131.45,132.02,127.41,131.82,133.24,133.85,134.17,135.3,136.32,135.6,134.39,138.73,137.4,138.92,139.78,140.85,140.45,138.17,139.21,138.34,136.48,139.56,141.15,140.52,140.55,142.41,140.88,139.74,136.41,133.82,134.59,132.52,121.33,127.87,126.48,131.94,135.09,134.84,139.51,137.51,139.27,141.12,140.86,140.95,144.15,145.65,145.73,146.51,148.07,145.64,148.8,150.01,150.48,150.63,151.19,152.9,154.0,154.11,155.08,152.18,154.43,156.98,157.78,155.87,156.23,153.63,158.94,159.61,159.12,159.49,161.55,160.3,162.13,161.85,161.73,162.31,162.31,160.71,162.46,162.02,159.1,157.17,154.79,151.24,156.21,160.57,165.1,165.66,166.66,169.5,169.88,171.12,172.76,169.17,170.23,171.76,168.33,171.79,173.86,171.82,171.03,172.86,177.17,177.86,176.59,177.48,177.91,176.97,177.15,179.01,178.85,180.48,178.01,177.33,176.6,172.78,176.79,162.76,171.58,171.99,170.52],"p":[100.0,102.74,99.32,94.2,91.79,92.94,92.09,95.7,96.42,94.05,98.95,98.74,98.93,99.84,97.21,95.77,94.62,94.73,95.96,97.66,97.46,97.81,99.09,98.42,98.69,95.77,97.01,93.86,95.23,95.42,97.93,98.2,99.0,99.24,99.13,98.76,98.76,100.12,99.58,100.88,101.35,102.44,101.11,102.14,101.23,103.1,103.64,103.39,101.62,101.46,99.46,99.32,101.81,101.02,101.09,97.28,96.6,97.05,97.51,95.9,92.75,96.74,97.4,98.33,97.65,98.16,98.39,99.65,98.93,99.17,98.25,99.77,100.61,100.33,101.33,102.32,102.44,101.97,102.77,102.86,102.73,103.33,103.62,102.92,101.74,98.8,100.41,100.57,101.83,102.84,101.95,102.01,102.88,103.74,104.05,103.19,104.58,105.06,104.17,102.42,100.47,100.63,104.3,104.25,104.71,101.05,104.54,105.67,105.1,105.35,106.23,107.03,105.41,104.46,107.84,106.81,106.91,107.57,108.39,108.08,106.33,106.07,105.41,103.99,106.33,106.48,106.0,106.02,107.42,106.27,104.36,101.87,99.93,100.51,97.96,89.69,94.52,93.49,96.54,98.84,98.66,102.07,99.58,100.86,102.2,102.01,102.07,103.35,104.42,104.48,105.04,105.1,103.37,105.61,106.48,105.74,105.84,106.23,107.43,108.21,107.2,107.88,105.86,107.42,108.1,108.66,107.34,107.59,105.8,108.37,108.82,108.49,108.74,109.05,108.21,109.44,109.25,108.06,108.45,108.45,107.38,107.46,107.18,105.24,103.97,101.37,99.05,102.3,105.16,108.12,107.4,108.05,109.89,110.14,109.83,110.88,108.58,109.25,109.15,106.97,109.17,110.49,109.19,107.61,108.76,111.48,111.91,110.0,110.55,110.82,110.23,109.23,110.39,110.28,111.29,109.77,108.31,107.87,105.53,107.98,98.41,103.74,103.99,103.1]},"yr":{"y":[2022,2023,2024,2025,2026],"v":[-2.45,16.92,19.03,16.67,6.5],"part":[true,false,false,false,true],"n":"SPYI","nb":"S&P 500 (SPY)","b":[-18.18,26.18,24.89,17.72,6.58]},"dd":{"d":["2022-09-02","2022-09-09","2022-09-16","2022-09-23","2022-09-30","2022-10-07","2022-10-14","2022-10-21","2022-10-28","2022-11-04","2022-11-11","2022-11-18","2022-11-25","2022-12-02","2022-12-09","2022-12-16","2022-12-23","2022-12-30","2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02","2026-01-09","2026-01-16","2026-01-23","2026-01-30","2026-02-06","2026-02-13","2026-02-20","2026-02-27","2026-03-06","2026-03-13","2026-03-20","2026-03-27","2026-04-03","2026-04-10","2026-04-17","2026-04-24","2026-05-01","2026-05-08","2026-05-15","2026-05-22","2026-05-29","2026-06-05","2026-06-12","2026-06-19","2026-06-26","2026-07-03","2026-07-10","2026-07-17","2026-07-24","2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-04","2026-09-11","2026-09-18","2026-09-25","2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11"],"v":[0.0,0.0,-3.33,-7.38,-9.75,-8.61,-9.46,-5.91,-4.25,-6.61,-1.73,-1.94,-0.78,0.0,-2.64,-4.08,-4.27,-4.16,-2.92,-1.2,-1.4,-1.05,0.0,-0.67,-0.4,-2.37,-1.1,-4.32,-2.92,-1.75,0.0,0.0,0.0,0.0,0.0,-0.37,-0.38,0.0,0.0,0.0,0.0,0.0,-0.31,0.0,-0.89,0.0,0.0,0.0,-1.71,-1.87,-3.8,-2.97,-0.54,-1.3,-1.24,-4.0,-4.67,-4.22,-3.78,-5.36,-7.55,-3.57,-2.91,-1.99,-1.69,-1.17,-0.94,0.0,0.0,0.0,-0.93,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.12,0.0,0.0,-0.68,-1.81,-4.65,-2.12,-1.96,-0.74,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.84,-1.52,-3.4,-3.24,0.0,0.0,0.0,-3.5,-0.16,0.0,0.0,0.0,0.0,0.0,-0.52,-1.42,0.0,-0.95,0.0,0.0,0.0,-0.28,-1.9,-1.16,-1.78,-3.1,-0.92,0.0,-0.44,-0.43,0.0,-1.07,-1.87,-4.21,-6.03,-5.49,-6.94,-14.8,-10.2,-11.18,-7.35,-5.14,-5.31,-2.03,-3.44,-2.2,-0.9,-1.08,-1.02,0.0,0.0,0.0,0.0,0.0,-1.64,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.87,-0.42,0.0,0.0,-1.21,-0.98,-2.63,0.0,0.0,-0.3,-0.08,0.0,-0.77,0.0,-0.17,-0.25,0.0,0.0,-0.99,0.0,-0.27,-2.07,-3.25,-4.72,-6.9,-3.85,-1.16,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-2.08,-1.47,-0.58,-2.57,-0.56,0.0,-1.17,-1.63,-0.58,0.0,0.0,-0.71,-0.21,0.0,-0.53,-0.43,0.0,-0.09,0.0,-1.37,-1.75,-2.15,-4.27,-2.05,-9.82,-4.93,-4.71,-5.52]},"dv":{"x":["24-12","25-01","25-02","25-03","25-04","25-05","25-06","25-07","25-08","25-09","25-10","25-11","25-12","26-01","26-02","26-03","26-04","26-05","26-06","26-07","26-08","26-09","26-10","26-11"],"v":[0.516,0.517,0.514,0.506,0.462,0.506,0.505,0.511,0.518,0.527,0.527,0.522,0.532,0.531,0.522,0.51,0.525,0.535,0.531,0.53,0.542,0.534,0.509,0.516]}};</script><script>
+var ZT=(function(){
+var Z=document.documentElement.lang==='zh';
+function $(id){return document.getElementById(id)}
+function num(id){var e=$(id);if(!e)return 0;var v=parseFloat(String(e.value).replace(/[, ]/g,''));return isFinite(v)?v:0}
+function sym(){var c=$('cur');return c?c.value:'$'}
+function grp(v,d){return Math.abs(v)>=1e15?v.toExponential(2):v.toLocaleString(Z?'zh-CN':'en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function money(v,d){return (v<0?'−':'')+sym()+grp(Math.abs(v),d)}
+function short(v,s){s=s===undefined?sym():s;var a=Math.abs(v),n=v<0?'−':'',t;
+ if(Z){if(a>=1e8)t=(a/1e8).toFixed(a>=1e9?1:2)+' 亿';else if(a>=1e4)t=(a/1e4).toFixed(a>=1e6?0:1)+' 万';else t=grp(a)}
+ else{if(a>=1e9)t=(a/1e9).toFixed(2)+'B';else if(a>=1e6)t=(a/1e6).toFixed(a>=1e8?0:2)+'M';else if(a>=1e4)t=(a/1e3).toFixed(0)+'K';else t=grp(a)}
+ return n+s+t}
+function pct(v,d,sg){if(!isFinite(v))return '—';d=d===undefined?1:d;return (sg&&v>0?'+':'')+(v<0?'−':'')+Math.abs(v).toFixed(d)+'%'}
+function cls(v){return v>0?'up':v<0?'dn':''}
+/* URL state: every [data-k] control is saved in the query string when it differs from its default */
+function state(fn){
+ var q=new URLSearchParams(location.search),els=document.querySelectorAll('[data-k]');
+ Array.prototype.forEach.call(els,function(e){e.dataset.def=e.value;var v=q.get(e.dataset.k);if(v!==null)e.value=v;});
+ var t=null;
+ function save(){var p=new URLSearchParams(location.search);
+  Array.prototype.forEach.call(els,function(e){if(e.value!==e.dataset.def)p.set(e.dataset.k,e.value);else p.delete(e.dataset.k)});
+  var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}
+ function run(){clearTimeout(t);t=setTimeout(function(){fn();save();syncSym()},60)}
+ document.addEventListener('input',function(e){if(e.target.closest('.tlin'))run()});
+ document.addEventListener('change',function(e){if(e.target.closest('.tlin'))run()});
+ var w=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-w)>30){w=window.innerWidth;fn()}});
+ syncSym();fn();
+ return run}
+function syncSym(){var s=sym();Array.prototype.forEach.call(document.querySelectorAll('.cs'),function(e){e.textContent=s})}
+function seg(id,fn){var el=$(id),inp=$(el.dataset.for);
+ function show(){Array.prototype.forEach.call(el.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.v===inp.value)})}
+ el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;inp.value=b.dataset.v;show();inp.dispatchEvent(new Event('change',{bubbles:true}))});
+ show();return show}
+function ticks(lo,hi,n){var r=hi-lo||Math.abs(hi)||1,s=Math.pow(10,Math.floor(Math.log10(r/n))),e=r/n/s;
+ s*=e>5?10:e>2?5:e>1?2:1;var a=[],v=Math.ceil(lo/s-1e-9)*s;for(;v<=hi+s*1e-9;v+=s)a.push(+v.toFixed(10));return a}
+function mk(tag,at,txt){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e}
+function frame(el,o){el.innerHTML='';var W=el.clientWidth||700,sm=W<560,H=o.h||(sm?230:300),
+ m={l:sm?50:62,r:sm?8:16,t:12,b:26},svg=mk('svg',{'class':'sv',width:W,height:H,viewBox:'0 0 '+W+' '+H});
+ el.appendChild(svg);var tip=document.createElement('div');tip.className='tip';el.appendChild(tip);
+ return {W:W,H:H,m:m,svg:svg,tip:tip,sm:sm}}
+function logticks(lo,hi){var a=[];for(var e=Math.floor(lo)-1;e<=Math.ceil(hi);e++)[1,2,5].forEach(function(m){var v=e+Math.log10(m);if(v>=lo-1e-9&&v<=hi+1e-9)a.push(v)});
+ if(a.length>7)a=a.filter(function(v){return Math.abs(v-Math.round(v))<1e-9});if(a.length<2)a=ticks(lo,hi,4);return a}
+function yaxis(f,lo,hi,fmt,lg){var T=lg?logticks(lo,hi):ticks(lo,hi,f.sm?4:5);if(lg){fmt=(function(g){return function(v){return g(Math.pow(10,v))}})(fmt)}lo=Math.min(lo,T[0]);hi=Math.max(hi,T[T.length-1]);
+ var y=function(v){v=Math.min(Math.max(v,lo),hi);return f.m.t+(hi-v)/(hi-lo||1)*(f.H-f.m.t-f.m.b)};
+ T.forEach(function(v){f.svg.appendChild(mk('line',{'class':'gl',x1:f.m.l,x2:f.W-f.m.r,y1:y(v),y2:y(v)}));
+  f.svg.appendChild(mk('text',{x:f.m.l-7,y:y(v)+4,'text-anchor':'end'},fmt(v)))});return y}
+function xlabels(f,n,x,fmt,every){var k=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((f.W-f.m.l)/(f.sm?64:84))))),last=-1e9;
+ for(var i=0;i<n;i+=k){var px=x(i);if(px-last<40)continue;last=px;f.svg.appendChild(mk('text',{x:px,y:f.H-7,'text-anchor':'middle'},fmt(i)))}}
+function hover(f,n,x,fn,marks){var vl=mk('line',{'class':'vl',y1:f.m.t,y2:f.H-f.m.b,style:'display:none'});f.svg.appendChild(vl);
+ var g=mk('g');f.svg.appendChild(g);
+ var r=mk('rect',{x:f.m.l,y:0,width:f.W-f.m.l-f.m.r,height:f.H,fill:'transparent'});f.svg.appendChild(r);
+ function mv(ev){var b=f.svg.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-b.left;
+  var i=Math.round((px-f.m.l)/((f.W-f.m.l-f.m.r)/Math.max(1,n-1)));i=Math.max(0,Math.min(n-1,i));
+  var X=x(i);vl.setAttribute('x1',X);vl.setAttribute('x2',X);vl.style.display='';g.innerHTML='';
+  (marks?marks(i):[]).forEach(function(p){g.appendChild(mk('circle',{'class':'dot',cx:X,cy:p[0],r:4,fill:p[1]}))});
+  f.tip.innerHTML=fn(i);f.tip.style.display='block';var tw=f.tip.offsetWidth;
+  f.tip.style.left=Math.max(0,Math.min(f.W-tw,X+(X>f.W/2?-tw-14:14)))+'px'}
+ function out(){vl.style.display='none';g.innerHTML='';f.tip.style.display='none'}
+ r.addEventListener('mousemove',mv);r.addEventListener('touchstart',mv,{passive:true});r.addEventListener('touchmove',mv,{passive:true});
+ r.addEventListener('mouseleave',out)}
+var COL={s1:'#00dc82',s2:'#60a5fa',s3:'#f0a050',s4:'#a78bfa',s5:'#94a3b8',a1:'#60a5fa',a2:'#00dc82',a3:'#f04a5a'};
+/* line chart. o={n, xfmt(i), yfmt(v), series:[{ys,cls,area:true,base:[...]}], band:{lo,hi}, refs:[{y,t}], tip(i), zero, h} */
+function line(el,o){if(o.log){var L=function(a){return a.map(function(v){return v>0?Math.log10(v):NaN})};
+ o=Object.assign({},o,{zero:false,series:o.series.map(function(s){return Object.assign({},s,{ys:L(s.ys),base:s.base?L(s.base):s.base})}),
+ band:o.band?{lo:L(o.band.lo),hi:L(o.band.hi)}:null,refs:(o.refs||[]).map(function(r){return {y:Math.log10(r.y),t:r.t}}),ymax:undefined})}
+ var f=frame(el,o),n=o.n,lo=Infinity,hi=-Infinity;
+ function sc(a){a.forEach(function(v){if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}})}
+ o.series.forEach(function(s){sc(s.ys);if(s.base)sc(s.base)});if(o.band){sc(o.band.lo);sc(o.band.hi)}
+ (o.refs||[]).forEach(function(r){sc([r.y])});if(o.zero!==false){lo=Math.min(lo,0)}if(!isFinite(lo)){lo=0;hi=1}
+ if(o.ymax!==undefined)hi=Math.min(hi,o.ymax);hi+=(hi-lo)*.04;
+ var y=yaxis(f,lo,hi,o.yfmt,o.log),x=function(i){return f.m.l+i/Math.max(1,n-1)*(f.W-f.m.l-f.m.r)};
+ function pts(a){var s=[];a.forEach(function(v,i){if(isFinite(v))s.push(x(i).toFixed(1)+','+y(v).toFixed(1))});return s}
+ if(o.band){var p=pts(o.band.hi).concat(pts(o.band.lo).reverse());f.svg.appendChild(mk('polygon',{'class':'bd',points:p.join(' ')}))}
+ o.series.forEach(function(s){if(s.area){var b=s.base||s.ys.map(function(){return 0});
+  f.svg.appendChild(mk('polygon',{'class':s.cls,points:pts(s.ys).concat(pts(b).reverse()).join(' ')}))}});
+ o.series.forEach(function(s){if(!s.area)f.svg.appendChild(mk('polyline',{'class':s.cls,points:pts(s.ys).join(' ')}))});
+ (o.refs||[]).forEach(function(r){var Y=y(r.y);f.svg.appendChild(mk('line',{'class':'rf',x1:f.m.l,x2:f.W-f.m.r,y1:Y,y2:Y}));
+  f.svg.appendChild(mk('text',{'class':'rft',x:f.W-f.m.r-4,y:Y-6,'text-anchor':'end'},r.t))});
+ xlabels(f,n,x,o.xfmt);
+ hover(f,n,x,o.tip,function(i){return o.series.filter(function(s){return !s.nodot&&isFinite(s.ys[i])}).map(function(s){return [y(s.ys[i]),COL[s.cls]||'#fff']})})}
+/* bar chart. o={n, ys, xfmt(i), yfmt, cls(i), tip(i), h} */
+function bars(el,o){var f=frame(el,o),n=o.n,lo=0,hi=0;o.ys.forEach(function(v){lo=Math.min(lo,v);hi=Math.max(hi,v)});
+ var y=yaxis(f,lo,hi,o.yfmt),bw=(f.W-f.m.l-f.m.r)/n,x=function(i){return f.m.l+bw*(i+.5)};
+ f.svg.appendChild(mk('line',{'class':'ax',x1:f.m.l,x2:f.W-f.m.r,y1:y(0),y2:y(0)}));
+ o.ys.forEach(function(v,i){var a=y(Math.max(v,0)),b=y(Math.min(v,0));
+  f.svg.appendChild(mk('rect',{'class':o.cls(i),x:x(i)-bw*.38,width:Math.max(1,bw*.76),y:a,height:Math.max(1,b-a),rx:1.5}))});
+ xlabels(f,n,x,o.xfmt);hover(f,n,x,o.tip)}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);
+ t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+return {Z:Z,$:$,num:num,sym:sym,money:money,short:short,pct:pct,cls:cls,grp:grp,state:state,seg:seg,line:line,bars:bars,rng:rng}
+})();
+</script><script>
+(function(){var Z=ZT.Z,$=ZT.$,D=window.PD,P=ZT.pct;
+function fd(s){return Z?s.slice(0,4)+'年'+(+s.slice(5,7))+'月'+(+s.slice(8,10))+'日':s}
+function yr(ds){return function(i){return ds[i].slice(0,4)}}
+function mo(ds){return function(i){return ds[i].slice(2,7)}}
+function ax(ds){return ds.length<330?mo(ds):yr(ds)}
+function tabs(id,fn){var el=$(id);if(!el)return;el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ Array.prototype.forEach.call(el.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});fn(b.dataset.v)});}
+function cutIdx(ds,r){if(r==='all')return 0;var last=ds[ds.length-1],lim=(+last.slice(0,4)-(+r))+last.slice(4),i=0;while(i<ds.length&&ds[i]<lim)i++;return i}
+var R=[],draw=function(){R.forEach(function(f){f()})};
+var w=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-w)>30){w=window.innerWidth;draw()}});
+/* growth of $10,000 vs benchmark */
+if($('gc')){var G=D.gc,gr=(document.querySelector('#gc_r button.on')||{dataset:{v:'all'}}).dataset.v;
+ function gc(){var i0=cutIdx(G.d,gr),ds=G.d.slice(i0),
+  nz=function(a){var b=null;for(var k=i0;k<a.length;k++){if(a[k]!==null){b=a[k];break}}return a.slice(i0).map(function(v){return v===null||b===null?NaN:v/b*10000})},
+  A=nz(G.a),B=G.b?nz(G.b):null,ser=[{ys:A,cls:'s1'}];if(B)ser.push({ys:B,cls:'s2'});
+  ZT.line($('gc'),{n:ds.length,log:gr==='all'||gr==='10',zero:false,xfmt:ax(ds),yfmt:function(v){return ZT.short(v,'$')},series:ser,refs:[{y:10000,t:''}],
+   tip:function(i){return fd(ds[i])+'<br><i class="c1"></i>'+G.na+' <b>$'+ZT.grp(A[i])+'</b>'+(B&&isFinite(B[i])?'<br><i class="c2"></i>'+G.nb+' <b>$'+ZT.grp(B[i])+'</b>':'')}})}
+ tabs('gc_r',function(v){gr=v;gc()});R.push(gc)}
+/* price chart */
+if($('pc')){var Q=D.pc,qr=(document.querySelector('#pc_r button.on')||{dataset:{v:'5'}}).dataset.v;
+ function pc(){var i0=cutIdx(Q.d,qr),ds=Q.d.slice(i0),ys=Q.p.slice(i0);
+  ZT.line($('pc'),{n:ds.length,log:qr==='all',zero:false,xfmt:ax(ds),yfmt:function(v){return '$'+ZT.grp(v,v<10?2:0)},series:[{ys:ys,cls:'s1'}],
+   tip:function(i){return fd(ds[i])+'<br><b>$'+ZT.grp(ys[i],2)+'</b>'}})}
+ tabs('pc_r',function(v){qr=v;pc()});R.push(pc)}
+/* price-only vs total return */
+if($('pt')){var U=D.pt;R.push(function(){ZT.line($('pt'),{n:U.d.length,h:230,zero:false,xfmt:mo(U.d),yfmt:function(v){return v.toFixed(0)},
+ series:[{ys:U.t,cls:'s1'},{ys:U.p,cls:'s3'}],refs:[{y:100,t:''}],
+ tip:function(i){return fd(U.d[i])+'<br><i class="c1"></i>'+(Z?'总回报 ':'Total return ')+'<b>'+P(U.t[i]-100,1,1)+'</b><br><i class="c3"></i>'+(Z?'只看价格 ':'Price only ')+'<b>'+P(U.p[i]-100,1,1)+'</b>'}})})}
+if($('dd')){var S=D.dd;R.push(function(){ZT.line($('dd'),{n:S.d.length,h:190,xfmt:ax(S.d),yfmt:function(v){return P(v,0)},
+ series:[{ys:S.v,cls:'a3',area:true,nodot:true},{ys:S.v,cls:'s4'}],tip:function(i){return fd(S.d[i])+'<br>'+(Z?'距前高 ':'From peak ')+'<b>'+P(S.v[i],1)+'</b>'}})})}
+if($('yr')){var Y=D.yr;R.push(function(){ZT.bars($('yr'),{n:Y.y.length,h:210,ys:Y.v,xfmt:function(i){return ''+Y.y[i]},
+ yfmt:function(x){return P(x,0)},cls:function(i){return Y.v[i]>=0?'up':'dn'},
+ tip:function(i){return Y.y[i]+(Y.part[i]?(Z?'（不完整年度）':' (partial)'):'')+'<br>'+Y.n+' <b>'+P(Y.v[i],1,1)+'</b>'+(Y.b&&Y.b[i]!==null?'<br>'+Y.nb+' <b>'+P(Y.b[i],1,1)+'</b>':'')}})})}
+if($('dv')){var V=D.dv;R.push(function(){ZT.bars($('dv'),{n:V.x.length,h:190,ys:V.v,xfmt:function(i){return V.x[i]},
+ yfmt:function(x){return '$'+x.toFixed(x<1?2:1)},cls:function(){return 'b1'},tip:function(i){return V.x[i]+'<br><b>$'+V.v[i].toFixed(4)+'</b>'+(Z?' / 股':' / share')}})})}
+if($('fin')){var F=D.fin;R.push(function(){ZT.bars($('fin'),{n:F.y.length,h:200,ys:F.r,xfmt:function(i){return ''+F.y[i]},
+ yfmt:function(x){return ZT.short(x,'$')},cls:function(){return 'b1'},
+ tip:function(i){return F.y[i]+'<br>'+(Z?'营收 ':'Revenue ')+'<b>'+ZT.short(F.r[i],'$')+'</b>'+(F.n[i]!==null?'<br>'+(Z?'净利润 ':'Net income ')+'<b>'+ZT.short(F.n[i],'$')+'</b>':'')}})})}
+var q=$('fq');if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
+ Array.prototype.forEach.call(document.querySelectorAll('#ft tbody tr'),function(r){r.style.display=!v||r.textContent.toLowerCase().indexOf(v)>=0?'':'none'})})}
+draw();
+})();
+</script></body></html>
