@@ -9,8 +9,10 @@ routes = [{ pattern = "fortune-api.zxcapitalgroup.com", custom_domain = true }]
 
 [vars]
 ALLOWED_ORIGINS = "https://zxcapitalgroup.com,http://localhost:8790"
-DAILY_CAP = "150"       # model calls per UTC day for the whole site
-PER_IP_PER_DAY = "6"    # model calls per visitor IP per UTC day
+# Caps on Claude calls (cached repeats are free). Days/months in Beijing time.
+MONTHLY_CAP = "200"     # whole site, per calendar month: the hard ceiling
+DAILY_CAP = "30"        # whole site, per day
+PER_IP_PER_DAY = "6"    # per visitor IP, per day
 
 # Burst limit per visitor IP (period must be 10 or 60 seconds).
 [[ratelimits]]
@@ -20,8 +22,11 @@ namespace_id = "1701"
   limit = 2
   period = 60
 
-# Readings cache + daily counters. Fill in the id printed by:
-#   npx wrangler kv namespace create FORTUNE_KV
-[[kv_namespaces]]
-binding = "FORTUNE_KV"
-id = "REPLACE_WITH_KV_ID"
+# Reading cache + all counters, in one Durable Object (exact under concurrency).
+[[durable_objects.bindings]]
+name = "QUOTA"
+class_name = "Quota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Quota"]

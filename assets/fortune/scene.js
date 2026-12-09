@@ -434,34 +434,42 @@ function interior() {
   el("rect", { y: 40, width: 1600, height: 26, fill: "#2a120a" }, g);
   el("rect", { y: 66, width: 1600, height: 6, fill: "#a8781e", opacity: .6 }, g);
   // couplets
-  for (const [x, txt] of [[300, "祖德流芳远"], [1250, "宗功世泽长"]]) {
+  for (const [x, txt] of [[300, "心诚签自灵"], [1250, "事定杯先知"]]) {
     el("rect", { x, y: 110, width: 50, height: 330, fill: "#8d2116", stroke: "#d9a441", "stroke-width": 1.5 }, g);
     [...txt].forEach((ch, i) => { const t = el("text", { x: x + 25, y: 160 + i * 58, "text-anchor": "middle", "font-size": 34, "font-family": "'Ma Shan Zheng',serif", fill: "#f1cf7a" }, g); t.textContent = ch; });
   }
-  // shrine with ancestral tablets
-  el("rect", { x: 520, y: 110, width: 560, height: 360, fill: "#3a0f08" }, g);
-  el("rect", { x: 520, y: 110, width: 560, height: 360, fill: "url(#glow)", opacity: .5 }, g);
+  // shrine: a veiled seated deity in the gloom (蚶江古地 small temple, not an ancestral hall)
+  el("rect", { x: 520, y: 110, width: 560, height: 360, fill: "#240905" }, g);
+  el("rect", { x: 520, y: 110, width: 560, height: 360, fill: "url(#glow)", opacity: .35 }, g);
   el("path", { d: "M510 130 Q800 60 1090 130 L1090 112 Q800 40 510 112Z", fill: "#b8862c" }, g);
   for (let i = 0; i < 18; i++) el("circle", { cx: 530 + i * 31, cy: 124 - Math.sin(i / 17 * Math.PI) * 34, r: 4, fill: "#f1cf7a" }, g);
   for (const sx of [510, 1072]) el("rect", { x: sx, y: 112, width: 18, height: 360, fill: "#b8862c" }, g);
-  for (let row = 0; row < 3; row++) {
-    const n = 9 - row * 2, w = 36, y = 190 + row * 90;
-    el("rect", { x: 560 + row * 20, y: y + 62, width: 480 - row * 40, height: 8, fill: "#6b2a14" }, g);
-    for (let i = 0; i < n; i++) {
-      const x = 800 - (n * (w + 14)) / 2 + i * (w + 14) + 7;
-      el("rect", { x, y, width: w, height: 64, rx: 4, fill: "#7a1a10", stroke: "#d9a441", "stroke-width": 1.2 }, g);
-      el("rect", { x: x + 13, y: y + 10, width: 10, height: 44, fill: "#d9a441", opacity: .5 }, g);
-    }
+  const god = el("g", { id: "deity" }, g);
+  el("circle", { cx: 800, cy: 215, r: 92, fill: "none", stroke: "#d9a441", "stroke-width": 2, opacity: .35 }, god);
+  el("circle", { cx: 800, cy: 215, r: 78, fill: "url(#candle)", opacity: .18 }, god);
+  el("path", { d: "M800 150 l-34 18 l6 -30 l14 10 l14 -22 l14 22 l14 -10 l6 30Z", fill: "#b8862c" }, god);
+  el("ellipse", { cx: 800, cy: 200, rx: 34, ry: 40, fill: "#140604" }, god);
+  el("path", { d: "M766 236 Q800 252 834 236 L900 330 Q912 420 870 456 L730 456 Q688 420 700 330Z", fill: "#3b0c06" }, god);
+  el("path", { d: "M766 236 Q800 252 834 236 L820 456 L780 456Z", fill: "#5a140a" }, god);
+  el("path", { d: "M720 360 Q800 392 880 360", stroke: "#d9a441", "stroke-width": 2.5, fill: "none", opacity: .7 }, god);
+  el("path", { d: "M776 330 q24 18 48 0 l-6 22 q-18 10 -36 0Z", fill: "#2a0905" }, god);
+  el("path", { d: "M796 316 v-22 q4 -6 8 0 v22Z", fill: "#d9a441", opacity: .8 }, god);
+  // yellow silk veil half-drawn across the deity
+  for (const [x0, dir] of [[536, 1], [1064, -1]]) {
+    let d = `M${x0} 132`;
+    for (let k = 0; k <= 8; k++) d += ` L${x0 + dir * (120 + Math.sin(k) * 10 + k * 6)} ${132 + k * 40}`;
+    d += ` L${x0} 452Z`;
+    el("path", { d, fill: "#c9a24a", opacity: .26, class: "veilsilk" }, g);
+    for (let k = 1; k < 5; k++) el("line", { x1: x0 + dir * k * 26, y1: 132, x2: x0 + dir * (k * 30 + 10), y2: 452, stroke: "#f1cf7a", "stroke-width": 1, opacity: .15 }, g);
   }
   // hall plaque above the shrine, lanterns
-  lantern(g, 450, 72, "欧", 1.5); lantern(g, 1150, 72, "欧", 1.5);
+  lantern(g, 450, 72, "卜", 1.5); lantern(g, 1150, 72, "卜", 1.5);
   // altar table
   el("rect", { x: 360, y: 468, width: 880, height: 18, fill: "#2a120a" }, g);
   el("rect", { x: 380, y: 486, width: 840, height: 120, fill: "url(#altar)" }, g);
   el("path", { d: "M380 500 h840 M380 592 h840", stroke: "#d9a441", "stroke-width": 3 }, g);
   for (let i = 0; i < 20; i++) el("path", { d: `M${380 + i * 42} 592 l21 14 l21 -14`, fill: "#6e150c", stroke: "#d9a441", "stroke-width": 1 }, g);
-  el("circle", { cx: 800, cy: 546, r: 30, fill: "none", stroke: "#d9a441", "stroke-width": 2 }, g);
-  const ou = el("text", { x: 800, y: 558, "text-anchor": "middle", "font-size": 34, "font-family": "'Ma Shan Zheng',serif", fill: "#f1cf7a" }, g); ou.textContent = "欧";
+  const ou = el("text", { x: 800, y: 560, "text-anchor": "middle", "font-size": 38, "letter-spacing": 18, "font-family": "'Ma Shan Zheng',serif", fill: "#f1cf7a" }, g); ou.textContent = "蚶江古地";
   // candles and burner
   for (const cx of [620, 980]) {
     el("rect", { x: cx - 13, y: 360, width: 26, height: 108, fill: "#c1271a" }, g);

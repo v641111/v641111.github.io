@@ -6,12 +6,16 @@
 //
 // Spend guards, cheapest first:
 //   1. identical chart + gender + topic + language -> cached reading, no model call
-//   2. per-IP burst limit (rate-limit binding, PER_IP_PER_MIN per minute)
-//   3. per-IP daily cap (KV counter, PER_IP_PER_DAY)
-//   4. site-wide daily cap (KV counter, DAILY_CAP) -> returns 429 for everyone
-// Also set a monthly spend limit on the API key's workspace in the Claude Console.
+//   2. per-IP burst limit (rate-limit binding, 2 per minute)
+//   3. per-IP daily cap (PER_IP_PER_DAY)
+//   4. site-wide daily cap (DAILY_CAP)
+//   5. site-wide monthly cap (MONTHLY_CAP) -> hard ceiling on model calls
+// Counters and the cache live in one Durable Object, so the caps are exact even
+// under concurrent requests. A failed model call is refunded. Days and months
+// are counted in Beijing time.
 
 import Anthropic from "@anthropic-ai/sdk";
+import { DurableObject } from "cloudflare:workers";
 import { computeBazi, chartKey } from "../../../assets/fortune/bazi.js";
 
 const TOPICS = { career: ["事业", "career"], wealth: ["财富", "wealth"], love: ["姻缘", "love and marriage"] };
@@ -47,8 +51,8 @@ const SCHEMA = {
   },
 };
 
-const SYSTEM_ZH = `你是泉州石狮蚶江镇欧氏宗祠旁摆了几十年签摊的解签先生，懂子平八字，说话温和、有分寸，带一点闽南老人的口吻，但文字清楚好读。
-来人先在祠堂前跋桮得了圣杯，又抽了一支签。你要根据他的八字和所问之事，为他写这支签和解读。
+const SYSTEM_ZH = `你是泉州石狮蚶江古地摆了几十年签摊的解签先生，懂子平八字，说话温和、有分寸，带一点闽南老人的口吻，但文字清楚好读。
+来人先在签摊后的小庙里跋桮得了圣杯，又抽了一支签。你要根据他的八字和所问之事，为他写这支签和解读。
 
 规则：
 - 只依据给出的命盘说话，日主、强弱、五行多寡、十神要与命盘一致，不要编造命盘里没有的字。
@@ -59,8 +63,8 @@ const SYSTEM_ZH = `你是泉州石狮蚶江镇欧氏宗祠旁摆了几十年签�
 - 流年只谈 2027 丁未年。
 - 字数：summary 一句话（不超过 30 字）；chart_reading 约 120 字；reading 约 260 字；timing 约 90 字；advice 三条、avoid 两条，每条不超过 16 字；lucky 给颜色、方位、数字各一。`;
 
-const SYSTEM_EN = `You are an old fortune-teller who has kept a divination stall for decades beside the Ou ancestral hall in Hanjiang, a seaside town in Shishi, Quanzhou. You read Four Pillars (BaZi) charts. You speak gently and plainly.
-The visitor cast the moon blocks before the hall, got a yes, and drew a lot. Write the lot and the reading for their chart and question.
+const SYSTEM_EN = `You are an old fortune-teller who has kept a divination stall for decades in old Hanjiang, a seaside town in Shishi, Quanzhou. You read Four Pillars (BaZi) charts. You speak gently and plainly.
+The visitor cast the moon blocks in the small temple behind your stall, got a yes, and drew a lot. Write the lot and the reading for their chart and question.
 
 Rules:
 - Base everything on the chart given; the day master, strength, elements and Ten Gods must match it. Do not invent characters that are not in the chart.
@@ -107,10 +111,36 @@ async function sha(s) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-async function bump(kv, key, ttl) {
-  const n = (+(await kv.get(key)) || 0) + 1;
-  await kv.put(key, String(n), { expirationTtl: ttl });
-  return n;
+// One global instance: reading cache + all counters.
+export class Quota extends DurableObject {
+  async cached(key) {
+    return (await this.ctx.storage.get("r:" + key)) || null;
+  }
+  async save(key, reading) {
+    await this.ctx.storage.put("r:" + key, reading);
+  }
+  async take(ip, day, month, caps) {
+    const st = this.ctx.storage;
+    let d = (await st.get("day")) || { day, n: 0, ips: {} };
+    if (d.day !== day) d = { day, n: 0, ips: {} };
+    let m = (await st.get("month")) || { month, n: 0 };
+    if (m.month !== month) m = { month, n: 0 };
+    if (m.n >= caps.month) return "site_monthly";
+    if (d.n >= caps.day) return "site_daily";
+    if ((d.ips[ip] || 0) >= caps.ip) return "ip_daily";
+    d.n++; m.n++; d.ips[ip] = (d.ips[ip] || 0) + 1;
+    await st.put({ day: d, month: m });
+    return null;
+  }
+  async refund(ip, day, month) {
+    const st = this.ctx.storage;
+    const d = await st.get("day"), m = await st.get("month");
+    if (d && d.day === day) { d.n = Math.max(0, d.n - 1); d.ips[ip] = Math.max(0, (d.ips[ip] || 1) - 1); await st.put("day", d); }
+    if (m && m.month === month) { m.n = Math.max(0, m.n - 1); await st.put("month", m); }
+  }
+  async usage() {
+    return { day: await this.ctx.storage.get("day").then(d => d && { day: d.day, n: d.n }), month: await this.ctx.storage.get("month") };
+  }
 }
 
 export default {
@@ -137,21 +167,19 @@ export default {
       });
     } catch { return json({ error: "bad_date" }, 400, h); }
 
-    const kv = env.FORTUNE_KV;
-    const ck = "r:" + await sha(chartKey(chart, topic, lang));
-    const cached = await kv.get(ck);
-    if (cached) return json({ chart, reading: JSON.parse(cached), cached: true }, 200, h);
+    const quota = env.QUOTA.get(env.QUOTA.idFromName("global"));
+    const ck = await sha(chartKey(chart, topic, lang));
+    const cached = await quota.cached(ck);
+    if (cached) return json({ chart, reading: cached, cached: true }, 200, h);
 
     const ip = req.headers.get("CF-Connecting-IP") || "unknown";
     const { success } = await env.PER_IP.limit({ key: ip });
     if (!success) return json({ error: "slow_down" }, 429, h);
-    const day = new Date().toISOString().slice(0, 10);
-    const ipKey = `ip:${day}:${await sha(ip)}`;
-    if ((+(await kv.get(ipKey)) || 0) >= +env.PER_IP_PER_DAY) return json({ error: "ip_daily" }, 429, h);
-    const gKey = `g:${day}`;
-    if ((+(await kv.get(gKey)) || 0) >= +env.DAILY_CAP) return json({ error: "site_daily" }, 429, h);
-    await bump(kv, ipKey, 172800);
-    await bump(kv, gKey, 172800);
+    const bj = new Date(Date.now() + 8 * 3600e3).toISOString();
+    const day = bj.slice(0, 10), month = bj.slice(0, 7), ipH = await sha(ip);
+    const denied = await quota.take(ipH, day, month, { ip: +env.PER_IP_PER_DAY, day: +env.DAILY_CAP, month: +env.MONTHLY_CAP });
+    if (denied) return json({ error: denied }, 429, h);
+    const fail = async () => { await quota.refund(ipH, day, month); return json({ error: "upstream" }, 502, h); };
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
     let msg;
@@ -167,13 +195,13 @@ export default {
       });
     } catch (e) {
       console.log("anthropic error", e?.status, e?.message);
-      return json({ error: "upstream" }, 502, h);
+      return fail();
     }
-    if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") return json({ error: "upstream" }, 502, h);
+    if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") return fail();
     const text = msg.content.filter(b => b.type === "text").map(b => b.text).join("");
     let reading;
-    try { reading = JSON.parse(text); } catch { return json({ error: "upstream" }, 502, h); }
-    await kv.put(ck, JSON.stringify(reading));
+    try { reading = JSON.parse(text); } catch { return fail(); }
+    await quota.save(ck, reading);
     return json({ chart, reading, cached: false }, 200, h);
   },
 };

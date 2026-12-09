@@ -11,17 +11,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "assets", "fortune")
 
-BRUSH = "蚶江问卜欧氏谢宗祠求签第上中下吉平事业财富姻缘要算命吗生辰八字入镇祖德流芳远宗功世泽长0123456789"
+BRUSH = "古地心诚自灵定杯先知空蚶江问卜欧氏谢宗祠求签第上中下吉平事业财富姻缘要算命吗生辰八字入镇祖德流芳远宗功世泽长0123456789"
 
 TEXT = {
     "zh": dict(
         HTMLLANG="zh-CN", LANG="zh", PATH="/zh/fortune/",
         TITLE="蚶江问卜 · 八字求签 | ZX Capital",
-        DESC="走进泉州石狮蚶江的老街广场，在欧氏宗祠前跋桮求签，由 AI 按你的公历生辰排八字、写签诗，问事业、财富、姻缘。仅供娱乐。",
+        DESC="走进泉州石狮蚶江的老街广场，在蚶江古地的签摊跋桮求签，由 AI 按你的公历生辰排八字、写签诗，问事业、财富、姻缘。仅供娱乐。",
         TOOLS="/zh/calculator/", BACK="工具", MUSIC="背景音乐", OTHER="/fortune/", OTHERLABEL="EN",
         BIGTITLE="蚶江", SUBTITLE="泉州 · 石狮 · 海边古镇", ENTER="入镇", NOTE="建议打开声音 · 仅供娱乐",
         HINT="点击画面 · 问一支签",
-        ASKTITLE="要算命吗？", ASKLEAD="欧氏宗祠旁的这个签摊，摆了几十年了。<br>想问哪一件事？",
+        ASKTITLE="要算命吗？", ASKLEAD="蚶江古地的这个签摊，摆了几十年了。<br>想问哪一件事？",
         T1="事业", T1S="前程 · 升迁 · 转行", T2="财富", T2S="进财 · 守财 · 机缘", T3="姻缘", T3S="桃花 · 婚配 · 感情",
         LATER="先在广场走走",
         BIRTHTITLE="生辰八字", BIRTHLEAD="请按公历（西元）填写出生时间，<br>系统会按节气换算成八字。",
@@ -32,11 +32,11 @@ TEXT = {
     "en": dict(
         HTMLLANG="en", LANG="en", PATH="/fortune/",
         TITLE="Hanjiang Fortune Lots: a Four Pillars Reading | ZX Capital",
-        DESC="Walk into the old square of Hanjiang, a seaside town in Quanzhou, cast the moon blocks before the Ou ancestral hall and draw a lot. AI reads your Four Pillars chart on career, wealth or love. For fun only.",
+        DESC="Walk into the old square of Hanjiang, a seaside town in Quanzhou, cast the moon blocks at the old Hanjiang lot stall and draw a lot. AI reads your Four Pillars chart on career, wealth or love. For fun only.",
         TOOLS="/calculator/", BACK="Tools", MUSIC="Music", OTHER="/zh/fortune/", OTHERLABEL="中文",
         BIGTITLE="蚶江", SUBTITLE="HANJIANG · QUANZHOU · BY THE SEA", ENTER="Enter", NOTE="Best with sound · for fun only",
         HINT="Tap the square · draw a lot",
-        ASKTITLE="Your fortune?", ASKLEAD="This stall beside the Ou ancestral hall has been here for decades.<br>What would you like to ask about?",
+        ASKTITLE="Your fortune?", ASKLEAD="This lot stall in old Hanjiang has been here for decades.<br>What would you like to ask about?",
         T1="事业", T1S="Career", T2="财富", T2S="Wealth", T3="姻缘", T3S="Love",
         LATER="Keep wandering",
         BIRTHTITLE="生辰", BIRTHLEAD="Enter your birth date and time (Gregorian).<br>It is converted to a Four Pillars chart by the solar terms.",

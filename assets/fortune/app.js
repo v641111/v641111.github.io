@@ -26,6 +26,7 @@ const T = ZH ? {
     slow_down: ["稍候片刻", "求签太急了。喝口茶，一分钟后再来。"],
     ip_daily: ["今日签已足", "今天已经问了好几件事了。签不宜多求，明天再来。"],
     site_daily: ["先生歇息了", "今天来求签的人太多，解签先生已经收摊，明天请早。"],
+    site_monthly: ["签筒已空", "这个月的签已经求完了，下个月初一再来。"],
     bad_date: ["生辰有误", "请检查出生日期是否填写正确。"],
     other: ["先生暂时不在", "签摊这会儿没人，可能是网络不通。稍后再试一次。"],
   },
@@ -51,6 +52,7 @@ const T = ZH ? {
     slow_down: ["Slow down", "That was quick. Have some tea and try again in a minute."],
     ip_daily: ["Enough for today", "You have asked several questions today. Lots should not be drawn too often; come back tomorrow."],
     site_daily: ["The stall is closed", "Many visitors today and the reader has packed up. Please come back tomorrow."],
+    site_monthly: ["The lot tube is empty", "This month's lots have all been drawn. Please come back next month."],
     bad_date: ["Check the date", "Please check the birth date."],
     other: ["Nobody at the stall", "The reader is away, or the connection failed. Please try again shortly."],
   },
@@ -192,7 +194,7 @@ function renderResult(r, chart) {
     box.innerHTML = `<div class="slip">
       <div class="stamp">蚶江<br>问卜</div>
       <div class="slip-h">
-        <div class="lot"><small>${ZH ? "蚶江 · 欧祠" : "Hanjiang"}</small><b>${esc(ZH ? "第" + sg.no + "签" : "No. " + sg.no)}</b><em>${esc(T.grade(sg.grade))}</em></div>
+        <div class="lot"><small>${ZH ? "蚶江古地" : "Hanjiang"}</small><b>${esc(ZH ? "第" + sg.no + "签" : "No. " + sg.no)}</b><em>${esc(T.grade(sg.grade))}</em></div>
         <div class="poem-w"><h3>${esc(sg.title)}</h3><div class="poem${ZH ? "" : " en"}">${poem}</div></div>
       </div>
       <div class="slip-b">
