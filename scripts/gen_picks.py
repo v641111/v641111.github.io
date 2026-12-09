@@ -20,10 +20,13 @@ import gen_home as gh  # noqa: E402
 import tools_ui as ui  # noqa: E402
 import picks_data as pdx  # noqa: E402
 import picks_content as C  # noqa: E402
+import picks_ta as ta  # noqa: E402
+import picks_ta_html as tah  # noqa: E402
 sys.argv = _argv
 g = gh.g
 esc = gh.esc
 DOMAIN = "https://zxcapitalgroup.com"
+TA = {}  # ticker -> picks_ta.analyse(), filled in main()
 
 
 def T(zh, a, b):
@@ -329,14 +332,14 @@ BENCH_NAME = {"SPY": ("标普 500（SPY）", "S&P 500 (SPY)"), "QQQ": ("纳斯�
 def wrap(lang, path, title, desc, body, data, current, ld, crumbs):
     zh = lang == "zh"
     p = "/zh" if zh else ""
-    h = gh.shell(lang, title, desc[:155], path, current).replace("</head>", f"<style>{ui.CSS}{CSS}</style></head>") + '<div class="hx zt">'
+    h = gh.shell(lang, title, desc[:155], path, current).replace("</head>", f"<style>{ui.CSS}{CSS}{tah.CSS}</style></head>") + '<div class="hx zt">'
     bc = f'<a href="{p}/">{T(zh, "首页", "Home")}</a>' + "".join(
         f' <span>/</span> <a href="{p}{u}">{n}</a>' if u else f' <span>/</span> <span style="color:var(--t)">{n}</span>' for n, u in crumbs)
     h += f'<div class="bc" style="margin:26px 0 0">{bc}</div>' + body
     h += '<p class="tdisc">' + T(zh, "价格、分红和财务数据来自 Yahoo Finance，每个交易日收盘后自动更新；回测按分红再投资计算，不含交易费用和税。基金介绍和税务说明是一般性信息，具体以基金公司公告、券商处理和你自己的税务顾问意见为准。本页仅供研究参考，不构成投资建议。",
                                  "Prices, distributions and financials from Yahoo Finance, refreshed after each close. Backtests reinvest distributions and ignore costs and taxes. Fund and tax notes are general information; check the fund's documents, your broker and a tax adviser. For research only, not investment advice.") + "</p></div>"
     h = gh.close(h, lang, ld)
-    js = "<script>window.PD=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}</script>"
+    js = "<script>window.PD=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}{tah.JS}</script>"
     g.page(path.lstrip("/") + ("index.html" if path.endswith("/") else ""), h.replace("</body>", js + "</body>"))
     return path
 
@@ -544,7 +547,7 @@ def stock_page(lang, t, d, ST, cred):
             f'<div class="tx"><h1>{esc(X["name"])} · {t}<small>{esc(X["full"])}</small></h1><p class="tg">{esc(X["tag"])}</p><div class="chips2">'
             + "".join(f"<span>{esc(c)}</span>" for c in chips if c) + "</div></div>"
             f'<div class="px"><b>${st["price"]:,.2f}</b><em>{pv(st["chg"], 2)}</em><small>{T(zh, "收盘价 · ", "Close · ")}{st["end"]:%Y-%m-%d}</small></div></div>{credit}</div>')
-    toc = [("ov", T(zh, "公司", "Company")), ("pp", T(zh, "看点与风险", "Bull & bear")), ("bt", T(zh, "走势与回测", "Price & backtest")), ("fn", T(zh, "财务", "Financials")), ("rel", T(zh, "相关", "Related"))]
+    toc = [("ov", T(zh, "公司", "Company")), ("pp", T(zh, "看点与风险", "Bull & bear")), ("ta", T(zh, "技术分析", "Technicals")), ("bt", T(zh, "走势与回测", "Price & backtest")), ("fn", T(zh, "财务", "Financials")), ("rel", T(zh, "相关", "Related"))]
     body = hero + '<nav class="toc">' + "".join(f'<a href="#{a}">{b}</a>' for a, b in toc) + "</nav>"
     yl = st.get("yld") or 0
     pe, fpe = info.get("trailingPE"), info.get("forwardPE")
@@ -560,6 +563,8 @@ def stock_page(lang, t, d, ST, cred):
     body += h2(T(zh, "看点与风险", "Bull and bear points"), id_="pp")
     body += ('<div class="fitb"><div class="y"><b>' + T(zh, "看点", "Why watch it") + "</b>" + "<br>".join("· " + esc(x) for x in X["pros"])
              + '</div><div class="n"><b>' + T(zh, "风险", "Risks") + "</b>" + "<br>".join("· " + esc(x) for x in X["cons"]) + "</div></div>")
+    tah_html, tah_data = tah.section(sys.modules[__name__], lang, t, d, TA[t], X["name"])
+    body += tah_html
 
     s = d["px"][t].dropna()
     b = d["px"]["SPY"].dropna()
@@ -567,7 +572,7 @@ def stock_page(lang, t, d, ST, cred):
     nb = BENCH_NAME["SPY"][0 if zh else 1]
     rng = [("all", T(zh, "全部", "All")), ("10", T(zh, "10 年", "10Y")), ("5", T(zh, "5 年", "5Y")), ("3", T(zh, "3 年", "3Y")), ("1", T(zh, "1 年", "1Y"))]
     pr = weekly(d["pr"][t].dropna())
-    data = dict(pc=dict(d=[x.strftime("%Y-%m-%d") for x in pr.index], p=[r4(v) for v in pr]), gc=dict(gcd, na=t, nb=nb))
+    data = dict(pc=dict(d=[x.strftime("%Y-%m-%d") for x in pr.index], p=[r4(v) for v in pr]), gc=dict(gcd, na=t, nb=nb), ta=tah_data)
     body += h2(T(zh, "股价走势与回测", "Price and backtest"), T(zh, "回测按分红再投资计算，与标普 500 同期对比。", "Backtests reinvest dividends and compare with the S&P 500."), "bt")
     body += chart(T(zh, "股价（周收盘，已按拆股调整）", "Share price (weekly close, split-adjusted)"), "pc", "", seg("pc_r", rng, "10"))
     body += chart(T(zh, "投入 $10,000 的增长", "Growth of $10,000"), "gc", "", seg("gc_r", rng, "10"), lg([("c1", t), ("c2", nb)]))
@@ -638,7 +643,7 @@ def stock_card(x, lang, d, ST):
     pe = d["info"][x].get("trailingPE")
     f = x.replace(".", "-")
     return (f'<a class="pcard ph" href="{p}/stock/{x}.html"><div class="bgp" style="background-image:url(/assets/picks/photo/{f}.jpg)"></div>'
-            f'<div class="top">{logo(x, 46)}<div><b>{x}</b><small>{esc(X["name"])}</small></div></div>'
+            f'<div class="top">{logo(x, 46)}<div><b>{x}</b><small>{esc(X["name"])}</small></div></div>{tah.chip(TA[x], zh, True) if x in TA else ""}'
             f'<p>{esc(X["tag"])}</p><div class="sp">{spark(d["pr"][x])}</div><div class="mt">'
             f'<div><span>{T(zh, "近1年", "1Y")}</span><i>{pv(sx["1y"])}</i></div>'
             f'<div><span>{T(zh, "市值", "Mkt cap")}</span><i>{money(d["info"][x].get("marketCap"), zh)}</i></div>'
@@ -709,9 +714,9 @@ def stock_index(lang, d, ST):
     for x in C.STOCK_ORDER:
         sx, ix = ST[x], d["info"][x]
         rows += (f'<tr><td><a class="tk" href="{p}/stock/{x}.html">{x}</a> <span class="mut">{esc(C.STOCK[x][lang]["name"])}</span></td><td>${sx["price"]:,.2f}</td><td>{money(ix.get("marketCap"), zh)}</td>'
-                 f'<td>{f"{ix["trailingPE"]:.1f}" if ix.get("trailingPE") else "—"}</td><td>{f"{sx["yld"]:.2f}%" if sx.get("yld") else "—"}</td><td>{pv(sx["ytd"])}</td><td>{pv(sx["1y"])}</td><td>{pv(sx["5y"])}</td><td>{pv(sx["10y"])}</td><td>{pv(sx["mdd"], sign=False)}</td></tr>')
+                 f'<td>{tah.chip(TA[x], zh)}</td><td>{f"{ix["trailingPE"]:.1f}" if ix.get("trailingPE") else "—"}</td><td>{f"{sx["yld"]:.2f}%" if sx.get("yld") else "—"}</td><td>{pv(sx["ytd"])}</td><td>{pv(sx["1y"])}</td><td>{pv(sx["5y"])}</td><td>{pv(sx["10y"])}</td><td>{pv(sx["mdd"], sign=False)}</td></tr>')
     body += ('<section class="grp"><h2>' + T(zh, "放在一起比", "Side by side") + "</h2><p>" + T(zh, "收益含分红再投资。", "Returns include reinvested dividends.") + '</p><div class="ut"><table><thead><tr><th>'
-             + T(zh, "公司", "Company") + "</th><th>" + T(zh, "价格", "Price") + "</th><th>" + T(zh, "市值", "Mkt cap") + "</th><th>" + T(zh, "市盈率", "P/E") + "</th><th>" + T(zh, "股息率", "Yield")
+             + T(zh, "公司", "Company") + "</th><th>" + T(zh, "价格", "Price") + "</th><th>" + T(zh, "市值", "Mkt cap") + "</th><th>" + T(zh, "技术面", "Technicals") + "</th><th>" + T(zh, "市盈率", "P/E") + "</th><th>" + T(zh, "股息率", "Yield")
              + "</th><th>" + T(zh, "今年", "YTD") + "</th><th>" + T(zh, "近1年", "1Y") + "</th><th>" + T(zh, "5年年化", "5Y /yr") + "</th><th>" + T(zh, "10年年化", "10Y /yr") + "</th><th>"
              + T(zh, "最大回撤", "Max fall") + f"</th></tr></thead><tbody>{rows}</tbody></table></div></section>")
     body += full_table("stock", lang)
@@ -739,6 +744,8 @@ def main():
     ST = {}
     for t in pdx.ETF_T + pdx.STOCK_T + pdx.BENCH:
         ST[t] = stats(d["px"][t], d["pr"][t], d["div"].get(t))
+    for t in pdx.STOCK_T:
+        TA[t] = ta.analyse(d["ohlc"][t], d["px"][t])
     overlay_full_lists()
     g.OUT = ROOT
     out = []
@@ -750,6 +757,8 @@ def main():
         for t in C.STOCK_ORDER:
             out.append(stock_page(lang, t, d, ST, cred))
     summ = {t: dict(price=ST[t].get("price"), y1=r4(ST[t]["1y"]), yld=r4(ST[t].get("yld"))) for t in C.ETF_ORDER + C.STOCK_ORDER}
+    for t, r in TA.items():
+        summ[t]["score"] = round(r["score"], 2)
     with open(os.path.join(ROOT, "data", "picks.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(fetched_utc=d["fetched"], asof=ST["VOO"]["end"].strftime("%Y-%m-%d"), picks=summ), fh, ensure_ascii=False, separators=(",", ":"))
     print(f"wrote {len(out)} pages")

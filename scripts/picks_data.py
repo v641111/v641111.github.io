@@ -140,6 +140,42 @@ def _fin(tk):
         return None
 
 
+def _street(tk):
+    """Analyst actions (latest per firm), price targets, and insider trades."""
+    out = dict(ratings=[], target={}, insider=[])
+    try:
+        ud = tk.upgrades_downgrades
+        if ud is not None and len(ud):
+            ud = ud.reset_index()
+            dcol = [c for c in ud.columns if "date" in c.lower()][0]
+            ud[dcol] = pd.to_datetime(ud[dcol]).dt.tz_localize(None)
+            ud = ud[ud[dcol] >= ud[dcol].max() - pd.Timedelta(days=90)].sort_values(dcol, ascending=False).drop_duplicates("Firm")
+            for _, r in ud.iterrows():
+                out["ratings"].append(dict(date=r[dcol].strftime("%Y-%m-%d"), firm=str(r.get("Firm", "")), to=str(r.get("ToGrade", "")),
+                                           frm=str(r.get("FromGrade", "") or ""), action=str(r.get("Action", "")),
+                                           pt=float(r["currentPriceTarget"]) if "currentPriceTarget" in r and r["currentPriceTarget"] == r["currentPriceTarget"] and r["currentPriceTarget"] else None))
+    except Exception as e:
+        print("  ratings", tk.ticker, e)
+    try:
+        pt = tk.analyst_price_targets or {}
+        out["target"] = {k: float(v) for k, v in pt.items() if isinstance(v, (int, float)) and v == v}
+    except Exception as e:
+        print("  targets", tk.ticker, e)
+    try:
+        it = tk.insider_transactions
+        if it is not None and len(it):
+            dcol = [c for c in it.columns if "date" in c.lower()][0]
+            it[dcol] = pd.to_datetime(it[dcol])
+            it = it[it[dcol] >= it[dcol].max() - pd.Timedelta(days=183)].sort_values(dcol, ascending=False)
+            for _, r in it.head(40).iterrows():
+                out["insider"].append(dict(date=r[dcol].strftime("%Y-%m-%d"), who=str(r.get("Insider", "")), pos=str(r.get("Position", "")),
+                                           text=str(r.get("Text", "") or r.get("Transaction", "") or ""), shares=float(r.get("Shares") or 0),
+                                           value=float(r.get("Value") or 0) if r.get("Value") == r.get("Value") else 0.0))
+    except Exception as e:
+        print("  insider", tk.ticker, e)
+    return out
+
+
 def load():
     cache = os.environ.get("PICKS_CACHE")
     if cache and os.path.exists(cache):
@@ -155,7 +191,12 @@ def load():
     px = adj[tick].dropna(how="all")
     pr = cl[tick].dropna(how="all")
     div = {t: dv[t][dv[t] > 0].dropna() for t in tick}
-    info, hold, fin = {}, {}, {}
+    # daily bars for the technical section (split-adjusted, dividends not)
+    ohlc = {}
+    for t in STOCK_T:
+        df = pd.DataFrame({k: raw[k][ysym(t)] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna()
+        ohlc[t] = df[df.index >= df.index[-1] - pd.DateOffset(years=6)]
+    info, hold, fin, street = {}, {}, {}, {}
     for t in ETF_T + STOCK_T:
         tk = yf.Ticker(ysym(t))
         try:
@@ -167,7 +208,8 @@ def load():
             hold[t] = _holdings(tk)
         else:
             fin[t] = _fin(tk)
-    d = dict(px=px, pr=pr, div=div, info=info, hold=hold, fin=fin,
+            street[t] = _street(tk)
+    d = dict(px=px, pr=pr, div=div, info=info, hold=hold, fin=fin, ohlc=ohlc, street=street,
              fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if cache:
         pickle.dump(d, open(cache, "wb"))
