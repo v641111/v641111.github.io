@@ -195,7 +195,7 @@ def load():
     ohlc = {}
     for t in STOCK_T:
         df = pd.DataFrame({k: raw[k][ysym(t)] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna()
-        ohlc[t] = df[df.index >= df.index[-1] - pd.DateOffset(years=6)]
+        ohlc[t] = df[df.index >= "2004-01-01"]  # long history: the signal record goes back to 2005
     info, hold, fin, street = {}, {}, {}, {}
     for t in ETF_T + STOCK_T:
         tk = yf.Ticker(ysym(t))
@@ -209,7 +209,14 @@ def load():
         else:
             fin[t] = _fin(tk)
             street[t] = _street(tk)
-    d = dict(px=px, pr=pr, div=div, info=info, hold=hold, fin=fin, ohlc=ohlc, street=street,
+    try:
+        vix = yf.download("^VIX", period="max", auto_adjust=False, progress=False)["Close"]
+        vix = vix.iloc[:, 0] if hasattr(vix, "columns") else vix
+    except Exception as e:
+        print("  vix", e)
+        vix = None
+    mkt = dict(spy=pr["SPY"].dropna(), vix=vix)
+    d = dict(px=px, pr=pr, div=div, info=info, hold=hold, fin=fin, ohlc=ohlc, street=street, mkt=mkt,
              fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if cache:
         pickle.dump(d, open(cache, "wb"))

@@ -638,8 +638,11 @@ function draw(){var i0=cut(),ds=D.d.slice(i0),c=D.c.slice(i0),m50=D.m50.slice(i0
  ZT.line($('tac'),{n:ds.length,h:330,zero:false,xfmt:mo,yfmt:function(v){return '$'+ZT.grp(v,v<10?2:0)},marks:marks,
   series:[{ys:c,cls:'spx'},{ys:m50,cls:'s2',nodot:true},{ys:m200,cls:'s3',nodot:true}],
   tip:function(i){var a=AR[i],t=fd(ds[i])+'<br>'+(Z?'收盘 ':'Close ')+'<b>$'+ZT.grp(c[i],2)+'</b>'+(isFinite(sc[i])?'<br>'+(Z?'技术评分 ':'Score ')+'<b>'+(sc[i]>0?'+':'')+sc[i].toFixed(1)+'</b>':'');
-   if(a){t+='<br><b>'+(a.u?(Z?'▲ 转为偏多':'▲ Turned bullish'):(Z?'▼ 转为偏空':'▼ Turned bearish'))+'</b>'+(a.w.length?'<br>'+(Z?'依据：':'On: ')+a.w.map(function(k){return W[k]}).join(Z?'、':', '):'')+
-    '<br>'+(Z?'此后 20 个交易日 ':'Next 20 sessions ')+'<b>'+(a.f===null?(Z?'未满 20 天':'not yet'):P(a.f,1,1))+'</b>'+'<br>'+(Z?'至今 ':'Since ')+'<b>'+P(a.n,1,1)+'</b>'}return t}});
+   if(a){var w=a.w;t+='<br><b>'+(a.u?(Z?'▲ 超跌反弹信号':'▲ Oversold rebound'):(Z?'▼ 风险警示':'▼ Risk warning'))+'</b><br>'+(Z?'依据：':'On: ')+
+    (a.u?(Z?'RSI 低至 '+w.rsi.toFixed(0)+' 后首次收涨':'RSI fell to '+w.rsi.toFixed(0)+', then the first up close'):
+     w.k==='mkt'?(Z?'个股与标普 500 都处在下降趋势，RSI 跌破 50':'Stock and S&P 500 both in downtrends, RSI broke below 50'):
+     (Z?'个股处在下降趋势，VIX 升到 '+w.vix.toFixed(0)+'，股价在 50 日线下':'Stock in a downtrend, VIX up to '+w.vix.toFixed(0)+', price under the 50-day'))+
+    '<br>'+(a.u?(Z?'此后 60 个交易日 ':'Next 60 sessions '):(Z?'此后 40 日内最大跌幅 ':'Worst drop in next 40 sessions '))+'<b>'+(a.f===null?(Z?'观察期未满':'still open'):P(a.f,1,1))+'</b>'+'<br>'+(Z?'至今 ':'Since ')+'<b>'+P(a.n,1,1)+'</b>'}return t}});
  ZT.line($('tas'),{n:ds.length,h:150,xfmt:mo,yfmt:function(v){return v.toFixed(0)},refs:[{y:1,t:''},{y:-1,t:''}],
   series:[{ys:sc,cls:'a1',area:true,nodot:true},{ys:sc,cls:'s2'}],tip:function(i){return fd(ds[i])+'<br>'+(Z?'技术评分 ':'Score ')+'<b>'+(isFinite(sc[i])?(sc[i]>0?'+':'')+sc[i].toFixed(1):'—')+'</b>'}})}
 var el=$('tac_r');if(el)el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;

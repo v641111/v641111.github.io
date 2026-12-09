@@ -10,9 +10,20 @@ import numpy as np
 import pandas as pd
 
 PIV = 5          # a pivot high/low needs PIV bars either side
-GAP = 10         # at least this many sessions between two arrows
-ON = 1.0         # score >= ON turns the read bullish, <= -ON bearish
-FWD = 20         # forward window for the record (sessions)
+ON = 1.0         # score >= ON reads bullish, <= -ON bearish
+
+# Arrows (v2, 2026-12-09). Chosen on 68 large caps 2005-2017 and checked on 2018-2026:
+#   ▲ oversold rebound: RSI(14) below 25 within the last 3 sessions, then an up close with RSI turning up.
+#   ▼ risk warning: the stock is in a downtrend (below a falling 200-day, 50-day under 200-day) and either
+#     the S&P 500 is in a downtrend too and RSI(14) drops through 50, or VIX > 25 and rising with the
+#     stock under its 50-day.
+# The ▼ does NOT predict a lower price (stocks still rose on average afterwards); it predicts a higher
+# chance of a sharp drop, so it is scored on "fell 8%+ below the signal price within 40 sessions".
+GAP = 30         # sessions between two arrows of the same direction
+CLASH = 10       # drop an arrow if the opposite one fired within this many sessions
+UPH, DNH, DDX = 60, 40, -8.0
+POOL = dict(up=[("2005–2017", 503, 68, 64), ("2018–2026", 424, 68, 61)],     # n, rose after 60 sessions %, any-day %
+            dn=[("2005–2017", 832, 41, 25), ("2018–2026", 568, 46, 32)])     # n, fell 8%+ within 40 sessions %, any-day %
 
 # (key, weight, zh, en)
 COMP = [("ma20", 1.5, "价格与 20 日均线", "Price vs 20-day average"),
@@ -70,7 +81,7 @@ def _pivots(h, l):
     return tops, bots
 
 
-def analyse(df, adj):
+def analyse(df, adj, mkt=None):
     """df: Open/High/Low/Close/Volume (split-adjusted). adj: dividend-adjusted close for forward returns."""
     c, h, l, v = df["Close"], df["High"], df["Low"], df["Volume"]
     n = len(c)
@@ -111,32 +122,60 @@ def analyse(df, adj):
     score = sum(comp[k] * w for k, w, *_ in COMP)
     score[ma200.isna()] = np.nan
 
-    # arrows: alternate direction, at least GAP sessions apart
-    arrows, last_i, cur_dir = [], -10 ** 9, 0
-    for i in range(n):
-        s = score.iloc[i]
-        if s != s:
-            continue
-        want = 1 if s >= ON else -1 if s <= -ON else 0
-        if want and want != cur_dir and i - last_i >= GAP:
-            arrows.append(dict(i=i, d=c.index[i], up=want == 1, px=float(c.iloc[i]), s=float(s),
-                               why=[k for k, w, *_ in COMP if comp[k].iloc[i] * want > 0 and w >= 1]))
-            last_i, cur_dir = i, want
+    # arrows (see the note at the top)
     a = adj.reindex(c.index).ffill()
-    for ar in arrows:
-        i = ar["i"]
-        ar["fwd"] = float(a.iloc[i + FWD] / a.iloc[i] - 1) * 100 if i + FWD < n else None
-        ar["since"] = float(a.iloc[-1] / a.iloc[i] - 1) * 100
+    up_day = c > c.shift()
+    osd = (rsi.rolling(3).min() < 25) & up_day & (rsi > rsi.shift())
+    dn_tr = (c < ma200) & (ma50 < ma200) & (ma200 < ma200.shift(20))
+    spy = mkt["spy"].reindex(c.index).ffill() if mkt and mkt.get("spy") is not None else None
+    vix = mkt["vix"].reindex(c.index).ffill() if mkt and mkt.get("vix") is not None else None
+    false = pd.Series(False, c.index)
+    if spy is not None:
+        s200 = mkt["spy"].rolling(200).mean().reindex(c.index).ffill()
+        mdn = (spy < s200) & (s200 < s200.shift(20))
+    else:
+        mdn = false
+    r_x50 = (rsi <= 50) & (rsi.shift() > 50)
+    trig_m = dn_tr & mdn & r_x50
+    trig_v = dn_tr & (vix > 25) & (vix > vix.shift(5)) & (c < ma50) if vix is not None else false
+    raw, lu, ld = [], -10 ** 9, -10 ** 9
+    for i in range(n):
+        if ma200.iloc[i] != ma200.iloc[i]:
+            continue
+        if osd.iloc[i] and i - lu >= GAP:
+            raw.append((i, True)); lu = i
+        if (trig_m.iloc[i] or trig_v.iloc[i]) and i - ld >= GAP:
+            raw.append((i, False)); ld = i
+    arrows, last = [], {True: -10 ** 9, False: -10 ** 9}
+    for i, up in raw:
+        if i - last[not up] < CLASH:
+            continue
+        last[up] = i
+        if up:
+            why = dict(k="up", rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]))
+            fwd = float(a.iloc[i + UPH] / a.iloc[i] - 1) * 100 if i + UPH < n else None
+        else:
+            why = dict(k="mkt" if trig_m.iloc[i] else "vix", vix=float(vix.iloc[i]) if vix is not None else None, r=float(rsi.iloc[i]))
+            fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
+        arrows.append(dict(i=i, d=c.index[i], up=up, px=float(c.iloc[i]), why=why, fwd=fwd,
+                           since=float(a.iloc[-1] / a.iloc[i] - 1) * 100, s=float(score.iloc[i])))
 
-    # record over the last three years
-    start = c.index[-1] - pd.DateOffset(years=3)
-    fw = (a.shift(-FWD) / a - 1) * 100
-    base = fw[(fw.index >= start)].dropna()
-    ups = [x["fwd"] for x in arrows if x["up"] and x["d"] >= start and x["fwd"] is not None]
-    dns = [x["fwd"] for x in arrows if not x["up"] and x["d"] >= start and x["fwd"] is not None]
-    rec = dict(n_up=len(ups), up_avg=float(np.mean(ups)) if ups else None, up_win=float(np.mean([x > 0 for x in ups]) * 100) if ups else None,
-               n_dn=len(dns), dn_avg=float(np.mean(dns)) if dns else None, dn_win=float(np.mean([x < 0 for x in dns]) * 100) if dns else None,
-               base=float(base.mean()), base_win=float((base > 0).mean() * 100))
+    # this stock's own record since 2005, against holding from any day
+    ok = (c.index >= "2005-01-01") & ma200.notna().values
+    f60 = (a.shift(-UPH) / a - 1) * 100
+    av = a.values
+    mdd = np.full(n, np.nan)
+    for i in range(n - DNH):
+        mdd[i] = (av[i + 1:i + DNH + 1].min() / av[i] - 1) * 100
+    b60 = f60[ok].dropna()
+    bdd = pd.Series(mdd, c.index)[ok].dropna()
+    ups = [x["fwd"] for x in arrows if x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
+    dns = [x["fwd"] for x in arrows if not x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
+    rec = dict(since=int(c.index[ok][0].year) if ok.any() else None,
+               n_up=len(ups), up_hit=float(np.mean([x > 0 for x in ups]) * 100) if ups else None, up_avg=float(np.mean(ups)) if ups else None,
+               base_hit=float((b60 > 0).mean() * 100), base_avg=float(b60.mean()),
+               n_dn=len(dns), dn_hit=float(np.mean([x <= DDX for x in dns]) * 100) if dns else None,
+               base_dd=float((bdd <= DDX).mean() * 100))
 
     # levels
     last = float(c.iloc[-1])
@@ -183,7 +222,7 @@ def analyse(df, adj):
                 v20=float(v20.iloc[-1]))
 
     # chart payload: last 3 years daily
-    k0 = max(0, n - 756)
+    k0 = max(0, n - 2520)  # ten years
     chart = dict(d=[x.strftime("%Y-%m-%d") for x in c.index[k0:]], c=[round(float(x), 2) for x in c.iloc[k0:]],
                  m50=[None if x != x else round(float(x), 2) for x in ma50.iloc[k0:]],
                  m200=[None if x != x else round(float(x), 2) for x in ma200.iloc[k0:]],
