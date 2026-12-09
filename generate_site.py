@@ -64,16 +64,6 @@ def pn(v):
 # this site (prefixed per language); anything else is an absolute URL.
 #   (group key, EN label, ZH label, [(href-or-None, EN, ZH), ...])
 SECTIONS = [
-    ("ashare", "A-Shares", "A股", [
-        ("/a-share/unlock/", "Lockup Expiries", "解禁日历"),
-        ("https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
-        ("https://options.zxcapitalgroup.com/", "ETF Options", "A股期权"),
-        ("/cb/", "Convertible Bonds", "可转债"),
-    ]),
-    ("hk", "Hong Kong", "港股", [
-        ("/hk/ipo/", "IPO Subscriptions", "打新日历"),
-        ("/hk/", "Overview", "板块概览"),
-    ]),
     ("us", "US Markets", "美股", [
         ("/valuation/", "Valuation Dashboard", "估值看板"),
         ("https://usoption.zxcapitalgroup.com/", "Options Yield", "美股期权"),
@@ -91,6 +81,16 @@ SECTIONS = [
         ("/crypto/", "Crypto Prices", "加密行情"),
         ("/defi/", "DeFi Yields", "DeFi 收益"),
     ]),
+    ("ashare", "China Stocks", "A股", [
+        ("/a-share/unlock/", "Lockup Expiries", "解禁日历"),
+        ("https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
+        ("https://options.zxcapitalgroup.com/", "ETF Options", "A股期权"),
+        ("/cb/", "Convertible Bonds", "可转债"),
+    ]),
+    ("hk", "Hong Kong", "港股", [
+        ("/hk/ipo/", "IPO Subscriptions", "打新日历"),
+        ("/hk/", "Overview", "板块概览"),
+    ]),
 ]
 
 
@@ -98,6 +98,8 @@ SECTIONS = [
 # up for completeness, but every link into them, from either language, opens
 # the Chinese page so nobody is dropped from a Chinese menu into English.
 ZH_ONLY = ("/a-share/", "/cb/", "/blog/")
+# where clicking a group's own label goes (the dropdown still opens on hover)
+SECTION_HOME = {"us": "/us/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/"}
 
 
 def loc(href, p):
@@ -126,10 +128,10 @@ def section_links(lang, p, flat=False, current=None):
             links.append(f'<a href="{h}"{cur}>{lzh if lang == "zh" else len_}</a>')
         body = ''.join(links)
         if flat:
-            out.append(f'<span class="ndgrp">{label}</span>{body}')
+            out.append(f'<a class="ndgrp" href="{loc(SECTION_HOME[key], p)}">{label}</a>{body}')
         else:
-            out.append('<span class="ndrop" tabindex="0"><span class="ndt">'
-                       + label + '<i>&#9662;</i></span><span class="ndm">'
+            out.append('<span class="ndrop"><a class="ndt" href="' + loc(SECTION_HOME[key], p) + '">'
+                       + label + '<i>&#9662;</i></a><span class="ndm">'
                        + body + '</span></span>')
     tail_en = ('Tools', 'Blog', 'About')
     tail_zh = ('工具', '博客', '关于')
@@ -178,7 +180,8 @@ def nav(lang='en', prefix='', current=None, path=None):
 # the pages that are only rebuilt on a full regeneration: those embed an old
 # copy of CSS, so anything new site-wide goes here and patch_section_nav.py
 # keeps a <style id="zx-site"> block in sync on all of them.
-SITE_CSS = """::selection{background:rgba(0,220,130,.28);color:#fff}
+SITE_CSS = """.ndrop a.ndt{cursor:pointer;text-decoration:none}.mmenu a.ndgrp{text-decoration:none}
+::selection{background:rgba(0,220,130,.28);color:#fff}
 html{scrollbar-color:#1e2636 #06080d}
 :focus-visible{outline:2px solid #00dc82;outline-offset:2px;border-radius:4px}
 footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-gradient(180deg,#06080d,#04060a)}
@@ -323,8 +326,8 @@ def footer(lang='en'):
                 f'<a href="{p}/calculator/">{"计算器" if zh else "Calculators"}</a>'
                 f'<a href="{loc("/blog/", p)}">{"博客" if zh else "Blog (Chinese)"}</a>'
                 f'<a href="{p}/about.html">{"关于与数据来源" if zh else "About & sources"}</a></div>')
-    blurb = ('A股、港股、美股的一手数据与工具。每一页都写明数据截至何时。' if zh else
-             'Primary-source data and tools for A-shares, Hong Kong and US markets. '
+    blurb = ('美股、黄金、比特币、A股、港股，全品类资产套利策略。每一页都写明数据截至何时。' if zh else
+             'Cross-asset arbitrage strategies across US stocks, gold, bitcoin, China and Hong Kong. '
              'Every page says when its data was taken.')
     note = ('仅供研究参考，不构成投资建议' if zh else
             'For research only. Not investment advice.')

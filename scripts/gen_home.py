@@ -358,10 +358,16 @@ body{overflow-x:clip}
  border:1px solid rgba(0,220,130,.22);padding:6px 13px;border-radius:999px;font-weight:600;letter-spacing:.06em}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:#00dc82;box-shadow:0 0 0 3px rgba(0,220,130,.18);animation:zp 2.4s infinite}
 @keyframes zp{0%,100%{box-shadow:0 0 0 3px rgba(0,220,130,.18)}50%{box-shadow:0 0 0 6px rgba(0,220,130,.04)}}
-.hhero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
+.hhero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
 .hhero h1 b{font-weight:700;background:linear-gradient(120deg,#00dc82 10%,#5ff0b4 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hhero .lede{color:#94a3b8;font-size:16px;line-height:1.85;max-width:540px}
 .hcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hq{position:relative;margin:48px 0 0;padding:4px 0 0 30px;max-width:560px;border-left:2px solid;border-image:linear-gradient(180deg,#00dc82,rgba(0,220,130,0)) 1}
+.hq::before{content:"“";position:absolute;left:-6px;top:-58px;font:700 110px/1 'Playfair Display',Georgia,serif;color:#00dc82;opacity:.22;pointer-events:none}
+.hq blockquote{margin:0;font:italic 400 19px/1.75 'Playfair Display',Georgia,'Times New Roman',serif;color:#cbd5e1;letter-spacing:.005em}
+.hq blockquote em{font-style:italic;font-weight:700;color:#f1f5f9;background:linear-gradient(120deg,#00dc82,#5ff0b4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hq figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;font:700 11.5px 'Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#64748b}
+.hq figcaption::before{content:"";width:28px;height:1px;background:#00dc82}
 .hcta .bp,.hcta .bo{padding:12px 24px}
 .snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
  box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
@@ -578,28 +584,24 @@ def gen_home(lang, today):
     path = f'{p}/'
     u, hk, us = unlock_facts(), hk_facts(today), us_facts()
 
-    title = ("ZX Capital 珍兴资本 - A股、港股、美股数据与工具" if zh else
-             "ZX Capital - Data and Tools for A-Shares, Hong Kong and US Markets")
+    title = ("ZX Capital 珍兴资本 - 全品类资产套利策略：美股、黄金、比特币、A股、港股" if zh else
+             "ZX Capital - Cross-Asset Arbitrage Strategies: US Stocks, Gold, Bitcoin, China and Hong Kong")
     desc = ("A股解禁日历与 LOF 套利、港股打新日历、美股估值看板与期权收益率。数据取自交易所与行情源，每日自动更新，每页标注数据日期。"
             if zh else
             "A-share lockup expiries and LOF arbitrage, Hong Kong IPO calendar, US valuation "
             "dashboard and options yields. Primary-source data, rebuilt daily, every page dated.")
-    h = shell(lang, title, desc, path)
+    h = shell(lang, title, desc, path).replace(
+        "</head>", '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"></head>', 1)
     h += '<div class="hx">'
 
     # --- hero
     h += '<section class="hhero"><div class="hglow"></div><div>'
-    h += f'<span class="eyebrow"><i></i>{"A股 · 港股 · 美股" if zh else "A-SHARES · HONG KONG · US"}</span>'
-    h += ('<h1>三个市场的一手数据，<br><b>每天自动更新</b></h1>' if zh else
-          '<h1>Three markets,<br><b>primary data, daily</b></h1>')
-    h += ('<p class="lede">解禁日历、LOF 套利、港股打新、美股估值与期权收益率。数据直接取自交易所与行情源，'
-          '每一页都写明数据截至何时；某项取不到就标黄，不拿旧数字冒充新的。</p>' if zh else
-          '<p class="lede">Lockup expiries, LOF arbitrage, Hong Kong IPOs, US valuations and '
-          'options yields. Numbers come straight from exchanges and market feeds, every page '
-          'says when they were taken, and anything that failed to refresh is flagged rather '
-          'than passed off as current.</p>')
-    h += (f'<div class="hcta"><a class="bp" href="#markets">{"看今天的数据" if zh else "See today’s data"} ↓</a>'
-          f'<a class="bo" href="{p}/about.html">{"数据来源说明" if zh else "Where the data comes from"}</a></div>')
+    h += f'<span class="eyebrow"><i></i>{"美股 · 黄金 · 比特币 · A股 · 港股" if zh else "US · GOLD · BITCOIN · CHINA · HONG KONG"}</span>'
+    h += ('<h1>全品类资产<br><b>套利策略</b></h1>' if zh else
+          '<h1>Cross-asset<br><b>arbitrage strategies</b></h1>')
+    h += ('<figure class="hq"><blockquote>In order to achieve this goal, you have to separate <em>process</em> from <em>results</em>. '
+          'In our business, lucky shots are often applauded. But I would argue that it is much harder to stick to the right process and be wrong.</blockquote>'
+          '<figcaption>Sam Hinkie</figcaption></figure>')
     h += '</div>'
 
     # --- snapshot
@@ -645,7 +647,7 @@ def gen_home(lang, today):
     h += (f'<div class="shd" id="markets"><div><h2>{"按市场" if zh else "By market"}</h2>'
           f'<p>{"每个市场一张图看当下，下面是该市场的全部工具。" if zh else "One chart per market for where things stand, then every tool for that market."}</p></div></div>')
     h += '<div class="mkts">'
-    for key in ("ashare", "hk", "us"):
+    for key in ("us", "ashare", "hk"):
         h += market_panel(key, p, zh, u, hk, us)
     h += '</div>'
 
@@ -730,7 +732,7 @@ def book_band(zh, area="home"):
 # ---------------------------------------------------------------- hubs
 HUB = {
     "ashare": dict(path="/a-share/",
-                   en=("A-Shares", "Mainland tools: how much restricted stock is coming free, "
+                   en=("China Stocks", "Mainland tools: how much restricted stock is coming free, "
                                    "where LOF funds trade away from NAV, what selling ETF options "
                                    "pays, and convertible-bond screens."),
                    zh=("A股", "A股工具：限售股解禁的供给压力、LOF 基金场内外价差、ETF 期权卖方收益，以及可转债策略筛选。")),
