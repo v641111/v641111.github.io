@@ -92,10 +92,18 @@ body{overflow-x:clip}
  border:1px solid rgba(0,220,130,.22);padding:6px 13px;border-radius:999px;font-weight:600;letter-spacing:.06em}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:#00dc82;box-shadow:0 0 0 3px rgba(0,220,130,.18);animation:zp 2.4s infinite}
 @keyframes zp{0%,100%{box-shadow:0 0 0 3px rgba(0,220,130,.18)}50%{box-shadow:0 0 0 6px rgba(0,220,130,.04)}}
-.hhero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
+.hhero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin:22px 0 20px;color:#f1f5f9}
 .hhero h1 b{font-weight:700;background:linear-gradient(120deg,#00dc82 10%,#5ff0b4 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hhero .lede{color:#94a3b8;font-size:16px;line-height:1.85;max-width:540px}
 .hcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hq{position:relative;margin:48px 0 0;padding:4px 0 0 30px;max-width:560px;border-left:2px solid;border-image:linear-gradient(180deg,#00dc82,rgba(0,220,130,0)) 1}
+.hq::before{content:"“";position:absolute;left:-6px;top:-58px;font:700 110px/1 'Playfair Display',Georgia,serif;color:#00dc82;opacity:.22;pointer-events:none}
+.hq blockquote{margin:0;font:italic 400 19px/1.75 'Playfair Display',Georgia,'Times New Roman',serif;color:#cbd5e1;letter-spacing:.005em}
+.hq blockquote em{font-style:italic;font-weight:700;color:#f1f5f9;background:linear-gradient(120deg,#00dc82,#5ff0b4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hq figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;font:700 11.5px 'Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#64748b}
+.hq-zh blockquote{font:500 20px/1.9 'Noto Serif SC','Songti SC',SimSun,serif;letter-spacing:.04em;color:#cbd5e1}
+.hq-zh blockquote em{font-style:normal}
+.hq figcaption::before{content:"";width:28px;height:1px;background:#00dc82}
 .hcta .bp,.hcta .bo{padding:12px 24px}
 .snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
  box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
