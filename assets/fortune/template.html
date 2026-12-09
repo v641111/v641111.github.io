@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="{{HTMLLANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="https://zxcapitalgroup.com{{PATH}}">
+<link rel="alternate" hreflang="zh-CN" href="https://zxcapitalgroup.com/zh/fortune/">
+<link rel="alternate" hreflang="en" href="https://zxcapitalgroup.com/fortune/">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta name="theme-color" content="#0d1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text={{BRUSHTEXT}}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fortune/fortune.css?v={{V}}">
+</head>
+<body>
+<div class="bar">
+ <a class="home" href="{{TOOLS}}"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="75" height="30">{{BACK}}</a>
+ <div class="r">
+  <button class="ib" id="mute" aria-label="{{MUSIC}}" title="{{MUSIC}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18" style="display:none"/></svg></button>
+  <a class="ib" href="{{OTHER}}">{{OTHERLABEL}}</a>
+ </div>
+</div>
+
+<div id="stage">
+<svg class="scene" id="svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#141a3a"/><stop offset=".42" stop-color="#4a3560"/><stop offset=".68" stop-color="#c0645a"/><stop offset=".86" stop-color="#f0a45e"/><stop offset="1" stop-color="#ffd08a"/>
+ </linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#d98a5c"/><stop offset=".18" stop-color="#6b4a5e"/><stop offset="1" stop-color="#1b1a33"/>
+ </linearGradient>
+ <radialGradient id="sunG"><stop offset="0" stop-color="#fff4d6"/><stop offset=".35" stop-color="#ffd28a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a52" stop-opacity="0"/></radialGradient>
+ <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3a4f86"/><stop offset=".45" stop-color="#9c8ea3"/><stop offset=".8" stop-color="#f1b77e"/><stop offset="1" stop-color="#fbd39a"/>
+ </linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8472d"/><stop offset="1" stop-color="#7c2a1b"/></linearGradient>
+ <linearGradient id="tileS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b3a25"/><stop offset="1" stop-color="#5e1f14"/></linearGradient>
+ <pattern id="tileLines" width="9" height="40" patternUnits="userSpaceOnUse"><rect width="9" height="40" fill="url(#tile)"/><path d="M4.5 0V40" stroke="#5a1c10" stroke-width="2.2" opacity=".55"/><path d="M1.5 0V40" stroke="#e17a52" stroke-width=".8" opacity=".35"/></pattern>
+ <pattern id="brick" width="26" height="12" patternUnits="userSpaceOnUse">
+  <rect width="26" height="12" fill="#a8402b"/>
+  <path d="M0 .5H26M0 6.5H26M.5 0V6M13.5 6V12" stroke="#e8c9a4" stroke-width="1" opacity=".55"/>
+  <rect x="2" y="2" width="9" height="3" fill="#b84d35" opacity=".5"/><rect x="16" y="8" width="8" height="3" fill="#8f3322" opacity=".5"/>
+ </pattern>
+ <pattern id="granite" width="60" height="30" patternUnits="userSpaceOnUse">
+  <rect width="60" height="30" fill="#d9cdb8"/><path d="M0 .5H60M.5 0V30M30.5 0V0" stroke="#a89a84" stroke-width="1"/>
+  <circle cx="12" cy="9" r=".9" fill="#8c806d"/><circle cx="40" cy="20" r=".8" fill="#8c806d"/><circle cx="24" cy="24" r=".6" fill="#fff" opacity=".5"/>
+ </pattern>
+ <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e1810"/><stop offset=".5" stop-color="#9b2618"/><stop offset="1" stop-color="#6e1810"/></linearGradient>
+ <radialGradient id="lantern" cx=".45" cy=".4"><stop offset="0" stop-color="#ffd27a"/><stop offset=".35" stop-color="#e2452c"/><stop offset="1" stop-color="#8e1c12"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffc66b" stop-opacity=".55"/><stop offset="1" stop-color="#ffc66b" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vign" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0b0604" stop-opacity=".72"/></radialGradient>
+ <linearGradient id="rays" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity=".38"/><stop offset=".6" stop-color="#ffd59a" stop-opacity="0"/></linearGradient>
+ <linearGradient id="shadeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0c06" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d12"/><stop offset="1" stop-color="#1c0d07"/></linearGradient>
+ <linearGradient id="altar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d2116"/><stop offset="1" stop-color="#4c0f09"/></linearGradient>
+ <radialGradient id="candle"><stop offset="0" stop-color="#fff1c2"/><stop offset=".3" stop-color="#ffbe55" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bueyFlat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7b48a"/><stop offset="1" stop-color="#b9774c"/></linearGradient>
+ <radialGradient id="bueyRound" cx=".4" cy=".35"><stop offset="0" stop-color="#e2513a"/><stop offset=".6" stop-color="#9e2216"/><stop offset="1" stop-color="#5e0f08"/></radialGradient>
+ <linearGradient id="smokeG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3e6d2" stop-opacity=".9"/><stop offset="1" stop-color="#f3e6d2" stop-opacity="0"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .09 0"/></filter>
+ <g id="ridgeEnd"><path d="M0 0C14 -2 26 -10 34 -26C36 -30 40 -31 41 -27C38 -12 26 2 6 6Z" fill="#7c2a1b"/></g>
+</defs>
+
+<g id="world">
+
+<!-- ============ INTRO: the town at dusk ============ -->
+<g id="s-intro" class="sc on">
+ <rect width="1600" height="900" fill="url(#skyDusk)"/>
+ <g id="stars"></g>
+ <circle cx="1040" cy="560" r="160" fill="url(#sunG)"/>
+ <circle cx="1040" cy="560" r="34" fill="#fff0cc"/>
+ <g opacity=".55" fill="#f6c9a0"><ellipse cx="380" cy="300" rx="210" ry="8"/><ellipse cx="520" cy="318" rx="140" ry="5"/><ellipse cx="1220" cy="360" rx="260" ry="9"/><ellipse cx="1330" cy="380" rx="120" ry="4"/></g>
+ <path d="M0 560 C120 520 220 540 330 515 C430 492 520 530 640 520 C700 515 760 545 820 560 L820 600 L0 600Z" fill="#3d2a46" opacity=".8"/>
+ <rect y="566" width="1600" height="334" fill="url(#sea)"/>
+ <g id="shimmer" stroke="#ffd9a0" stroke-linecap="round" opacity=".7"></g>
+ <g id="boat" transform="translate(1250 640)">
+  <path d="M-46 0 L46 0 L34 14 L-36 14Z" fill="#1f1424"/><path d="M-2 0 V-72" stroke="#1f1424" stroke-width="3"/>
+  <path d="M0 -70 C26 -58 34 -30 30 -6 L2 -6Z" fill="#7b3b2e"/><path d="M-3 -64 C-22 -50 -26 -28 -24 -8 L-4 -8Z" fill="#8c4a36"/>
+ </g>
+ <g id="townSil" fill="#1d1426"></g>
+ <g id="townLights"></g>
+ <rect width="1600" height="900" fill="url(#vign)"/>
+</g>
+
+<!-- ============ PLAZA ============ -->
+<g id="s-plaza" class="sc">
+ <rect width="1600" height="900" fill="url(#skyDay)"/>
+ <circle cx="1460" cy="250" r="260" fill="url(#sunG)" opacity=".7"/>
+ <g id="clouds" fill="#ffe7c8" opacity=".55"></g>
+ <!-- far rooftops behind the hall -->
+ <g id="farRoofs" fill="#7a5568" opacity=".55"></g>
+ <!-- banyan, east side -->
+ <g id="banyan"></g>
+ <!-- ground -->
+ <g id="ground"></g>
+ <!-- Xie hall (west) -->
+ <g id="xie"></g>
+ <!-- Ou hall (north) -->
+ <g id="ou"></g>
+ <!-- stall -->
+ <g id="stall"></g>
+ <g id="pigeons"></g>
+ <g id="kids"></g>
+ <g id="smoke" fill="none" stroke="#f3e6d2" stroke-linecap="round"></g>
+ <rect width="1600" height="900" fill="url(#rays)" style="mix-blend-mode:screen"/>
+ <g id="motes"></g>
+ <rect width="1600" height="900" fill="url(#vign)"/>
+</g>
+
+<!-- ============ HALL INTERIOR: divination ============ -->
+<g id="s-altar" class="sc">
+ <rect width="1600" height="900" fill="#140906"/>
+ <g id="interior"></g>
+ <g id="bueys"></g>
+ <g id="tube"></g>
+ <rect width="1600" height="900" fill="url(#vign)"/>
+</g>
+
+</g>
+<rect width="1600" height="900" filter="url(#grain)" pointer-events="none"/>
+</svg>
+
+<div class="intro" id="intro">
+ <h1>{{BIGTITLE}}</h1>
+ <div class="sub">{{SUBTITLE}}</div>
+ <div class="seal">问<br>卜</div>
+ <button class="go" id="go">{{ENTER}}</button>
+ <div class="note">{{NOTE}}</div>
+</div>
+<div class="hint" id="hint">{{HINT}}</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<div class="veil" id="v-ask"><div class="card">
+ <h2>{{ASKTITLE}}</h2>
+ <p class="lead">{{ASKLEAD}}</p>
+ <div class="topics">
+  <button class="topic" data-t="career"><b>{{T1}}</b><small>{{T1S}}</small></button>
+  <button class="topic" data-t="wealth"><b>{{T2}}</b><small>{{T2S}}</small></button>
+  <button class="topic" data-t="love"><b>{{T3}}</b><small>{{T3S}}</small></button>
+ </div>
+ <button class="later" data-close>{{LATER}}</button>
+</div></div>
+
+<div class="veil" id="v-birth"><div class="card">
+ <h2>{{BIRTHTITLE}}</h2>
+ <p class="lead">{{BIRTHLEAD}}</p>
+ <div class="chosen" id="chosen"></div>
+ <div class="f"><label>{{DATE}}</label><div class="row"><select id="by"></select><select id="bm"></select><select id="bd"></select></div></div>
+ <div class="f"><label>{{TIME}}</label><div class="row"><select id="bh"></select><select id="bmin"></select></div></div>
+ <div class="f"><label>{{GENDER}}</label><div class="seg" id="bg"><button data-g="m" class="on">{{MALE}}</button><button data-g="f">{{FEMALE}}</button></div></div>
+ <div class="f"><label>{{TZ}}</label><div class="row"><select id="btz"></select></div><p class="fine">{{TZNOTE}}</p></div>
+ <button class="ask" id="ask">{{ASKBTN}}</button>
+ <button class="later" data-close>{{BACKPLAZA}}</button>
+</div></div>
+
+<div class="res" id="res"><div id="resIn"></div></div>
+
+<script>window.FORTUNE={lang:"{{LANG}}",api:"https://fortune-api.zxcapitalgroup.com"};</script>
+<script type="module" src="/assets/fortune/app.js?v={{V}}"></script>
+</body>
+</html>
