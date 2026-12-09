@@ -61,7 +61,8 @@ CSS = r"""
 .sv .b1{fill:#60a5fa}
 html[lang=zh] .sv .up{fill:#f04a5a}html[lang=zh] .sv .dn{fill:#16c784}
 html[lang=en] .sv .up{fill:#16c784}html[lang=en] .sv .dn{fill:#f04a5a}
-.sv .mk-u,.sv .mk-d{stroke:#e2e8f0;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}.sv .mk-l{stroke:#fff;stroke-width:2.2}
+.sv .mk-u,.sv .mk-d{stroke:#e2e8f0;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}.sv .mk-l{stroke:#fff;stroke-width:2.2}.sv .mk-b{stroke-width:1.8}
+.sv .mk-r{fill:rgba(148,163,184,.14);stroke:#94a3b8;stroke-width:1.5;stroke-linejoin:round}.sv .mk-r.mk-l{stroke:#e2e8f0;stroke-width:2}
 .sv .ev{fill:#111827;stroke:#64748b;stroke-width:1;opacity:.92}.sv .ev.eE{stroke:#a78bfa}.sv .ev.eH,.sv .ev.eG{stroke:#f0a050}.sv .ev.eL,.sv .ev.eD{stroke:#60a5fa}
 .sv .evt{font:600 9.5px system-ui,sans-serif;fill:#cbd5e1;pointer-events:none}
 html[lang=zh] .sv .mk-u{fill:#f04a5a}html[lang=zh] .sv .mk-d{fill:#16c784}html[lang=en] .sv .mk-u{fill:#16c784}html[lang=en] .sv .mk-d{fill:#f04a5a}
@@ -200,8 +201,8 @@ function line(el,o){if(o.log){var L=function(a){return a.map(function(v){return 
  o.series.forEach(function(s){if(!s.area)f.svg.appendChild(mk('polyline',{'class':s.cls,points:pts(s.ys).join(' ')}))});
  (o.refs||[]).forEach(function(r){var Y=y(r.y);f.svg.appendChild(mk('line',{'class':'rf',x1:f.m.l,x2:f.W-f.m.r,y1:Y,y2:Y}));
   f.svg.appendChild(mk('text',{'class':'rft',x:f.W-f.m.r-4,y:Y-6,'text-anchor':'end'},r.t))});
- (o.marks||[]).forEach(function(m){var v=o.series[0].ys[m.i];if(!isFinite(v))return;var X=x(m.i),Y=y(v),k=m.up?1:-1,z=(m.st?1.15:.82)*(m.last?1.12:1),a=Y+k*6,b=Y+k*(6+15*z),w=7.5*z;
-  f.svg.appendChild(mk('polygon',{'class':(m.up?'mk-u':'mk-d')+(m.last?' mk-l':''),points:X+','+a+' '+(X-w)+','+b+' '+(X+w)+','+b}))});
+ (o.marks||[]).forEach(function(m){var v=o.series[0].ys[m.i];if(!isFinite(v))return;var X=x(m.i),Y=y(v),k=m.up?1:-1,z=(m.risk?.62:m.st?1.3:.78)*(m.last?1.12:1),a=Y+k*6,b=Y+k*(6+15*z),w=7.5*z;
+  f.svg.appendChild(mk('polygon',{'class':(m.risk?'mk-r':m.up?'mk-u':'mk-d')+(m.st?' mk-b':'')+(m.last?' mk-l':''),points:X+','+a+' '+(X-w)+','+b+' '+(X+w)+','+b}))});
  var evx=[];(o.events||[]).forEach(function(e){var X=x(e.i),r=0;while(evx.some(function(p){return p[1]===r&&Math.abs(p[0]-X)<16}))r++;evx.push([X,r]);var Y=f.H-f.m.b-10-r*17;
   f.svg.appendChild(mk('circle',{'class':'ev '+e.cls,cx:X,cy:Y,r:7.5}));f.svg.appendChild(mk('text',{'class':'evt',x:X,y:Y+3.5,'text-anchor':'middle'},e.t))});
  xlabels(f,n,x,o.xfmt);

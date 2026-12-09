@@ -23,11 +23,26 @@ ON = 1.0         # score >= ON reads bullish, <= -ON bearish
 # The ▼ does NOT predict a lower price (stocks still rose on average afterwards); it predicts a higher
 # chance of a sharp drop, so it is scored on "fell 8%+ below the signal price within 40 sessions".
 # Event markers (earnings, 52-week highs/lows, 50/200-day crosses) are context only, not signals.
+#
+# Tiers (v4, 2026-12-09, at the user's request: a big arrow must be rare and clearly more reliable, and an
+# ordinary arrow must still clear a win-rate floor). Win = higher 60 sessions later.
+#   big ▲      >= 70% overall and >= 65% in each test period
+#   normal ▲   >= 60% overall and >= 55% in each test period; a kind of ▲ that fails is not drawn at all
+#   stocks: big = VIX above 30, or RSI went below 25 while the S&P 500 is under its 200-day
+#           (386 cases 2005-2026, 71% / 73%; normal 65%)
+#   gold:   ▲ only while the 200-day average is rising (falling-200-day ▲ won 50%); big = macro score +3
+#   bitcoin: every ▲ cleared 70%, so big is the rarer dip-buy: RSI<30 rebound while the 200-day rises
+#           (12 of 62 cases, 100% / 71%; ether 3 of 4)
+# ▼ signals fail any such floor: after them the price was lower 20 sessions later only 41-53% of the time,
+# because they fire in volatile stretches where both big drops and big rebounds are likely. They are
+# shown as grey hollow ▽ risk markers and scored on sharp-drop odds against normal times, not as a call.
 GAP = 15         # sessions between two arrows of the same direction
 CLASH = 10       # drop an arrow if the opposite one fired within this many sessions
 UPH, DNH, DDX = 60, 40, -8.0
-POOL = dict(up=[("2005–2017", 1085, 67, 64), ("2018–2026", 907, 63, 59)],    # n, rose after 60 sessions %, any-day %
-            dn=[("2005–2017", 1673, 40, 25), ("2018–2026", 1352, 40, 32)])   # n, fell 8%+ within 40 sessions %, any-day %
+POOL = dict(up=[("2005–2017", 1085, 67, 64), ("2018–2026", 863, 66, 61)],    # n, rose after 60 sessions %, any-day %
+            big=[("2005–2017", 194, 71), ("2018–2026", 192, 73)],           # big ▲: n, rose after 60 sessions %
+            nor=[("2005–2017", 891, 66), ("2018–2026", 671, 64)],           # normal ▲
+            dn=[("2005–2017", 1673, 40, 25), ("2018–2026", 1328, 40, 32)])   # ▽: n, fell 8%+ within 40 sessions %, any-day %
 EV_GAP = 60      # a 52-week high/low is marked only if there was none in the previous EV_GAP sessions
 
 # Gold and bitcoin (2026-12-09). The user asked that arrows weigh the dollar and rates. Macro score -3..+3:
@@ -36,18 +51,22 @@ EV_GAP = 60      # a 52-week high/low is marked only if there was none in the pr
 #   Fed path  +1 if the 2y Treasury yield fell > 0.25 pt over 6 months (cuts priced in), -1 if it rose > 0.25 pt
 # Macro values are lagged one session (FRED publishes the next day). Rules tested on gold 2005-2015 / 2016-2026
 # with silver as a cross-check, and bitcoin 2015-2020 / 2021-2026 with ether as a cross-check.
-#   gold ▲ macro score reaches +2, or RSI<30 rebound while the score is >= 0
+#   gold ▲ macro score reaches +2, or RSI<30 rebound while the score is >= 0; either only while the 200-day rises
 #   gold ▼ macro score reaches -2, or a downtrend with RSI dropping through 50 while the score is < 0
 #   btc  ▲ macro score reaches +2, or RSI<30 rebound
 #   btc  ▼ macro score reaches -2, or the price falls through its 200-day average
-# Large arrows: the macro score is +2 or better (▲) / -2 or worse (▼) on the day.
+# Big ▲: gold when the macro score is +3; bitcoin on an RSI<30 rebound while the 200-day average rises.
+# ▼ are risk markers (▽), scored on a sharp drop within 40 sessions: gold 6%+, bitcoin 15%+.
+# pool: up/dn (period, hit %, any-day %); big (period, n, hit %). Recomputed 2026-12-09 with analyse().
 ASSET_CFG = {
     "gold": dict(rules="gold", yr=252, since="2005-01-01", dm="dd", ddx=-6.0,
-                 pool=dict(up=[("2005–2015", 55, 60), ("2016–2026", 76, 65)], dn=[("2005–2015", 31, 27), ("2016–2026", 19, 17)]),
-                 cross=dict(zh="白银", en="silver", ddx=-10, up=[("2005–2015", 53, 55), ("2016–2026", 71, 56)], dn=[("2005–2015", 30, 29), ("2016–2026", 26, 24)])),
-    "btc": dict(rules="btc", yr=365, since="2015-01-01", dm="neg", ddx=None,
-                pool=dict(up=[("2015–2020", 71, 66), ("2021–2026", 77, 52)], dn=[("2015–2020", 42, 34), ("2021–2026", 54, 48)]),
-                cross=dict(zh="以太坊", en="ether", up=[("2018–2021", 53, 57), ("2022–2026", 74, 52)], dn=[("2018–2021", 44, 43), ("2022–2026", 73, 48)])),
+                 pool=dict(up=[("2005–2015", 65, 60), ("2016–2026", 75, 65)], big=[("2005–2015", 1, 100), ("2016–2026", 3, 100)],
+                           dn=[("2005–2015", 33, 27), ("2016–2026", 19, 17)]),
+                 cross=dict(zh="白银", en="silver", ddx=-10, up=[("2005–2015", 52, 55), ("2016–2026", 61, 56)], dn=[("2005–2015", 32, 29), ("2016–2026", 26, 24)])),
+    "btc": dict(rules="btc", yr=365, since="2015-01-01", dm="dd", ddx=-15.0,
+                pool=dict(up=[("2015–2020", 71, 65), ("2021–2026", 77, 52)], big=[("2015–2020", 5, 100), ("2021–2026", 7, 71)],
+                          dn=[("2015–2020", 37, 29), ("2021–2026", 32, 29)]),
+                cross=dict(zh="以太坊", en="ether", ddx=-15, up=[("2018–2021", 53, 54), ("2022–2026", 74, 52)], dn=[("2018–2021", 22, 47), ("2022–2026", 45, 37)])),
 }
 
 
@@ -181,8 +200,9 @@ def analyse(df, adj, mkt=None, earn=None, cfg=None):
         if spy is not None:
             s200 = mkt["spy"].rolling(200).mean().reindex(c.index).ffill()
             mdn = (spy < s200) & (s200 < s200.shift(20))
+            sbelow = ~(spy > s200)
         else:
-            mdn = false
+            mdn = sbelow = false
         r_x50 = (rsi <= 50) & (rsi.shift() > 50)
         trig_m = dn_tr & mdn & r_x50
         trig_v = dn_tr & (vix > 25) & (vix > vix.shift(5)) & (c < ma50) if vix is not None else false
@@ -203,13 +223,14 @@ def analyse(df, adj, mkt=None, earn=None, cfg=None):
                 continue
             last[up] = i
             if up:
-                why = dict(k="up", rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]))
-                st = bool(osd_s.iloc[i])
+                vx = float(vix.iloc[i]) if vix is not None and vix.iloc[i] == vix.iloc[i] else None
+                why = dict(k="up", rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]), vix=vx, sb=bool(sbelow.iloc[i]))
+                st = bool((vx is not None and vx > 30) or (osd_s.iloc[i] and sbelow.iloc[i]))
                 fwd = float(a.iloc[i + UPH] / a.iloc[i] - 1) * 100 if i + UPH < n else None
             else:
                 k = "mkt" if trig_m.iloc[i] else "vix" if trig_v.iloc[i] else "vs"
                 why = dict(k=k, vix=float(vix.iloc[i]) if vix is not None else None, r=float(rsi.iloc[i]), vr=float(vr.iloc[i]))
-                st = k != "vs"
+                st = False   # risk marker, single size
                 fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
             arrows.append(dict(i=i, d=c.index[i], up=up, st=st, px=float(c.iloc[i]), why=why, fwd=fwd,
                                since=float(a.iloc[-1] / a.iloc[i] - 1) * 100, s=float(score.iloc[i])))
@@ -225,7 +246,8 @@ def analyse(df, adj, mkt=None, earn=None, cfg=None):
         bdd = pd.Series(mdd, c.index)[ok].dropna()
         ups = [x["fwd"] for x in arrows if x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
         dns = [x["fwd"] for x in arrows if not x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
-        rec = dict(since=int(c.index[ok][0].year) if ok.any() else None,
+        bigs = [x["fwd"] for x in arrows if x["up"] and x["st"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
+        rec = dict(n_big=len(bigs), big_hit=float(np.mean([x > 0 for x in bigs]) * 100) if bigs else None,since=int(c.index[ok][0].year) if ok.any() else None,
                    n_up=len(ups), up_hit=float(np.mean([x > 0 for x in ups]) * 100) if ups else None, up_avg=float(np.mean(ups)) if ups else None,
                    base_hit=float((b60 > 0).mean() * 100), base_avg=float(b60.mean()),
                    n_dn=len(dns), dn_hit=float(np.mean([x <= DDX for x in dns]) * 100) if dns else None,
@@ -240,8 +262,10 @@ def analyse(df, adj, mkt=None, earn=None, cfg=None):
         m = M["m"]
         xu = (m >= 2) & (m.shift() < 2)
         xd = (m <= -2) & (m.shift() > -2)
+        m200up = ma200 > ma200.shift(20)
         if cfg["rules"] == "gold":
-            alt_u = osd & (m >= 0)
+            xu = xu & m200up
+            alt_u = osd & (m >= 0) & m200up
             alt_d = dn_tr & r_x50 & (m < 0)
             alt_dk = "dtr"
         else:
@@ -265,11 +289,11 @@ def analyse(df, adj, mkt=None, earn=None, cfg=None):
             mac = dict(usd=int(M.usd.iloc[i]), rr=int(M.rr.iloc[i]), fed=int(M.fed.iloc[i]), m=int(m.iloc[i]))
             if up:
                 k = "mup" if xu.iloc[i] else "up"
-                st = mac["m"] >= 2
+                st = mac["m"] >= 3 if cfg["rules"] == "gold" else bool(k == "up" and m200up.iloc[i])
                 fwd = float(f60.iloc[i]) if i + UPH < n else None
             else:
                 k = "mdn" if xd.iloc[i] else alt_dk
-                st = mac["m"] <= -2
+                st = False   # risk marker, single size
                 if cfg["dm"] == "dd":
                     fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
                 else:
@@ -287,8 +311,9 @@ def analyse(df, adj, mkt=None, earn=None, cfg=None):
         t0 = pd.Timestamp(cfg["since"])
         ups = [x["fwd"] for x in arrows if x["up"] and x["fwd"] is not None and x["d"] >= t0]
         dns = [x["fwd"] for x in arrows if not x["up"] and x["fwd"] is not None and x["d"] >= t0]
+        bigs = [x["fwd"] for x in arrows if x["up"] and x["st"] and x["fwd"] is not None and x["d"] >= t0]
         hit_dn = (lambda x: x <= cfg["ddx"]) if cfg["dm"] == "dd" else (lambda x: x < 0)
-        rec = dict(since=int(c.index[ok][0].year) if ok.any() else None,
+        rec = dict(n_big=len(bigs), big_hit=float(np.mean([x > 0 for x in bigs]) * 100) if bigs else None,since=int(c.index[ok][0].year) if ok.any() else None,
                    n_up=len(ups), up_hit=float(np.mean([x > 0 for x in ups]) * 100) if ups else None, up_avg=float(np.mean(ups)) if ups else None,
                    base_hit=float((b60 > 0).mean() * 100), base_avg=float(b60.mean()),
                    n_dn=len(dns), dn_hit=float(np.mean([hit_dn(x) for x in dns]) * 100) if dns else None,
