@@ -57,9 +57,9 @@ def _get(url, timeout=40):
         return r.read()
 
 
-def tips():
-    """10-year TIPS yield (real rate), daily, FRED DFII10."""
-    df = pd.read_csv(io.StringIO(_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10").decode()))
+def tips(sid="DFII10"):
+    """FRED daily series: DFII10 = 10-year TIPS yield (real rate), DGS2 = 2-year Treasury yield."""
+    df = pd.read_csv(io.StringIO(_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}").decode()))
     df.columns = ["date", "v"]
     df["v"] = pd.to_numeric(df["v"], errors="coerce")
     df = df.dropna()
@@ -89,7 +89,22 @@ def load():
     except Exception as e:  # noqa: BLE001
         print("FRED DFII10 failed:", e)
         tp = pd.Series(dtype=float)
-    d = dict(px=px, tips=tp, info=info, fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+    # daily bars for the technical section (unadjusted OHLC; neither pays dividends)
+    ohlc = {}
+    try:
+        raw = yf.download(["GC=F", "BTC-USD"], period="max", interval="1d", auto_adjust=False, progress=False, threads=True)
+        for t in ("GC=F", "BTC-USD"):
+            df = pd.DataFrame({k: raw[k][t] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+            df.index = pd.to_datetime(df.index).tz_localize(None)
+            ohlc[t] = df[df.index >= "2003-01-01"]
+    except Exception as e:  # noqa: BLE001
+        print("OHLC download failed:", e)
+    try:
+        y2 = tips("DGS2")
+    except Exception as e:  # noqa: BLE001
+        print("FRED DGS2 failed:", e)
+        y2 = pd.Series(dtype=float)
+    d = dict(px=px, tips=tp, y2=y2, ohlc=ohlc, info=info, fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
     if cache:
         with open(cache, "wb") as fh:
             pickle.dump(d, fh)

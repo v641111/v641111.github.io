@@ -30,6 +30,46 @@ POOL = dict(up=[("2005–2017", 1085, 67, 64), ("2018–2026", 907, 63, 59)],   
             dn=[("2005–2017", 1673, 40, 25), ("2018–2026", 1352, 40, 32)])   # n, fell 8%+ within 40 sessions %, any-day %
 EV_GAP = 60      # a 52-week high/low is marked only if there was none in the previous EV_GAP sessions
 
+# Gold and bitcoin (2026-12-09). The user asked that arrows weigh the dollar and rates. Macro score -3..+3:
+#   dollar  +1 if DXY under its 200-day and lower than 6 months ago, -1 if the reverse
+#   real rate +1 if the 10y TIPS yield fell > 0.15 pt over 3 months, -1 if it rose > 0.15 pt
+#   Fed path  +1 if the 2y Treasury yield fell > 0.25 pt over 6 months (cuts priced in), -1 if it rose > 0.25 pt
+# Macro values are lagged one session (FRED publishes the next day). Rules tested on gold 2005-2015 / 2016-2026
+# with silver as a cross-check, and bitcoin 2015-2020 / 2021-2026 with ether as a cross-check.
+#   gold ▲ macro score reaches +2, or RSI<30 rebound while the score is >= 0
+#   gold ▼ macro score reaches -2, or a downtrend with RSI dropping through 50 while the score is < 0
+#   btc  ▲ macro score reaches +2, or RSI<30 rebound
+#   btc  ▼ macro score reaches -2, or the price falls through its 200-day average
+# Large arrows: the macro score is +2 or better (▲) / -2 or worse (▼) on the day.
+ASSET_CFG = {
+    "gold": dict(rules="gold", yr=252, since="2005-01-01", dm="dd", ddx=-6.0,
+                 pool=dict(up=[("2005–2015", 55, 60), ("2016–2026", 76, 65)], dn=[("2005–2015", 31, 27), ("2016–2026", 19, 17)]),
+                 cross=dict(zh="白银", en="silver", ddx=-10, up=[("2005–2015", 53, 55), ("2016–2026", 71, 56)], dn=[("2005–2015", 30, 29), ("2016–2026", 26, 24)])),
+    "btc": dict(rules="btc", yr=365, since="2015-01-01", dm="neg", ddx=None,
+                pool=dict(up=[("2015–2020", 71, 66), ("2021–2026", 77, 52)], dn=[("2015–2020", 42, 34), ("2021–2026", 54, 48)]),
+                cross=dict(zh="以太坊", en="ether", up=[("2018–2021", 53, 57), ("2022–2026", 74, 52)], dn=[("2018–2021", 44, 43), ("2022–2026", 73, 48)])),
+}
+
+
+def macro_frame(ix, mk):
+    """Dollar / real-rate / Fed-path states on the index ix, lagged one session."""
+    dx, ry, y2 = mk["dxy"].dropna(), mk["ry"].dropna(), mk["y2"].dropna()
+    f = pd.DataFrame(index=ix)
+    f["dxy"] = dx.reindex(ix, method="ffill")
+    f["dxy200"] = dx.rolling(200).mean().reindex(ix, method="ffill")
+    f["dxy126"] = ((dx / dx.shift(126) - 1) * 100).reindex(ix, method="ffill")
+    f["ry"] = ry.reindex(ix, method="ffill")
+    f["ry63"] = (ry - ry.shift(63)).reindex(ix, method="ffill")
+    f["y2"] = y2.reindex(ix, method="ffill")
+    f["y2126"] = (y2 - y2.shift(126)).reindex(ix, method="ffill")
+    f = f.shift(1)
+    f["usd"] = np.where((f.dxy < f.dxy200) & (f.dxy126 < 0), 1, np.where((f.dxy > f.dxy200) & (f.dxy126 > 0), -1, 0))
+    f["rr"] = np.where(f.ry63 < -0.15, 1, np.where(f.ry63 > 0.15, -1, 0))
+    f["fed"] = np.where(f.y2126 < -0.25, 1, np.where(f.y2126 > 0.25, -1, 0))
+    f["m"] = f.usd + f.rr + f.fed
+    return f
+
+
 # (key, weight, zh, en)
 COMP = [("ma20", 1.5, "价格与 20 日均线", "Price vs 20-day average"),
         ("ma50", 1.5, "价格与 50 日均线", "Price vs 50-day average"),
@@ -86,7 +126,7 @@ def _pivots(h, l):
     return tops, bots
 
 
-def analyse(df, adj, mkt=None, earn=None):
+def analyse(df, adj, mkt=None, earn=None, cfg=None):
     """df: Open/High/Low/Close/Volume (split-adjusted). adj: dividend-adjusted close for forward returns."""
     c, h, l, v = df["Close"], df["High"], df["Low"], df["Volume"]
     n = len(c)
@@ -127,67 +167,136 @@ def analyse(df, adj, mkt=None, earn=None):
     score = sum(comp[k] * w for k, w, *_ in COMP)
     score[ma200.isna()] = np.nan
 
-    # arrows (see the note at the top)
-    a = adj.reindex(c.index).ffill()
-    up_day = c > c.shift()
-    osd = (rsi.rolling(3).min() < 30) & up_day & (rsi > rsi.shift())
-    osd_s = (rsi.rolling(3).min() < 25) & up_day & (rsi > rsi.shift())
-    dn_tr = (c < ma200) & (ma50 < ma200) & (ma200 < ma200.shift(20))
-    spy = mkt["spy"].reindex(c.index).ffill() if mkt and mkt.get("spy") is not None else None
-    vix = mkt["vix"].reindex(c.index).ffill() if mkt and mkt.get("vix") is not None else None
-    false = pd.Series(False, c.index)
-    if spy is not None:
-        s200 = mkt["spy"].rolling(200).mean().reindex(c.index).ffill()
-        mdn = (spy < s200) & (s200 < s200.shift(20))
-    else:
-        mdn = false
-    r_x50 = (rsi <= 50) & (rsi.shift() > 50)
-    trig_m = dn_tr & mdn & r_x50
-    trig_v = dn_tr & (vix > 25) & (vix > vix.shift(5)) & (c < ma50) if vix is not None else false
-    lr1 = c.pct_change()
-    vr = lr1.rolling(20).std() / lr1.rolling(252).std()
-    trig_s = (vr > 1.5) & (c < ma50) & ~up_day
-    raw, lu, ld = [], -10 ** 9, -10 ** 9
-    for i in range(n):
-        if ma200.iloc[i] != ma200.iloc[i]:
-            continue
-        if osd.iloc[i] and i - lu >= GAP:
-            raw.append((i, True)); lu = i
-        if (trig_m.iloc[i] or trig_v.iloc[i] or trig_s.iloc[i]) and i - ld >= GAP:
-            raw.append((i, False)); ld = i
-    arrows, last = [], {True: -10 ** 9, False: -10 ** 9}
-    for i, up in raw:
-        if i - last[not up] < CLASH:
-            continue
-        last[up] = i
-        if up:
-            why = dict(k="up", rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]))
-            st = bool(osd_s.iloc[i])
-            fwd = float(a.iloc[i + UPH] / a.iloc[i] - 1) * 100 if i + UPH < n else None
+    macro_now = None
+    if cfg is None:
+        # arrows (see the note at the top)
+        a = adj.reindex(c.index).ffill()
+        up_day = c > c.shift()
+        osd = (rsi.rolling(3).min() < 30) & up_day & (rsi > rsi.shift())
+        osd_s = (rsi.rolling(3).min() < 25) & up_day & (rsi > rsi.shift())
+        dn_tr = (c < ma200) & (ma50 < ma200) & (ma200 < ma200.shift(20))
+        spy = mkt["spy"].reindex(c.index).ffill() if mkt and mkt.get("spy") is not None else None
+        vix = mkt["vix"].reindex(c.index).ffill() if mkt and mkt.get("vix") is not None else None
+        false = pd.Series(False, c.index)
+        if spy is not None:
+            s200 = mkt["spy"].rolling(200).mean().reindex(c.index).ffill()
+            mdn = (spy < s200) & (s200 < s200.shift(20))
         else:
-            k = "mkt" if trig_m.iloc[i] else "vix" if trig_v.iloc[i] else "vs"
-            why = dict(k=k, vix=float(vix.iloc[i]) if vix is not None else None, r=float(rsi.iloc[i]), vr=float(vr.iloc[i]))
-            st = k != "vs"
-            fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
-        arrows.append(dict(i=i, d=c.index[i], up=up, st=st, px=float(c.iloc[i]), why=why, fwd=fwd,
-                           since=float(a.iloc[-1] / a.iloc[i] - 1) * 100, s=float(score.iloc[i])))
+            mdn = false
+        r_x50 = (rsi <= 50) & (rsi.shift() > 50)
+        trig_m = dn_tr & mdn & r_x50
+        trig_v = dn_tr & (vix > 25) & (vix > vix.shift(5)) & (c < ma50) if vix is not None else false
+        lr1 = c.pct_change()
+        vr = lr1.rolling(20).std() / lr1.rolling(252).std()
+        trig_s = (vr > 1.5) & (c < ma50) & ~up_day
+        raw, lu, ld = [], -10 ** 9, -10 ** 9
+        for i in range(n):
+            if ma200.iloc[i] != ma200.iloc[i]:
+                continue
+            if osd.iloc[i] and i - lu >= GAP:
+                raw.append((i, True)); lu = i
+            if (trig_m.iloc[i] or trig_v.iloc[i] or trig_s.iloc[i]) and i - ld >= GAP:
+                raw.append((i, False)); ld = i
+        arrows, last = [], {True: -10 ** 9, False: -10 ** 9}
+        for i, up in raw:
+            if i - last[not up] < CLASH:
+                continue
+            last[up] = i
+            if up:
+                why = dict(k="up", rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]))
+                st = bool(osd_s.iloc[i])
+                fwd = float(a.iloc[i + UPH] / a.iloc[i] - 1) * 100 if i + UPH < n else None
+            else:
+                k = "mkt" if trig_m.iloc[i] else "vix" if trig_v.iloc[i] else "vs"
+                why = dict(k=k, vix=float(vix.iloc[i]) if vix is not None else None, r=float(rsi.iloc[i]), vr=float(vr.iloc[i]))
+                st = k != "vs"
+                fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
+            arrows.append(dict(i=i, d=c.index[i], up=up, st=st, px=float(c.iloc[i]), why=why, fwd=fwd,
+                               since=float(a.iloc[-1] / a.iloc[i] - 1) * 100, s=float(score.iloc[i])))
 
-    # this stock's own record since 2005, against holding from any day
-    ok = (c.index >= "2005-01-01") & ma200.notna().values
-    f60 = (a.shift(-UPH) / a - 1) * 100
-    av = a.values
-    mdd = np.full(n, np.nan)
-    for i in range(n - DNH):
-        mdd[i] = (av[i + 1:i + DNH + 1].min() / av[i] - 1) * 100
-    b60 = f60[ok].dropna()
-    bdd = pd.Series(mdd, c.index)[ok].dropna()
-    ups = [x["fwd"] for x in arrows if x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
-    dns = [x["fwd"] for x in arrows if not x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
-    rec = dict(since=int(c.index[ok][0].year) if ok.any() else None,
-               n_up=len(ups), up_hit=float(np.mean([x > 0 for x in ups]) * 100) if ups else None, up_avg=float(np.mean(ups)) if ups else None,
-               base_hit=float((b60 > 0).mean() * 100), base_avg=float(b60.mean()),
-               n_dn=len(dns), dn_hit=float(np.mean([x <= DDX for x in dns]) * 100) if dns else None,
-               base_dd=float((bdd <= DDX).mean() * 100))
+        # this stock's own record since 2005, against holding from any day
+        ok = (c.index >= "2005-01-01") & ma200.notna().values
+        f60 = (a.shift(-UPH) / a - 1) * 100
+        av = a.values
+        mdd = np.full(n, np.nan)
+        for i in range(n - DNH):
+            mdd[i] = (av[i + 1:i + DNH + 1].min() / av[i] - 1) * 100
+        b60 = f60[ok].dropna()
+        bdd = pd.Series(mdd, c.index)[ok].dropna()
+        ups = [x["fwd"] for x in arrows if x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
+        dns = [x["fwd"] for x in arrows if not x["up"] and x["fwd"] is not None and x["d"] >= pd.Timestamp("2005-01-01")]
+        rec = dict(since=int(c.index[ok][0].year) if ok.any() else None,
+                   n_up=len(ups), up_hit=float(np.mean([x > 0 for x in ups]) * 100) if ups else None, up_avg=float(np.mean(ups)) if ups else None,
+                   base_hit=float((b60 > 0).mean() * 100), base_avg=float(b60.mean()),
+                   n_dn=len(dns), dn_hit=float(np.mean([x <= DDX for x in dns]) * 100) if dns else None,
+                   base_dd=float((bdd <= DDX).mean() * 100))
+    else:
+        a = adj.reindex(c.index).ffill()
+        up_day = c > c.shift()
+        osd = (rsi.rolling(3).min() < 30) & up_day & (rsi > rsi.shift())
+        dn_tr = (c < ma200) & (ma50 < ma200) & (ma200 < ma200.shift(20))
+        r_x50 = (rsi <= 50) & (rsi.shift() > 50)
+        M = macro_frame(c.index, mkt)
+        m = M["m"]
+        xu = (m >= 2) & (m.shift() < 2)
+        xd = (m <= -2) & (m.shift() > -2)
+        if cfg["rules"] == "gold":
+            alt_u = osd & (m >= 0)
+            alt_d = dn_tr & r_x50 & (m < 0)
+            alt_dk = "dtr"
+        else:
+            alt_u = osd
+            alt_d = (c < ma200) & (c.shift() >= ma200.shift())
+            alt_dk = "m200"
+        raw, lu, ld = [], -10 ** 9, -10 ** 9
+        for i in range(n):
+            if ma200.iloc[i] != ma200.iloc[i]:
+                continue
+            if (xu.iloc[i] or alt_u.iloc[i]) and i - lu >= GAP:
+                raw.append((i, True)); lu = i
+            if (xd.iloc[i] or alt_d.iloc[i]) and i - ld >= GAP:
+                raw.append((i, False)); ld = i
+        f60 = (a.shift(-UPH) / a - 1) * 100
+        arrows, last = [], {True: -10 ** 9, False: -10 ** 9}
+        for i, up in raw:
+            if i - last[not up] < CLASH:
+                continue
+            last[up] = i
+            mac = dict(usd=int(M.usd.iloc[i]), rr=int(M.rr.iloc[i]), fed=int(M.fed.iloc[i]), m=int(m.iloc[i]))
+            if up:
+                k = "mup" if xu.iloc[i] else "up"
+                st = mac["m"] >= 2
+                fwd = float(f60.iloc[i]) if i + UPH < n else None
+            else:
+                k = "mdn" if xd.iloc[i] else alt_dk
+                st = mac["m"] <= -2
+                if cfg["dm"] == "dd":
+                    fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
+                else:
+                    fwd = float(f60.iloc[i]) if i + UPH < n else None
+            why = dict(k=k, rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]), mac=mac)
+            arrows.append(dict(i=i, d=c.index[i], up=up, st=bool(st), px=float(c.iloc[i]), why=why, fwd=fwd,
+                               since=float(a.iloc[-1] / a.iloc[i] - 1) * 100, s=float(score.iloc[i])))
+        ok = (c.index >= cfg["since"]) & ma200.notna().values
+        av = a.values
+        mdd = np.full(n, np.nan)
+        for i in range(n - DNH):
+            mdd[i] = (av[i + 1:i + DNH + 1].min() / av[i] - 1) * 100
+        b60 = f60[ok].dropna()
+        bdn = (pd.Series(mdd, c.index)[ok].dropna() <= cfg["ddx"]) if cfg["dm"] == "dd" else (b60 < 0)
+        t0 = pd.Timestamp(cfg["since"])
+        ups = [x["fwd"] for x in arrows if x["up"] and x["fwd"] is not None and x["d"] >= t0]
+        dns = [x["fwd"] for x in arrows if not x["up"] and x["fwd"] is not None and x["d"] >= t0]
+        hit_dn = (lambda x: x <= cfg["ddx"]) if cfg["dm"] == "dd" else (lambda x: x < 0)
+        rec = dict(since=int(c.index[ok][0].year) if ok.any() else None,
+                   n_up=len(ups), up_hit=float(np.mean([x > 0 for x in ups]) * 100) if ups else None, up_avg=float(np.mean(ups)) if ups else None,
+                   base_hit=float((b60 > 0).mean() * 100), base_avg=float(b60.mean()),
+                   n_dn=len(dns), dn_hit=float(np.mean([hit_dn(x) for x in dns]) * 100) if dns else None,
+                   base_dd=float(bdn.mean() * 100))
+        L = M.iloc[-1]
+        macro_now = {k: (None if L[k] != L[k] else float(L[k])) for k in ("dxy", "dxy200", "dxy126", "ry", "ry63", "y2", "y2126", "usd", "rr", "fed", "m")}
+        k0m = max(0, n - cfg["yr"] * 10)
+        macro_now["series"] = [None if x != x else int(x) for x in m.iloc[k0m:]]
 
     # levels
     last = float(c.iloc[-1])
@@ -234,12 +343,13 @@ def analyse(df, adj, mkt=None, earn=None):
                 v20=float(v20.iloc[-1]))
 
     # chart payload: last 3 years daily
-    k0 = max(0, n - 2520)  # ten years
+    k0 = max(0, n - (cfg["yr"] if cfg else 252) * 10)  # ten years
     ev = []
-    hi252, lo252 = c.rolling(252).max(), c.rolling(252).min()
+    YR = cfg["yr"] if cfg else 252
+    hi252, lo252 = c.rolling(YR).max(), c.rolling(YR).min()
     lh = ll = lx = -10 ** 9
     xs = np.sign(ma50 - ma200)
-    for i in range(253, n):
+    for i in range(YR + 1, n):
         if c.iloc[i] >= hi252.iloc[i]:
             if i - lh > EV_GAP and i >= k0:
                 ev.append(dict(i=i - k0, k="H", p=round(float(c.iloc[i]), 2)))
@@ -269,7 +379,7 @@ def analyse(df, adj, mkt=None, earn=None):
                  ev=ev)
     return dict(score=s_now, comp=comp_now, vals=vals, last_arrow=lastarrow, arrows=arrows, rec=rec, piv=piv, fib=fib, hi52=hi52, lo52=lo52,
                 sup=sup, res=res, atr=atr, vol=vol * 100, rng3=rng3, pivot=pv_desc, sess=sess, chart=chart,
-                score_prev=float(score.iloc[-2]))
+                score_prev=float(score.iloc[-2]), macro=macro_now, cfg=cfg)
 
 
 BUYISH = ("buy", "outperform", "overweight", "positive", "accumulate", "add", "strong buy", "market outperform", "sector outperform", "top pick")

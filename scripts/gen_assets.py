@@ -14,6 +14,9 @@ import assets_data as ad  # noqa: E402
 import assets_calc as ac  # noqa: E402
 import assets_js as aj  # noqa: E402
 import tools_ui as ui  # noqa: E402
+import picks_ta as ta  # noqa: E402
+import picks_ta_html as tah  # noqa: E402
+import gen_picks as GP  # noqa: E402
 sys.argv = _argv
 g = gh.g
 esc = gh.esc
@@ -115,7 +118,8 @@ def page(lang, path, title, lede, meta, body, data, crumb):
     if "etfc" in data:
         E = data["etfc"]
         body = body.replace('<div class="ct" id="etfc">', lg([(f"c{j % 5 + 1}", E["n"].get(t, t)) for j, t in enumerate(E["s"])]) + '<div class="ct" id="etfc">', 1)
-    h = gh.shell(lang, f"{title} | ZX Capital", lede[:155], path, crumb[1]).replace("</head>", f"<style>{ui.CSS}</style></head>") + '<div class="hx zt">'
+    tdata = data.pop("ta", None)
+    h = gh.shell(lang, f"{title} | ZX Capital", lede[:155], path, crumb[1]).replace("</head>", f"<style>{ui.CSS}{tah.CSS if tdata else ''}</style></head>") + '<div class="hx zt">'
     bc = f'<a href="{p}/">{T(zh, "首页", "Home")}</a> <span>/</span> ' + (
         f'<a href="{p}{crumb[1]}">{crumb[0]}</a> <span>/</span> <span style="color:var(--t)">{esc(title)}</span>' if crumb[1] != path.replace("/zh", "", 1) else f'<span style="color:var(--t)">{crumb[0]}</span>')
     h += f'<header class="hub-h"><div class="bc" style="margin:0">{bc}</div><h1>{esc(title)}</h1><p>{esc(lede)}</p><div class="meta">{meta}</div></header>'
@@ -125,6 +129,8 @@ def page(lang, path, title, lede, meta, body, data, crumb):
           "creator": {"@type": "Organization", "name": "ZX Capital"}}
     h = gh.close(h, lang, ld)
     js = "<script>window.AD=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{aj.JS}</script>"
+    if tdata:
+        js += "<script>window.PD=" + json.dumps(dict(ta=tdata), ensure_ascii=False, separators=(",", ":")) + f";</script><script>{tah.JS}</script>"
     g.page(path.lstrip("/") + ("index.html" if path.endswith("/") else ""), h.replace("</body>", js + "</body>"))
     return path
 
@@ -134,7 +140,7 @@ BTC_NAV = lambda zh: [("/btc/", T(zh, "比特币看板", "Bitcoin dashboard")), 
                       ("/crypto/", T(zh, "加密行情", "Crypto prices")), ("/defi/", T(zh, "DeFi 收益", "DeFi yields"))]
 
 
-def gold_page(lang, G, D):
+def gold_page(lang, G, D, TAr=None):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/gold/"
@@ -158,6 +164,10 @@ def gold_page(lang, G, D):
     body = tnav("/gold/", zh, p, GOLD_NAV(zh)) + f'<div class="verdict">{v}</div>' + k
     body += chart(T(zh, "金价走势", "Gold price"), "pc", "", seg("pc_r", [("1", T(zh, "1年", "1Y")), ("5", T(zh, "5年", "5Y")), ("10", T(zh, "10年", "10Y")), ("all", T(zh, "全部", "All"))], "5")
                   + seg("pc_c", [("usd", T(zh, "美元/盎司", "$/oz")), ("cny", T(zh, "人民币/克", "¥/gram"))], "usd"))
+    tdata = None
+    if TAr:
+        th, tdata = tah.section(GP, lang, "GC=F", {"street": {}}, TAr, T(zh, "黄金", "Gold"))
+        body += th
     body += h2(T(zh, "黄金和股票、比特币比", "Gold against stocks and bitcoin"), T(zh, "标普500 为含分红的全收益指数；3 年以上为年化收益率。", "S&P 500 is the total-return index; 3 years and longer are annualised."))
     body += per_table(zh, G["per"], [("gold", T(zh, "黄金", "Gold"), True), ("spx", T(zh, "标普500", "S&P 500"), False), ("btc", T(zh, "比特币", "Bitcoin"), False), ("dxy", T(zh, "美元指数", "Dollar index"), False)])
     body += chart(T(zh, "黄金每年涨跌", "Gold by calendar year"), "yr")
@@ -181,6 +191,8 @@ def gold_page(lang, G, D):
     data = dict(main=dict(usd=dict(w=G["series"]["usd_w"], d=G["series"]["usd_d"], sym="$"), cny=dict(w=G["series"]["cny_w"], d=G["series"]["cny_d"], sym="¥", dp=1)),
                 dd=G["series"]["dd"], ratio=G["series"]["ratio"], ratio_med=G["ratio_med"], real=G["series"]["real"],
                 years=sorted(y for y in G["cal"]["gold"] if y >= 2001), cal={y: round(v, 2) for y, v in G["cal"]["gold"].items()})
+    if tdata:
+        data["ta"] = tdata
     return page(lang, path, title, lede, meta, body, data, (T(zh, "黄金", "Gold"), "/gold/"))
 
 
@@ -213,7 +225,7 @@ def gold_etf_page(lang, d, G):
     return page(lang, path, title, lede, meta, body, data, (T(zh, "黄金", "Gold"), "/gold/"))
 
 
-def btc_page(lang, B):
+def btc_page(lang, B, TAr=None):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/btc/"
@@ -240,6 +252,10 @@ def btc_page(lang, B):
     body += chart(T(zh, "比特币价格（对数坐标）", "Bitcoin price (log scale)"), "pc", T(zh, "对数坐标下，同样的高度代表同样的涨跌幅。", "On a log scale equal heights are equal percentage moves."),
                   seg("pc_r", [("1", T(zh, "1年", "1Y")), ("5", T(zh, "5年", "5Y")), ("all", T(zh, "全部", "All"))], "all"),
                   lg([("c1", T(zh, "比特币", "Bitcoin")), ("c3", T(zh, "200 周均线", "200-week average"))]))
+    tdata = None
+    if TAr:
+        th, tdata = tah.section(GP, lang, "BTC-USD", {"street": {}}, TAr, T(zh, "比特币", "Bitcoin"))
+        body += th
     body += h2(T(zh, "四年减半周期", "The four-year halving cycles"),
                T(zh, "每约四年，新挖出的比特币减少一半。下图把每次减半当天的价格记为 1 倍，看之后四年的走势。顶点倍数一轮比一轮低。",
                  "About every four years the new-coin reward halves. Each line starts at 1× on halving day and runs four years. Each peak has been lower than the last."))
@@ -268,6 +284,8 @@ def btc_page(lang, B):
     s = B["series"]
     data = dict(log=True, main=dict(usd=dict(w=s["w"], d=s["d"], sym="$", ov=s["sma"])), dd=s["dd"], cycles=B["cycles"],
                 years=sorted(y for y in B["cal"]["btc"] if y >= 2015), cal={y: round(v, 2) for y, v in B["cal"]["btc"].items()})
+    if tdata:
+        data["ta"] = tdata
     return page(lang, path, title, lede, meta, body, data, (T(zh, "比特币", "Bitcoin"), "/btc/"))
 
 
@@ -316,11 +334,20 @@ def main():
     g.OUT = ROOT
     d = ad.load()
     G, B = ac.gold(d), ac.btc(d)
+    TG = TB = None
+    try:
+        mk = dict(dxy=d["px"]["DX-Y.NYB"], ry=d["tips"], y2=d["y2"])
+        if "GC=F" in d.get("ohlc", {}):
+            TG = ta.analyse(d["ohlc"]["GC=F"], d["ohlc"]["GC=F"]["Close"], mk, None, ta.ASSET_CFG["gold"])
+        if "BTC-USD" in d.get("ohlc", {}):
+            TB = ta.analyse(d["ohlc"]["BTC-USD"], d["ohlc"]["BTC-USD"]["Close"], mk, None, ta.ASSET_CFG["btc"])
+    except Exception as e:  # noqa: BLE001
+        print("technical section skipped:", e)
     for e in B["dds"] + G["dds"]:
         pass
     out = []
     for lang in ("en", "zh"):
-        out += [gold_page(lang, G, d), gold_etf_page(lang, d, G), btc_page(lang, B), btc_etf_page(lang, d, B)]
+        out += [gold_page(lang, G, d, TG), gold_etf_page(lang, d, G), btc_page(lang, B, TB), btc_etf_page(lang, d, B)]
     for k, X in (("gold", G), ("btc", B)):
         X2 = {kk: vv for kk, vv in X.items() if kk not in ("series",)}
         if "cycles" in X2:

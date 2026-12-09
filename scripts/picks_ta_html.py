@@ -34,6 +34,14 @@ html[lang=zh] .anb{--ab:#f04a5a;--as:#16c784}html[lang=en] .anb{--ab:#16c784;--a
 .evk{font-size:12px;color:#94a3b8;display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 6px}
 .evk i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid #64748b;font:600 9.5px system-ui,sans-serif;font-style:normal;color:#cbd5e1;margin-right:4px;background:#111827}
 .evk i.eE{border-color:#a78bfa}.evk i.eH{border-color:#f0a050}.evk i.eL{border-color:#60a5fa}
+.mac3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#161d2a;border:1px solid #161d2a;border-radius:16px;overflow:hidden}
+.mac3 div{background:#0b0f16;padding:14px 16px}.mac3 small{display:block;font-size:11.5px;color:#64748b;margin-bottom:4px}
+.mac3 b{font:600 17px 'Space Mono',monospace;color:#e2e8f0;margin-right:8px}.mac3 span{font-size:12px;font-weight:600}.mac3 p{font-size:12.5px;color:#94a3b8;margin:6px 0 0;line-height:1.6}
+.zt .ph2{font-size:20px;color:#f1f5f9;margin:40px 2px 8px;letter-spacing:-.01em;scroll-margin-top:80px}
+.pz p{font-size:15.5px;color:#cbd5e1;line-height:1.95;margin:0 0 14px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#161d2a;border:1px solid #161d2a;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.mgrid div{background:#0b0f16;padding:12px 14px}.mgrid small{display:block;font-size:11.5px;color:#64748b;margin-bottom:4px}.mgrid b{font:600 14.5px 'Space Mono',monospace;color:#e2e8f0}
+@media(max-width:760px){.mac3,.mgrid{grid-template-columns:1fr 1fr}}
 .faq details{border:1px solid #161d2a;border-radius:12px;background:#0b0f16;margin-bottom:8px;padding:0 16px}
 .faq summary{cursor:pointer;font-size:14.5px;color:#e2e8f0;padding:13px 0;font-weight:600}
 .faq p{font-size:14px;color:#cbd5e1;line-height:1.85;margin:0 0 14px}
@@ -47,7 +55,16 @@ var rg=(document.querySelector('#tac_r button.on')||{dataset:{v:'3'}}).dataset.v
 var EL=Z?{E:'财',H:'高',L:'低',G:'金',D:'死'}:{E:'E',H:'H',L:'L',G:'G',D:'D'};
 function cut(){var ds=D.d,last=ds[ds.length-1],y=+last.slice(0,4),lim=(y-(+rg))+last.slice(4);
  var i=0;while(i<ds.length&&ds[i]<lim)i++;return i}
-function why(a){var w=a.w;if(a.u)return Z?'RSI 低至 '+w.rsi.toFixed(1)+' 后首次收涨':'RSI fell to '+w.rsi.toFixed(1)+', then the first up close';
+var AN={up:['超跌反弹','Oversold rebound'],mup:['美元与利率转为顺风','Dollar and rates turn supportive'],mdn:['美元与利率转为逆风','Dollar and rates turn adverse'],dtr:['下跌趋势中走弱','Weakening in a downtrend'],m200:['跌破 200 日均线','Broke below the 200-day']};
+function nm(a){if(a.w.mac)return (a.u?'▲ ':'▼ ')+AN[a.w.k][Z?0:1];return a.u?(Z?'▲ 超跌反弹':'▲ Oversold rebound'):(Z?'▼ 风险警示':'▼ Risk warning')}
+function mline(m){var s=function(v){return v>0?(Z?'有利':'helps'):v<0?(Z?'不利':'hurts'):(Z?'中性':'neutral')};
+ return Z?'美元 '+s(m.usd)+'，实际利率 '+s(m.rr)+'，降息预期 '+s(m.fed)+'（合计 '+(m.m>0?'+':'')+m.m+'）':'Dollar '+s(m.usd)+', real yield '+s(m.rr)+', rate path '+s(m.fed)+' (total '+(m.m>0?'+':'')+m.m+')'}
+function why(a){var w=a.w;
+ if(w.k==='mup')return Z?'美元、实际利率和降息预期的综合分升到 +'+w.mac.m:'Macro score rose to +'+w.mac.m;
+ if(w.k==='mdn')return Z?'美元、实际利率和降息预期的综合分降到 '+w.mac.m:'Macro score fell to '+w.mac.m;
+ if(w.k==='dtr')return Z?'下降趋势中 RSI 跌破 50，宏观综合分为负':'RSI broke 50 in a downtrend with the macro score negative';
+ if(w.k==='m200')return Z?'价格跌破 200 日均线':'Price fell through the 200-day average';
+ if(a.u)return Z?'RSI 低至 '+w.rsi.toFixed(1)+' 后首次收涨':'RSI fell to '+w.rsi.toFixed(1)+', then the first up close';
  if(w.k==='mkt')return Z?'个股与标普 500 都处在下降趋势，RSI 跌破 50':'Stock and S&P 500 both in downtrends, RSI broke below 50';
  if(w.k==='vix')return Z?'个股处在下降趋势，VIX 升到 '+w.vix.toFixed(0)+'，股价在 50 日线下':'Stock in a downtrend, VIX up to '+w.vix.toFixed(0)+', price under the 50-day';
  return Z?'波动率升到平时的 '+w.vr.toFixed(1)+' 倍，股价在 50 日线下且收跌':'Volatility at '+w.vr.toFixed(1)+'x its usual level, price under the 50-day, down close'}
@@ -64,9 +81,12 @@ function draw(){var i0=cut(),ds=D.d.slice(i0),c=D.c.slice(i0),m50=D.m50.slice(i0
   series:[{ys:c,cls:'spx'},{ys:m50,cls:'s2',nodot:true},{ys:m200,cls:'s3',nodot:true}],
   tip:function(i){var a=near(AR,i),e=near(EV,i),t;if(a)i=a.j;else if(e)i=e.j;
    t=fd(ds[i])+'<br>'+(Z?'收盘 ':'Close ')+'<b>$'+ZT.grp(c[i],2)+'</b>';
-   if(a){t+='<br><b>'+(a.u?(Z?'▲ 超跌反弹':'▲ Oversold rebound'):(Z?'▼ 风险警示':'▼ Risk warning'))+(a.st?(Z?'（强）':' (strong)'):'')+'</b><br>'+(Z?'依据：':'On: ')+why(a)+
-    '<br>'+(a.u?(Z?'此后 60 个交易日 ':'Next 60 sessions '):(Z?'此后 40 日内最大跌幅 ':'Worst drop in next 40 sessions '))+'<b>'+(a.f===null?(Z?'观察期未满':'still open'):P(a.f,1,1))+'</b>'+'<br>'+(Z?'至今 ':'Since ')+'<b>'+P(a.n,1,1)+'</b>'}
+   if(a){t+='<br><b>'+nm(a)+(a.st?(Z?'（强）':' (strong)'):'')+'</b><br>'+(Z?'依据：':'On: ')+why(a)+(a.w.mac?'<br><span class="mut">'+mline(a.w.mac)+'</span>':'')+
+    '<br>'+(a.u||D.dm==='neg'?(Z?'此后 60 个交易日 ':'Next 60 sessions '):(Z?'此后 40 日内最大跌幅 ':'Worst drop in next 40 sessions '))+'<b>'+(a.f===null?(Z?'观察期未满':'still open'):P(a.f,1,1))+'</b>'+'<br>'+(Z?'至今 ':'Since ')+'<b>'+P(a.n,1,1)+'</b>'}
    if(e&&e.j===i)t+='<br><span class="mut">'+evt(e)+'</span>';return t}});
+ if(D.mc&&$('tam')){var mc=D.mc.slice(i0).map(function(v){return v===null?NaN:v});
+  ZT.line($('tam'),{n:n,h:140,xfmt:mo,yfmt:function(v){return (v>0?'+':'')+v.toFixed(0)},refs:[{y:2,t:''},{y:-2,t:''}],
+   series:[{ys:mc,cls:'a1',area:true,nodot:true},{ys:mc,cls:'s2'}],tip:function(i){return fd(ds[i])+'<br>'+(Z?'宏观综合分 ':'Macro score ')+'<b>'+(isFinite(mc[i])?(mc[i]>0?'+':'')+mc[i]:'—')+'</b>'}})}
  ZT.line($('tas'),{n:n,h:150,xfmt:mo,yfmt:function(v){return v.toFixed(0)},refs:[{y:1,t:''},{y:-1,t:''}],
   series:[{ys:sc,cls:'a1',area:true,nodot:true},{ys:sc,cls:'s2'}],tip:function(i){return fd(ds[i])+'<br>'+(Z?'技术评分 ':'Score ')+'<b>'+(isFinite(sc[i])?(sc[i]>0?'+':'')+sc[i].toFixed(1):'—')+'</b>'}})}
 var el=$('tac_r');if(el)el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
@@ -101,7 +121,7 @@ def narrative(G, zh, name, r):
     up = s["chg"] >= 0
     dv = s["dv"]
     vol_word = ""
-    if dv is not None:
+    if dv is not None and not r.get("cfg"):
         if zh:
             vol_word = (f"成交 {s['v'] / 1e6:,.1f} 百万股，比前一日{'增加' if dv >= 0 else '减少'} {abs(dv):.0f}%"
                         + ("，放量上涨" if up and s["v"] > s["v20"] else "，放量下跌" if not up and s["v"] > s["v20"] else "，量能低于 20 日平均" if s["v"] < s["v20"] else "") + "。")
@@ -143,8 +163,47 @@ def narrative(G, zh, name, r):
     return [p1, p2, p3]
 
 
+ANAME = {"up": ("超跌反弹", "Oversold rebound"), "mup": ("美元与利率转为顺风", "Dollar and rates turn supportive"),
+         "mdn": ("美元与利率转为逆风", "Dollar and rates turn adverse"), "dtr": ("下跌趋势中走弱", "Weakening in a downtrend"),
+         "m200": ("跌破 200 日均线", "Broke below the 200-day average")}
+
+
+def arrow_name(a, zh):
+    w = a.get("why", {})
+    if "mac" in w:
+        return ("▲ " if a["up"] else "▼ ") + ANAME[w["k"]][0 if zh else 1]
+    return ("▲ 超跌反弹" if a["up"] else "▼ 风险警示") if zh else ("▲ oversold rebound" if a["up"] else "▼ risk warning")
+
+
+def macro_panel(G, zh, r, name):
+    T, M = G.T, r["macro"]
+    if not M or M.get("m") is None:
+        return ""
+    m = int(M["m"])
+    lab = T(zh, "顺风" if m >= 2 else "逆风" if m <= -2 else "偏顺风" if m == 1 else "偏逆风" if m == -1 else "中性", "Supportive" if m >= 2 else "Adverse" if m <= -2 else "Leaning supportive" if m == 1 else "Leaning adverse" if m == -1 else "Neutral")
+    cls = "tb1" if m >= 1 else "ts1" if m <= -1 else "tn0"
+    st = lambda v: (T(zh, "有利", "supportive"), "up") if v > 0 else (T(zh, "不利", "adverse"), "dn") if v < 0 else (T(zh, "中性", "neutral"), "")
+    u, rr, fd = st(M["usd"]), st(M["rr"]), st(M["fed"])
+    cards = [
+        (T(zh, "美元指数 DXY", "Dollar index (DXY)"), f'{M["dxy"]:.1f}',
+         T(zh, f"200 日均线 {M['dxy200']:.1f}，6 个月 {M['dxy126']:+.1f}%：美元{'走弱' if M['usd'] > 0 else '走强' if M['usd'] < 0 else '方向不明'}", f"200-day {M['dxy200']:.1f}, 6 months {M['dxy126']:+.1f}%: dollar {'weakening' if M['usd'] > 0 else 'strengthening' if M['usd'] < 0 else 'mixed'}"), u),
+        (T(zh, "10 年期实际利率", "10-year real yield"), f'{M["ry"]:.2f}%',
+         T(zh, f"3 个月 {M['ry63']:+.2f} 个百分点：{'下降' if M['rr'] > 0 else '上升' if M['rr'] < 0 else '变化不大'}", f"3 months {M['ry63']:+.2f} pt: {'falling' if M['rr'] > 0 else 'rising' if M['rr'] < 0 else 'little changed'}"), rr),
+        (T(zh, "2 年期美债收益率", "2-year Treasury yield"), f'{M["y2"]:.2f}%',
+         T(zh, f"6 个月 {M['y2126']:+.2f} 个百分点：{'市场在押降息' if M['fed'] > 0 else '降息预期退潮或押加息' if M['fed'] < 0 else '利率预期变化不大'}", f"6 months {M['y2126']:+.2f} pt: {'cuts being priced in' if M['fed'] > 0 else 'cuts priced out or hikes priced in' if M['fed'] < 0 else 'little change in rate expectations'}"), fd)]
+    h = G.h2(T(zh, "美元与利率环境", "The dollar and rates"),
+             T(zh, f"{name}以美元计价、本身不生息，美元走弱、实际利率下降、市场押降息时通常更有利。三项各记 +1、0 或 −1，合计就是下面的综合分；图上的箭头会参考它。",
+               f"{name} is priced in dollars and pays no yield, so a weaker dollar, falling real yields and expected rate cuts usually help. Each counts +1, 0 or −1; the total below feeds into the arrows."))
+    h += (f'<div class="sigp" style="grid-template-columns:minmax(0,.8fr) minmax(0,2fr)"><div class="sigc"><small>{T(zh, "综合分（−3 到 +3）", "Macro score (−3 to +3)")}</small>'
+          f'<div class="lab {cls}">{lab}</div><span class="sc">{m:+d} / 3</span>'
+          f'<div class="gauge"><i style="left:{(m + 3) / 6 * 100:.1f}%"></i></div><div><span>−3</span><span>0</span><span>+3</span></div></div>'
+          '<div class="mac3">' + "".join(f'<div><small>{a}</small><b>{b}</b><span class="{x[1]}">{x[0]}</span><p>{c}</p></div>' for a, b, c, x in cards) + "</div></div>")
+    return h
+
+
 def section(G, lang, t, d, r, name):
     zh = lang == "zh"
+    cf = r.get("cfg")
     T, esc, pv, pt = G.T, G.esc, G.pv, G.pt
     z, e, cls = ta.grade(r["score"])
     la = r["last_arrow"]
@@ -153,8 +212,8 @@ def section(G, lang, t, d, r, name):
     since = T(zh, "近十年没有出现过信号箭头。", "No signal arrow in the past ten years.")
     if la:
         cl = "up" if la["since"] > 0 else "dn"
-        since = T(zh, f"最近一次信号：<b>{'▲ 超跌反弹' if la['up'] else '▼ 风险警示'}{'（强）' if la['st'] else ''}</b>，{la['d'].year} 年 {_d(la['d'], zh)}（${la['px']:,.2f}），此后 <b class=\"{cl}\">{la['since']:+.1f}%</b>。",
-                  f"Latest signal: <b>{'▲ oversold rebound' if la['up'] else '▼ risk warning'}{' (strong)' if la['st'] else ''}</b> on {_d(la['d'], zh)}, {la['d'].year} (${la['px']:,.2f}); <b class=\"{cl}\">{la['since']:+.1f}%</b> since.")
+        since = T(zh, f"最近一次信号：<b>{arrow_name(la, zh)}{'（强）' if la['st'] else ''}</b>，{la['d'].year} 年 {_d(la['d'], zh)}（${la['px']:,.2f}），此后 <b class=\"{cl}\">{la['since']:+.1f}%</b>。",
+                  f"Latest signal: <b>{arrow_name(la, zh)}{' (strong)' if la['st'] else ''}</b> on {_d(la['d'], zh)}, {la['d'].year} (${la['px']:,.2f}); <b class=\"{cl}\">{la['since']:+.1f}%</b> since.")
     h = G.h2(T(zh, "技术分析", "Technical analysis"), T(zh, f"根据截至 {_d(s['d'], zh)} 收盘的数据每天更新。评分方法和历史表现见本节末尾。", f"Updated daily from data to the {_d(s['d'], zh)} close. Method and track record at the end of this section."), "ta")
     h += (f'<div class="sigp"><div class="sigc"><small>{T(zh, "技术评分（−10 到 +10）", "Technical score (−10 to +10)")}</small>'
           f'<div class="lab t{cls}">{T(zh, z, e)}</div><span class="sc">{fs(r["score"])} / 10</span>'
@@ -164,13 +223,19 @@ def section(G, lang, t, d, r, name):
           f'<div><small>RSI(14)</small><b>{r["vals"]["rsi"]:.0f}</b></div><div><small>{T(zh, "距 52 周高点", "From 52-week high")}</small><b>{pv((s["c"] / r["hi52"] - 1) * 100)}</b></div>'
           f'<div><small>{T(zh, "50 日均线", "50-day avg")}</small><b>${r["vals"]["ma50"]:,.2f}</b></div><div><small>{T(zh, "200 日均线", "200-day avg")}</small><b>${r["vals"]["ma200"]:,.2f}</b></div></div></div>')
     h += '<div class="pz">' + "".join(f"<p>{x}</p>" for x in narrative(G, zh, name, r)) + "</div>"
+    if cf:
+        h += macro_panel(G, zh, r, name)
     rng = [("1", T(zh, "1 年", "1Y")), ("3", T(zh, "3 年", "3Y")), ("10", T(zh, "10 年", "10Y"))]
+    cap = T(zh, "▲ 偏多、▼ 偏空，都会参考美元和利率：大箭头表示美元、实际利率、降息预期三项全部同向（综合分达到 ±2 以上）。白框是最近一次。底部的圆圈是事件，只用来标注发生了什么，不代表预测。鼠标移上去可以看到详情。",
+            "▲ bullish and ▼ bearish arrows both weigh the dollar and rates: a large arrow means the dollar, real yields and rate expectations all line up (macro score ±2 or beyond). The outlined one is the latest. Circles along the bottom are events for context, not predictions. Hover for details.") if cf else None
+    evk = T(zh, "<i class=eH>高</i>52 周新高 <i class=eL>低</i>52 周新低 <i class=eH>金</i>金叉 <i class=eL>死</i>死叉",
+            "<i class=eH>H</i>52-week high <i class=eL>L</i>52-week low <i class=eH>G</i>Golden cross <i class=eL>D</i>Death cross") if cf else None
     h += G.chart(T(zh, "走势与信号箭头", "Price with signal arrows"), "tac",
-                 T(zh, "箭头只标历史上验证过、比平时更准的两种信号：▲ 超跌反弹，▼ 短期大跌风险升高；大箭头是强信号，白框是最近一次。底部的圆圈是事件，只用来标注发生了什么，不代表预测。鼠标移上去可以看到详情。",
+                 cap or T(zh, "箭头只标历史上验证过、比平时更准的两种信号：▲ 超跌反弹，▼ 短期大跌风险升高；大箭头是强信号，白框是最近一次。底部的圆圈是事件，只用来标注发生了什么，不代表预测。鼠标移上去可以看到详情。",
                    "Arrows mark only two signals that tested better than usual: ▲ oversold rebound and ▼ heightened risk of a sharp drop; large arrows are strong signals and the outlined one is the latest. Circles along the bottom are events for context, not predictions. Hover for details."),
                  G.seg("tac_r", rng, "3"), G.lg([("cpx", T(zh, "收盘价", "Close")), ("c2", T(zh, "50 日均线", "50-day")), ("c3", T(zh, "200 日均线", "200-day"))])
-                 + '<div class="evk">' + T(zh, "<i class=eE>财</i>财报 <i class=eH>高</i>52 周新高 <i class=eL>低</i>52 周新低 <i class=eH>金</i>金叉 <i class=eL>死</i>死叉",
-                                         "<i class=eE>E</i>Earnings <i class=eH>H</i>52-week high <i class=eL>L</i>52-week low <i class=eH>G</i>Golden cross <i class=eL>D</i>Death cross") + "</div>")
+                 + '<div class="evk">' + (evk or T(zh, "<i class=eE>财</i>财报 <i class=eH>高</i>52 周新高 <i class=eL>低</i>52 周新低 <i class=eH>金</i>金叉 <i class=eL>死</i>死叉",
+                                         "<i class=eE>E</i>Earnings <i class=eH>H</i>52-week high <i class=eL>L</i>52-week low <i class=eH>G</i>Golden cross <i class=eL>D</i>Death cross")) + "</div>")
     rc = r["rec"]
 
     def rline():
@@ -196,8 +261,32 @@ def section(G, lang, t, d, r, name):
         a += "<br>" + T(zh, "注意：▼ 不等于一定会跌。▼ 之后股价平均仍是上涨的，它提示的是短期大跌的可能明显变大，适合用来控制仓位，而不是做空。",
                         "Note that a ▼ is not a call that the price will fall: on average stocks still rose afterwards. It flags a clearly higher chance of a sharp drop, which is a reason to size down, not to go short.")
         return a
-    h += f'<div class="recl">{rline()}</div>'
+    def rline_asset():
+        P, X = cf["pool"], cf["cross"]
+        dd = cf["dm"] == "dd"
+        dtxt = T(zh, f"之后 40 个交易日内跌破信号价 {abs(cf['ddx']):.0f}% 以上" if dd else "之后 60 天价格低于信号价", f"fell {abs(cf['ddx']):.0f}%+ below the signal price within 40 sessions" if dd else "was lower 60 days later")
+        a = T(zh, f"<b>这些箭头准不准？</b>只有一个品种，样本少，所以我们把历史分成两段分别检验，并用{X['zh']}做交叉验证。"
+                  f"▲ 之后 60 天上涨的概率：{P['up'][0][0]} <b>{P['up'][0][1]}%</b>（平时 {P['up'][0][2]}%），{P['up'][1][0]} <b>{P['up'][1][1]}%</b>（平时 {P['up'][1][2]}%）。"
+                  f"▼ {dtxt}的概率：{P['dn'][0][0]} <b>{P['dn'][0][1]}%</b>（平时 {P['dn'][0][2]}%），{P['dn'][1][0]} <b>{P['dn'][1][1]}%</b>（平时 {P['dn'][1][2]}%）。"
+                  f"同样的规则用在{X['zh']}上：▲ {X['up'][0][1]}%（平时 {X['up'][0][2]}%）和 {X['up'][1][1]}%（平时 {X['up'][1][2]}%），▼ {X['dn'][0][1]}%（平时 {X['dn'][0][2]}%）和 {X['dn'][1][1]}%（平时 {X['dn'][1][2]}%）。",
+               f"<b>How accurate are they?</b> With a single asset the sample is small, so history is split into two periods and the same rules are checked on {X['en']}. "
+               f"After a ▲ the price was higher 60 days later {P['up'][0][0]} <b>{P['up'][0][1]}%</b> of the time (normally {P['up'][0][2]}%) and {P['up'][1][0]} <b>{P['up'][1][1]}%</b> (normally {P['up'][1][2]}%). "
+               f"After a ▼ it {dtxt} {P['dn'][0][0]} <b>{P['dn'][0][1]}%</b> of the time (normally {P['dn'][0][2]}%) and {P['dn'][1][0]} <b>{P['dn'][1][1]}%</b> (normally {P['dn'][1][2]}%). "
+               f"On {X['en']}: ▲ {X['up'][0][1]}% (normally {X['up'][0][2]}%) and {X['up'][1][1]}% ({X['up'][1][2]}%); ▼ {X['dn'][0][1]}% ({X['dn'][0][2]}%) and {X['dn'][1][1]}% ({X['dn'][1][2]}%). ")
+        weak = [p for p in P["up"] + P["dn"] if p[1] <= p[2]]
+        if weak:
+            a += T(zh, "其中 " + "、".join(f"{p[0]} 的 {p[1]}% 对 {p[2]}%" for p in weak) + " 并不比平时好，说明这些规则在不同年代并不总是有效。",
+                   "Note " + ", ".join(f"{p[0]} ({p[1]}% vs {p[2]}%)" for p in weak) + " did no better than usual: the rules have not worked in every era. ")
+        if rc["since"]:
+            a += "<br>" + T(zh, f"{rc['since']} 年以来合计：▲ {rc['n_up']} 次，之后 60 天上涨的占 <b>{rc['up_hit']:.0f}%</b>（平时 {rc['base_hit']:.0f}%）；▼ {rc['n_dn']} 次，{dtxt}的占 <b>{rc['dn_hit']:.0f}%</b>（平时 {rc['base_dd']:.0f}%）。",
+                            f"All signals since {rc['since']}: {rc['n_up']} ▲, higher 60 days later <b>{rc['up_hit']:.0f}%</b> of the time (normally {rc['base_hit']:.0f}%); {rc['n_dn']} ▼, which {dtxt} <b>{rc['dn_hit']:.0f}%</b> of the time (normally {rc['base_dd']:.0f}%).") if rc["n_up"] and rc["n_dn"] else ""
+        a += "<br>" + T(zh, "注意：▼ 提示的是风险变大，不代表一定会跌；箭头只看价格、美元和利率，不考虑央行购金、ETF 资金流、监管和地缘事件。",
+                        "A ▼ flags higher risk, not a certain fall. The arrows look only at price, the dollar and rates, not central-bank buying, ETF flows, regulation or geopolitics.")
+        return a
+    h += f'<div class="recl">{rline_asset() if cf else rline()}</div>'
     h += G.chart(T(zh, "技术评分的变化", "The score over time"), "tas", T(zh, "虚线是 ±1：高于 +1 为偏多，低于 −1 为偏空。", "Dashed lines at ±1: above +1 reads bullish, below −1 bearish."))
+    if cf:
+        h += G.chart(T(zh, "美元与利率综合分的变化", "The macro score over time"), "tam", T(zh, "+2 以上为顺风，−2 以下为逆风；综合分越过 ±2 的那天会在走势图上画箭头。", "+2 and above is supportive, −2 and below adverse; the day it crosses ±2 gets an arrow on the price chart."))
 
     # components
     rows = ""
@@ -278,14 +367,28 @@ def section(G, lang, t, d, r, name):
               + "</th><th>" + T(zh, "类型", "Type") + "</th><th>" + T(zh, "股数", "Shares") + "</th><th>" + T(zh, "金额", "Value") + f"</th></tr></thead><tbody>{rows}</tbody></table></div></details>")
 
     # method + FAQ
-    h += ('<section class="notes"><h2>' + T(zh, "评分与信号方法", "How the score and arrows work") + "</h2>"
-          + "<div><b>" + T(zh, "8 项指标加权", "Eight weighted indicators") + "</b>" + T(zh, "价格与 20 日、50 日均线，50 日与 200 日均线，MACD，60 日趋势斜率各占 ±1.5 分；RSI 和最近确认的拐点各占 ±1 分；量价配合占 ±0.5 分，合计 ±10 分。", "Price vs the 20- and 50-day averages, the 50- vs 200-day, MACD and the 60-day slope count ±1.5 each; RSI and the latest confirmed pivot ±1; price-volume ±0.5; ±10 in all.") + "</div>"
-          + "<div><b>" + T(zh, "▲ 超跌反弹", "▲ Oversold rebound") + "</b>" + T(zh, "RSI(14) 在最近 3 个交易日内跌到 30 以下，随后第一次收涨、RSI 回升；跌到 25 以下的算强信号。同一方向两个箭头至少隔 15 个交易日。", "RSI(14) below 30 within the last three sessions, then the first up close with RSI turning up; below 25 counts as strong. Same-direction arrows are at least 15 sessions apart.") + "</div>"
-          + "<div><b>" + T(zh, "▼ 风险警示", "▼ Risk warning") + "</b>" + T(zh, "强信号：个股处在下降趋势（低于向下的 200 日线，50 日线在 200 日线下），并且标普 500 也处在下降趋势、个股 RSI 跌破 50，或 VIX 高于 25 且在上升、股价在 50 日线下。一般信号：近 20 日波动率升到过去一年的 1.5 倍以上，股价在 50 日线下且当天收跌。若 10 个交易日内刚出现过反向箭头，则不标。", "Strong: the stock is in a downtrend (below a falling 200-day, 50-day under the 200-day) and either the S&P 500 is in a downtrend and RSI drops through 50, or VIX is above 25 and rising with the price under its 50-day. Normal: 20-day volatility above 1.5x its one-year level, price under the 50-day, down close. Skipped if the opposite arrow fired in the last 10 sessions.") + "</div>"
-          + "<div><b>" + T(zh, "为什么不标得更多", "Why not more") + "</b>" + T(zh, "我们测试过技术评分越过 ±1、±3、±5，均线交叉、跌破 200 日线、超买回落，以及用统计模型给每天打分：信号一多（每年 6 个左右），准确率就和随便哪天买入几乎一样。所以箭头控制在每年 3 个左右，其余的用事件圆圈标注。", "We tested score crossings at ±1, ±3 and ±5, moving-average crosses, 200-day breaks, overbought reversals and a statistical model scoring every day: at around six signals a year the accuracy falls to that of a random day. So arrows are kept to about three a year, and the rest is shown as event circles.") + "</div>"
-          + "<div><b>" + T(zh, "不看未来", "No look-ahead") + "</b>" + T(zh, "每一天的评分只用当天收盘前已知的数据；拐点要等之后 5 个交易日确认后才计入。所以图上每个箭头都是当天就能看到的，历史表现是真实记录。", "Each day's score uses only data known by that close, and a pivot counts only after five more sessions confirm it, so every arrow was visible on its day and the record is genuine.") + "</div>"
-          + "<div><b>" + T(zh, "它不是买卖建议", "Not a recommendation") + "</b>" + T(zh, "技术评分只描述价格和成交量的状态，不考虑估值、财报和新闻。从历史表现看，大多数时候它并不比随便买入强多少。", "The score describes price and volume only, not valuation, earnings or news, and its record mostly shows little edge over a random entry.") + "</div>"
-          + "<div><b>" + T(zh, "持续调整", "Work in progress") + "</b>" + T(zh, "2026 年 12 月 9 日起改用现在的箭头规则（原来按评分越过 ±1 标注，每年 15 个以上，且不比随便买入更准），并加入事件标记。以后的调整也会在这里说明。", "Since 9 Dec 2026 the arrows use the rules above (they used to mark every ±1 score crossing, 15+ a year and no better than chance), and event markers were added. Future changes will be noted here.") + "</div></section>")
+    if cf:
+        gold = cf["rules"] == "gold"
+        h += ('<section class="notes"><h2>' + T(zh, "评分与信号方法", "How the score and arrows work") + "</h2>"
+              + "<div><b>" + T(zh, "技术评分", "Technical score") + "</b>" + T(zh, "和个股页相同的 8 项指标加权，−10 到 +10，只描述当前的价格状态。", "The same eight weighted indicators as the stock pages, −10 to +10, describing the current state only.") + "</div>"
+              + "<div><b>" + T(zh, "美元与利率综合分", "Macro score") + "</b>" + T(zh, "美元指数低于 200 日均线且比半年前低记 +1，反之 −1；10 年期实际利率 3 个月下降超过 0.15 个百分点记 +1，上升超过 0.15 记 −1；2 年期美债收益率半年下降超过 0.25 个百分点（市场押降息）记 +1，上升超过 0.25 记 −1。数据来自 Yahoo Finance 与 FRED，一律用前一交易日的数值，避免用到当天还没公布的数据。",
+                                                                    "Dollar index under its 200-day and lower than six months ago +1, the reverse −1; 10-year real yield down more than 0.15 pt over three months +1, up more than 0.15 −1; 2-year Treasury yield down more than 0.25 pt over six months (cuts priced in) +1, up more than 0.25 −1. Yahoo Finance and FRED data, always the previous session's value so nothing unpublished is used.") + "</div>"
+              + "<div><b>▲</b>" + T(zh, "综合分升到 +2 以上的那天；或 RSI(14) 跌破 30 后首次收涨" + ("，且当时综合分不低于 0（美元和利率不是逆风）。" if gold else "。"),
+                                   "The day the macro score reaches +2; or the first up close after RSI(14) fell below 30" + (", provided the macro score is not negative." if gold else ".")) + "</div>"
+              + "<div><b>▼</b>" + T(zh, "综合分降到 −2 以下的那天；或" + ("处在下降趋势（低于向下的 200 日线）时 RSI 跌破 50，且综合分为负。" if gold else "价格跌破 200 日均线。"),
+                                   "The day the macro score falls to −2; or " + ("RSI dropping through 50 in a downtrend (below a falling 200-day) while the macro score is negative." if gold else "the price falling through its 200-day average.")) + "</div>"
+              + "<div><b>" + T(zh, "间隔与大小", "Spacing and size") + "</b>" + T(zh, "同方向两个箭头至少隔 15 个交易日，10 天内出现过反向箭头的不标。大箭头表示当天三项宏观指标全部同向。", "Same-direction arrows are at least 15 sessions apart, and one is skipped if the opposite fired within 10. Large arrows mean all three macro readings agree that day.") + "</div>"
+              + "<div><b>" + T(zh, "不是买卖建议", "Not a recommendation") + "</b>" + T(zh, "这些规则只有一个品种的历史可以检验，样本比个股页少得多。2022 年以后金价和实际利率的关系明显变弱（见下方「金价和实际利率」），宏观规则也可能失效。" if gold else "比特币只有十来年的历史，样本很少；它和美元、利率的关系也在变化，规则可能失效。",
+                                                                         "Only one asset's history is available to test, far fewer cases than for stocks. Since 2022 gold's link with real yields has weakened (see below), so the macro rules may stop working." if gold else "Bitcoin has only about a decade of history and its link with the dollar and rates keeps shifting, so the rules may stop working.") + "</div></section>")
+    else:
+        h += ('<section class="notes"><h2>' + T(zh, "评分与信号方法", "How the score and arrows work") + "</h2>"
+              + "<div><b>" + T(zh, "8 项指标加权", "Eight weighted indicators") + "</b>" + T(zh, "价格与 20 日、50 日均线，50 日与 200 日均线，MACD，60 日趋势斜率各占 ±1.5 分；RSI 和最近确认的拐点各占 ±1 分；量价配合占 ±0.5 分，合计 ±10 分。", "Price vs the 20- and 50-day averages, the 50- vs 200-day, MACD and the 60-day slope count ±1.5 each; RSI and the latest confirmed pivot ±1; price-volume ±0.5; ±10 in all.") + "</div>"
+              + "<div><b>" + T(zh, "▲ 超跌反弹", "▲ Oversold rebound") + "</b>" + T(zh, "RSI(14) 在最近 3 个交易日内跌到 30 以下，随后第一次收涨、RSI 回升；跌到 25 以下的算强信号。同一方向两个箭头至少隔 15 个交易日。", "RSI(14) below 30 within the last three sessions, then the first up close with RSI turning up; below 25 counts as strong. Same-direction arrows are at least 15 sessions apart.") + "</div>"
+              + "<div><b>" + T(zh, "▼ 风险警示", "▼ Risk warning") + "</b>" + T(zh, "强信号：个股处在下降趋势（低于向下的 200 日线，50 日线在 200 日线下），并且标普 500 也处在下降趋势、个股 RSI 跌破 50，或 VIX 高于 25 且在上升、股价在 50 日线下。一般信号：近 20 日波动率升到过去一年的 1.5 倍以上，股价在 50 日线下且当天收跌。若 10 个交易日内刚出现过反向箭头，则不标。", "Strong: the stock is in a downtrend (below a falling 200-day, 50-day under the 200-day) and either the S&P 500 is in a downtrend and RSI drops through 50, or VIX is above 25 and rising with the price under its 50-day. Normal: 20-day volatility above 1.5x its one-year level, price under the 50-day, down close. Skipped if the opposite arrow fired in the last 10 sessions.") + "</div>"
+              + "<div><b>" + T(zh, "为什么不标得更多", "Why not more") + "</b>" + T(zh, "我们测试过技术评分越过 ±1、±3、±5，均线交叉、跌破 200 日线、超买回落，以及用统计模型给每天打分：信号一多（每年 6 个左右），准确率就和随便哪天买入几乎一样。所以箭头控制在每年 3 个左右，其余的用事件圆圈标注。", "We tested score crossings at ±1, ±3 and ±5, moving-average crosses, 200-day breaks, overbought reversals and a statistical model scoring every day: at around six signals a year the accuracy falls to that of a random day. So arrows are kept to about three a year, and the rest is shown as event circles.") + "</div>"
+              + "<div><b>" + T(zh, "不看未来", "No look-ahead") + "</b>" + T(zh, "每一天的评分只用当天收盘前已知的数据；拐点要等之后 5 个交易日确认后才计入。所以图上每个箭头都是当天就能看到的，历史表现是真实记录。", "Each day's score uses only data known by that close, and a pivot counts only after five more sessions confirm it, so every arrow was visible on its day and the record is genuine.") + "</div>"
+              + "<div><b>" + T(zh, "它不是买卖建议", "Not a recommendation") + "</b>" + T(zh, "技术评分只描述价格和成交量的状态，不考虑估值、财报和新闻。从历史表现看，大多数时候它并不比随便买入强多少。", "The score describes price and volume only, not valuation, earnings or news, and its record mostly shows little edge over a random entry.") + "</div>"
+              + "<div><b>" + T(zh, "持续调整", "Work in progress") + "</b>" + T(zh, "2026 年 12 月 9 日起改用现在的箭头规则（原来按评分越过 ±1 标注，每年 15 个以上，且不比随便买入更准），并加入事件标记。以后的调整也会在这里说明。", "Since 9 Dec 2026 the arrows use the rules above (they used to mark every ±1 score crossing, 15+ a year and no better than chance), and event markers were added. Future changes will be noted here.") + "</div></section>")
     faq = [(T(zh, f"{name}现在技术面偏多还是偏空？", f"Is {name} technically bullish or bearish now?"),
             T(zh, f"截至 {_d(s['d'], zh)} 收盘，技术评分为 {r['score']:+.1f}（−10 到 +10），属于「{z}」。", f"As of the {_d(s['d'], zh)} close the score is {r['score']:+.1f} on a −10 to +10 scale: {e.lower()}.") + " " + since.replace("<b>", "").replace("</b>", "").replace('<b class="up">', "").replace('<b class="dn">', "")),
            (T(zh, f"{name}的支撑位和阻力位在哪里？", f"Where are {name}'s support and resistance?"),
@@ -300,4 +403,6 @@ def section(G, lang, t, d, r, name):
     h += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
     why = {k: T(zh, zn, en) for k, w, zn, en in ta.COMP}
     data = dict(r["chart"], why=why)
+    if cf:
+        data.update(dm=cf["dm"], ddx=cf["ddx"], mc=(r.get("macro") or {}).get("series"), ast=1)
     return h, data
