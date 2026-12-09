@@ -140,9 +140,66 @@ def _fin(tk):
         return None
 
 
+SEC_UA = {"User-Agent": "zxcapital-picks/1.0 (admin@example.com)"}
+_CIK = {}
+
+
+def _sec_earnings(t):
+    """Earnings-release dates from SEC EDGAR: 8-K filings carrying item 2.02 (Results of Operations)."""
+    import json
+    import urllib.request
+    try:
+        if not _CIK:
+            req = urllib.request.Request("https://www.sec.gov/files/company_tickers.json", headers=SEC_UA)
+            for v in json.load(urllib.request.urlopen(req, timeout=30)).values():
+                _CIK[v["ticker"].upper()] = int(v["cik_str"])
+        cik = _CIK.get(t.replace(".", "-").upper()) or _CIK.get(t.replace(".", "").upper())
+        if not cik:
+            return []
+        req = urllib.request.Request(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", headers=SEC_UA)
+        r = json.load(urllib.request.urlopen(req, timeout=30))["filings"]["recent"]
+        return sorted({r["filingDate"][i] for i in range(len(r["form"])) if r["form"][i] == "8-K" and "2.02" in (r["items"][i] or "")})
+    except Exception as e:
+        print("  sec", t, e)
+        return []
+
+
 def _street(tk):
     """Analyst actions (latest per firm), price targets, and insider trades."""
-    out = dict(ratings=[], target={}, insider=[])
+    out = dict(ratings=[], target={}, insider=[], earn=[])
+    try:
+        ed = tk.get_earnings_dates(limit=48)
+        if ed is not None and len(ed):
+            for dt, r in ed.iterrows():
+                act = r.get("Reported EPS")
+                if act != act or act is None:
+                    continue   # upcoming report
+                num = lambda x: None if x is None or x != x else round(float(x), 2)
+                out["earn"].append(dict(date=pd.Timestamp(dt).tz_localize(None).strftime("%Y-%m-%d"), est=num(r.get("EPS Estimate")),
+                                        act=num(act), sur=num(r.get("Surprise(%)"))))
+    except Exception as e:
+        print("  earnings", tk.ticker, e)
+    try:   # the last four quarters, which get_earnings_dates sometimes lacks
+        eh = tk.earnings_history
+        if eh is not None and len(eh):
+            for q, r in eh.iterrows():
+                out.setdefault("eh", []).append(dict(q=pd.Timestamp(q).strftime("%Y-%m-%d"), act=round(float(r["epsActual"]), 2),
+                                                     est=round(float(r["epsEstimate"]), 2), sur=round(float(r["surprisePercent"]) * 100, 2)))
+    except Exception as e:
+        print("  earnings_history", tk.ticker, e)
+    sec = _sec_earnings(tk.ticker.replace("-", "."))
+    if sec:   # SEC dates are authoritative; attach EPS from Yahoo where a report falls within 5 days
+        yd = {x["date"]: x for x in out["earn"]}
+        merged = []
+        for dt in sec:
+            m = next((v for k, v in yd.items() if abs((pd.Timestamp(k) - pd.Timestamp(dt)).days) <= 5), None)
+            if m is None:
+                m = next((dict(act=x["act"], est=x["est"], sur=x["sur"]) for x in out.get("eh", [])
+                          if 0 < (pd.Timestamp(dt) - pd.Timestamp(x["q"])).days <= 75), {})
+            merged.append(dict(date=dt, act=m.get("act"), est=m.get("est"), sur=m.get("sur")))
+        # SEC's "recent" list can be short for heavy filers (JPM); fill older reports from Yahoo
+        merged += [x for x in out["earn"] if all(abs((pd.Timestamp(x["date"]) - pd.Timestamp(y)).days) > 5 for y in sec)]
+        out["earn"] = sorted(merged, key=lambda x: x["date"])
     try:
         ud = tk.upgrades_downgrades
         if ud is not None and len(ud):

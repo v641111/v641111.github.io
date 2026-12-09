@@ -12,18 +12,23 @@ import pandas as pd
 PIV = 5          # a pivot high/low needs PIV bars either side
 ON = 1.0         # score >= ON reads bullish, <= -ON bearish
 
-# Arrows (v2, 2026-12-09). Chosen on 68 large caps 2005-2017 and checked on 2018-2026:
-#   ▲ oversold rebound: RSI(14) below 25 within the last 3 sessions, then an up close with RSI turning up.
-#   ▼ risk warning: the stock is in a downtrend (below a falling 200-day, 50-day under 200-day) and either
-#     the S&P 500 is in a downtrend too and RSI(14) drops through 50, or VIX > 25 and rising with the
+# Arrows (v3, 2026-12-09). Chosen on 68 large caps 2005-2017 and checked on 2018-2026; about three a year
+# per stock. Denser variants (~6/yr) were tested and the ▲ edge vanished, so they are not used.
+#   ▲ oversold rebound: RSI(14) below 30 within the last 3 sessions, then an up close with RSI turning up
+#     (strong when RSI went below 25).
+#   ▼ risk warning, strong: the stock is in a downtrend (below a falling 200-day, 50-day under 200-day) and
+#     either the S&P 500 is in a downtrend and RSI(14) drops through 50, or VIX > 25 and rising with the
 #     stock under its 50-day.
+#   ▼ risk warning, normal: 20-day volatility above 1.5x its one-year level, price under the 50-day, down close.
 # The ▼ does NOT predict a lower price (stocks still rose on average afterwards); it predicts a higher
 # chance of a sharp drop, so it is scored on "fell 8%+ below the signal price within 40 sessions".
-GAP = 30         # sessions between two arrows of the same direction
+# Event markers (earnings, 52-week highs/lows, 50/200-day crosses) are context only, not signals.
+GAP = 15         # sessions between two arrows of the same direction
 CLASH = 10       # drop an arrow if the opposite one fired within this many sessions
 UPH, DNH, DDX = 60, 40, -8.0
-POOL = dict(up=[("2005–2017", 503, 68, 64), ("2018–2026", 424, 68, 61)],     # n, rose after 60 sessions %, any-day %
-            dn=[("2005–2017", 832, 41, 25), ("2018–2026", 568, 46, 32)])     # n, fell 8%+ within 40 sessions %, any-day %
+POOL = dict(up=[("2005–2017", 1085, 67, 64), ("2018–2026", 907, 63, 59)],    # n, rose after 60 sessions %, any-day %
+            dn=[("2005–2017", 1673, 40, 25), ("2018–2026", 1352, 40, 32)])   # n, fell 8%+ within 40 sessions %, any-day %
+EV_GAP = 60      # a 52-week high/low is marked only if there was none in the previous EV_GAP sessions
 
 # (key, weight, zh, en)
 COMP = [("ma20", 1.5, "价格与 20 日均线", "Price vs 20-day average"),
@@ -81,7 +86,7 @@ def _pivots(h, l):
     return tops, bots
 
 
-def analyse(df, adj, mkt=None):
+def analyse(df, adj, mkt=None, earn=None):
     """df: Open/High/Low/Close/Volume (split-adjusted). adj: dividend-adjusted close for forward returns."""
     c, h, l, v = df["Close"], df["High"], df["Low"], df["Volume"]
     n = len(c)
@@ -125,7 +130,8 @@ def analyse(df, adj, mkt=None):
     # arrows (see the note at the top)
     a = adj.reindex(c.index).ffill()
     up_day = c > c.shift()
-    osd = (rsi.rolling(3).min() < 25) & up_day & (rsi > rsi.shift())
+    osd = (rsi.rolling(3).min() < 30) & up_day & (rsi > rsi.shift())
+    osd_s = (rsi.rolling(3).min() < 25) & up_day & (rsi > rsi.shift())
     dn_tr = (c < ma200) & (ma50 < ma200) & (ma200 < ma200.shift(20))
     spy = mkt["spy"].reindex(c.index).ffill() if mkt and mkt.get("spy") is not None else None
     vix = mkt["vix"].reindex(c.index).ffill() if mkt and mkt.get("vix") is not None else None
@@ -138,13 +144,16 @@ def analyse(df, adj, mkt=None):
     r_x50 = (rsi <= 50) & (rsi.shift() > 50)
     trig_m = dn_tr & mdn & r_x50
     trig_v = dn_tr & (vix > 25) & (vix > vix.shift(5)) & (c < ma50) if vix is not None else false
+    lr1 = c.pct_change()
+    vr = lr1.rolling(20).std() / lr1.rolling(252).std()
+    trig_s = (vr > 1.5) & (c < ma50) & ~up_day
     raw, lu, ld = [], -10 ** 9, -10 ** 9
     for i in range(n):
         if ma200.iloc[i] != ma200.iloc[i]:
             continue
         if osd.iloc[i] and i - lu >= GAP:
             raw.append((i, True)); lu = i
-        if (trig_m.iloc[i] or trig_v.iloc[i]) and i - ld >= GAP:
+        if (trig_m.iloc[i] or trig_v.iloc[i] or trig_s.iloc[i]) and i - ld >= GAP:
             raw.append((i, False)); ld = i
     arrows, last = [], {True: -10 ** 9, False: -10 ** 9}
     for i, up in raw:
@@ -153,11 +162,14 @@ def analyse(df, adj, mkt=None):
         last[up] = i
         if up:
             why = dict(k="up", rsi=float(rsi.iloc[i - 2:i + 1].min()), r=float(rsi.iloc[i]))
+            st = bool(osd_s.iloc[i])
             fwd = float(a.iloc[i + UPH] / a.iloc[i] - 1) * 100 if i + UPH < n else None
         else:
-            why = dict(k="mkt" if trig_m.iloc[i] else "vix", vix=float(vix.iloc[i]) if vix is not None else None, r=float(rsi.iloc[i]))
+            k = "mkt" if trig_m.iloc[i] else "vix" if trig_v.iloc[i] else "vs"
+            why = dict(k=k, vix=float(vix.iloc[i]) if vix is not None else None, r=float(rsi.iloc[i]), vr=float(vr.iloc[i]))
+            st = k != "vs"
             fwd = float(a.iloc[i + 1:i + DNH + 1].min() / a.iloc[i] - 1) * 100 if i + DNH < n else None
-        arrows.append(dict(i=i, d=c.index[i], up=up, px=float(c.iloc[i]), why=why, fwd=fwd,
+        arrows.append(dict(i=i, d=c.index[i], up=up, st=st, px=float(c.iloc[i]), why=why, fwd=fwd,
                            since=float(a.iloc[-1] / a.iloc[i] - 1) * 100, s=float(score.iloc[i])))
 
     # this stock's own record since 2005, against holding from any day
@@ -223,12 +235,38 @@ def analyse(df, adj, mkt=None):
 
     # chart payload: last 3 years daily
     k0 = max(0, n - 2520)  # ten years
+    ev = []
+    hi252, lo252 = c.rolling(252).max(), c.rolling(252).min()
+    lh = ll = lx = -10 ** 9
+    xs = np.sign(ma50 - ma200)
+    for i in range(253, n):
+        if c.iloc[i] >= hi252.iloc[i]:
+            if i - lh > EV_GAP and i >= k0:
+                ev.append(dict(i=i - k0, k="H", p=round(float(c.iloc[i]), 2)))
+            lh = i
+        if c.iloc[i] <= lo252.iloc[i]:
+            if i - ll > EV_GAP and i >= k0:
+                ev.append(dict(i=i - k0, k="L", p=round(float(c.iloc[i]), 2)))
+            ll = i
+        if xs.iloc[i] and xs.iloc[i - 1] and xs.iloc[i] != xs.iloc[i - 1]:
+            if i - lx > 20 and i >= k0:
+                ev.append(dict(i=i - k0, k="G" if xs.iloc[i] > 0 else "D"))
+            lx = i
+    for e in earn or []:
+        j = int(c.index.searchsorted(pd.Timestamp(e["date"])))
+        if k0 <= j < n:
+            r1 = None
+            if 0 < j and j + 1 < n:   # reports land around the open or after the close; take the two-day move
+                r1 = round(float(c.iloc[min(j + 1, n - 1)] / c.iloc[j - 1] - 1) * 100, 1)
+            ev.append(dict(i=j - k0, k="E", a=e.get("act"), e=e.get("est"), s=e.get("sur"), m=r1))
+    ev.sort(key=lambda x: x["i"])
     chart = dict(d=[x.strftime("%Y-%m-%d") for x in c.index[k0:]], c=[round(float(x), 2) for x in c.iloc[k0:]],
                  m50=[None if x != x else round(float(x), 2) for x in ma50.iloc[k0:]],
                  m200=[None if x != x else round(float(x), 2) for x in ma200.iloc[k0:]],
                  s=[None if x != x else round(float(x), 2) for x in score.iloc[k0:]],
-                 ar=[dict(i=x["i"] - k0, u=1 if x["up"] else 0, p=round(x["px"], 2), s=round(x["s"], 1), w=x["why"],
-                          f=None if x["fwd"] is None else round(x["fwd"], 1), n=round(x["since"], 1)) for x in arrows if x["i"] >= k0])
+                 ar=[dict(i=x["i"] - k0, u=1 if x["up"] else 0, st=1 if x["st"] else 0, p=round(x["px"], 2), s=round(x["s"], 1), w=x["why"],
+                          f=None if x["fwd"] is None else round(x["fwd"], 1), n=round(x["since"], 1)) for x in arrows if x["i"] >= k0],
+                 ev=ev)
     return dict(score=s_now, comp=comp_now, vals=vals, last_arrow=lastarrow, arrows=arrows, rec=rec, piv=piv, fib=fib, hi52=hi52, lo52=lo52,
                 sup=sup, res=res, atr=atr, vol=vol * 100, rng3=rng3, pivot=pv_desc, sess=sess, chart=chart,
                 score_prev=float(score.iloc[-2]))

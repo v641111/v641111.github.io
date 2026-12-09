@@ -745,7 +745,7 @@ def main():
     for t in pdx.ETF_T + pdx.STOCK_T + pdx.BENCH:
         ST[t] = stats(d["px"][t], d["pr"][t], d["div"].get(t))
     for t in pdx.STOCK_T:
-        TA[t] = ta.analyse(d["ohlc"][t], d["px"][t], d.get("mkt"))
+        TA[t] = ta.analyse(d["ohlc"][t], d["px"][t], d.get("mkt"), d["street"].get(t, {}).get("earn"))
     overlay_full_lists()
     g.OUT = ROOT
     out = []
