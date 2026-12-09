@@ -367,6 +367,8 @@ body{overflow-x:clip}
 .hq blockquote{margin:0;font:italic 400 19px/1.75 'Playfair Display',Georgia,'Times New Roman',serif;color:#cbd5e1;letter-spacing:.005em}
 .hq blockquote em{font-style:italic;font-weight:700;color:#f1f5f9;background:linear-gradient(120deg,#00dc82,#5ff0b4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hq figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;font:700 11.5px 'Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#64748b}
+.hq-zh blockquote{font:500 20px/1.9 'Noto Serif SC','Songti SC',SimSun,serif;letter-spacing:.04em;color:#cbd5e1}
+.hq-zh blockquote em{font-style:normal}
 .hq figcaption::before{content:"";width:28px;height:1px;background:#00dc82}
 .hcta .bp,.hcta .bo{padding:12px 24px}
 .snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
@@ -591,7 +593,7 @@ def gen_home(lang, today):
             "A-share lockup expiries and LOF arbitrage, Hong Kong IPO calendar, US valuation "
             "dashboard and options yields. Primary-source data, rebuilt daily, every page dated.")
     h = shell(lang, title, desc, path).replace(
-        "</head>", '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"></head>', 1)
+        "</head>", '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet"></head>', 1)
     h += '<div class="hx">'
 
     # --- hero
@@ -599,7 +601,10 @@ def gen_home(lang, today):
     h += f'<span class="eyebrow"><i></i>{"美股 · 黄金 · 比特币 · A股 · 港股" if zh else "US · GOLD · BITCOIN · CHINA · HONG KONG"}</span>'
     h += ('<h1>全品类资产<br><b>套利策略</b></h1>' if zh else
           '<h1>Cross-asset<br><b>arbitrage strategies</b></h1>')
-    h += ('<figure class="hq"><blockquote>In order to achieve this goal, you have to separate <em>process</em> from <em>results</em>. '
+    h += ('<figure class="hq hq-zh"><blockquote>要实现这个目标，就必须把<em>过程</em>和<em>结果</em>分开。'
+          '在我们这一行，侥幸命中常常赢得掌声。但我想说，坚持正确的过程却依然出错，要难得多。</blockquote>'
+          '<figcaption>萨姆·辛基 Sam Hinkie</figcaption></figure>' if zh else
+          '<figure class="hq"><blockquote>In order to achieve this goal, you have to separate <em>process</em> from <em>results</em>. '
           'In our business, lucky shots are often applauded. But I would argue that it is much harder to stick to the right process and be wrong.</blockquote>'
           '<figcaption>Sam Hinkie</figcaption></figure>')
     h += '</div>'
