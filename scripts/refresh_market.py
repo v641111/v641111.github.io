@@ -47,7 +47,10 @@ GECKO_IDS = {"MKR": "maker"}
 # The site uses the exchange spelling in its URLs; Yahoo wants a dash.
 YAHOO_ALIAS = {"BRK.B": "BRK-B", "BRK.A": "BRK-A", "BF.B": "BF-B",
                # SPDR renamed SPLG to SPYM in Oct 2025; the page keeps its old URL
-               "SPLG": "SPYM"}
+               "SPLG": "SPYM",
+               # Barrick moved from NYSE: GOLD to B in May 2025; GOLD is now
+               # Gold.com, which put a bullion dealer's figures on Barrick's page
+               "GOLD": "B"}
 
 
 # ---------------------------------------------------------------- formatting
@@ -130,6 +133,63 @@ def returns_from_history(hist):
     return out, ytd
 
 
+def history_stats(hist):
+    """Raw figures the detail pages turn into prose: drawdowns, volatility,
+    calendar-year returns, distance from the 52-week range and the 200-day
+    average. Numbers stay unformatted here; scripts/page_analysis.py words them.
+    """
+    try:
+        c = hist["Close"].dropna()
+    except Exception:  # noqa: BLE001
+        return None
+    if len(c) < 130:
+        return None
+    last = float(c.iloc[-1])
+    d = lambda ts: str(ts.date())
+    st = {"start": d(c.index[0]), "end": d(c.index[-1]), "n": len(c)}
+    ten = c[c.index >= c.index[-1] - __import__("pandas").DateOffset(years=10)]
+    peak = ten.cummax()
+    dd = ten / peak - 1
+    t = dd.idxmin()
+    p = ten[:t].idxmax()
+    after = ten[t:]
+    rec = after[after >= float(ten[p])]
+    st.update(mdd=round(float(dd.min()) * 100, 1), mdd_peak=d(p), mdd_trough=d(t),
+              mdd_rec=d(rec.index[0]) if len(rec) else None,
+              dd_now=round((last / float(ten.max()) - 1) * 100, 1))
+    y1 = c.iloc[-253:]
+    hi, lo = float(y1.max()), float(y1.min())
+    lr = (y1 / y1.shift(1)).dropna().apply(__import__("math").log)
+    st.update(hi52=hi, lo52=lo, off_hi52=round((last / hi - 1) * 100, 1),
+              over_lo52=round((last / lo - 1) * 100, 1),
+              vol1y=round(float(lr.std()) * (252 ** .5) * 100, 1))
+    if len(c) >= 200:
+        st["vs_ma200"] = round((last / float(c.iloc[-200:].mean()) - 1) * 100, 1)
+    ye = c.groupby(c.index.year).last()
+    yrs = {}
+    for y in ye.index[1:]:
+        if y == c.index[-1].year:
+            continue
+        yrs[str(y)] = round((float(ye[y]) / float(ye[y - 1]) - 1) * 100, 1) if (y - 1) in ye.index else None
+    st["years"] = {k: v for k, v in list(yrs.items())[-6:] if v is not None}
+    allyrs = {k: v for k, v in yrs.items() if v is not None}
+    if allyrs:
+        b, w = max(allyrs, key=allyrs.get), min(allyrs, key=allyrs.get)
+        st.update(best_y=[b, allyrs[b]], worst_y=[w, allyrs[w]],
+                  up_y=sum(v > 0 for v in allyrs.values()), n_y=len(allyrs))
+    me = ten.groupby([ten.index.year, ten.index.month]).last()
+    mr = (me / me.shift(1) - 1).dropna()
+    if len(mr) >= 12:
+        st.update(up_m=round(float((mr > 0).mean()) * 100), n_m=len(mr))
+    raw = {}
+    for label, days, yrs_ in (("1y", 252, 1), ("3y", 756, 3), ("5y", 1260, 5), ("10y", 2520, 10)):
+        if len(c) > days:
+            tot = last / float(c.iloc[-days - 1])
+            raw[label] = round(((tot ** (1 / yrs_)) - 1) * 100, 1) if tot > 0 else None
+    st["r"] = raw
+    return st
+
+
 def quarterly_revenue(tk):
     """Last four quarters of revenue, as the template's (label, text, bar) rows."""
     try:
@@ -199,7 +259,8 @@ def fetch_yahoo(ticker, kind):
             rets, ytd = returns_from_history(hist)
             price = ok(info.get("currentPrice")) or ok(info.get("regularMarketPrice"))
             row = {"t": ticker, "price": price, "ret": rets,
-                   "ytd": ytd if ytd is not None else ok(info.get("ytdReturn"))}
+                   "ytd": ytd if ytd is not None else ok(info.get("ytdReturn")),
+                   "stats": history_stats(hist)}
             if kind == "etf":
                 row.update({
                     "aum": ok(info.get("totalAssets")) or ok(info.get("netAssets")),
@@ -420,6 +481,9 @@ def rebuild(asof, stale):
     # whenever gen_picks fails.
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     from picks_content import ETF_ORDER, STOCK_ORDER
+    import page_analysis
+    page_analysis.reset()
+    g.EXTRA = page_analysis.render
     pages = 0
     for lang in ("en", "zh"):
         for x in g.ETFS:

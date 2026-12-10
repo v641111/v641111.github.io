@@ -343,13 +343,33 @@ def footer(lang='en'):
             f'<div class="zf-bot"><span>© 2026 ZX Capital</span><span>{note}</span></div></footer>')
 
 
+# Search Console showed these crawled and left out of the index: the DeFi
+# chain / protocol pages fill their tables in the browser, so Google sees an
+# empty shell, and the small-cap coin pages are a grid of figures that every
+# price site carries. They stay up for visitors and links, marked noindex and
+# kept out of the sitemap so they do not weigh on how the rest is judged.
+CRYPTO_INDEXED = {"BTC", "ETH", "BNB", "XRP", "SOL", "DOGE", "LINK", "ADA", "NEAR",
+                  "LTC", "AVAX", "SUI"}
+
+def noindex(path):
+    p = path[3:] if path.startswith('/zh/') else path
+    if p.startswith('/crypto/') and p.endswith('.html'):
+        return p[8:-5] not in CRYPTO_INDEXED
+    return bool(re.match(r'/defi/(chain|protocol)/[^/]+\.html$', p))
+
+ROBOTS_NOINDEX = '<meta name="robots" content="noindex,follow">'
+
+# Set by scripts/refresh_market.py to page_analysis.render: written analysis
+# appended to the ETF / stock / crypto detail pages.
+EXTRA = None
+
 def head(title, desc, path, lang='en'):
     alt_path = f'/zh{path}' if lang=='en' else path.replace('/zh','',1)
     en_path = path if lang=='en' else alt_path
     zh_path = f'/zh{path}' if lang=='en' else path
     return f'''<!DOCTYPE html><html lang="{lang}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}">
+<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}">{ROBOTS_NOINDEX if noindex(path) else ''}
 <link rel="canonical" href="{DOMAIN}{path}">
 <link rel="alternate" hreflang="en" href="{DOMAIN}{en_path}">
 <link rel="alternate" hreflang="zh" href="{DOMAIN}{zh_path}">
@@ -918,6 +938,7 @@ def gen_etf_detail(etf, lang='en'):
         w = (sp / max_sec) * 100
         h += f'<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>{e(SECTOR_ZH.get(sn, sn) if lang=="zh" else sn)}</span><span class="mono" style="font-size:11px;color:var(--tm)">{sp}%</span></div><div class="bar-t"><div class="bar-f" style="width:{w}%"></div></div></div>'
     h += '</div></div>'
+    if EXTRA: h += EXTRA('etf', etf, lang)
     
     h += '</section>'
     h += footer(lang)
@@ -963,6 +984,7 @@ def gen_stock_detail(stock, lang='en'):
     for qlbl, qval, qh in stock.get('qr',[]):
         h += f'<div style="flex:1;text-align:center"><div style="height:{qh}px;background:linear-gradient(to top,rgba(0,220,130,.3),var(--g));border-radius:6px 6px 0 0;margin-bottom:8px"></div><div class="mono" style="font-size:12px;color:var(--g)">{e(qval)}</div><div style="font-size:11px;color:var(--td);margin-top:2px">{e(qlbl)}</div></div>'
     h += '</div></div>'
+    if EXTRA: h += EXTRA('stock', stock, lang)
     
     h += '</section>'
     h += footer(lang)
@@ -992,7 +1014,9 @@ def gen_crypto_detail(crypto, lang='en'):
     for lbl, val in [("市值" if lang=='zh' else "Market Cap",crypto['mc']),("24h成交量" if lang=='zh' else "24h Volume",crypto['vol']),("24h涨跌" if lang=='zh' else "24h Change",crypto['ch24']),("7d涨跌" if lang=='zh' else "7d Change",crypto['ch7']),("流通量" if lang=='zh' else "Supply",crypto['supply']),("最大供应" if lang=='zh' else "Max Supply",crypto['max']),("占比" if lang=='zh' else "Dominance",crypto['dom']),("ATH",crypto['ath']),("ATH日期" if lang=='zh' else "ATH Date",crypto['athd'])]:
         cls = pn(val) if 'Change' in lbl or '涨跌' in lbl else ''
         h += metric(lbl, val, cls)
-    h += '</div></section>'
+    h += '</div>'
+    if EXTRA: h += EXTRA('crypto', crypto, lang)
+    h += '</section>'
     h += footer(lang)
     h += '</body></html>'
     page(f"{'zh/' if lang=='zh' else ''}crypto/{s}.html", h)
@@ -2639,6 +2663,7 @@ def gen_about(lang='en'):
 def gen_sitemap():
     urls = []
     def add(path, freq='daily', pri='0.8'):
+        if noindex(path): return
         urls.append(f'  <url><loc>{DOMAIN}{path}</loc><changefreq>{freq}</changefreq><priority>{pri}</priority></url>')
     
     for lang in ['en','zh']:

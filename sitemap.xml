@@ -161,33 +161,10 @@
   <url><loc>https://zxcapitalgroup.com/crypto/ADA.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/DOGE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/AVAX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/DOT.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/LINK.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/UNI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/LTC.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/ATOM.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/NEAR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/ALGO.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/ICP.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/HBAR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/ARB.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/OP.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/crypto/SUI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/APT.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/AAVE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/MKR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/PEPE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/SHIB.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/RENDER.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/FET.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/INJ.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/RUNE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/TAO.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/WLD.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/JUP.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/ONDO.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/STX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/crypto/IMX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/valuation/</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/gold/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/gold/etf.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -206,30 +183,7 @@
   <url><loc>https://zxcapitalgroup.com/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/defi/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/defi/chain/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/ethereum.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/arbitrum.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/solana.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/polygon.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/avalanche.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/bsc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/optimism.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/chain/base.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/defi/protocol/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/aave-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/uniswap-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/curve-dex.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/lido.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/compound-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/convex-finance.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/pancakeswap-amm-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/gmx.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/raydium.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/morpho.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/pendle.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/yearn-finance.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/balancer-v2.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/maker.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/defi/protocol/rocket-pool.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/defi/guide/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/defi/guide/liquidity-pools.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/defi/guide/impermanent-loss.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -413,33 +367,10 @@
   <url><loc>https://zxcapitalgroup.com/zh/crypto/ADA.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/DOGE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/AVAX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/DOT.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/LINK.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/UNI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/LTC.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/ATOM.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/NEAR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/ALGO.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/ICP.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/HBAR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/ARB.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/OP.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/crypto/SUI.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/APT.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/AAVE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/MKR.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/PEPE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/SHIB.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/RENDER.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/FET.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/INJ.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/RUNE.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/TAO.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/WLD.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/JUP.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/ONDO.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/STX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/crypto/IMX.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/valuation/</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/gold/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/gold/etf.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -458,30 +389,7 @@
   <url><loc>https://zxcapitalgroup.com/zh/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/defi/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/defi/chain/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/ethereum.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/arbitrum.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/solana.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/polygon.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/avalanche.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/bsc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/optimism.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/chain/base.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/aave-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/uniswap-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/curve-dex.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/lido.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/compound-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/convex-finance.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/pancakeswap-amm-v3.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/gmx.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/raydium.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/morpho.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/pendle.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/yearn-finance.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/balancer-v2.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/maker.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/defi/protocol/rocket-pool.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/defi/guide/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/defi/guide/liquidity-pools.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/defi/guide/impermanent-loss.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
