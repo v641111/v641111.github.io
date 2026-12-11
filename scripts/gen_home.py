@@ -790,28 +790,27 @@ def strategies_block(zh, p):
     if gd:
         ys = (f'回测 {gd["start"]}–{gd["end"][:4]}，按月定投的内部收益率' if zh else
               f'Backtest {gd["start"]}–{gd["end"][:4]}, money-weighted return of monthly buying')
-        body = ("每月定投黄金（GLD），但只在金价高于 200 日均线、且这条均线仍在上升时持有黄金；条件不满足时，"
-                "新投入的钱和已持有的黄金都转进短期国债，等趋势恢复再买回。逢低加仓的几种规则都回测过，"
-                "没有一种能在 2005–2015 和 2016–2026 两段里都跑赢普通定投，所以没有采用。" if zh else
-                "Buy gold (GLD) every month, but hold it only while gold is above its 200-day average and "
-                "that average is still rising. Otherwise new money and the gold already held move to "
-                "Treasury bills until the trend turns back up. Several buy-the-dip rules were tested; none "
-                "beat plain monthly buying in both 2005-2015 and 2016-2026, so none is used.")
+        body = (f"每月第一个交易日定投黄金（GLD）。当天如果黄金的 14 日 RSI 低于 {gd['th']}，就投 3 倍的钱，否则照常。"
+                f"RSI 低于 {gd['th']} 说明金价刚经历一段回调，大约每三个月碰上一次"
+                f"（{gd['n_months']} 个月里 {gd['n_boost']} 次）。" if zh else
+                f"Buy gold (GLD) on the first trading day of every month. If gold's 14-day RSI is below "
+                f"{gd['th']} that day, buy three times the usual amount; otherwise the usual amount. An RSI under "
+                f"{gd['th']} means gold has just pulled back, about one month in three "
+                f"({gd['n_boost']} of {gd['n_months']}).")
+        w = gd.get("win", {})
         keys = [("普通定投年化" if zh else "Plain monthly buying", f'{gd["irr_plain"]:.2f}%', False),
-                ("最大回撤：本策略 / 一直持有" if zh else "Worst drawdown: rule / buy and hold",
-                 f'{gd["mdd"]:.0f}% / {gd["mdd_plain"]:.0f}%', True),
-                ("持有黄金的时间" if zh else "Time in gold", f'{gd["in_mkt"]}%', False)]
-        if gd["hold"]:
-            status = (f'<i class="on">持有黄金</i>金价高于 200 日均线 {gd["vs_ma"]:.1f}%，自 {gd["since"]} 起。' if zh else
-                      f'<i class="on">In gold</i>{gd["vs_ma"]:.1f}% above the 200-day average, since {gd["since"]}.')
+                ((f"{len(w)} 个五年区间都跑赢，每年多" if zh else f"Ahead in all {len(w)} five-year spans, per year")
+                 if w and min(w.values()) > 0 else ("五年区间超出普通定投" if zh else "Five-year spans vs plain"),
+                 f"{min(w.values()):+.2f} ~ {max(w.values()):+.2f}" if w else "", True),
+                ("总投入多出" if zh else "Extra money put in", f'+{gd["extra"]}%', False)]
+        tm = gd["this_month"]
+        if gd["this_boost"]:
+            status = (f'<i class="on">3 倍</i>本月定投日（{tm}）RSI {gd["this_rsi"]}，低于 {gd["th"]}，投 3 倍。当前 RSI {gd["rsi"]}。' if zh else
+                      f'<i class="on">3×</i>This month\'s buying day ({tm}): RSI {gd["this_rsi"]}, under {gd["th"]}, so 3×. RSI now {gd["rsi"]}.')
         else:
-            status = (f'<i class="off">停在短债</i>金价比 200 日均线低 {abs(gd["vs_ma"]):.1f}%，自 {gd["since"]} 起等待趋势恢复。'
-                      if gd["vs_ma"] < 0 else
-                      f'<i class="off">停在短债</i>金价已回到 200 日均线上方，但均线仍在下降，自 {gd["since"]} 起等待。') if zh else \
-                     (f'<i class="off">In T-bills</i>Gold is {abs(gd["vs_ma"]):.1f}% below its 200-day average; waiting since {gd["since"]}.'
-                      if gd["vs_ma"] < 0 else
-                      f'<i class="off">In T-bills</i>Gold is back above its 200-day average but the average is still falling; waiting since {gd["since"]}.')
-        cards.append(card(2, "黄金" if zh else "Gold", "黄金趋势定投" if zh else "Gold, trend-filtered monthly buying",
+            status = (f'<i class="off">1 倍</i>本月定投日（{tm}）RSI {gd["this_rsi"]}，不低于 {gd["th"]}，照常定投。当前 RSI {gd["rsi"]}。' if zh else
+                      f'<i class="off">1×</i>This month\'s buying day ({tm}): RSI {gd["this_rsi"]}, not under {gd["th"]}; usual amount. RSI now {gd["rsi"]}.')
+        cards.append(card(2, "黄金" if zh else "Gold", "黄金 RSI 加码定投" if zh else "Gold, RSI-boosted monthly buying",
                           f'{gd["irr"]:.2f}%', ys, body, keys, status, (f"{p}/gold/", "金价看板" if zh else "Gold dashboard")))
 
     if sp:

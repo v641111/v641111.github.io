@@ -18,14 +18,17 @@
    so it is not on the card. A source that fails keeps its last figure and
    is flagged stale.
 
-2. Gold, monthly buying with a trend rule (GLD since 2005).
-   Each month's money buys gold only while gold is above its 200-day average
-   and that average is rising; otherwise the money, and any gold already held,
-   sits in Treasury bills until the trend turns back up. Buying dips was
-   tested first and did not help: no rule that waits for a pullback (below
-   the 200-day, RSI, 5-20% off the high) beat plain monthly buying in both
-   2005-2015 and 2016-2026. The trend rule gives up some return for a much
-   shallower drawdown; the card says so.
+2. Gold, monthly buying with an RSI top-up (GLD since 2005).
+   On the first trading day of each month, buy as usual; if gold's 14-day
+   RSI is below 45 that day, buy three times the usual amount. That is
+   about one month in three. It beat plain monthly buying in every 5-year
+   window tested (2005-10, 2011-15, 2016-20, 2021-26), by a small margin,
+   and the neighbouring thresholds (40-50) give much the same result.
+   The first version held gold only in an uptrend and parked the money in
+   T-bills otherwise. It cut the drawdown but returned less than plain
+   monthly buying, so it was dropped (2026-12-11). Buying extra on the
+   site's gold ▲ arrows, below the 200-day average, or 5-10% off the high
+   all lost in at least one period.
 
 3. S&P 500, monthly buying plus the site's up-arrows (SPY since 1994).
    Buy every month; on any day the technical chart prints a ▲ (big or
@@ -57,6 +60,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 RH_POOL = "32f586b4-5358-5aa2-88ee-c842139e7023"   # Steakhouse USDG, Morpho, Robinhood Chain
 SUSDE_POOL = "66985a81-9c51-46ca-9977-42b4fe7bc6df"  # Ethena sUSDe, Ethereum
 GOLD_START, SPX_START = "2005-01-01", "1994-01-01"
+GOLD_RSI = 45     # buy 3x on a monthly buying day when gold RSI(14) is below this
 EXTRA = 3        # months of money added on an arrow day
 
 
@@ -240,19 +244,25 @@ def dca(px, irx, start, boost=None, hold=None, k=EXTRA):
 
 def gold(irx):
     px = history("GLD")
-    ma = px.rolling(200).mean()
-    trend = (px > ma) & (ma > ma.shift(20))
-    hold = trend.shift(1, fill_value=False)        # act the session after the signal
-    plain, rule = dca(px, irx, GOLD_START), dca(px, irx, GOLD_START, hold=hold)
-    flips = trend.ne(trend.shift()).cumsum()
-    since = trend.index[flips == flips.iloc[-1]][0]
-    return {"irr": rule["irr"], "irr_plain": plain["irr"], "mdd": rule["mdd"],
-            "mdd_plain": plain["mdd"], "cagr": rule["cagr"], "cagr_plain": plain["cagr"],
-            "in_mkt": round(float(hold[GOLD_START:].mean()) * 100),
+    R = rsi(px)
+    low = R < GOLD_RSI
+    plain, rule = dca(px, irx, GOLD_START), dca(px, irx, GOLD_START, boost=low, k=EXTRA)
+    win = {}
+    for a, b in (("2005", "2010"), ("2011", "2015"), ("2016", "2020"), ("2021", "2026")):
+        q = px[f"{a}-01-01":f"{b}-12-31"]
+        win[f"{a}-{b[2:]}"] = round(dca(q, irx, f"{a}-01-01", boost=low, k=EXTRA)["irr"]
+                                    - dca(q, irx, f"{a}-01-01")["irr"], 2)
+    p = px[GOLD_START:]
+    first = p.groupby([p.index.year, p.index.month]).head(1).index
+    hits = [d for d in first if low.get(d, False)]
+    this = first[-1]
+    return {"irr": rule["irr"], "irr_plain": plain["irr"], "win": win,
+            "extra": round((rule["put"] / plain["put"] - 1) * 100),
+            "n_boost": len(hits), "n_months": len(first),
+            "this_month": this.date().isoformat(), "this_boost": bool(low.get(this, False)),
+            "this_rsi": round(float(R[this]), 1),
             "start": GOLD_START[:4], "end": px.index[-1].date().isoformat(),
-            "hold": bool(trend.iloc[-1]), "since": since.date().isoformat(),
-            "px": round(float(px.iloc[-1]), 2), "ma200": round(float(ma.iloc[-1]), 2),
-            "vs_ma": round(float(px.iloc[-1] / ma.iloc[-1] - 1) * 100, 1)}
+            "rsi": round(float(R.iloc[-1]), 1), "th": GOLD_RSI}
 
 
 def arrow_dca(px, start, days, extra):
