@@ -1,13 +1,22 @@
 # -*- coding: utf-8 -*-
 """Figures for the three strategy cards on the homepage -> data/strategies.json.
 
-1. Stablecoin yield: the higher of two live quotes.
+1. Stablecoin yield: the highest of five live quotes, refreshed daily.
    - Robinhood Earn lends USDG through the Steakhouse USDG vault on Morpho
      (Robinhood Chain); DefiLlama tracks that vault daily, split into the
      lending yield and the incentive on top.
-   - Coinbase pays a USDC reward to Coinbase One members; the rate is printed
-     on coinbase.com/usdc.
-   A source that fails keeps its last figure and is flagged stale.
+   - Coinbase has two tiers, both read from coinbase.com/earn: the plain USDC
+     reward for holding (higher for Coinbase One members), and USDC lending
+     through Morpho, whose advertised "up to" rate is the best vault plus a
+     Coinbase One boost.
+   - Kraken pays a reward on USDG held on the exchange; the Kraken+ and
+     standard rates are printed on its support page.
+   - Ethena's sUSDe (staked USDe) is the largest onchain dollar yield that
+     is not plain lending; DefiLlama tracks it. It is paid from futures
+     funding, not loans, and takes 7 days to unstake; the card says so.
+   PayPal also pays about 4% on PYUSD, but its page refuses scripted reads,
+   so it is not on the card. A source that fails keeps its last figure and
+   is flagged stale.
 
 2. Gold, monthly buying with a trend rule (GLD since 2005).
    Each month's money buys gold only while gold is above its 200-day average
@@ -46,19 +55,23 @@ OUT = os.path.join(ROOT, "data", "strategies.json")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 RH_POOL = "32f586b4-5358-5aa2-88ee-c842139e7023"   # Steakhouse USDG, Morpho, Robinhood Chain
+SUSDE_POOL = "66985a81-9c51-46ca-9977-42b4fe7bc6df"  # Ethena sUSDe, Ethereum
 GOLD_START, SPX_START = "2005-01-01", "1994-01-01"
 EXTRA = 3        # months of money added on an arrow day
 
 
 def get(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    # coinbase.com answers 403 to a bare User-Agent; these are what a browser sends
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
 
 
 # ------------------------------------------------------------------ stablecoins
-def robinhood():
-    d = json.loads(get(f"https://yields.llama.fi/chart/{RH_POOL}"))["data"]
+def llama(pool):
+    d = json.loads(get(f"https://yields.llama.fi/chart/{pool}"))["data"]
     last = d[-1]
     tail = [x["apy"] for x in d[-30:] if x.get("apy") is not None]
     return {"apy": round(last["apy"], 2), "base": round(last.get("apyBase") or 0, 2),
@@ -67,18 +80,80 @@ def robinhood():
             "tvl": last.get("tvlUsd"), "date": last["timestamp"][:10]}
 
 
+def robinhood():
+    return llama(RH_POOL)
+
+
+def ethena():
+    return llama(SUSDE_POOL)
+
+
+def _text(html_):
+    import html as H
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html_, flags=re.S)
+    return H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))
+
+
+_CB = {}
+
+
+def _cb_page():
+    if "s" not in _CB:
+        # /earn answers 403 to urllib (its TLS handshake, not its headers) but
+        # not to requests, which yfinance already pulls in
+        import requests
+        r = requests.get("https://www.coinbase.com/earn", headers={"User-Agent": UA}, timeout=30)
+        r.raise_for_status()
+        _CB["s"] = r.text
+    return _CB["s"]
+
+
+def _cbfield(s, name):
+    m = re.search(name + r'\\*"\s*:\s*\\*"([0-9.]+)%?\\*"', s)
+    return float(m.group(1)) if m else None
+
+
 def coinbase():
-    s = get("https://www.coinbase.com/usdc")
-    vals = re.findall(r"(\d{1,2}\.\d{1,2})%\s*(?:APY|rewards)", s)
-    if not vals:
-        raise ValueError("no APY on the page")
-    v = max(set(vals), key=vals.count)          # the figure the page repeats
-    return {"apy": float(v), "date": datetime.date.today().isoformat()}
+    """Tier 1: the reward for simply holding USDC."""
+    s = _cb_page()
+    one, base = _cbfield(s, "cbOneRate"), _cbfield(s, "baseRate")
+    if one is None:
+        m = re.search(r"Earn unlimited (\d{1,2}\.\d{1,2})% rewards", _text(s))
+        one = float(m.group(1)) if m else None
+    if one is None:
+        raise ValueError("no USDC reward rate on coinbase.com/earn")
+    return {"apy": one, "std": base, "date": datetime.date.today().isoformat()}
+
+
+def coinbase_lend():
+    """Tier 2: lending USDC through Morpho from the Coinbase app."""
+    s = _cb_page()
+    m = re.search(r"withoutCb1.{0,400}?apy\\*\":\\*\"([0-9.]+)", s, re.S)
+    up = re.search(r"cb1ApyUplift\\*\":\\*\"([0-9.]+)", s)
+    if m:
+        std = float(m.group(1)) * 100
+        uplift = float(up.group(1)) * 100 if up else 0.0
+        return {"apy": round(std + uplift, 2), "std": round(std, 2), "boost": round(uplift, 2),
+                "date": datetime.date.today().isoformat()}
+    m = re.search(r"Lend your USDC\. Earn up to (\d{1,2}\.\d{1,2})%", _text(s))
+    if not m:
+        raise ValueError("no lending rate on coinbase.com/earn")
+    return {"apy": float(m.group(1)), "std": None, "boost": None, "date": datetime.date.today().isoformat()}
+
+
+def kraken():
+    t = _text(get("https://support.kraken.com/articles/stablecoin-rewards"))
+    m = re.search(r"earn on USDG\?.{0,80}?Kraken\+ subscribers:\s*Earn up to (\d{1,2}(?:\.\d{1,2})?)%"
+                  r".{0,120}?Non-subscribers\s*:\s*Earn up to (\d{1,2}(?:\.\d{1,2})?)%", t, re.S)
+    if not m:
+        raise ValueError("no USDG rate on Kraken's page")
+    return {"apy": float(m.group(1)), "std": float(m.group(2)), "date": datetime.date.today().isoformat()}
 
 
 def stable(prev):
     out = {}
-    for key, fn in (("rh", robinhood), ("cb", coinbase)):
+    for key, fn in (("rh", robinhood), ("cbl", coinbase_lend), ("cb", coinbase),
+                    ("kr", kraken), ("ena", ethena)):
         try:
             out[key] = fn()
         except Exception as ex:  # noqa: BLE001
@@ -87,6 +162,7 @@ def stable(prev):
                 out[key] = dict(prev[key], stale=True)
     if out:
         out["best"] = max(out, key=lambda k: out[k]["apy"])
+        out["order"] = sorted((k for k in out if k != "best"), key=lambda k: -out[k]["apy"])
     return out
 
 

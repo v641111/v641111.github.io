@@ -519,6 +519,7 @@ body{overflow-x:clip}
 .qc-k{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:16px;padding-top:14px;border-top:1px dashed #1e2636;font-size:12px;color:#64748b}
 .qc-k em{font-style:normal;font-family:'Space Mono',monospace;color:#cbd5e1;text-align:right;white-space:nowrap}
 .qc-k em.hi{color:#5ff0b4}
+.qc-k small{display:block;font-size:11px;color:#4b5567;line-height:1.4}
 .qc-s{margin-top:16px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.6;background:#111824;color:#cbd5e1;border:1px solid #1b2333}
 .qc-s i{font-style:normal;display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
 .qc-s i.on{background:rgba(0,220,130,.14);color:#5ff0b4}.qc-s i.off{background:rgba(148,163,184,.12);color:#94a3b8}
@@ -737,32 +738,52 @@ def strategies_block(zh, p):
                 f'<div class="qc-s">{status}</div>{a}</article>')
 
     if st.get("best"):
-        rh, cb, best = st.get("rh"), st.get("cb"), st[st["best"]]
-        who = ("Robinhood USDG" if st["best"] == "rh" else "Coinbase USDC")
-        ys = (f'当前两家中更高的报价：{who}' if zh else f'The higher of two live quotes: {who}')
-        if st["best"] == "rh" and rh:
-            ys += (f'（借贷 {rh["base"]:.2f}% + 激励 {rh["reward"]:.2f}%）' if zh else
-                   f' ({rh["base"]:.2f}% lending + {rh["reward"]:.2f}% incentive)')
-        body = ("把闲置美元换成稳定币，放进收益更高的那一家。Robinhood Earn 通过自托管钱包把 USDG 借出"
-                "（Morpho 上的 Steakhouse 金库）；Coinbase 向 Coinbase One 会员持有的 USDC 发放奖励。"
-                "两家利率都是浮动的，本卡每天重新比较一次。" if zh else
-                "Park idle dollars in a stablecoin with whichever of two platforms pays more. Robinhood "
-                "Earn lends USDG from a self-custody wallet through the Steakhouse vault on Morpho; "
-                "Coinbase pays a reward on USDC held by Coinbase One members. Both rates float, and this "
-                "card compares them again every day.")
-        keys = []
-        if rh:
-            keys.append(("Robinhood USDG" + ("（近30天均值 " if zh else " (30-day avg ")
-                         + f'{rh["avg30"]:.2f}%' + ("）" if zh else ")"), f'{rh["apy"]:.2f}%', st["best"] == "rh"))
-        if cb:
-            keys.append(("Coinbase USDC" + ("（需 Coinbase One）" if zh else " (Coinbase One)"),
-                         f'{cb["apy"]:.2f}%', st["best"] == "cb"))
-        stale = any((st.get(x) or {}).get("stale") for x in ("rh", "cb"))
-        status = ((f'<i class="amb">待更新</i>有一家今天没取到，沿用上次的数字。' if zh else
-                   '<i class="amb">Stale</i>One source failed today; its last figure is shown.') if stale else
-                  ('<i class="off">风险</i>激励部分随时可能下调或取消；链上借贷有智能合约风险；稳定币不是存款，没有存款保险。'
-                   if zh else '<i class="off">Risk</i>The incentive can be cut or ended at any time; onchain '
-                   'lending carries smart-contract risk; a stablecoin is not a deposit and is not insured.'))
+        best = st[st["best"]]
+        NAME = {"rh": "Robinhood USDG", "cbl": "Coinbase USDC 借出" if zh else "Coinbase USDC lending",
+                "cb": "Coinbase USDC 持有" if zh else "Coinbase USDC holding",
+                "kr": "Kraken USDG", "ena": "Ethena sUSDe"}
+
+        def note(k, r):
+            if k == "rh":
+                return (f'Morpho 借贷，近30天均值 {r["avg30"]:.2f}%' if zh else f'Morpho lending, 30-day avg {r["avg30"]:.2f}%')
+            if k == "cbl":
+                if r.get("boost"):
+                    return (f'Morpho，含 One 加成 {r["boost"]:.2f}%，非会员 {r["std"]:.2f}%' if zh else
+                            f'Morpho, incl. {r["boost"]:.2f}% One boost; {r["std"]:.2f}% without')
+                return "Morpho，最高档" if zh else "Morpho, top vault"
+            if k == "cb":
+                return (f'Coinbase One；非会员 {r["std"]:.2f}%' if zh else f'Coinbase One; {r["std"]:.2f}% without') \
+                    if r.get("std") else ("Coinbase One" if zh else "Coinbase One")
+            if k == "kr":
+                return (f'Kraken+；非会员 {r["std"]:.2f}%' if zh else f'Kraken+; {r["std"]:.2f}% without') \
+                    if r.get("std") else "Kraken+"
+            if k == "ena":
+                return "赎回需等 7 天" if zh else "7-day unstaking"
+            return ""
+        order = st.get("order") or [k for k in ("rh", "cb") if st.get(k)]
+        ys = (f'{len(order)} 家中当前最高：{NAME[st["best"]]}' if zh else
+              f'Highest of {len(order)} live quotes: {NAME[st["best"]]}')
+        if st["best"] == "rh":
+            ys += (f'（借贷 {best["base"]:.2f}% + 激励 {best["reward"]:.2f}%）' if zh else
+                   f' ({best["base"]:.2f}% lending + {best["reward"]:.2f}% incentive)')
+        body = ("把闲置美元换成稳定币，放进当天收益最高的那一家。Robinhood 和 Coinbase 的借出档都是通过 Morpho "
+                "把稳定币借给超额抵押的借款人；Coinbase 和 Kraken 的持有档是交易所直接发的奖励；"
+                "Ethena 的 sUSDe 收益来自期货资金费率，不是放贷。利率全部浮动，本卡每天重新抓取比较。" if zh else
+                "Park idle dollars in a stablecoin wherever it pays most today. The Robinhood and Coinbase "
+                "lending tiers lend through Morpho to over-collateralised borrowers; the Coinbase and Kraken "
+                "holding tiers are rewards the exchange pays; Ethena's sUSDe earns futures funding, not loan "
+                "interest. Every rate floats; this card fetches and compares them again each day.")
+        keys = [(f'{NAME[k]}<small>（{note(k, st[k])}）</small>' if zh else
+                 f'{NAME[k]}<small> ({note(k, st[k])})</small>', f'{st[k]["apy"]:.2f}%', k == st["best"])
+                for k in order if st.get(k)]
+        stale = [NAME[k] for k in order if (st.get(k) or {}).get("stale")]
+        status = ((f'<i class="amb">待更新</i>{"、".join(stale)} 今天没取到，沿用上次的数字。' if zh else
+                   f'<i class="amb">Stale</i>{", ".join(stale)} failed today; the last figure is shown.') if stale else
+                  ('<i class="off">风险</i>激励和会员加成随时可能下调或取消；链上借贷有智能合约风险；sUSDe 在资金费率转负时收益会降到很低；'
+                   '稳定币不是存款，没有存款保险。'
+                   if zh else '<i class="off">Risk</i>Incentives and member boosts can be cut at any time; onchain '
+                   'lending carries smart-contract risk; sUSDe pays little when funding turns negative; a stablecoin '
+                   'is not a deposit and is not insured.'))
         cards.append(card(1, "稳定币" if zh else "Stablecoins", "稳定币质押" if zh else "Stablecoin yield",
                           f'{best["apy"]:.2f}%', ys, body, keys, status))
 
