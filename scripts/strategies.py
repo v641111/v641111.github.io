@@ -18,11 +18,14 @@
    2005-2015 and 2016-2026. The trend rule gives up some return for a much
    shallower drawdown; the card says so.
 
-3. S&P 500, monthly buying with a big-arrow boost (SPY since 1994).
-   Buy every month; on the months whose buying day carries the site's big
-   up-arrow (VIX above 30, or RSI(14) under 25 with SPY below its 200-day
-   average) buy three times the usual amount. It beat plain monthly buying in
-   1994-2009 and in 2010-2026, by a small margin.
+3. S&P 500, monthly buying plus the site's up-arrows (SPY since 1994).
+   Buy every month; on any day the technical chart prints a ▲ (big or
+   normal, from picks_ta.analyse, the same engine that draws the arrows on
+   the VOO page the card links to) put in three extra months' worth. 27
+   arrows in 33 years. A first version boosted on raw VIX>30 days and did a
+   little better, but its buy days did not match the arrows on the chart the
+   user clicks through to, so the arrows themselves are the rule. The edge
+   over plain monthly buying is small, and the card says so.
 
 Returns are money-weighted (the internal rate of return of the monthly
 cash flows), which is what a person buying monthly would have earned.
@@ -44,7 +47,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 RH_POOL = "32f586b4-5358-5aa2-88ee-c842139e7023"   # Steakhouse USDG, Morpho, Robinhood Chain
 GOLD_START, SPX_START = "2005-01-01", "1994-01-01"
-BOOST = 3
+EXTRA = 3        # months of money added on an arrow day
 
 
 def get(url, timeout=30):
@@ -116,7 +119,7 @@ def xirr(flows):
     return round(m * 100, 2)
 
 
-def dca(px, irx, start, boost=None, hold=None, k=BOOST):
+def dca(px, irx, start, boost=None, hold=None, k=EXTRA):
     """Monthly buying from `start`. boost: bool series, buy k units on such
     buying days. hold: bool series, own the asset only while True, T-bills
     otherwise. Returns IRR, money put in, and the drawdown of a unit that
@@ -176,24 +179,62 @@ def gold(irx):
             "vs_ma": round(float(px.iloc[-1] / ma.iloc[-1] - 1) * 100, 1)}
 
 
+def arrow_dca(px, start, days, extra):
+    p = px[start:]
+    first = set(p.groupby([p.index.year, p.index.month]).head(1).index)
+    ds = set(days)
+    units, flows = 0.0, []
+    for d, price in p.items():
+        amt = (1.0 if d in first else 0.0) + (extra if d in ds else 0.0)
+        if amt:
+            flows.append((d, -amt))
+            units += amt / price
+    put = -sum(c for _, c in flows)
+    flows.append((p.index[-1], units * p.iloc[-1]))
+    return xirr(flows), put, len(first)
+
+
 def spx(irx):
-    px = history("SPY")
-    vix = history("^VIX").reindex(px.index).ffill()
-    R = rsi(px)
-    ma = px.rolling(200).mean()
-    big = (vix > 30) | ((R < 25) & (px < ma))
-    plain, rule = dca(px, irx, SPX_START), dca(px, irx, SPX_START, boost=big)
-    first = px[SPX_START:].groupby([px[SPX_START:].index.year,
-                                    px[SPX_START:].index.month]).head(1).index
-    boosted = [d for d in first if big.get(d, False)]
-    return {"irr": rule["irr"], "irr_plain": plain["irr"], "mdd_plain": plain["mdd"],
-            "extra": round((rule["put"] / plain["put"] - 1) * 100),
-            "n_boost": len(boosted), "n_months": len(first),
-            "last_boost": boosted[-1].strftime("%Y-%m") if boosted else None,
+    import yfinance as yf
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import picks_ta as ta
+    o = yf.Ticker("SPY").history(period="max", auto_adjust=False)
+    o.index = o.index.tz_localize(None).normalize()
+    px = o["Adj Close"].dropna() if "Adj Close" in o else history("SPY")
+    ohlc = o[["Open", "High", "Low", "Close", "Volume"]].dropna()
+    vix = history("^VIX")
+    r = ta.analyse(ohlc, px.reindex(ohlc.index), dict(spy=ohlc["Close"], vix=vix))
+    ups = [a for a in r["arrows"] if a["up"] and a["d"] >= pd.Timestamp(SPX_START)]
+    plain, put0, months = arrow_dca(px, SPX_START, [], 0)
+    rule, put1, _ = arrow_dca(px, SPX_START, [a["d"] for a in ups], EXTRA)
+    half = {}
+    for a, b in (("1994-01-01", "2009-12-31"), ("2010-01-01", "2026-12-31")):
+        q = px[a:b]
+        half[a[:4]] = round(arrow_dca(q, a, [x["d"] for x in ups if a <= str(x["d"].date()) <= b], EXTRA)[0]
+                            - arrow_dca(q, a, [], 0)[0], 2)
+    # what the card says about today comes from VOO, the chart the card links
+    # to (VOO starts in 2010, so its pivots can put an arrow a few days off SPY's)
+    try:
+        v = yf.Ticker("VOO").history(period="max", auto_adjust=False)
+        v.index = v.index.tz_localize(None).normalize()
+        v = v[v.index >= "2004-01-01"]
+        rv = ta.analyse(v[["Open", "High", "Low", "Close", "Volume"]].dropna(), v["Adj Close"],
+                        dict(spy=ohlc["Close"], vix=vix))
+        vpx = v["Adj Close"]
+    except Exception as ex:  # noqa: BLE001
+        print(f"  [spx] VOO arrows failed, using SPY's: {ex}")
+        rv, vpx = r, px
+    vups = [x for x in rv["arrows"] if x["up"]]
+    last = vups[-1] if vups else None
+    today = rv["arrows"][-1] if rv["arrows"] and rv["arrows"][-1]["d"] == vpx.index[-1] else None
+    return {"irr": rule, "irr_plain": plain, "extra": round((put1 / put0 - 1) * 100),
+            "n_up": len(ups), "n_big": sum(1 for a in ups if a["st"]), "n_months": months, "half": half,
+            "last": ({"d": last["d"].date().isoformat(), "big": bool(last["st"]),
+                      "since": round(float(vpx.iloc[-1] / vpx[last["d"]] - 1) * 100, 1)} if last else None),
+            "today": bool(today and today["up"]),
             "start": SPX_START[:4], "end": px.index[-1].date().isoformat(),
-            "big_now": bool(big.iloc[-1]), "vix": round(float(vix.iloc[-1]), 1),
-            "rsi": round(float(R.iloc[-1]), 1),
-            "vs_ma": round(float(px.iloc[-1] / ma.iloc[-1] - 1) * 100, 1)}
+            "rsi": round(float(rv["vals"]["rsi"]), 1),
+            "vix": round(float(vix.iloc[-1]), 1), "score": round(float(r["score"]), 1)}
 
 
 def main():

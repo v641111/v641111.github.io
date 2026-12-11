@@ -796,29 +796,32 @@ def strategies_block(zh, p):
     if sp:
         ys = (f'回测 {sp["start"]}–{sp["end"][:4]}，按月定投的内部收益率' if zh else
               f'Backtest {sp["start"]}–{sp["end"][:4]}, money-weighted return of monthly buying')
-        body = ("每月第一个交易日定投标普 500（SPY）。如果当天出现大箭头——VIX 高于 30，或 RSI 低于 25 且标普在 "
-                "200 日均线下方——这个月投入平时的 3 倍。大箭头少见，多出现在恐慌和急跌里，正是平时最不敢买的时候。"
-                if zh else
-                "Buy the S&P 500 (SPY) on the first trading day of every month. If that day carries the big "
-                "up-arrow (VIX above 30, or RSI under 25 with the index below its 200-day average), put in "
-                "three times the usual amount. Big arrows are rare and come in panics and sharp falls, the "
-                "moments when buying feels hardest.")
+        body = ("每月第一个交易日定投标普 500（SPY）。技术分析图上每出现一个 ▲（含大 ▲），当天额外投入 3 个月的定投额。"
+                "▲ 来自本站的技术分析引擎，多出现在超跌反弹、恐慌见底的时候，正是平时最不敢买的时刻。"
+                f"{sp['start']} 年以来一共出现 {sp['n_up']} 次，其中大 ▲ {sp['n_big']} 次。" if zh else
+                "Buy the S&P 500 (SPY) on the first trading day of every month. On any day the technical chart "
+                "prints a ▲ (big or normal), put in three extra months' worth. The arrows come from this site's "
+                "technical engine and appear on oversold rebounds and panic lows, the moments when buying feels "
+                f"hardest. Since {sp['start']} there have been {sp['n_up']}, {sp['n_big']} of them big.")
+        h = sp.get("half", {})
         keys = [("普通定投年化" if zh else "Plain monthly buying", f'{sp["irr_plain"]:.2f}%', False),
-                ("加码月份" if zh else "Boosted months", f'{sp["n_boost"]} / {sp["n_months"]}', True),
+                ("超出普通定投：1994–2009 / 2010–2026" if zh else "Ahead of plain: 1994-2009 / 2010-2026",
+                 f'+{h.get("1994", 0):.2f} / +{h.get("2010", 0):.2f}', True),
                 ("总投入多出" if zh else "Extra money put in", f'+{sp["extra"]}%', False)]
-        if sp["big_now"]:
-            status = (f'<i class="on">3 倍</i>今天出现大箭头（VIX {sp["vix"]}，RSI {sp["rsi"]}）。定投日若仍如此，按 3 倍投入。' if zh else
-                      f'<i class="on">3×</i>The big arrow is on today (VIX {sp["vix"]}, RSI {sp["rsi"]}). If it holds on the buying day, put in three times.')
+        la = sp.get("last")
+        last = ""
+        if la:
+            last = (f'最近一次{"大 ▲" if la["big"] else " ▲"}在 {la["d"]}，此后 {la["since"]:+.1f}%。' if zh else
+                    f'Latest {"big ▲" if la["big"] else "▲"}: {la["d"]}, {la["since"]:+.1f}% since.')
+        if sp["today"]:
+            status = (f'<i class="on">加码</i>今天出现 ▲，按规则额外投入 3 个月的定投额。{last}' if zh else
+                      f'<i class="on">Add</i>A ▲ printed today: put in three extra months. {last}')
         else:
-            status = (f'<i class="off">1 倍</i>今天没有大箭头：VIX {sp["vix"]}，RSI {sp["rsi"]}，'
-                      f'标普{"低于" if sp["vs_ma"] < 0 else "高于"} 200 日均线 {abs(sp["vs_ma"]):.1f}%。'
-                      f'上一次加码是 {sp["last_boost"]}。' if zh else
-                      f'<i class="off">1×</i>No big arrow today: VIX {sp["vix"]}, RSI {sp["rsi"]}, the index '
-                      f'{abs(sp["vs_ma"]):.1f}% {"below" if sp["vs_ma"] < 0 else "above"} its 200-day average. '
-                      f'Last boosted month: {sp["last_boost"]}.')
-        cards.append(card(3, "标普 500" if zh else "S&P 500", "标普大箭头定投" if zh else "S&P 500, big-arrow monthly buying",
+            status = (f'<i class="off">1 倍</i>今天没有 ▲（RSI {sp["rsi"]}，VIX {sp["vix"]}），照常定投。{last}' if zh else
+                      f'<i class="off">1×</i>No ▲ today (RSI {sp["rsi"]}, VIX {sp["vix"]}); buy the usual amount. {last}')
+        cards.append(card(3, "标普 500" if zh else "S&P 500", "标普箭头加码定投" if zh else "S&P 500, arrow-boosted monthly buying",
                           f'{sp["irr"]:.2f}%', ys, body, keys, status,
-                          (f"{p}/etf/SPY.html", "SPY 数据页" if zh else "SPY page")))
+                          (f"{p}/etf/VOO.html#ta", "看图上的 ▲（VOO，同样跟踪标普 500）" if zh else "See the arrows (VOO, same index)")))
     if not cards:
         return ""
     head = (f'<div class="shd" id="strategies"><div><h2>{"量化策略" if zh else "Quant strategies"}</h2>'

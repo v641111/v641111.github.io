@@ -30,6 +30,9 @@ ASSET_DIR = os.path.join(ROOT, "assets", "picks")
 ETF_T = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPQ", "SOXX", "SMH", "SGOV"]
 STOCK_T = ["AAPL", "GOOGL", "META", "TSLA", "JPM", "BRK.B", "JNJ", "MAR"]
 BENCH = ["SPY"]
+# ETFs that also get the technical section (the S&P 500 card on the homepage
+# links to VOO's arrows)
+TA_ETF = ["VOO"]
 YAHOO = {"BRK.B": "BRK-B"}
 
 # Wikimedia Commons file for each company's headquarters / campus.
@@ -250,7 +253,7 @@ def load():
     div = {t: dv[t][dv[t] > 0].dropna() for t in tick}
     # daily bars for the technical section (split-adjusted, dividends not)
     ohlc = {}
-    for t in STOCK_T:
+    for t in STOCK_T + TA_ETF:
         df = pd.DataFrame({k: raw[k][ysym(t)] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna()
         ohlc[t] = df[df.index >= "2004-01-01"]  # long history: the signal record goes back to 2005
     info, hold, fin, street = {}, {}, {}, {}

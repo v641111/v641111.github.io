@@ -32,18 +32,26 @@
   "vs_ma": -15.0
  },
  "spx": {
-  "irr": 10.51,
+  "irr": 10.39,
   "irr_plain": 10.35,
-  "mdd_plain": -55.2,
-  "extra": 18,
-  "n_boost": 36,
+  "extra": 20,
+  "n_up": 27,
+  "n_big": 6,
   "n_months": 396,
-  "last_boost": "2022-10",
+  "half": {
+   "1994": 0.15,
+   "2010": 0.12
+  },
+  "last": {
+   "d": "2026-03-31",
+   "big": false,
+   "since": 8.8
+  },
+  "today": false,
   "start": "1994",
   "end": "2026-12-10",
-  "big_now": false,
-  "vix": 26.2,
-  "rsi": 35.7,
-  "vs_ma": -4.0
+  "rsi": 35.5,
+  "vix": 26.8,
+  "score": -5.8
  }
 }

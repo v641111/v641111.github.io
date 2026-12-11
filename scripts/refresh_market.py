@@ -296,9 +296,33 @@ def fetch_yahoo(ticker, kind):
 
 def fetch_all_yahoo(tickers, kind):
     # Yahoo starts returning 429 past roughly 20 requests a second; 4 workers
-    # with the retry above stays well clear.
+    # with the retry above usually stays clear. On 2026-12-10 it still
+    # rate-limited 24 ETFs, so whatever failed gets one slow, serial pass.
     with ThreadPoolExecutor(max_workers=4) as ex:
-        return list(ex.map(lambda t: fetch_yahoo(t, kind), tickers))
+        rows = list(ex.map(lambda t: fetch_yahoo(t, kind), tickers))
+    bad = [i for i, r in enumerate(rows) if "err" in r]
+    if bad:
+        print(f"    retrying {len(bad)} {kind}s one at a time ...", flush=True)
+        time.sleep(20)
+        for i in bad:
+            rows[i] = fetch_yahoo(tickers[i], kind)
+            time.sleep(1.5)
+    return rows
+
+
+def carry_forward(rows, prev_rows, key, prev_asof):
+    """A ticker that failed today keeps its last good row, flagged, so its page
+    keeps its figures and written analysis and says they are not today's."""
+    old = {r[key]: r for r in prev_rows or [] if "err" not in r}
+    out = []
+    for r in rows:
+        if "err" in r and r[key] in old:
+            o = dict(old[r[key]])
+            o["carried"] = o.get("carried") or prev_asof
+            out.append(o)
+        else:
+            out.append(r)
+    return out
 
 
 # ---------------------------------------------------------------- coingecko
@@ -379,6 +403,12 @@ def overlay():
     # A page we could not refresh must not carry today's date — that would just
     # replace an undated stale number with a dated lie.
     stale = set()
+    for r in d["etfs"]:
+        if r.get("carried"):
+            stale.add(f"etf/{r['t']}.html")
+    for r in d["stocks"]:
+        if r.get("carried"):
+            stale.add(f"stock/{r['t']}.html")
 
     n = 0
     for e_ in g.ETFS:
@@ -516,6 +546,10 @@ def main():
             return 1
 
         os.makedirs(os.path.dirname(DATA), exist_ok=True)
+        if os.path.exists(DATA):
+            prev = json.load(open(DATA, encoding="utf-8"))
+            etfs = carry_forward(etfs, prev.get("etfs"), "t", prev.get("asof"))
+            stocks = carry_forward(stocks, prev.get("stocks"), "t", prev.get("asof"))
         payload = {"asof": datetime.date.today().isoformat(),
                    "fetched_utc": datetime.datetime.now(datetime.timezone.utc)
                                           .strftime("%Y-%m-%dT%H:%M:%SZ"),

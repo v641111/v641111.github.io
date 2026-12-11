@@ -426,6 +426,8 @@ def etf_page(lang, t, d, ST):
     toc = [("ov", T(zh, "特点", "Overview")), ("bt", T(zh, "历史回测", "Backtest")), ("hd", T(zh, "持仓", "Holdings")), ("tx", T(zh, "税务", "Tax")), ("cmp", T(zh, "同类对比", "Compare"))]
     if not d["hold"][t]["top"]:
         toc = [x for x in toc if x[0] != "hd"]
+    if t in TA:
+        toc.insert(1, ("ta", T(zh, "技术分析", "Technicals")))
     body = hero + '<nav class="toc">' + "".join(f'<a href="#{a}">{b}</a>' for a, b in toc) + "</nav>"
     yl = st.get("yld")
     body += kpis([(T(zh, "近 1 年总回报", "1-year total return"), pt(st["1y"]), T(zh, "含分红再投资", "dividends reinvested"), "g" if (st["1y"] or 0) > 0 else ""),
@@ -441,6 +443,10 @@ def etf_page(lang, t, d, ST):
     body += '<div class="feat">' + "".join(f"<div>{linkify(esc(x), p)}</div>" for x in X["feat"]) + "</div>"
     body += (f'<div class="fitb"><div class="y"><b>{T(zh, "适合", "Good fit")}</b>{linkify(esc(X["fit"]), p)}</div>'
              f'<div class="n"><b>{T(zh, "不太适合", "Less suited")}</b>{linkify(esc(X["unfit"]), p)}</div></div>')
+    tah_data = None
+    if t in TA:
+        tah_html, tah_data = tah.section(sys.modules[__name__], lang, t, d, TA[t], t)
+        body += tah_html
 
     # backtest
     s = d["px"][t].dropna()
@@ -451,6 +457,8 @@ def etf_page(lang, t, d, ST):
     body += h2(T(zh, "历史回测", "Backtest"), T(zh, f"按分红再投资计算。{'历史只有 ' + format(st['yrs'], '.1f') + ' 年，还没有经历完整的牛熊周期，结果只能作为参考。' if st['yrs'] < 5 else ''}",
                                                  f"Distributions reinvested. {'Only ' + format(st['yrs'], '.1f') + ' years of history, not a full cycle; treat as indicative.' if st['yrs'] < 5 else ''}"), "bt")
     data = dict(gc=dict(gcd, na=t, nb=nb))
+    if tah_data:
+        data["ta"] = tah_data
     if not bench:
         data["gc"].pop("b", None)
     body += chart(T(zh, "投入 $10,000 的增长", "Growth of $10,000"), "gc", "", seg("gc_r", rng, "all"),
@@ -746,6 +754,9 @@ def main():
         ST[t] = stats(d["px"][t], d["pr"][t], d["div"].get(t))
     for t in pdx.STOCK_T:
         TA[t] = ta.analyse(d["ohlc"][t], d["px"][t], d.get("mkt"), d["street"].get(t, {}).get("earn"))
+    for t in pdx.TA_ETF:
+        if t in d["ohlc"]:
+            TA[t] = ta.analyse(d["ohlc"][t], d["px"][t], d.get("mkt"), None)
     overlay_full_lists()
     g.OUT = ROOT
     out = []

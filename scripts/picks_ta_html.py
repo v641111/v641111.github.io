@@ -231,7 +231,7 @@ def section(G, lang, t, d, r, name):
     evk = T(zh, "<i class=eH>高</i>52 周新高 <i class=eL>低</i>52 周新低 <i class=eH>金</i>金叉 <i class=eL>死</i>死叉",
             "<i class=eH>H</i>52-week high <i class=eL>L</i>52-week low <i class=eH>G</i>Golden cross <i class=eL>D</i>Death cross") if cf else None
     h += G.chart(T(zh, "走势与信号箭头", "Price with signal arrows"), "tac",
-                 cap or T(zh, "▲ 超跌反弹，历史上 60 天后上涨的约占 65%；大 ▲ 出现在市场恐慌时（VIX 高于 30，或标普 500 跌破 200 日线时个股 RSI 低于 25），更少见，胜率 70% 以上。灰色空心 ▽ 是风险提示：之后 40 天内急跌 8% 以上的概率比平时高，但不代表会跌。白框是最近一次。底部圆圈是事件，不代表预测。鼠标移上去看详情。",
+                 cap or T(zh, "▲ 超跌反弹，历史上 60 天后上涨的约占 65%；大 ▲ 出现在市场恐慌时（VIX 高于 30，或标普 500 跌破 200 日线时 RSI 低于 25），更少见，胜率 70% 以上。灰色空心 ▽ 是风险提示：之后 40 天内急跌 8% 以上的概率比平时高，但不代表会跌。白框是最近一次。底部圆圈是事件，不代表预测。鼠标移上去看详情。",
                    "▲ oversold rebound, higher 60 sessions later about 65% of the time; the big ▲ fires in market panics (VIX above 30, or RSI under 25 while the S&P 500 is below its 200-day), is rarer and won over 70%. Grey hollow ▽ are risk markers: an 8%+ drop within 40 sessions was more likely than usual, but they are not a call that the price will fall. The outlined one is the latest. Circles along the bottom are events, not predictions. Hover for details."),
                  G.seg("tac_r", rng, "3"), G.lg([("cpx", T(zh, "收盘价", "Close")), ("c2", T(zh, "50 日均线", "50-day")), ("c3", T(zh, "200 日均线", "200-day"))])
                  + '<div class="evk">' + (evk or T(zh, "<i class=eE>财</i>财报 <i class=eH>高</i>52 周新高 <i class=eL>低</i>52 周新低 <i class=eH>金</i>金叉 <i class=eL>死</i>死叉",
