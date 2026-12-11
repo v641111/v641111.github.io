@@ -1,0 +1,49 @@
+{
+ "asof": "2026-12-11",
+ "stable": {
+  "rh": {
+   "apy": 7.05,
+   "base": 3.39,
+   "reward": 3.66,
+   "avg30": 7.61,
+   "tvl": 550376361,
+   "date": "2026-12-10"
+  },
+  "cb": {
+   "apy": 3.9,
+   "date": "2026-12-11"
+  },
+  "best": "rh"
+ },
+ "gold": {
+  "irr": 7.65,
+  "irr_plain": 8.81,
+  "mdd": -33.1,
+  "mdd_plain": -45.6,
+  "cagr": 7.48,
+  "cagr_plain": 9.86,
+  "in_mkt": 57,
+  "start": "2005",
+  "end": "2026-12-10",
+  "hold": false,
+  "since": "2026-08-28",
+  "px": 338.14,
+  "ma200": 397.63,
+  "vs_ma": -15.0
+ },
+ "spx": {
+  "irr": 10.51,
+  "irr_plain": 10.35,
+  "mdd_plain": -55.2,
+  "extra": 18,
+  "n_boost": 36,
+  "n_months": 396,
+  "last_boost": "2022-10",
+  "start": "1994",
+  "end": "2026-12-10",
+  "big_now": false,
+  "vix": 26.2,
+  "rsi": 35.7,
+  "vs_ma": -4.0
+ }
+}

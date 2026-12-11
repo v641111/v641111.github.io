@@ -502,7 +502,31 @@ body{overflow-x:clip}
 .prose{max-width:760px}
 .prose p{color:#94a3b8;font-size:14.5px;line-height:1.9;margin-bottom:14px}
 .prose h2{font-size:20px;color:#f1f5f9;margin:36px 0 12px;letter-spacing:-.02em}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:64px}
+.qc{position:relative;background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;padding:24px 24px 20px;
+ display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.qc:hover{border-color:#223049;box-shadow:0 24px 60px -30px rgba(0,220,130,.18)}
+.qc::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#00dc82,rgba(0,220,130,0))}
+.qc-h{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#64748b;font-weight:600}
+.qc-h b{font:700 12px 'Space Mono',monospace;color:#334155;letter-spacing:0}
+.qc h3{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#f1f5f9;margin:6px 0 16px}
+.qc-y{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qc-y span{font-size:12px;color:#94a3b8}
+.qc-y strong{font:700 40px/1 'Space Mono',monospace;letter-spacing:-.04em;background:linear-gradient(120deg,#00dc82 10%,#5ff0b4 90%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.qc-ys{font-size:11.5px;color:#64748b;margin-top:6px;line-height:1.6}
+.qc-c{color:#94a3b8;font-size:13.5px;line-height:1.85;margin:16px 0 0;flex:1}
+.qc-k{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:16px;padding-top:14px;border-top:1px dashed #1e2636;font-size:12px;color:#64748b}
+.qc-k em{font-style:normal;font-family:'Space Mono',monospace;color:#cbd5e1;text-align:right;white-space:nowrap}
+.qc-k em.hi{color:#5ff0b4}
+.qc-s{margin-top:16px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.6;background:#111824;color:#cbd5e1;border:1px solid #1b2333}
+.qc-s i{font-style:normal;display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.qc-s i.on{background:rgba(0,220,130,.14);color:#5ff0b4}.qc-s i.off{background:rgba(148,163,184,.12);color:#94a3b8}
+.qc-s i.amb{background:rgba(245,158,11,.14);color:#fbbf24}
+.qc-a{margin-top:12px;font-size:12px;color:#64748b}.qc-a:hover{color:#00dc82}
+.qnote{font-size:11.5px;color:#64748b;line-height:1.7;margin:-48px 0 64px}
 @media(max-width:980px){
+ .qs{grid-template-columns:1fr}.qnote{margin-top:-46px}
  .hhero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
  .mkts{grid-template-columns:1fr}
  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -648,6 +672,9 @@ def gen_home(lang, today):
               f'<span class="snap-v">{v}</span></a>')
     h += '</div></div></section>'
 
+    # --- strategies
+    h += strategies_block(zh, p)
+
     # --- markets
     h += (f'<div class="shd" id="markets"><div><h2>{"按市场" if zh else "By market"}</h2>'
           f'<p>{"每个市场一张图看当下，下面是该市场的全部工具。" if zh else "One chart per market for where things stand, then every tool for that market."}</p></div></div>')
@@ -689,6 +716,120 @@ def gen_home(lang, today):
                         "description": desc, "inLanguage": "zh-CN" if zh else "en"})
     g.page(f"{'zh/' if zh else ''}index.html", h)
     return path
+
+
+# ---------------------------------------------------------------- strategies
+def strategies_block(zh, p):
+    """Three strategy cards under the hero (data/strategies.json, scripts/strategies.py)."""
+    try:
+        S = json.load(open(os.path.join(ROOT, "data", "strategies.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    cards = []
+    st, gd, sp = S.get("stable") or {}, S.get("gold"), S.get("spx")
+
+    def card(n, tag, name, y, ys, body, keys, status, link=None):
+        k = "".join(f"<span>{a}</span><em{' class=hi' if hi else ''}>{b}</em>" for a, b, hi in keys)
+        a = f'<a class="qc-a" href="{link[0]}">{link[1]} →</a>' if link else ""
+        return (f'<article class="qc"><div class="qc-h"><span>{tag}</span><b>{n:02d}</b></div><h3>{name}</h3>'
+                f'<div class="qc-y"><span>{"预期年化" if zh else "Expected yearly"}</span><strong>{y}</strong></div>'
+                f'<div class="qc-ys">{ys}</div><p class="qc-c">{body}</p><div class="qc-k">{k}</div>'
+                f'<div class="qc-s">{status}</div>{a}</article>')
+
+    if st.get("best"):
+        rh, cb, best = st.get("rh"), st.get("cb"), st[st["best"]]
+        who = ("Robinhood USDG" if st["best"] == "rh" else "Coinbase USDC")
+        ys = (f'当前两家中更高的报价：{who}' if zh else f'The higher of two live quotes: {who}')
+        if st["best"] == "rh" and rh:
+            ys += (f'（借贷 {rh["base"]:.2f}% + 激励 {rh["reward"]:.2f}%）' if zh else
+                   f' ({rh["base"]:.2f}% lending + {rh["reward"]:.2f}% incentive)')
+        body = ("把闲置美元换成稳定币，放进收益更高的那一家。Robinhood Earn 通过自托管钱包把 USDG 借出"
+                "（Morpho 上的 Steakhouse 金库）；Coinbase 向 Coinbase One 会员持有的 USDC 发放奖励。"
+                "两家利率都是浮动的，本卡每天重新比较一次。" if zh else
+                "Park idle dollars in a stablecoin with whichever of two platforms pays more. Robinhood "
+                "Earn lends USDG from a self-custody wallet through the Steakhouse vault on Morpho; "
+                "Coinbase pays a reward on USDC held by Coinbase One members. Both rates float, and this "
+                "card compares them again every day.")
+        keys = []
+        if rh:
+            keys.append(("Robinhood USDG" + ("（近30天均值 " if zh else " (30-day avg ")
+                         + f'{rh["avg30"]:.2f}%' + ("）" if zh else ")"), f'{rh["apy"]:.2f}%', st["best"] == "rh"))
+        if cb:
+            keys.append(("Coinbase USDC" + ("（需 Coinbase One）" if zh else " (Coinbase One)"),
+                         f'{cb["apy"]:.2f}%', st["best"] == "cb"))
+        stale = any((st.get(x) or {}).get("stale") for x in ("rh", "cb"))
+        status = ((f'<i class="amb">待更新</i>有一家今天没取到，沿用上次的数字。' if zh else
+                   '<i class="amb">Stale</i>One source failed today; its last figure is shown.') if stale else
+                  ('<i class="off">风险</i>激励部分随时可能下调或取消；链上借贷有智能合约风险；稳定币不是存款，没有存款保险。'
+                   if zh else '<i class="off">Risk</i>The incentive can be cut or ended at any time; onchain '
+                   'lending carries smart-contract risk; a stablecoin is not a deposit and is not insured.'))
+        cards.append(card(1, "稳定币" if zh else "Stablecoins", "稳定币质押" if zh else "Stablecoin yield",
+                          f'{best["apy"]:.2f}%', ys, body, keys, status))
+
+    if gd:
+        ys = (f'回测 {gd["start"]}–{gd["end"][:4]}，按月定投的内部收益率' if zh else
+              f'Backtest {gd["start"]}–{gd["end"][:4]}, money-weighted return of monthly buying')
+        body = ("每月定投黄金（GLD），但只在金价高于 200 日均线、且这条均线仍在上升时持有黄金；条件不满足时，"
+                "新投入的钱和已持有的黄金都转进短期国债，等趋势恢复再买回。逢低加仓的几种规则都回测过，"
+                "没有一种能在 2005–2015 和 2016–2026 两段里都跑赢普通定投，所以没有采用。" if zh else
+                "Buy gold (GLD) every month, but hold it only while gold is above its 200-day average and "
+                "that average is still rising. Otherwise new money and the gold already held move to "
+                "Treasury bills until the trend turns back up. Several buy-the-dip rules were tested; none "
+                "beat plain monthly buying in both 2005-2015 and 2016-2026, so none is used.")
+        keys = [("普通定投年化" if zh else "Plain monthly buying", f'{gd["irr_plain"]:.2f}%', False),
+                ("最大回撤：本策略 / 一直持有" if zh else "Worst drawdown: rule / buy and hold",
+                 f'{gd["mdd"]:.0f}% / {gd["mdd_plain"]:.0f}%', True),
+                ("持有黄金的时间" if zh else "Time in gold", f'{gd["in_mkt"]}%', False)]
+        if gd["hold"]:
+            status = (f'<i class="on">持有黄金</i>金价高于 200 日均线 {gd["vs_ma"]:.1f}%，自 {gd["since"]} 起。' if zh else
+                      f'<i class="on">In gold</i>{gd["vs_ma"]:.1f}% above the 200-day average, since {gd["since"]}.')
+        else:
+            status = (f'<i class="off">停在短债</i>金价比 200 日均线低 {abs(gd["vs_ma"]):.1f}%，自 {gd["since"]} 起等待趋势恢复。'
+                      if gd["vs_ma"] < 0 else
+                      f'<i class="off">停在短债</i>金价已回到 200 日均线上方，但均线仍在下降，自 {gd["since"]} 起等待。') if zh else \
+                     (f'<i class="off">In T-bills</i>Gold is {abs(gd["vs_ma"]):.1f}% below its 200-day average; waiting since {gd["since"]}.'
+                      if gd["vs_ma"] < 0 else
+                      f'<i class="off">In T-bills</i>Gold is back above its 200-day average but the average is still falling; waiting since {gd["since"]}.')
+        cards.append(card(2, "黄金" if zh else "Gold", "黄金趋势定投" if zh else "Gold, trend-filtered monthly buying",
+                          f'{gd["irr"]:.2f}%', ys, body, keys, status, (f"{p}/gold/", "金价看板" if zh else "Gold dashboard")))
+
+    if sp:
+        ys = (f'回测 {sp["start"]}–{sp["end"][:4]}，按月定投的内部收益率' if zh else
+              f'Backtest {sp["start"]}–{sp["end"][:4]}, money-weighted return of monthly buying')
+        body = ("每月第一个交易日定投标普 500（SPY）。如果当天出现大箭头——VIX 高于 30，或 RSI 低于 25 且标普在 "
+                "200 日均线下方——这个月投入平时的 3 倍。大箭头少见，多出现在恐慌和急跌里，正是平时最不敢买的时候。"
+                if zh else
+                "Buy the S&P 500 (SPY) on the first trading day of every month. If that day carries the big "
+                "up-arrow (VIX above 30, or RSI under 25 with the index below its 200-day average), put in "
+                "three times the usual amount. Big arrows are rare and come in panics and sharp falls, the "
+                "moments when buying feels hardest.")
+        keys = [("普通定投年化" if zh else "Plain monthly buying", f'{sp["irr_plain"]:.2f}%', False),
+                ("加码月份" if zh else "Boosted months", f'{sp["n_boost"]} / {sp["n_months"]}', True),
+                ("总投入多出" if zh else "Extra money put in", f'+{sp["extra"]}%', False)]
+        if sp["big_now"]:
+            status = (f'<i class="on">3 倍</i>今天出现大箭头（VIX {sp["vix"]}，RSI {sp["rsi"]}）。定投日若仍如此，按 3 倍投入。' if zh else
+                      f'<i class="on">3×</i>The big arrow is on today (VIX {sp["vix"]}, RSI {sp["rsi"]}). If it holds on the buying day, put in three times.')
+        else:
+            status = (f'<i class="off">1 倍</i>今天没有大箭头：VIX {sp["vix"]}，RSI {sp["rsi"]}，'
+                      f'标普{"低于" if sp["vs_ma"] < 0 else "高于"} 200 日均线 {abs(sp["vs_ma"]):.1f}%。'
+                      f'上一次加码是 {sp["last_boost"]}。' if zh else
+                      f'<i class="off">1×</i>No big arrow today: VIX {sp["vix"]}, RSI {sp["rsi"]}, the index '
+                      f'{abs(sp["vs_ma"]):.1f}% {"below" if sp["vs_ma"] < 0 else "above"} its 200-day average. '
+                      f'Last boosted month: {sp["last_boost"]}.')
+        cards.append(card(3, "标普 500" if zh else "S&P 500", "标普大箭头定投" if zh else "S&P 500, big-arrow monthly buying",
+                          f'{sp["irr"]:.2f}%', ys, body, keys, status,
+                          (f"{p}/etf/SPY.html", "SPY 数据页" if zh else "SPY page")))
+    if not cards:
+        return ""
+    head = (f'<div class="shd" id="strategies"><div><h2>{"量化策略" if zh else "Quant strategies"}</h2>'
+            f'<p>{"规则事先写死，每天按最新数据重算，并写明当下该怎么做。" if zh else "Rules fixed in advance, recomputed on each day's data, with what each says to do now."}</p></div></div>')
+    note = ("预期年化：稳定币是平台当前报价，会随时变动；黄金与标普是历史回测中按月定投的内部收益率，含分红、"
+            "未计税费，过去不代表未来。" if zh else
+            "Expected yearly: for stablecoins, the platforms' current quotes, which change at any time; for gold "
+            "and the S&P 500, the backtested money-weighted return of monthly buying, dividends included, "
+            "before tax and fees. The past does not predict the future.")
+    return (head + '<div class="qs">' + "".join(cards) + '</div>'
+            + f'<p class="qnote">{note}{"数据截至 " if zh else " Data as of "}{esc(S.get("asof", ""))}{"。" if zh else "."}</p>')
 
 
 # ---------------------------------------------------------------- wechat

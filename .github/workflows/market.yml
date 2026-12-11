@@ -106,6 +106,7 @@ jobs:
         run: |
           python scripts/update_wechat.py || echo "::warning::wechat articles not refreshed"
           python scripts/gen_sections.py
+          python scripts/strategies.py || echo "::warning::strategy cards not refreshed"
           python scripts/gen_home.py
 
       - name: Commit if changed
@@ -115,7 +116,7 @@ jobs:
           # one path at a time: a single missing path (hkipo_facts.json does
           # not exist until the first prospectus is read) fails a whole
           # `git add` and nothing gets committed
-          for f in data/market.json data/picks.json assets/picks data/wechat.json assets/wechat us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
+          for f in data/market.json data/strategies.json data/picks.json assets/picks data/wechat.json assets/wechat us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then
