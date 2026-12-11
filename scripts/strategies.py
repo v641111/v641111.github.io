@@ -18,26 +18,23 @@
    so it is not on the card. A source that fails keeps its last figure and
    is flagged stale.
 
-2. Gold, monthly buying with an RSI top-up (GLD since 2005).
-   On the first trading day of each month, buy as usual; if gold's 14-day
-   RSI is below 45 that day, buy three times the usual amount. That is
-   about one month in three. It beat plain monthly buying in every 5-year
-   window tested (2005-10, 2011-15, 2016-20, 2021-26), by a small margin,
-   and the neighbouring thresholds (40-50) give much the same result.
-   The first version held gold only in an uptrend and parked the money in
-   T-bills otherwise. It cut the drawdown but returned less than plain
-   monthly buying, so it was dropped (2026-12-11). Buying extra on the
-   site's gold ▲ arrows, below the 200-day average, or 5-10% off the high
-   all lost in at least one period.
-
-3. S&P 500, monthly buying plus the site's up-arrows (SPY since 1994).
-   Buy every month; on any day the technical chart prints a ▲ (big or
-   normal, from picks_ta.analyse, the same engine that draws the arrows on
-   the VOO page the card links to) put in three extra months' worth. 27
-   arrows in 33 years. A first version boosted on raw VIX>30 days and did a
-   little better, but its buy days did not match the arrows on the chart the
-   user clicks through to, so the arrows themselves are the rule. The edge
-   over plain monthly buying is small, and the card says so.
+2 and 3. Gold (GLD since 2005) and the S&P 500 (SPY since 1994): smart
+   monthly buying keyed to the 250-day (one-year) average. On the first
+   trading day of each month, compare the price with its 250-day average:
+   10%+ below -> 3x the usual amount; 5-10% below -> 2x; 0-5% below -> 1.5x;
+   0-10% above -> 1x; 10%+ above -> 0.5x. This is the "deviation from the
+   moving average" smart-DCA common in quant DCA products.
+   Tested on 2026-12-11 against ~50 variants (moving averages 120/200/250,
+   drawdown from the high or the 52-week high, RSI, Bollinger bands, recent
+   returns). This one beat plain monthly buying in every sub-period for both
+   assets (S&P: four 8-year spans; gold: four 5-6-year spans), with little
+   extra money (S&P +7%, gold +11%). The edge over 20-30 years is only about
+   0.2 points a year: timing changes only where each month's new money goes,
+   never the pile already held. Bigger gaps needed leverage, which the
+   owner ruled out, or moving the whole holding to cash below the average,
+   which cut drawdowns but returned less (S&P 8.6% vs 10.3%, gold 8.0% vs
+   8.8%). Earlier cards (gold RSI<45 3x, S&P 3x on chart arrows) were
+   replaced by this rule.
 
 Returns are money-weighted (the internal rate of return of the monthly
 cash flows), which is what a person buying monthly would have earned.
@@ -60,8 +57,9 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 RH_POOL = "32f586b4-5358-5aa2-88ee-c842139e7023"   # Steakhouse USDG, Morpho, Robinhood Chain
 SUSDE_POOL = "66985a81-9c51-46ca-9977-42b4fe7bc6df"  # Ethena sUSDe, Ethereum
 GOLD_START, SPX_START = "2005-01-01", "1994-01-01"
-GOLD_RSI = 45     # buy 3x on a monthly buying day when gold RSI(14) is below this
-EXTRA = 3        # months of money added on an arrow day
+SMART_MA = 250
+SMART_CUTS = [(-0.10, 3.0), (-0.05, 2.0), (0.0, 1.5), (0.10, 1.0)]   # below cut -> amount
+SMART_TOP = 0.5   # 10%+ above the average
 
 
 def get(url, timeout=30):
@@ -199,128 +197,52 @@ def xirr(flows):
     return round(m * 100, 2)
 
 
-def dca(px, irx, start, boost=None, hold=None, k=EXTRA):
-    """Monthly buying from `start`. boost: bool series, buy k units on such
-    buying days. hold: bool series, own the asset only while True, T-bills
-    otherwise. Returns IRR, money put in, and the drawdown of a unit that
-    follows the same rule (the NAV view)."""
-    p = px[start:]
-    r = irx.reindex(p.index).ffill().fillna(0) / 100
-    b = boost.reindex(p.index).fillna(False).astype(bool) if boost is not None else None
-    hs = hold.reindex(p.index).fillna(False).astype(bool) if hold is not None else None
-    first = set(p.groupby([p.index.year, p.index.month]).head(1).index)
-    cash = units = put = 0.0
-    flows, prev = [], None
-    for d, price in p.items():
-        if prev is not None and cash > 0:
-            cash *= 1 + r[prev] * (d - prev).days / 365
-        prev = d
-        if d in first:
-            amt = k if (b is not None and b[d]) else 1.0
-            flows.append((d, -amt))
-            put += amt
-            if hs is None:
-                units += amt / price
-            else:
-                cash += amt
-        if hs is not None:
-            if hs[d] and cash > 0:
-                units += cash / price
-                cash = 0.0
-            elif not hs[d] and units > 0:
-                cash += units * price
-                units = 0.0
-    flows.append((p.index[-1], units * p.iloc[-1] + cash))
-    # NAV of one dollar following the rule, for the drawdown
-    ret = p.pct_change().fillna(0)
-    if hs is not None:
-        ret = ret.where(hs.shift(1, fill_value=False), r / 252)
-    nav = (1 + ret).cumprod()
-    yrs = (p.index[-1] - p.index[0]).days / 365.25
-    return {"irr": xirr(flows), "put": put, "months": len(first),
-            "mdd": round(float((nav / nav.cummax() - 1).min()) * 100, 1),
-            "cagr": round((float(nav.iloc[-1]) ** (1 / yrs) - 1) * 100, 2)}
+def smart_mult(dev):
+    for cut, amt in SMART_CUTS:
+        if dev < cut:
+            return amt
+    return SMART_TOP
+
+
+def smart_dca(px, start, end=None, smart=True):
+    p = px[start:end] if end else px[start:]
+    dev = px / px.rolling(SMART_MA).mean() - 1
+    first = p.groupby([p.index.year, p.index.month]).head(1).index
+    units, flows = 0.0, []
+    for d in first:
+        x = dev.get(d)
+        a = smart_mult(x) if smart and x == x and x is not None else 1.0
+        flows.append((d, -a))
+        units += a / p[d]
+    put = -sum(c for _, c in flows)
+    flows.append((p.index[-1], units * p.iloc[-1]))
+    return xirr(flows), put, list(first)
+
+
+def smart_card(t, start, windows):
+    px = history(t)
+    rule, put1, first = smart_dca(px, start)
+    plain, put0, _ = smart_dca(px, start, smart=False)
+    win = {}
+    for a, b in windows:
+        win[f"{a[2:4]}-{b[2:4]}"] = round(smart_dca(px, a, b)[0] - smart_dca(px, a, b, smart=False)[0], 2)
+    dev = px / px.rolling(SMART_MA).mean() - 1
+    this = first[-1]
+    return {"irr": rule, "irr_plain": plain, "win": win, "extra": round((put1 / put0 - 1) * 100),
+            "start": start[:4], "end": px.index[-1].date().isoformat(),
+            "this_month": this.date().isoformat(), "this_dev": round(float(dev[this]) * 100, 1),
+            "this_mult": smart_mult(float(dev[this])),
+            "dev": round(float(dev.iloc[-1]) * 100, 1), "mult_now": smart_mult(float(dev.iloc[-1]))}
 
 
 def gold(irx):
-    px = history("GLD")
-    R = rsi(px)
-    low = R < GOLD_RSI
-    plain, rule = dca(px, irx, GOLD_START), dca(px, irx, GOLD_START, boost=low, k=EXTRA)
-    win = {}
-    for a, b in (("2005", "2010"), ("2011", "2015"), ("2016", "2020"), ("2021", "2026")):
-        q = px[f"{a}-01-01":f"{b}-12-31"]
-        win[f"{a}-{b[2:]}"] = round(dca(q, irx, f"{a}-01-01", boost=low, k=EXTRA)["irr"]
-                                    - dca(q, irx, f"{a}-01-01")["irr"], 2)
-    p = px[GOLD_START:]
-    first = p.groupby([p.index.year, p.index.month]).head(1).index
-    hits = [d for d in first if low.get(d, False)]
-    this = first[-1]
-    return {"irr": rule["irr"], "irr_plain": plain["irr"], "win": win,
-            "extra": round((rule["put"] / plain["put"] - 1) * 100),
-            "n_boost": len(hits), "n_months": len(first),
-            "this_month": this.date().isoformat(), "this_boost": bool(low.get(this, False)),
-            "this_rsi": round(float(R[this]), 1),
-            "start": GOLD_START[:4], "end": px.index[-1].date().isoformat(),
-            "rsi": round(float(R.iloc[-1]), 1), "th": GOLD_RSI}
-
-
-def arrow_dca(px, start, days, extra):
-    p = px[start:]
-    first = set(p.groupby([p.index.year, p.index.month]).head(1).index)
-    ds = set(days)
-    units, flows = 0.0, []
-    for d, price in p.items():
-        amt = (1.0 if d in first else 0.0) + (extra if d in ds else 0.0)
-        if amt:
-            flows.append((d, -amt))
-            units += amt / price
-    put = -sum(c for _, c in flows)
-    flows.append((p.index[-1], units * p.iloc[-1]))
-    return xirr(flows), put, len(first)
+    return smart_card("GLD", GOLD_START, [("2005-01-01", "2010-12-31"), ("2011-01-01", "2015-12-31"),
+                                          ("2016-01-01", "2020-12-31"), ("2021-01-01", "2026-12-31")])
 
 
 def spx(irx):
-    import yfinance as yf
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import picks_ta as ta
-    o = yf.Ticker("SPY").history(period="max", auto_adjust=False)
-    o.index = o.index.tz_localize(None).normalize()
-    px = o["Adj Close"].dropna() if "Adj Close" in o else history("SPY")
-    ohlc = o[["Open", "High", "Low", "Close", "Volume"]].dropna()
-    vix = history("^VIX")
-    r = ta.analyse(ohlc, px.reindex(ohlc.index), dict(spy=ohlc["Close"], vix=vix))
-    ups = [a for a in r["arrows"] if a["up"] and a["d"] >= pd.Timestamp(SPX_START)]
-    plain, put0, months = arrow_dca(px, SPX_START, [], 0)
-    rule, put1, _ = arrow_dca(px, SPX_START, [a["d"] for a in ups], EXTRA)
-    half = {}
-    for a, b in (("1994-01-01", "2009-12-31"), ("2010-01-01", "2026-12-31")):
-        q = px[a:b]
-        half[a[:4]] = round(arrow_dca(q, a, [x["d"] for x in ups if a <= str(x["d"].date()) <= b], EXTRA)[0]
-                            - arrow_dca(q, a, [], 0)[0], 2)
-    # what the card says about today comes from VOO, the chart the card links
-    # to (VOO starts in 2010, so its pivots can put an arrow a few days off SPY's)
-    try:
-        v = yf.Ticker("VOO").history(period="max", auto_adjust=False)
-        v.index = v.index.tz_localize(None).normalize()
-        v = v[v.index >= "2004-01-01"]
-        rv = ta.analyse(v[["Open", "High", "Low", "Close", "Volume"]].dropna(), v["Adj Close"],
-                        dict(spy=ohlc["Close"], vix=vix))
-        vpx = v["Adj Close"]
-    except Exception as ex:  # noqa: BLE001
-        print(f"  [spx] VOO arrows failed, using SPY's: {ex}")
-        rv, vpx = r, px
-    vups = [x for x in rv["arrows"] if x["up"]]
-    last = vups[-1] if vups else None
-    today = rv["arrows"][-1] if rv["arrows"] and rv["arrows"][-1]["d"] == vpx.index[-1] else None
-    return {"irr": rule, "irr_plain": plain, "extra": round((put1 / put0 - 1) * 100),
-            "n_up": len(ups), "n_big": sum(1 for a in ups if a["st"]), "n_months": months, "half": half,
-            "last": ({"d": last["d"].date().isoformat(), "big": bool(last["st"]),
-                      "since": round(float(vpx.iloc[-1] / vpx[last["d"]] - 1) * 100, 1)} if last else None),
-            "today": bool(today and today["up"]),
-            "start": SPX_START[:4], "end": px.index[-1].date().isoformat(),
-            "rsi": round(float(rv["vals"]["rsi"]), 1),
-            "vix": round(float(vix.iloc[-1]), 1), "score": round(float(r["score"]), 1)}
+    return smart_card("SPY", SPX_START, [("1994-01-01", "2001-12-31"), ("2002-01-01", "2009-12-31"),
+                                         ("2010-01-01", "2017-12-31"), ("2018-01-01", "2026-12-31")])
 
 
 def main():

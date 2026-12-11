@@ -787,61 +787,40 @@ def strategies_block(zh, p):
         cards.append(card(1, "稳定币" if zh else "Stablecoins", "稳定币质押" if zh else "Stablecoin yield",
                           f'{best["apy"]:.2f}%', ys, body, keys, status))
 
-    if gd:
-        ys = (f'回测 {gd["start"]}–{gd["end"][:4]}，按月定投的内部收益率' if zh else
-              f'Backtest {gd["start"]}–{gd["end"][:4]}, money-weighted return of monthly buying')
-        body = (f"每月第一个交易日定投黄金（GLD）。当天如果黄金的 14 日 RSI 低于 {gd['th']}，就投 3 倍的钱，否则照常。"
-                f"RSI 低于 {gd['th']} 说明金价刚经历一段回调，大约每三个月碰上一次"
-                f"（{gd['n_months']} 个月里 {gd['n_boost']} 次）。" if zh else
-                f"Buy gold (GLD) on the first trading day of every month. If gold's 14-day RSI is below "
-                f"{gd['th']} that day, buy three times the usual amount; otherwise the usual amount. An RSI under "
-                f"{gd['th']} means gold has just pulled back, about one month in three "
-                f"({gd['n_boost']} of {gd['n_months']}).")
-        w = gd.get("win", {})
-        keys = [("普通定投年化" if zh else "Plain monthly buying", f'{gd["irr_plain"]:.2f}%', False),
-                ((f"{len(w)} 个五年区间都跑赢，每年多" if zh else f"Ahead in all {len(w)} five-year spans, per year")
-                 if w and min(w.values()) > 0 else ("五年区间超出普通定投" if zh else "Five-year spans vs plain"),
+    def smart(n, tag, name, d, asset, link):
+        ys = (f'回测 {d["start"]}–{d["end"][:4]}，按月定投的内部收益率' if zh else
+              f'Backtest {d["start"]}–{d["end"][:4]}, money-weighted return of monthly buying')
+        body = (f"每月第一个交易日定投{asset}，投多少看价格离 250 日均线（年线）多远：低于年线 10% 以上投 3 倍，"
+                "低 5–10% 投 2 倍，低 0–5% 投 1.5 倍，高 0–10% 照常投，高 10% 以上只投一半。"
+                "便宜时多买、贵时少买，总投入只比普通定投多一点。" if zh else
+                f"Buy {asset} on the first trading day of every month, sized by how far the price sits from its "
+                "250-day (one-year) average: 10%+ below, 3x; 5-10% below, 2x; 0-5% below, 1.5x; 0-10% above, the "
+                "usual amount; 10%+ above, half. More when cheap, less when dear, with little extra money overall.")
+        w = d.get("win", {})
+        keys = [("普通定投年化" if zh else "Plain monthly buying", f'{d["irr_plain"]:.2f}%', False),
+                ((f"{len(w)} 个分段都跑赢，每年多" if zh else f"Ahead in all {len(w)} sub-periods, per year")
+                 if w and min(w.values()) > 0 else ("分段超出普通定投" if zh else "Sub-periods vs plain"),
                  f"{min(w.values()):+.2f} ~ {max(w.values()):+.2f}" if w else "", True),
-                ("总投入多出" if zh else "Extra money put in", f'+{gd["extra"]}%', False)]
-        tm = gd["this_month"]
-        if gd["this_boost"]:
-            status = (f'<i class="on">3 倍</i>本月定投日（{tm}）RSI {gd["this_rsi"]}，低于 {gd["th"]}，投 3 倍。当前 RSI {gd["rsi"]}。' if zh else
-                      f'<i class="on">3×</i>This month\'s buying day ({tm}): RSI {gd["this_rsi"]}, under {gd["th"]}, so 3×. RSI now {gd["rsi"]}.')
-        else:
-            status = (f'<i class="off">1 倍</i>本月定投日（{tm}）RSI {gd["this_rsi"]}，不低于 {gd["th"]}，照常定投。当前 RSI {gd["rsi"]}。' if zh else
-                      f'<i class="off">1×</i>This month\'s buying day ({tm}): RSI {gd["this_rsi"]}, not under {gd["th"]}; usual amount. RSI now {gd["rsi"]}.')
-        cards.append(card(2, "黄金" if zh else "Gold", "黄金 RSI 加码定投" if zh else "Gold, RSI-boosted monthly buying",
-                          f'{gd["irr"]:.2f}%', ys, body, keys, status, (f"{p}/gold/", "金价看板" if zh else "Gold dashboard")))
+                ("总投入多出" if zh else "Extra money put in", f'{d["extra"]:+d}%', False)]
+        m, dv, tm = d["this_mult"], d["this_dev"], d["this_month"]
+        ms = (f"{m:g} 倍" if m != 0.5 else "半份") if zh else (f"{m:g}×" if m != 0.5 else "half")
+        where = (f'{"低于" if dv < 0 else "高于"}年线 {abs(dv):.1f}%' if zh else
+                 f'{abs(dv):.1f}% {"below" if dv < 0 else "above"} the 250-day average')
+        now = (f'当前{"低于" if d["dev"] < 0 else "高于"}年线 {abs(d["dev"]):.1f}%。' if zh else
+               f'Now {abs(d["dev"]):.1f}% {"below" if d["dev"] < 0 else "above"}.')
+        cls = "on" if m > 1 else "off"
+        status = (f'<i class="{cls}">{ms}</i>本月定投日（{tm}）{where}，投{ms}。{now}' if zh else
+                  f'<i class="{cls}">{ms}</i>This month\'s buying day ({tm}): {where}, so {ms}. {now}')
+        return card(n, tag, name, f'{d["irr"]:.2f}%', ys, body, keys, status, link)
 
+    if gd:
+        cards.append(smart(2, "黄金" if zh else "Gold", "黄金年线智能定投" if zh else "Gold, smart monthly buying",
+                           gd, "黄金（GLD）" if zh else "gold (GLD)", (f"{p}/gold/", "金价看板" if zh else "Gold dashboard")))
     if sp:
-        ys = (f'回测 {sp["start"]}–{sp["end"][:4]}，按月定投的内部收益率' if zh else
-              f'Backtest {sp["start"]}–{sp["end"][:4]}, money-weighted return of monthly buying')
-        body = ("每月第一个交易日定投标普 500（SPY）。技术分析图上每出现一个 ▲（含大 ▲），当天额外投入 3 个月的定投额。"
-                "▲ 来自本站的技术分析引擎，多出现在超跌反弹、恐慌见底的时候，正是平时最不敢买的时刻。"
-                f"{sp['start']} 年以来一共出现 {sp['n_up']} 次，其中大 ▲ {sp['n_big']} 次。" if zh else
-                "Buy the S&P 500 (SPY) on the first trading day of every month. On any day the technical chart "
-                "prints a ▲ (big or normal), put in three extra months' worth. The arrows come from this site's "
-                "technical engine and appear on oversold rebounds and panic lows, the moments when buying feels "
-                f"hardest. Since {sp['start']} there have been {sp['n_up']}, {sp['n_big']} of them big.")
-        h = sp.get("half", {})
-        keys = [("普通定投年化" if zh else "Plain monthly buying", f'{sp["irr_plain"]:.2f}%', False),
-                ("超出普通定投：1994–2009 / 2010–2026" if zh else "Ahead of plain: 1994-2009 / 2010-2026",
-                 f'+{h.get("1994", 0):.2f} / +{h.get("2010", 0):.2f}', True),
-                ("总投入多出" if zh else "Extra money put in", f'+{sp["extra"]}%', False)]
-        la = sp.get("last")
-        last = ""
-        if la:
-            last = (f'最近一次{"大 ▲" if la["big"] else " ▲"}在 {la["d"]}，此后 {la["since"]:+.1f}%。' if zh else
-                    f'Latest {"big ▲" if la["big"] else "▲"}: {la["d"]}, {la["since"]:+.1f}% since.')
-        if sp["today"]:
-            status = (f'<i class="on">加码</i>今天出现 ▲，按规则额外投入 3 个月的定投额。{last}' if zh else
-                      f'<i class="on">Add</i>A ▲ printed today: put in three extra months. {last}')
-        else:
-            status = (f'<i class="off">1 倍</i>今天没有 ▲（RSI {sp["rsi"]}，VIX {sp["vix"]}），照常定投。{last}' if zh else
-                      f'<i class="off">1×</i>No ▲ today (RSI {sp["rsi"]}, VIX {sp["vix"]}); buy the usual amount. {last}')
-        cards.append(card(3, "标普 500" if zh else "S&P 500", "标普箭头加码定投" if zh else "S&P 500, arrow-boosted monthly buying",
-                          f'{sp["irr"]:.2f}%', ys, body, keys, status,
-                          (f"{p}/etf/VOO.html#ta", "看图上的 ▲（VOO，同样跟踪标普 500）" if zh else "See the arrows (VOO, same index)")))
+        cards.append(smart(3, "标普 500" if zh else "S&P 500", "标普年线智能定投" if zh else "S&P 500, smart monthly buying",
+                           sp, "标普 500（SPY）" if zh else "the S&P 500 (SPY)",
+                           (f"{p}/etf/VOO.html#ta", "VOO 走势图（同样跟踪标普 500）" if zh else "VOO chart (same index)")))
+
     if not cards:
         return ""
     head = (f'<div class="shd" id="strategies"><div><h2>{"量化策略" if zh else "Quant strategies"}</h2>'
