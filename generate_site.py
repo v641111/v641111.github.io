@@ -384,6 +384,7 @@ EXTRA = None
 
 # Bing Webmaster Tools ownership check (the same code is in /BingSiteAuth.xml)
 BING_VERIFY = '<meta name="msvalidate.01" content="249DFA1C95B31F5E05AB70A0BA49879D">'
+BING_VERIFY += '<meta name="baidu-site-verification" content="codeva-7blYJIx57x">'  # Baidu Search Resource Platform
 
 
 def head(title, desc, path, lang='en'):
