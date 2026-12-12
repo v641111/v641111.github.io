@@ -363,12 +363,16 @@ ROBOTS_NOINDEX = '<meta name="robots" content="noindex,follow">'
 # appended to the ETF / stock / crypto detail pages.
 EXTRA = None
 
+# Bing Webmaster Tools ownership check (the same code is in /BingSiteAuth.xml)
+BING_VERIFY = '<meta name="msvalidate.01" content="249DFA1C95B31F5E05AB70A0BA49879D">'
+
+
 def head(title, desc, path, lang='en'):
     alt_path = f'/zh{path}' if lang=='en' else path.replace('/zh','',1)
     en_path = path if lang=='en' else alt_path
     zh_path = f'/zh{path}' if lang=='en' else path
     return f'''<!DOCTYPE html><html lang="{lang}"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">{BING_VERIFY if path in ('/', '/zh/') else ''}
 <title>{e(title)}</title><meta name="description" content="{e(desc[:160])}">{ROBOTS_NOINDEX if noindex(path) else ''}
 <link rel="canonical" href="{DOMAIN}{path}">
 <link rel="alternate" hreflang="en" href="{DOMAIN}{en_path}">
