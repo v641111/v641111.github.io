@@ -139,12 +139,17 @@ def update_contracts(M, H):
             M["nand_contract"].append(na[1] if new else None)
             days = sorted(d for d in H.get("days", {}) if d[:7] == ym)
             M["dram_spot"].append(H["days"][days[-1]].get("DDR4 8Gb (1Gx8) 3200") if days else None)
+            if "nand_spot" in M:
+                wds = sorted(d for d in H.get("wafer", {}) if d[:7] == ym)
+                M["nand_spot"].append(H["wafer"][wds[-1]].get("512Gb TLC") if wds else None)
             if new:
                 auto += [f"{ym}:dram_contract", f"{ym}:nand_contract"]
             print(f"appended {ym} from TrendForce's public page")
     cut = max(0, len(ms) - KEEP)
     if cut:
-        for k in ("months", "dram_contract", "dram_spot", "nand_contract"):
+        for k in ("months", "dram_contract", "dram_spot", "nand_contract", "nand_spot"):
+            if k not in M:
+                continue
             M[k] = M[k][cut:]
     M["auto"] = sorted({a for a in auto if a[:7] >= M["months"][0]})
 
@@ -169,13 +174,19 @@ def main():
     S["date"], S["rows"] = dd, dram
     if wafer and wd:
         S["wafer_date"], S["wafer"] = wd, wafer
+        # month-end NAND spot (512Gb TLC wafer), same rule as DRAM below
+        if wd[:7] in M["months"] and "nand_spot" in M:
+            M["nand_spot"][M["months"].index(wd[:7])] = next(v for n, v, _ in wafer if n == "512Gb TLC")
     # the month-end spot point, once that month's contract price is in
     avg8 = next(v for n, v, _ in dram if n == "DDR4 8Gb (1Gx8) 3200")
     if dd[:7] in M["months"]:
         M["dram_spot"][M["months"].index(dd[:7])] = avg8
-    H = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {"_doc": "DRAMeXchange daily DRAM spot session averages, $ per chip, by quote date (Taipei).", "days": {}}
+    H = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {"_doc": "DRAMeXchange spot session averages by quote date (Taipei): days = DRAM $ per chip, wafer = NAND wafers.", "days": {}, "wafer": {}}
     H["days"][dd] = {n: v for n, v, _ in dram}
     H["days"] = dict(sorted(H["days"].items()))
+    if wafer and wd:
+        H.setdefault("wafer", {})[wd] = {n: v for n, v, _ in wafer}
+        H["wafer"] = dict(sorted(H["wafer"].items()))
     update_contracts(M, H)
     M["updated"] = datetime.date.today().isoformat()
     with open(PRICES, "w", encoding="utf-8") as fh:

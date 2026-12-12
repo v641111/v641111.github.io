@@ -1,6 +1,6 @@
 {
  "_doc": "Monthly memory prices for /industry/memory/. Contract prices are TrendForce / DRAMeXchange month-end averages as reported by Korean press (Yonhap, News1, Newsis, Edaily, Asia Economy, SBS Biz, Seoul Economic Daily, Hankyung, ZDNet Korea). Spot = DRAMeXchange session average near month end. Add one row per month after DRAMeXchange's month-end release (last business day), then run scripts/gen_industry.py. 'd' marks a value worked back from a reported month-on-month change rather than printed directly; null = not found.",
- "updated": "2026-12-12",
+ "updated": "2026-12-11",
  "months": [
   "2024-12",
   "2025-01",
@@ -216,6 +216,10 @@
    "https://www.dramexchange.com/"
   ],
   [
+   "TrendForce — weekly Memory Spot Price Update (512Gb TLC wafer spot)",
+   "https://www.trendforce.com/news/?s=Memory+Spot+Price+Update"
+  ],
+  [
    "RAMcharts — November 2026 contract prices",
    "https://ramcharts.com/news/dram-contract-prices-up-1-8-percent-november-2026/"
   ],
@@ -252,5 +256,32 @@
    "https://www.asiae.co.kr/en/article/2025073120025284463"
   ]
  ],
- "auto": []
+ "auto": [],
+ "nand_spot": [
+  2.48,
+  2.405,
+  2.42,
+  2.715,
+  2.749,
+  2.725,
+  2.683,
+  2.717,
+  2.798,
+  2.96,
+  4.576,
+  7.421,
+  13.055,
+  16.31,
+  17.948,
+  22.155,
+  21.0,
+  20.638,
+  20.069,
+  19.25,
+  21.208,
+  19.396,
+  16.883,
+  12.659
+ ],
+ "nand_spot_note": "512Gb TLC wafer spot, US$, the last weekly TrendForce print found in each month (Memory Spot Price Update). 2026-04 is the 13 Apr reading; 2024-12, 2025-01/08/10/11, 2026-02/08 may not be the final week."
 }

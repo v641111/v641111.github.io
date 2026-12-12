@@ -53,7 +53,7 @@ CSS = """
 .ind-card span{display:block;color:#94a3b8;font-size:13px;line-height:1.7}
 .ind-card.soon{opacity:.55;pointer-events:none;border-style:dashed}
 .ind-card.soon div{padding:22px 16px}
-#mm-nand .s3,#mm-idx .s3,#mm-daily .s3{stroke-dasharray:none;stroke-width:2.2}
+#mm-nand .s3,#mm-idx .s3,#mm-daily .s3{stroke-dasharray:none;stroke-width:2.2}#mm-nand .s4{stroke-width:1.9}
 @media(max-width:860px){.mm-cards,.ind-grid{grid-template-columns:1fr}}
 """
 
@@ -69,9 +69,10 @@ var st={d:'log',n:'lin'},R=[];
 function dram(){var c=nn(D.dram_contract),s=nn(D.dram_spot);ZT.line($('mm-dram'),{n:m.length,h:260,log:st.d==='log',zero:false,xfmt:lab,yfmt:money,
  series:[{ys:s,cls:'s2'},{ys:c,cls:'s1'}],
  tip:function(i){return tl(i)+'<br><i class="c1"></i>'+(Z?'合约价 ':'Contract ')+'<b>$'+c[i].toFixed(2)+'</b>'+(isFinite(s[i])?'<br><i class="c2"></i>'+(Z?'现货价 ':'Spot ')+'<b>$'+s[i].toFixed(2)+'</b>':'')}})}
-function nand(){var c=nn(D.nand_contract);ZT.line($('mm-nand'),{n:m.length,h:240,log:st.n==='log',zero:false,xfmt:lab,yfmt:money,
- series:[{ys:c,cls:'s3'}],
- tip:function(i){return tl(i)+'<br><i class="c3"></i>'+(Z?'合约价 ':'Contract ')+(isFinite(c[i])?'<b>$'+c[i].toFixed(2)+'</b>'+(D.nand_derived.indexOf(m[i])>=0?(Z?'（由涨幅推算）':' (worked back)'):''):(Z?'未找到':'not found'))}})}
+function nand(){var c=nn(D.nand_contract),s=nn(D.nand_spot||[]);ZT.line($('mm-nand'),{n:m.length,h:260,log:st.n==='log',zero:false,xfmt:lab,yfmt:money,
+ series:[{ys:s,cls:'s4'},{ys:c,cls:'s3'}],
+ tip:function(i){return tl(i)+'<br><i class="c3"></i>'+(Z?'合约价 128Gb MLC ':'Contract 128Gb MLC ')+(isFinite(c[i])?'<b>$'+c[i].toFixed(2)+'</b>'+(D.nand_derived.indexOf(m[i])>=0?(Z?'（由涨幅推算）':' (worked back)'):''):(Z?'未找到':'not found'))
+  +(isFinite(s[i])?'<br><i class="c4"></i>'+(Z?'现货价 512Gb TLC 晶圆 ':'Spot 512Gb TLC wafer ')+'<b>$'+s[i].toFixed(2)+'</b>':'')}})}
 function idx(){var a=nn(D.dram_contract),b=nn(D.nand_contract),fa=a.filter(isFinite)[0],fb=b.filter(isFinite)[0],A=a.map(function(v){return v/fa*100}),B=b.map(function(v){return v/fb*100});
  ZT.line($('mm-idx'),{n:m.length,h:230,log:true,zero:false,xfmt:lab,yfmt:function(v){return (v/100).toFixed(0)+'×'},series:[{ys:A,cls:'s1'},{ys:B,cls:'s3'}],refs:[{y:100,t:''}],
  tip:function(i){return tl(i)+'<br><i class="c1"></i>DRAM <b>'+(A[i]/100).toFixed(1)+'×</b>'+(isFinite(B[i])?'<br><i class="c3"></i>NAND <b>'+(B[i]/100).toFixed(1)+'×</b>':'')}})}
@@ -266,11 +267,19 @@ def memory_page(lang, M, C, H):
 
     # ---- NAND
     h += h2(T(zh, "NAND 闪存逐月价格", "NAND flash, month by month"),
-            T(zh, "存储卡和 U 盘用的通用型 128Gb（16Gx8）MLC 颗粒，美元/颗。这是 DRAMeXchange 唯一按月公开的 NAND 合约价，SSD 用的 TLC/QLC 晶圆价走势方向相同。",
-              "General-purpose 128Gb (16Gx8) MLC chips for memory cards and USB drives, dollars per chip. It is the one NAND contract price DRAMeXchange publishes monthly; TLC/QLC wafers for SSDs have moved the same way."))
-    h += chart(T(zh, "NAND 128Gb MLC 合约价", "NAND 128Gb MLC contract"), "mm-nand",
-               nand_story(zh, ms, nc),
-               seg("mm-nand-s", [("lin", T(zh, "线性坐标", "Linear")), ("log", T(zh, "对数坐标", "Log scale"))], "lin"))
+            T(zh, "合约价是存储卡和 U 盘用的通用型 128Gb（16Gx8）MLC 颗粒（美元/颗），这是 DRAMeXchange 唯一按月公开的 NAND 合约价。NAND 没有同一品项的现货价，现货价用 SSD 主力的 512Gb TLC 晶圆，两者是不同产品，看走势比看价差更有意义。",
+              "The contract price is the general-purpose 128Gb (16Gx8) MLC chip for memory cards and USB drives (dollars per chip), the one NAND contract price DRAMeXchange publishes monthly. There is no spot price for that same part, so spot is the 512Gb TLC wafer used in SSDs. They are different products: compare the paths, not the levels."))
+    nsp = M.get("nand_spot") or []
+    sp_s = ""
+    if any(v is not None for v in nsp):
+        spk = max((i for i in range(len(nsp)) if nsp[i] is not None), key=lambda i: nsp[i])
+        sl = max(i for i in range(len(nsp)) if nsp[i] is not None)
+        sp_s = T(zh, f"现货价用 SSD 主力的 512Gb TLC 晶圆（美元/片当量），{ym(ms[spk], zh)}见顶 ${nsp[spk]:.2f}，{ym(ms[sl], zh)}为 ${nsp[sl]:.2f}；现货先于合约价见顶回落。",
+                 f" Spot is the 512Gb TLC wafer that goes into SSDs ($ per 512Gb unit): it peaked at ${nsp[spk]:.2f} in {ms[spk]} and was ${nsp[sl]:.2f} in {ms[sl]}, turning down before the contract price.")
+    h += chart(T(zh, "NAND 合约价与现货价", "NAND contract and spot"), "mm-nand",
+               nand_story(zh, ms, nc) + sp_s,
+               seg("mm-nand-s", [("lin", T(zh, "线性坐标", "Linear")), ("log", T(zh, "对数坐标", "Log scale"))], "lin")
+               + lg([("c3", T(zh, "合约价（128Gb MLC 颗粒）", "Contract (128Gb MLC chip)")), ("c4", T(zh, "现货价（512Gb TLC 晶圆，每周报价取月末）", "Spot (512Gb TLC wafer, last weekly print of the month)"))]))
     h += chart(T(zh, f"两年涨幅对比（{ym(ms[0], zh)} = 1 倍，对数坐标）", f"Two-year rise compared ({ms[0]} = 1×, log scale)"), "mm-idx", "",
                lg([("c1", "DRAM DDR4 8Gb"), ("c3", "NAND 128Gb MLC")]))
 
@@ -278,17 +287,20 @@ def memory_page(lang, M, C, H):
     h += h2(T(zh, "逐月数据", "Monthly data"))
     h += ('<div class="ut" style="max-height:460px"><table><thead><tr><th>' + T(zh, "月份", "Month") + "</th><th>" + T(zh, "DDR4 8Gb 合约", "DDR4 8Gb contract")
           + "</th><th>" + T(zh, "环比", "m/m") + "</th><th>" + T(zh, "DDR4 8Gb 现货", "DDR4 8Gb spot") + "</th><th>" + T(zh, "NAND 128Gb 合约", "NAND 128Gb contract")
-          + "</th><th>" + T(zh, "环比", "m/m") + "</th></tr></thead><tbody>")
+          + "</th><th>" + T(zh, "环比", "m/m") + "</th><th>" + T(zh, "NAND 512Gb 晶圆现货", "NAND 512Gb wafer spot") + "</th></tr></thead><tbody>")
     for i in range(last, -1, -1):
         nv = nc[i]
         nd = "—" if nv is None else f"${nv:.2f}" + ("*" if ms[i] in M["nand_derived"] else "") + ("†" if f"{ms[i]}:nand_contract" in auto else "")
         dd = money2(dc[i]) + ("†" if f"{ms[i]}:dram_contract" in auto else "")
         h += (f"<tr><td>{ym(ms[i], zh)}</td><td>{dd}</td>{pc(mom(dc, i))}<td>{'—' if ds[i] is None else f'${ds[i]:.2f}'}</td>"
-              f"<td{' class=\"mut\"' if nv is None else ''}>{nd}</td>{pc(mom(nc, i))}</tr>")
+              f"<td{' class=\"mut\"' if nv is None else ''}>{nd}</td>{pc(mom(nc, i))}<td>{money2(nsp[i] if i < len(nsp) else None)}</td></tr>")
     h += "</tbody></table></div>"
     note = T(zh, "* 由当月公布的环比涨幅倒推。现货价为当月最后一个交易日附近的报价", "* Worked back from the reported month-on-month change. Spot is the last print of the month")
     if "2026-11" in ms:
         note += T(zh, "，2026 年 11 月为 17 日报价", "; November 2026 is the 17 November reading")
+    note += T(zh, "。NAND 晶圆现货取 TrendForce 每周报价中当月最后一期", ". NAND wafer spot is the last weekly TrendForce print of each month")
+    if "2026-04" in ms:
+        note += T(zh, "，2026 年 4 月为 13 日报价", "; April 2026 is the 13 April reading")
     note += T(zh, "。", ".")
     if auto:
         note += T(zh, " † 由 TrendForce 公开价格页自动补入（比韩国媒体转引晚约一个月）。", " † Filled in automatically from TrendForce's public price page, which runs about a month behind the press.")
@@ -338,7 +350,7 @@ def memory_page(lang, M, C, H):
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": title, "description": lede, "url": "https://zxcapitalgroup.com" + path,
           "temporalCoverage": f"{ms[0]}/{ms[last]}", "creator": {"@type": "Organization", "name": "ZX Capital"}}
     h = gh.close(h, lang, ld)
-    data = {k: M[k] for k in ("months", "dram_contract", "dram_spot", "nand_contract", "nand_derived")}
+    data = {k: M[k] for k in ("months", "dram_contract", "dram_spot", "nand_contract", "nand_derived", "nand_spot") if k in M}
     if len(days) >= 5:
         data["daily"] = [days] + [[H[d].get(k) for d in days] for k in ("DDR4 8Gb (1Gx8) 3200", "DDR5 16Gb (2Gx8) 4800/5600", "DDR4 16Gb (2Gx8) 3200")]
     js = "<script>window.MD=" + json.dumps(data, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}</script>"
