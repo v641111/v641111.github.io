@@ -43,6 +43,7 @@ _argv, sys.argv = sys.argv, ["gen_us_stocks"]
 import gen_home as gh  # noqa: E402
 import gen_cb as cb  # noqa: E402  (table CSS + sorting JS)
 import gen_cb_bonds as cbb  # noqa: E402  (chart CSS)
+import seo  # noqa: E402
 sys.argv = _argv
 g, esc = gh.g, gh.esc
 
@@ -429,8 +430,8 @@ def stock_page(lang, u, z, inf, st, peers, d, names):
             s += f"On the last year's dividends it yields about {dy:.2f}%."
     story = s.strip()
 
-    title = T(zh, f"{nm}（{t}）股价、市值、市盈率与分析师目标价 | 珍兴资本",
-              f"{nm} ({t}) stock: price, market cap, P/E and analyst targets | ZX Capital")
+    title = T(zh, f"{nm}（{t}）美股股价、市盈率、股息率与分析师目标价 | 珍兴资本",
+              f"{nm} ({t}) Stock Price, P/E Ratio, Dividend Yield & Analyst Targets | ZX Capital")
     out = gh.shell(lang, title, story[:155], path, "/stock/list/")
     out = out.replace("</head>", f"<style>{cb.CB_CSS}{cbb.BOND_CSS}{CSS}</style></head>")
     out += '<div class="hx cb us">'
@@ -537,9 +538,30 @@ def stock_page(lang, u, z, inf, st, peers, d, names):
             "数据来源：股价、财务和分析师目标价来自 Yahoo Finance；标普 500 成分、GICS 板块、总部与纳入日期来自维基百科的标普 500 成分股列表；纳斯达克 100 成分来自纳斯达克官网；中文名称与行业名称来自东方财富。收益率按复权价（含分红再投资）计算。本页由程序每日生成，仅供研究参考，不构成投资建议。",
             "Sources: prices, financials and analyst targets from Yahoo Finance; S&P 500 membership, GICS sector, headquarters and date added from Wikipedia's list of S&P 500 companies; Nasdaq-100 membership from Nasdaq. Returns use adjusted prices with dividends reinvested. Generated daily; for research, not investment advice.")
             + "</p></div>")
-    ld = {"@context": "https://schema.org", "@type": "Corporation", "name": inf.get("longName") or u["n"],
-          "tickerSymbol": t, "url": DOMAIN + path, "description": story[:300]}
-    out = gh.close(out, lang, ld)
+    qas = []
+    if pe is not None or fpe is not None:
+        zp = ([f"市盈率（TTM）为 {x_(pe)} 倍"] if pe is not None else []) + ([f"按分析师预期盈利计算的预期市盈率为 {x_(fpe)} 倍"] if fpe else [])
+        ep = ([f"{x_(pe)} times trailing earnings"] if pe is not None else []) + ([f"{x_(fpe)} times forward earnings"] if fpe else [])
+        qas.append((T(zh, f"{nm}（{t}）的市盈率是多少？", f"What is the P/E ratio of {nm} ({t})?"),
+                    T(zh, f"截至 {when}，{nm}的" + "，".join(zp) + "。", f"As of {when}, {nm} trades at " + " and ".join(ep) + ".")))
+    qas.append((T(zh, f"{nm}分红吗？股息率多少？", f"Does {nm} ({t}) pay a dividend?"),
+                T(zh, f"按过去一年的分红计算，股息率约 {dy:.2f}%。" if dy else f"{nm}目前不派发现金股息。",
+                  f"Yes. On the last year's dividends it yields about {dy:.2f}%." if dy else f"{nm} does not currently pay a cash dividend.")))
+    if tgt and nan and up is not None:
+        qas.append((T(zh, f"分析师对{nm}的目标价是多少？", f"What is the analyst price target for {nm} ({t})?"),
+                    T(zh, f"{nan} 位分析师的平均目标价为 ${tgt:,.2f}，比现价 ${price:,.2f} {'高' if up >= 0 else '低'} {abs(up):.1f}%。",
+                      f"The average target of {nan} analysts is ${tgt:,.2f}, {abs(up):.1f}% {'above' if up >= 0 else 'below'} the ${price:,.2f} price.")))
+    if st.get("r1y") is not None:
+        qas.append((T(zh, f"{nm}近一年涨了多少？", f"How has {nm} ({t}) stock performed over the past year?"),
+                    T(zh, f"含分红的总回报近一年为 {pc(st['r1y'])}" + (f"，近 5 年年化 {pc(st['cagr'])}" if st.get("cagr") is not None else "")
+                      + f"，5 年内最大回撤 {pc(st['mdd'], 1, False)}。",
+                      f"Its total return over the past year is {pc(st['r1y'])}" + (f", {pc(st['cagr'])} a year over five years" if st.get("cagr") is not None else "")
+                      + f", with a worst fall of {pc(st['mdd'], 1, False)}.")))
+    out = out.replace('<p class="src">', seo.faq_html(qas, T(zh, "常见问题", "Questions")) + '<p class="src">', 1)
+    crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美股", "US"), f"{p}/us/"),
+              (T(zh, "全部个股", "All stocks"), f"{p}/stock/list/"), (nm, path)]
+    out = gh.close(out, lang, seo.ld({"@type": "Corporation", "name": inf.get("longName") or u["n"], "tickerSymbol": t,
+                                      "url": DOMAIN + path, "description": story[:300]}, crumbs, qas, when))
     out = out.replace("</body>", f"<script>{cb.CB_JS}{JS}</script></body>")
     g.page(path.lstrip("/"), out)
     return path

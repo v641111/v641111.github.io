@@ -61,6 +61,10 @@ TOOLS = {
                                "against each board's float."),
         zh=("解禁日历", "前后各 12 个月的限售解禁规模，按板块拆分，并对照各板块流通市值。"),
         src="/data/unlock.json", ts="fetched_utc", stale=80),
+    "/a-share/stock/": dict(
+        en=("Stocks", "A page for each of 1,500 larger A-shares: PE and PB against their own five years, results, dividends, lockups."),
+        zh=("A股个股", "约 1500 只大中盘股各有单独页面：市盈率和市净率的 5 年分位、业绩、分红、收入构成与解禁。"),
+        src="/data/a_stocks.json", ts="fetched_utc", stale=80),
     "/a-share/new-funds/": dict(
         en=("New Fund Issuance", "How much new Chinese mutual funds raise each month, equity split from bonds, "
                                  "against the CSI 300."),
@@ -950,6 +954,7 @@ SOURCES = [
     ("/a-share/unlock/", ("Eastmoney data centre (lockup schedule); SSE and SZSE market overviews (float)",
                           "东方财富数据中心（限售解禁）；上交所、深交所市场概况（流通市值）"),
      ("Daily", "每日")),
+    ("/a-share/stock/", ("Eastmoney data centre (valuation, results, profiles, lockups); Tencent forward-adjusted prices", "东方财富数据中心（估值、业绩、公司资料、解禁）；腾讯前复权行情"), ("Each trading day", "每个交易日")),
     ("/a-share/new-funds/", ("Eastmoney Tiantian fund new-issue lists; Eastmoney CSI 300 monthly",
                              "天天基金新发基金（新成立与在售）；东方财富沪深 300 月线"), ("Daily", "每日")),
     (LOF, ("Eastmoney fund notices and NAV; Tencent quotes; Sina index quotes",

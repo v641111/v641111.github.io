@@ -632,7 +632,11 @@ def gen_strategy(lang, d, bs, res, today, s):
     rows = res[key]
     lede = (f"今天符合条件的有 {len(rows)} 只。" if zh else f"{len(rows)} bonds qualify today. ") + \
            (tz[0] if zh else te[0])
-    title = (f"可转债{FULL[key][0]}：今日 {len(rows)} 只符合条件 | 珍兴资本" if zh else
+    SEOT = {"tanbing": "低价可转债一览（摊大饼策略）", "shuangdi": "双低可转债排名（双低策略）",
+            "zhuangu": "负溢价可转债一览（转股套利）", "qiangshu": "可转债强赎一览：已公告强赎与接近强赎",
+            "xiaxiu": "可转债下修一览：满足下修条件的转债", "huishou": "可转债回售一览：接近回售触发价的转债",
+            "wangge": "可转债网格交易标的"}
+    title = (f"{SEOT[key]}，今日 {len(rows)} 只，每日更新 | 珍兴资本" if zh else
              f"Convertible bonds, {ne.lower()} screen | ZX Capital")
     h = gh.shell(lang, title, lede[:150], path, "/cb/")
     h = h.replace("</head>", f"<style>{CB_CSS}</style></head>")

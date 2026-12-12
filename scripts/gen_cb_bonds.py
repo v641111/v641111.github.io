@@ -34,6 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_cb_bonds"]
 import gen_cb as cb  # noqa: E402
+import seo  # noqa: E402
 sys.argv = _argv
 gh, g, esc = cb.gh, cb.g, cb.esc
 
@@ -401,6 +402,8 @@ def page(b, t, h, today, d, res, by_dl, rank_dl):
     if rank_dl:
         tags.append(f'<span>双低排名 {rank_dl} / {len(by_dl)}</span>')
     tags.append(f'<a href="https://quote.eastmoney.com/bond/{mkt(code)}{code}.html" target="_blank" rel="noopener">东方财富行情 ↗</a>')
+    if b["stock_code"] and os.path.exists(os.path.join(ROOT, "zh", "a-share", "stock", f'{b["stock_code"]}.html')):
+        tags.append(f'<a href="/zh/a-share/stock/{b["stock_code"]}.html">正股页：{esc(b["stock"] or "")}</a>')
     if b["stock_code"]:
         tags.append(f'<a href="https://quote.eastmoney.com/{smkt(b["stock_code"])}{b["stock_code"]}.html" target="_blank" rel="noopener">正股 {esc(b["stock"] or "")} ↗</a>')
 
@@ -451,7 +454,7 @@ def page(b, t, h, today, d, res, by_dl, rank_dl):
                       f'<script type="application/json" id="hd">{json.dumps(h, separators=(",", ":"))}</script>')
 
     # ------------------------------------------------ assemble
-    title = f"{name}（{code}）：溢价率、强赎与回售进度、到期收益率 | 珍兴资本"
+    title = f"{name}（{code}）强赎、下修、回售进度，溢价率与到期收益率 | 珍兴资本"
     desc = story[:150]
     out = gh.shell("zh", title, desc, path, "/cb/")
     out = re.sub(r'<link rel="alternate" hreflang="(?:en|x-default)"[^>]*>\n?', "", out)
@@ -483,11 +486,45 @@ def page(b, t, h, today, d, res, by_dl, rank_dl):
     out += chart_html
     out += f'<section class="cbsec"><h2>主要条款</h2>{terms}{clauses}</section>'
     out += near
+    # ------------------------------------------------ questions people search for
+    qas = []
+    if st and st[0] == "called":
+        a = "已经公告强制赎回" + (f"，赎回登记日 {st[1]}" if st[1] else "") + (f"，赎回价 {st[2]:.3f} 元" if st[2] else "") + "。登记日后未卖出或转股的部分按赎回价收回。"
+    elif not in_conv:
+        a = f"还没进入转股期（{b['conv_start']} 开始），在此之前不计算强赎天数。"
+    elif call_gap is None:
+        a = ""
+    elif call_gap <= 0:
+        a = (f"正股 {b['sp']:.2f} 元已在强赎触发价 {b['call_trig']:.2f} 元上方"
+             + (f"，满足连续 {crule[0]} 个交易日中 {crule[1]} 天不低于触发价后公司可以选择强赎" if crule else "")
+             + ("；但公司最近已公告不强赎" if st and st[0] == "waived" else "") + "。是否强赎以公司公告为准。")
+    else:
+        a = (f"目前离强赎还差 {call_gap:.1f}%：正股 {b['sp']:.2f} 元，强赎触发价 {b['call_trig']:.2f} 元"
+             + (f"（转股价的 {crule[2]}%）" if crule else "") + "。")
+    qas.append((f"{name}会强赎吗？", a))
+    if b["prem"] is not None and b["value"] is not None:
+        qas.append((f"{name}的转股溢价率是多少？", f"最近收盘价 {b['price']:.3f} 元，转股价值 {b['value']:.2f}，转股溢价率 {b['prem']:.2f}%"
+                    + (f"，双低值 {b['dl']:.1f}，在全部 {len(by_dl)} 只转债里从低到高排第 {rank_dl}" if b["dl"] is not None and rank_dl else "") + "。"))
+    if b["ytm"] is not None:
+        qas.append((f"{name}的到期收益率是多少？", f"按现价买入持有到 {b['expire']} 到期"
+                    + (f"（到期按 {b['redeem']:.0f} 元赎回，含最后一期利息）" if b["redeem"] else "")
+                    + f"，税前年化收益率约 {b['ytm']:.2f}%" + (f"，剩余 {b['years']:.2f} 年。" if b["years"] is not None else "。")))
+    if r is not None:
+        qas.append((f"{name}会下修转股价吗？", f"正股价是转股价的 {r:.0f}%，"
+                    + ("低于常见下修条款的 85% 线，具备提议下修的条件，但下修要董事会提议、股东大会通过，以公告为准。" if r < 85
+                       else "高于常见下修条款的 85% 线，一般不满足下修条件。")))
+    if t and t.get("RESALE_CLAUSE") and not prule:
+        qas.append((f"{name}可以回售吗？", "没有“股价跌破转股价一定比例即可回售”的有条件回售条款，只有募集资金用途变更时的附加回售。"))
+    elif prule and b["put_trig"]:
+        qas.append((f"{name}可以回售吗？", ((f"已进入回售期（{put_from} 起）" if put_from <= tdy else f"回售期 {put_from} 起") if put_from else "有条件回售")
+                    + f"，回售触发价 {b['put_trig']:.2f} 元（转股价的 {prule[2]}%）"
+                    + (f"，正股目前高于回售线 {put_gap:.1f}%" if put_gap is not None and put_gap > 0 else "，正股目前已低于回售线" if put_gap is not None else "") + "。"))
+    out += seo.faq_html(qas)
     out += cb.disclaimer(True) + "</div>"
-    out = gh.close(out, "zh", {"@context": "https://schema.org", "@type": "Dataset",
-                               "name": f"{name}（{code}）可转债数据", "description": desc,
-                               "url": DOMAIN + path, "dateModified": d["fetched_utc"],
-                               "creator": {"@type": "Organization", "name": "ZX Capital"}})
+    crumbs = [("首页", "/zh/"), ("可转债", "/zh/cb/"), (name, path)]
+    out = gh.close(out, "zh", seo.ld({"@type": "Dataset", "name": f"{name}（{code}）可转债数据", "description": desc,
+                                      "url": DOMAIN + path, "creator": {"@type": "Organization", "name": "ZX Capital"}},
+                                     crumbs, qas, d["fetched_utc"]))
     out = out.replace("</body>", f"<script>{cb.CB_JS}{BOND_JS}</script></body>")
     g.page(f"zh/cb/{code}/index.html", out)
     return path

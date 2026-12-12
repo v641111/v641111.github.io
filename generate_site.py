@@ -83,6 +83,7 @@ SECTIONS = [
         ("/defi/", "DeFi Yields", "DeFi 收益"),
     ]),
     ("ashare", "China Stocks", "A股", [
+        ("/a-share/stock/", "Stocks", "A股个股"),
         ("/a-share/unlock/", "Lockup Expiries", "解禁日历"),
         ("/a-share/new-funds/", "New Fund Issuance", "新发基金"),
         ("https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
@@ -2748,6 +2749,21 @@ def gen_sitemap():
             if fn.endswith('.html') and fn[:-5] not in have and fn != 'index.html':
                 add(f'/stock/{fn}', 'daily', '0.6')
                 add(f'/zh/stock/{fn}', 'daily', '0.6')
+
+    # Monthly lockup pages (scripts/gen_unlock_months.py), Chinese only
+    u_dir = os.path.join(OUT, 'zh', 'a-share', 'unlock')
+    if os.path.isdir(u_dir):
+        for fn in sorted(os.listdir(u_dir)):
+            if len(fn) == 7 and fn[4] == '-' and os.path.exists(os.path.join(u_dir, fn, 'index.html')):
+                add(f'/zh/a-share/unlock/{fn}/', 'daily', '0.6')
+
+    # A-share stock pages (scripts/gen_a_stocks.py), Chinese only
+    a_dir = os.path.join(OUT, 'zh', 'a-share', 'stock')
+    if os.path.isdir(a_dir):
+        add('/zh/a-share/stock/', 'daily', '0.8')
+        for fn in sorted(os.listdir(a_dir)):
+            if fn.endswith('.html') and fn[:6].isdigit():
+                add(f'/zh/a-share/stock/{fn}', 'daily', '0.6')
 
     # One page per listed convertible (scripts/gen_cb_bonds.py), Chinese only
     cb_dir = os.path.join(OUT, 'zh', 'cb')

@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_industry_ai"]
 import gen_industry as gi  # noqa: E402
+import seo  # noqa: E402
 sys.argv = _argv
 gh, ui, g, esc, T = gi.gh, gi.ui, gi.g, gi.esc, gi.T
 h2, chart, lg, seg, kpis, pc = gi.h2, gi.chart, gi.lg, gi.seg, gi.kpis, gi.pc
@@ -147,6 +148,7 @@ def header(zh, p, title, lede, meta):
 
 def finish(h, lang, path, title, lede, data):
     h += "</div>"
+    h += seo.related(h, lang)
     h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": lede,
                            "url": "https://zxcapitalgroup.com" + path, "author": {"@type": "Organization", "name": "ZX Capital"}})
     js = "<script>window.AI=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}</script>"

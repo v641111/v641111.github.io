@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_industry"]
 import gen_home as gh  # noqa: E402
+import seo  # noqa: E402
 import tools_ui as ui  # noqa: E402
 sys.argv = _argv
 g = gh.g
@@ -545,6 +546,7 @@ def memory_page(lang, M, C, H, HI):
     h += ('<ul class="mm-src">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in M["sources"]) + "</ul>")
     h += '<p class="tdisc">' + T(zh, "TrendForce / DRAMeXchange 的完整价格库需要付费，这里的月度数据来自其每月月底公开发布、并被韩国主流媒体转引的数字。仅供研究参考，不构成投资建议。",
                                   "TrendForce / DRAMeXchange's full price database is paid. The monthly figures here are the ones it releases publicly at each month end and the Korean press reports. For research only, not investment advice.") + "</p></div>"
+    h += seo.related(h, lang)
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": title, "description": lede, "url": "https://zxcapitalgroup.com" + path,
           "temporalCoverage": f"{ms[0]}/{ms[last]}", "creator": {"@type": "Organization", "name": "ZX Capital"}}
     h = gh.close(h, lang, ld)

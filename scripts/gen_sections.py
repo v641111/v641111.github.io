@@ -871,6 +871,16 @@ def gen_unlock(lang):
         h += (f'<section class="ucard"><h2>{esc(title)}</h2>'
               f'<p class="sub">{esc(sub)}</p>{wrap}</section>')
 
+    mfile = os.path.join(ROOT, "data", "unlock_months.json")
+    if zh and os.path.exists(mfile):
+        ms = json.load(open(mfile, encoding="utf-8")).get("months") or []
+        if ms:
+            h += ('<section class="ucard"><h2>按月查看解禁明细</h2><p class="sub">每个月一页，列出全部解禁批次，'
+                  '按解禁市值排序；有单独页面的公司可以点进去看估值和业绩。</p><div class="umonths">'
+                  + "".join(f'<a href="/zh/a-share/unlock/{m}/">{int(m[:4])}年{int(m[5:])}月</a>' for m in ms)
+                  + '</div></section>'
+                  '<style>.umonths{display:flex;flex-wrap:wrap;gap:8px}.umonths a{padding:6px 12px;border:1px solid #1e293b;'
+                  'border-radius:8px;color:#cbd5e1;font-size:13.5px;text-decoration:none}.umonths a:hover{border-color:#00dc82;color:#00dc82}</style>')
     h += f'<p class="unote">{esc(L["src"])}</p>'
     h += (f'<p class="unote">{"数据截至" if zh else "Data as of"} {d["asof"]} · '
           f'{d["records"]:,} {"条解禁记录" if zh else "expiry records"} · '
