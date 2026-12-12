@@ -631,7 +631,7 @@ def gen_home(lang, today):
             "A-share lockup expiries and LOF arbitrage, Hong Kong IPO calendar, US valuation "
             "dashboard and options yields. Primary-source data, rebuilt daily, every page dated.")
     h = shell(lang, title, desc, path).replace(
-        "</head>", '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet"></head>', 1)
+        "</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@500;700&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@500;700&display=swap"></noscript></head>', 1)
     h += '<div class="hx">'
 
     # --- hero

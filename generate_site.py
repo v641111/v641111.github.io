@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--bdr);padding:40px 20px 24px;background:var(--b
 .ndrop{position:relative;display:inline-block}.ndrop .ndt{color:#94a3b8;font-size:13px;font-weight:500;cursor:default;white-space:nowrap;transition:color .2s}.ndrop .ndt i{font-style:normal;font-size:9px;margin-left:4px;opacity:.75}.ndrop:hover .ndt,.ndrop:focus-within .ndt{color:#00dc82}.ndrop::after{content:"";position:absolute;top:100%;left:0;right:0;height:12px}.ndm{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%) translateY(-5px);min-width:178px;background:#0d1117;border:1px solid #1e2636;border-radius:11px;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}.ndrop:hover .ndm,.ndrop:focus-within .ndm{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.ndm a{display:block;padding:9px 13px;border-radius:8px;font-size:13px;color:#94a3b8;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}.ndm a:hover{background:rgba(0,220,130,.1);color:#00dc82}.ndm a.ndcur{color:#00dc82;font-weight:700;background:rgba(0,220,130,.07)}.mmenu .ndgrp{display:block;padding:10px 0 4px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b}@media(max-width:768px){.ndrop{display:none!important}}@media(max-width:768px){.nlinks{display:none!important}.mbtn{display:flex!important}.g4,.sg{grid-template-columns:repeat(2,1fr)}.dh{flex-direction:column;align-items:flex-start}.dp{margin-left:0;text-align:left}.hero h1{font-size:32px!important}.mmenu.open{display:block!important}}
 @media(max-width:500px){td,th{padding:10px;font-size:12px}.g3{grid-template-columns:repeat(2,1fr)}}"""
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>'
 
 def e(s): return html.escape(str(s))
 
@@ -1024,7 +1024,10 @@ def gen_crypto_detail(crypto, lang='en'):
     title = f"{s} {n}：价格、市值与涨跌 | 珍兴资本 ZX Capital" if lang=="zh" else f"{s} Analysis - {n} Price & Data | ZX Capital"
     desc_text = crypto['desc_zh'] if lang=='zh' else crypto['desc']
     
-    h = head(title, f"{n} ({s}): {crypto['p']}, Market cap {crypto['mc']}.", path, lang)
+    _lead = re.sub(r'<[^>]+>', '', desc_text or '')
+    meta = (f"{n}（{s}）最新价 {crypto['p']}，市值 {crypto['mc']}。{_lead}" if lang == 'zh'
+            else f"{n} ({s}) price {crypto['p']}, market cap {crypto['mc']}. {_lead}")
+    h = head(title, meta[:150].rstrip(), path, lang)
     h += nav(lang)
     h += f'<section class="sec">'
     h += f'<div class="bc"><a href="{prefix}/">{"首页" if lang=="zh" else "Home"}</a> <span>/</span> <a href="{prefix}/crypto/">{"加密货币" if lang=="zh" else "Crypto"}</a> <span>/</span> <span style="color:var(--t)">{s}</span></div>'
