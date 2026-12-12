@@ -221,7 +221,9 @@ def fred(series="APU000072610"):
 
 
 # ---------------------------------------------------------------- prices
-def prices():
+def prices(old=None):
+    """Weekly closes. A ticker Yahoo returns empty or patchy for (it happens to Shenzhen
+    listings from US runners) keeps its last good closes, matched by date."""
     import yfinance as yf
     out = {}
     for grp, lst in BASKETS.items():
@@ -229,7 +231,18 @@ def prices():
         df = yf.download(tick, period="3y", interval="1wk", auto_adjust=True, progress=False)["Close"]
         df = df.dropna(how="all")
         out[grp] = {"dates": [d.strftime("%Y-%m-%d") for d in df.index],
-                    "items": [{"t": t, "zh": zh, "en": en, "c": [None if v != v else round(float(v), 3) for v in df[t]]} for t, zh, en in lst if t in df]}
+                    "items": [{"t": t, "zh": zh, "en": en, "c": [None if v != v else round(float(v), 3) for v in df[t]] if t in df else []} for t, zh, en in lst]}
+        prev = (old or {}).get(grp) or {}
+        for it in out[grp]["items"]:
+            if sum(v is not None for v in it["c"]) >= len(out[grp]["dates"]) / 2:
+                continue
+            po = next((x for x in prev.get("items", []) if x["t"] == it["t"]), None)
+            if po:
+                by = dict(zip(prev["dates"], po["c"]))
+                it["c"] = [by.get(d) for d in out[grp]["dates"]]
+                it["stale"] = True
+                print(f"::warning::{it['t']}: no fresh prices, kept last good closes")
+        out[grp]["items"] = [it for it in out[grp]["items"] if any(v is not None for v in it["c"])]
     return out
 
 
@@ -238,7 +251,7 @@ def main():
     skip = set(os.environ.get("INDUSTRY_SKIP", "").split(","))
     D = {"updated": TODAY}
     jobs = [("epoch", epoch), ("capex", lambda: edgar(HYPERSCALERS, CAPEX_TAGS)), ("us_optical", lambda: edgar(US_OPTICAL, REV_TAGS)),
-            ("cn_optical", eastmoney), ("elec_price", fred), ("prices", prices)]
+            ("cn_optical", eastmoney), ("elec_price", fred), ("prices", lambda: prices(old.get("prices")))]
     for k, fn in jobs:
         if k in skip:
             D[k] = old.get(k)

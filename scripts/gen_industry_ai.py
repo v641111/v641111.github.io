@@ -331,6 +331,8 @@ def ret_table(zh, blk):
     for it in blk["items"]:
         c = it["c"]
         last = next((v for v in reversed(c) if v), None)
+        if last is None:
+            continue
         f = next((v for v in c if v), None)
         y1 = next((v for v in c[i1:] if v), None)
         h += (f'<tr><td class="nm">{esc(it["zh"] if zh else it["en"])}</td><td>{it["t"].replace(".SZ", "")}</td><td>{last:,.2f}</td>'
