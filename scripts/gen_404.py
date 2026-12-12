@@ -34,7 +34,8 @@ def main():
           '<p>链接可能写错了，或者页面已经搬家。下面是全站所有板块。<br>This page does not exist. The link may be mistyped, or the page has moved.</p>'
           '<div class="go"><a href="/zh/">回到首页</a><a href="/">English home</a><a href="/zh/calculator/">工具</a></div>'
           f'<div class="gr">{cols}</div></div>')
-    g.page("404.html", gh.close(h, "zh", None))
+    out = gh.close(h, "zh", None).replace('href="/zh/404.html" class="lbtn"', 'href="/" class="lbtn"')
+    g.page("404.html", out)
     print("wrote /404.html")
 
 
