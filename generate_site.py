@@ -70,6 +70,7 @@ SECTIONS = [
         ("/us-stock/", "Technical Screener", "技术面筛选"),
         ("/etf/", "ETF Picks", "精选ETF"),
         ("/stock/", "Stock Picks", "精选个股"),
+        ("/stock/list/", "All Stocks", "全部个股"),
     ]),
     ("gold", "Gold", "黄金", [
         ("/gold/", "Gold Dashboard", "金价看板"),
@@ -2735,6 +2736,17 @@ def gen_sitemap():
         add(f'{p}/us-stock/', 'daily', '0.9')
         for us_slug in ['rsi','golden-cross','macd-rsi','bollinger','volume','oversold','kline']:
             add(f'{p}/us-stock/{us_slug}.html', 'daily')
+
+    # Every S&P 500 / Nasdaq-100 stock without a template page (scripts/gen_us_stocks.py)
+    have = {s["t"] for s in STOCKS} | {"MAR"}
+    st_dir = os.path.join(OUT, 'stock')
+    if os.path.isdir(os.path.join(st_dir, 'list')):
+        add('/stock/list/', 'daily', '0.8')
+        add('/zh/stock/list/', 'daily', '0.8')
+        for fn in sorted(os.listdir(st_dir)):
+            if fn.endswith('.html') and fn[:-5] not in have and fn != 'index.html':
+                add(f'/stock/{fn}', 'daily', '0.6')
+                add(f'/zh/stock/{fn}', 'daily', '0.6')
 
     # One page per listed convertible (scripts/gen_cb_bonds.py), Chinese only
     cb_dir = os.path.join(OUT, 'zh', 'cb')

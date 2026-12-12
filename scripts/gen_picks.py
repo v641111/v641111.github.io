@@ -727,6 +727,9 @@ def stock_index(lang, d, ST):
              + T(zh, "公司", "Company") + "</th><th>" + T(zh, "价格", "Price") + "</th><th>" + T(zh, "市值", "Mkt cap") + "</th><th>" + T(zh, "技术面", "Technicals") + "</th><th>" + T(zh, "市盈率", "P/E") + "</th><th>" + T(zh, "股息率", "Yield")
              + "</th><th>" + T(zh, "今年", "YTD") + "</th><th>" + T(zh, "近1年", "1Y") + "</th><th>" + T(zh, "5年年化", "5Y /yr") + "</th><th>" + T(zh, "10年年化", "10Y /yr") + "</th><th>"
              + T(zh, "最大回撤", "Max fall") + f"</th></tr></thead><tbody>{rows}</tbody></table></div></section>")
+    body += (f'<a class="pcard" href="{p}/stock/list/" style="display:block;margin-top:34px;padding:20px 22px">'
+             f'<b style="font-size:16px;color:#f1f5f9">{T(zh, "全部标普 500 与纳斯达克 100 个股 →", "All S&P 500 and Nasdaq-100 stocks →")}</b>'
+             f'<p style="margin-top:6px">{T(zh, "500 多只成分股各有单独页面：股价、市值、市盈率、股息、5 年走势、分析师目标价和同板块对比。", "500-plus constituents, each with its own page: price, market cap, P/E, yield, five-year chart, analyst targets and sector peers.")}</p></a>')
     body += full_table("stock", lang)
     title = T(zh, "精选个股：苹果、谷歌、Meta、特斯拉、摩根大通、伯克希尔、强生、万豪", "Stock picks: Apple, Alphabet, Meta, Tesla, JPMorgan, Berkshire, J&J, Marriott")
     desc = T(zh, "我们长期关注的美股公司：公司介绍、看点与风险、近 10 年回测和定投收益、财务数据。",

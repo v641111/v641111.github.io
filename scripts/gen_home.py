@@ -106,6 +106,10 @@ TOOLS = {
         en=("Stocks", "63 US companies: multiples, margins, growth and quarterly revenue."),
         zh=("个股", "63 家美国公司的估值倍数、利润率、增速与季度营收。"),
         src="/data/market.json", ts="fetched_utc", stale=80),
+    "/stock/list/": dict(
+        en=("All Stocks", "Every S&P 500 and Nasdaq-100 stock: price, P/E, yield, analyst targets, sector peers."),
+        zh=("全部个股", "标普 500 与纳斯达克 100 全部成分股：股价、市盈率、股息、分析师目标价与同板块对比。"),
+        src="/data/us_stocks.json", ts="fetched_utc", stale=80),
     "/gold/": dict(
         en=("Gold Dashboard", "Gold in dollars and yuan, drawdowns, real rates, the silver ratio, against stocks and bitcoin."),
         zh=("金价看板", "国际金价与人民币克价、历次回撤、实际利率、金银比，和股票、比特币对比。"),
@@ -960,6 +964,7 @@ SOURCES = [
     ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
+    ("/stock/list/", ("Yahoo Finance; Wikipedia S&P 500 list; Nasdaq", "Yahoo Finance；维基百科标普 500 成分股列表；纳斯达克"), ("Daily after the US close", "美股收盘后每日")),
     ("/gold/", ("Yahoo Finance (COMEX gold futures), FRED real yields", "Yahoo Finance（COMEX 黄金期货）、FRED 实际利率"), ("Daily", "每日")),
     ("/btc/", ("Yahoo Finance", "Yahoo Finance"), ("Daily", "每日")),
     ("/crypto/", ("CoinGecko", "CoinGecko"), ("Daily", "每日")),

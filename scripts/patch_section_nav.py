@@ -115,9 +115,13 @@ def current_for(path):
     if p.startswith("/zh/"):
         p = p[3:]
     # single pages inside a group first, or the group check below swallows them
-    for seg in ("/a-share/unlock/", "/a-share/new-funds/"):
+    for seg in ("/a-share/unlock/", "/a-share/new-funds/", "/stock/list/"):
         if p.startswith(seg):
             return seg
+    # the per-stock pages of gen_us_stocks.py sit beside the template ones
+    m = re.match(r"/stock/([A-Z][A-Z.]*)\.html$", p)
+    if m and m.group(1) not in {x["t"] for x in g.STOCKS} | {"MAR"}:
+        return "/stock/list/"
     for seg, key in (("/a-share/", "ashare"), ("/cb/", "/cb/"), ("/hk/", "hk"),
                      ("/valuation/", "/valuation/"), ("/us-stock/", "/us-stock/"),
                      ("/etf/", "/etf/"), ("/stock/", "/stock/"), ("/us/", "us"),
