@@ -1,9 +1,12 @@
-name: Refresh memory spot prices
+name: Refresh industry research
 
 # /industry/memory/: DRAMeXchange posts DRAM spot prices around 18:10 Taipei
 # (10:10 UTC) on trading days. This takes them off its public home page, adds
 # the day to data/memory_spot.json and rebuilds the four /industry/ pages.
 # Monthly contract prices stay hand-kept in content/memory_prices.json.
+# /industry/ai/, /optical/, /power/: update_industry_ai.py pulls Epoch AI data
+# centres, SEC capex and revenue, East Money filings, FRED power prices and
+# yfinance baskets into data/industry_ai.json; a failed source keeps its last data.
 # GitHub cron can fire hours late; the page prints the quote date either way.
 on:
   schedule:
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -28,22 +31,26 @@ jobs:
         with:
           python-version: '3.12'   # PEP 701 f-strings in generate_site.py
 
+      - run: pip install --quiet yfinance
+
       - name: Fetch spot prices and rebuild pages
         env:
           PYTHONIOENCODING: utf-8
         run: |
           python scripts/update_memory_spot.py
+          python scripts/update_industry_ai.py || echo "industry_ai update failed; keeping last data"
           python scripts/gen_industry.py
+          python scripts/gen_industry_ai.py
 
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- content/memory_prices.json data/memory_spot.json industry zh/industry
+          git add -- content/memory_prices.json data/memory_spot.json data/industry_ai.json industry zh/industry
           if git diff --quiet --staged; then
             echo "No changes."
           else
-            git commit -q -m "data: memory spot prices ($(date -u +%Y-%m-%d))"
+            git commit -q -m "data: industry research ($(date -u +%Y-%m-%d))"
             for i in 1 2 3; do
               git pull -q --rebase -X theirs || git rebase --abort || true
               git push -q && break

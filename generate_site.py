@@ -92,7 +92,10 @@ SECTIONS = [
         ("/hk/", "Overview", "板块概览"),
     ]),
     ("industry", "Industry Research", "行业研究", [
+        ("/industry/ai/", "AI Compute", "AI 算力"),
         ("/industry/memory/", "Memory Chips", "存储"),
+        ("/industry/optical/", "Optical Modules", "光模块"),
+        ("/industry/power/", "Power", "电力"),
     ]),
 ]
 
@@ -2696,6 +2699,8 @@ def gen_sitemap():
         add(f'{p}/us/', 'weekly', '0.9')
         add(f'{p}/industry/', 'monthly', '0.8')
         add(f'{p}/industry/memory/', 'monthly', '0.9')
+        for _s in ('ai', 'optical', 'power'):
+            add(f'{p}/industry/{_s}/', 'monthly', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
         for calc in ['portfolio','compound','fire','cost-of-living']:
             add(f'{p}/calculator/{calc}.html', 'monthly')

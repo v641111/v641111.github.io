@@ -7,6 +7,7 @@ DRAMeXchange's month-end contract release and re-run. Photos and their credits
 are in assets/industry/.
 """
 import json
+import datetime
 import math
 import os
 import sys
@@ -52,7 +53,7 @@ CSS = """
 .ind-card div{padding:14px 16px 16px}
 .ind-card b{display:block;color:#f1f5f9;font-size:17px;margin-bottom:6px}
 .ind-card span{display:block;color:#94a3b8;font-size:13px;line-height:1.7}
-.ind-card.soon{opacity:.55;pointer-events:none;border-style:dashed}
+.ind-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.ind-fig{position:relative;height:200px;background:radial-gradient(120% 90% at 100% 0,rgba(167,139,250,.10),transparent 60%),#070a10;border-bottom:1px solid #161d2a;padding:0!important}.ind-fig svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px}.ind-fig p{position:relative;margin:0;padding:18px 18px 0}.ind-fig strong{display:block;font-family:'Space Mono',monospace;font-size:34px;line-height:1.1}.ind-fig small{display:block;color:#94a3b8;font-size:12.5px;margin-top:4px}.ind-card.soon{opacity:.55;pointer-events:none;border-style:dashed}
 .ind-card.soon div{padding:22px 16px}
 #mm-nand .s3,#mm-idx .s3,#mm-daily .s3{stroke-dasharray:none;stroke-width:2.2}#mm-nand .s4{stroke-width:1.9}
 .zx-hero{position:relative;border:1px solid #1d2a3a;border-radius:20px;padding:22px 22px 12px;margin:4px 0 18px;overflow:hidden;
@@ -83,7 +84,7 @@ html[lang=zh] .zx-tb .spk.up{stroke:#f04a5a}html[lang=zh] .zx-tb .spk.dn{stroke:
 html[lang=en] .zx-tb .spk.up{stroke:#16c784}html[lang=en] .zx-tb .spk.dn{stroke:#f04a5a}
 .zx-tb .spk.fl{stroke:#94a3b8}
 .zx-tb tr.gp td{background:#0d1219;color:#94a3b8;font-family:inherit;text-align:left;font-size:12px;letter-spacing:.04em}
-@media(max-width:860px){.mm-cards,.ind-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.mm-cards,.ind-grid,.ind-grid.g2{grid-template-columns:1fr}}
 @media(max-width:640px){.zx-hero{padding:16px 12px 8px;border-radius:16px}.zx-chips div{min-width:0;flex:1 1 40%}.zx-ctl .lg{margin:0 0 8px}}
 """
 
@@ -556,24 +557,68 @@ def memory_page(lang, M, C, H, HI):
     return path
 
 
+def fig(vals, color, big, small, bars=False, log=False):
+    """Card header panel: a big number over a small chart drawn from real series values."""
+    vs = [(math.log(v) if log else v) for v in vals if v is not None]
+    lo, hi = min(vs + [0 if not log else min(vs)]), max(vs)
+    W, H, n = 320, 120, len(vs)
+    y = lambda v: H - 6 - (v - lo) / ((hi - lo) or 1) * (H - 18)
+    if bars:
+        bw = W / n
+        body = "".join(f'<rect x="{i * bw + bw * .18:.1f}" y="{y(v):.1f}" width="{bw * .64:.1f}" height="{H - y(v):.1f}" rx="3" fill="{color}" opacity="{.45 + .55 * i / max(n - 1, 1):.2f}"/>' for i, v in enumerate(vs))
+    else:
+        pts = " ".join(f"{i / (n - 1) * W:.1f},{y(v):.1f}" for i, v in enumerate(vs))
+        gid = "fg" + color.strip("#")
+        body = (f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".35"/>'
+                f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
+                f'<polygon points="0,{H} {pts} {W},{H}" fill="url(#{gid})"/><polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.2" stroke-linejoin="round"/>')
+    return (f'<div class="ind-fig"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none">{body}</svg>'
+            f'<p><strong style="color:{color}">{big}</strong><small>{small}</small></p></div>')
+
+
 def hub_page(lang, M, HI):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "按产业链拆解重点行业：产品是什么、谁在做、价格怎么走。第一个专题是存储芯片。",
-             "Industries taken apart along the supply chain: what the products are, who makes them and where prices are going. Memory chips come first.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
     xv = X.get("all_now") or X["all"][-1]
-    h += '<div class="ind-grid">'
-    h += (f'<a class="ind-card" href="{p}/industry/memory/"><img src="/assets/industry/hbm.jpg" alt="" width="720" height="450" loading="lazy">'
-          f'<div><b>{T(zh, "存储芯片", "Memory chips")}</b><span>'
-          + T(zh, f"珍兴资本存储价格指数（{ym(M['months'][0], zh)} = 100）现为 {xv:,.0f}。DRAM、NAND、HBM 三类产品，{len(P)} 个品项近两年逐月价格。",
-              f"The ZX Capital Memory Price Index ({M['months'][0]} = 100) stands at {xv:,.0f}. DRAM, NAND and HBM, with two years of monthly prices for {len(P)} products.")
-          + "</span></div></a>")
-    h += f'<div class="ind-card soon"><div><b>{T(zh, "更多行业", "More to come")}</b><span>{T(zh, "陆续加入", "Being added")}</span></div></div>'
+    ap = os.path.join(ROOT, "data", "industry_ai.json")
+    D = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else None
+    cards = []
+    if D:
+        today = datetime.date.today().isoformat()
+        E = D["epoch"]
+        lg_ = [r for r in E["largest"] if r[0] <= today and r[2] > 0]
+        top = E["sites"][0]
+        cards.append((f"{p}/industry/ai/", fig([r[2] for r in lg_][::3] + [lg_[-1][2]], "#a78bfa", f"{top['now_mw'] / 1000:.2f} GW",
+                      T(zh, f"最大单体 · {top['name']}", f"Largest site · {top['name']}"), log=True),
+                      T(zh, "AI 算力集群", "AI compute"),
+                      T(zh, "以 Leopold Aschenbrenner《Situational Awareness》的预测为尺，对照真实数据中心规模和五大云厂商资本开支。",
+                        "Leopold Aschenbrenner's Situational Awareness forecasts set against real data-centre sizes and the big five's capital spending.")))
+    cards.append((f"{p}/industry/memory/", fig(X["all"], "#00dc82", f"{xv:,.0f}", T(zh, f"珍兴资本存储价格指数 · {ym(M['months'][0], zh)} = 100", f"ZX Memory Price Index · {M['months'][0]} = 100"), log=True),
+                  T(zh, "存储芯片", "Memory chips"),
+                  T(zh, f"DRAM、NAND、HBM 三类产品，{len(P)} 个品项近两年逐月价格。", f"DRAM, NAND and HBM, with two years of monthly prices for {len(P)} products.")))
+    if D:
+        cn = D["cn_optical"]["300308"]["q"]
+        qs = sorted(k for k in cn if k >= "2022Q1")
+        cards.append((f"{p}/industry/optical/", fig([cn[k][0] for k in qs], "#60a5fa", T(zh, f"{cn[qs[-1]][0]:.0f} 亿元", f"¥{cn[qs[-1]][0] / 10:.1f}bn"),
+                      T(zh, f"中际旭创 {qs[-1]} 单季营收", f"Innolight revenue, {qs[-1]}")),
+                      T(zh, "光模块", "Optical modules"),
+                      T(zh, "800G 到 1.6T 的换代、A 股与美股龙头逐季收入、产业链与股价。", "The 800G-to-1.6T upgrade, leaders' quarterly revenue in China and the US, the supply chain and share prices.")))
+        F = json.load(open(os.path.join(ROOT, "content", "industry_ai.json"), encoding="utf-8"))
+        pj = F["power"]["pjm"]["rows"]
+        cards.append((f"{p}/industry/power/", fig([r[1] for r in pj], "#f0a050", f"${pj[-1][1]:.0f}",
+                      T(zh, f"PJM 容量电价 {pj[-1][0]}（美元/兆瓦·天）", f"PJM capacity price {pj[-1][0]} ($/MW-day)"), bars=True),
+                      T(zh, "电力", "Power"),
+                      T(zh, "数据中心用电、电网容量电价、电价和燃气轮机订单：Leopold 说的终极瓶颈走到了哪一步。", "Data-centre demand, grid capacity prices, power prices and turbine orders: how far Leopold's ultimate bottleneck has come.")))
+    h += '<div class="ind-grid g2">'
+    for href, f, t, d in cards:
+        h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'
     h += "</div></div>"
     h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": lede,
                            "url": "https://zxcapitalgroup.com" + path})
