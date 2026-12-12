@@ -426,6 +426,8 @@
   <url><loc>https://zxcapitalgroup.com/zh/us-stock/volume.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/us-stock/oversold.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/us-stock/kline.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/stock/list/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/stock/list/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/stock/A.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/stock/A.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/stock/ABNB.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -1340,7 +1342,6 @@
   <url><loc>https://zxcapitalgroup.com/zh/stock/ZBRA.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/stock/ZTS.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/stock/ZTS.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/110081/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/110084/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/110085/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -1644,6 +1645,5 @@
   <url><loc>https://zxcapitalgroup.com/zh/cb/127118/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/127119/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/127120/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zxcapitalgroup.com/stock/list/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/stock/list/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
