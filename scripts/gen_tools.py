@@ -52,6 +52,11 @@ TOOLS = [  # file, zh, en, zh lede, en lede
      "What the same standard of living costs in another country, from World Bank purchasing-power parity data for 70 countries and territories."),
 ]
 
+# pages built by their own generators but listed with the calculators
+EXTRA = [("fire-cities/", "FIRE 城市榜", "FIRE city ranking",
+          "提前退休去哪儿住：10 个城市按房租、吃饭、交通、税、空气、气候、医疗、治安打分，满分 100，转动地球看排名。",
+          "Where to retire early: ten cities scored out of 100 on rent, food, transport, tax, air, climate, health care and safety, on a spinning globe.")]
+
 
 def ym(p):
     return f"{p.year}-{p.month:02d}"
@@ -71,7 +76,7 @@ def meta(zh, d):
 
 def tnav(cur, zh, p):
     a = [f'<a href="{p}/calculator/" class="{"on" if cur == "index.html" else ""}">{T(zh, "全部工具", "All tools")}</a>']
-    for f, z, e, *_ in TOOLS:
+    for f, z, e, *_ in TOOLS + EXTRA:
         a.append(f'<a href="{p}/calculator/{f}" class="{"on" if f == cur else ""}">{z if zh else e}</a>')
     return '<nav class="tnav">' + "".join(a) + "</nav>"
 
@@ -190,14 +195,41 @@ ICONS = {
 }
 
 
+def fire_cities_card(zh, p):
+    """Card for the FIRE city ranking (built by gen_fire_cities.py); the bars
+    are that page's current scores, read from its own data."""
+    f, tz, te, lz, le = EXTRA[0]
+    try:
+        import gen_fire_cities as fc
+        C = json.load(open(os.path.join(ROOT, "content", "fire_cities.json"), encoding="utf-8"))
+        E = json.load(open(os.path.join(ROOT, "data", "fire_cities_env.json"), encoding="utf-8"))
+        sc = sorted((sum(fc.score(c, E["cities"][c["id"]], C["fx"])[0][k] * w for k, _, _, w, _ in fc.DIMS), c["zh"] if zh else c["en"])
+                    for c in C["cities"])[::-1]
+    except Exception:
+        sc = []
+    W, H = 300, 64
+    bw = W / max(1, len(sc))
+    bars = "".join(f'<rect x="{i * bw + 2:.1f}" y="{H - v / 100 * (H - 4):.1f}" width="{bw - 4:.1f}" height="{v / 100 * (H - 4):.1f}" rx="2" '
+                   f'fill="{"#00dc82" if i == 0 else "#1f3a4d"}"><title>{esc(n)} {v:.1f}</title></rect>' for i, (v, n) in enumerate(sc))
+    top = T(zh, f"当前第一：{sc[0][1]} {sc[0][0]:.1f} 分", f"Now first: {sc[0][1]}, {sc[0][0]:.1f}") if sc else ""
+    items = (["10 个城市，满分 100，转动地球找城市", "房租、餐饮、交通、水电、税、空气、气候、医疗、治安", "四套权重一键切换，每项给出原始数字与来源"] if zh else
+             ["Ten cities scored out of 100 on a spinning globe", "Rent, food, transport, utilities, tax, air, climate, health, safety", "Four weightings, raw numbers and sources for every item"])
+    return (f'<a class="hc" style="grid-column:1/-1" href="{p}/calculator/{f}"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS["col"]}<path d="M17 4l2 2-2 2"/></svg></div>'
+            f'<h3>{tz if zh else te}</h3><p>{esc((lz if zh else le).split("：")[0].split(": ")[0])}{T(zh, "？", "?")}</p><ul>'
+            + "".join(f"<li>{esc(x)}</li>" for x in items)
+            + f'</ul><div class="spark"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none">{bars}</svg></div>'
+            f'<div class="hsrc"><span>{esc(top)}</span><b>{T(zh, "新", "New")} →</b></div></a>')
+
+
 def hub(lang, d):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/calculator/"
     m = meta(zh, d)
     title = T(zh, "投资工具", "Investment tools")
-    lede = T(zh, "四个计算器，回答四个问题：钱放着能长成多少，一个配置在真实历史里表现怎样，多少钱可以不再上班，换个地方生活要花多少。所有结果都写明数据来源和截止日期。",
-             "Four calculators for four questions: what money grows into, how a mix did in real history, how much you need to stop working, and what living elsewhere costs. Every result names its data and date.")
+    lede = T(zh, "四个计算器加一份城市榜：钱放着能长成多少，一个配置在真实历史里表现怎样，多少钱可以不再上班，换个地方生活要花多少，以及提前退休后住哪儿最划算。所有结果都写明数据来源和截止日期。",
+             "Four calculators and a city ranking: what money grows into, how a mix did in real history, how much you need to stop working, what living elsewhere costs, and where an early retirement goes furthest. Every result names its data and date.")
     ml = T(zh, f"<b>行情数据截至 {m['last']}</b> · 世界银行 {m['ppp_year']} 年购买力平价 · 全部免费，无需注册",
            f"<b>Market data to {m['last']}</b> · World Bank {m['ppp_year']} PPP · free, no sign-up")
     cards = [
@@ -214,7 +246,7 @@ def hub(lang, d):
          [f"{m['n']} countries and territories ranked by price level", "What the same life costs, and at the exchange rate", "One table across the main destinations"],
          T(zh, "官方数据", "Official data"), T(zh, f"世界银行 ICP {m['ppp_year']}", f"World Bank ICP {m['ppp_year']}")),
     ]
-    h = shell(lang, T(zh, "投资工具：复利、组合回测、FIRE、生活成本 | ZX Capital", "Investment tools: compounding, backtests, FIRE, cost of living | ZX Capital"), lede, path)
+    h = shell(lang, T(zh, "投资工具：复利、组合回测、FIRE、生活成本、FIRE 城市榜 | ZX Capital", "Investment tools: compounding, backtests, FIRE, cost of living, FIRE cities | ZX Capital"), lede, path)
     h += header(zh, p, title, lede, ml, crumb=False) + tnav("index.html", zh, p) + '<div class="hubg">'
     for (f, tz, te, lz, le), (k, bz, be, tag, src) in zip(TOOLS, cards):
         sub = (lz if zh else le).split("。")[0].split(". ")[0] + T(zh, "。", ".")
@@ -222,6 +254,7 @@ def hub(lang, d):
               f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[k]}</svg></div>'
               f'<h3>{tz if zh else te}</h3><p>{esc(sub)}</p><ul>' + "".join(f"<li>{esc(x)}</li>" for x in (bz if zh else be))
               + f'</ul><div class="spark">{spark(k, d)}</div><div class="hsrc"><span>{src}</span><b>{tag} →</b></div></a>')
+    h += fire_cities_card(zh, p)
     h += "</div>"
     g.page(path.lstrip("/") + "index.html", finish(h, lang, path, title, lede, "", None))
     return path

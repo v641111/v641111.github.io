@@ -1,0 +1,62 @@
+{
+ "los-angeles": {
+  "page": "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Gnaphron"
+ },
+ "seattle": {
+  "page": "https://commons.wikimedia.org/wiki/File:Seattle_Center_as_night_falls.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Jeffery Hayes"
+ },
+ "portland": {
+  "page": "https://commons.wikimedia.org/wiki/File:Portland_Oregon_Aerial,_June_2025.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Spicypepper999"
+ },
+ "houston": {
+  "page": "https://commons.wikimedia.org/wiki/File:Texas_medical_center.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Katie Haugland Brown"
+ },
+ "tampa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Downtown_Tampa,_Florida.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Clément Bardot"
+ },
+ "jersey-city": {
+  "page": "https://commons.wikimedia.org/wiki/File:Journal_Square_Jersey_City_November_2021_003.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "King of Hearts"
+ },
+ "shanghai": {
+  "page": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "xiquinhosilva"
+ },
+ "hangzhou": {
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E9%92%B1%E6%B1%9F%E6%96%B0%E5%9F%8E_4_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "EditQ"
+ },
+ "shenzhen": {
+  "page": "https://commons.wikimedia.org/wiki/File:Commercial_area_of_futian_to_east2020.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Charlie fong"
+ },
+ "tokyo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Morio"
+ }
+}

@@ -97,6 +97,13 @@ SECTIONS = [
         ("/industry/optical/", "Optical Modules", "光模块"),
         ("/industry/power/", "Power", "电力"),
     ]),
+    ("tools", "Tools", "工具", [
+        ("/calculator/fire-cities/", "FIRE City Ranking", "FIRE 城市榜"),
+        ("/calculator/fire.html", "FIRE Calculator", "FIRE 计算器"),
+        ("/calculator/compound.html", "Compound Interest", "复利计算器"),
+        ("/calculator/portfolio.html", "Portfolio Backtest", "投资组合回测"),
+        ("/calculator/cost-of-living.html", "Cost of Living", "生活成本比较"),
+    ]),
 ]
 
 
@@ -105,7 +112,7 @@ SECTIONS = [
 # the Chinese page so nobody is dropped from a Chinese menu into English.
 ZH_ONLY = ("/a-share/", "/cb/", "/blog/")
 # where clicking a group's own label goes (the dropdown still opens on hover)
-SECTION_HOME = {"us": "/us/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/", "industry": "/industry/"}
+SECTION_HOME = {"us": "/us/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/", "industry": "/industry/", "tools": "/calculator/"}
 
 
 def loc(href, p):
@@ -139,12 +146,9 @@ def section_links(lang, p, flat=False, current=None):
             out.append('<span class="ndrop"><a class="ndt" href="' + loc(SECTION_HOME[key], p) + '">'
                        + label + '<i>&#9662;</i></a><span class="ndm">'
                        + body + '</span></span>')
-    tail_en = ('Tools', 'Blog', 'About')
-    tail_zh = ('工具', '博客', '关于')
-    t = tail_zh if lang == 'zh' else tail_en
-    out.append(f'<a href="{p}/calculator/">{t[0]}</a>'
-               f'<a href="{loc("/blog/", p)}">{t[1]}</a>'
-               f'<a href="{p}/about.html">{t[2]}</a>')
+    t = ('博客', '关于') if lang == 'zh' else ('Blog', 'About')
+    out.append(f'<a href="{loc("/blog/", p)}">{t[0]}</a>'
+               f'<a href="{p}/about.html">{t[1]}</a>')
     return ''.join(out)
 
 
@@ -329,7 +333,6 @@ def footer(lang='en'):
             for href, len_, lzh in items if not (key == 'hk' and href == '/hk/'))
         cols.append(f'<div><h4>{zhn if zh else en}</h4>{links}</div>')
     cols.append(f'<div><h4>{"更多" if zh else "More"}</h4>'
-                f'<a href="{p}/calculator/">{"计算器" if zh else "Calculators"}</a>'
                 f'<a href="{loc("/blog/", p)}">{"博客" if zh else "Blog (Chinese)"}</a>'
                 f'<a href="{p}/about.html">{"关于与数据来源" if zh else "About & sources"}</a></div>')
     blurb = ('美股、黄金、比特币、A股、港股，全品类资产套利策略。每一页都写明数据截至何时。' if zh else
@@ -2701,6 +2704,7 @@ def gen_sitemap():
         add(f'{p}/industry/memory/', 'monthly', '0.9')
         for _s in ('ai', 'optical', 'power'):
             add(f'{p}/industry/{_s}/', 'monthly', '0.9')
+        add(f'{p}/calculator/fire-cities/', 'monthly', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
         for calc in ['portfolio','compound','fire','cost-of-living']:
             add(f'{p}/calculator/{calc}.html', 'monthly')
