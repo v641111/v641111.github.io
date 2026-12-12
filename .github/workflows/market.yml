@@ -98,6 +98,14 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/gen_cb.py || echo "::warning::convertible-bond pages not refreshed"
 
+      # One page per bond (/zh/cb/<code>/): terms and daily history from the
+      # same data centre, about 300 requests, half a minute with 6 threads.
+      # A bond whose history request fails keeps yesterday's chart.
+      - name: Rebuild per-bond pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_cb_bonds.py || echo "::warning::per-bond pages not refreshed"
+
       # Prospectus-only fields (cornerstone, greenshoe, public tranche,
       # syndicate) are read out of the PDF by Claude — once per stock, then
       # cached forever, because a prospectus is final the day it is published.

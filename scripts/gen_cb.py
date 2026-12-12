@@ -326,8 +326,12 @@ def cell(k, b, zh, rank=None):
                  "waived": ("", "")}[b["status"][0]]
             if t[0]:
                 tag = f' <span class="tag {b["status"][0]}">{t[0] if zh else t[1]}</span>'
-        return (f'<td data-v="{esc(b["name"])}" class="nm"><a class="bn" href="https://quote.eastmoney.com/bond/'
-                f'{"sh" if b["code"].startswith("11") else "sz"}{b["code"]}.html" target="_blank" rel="noopener">'
+        # Chinese tables link to this site's page for the bond (gen_cb_bonds.py);
+        # the English ones keep the Eastmoney quote
+        link = (f'href="/zh/cb/{b["code"]}/"' if zh else
+                f'href="https://quote.eastmoney.com/bond/{"sh" if b["code"].startswith("11") else "sz"}'
+                f'{b["code"]}.html" target="_blank" rel="noopener"')
+        return (f'<td data-v="{esc(b["name"])}" class="nm"><a class="bn" {link}>'
                 f'{esc(b["name"])}</a>{tag}<span class="cd">{b["code"]} · {esc(b["stock"] or "")}</span></td>')
     if k in ("chg", "schg"):
         return sign(b[k])
@@ -559,7 +563,7 @@ def gen_index(lang, d, bs, res, today):
     under = sum(1 for x in prices if x < 100)
     title = "可转债" if zh else "Convertible bonds"
     lede = (f"沪深两市 {len(bs)} 只在市可转债的价格、转股溢价率和到期收益率，以及七种常用筛选。"
-            "点表头可以排序，点转债名称看东方财富行情。" if zh else
+            "点表头可以排序，点转债名称看单券详情（强赎、下修、回售进度和历史走势）。" if zh else
             f"Price, conversion premium and yield to maturity for all {len(bs)} listed convertibles in "
             "Shanghai and Shenzhen, with seven common screens. Click a header to sort.")
     h = gh.shell(lang, ("可转债：双低、强赎、下修、回售筛选与全市场数据 | 珍兴资本" if zh else

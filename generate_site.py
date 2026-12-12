@@ -2736,6 +2736,13 @@ def gen_sitemap():
         for us_slug in ['rsi','golden-cross','macd-rsi','bollinger','volume','oversold','kline']:
             add(f'{p}/us-stock/{us_slug}.html', 'daily')
 
+    # One page per listed convertible (scripts/gen_cb_bonds.py), Chinese only
+    cb_dir = os.path.join(OUT, 'zh', 'cb')
+    if os.path.isdir(cb_dir):
+        for fn in sorted(os.listdir(cb_dir)):
+            if fn.isdigit() and len(fn) == 6 and os.path.isdir(os.path.join(cb_dir, fn)):
+                add(f'/zh/cb/{fn}/', 'daily', '0.6')
+
     # Blog posts are written by hand in content/blog/ and built by
     # scripts/gen_blog.py; list whatever it has produced.
     blog_dir = os.path.join(OUT, 'zh', 'blog')

@@ -114,6 +114,10 @@ def current_for(path):
     p = "/" + path.replace("\\", "/").lstrip("./")
     if p.startswith("/zh/"):
         p = p[3:]
+    # single pages inside a group first, or the group check below swallows them
+    for seg in ("/a-share/unlock/", "/a-share/new-funds/"):
+        if p.startswith(seg):
+            return seg
     for seg, key in (("/a-share/", "ashare"), ("/cb/", "/cb/"), ("/hk/", "hk"),
                      ("/valuation/", "/valuation/"), ("/us-stock/", "/us-stock/"),
                      ("/etf/", "/etf/"), ("/stock/", "/stock/"), ("/us/", "us"),
@@ -122,9 +126,21 @@ def current_for(path):
                      ("/crypto/", "/crypto/"), ("/defi/", "/defi/")):
         if p.startswith(seg):
             return key
-    if p.startswith("/a-share/unlock/"):
-        return "/a-share/unlock/"
     return None
+
+
+def existing(path, lang):
+    """The counterpart page, or its nearest parent that exists (the per-bond
+    pages under /zh/cb/ and the 404 page have no other-language twin)."""
+    home = "/" if lang == "zh" else "/zh/"
+    if path in ("/zh/404.html", "/404.html"):
+        return home
+    while path not in ("/", "/zh/", ""):
+        f = os.path.join(ROOT, path.lstrip("/"))
+        if os.path.isfile(f) or os.path.isfile(os.path.join(f, "index.html")):
+            return path
+        path = path.rstrip("/").rsplit("/", 1)[0] + "/"
+    return home
 
 
 def patch_main():
@@ -140,7 +156,9 @@ def patch_main():
             if 'class="nlinks"' not in src:
                 skipped += 1
                 continue
-            lang = "zh" if rel.startswith("zh/") else "en"
+            # the page's own <html lang> wins: /404.html is a Chinese page
+            m = re.search(r'<html lang="(zh|en)"', src[:400])
+            lang = m.group(1) if m else ("zh" if rel.startswith("zh/") else "en")
             p = "/zh" if lang == "zh" else ""
             cur = current_for(rel)
             desk = g.section_links(lang, p, False, cur)
@@ -152,6 +170,7 @@ def patch_main():
             own = "/" + rel
             own = own[:-len("index.html")] if own.endswith("/index.html") else own
             other = own[3:] if own.startswith("/zh/") else "/zh" + own
+            other = existing(other, lang)
             out = TOGGLE.sub(
                 lambda m: f'<a href="{other}" class="lbtn">{m.group(1)}</a>', out, count=1)
             out = chrome(out, lang)
