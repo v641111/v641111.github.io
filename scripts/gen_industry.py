@@ -7,6 +7,7 @@ DRAMeXchange's month-end contract release and re-run. Photos and their credits
 are in assets/industry/.
 """
 import json
+import math
 import os
 import sys
 
@@ -54,7 +55,36 @@ CSS = """
 .ind-card.soon{opacity:.55;pointer-events:none;border-style:dashed}
 .ind-card.soon div{padding:22px 16px}
 #mm-nand .s3,#mm-idx .s3,#mm-daily .s3{stroke-dasharray:none;stroke-width:2.2}#mm-nand .s4{stroke-width:1.9}
+.zx-hero{position:relative;border:1px solid #1d2a3a;border-radius:20px;padding:22px 22px 12px;margin:4px 0 18px;overflow:hidden;
+ background:radial-gradient(120% 90% at 100% 0%,rgba(0,220,130,.10),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(96,165,250,.08),transparent 60%),linear-gradient(180deg,#0d131c,#0a0e14)}
+.zx-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:6px}
+.zx-name{font-size:13px;letter-spacing:.08em;color:#00dc82;font-weight:600;text-transform:uppercase}
+.zx-name span{color:#64748b;font-weight:500;letter-spacing:0;text-transform:none;margin-left:8px}
+.zx-val{display:flex;align-items:baseline;gap:14px;margin-top:6px;flex-wrap:wrap}
+.zx-val b{font-family:'Space Mono',monospace;font-size:clamp(38px,6vw,56px);line-height:1;color:#f8fafc;letter-spacing:-.03em}
+.zx-val em{font-style:normal;font-family:'Space Mono',monospace;font-size:17px;font-weight:700}
+.zx-val small{font-size:12px;color:#64748b}
+.zx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.zx-chips div{background:rgba(6,8,13,.6);border:1px solid #1c2433;border-radius:12px;padding:8px 12px;min-width:92px}
+.zx-chips small{display:block;font-size:11px;color:#64748b;margin-bottom:3px}
+.zx-chips b{font-family:'Space Mono',monospace;font-size:14.5px}
+.zx-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:10px 0 2px}
+.zx-ctl .lg{margin:0 0 10px auto}
+#zx-ix .zxa{fill:url(#zxg);stroke:none}#zx-ix .s1{stroke-width:2.8;filter:drop-shadow(0 0 6px rgba(0,220,130,.45))}
+#zx-ix .s2,#zx-ix .s3{stroke-width:1.5;stroke-dasharray:none;opacity:.9}
+#mm-dram .zxa{fill:url(#zxg);stroke:none}#mm-nand .zxo{fill:url(#zxo);stroke:none}#mm-dram .s1{stroke-width:2.4}
+#zx-ix .rf{stroke:#475569}#zx-ix .rft{fill:#64748b}
+.zx-meth{font-size:12px;color:#64748b;line-height:1.75;margin:4px 2px 6px}
+.zx-tb td.nm{font-family:inherit;text-align:left;color:#e2e8f0;white-space:nowrap}
+.zx-tb td.nm small{display:block;color:#64748b;font-size:11px}
+.zx-tb td.sp{padding:4px 10px;width:110px}
+.zx-tb .spk{fill:none;stroke-width:1.6;stroke-linejoin:round}
+html[lang=zh] .zx-tb .spk.up{stroke:#f04a5a}html[lang=zh] .zx-tb .spk.dn{stroke:#16c784}
+html[lang=en] .zx-tb .spk.up{stroke:#16c784}html[lang=en] .zx-tb .spk.dn{stroke:#f04a5a}
+.zx-tb .spk.fl{stroke:#94a3b8}
+.zx-tb tr.gp td{background:#0d1219;color:#94a3b8;font-family:inherit;text-align:left;font-size:12px;letter-spacing:.04em}
 @media(max-width:860px){.mm-cards,.ind-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.zx-hero{padding:16px 12px 8px;border-radius:16px}.zx-chips div{min-width:0;flex:1 1 40%}.zx-ctl .lg{margin:0 0 8px}}
 """
 
 JS = r"""
@@ -66,19 +96,27 @@ function money(v){return '$'+(v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toFixed(2))
 function tabs(id,fn){var el=$(id);if(!el)return;el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  Array.prototype.forEach.call(el.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});fn(b.dataset.v)})}
 var st={d:'log',n:'lin'},R=[];
+function lb(a){var lo=Math.min.apply(null,a.filter(isFinite));return a.map(function(){return lo})}
 function dram(){var c=nn(D.dram_contract),s=nn(D.dram_spot);ZT.line($('mm-dram'),{n:m.length,h:260,log:st.d==='log',zero:false,xfmt:lab,yfmt:money,
- series:[{ys:s,cls:'s2'},{ys:c,cls:'s1'}],
+ series:[{ys:c,base:lb(c),cls:'zxa',area:true,nodot:true},{ys:s,cls:'s2'},{ys:c,cls:'s1'}],
  tip:function(i){return tl(i)+'<br><i class="c1"></i>'+(Z?'合约价 ':'Contract ')+'<b>$'+c[i].toFixed(2)+'</b>'+(isFinite(s[i])?'<br><i class="c2"></i>'+(Z?'现货价 ':'Spot ')+'<b>$'+s[i].toFixed(2)+'</b>':'')}})}
 function nand(){var c=nn(D.nand_contract),s=nn(D.nand_spot||[]);ZT.line($('mm-nand'),{n:m.length,h:260,log:st.n==='log',zero:false,xfmt:lab,yfmt:money,
- series:[{ys:s,cls:'s4'},{ys:c,cls:'s3'}],
+ series:[{ys:c,base:lb(c.concat(s)).slice(0,c.length),cls:'zxo',area:true,nodot:true},{ys:s,cls:'s4'},{ys:c,cls:'s3'}],
  tip:function(i){return tl(i)+'<br><i class="c3"></i>'+(Z?'合约价 128Gb MLC ':'Contract 128Gb MLC ')+(isFinite(c[i])?'<b>$'+c[i].toFixed(2)+'</b>'+(D.nand_derived.indexOf(m[i])>=0?(Z?'（由涨幅推算）':' (worked back)'):''):(Z?'未找到':'not found'))
   +(isFinite(s[i])?'<br><i class="c4"></i>'+(Z?'现货价 512Gb TLC 晶圆 ':'Spot 512Gb TLC wafer ')+'<b>$'+s[i].toFixed(2)+'</b>':'')}})}
-function idx(){var a=nn(D.dram_contract),b=nn(D.nand_contract),fa=a.filter(isFinite)[0],fb=b.filter(isFinite)[0],A=a.map(function(v){return v/fa*100}),B=b.map(function(v){return v/fb*100});
- ZT.line($('mm-idx'),{n:m.length,h:230,log:true,zero:false,xfmt:lab,yfmt:function(v){return (v/100).toFixed(0)+'×'},series:[{ys:A,cls:'s1'},{ys:B,cls:'s3'}],refs:[{y:100,t:''}],
- tip:function(i){return tl(i)+'<br><i class="c1"></i>DRAM <b>'+(A[i]/100).toFixed(1)+'×</b>'+(isFinite(B[i])?'<br><i class="c3"></i>NAND <b>'+(B[i]/100).toFixed(1)+'×</b>':'')}})}
+var X=D.ix,xs={r:'all',s:'log'};
+function ix(){var L=m.slice(),A=X.all.slice(),Dr=X.dram.slice(),Na=X.nand.slice();if(X.now_date){L.push('now');A.push(X.all_now);Dr.push(X.dram_now);Na.push(X.nand_now)}
+ var o=xs.r==='1y'?Math.max(0,L.length-13):0;L=L.slice(o);A=A.slice(o);Dr=Dr.slice(o);Na=Na.slice(o);
+ var lo=Math.min.apply(null,A.concat(Dr,Na)),base=A.map(function(){return lo});
+ function xl(i){return L[i]==='now'?(Z?(+X.now_date.slice(5,7))+'/'+(+X.now_date.slice(8)):X.now_date.slice(5)):lab(m.indexOf(L[i]))}
+ function xt(i){return L[i]==='now'?(Z?X.now_date+'（月内最新）':X.now_date+' (month to date)'):tl(m.indexOf(L[i]))}
+ function f(v){return v>=1000?v.toFixed(0):v.toFixed(1)}
+ ZT.line($('zx-ix'),{n:L.length,h:window.innerWidth<560?250:330,log:xs.s==='log',zero:false,xfmt:xl,yfmt:function(v){return v>=1000?(v/1000).toFixed(v%1000?1:0)+'k':v.toFixed(0)},
+  series:[{ys:A,base:base,cls:'zxa',area:true,nodot:true},{ys:Na,cls:'s3'},{ys:Dr,cls:'s2'},{ys:A,cls:'s1'}],refs:o?[]:[{y:100,t:Z?'基期 100':'Base 100'}],
+  tip:function(i){return '<b>'+xt(i)+'</b><br><i class="c1"></i>'+(Z?'总指数 ':'Index ')+'<b>'+f(A[i])+'</b><br><i class="c2"></i>DRAM <b>'+f(Dr[i])+'</b><br><i class="c3"></i>NAND <b>'+f(Na[i])+'</b>'}})}
 if($('mm-dram')){R.push(dram);tabs('mm-dram-s',function(v){st.d=v;dram()})}
 if($('mm-nand')){R.push(nand);tabs('mm-nand-s',function(v){st.n=v;nand()})}
-if($('mm-idx'))R.push(idx);
+if($('zx-ix')){R.push(ix);tabs('zx-r',function(v){xs.r=v;ix()});tabs('zx-s',function(v){xs.s=v;ix()})}
 if($('mm-daily')&&D.daily){var Y=D.daily,dd=Y[0],nm=['DDR4 8Gb','DDR5 16Gb','DDR4 16Gb'],cl=['s1','s2','s3'];R.push(function(){
  ZT.line($('mm-daily'),{n:dd.length,h:230,zero:false,xfmt:function(i){return dd[i].slice(5)},yfmt:money,
   series:[1,2,3].map(function(k,j){return {ys:nn(Y[k]),cls:cl[j]}}),
@@ -162,8 +200,166 @@ def nand_story(zh, ms, nc):
     return s
 
 
+# The index's twelve products: id -> (group, kind, zh, en, where the monthly values live)
+BASE = [("ddr4_8g_contract", "DRAM", "contract", "DDR4 8Gb 合约", "DDR4 8Gb contract", "dram_contract", "美元/颗", "$ per chip"),
+        ("ddr4_8g_spot", "DRAM", "spot", "DDR4 8Gb 现货", "DDR4 8Gb spot", "dram_spot", "美元/颗", "$ per chip"),
+        ("nand_128_contract", "NAND", "contract", "NAND 128Gb MLC 合约", "NAND 128Gb MLC contract", "nand_contract", "美元/颗", "$ per chip"),
+        ("wafer_512_spot", "NAND", "spot", "512Gb TLC 晶圆现货", "512Gb TLC wafer spot", "nand_spot", "美元/片当量", "$ per 512Gb unit")]
+ORDER = ["ddr4_8g_contract", "ddr4_16g_contract", "ddr5_8gb_sodimm_contract", "ddr4_8g_spot", "ddr4_16g_spot", "ddr5_16g_spot", "gddr6_8g_spot",
+         "nand_128_contract", "nand_64_contract", "wafer_512_spot", "wafer_256_spot", "mlc_64g_spot"]
+
+
+def products(M, H, S):
+    """Each index product with its monthly values and its newest print (date, value)."""
+    out = {}
+    for k, grp, kind, zh, en, key, uz, ue in BASE:
+        out[k] = {"group": grp, "kind": kind, "zh": zh, "en": en, "unit_zh": uz, "unit_en": ue, "values": M[key]}
+    for k, it in M.get("items", {}).items():
+        out[k] = dict(it)
+    ms = M["months"]
+    hi = H.get("items", {})
+    for k, p in out.items():
+        v = p["values"]
+        li = max(i for i in range(len(v)) if v[i] is not None)
+        p["last"] = (ms[li], v[li])
+        newer = None
+        if k == "ddr4_8g_spot":
+            newer = (S["date"], next(r[1] for r in S["rows"] if r[0].startswith("DDR4 8Gb (1Gx8) 3200")))
+        elif k == "wafer_512_spot" and S.get("wafer_date"):
+            newer = (S["wafer_date"], next(r[1] for r in S["wafer"] if r[0] == "512Gb TLC"))
+        elif p["kind"] == "spot":
+            ds = sorted(d for d in hi if k in hi[d])
+            newer = (ds[-1], hi[ds[-1]][k]) if ds else None
+        p["now"] = newer if newer and newer[0][:7] > ms[li] else None
+        p["asof"] = newer[0] if newer and newer[0][:7] >= ms[li] else ms[li]
+    return {k: out[k] for k in ORDER if k in out}
+
+
+def filled(v):
+    """Interior gaps filled geometrically, for the index only; leading and trailing gaps stay empty."""
+    v = list(v)
+    idx = [i for i, x in enumerate(v) if x is not None]
+    for a, b in zip(idx, idx[1:]):
+        for j in range(a + 1, b):
+            v[j] = v[a] * (v[b] / v[a]) ** ((j - a) / (b - a))
+    return v
+
+
+def chain(P, ids, n):
+    """Equal-weight geometric mean of month-on-month changes, chained; first month = 100.
+    A product joins from its first month and sits out any month it has no print for."""
+    F = {k: filled(P[k]["values"]) for k in ids}
+    out = [100.0]
+    for t in range(1, n):
+        r = [math.log(F[k][t] / F[k][t - 1]) for k in ids if F[k][t] is not None and F[k][t - 1] is not None]
+        out.append(out[-1] * math.exp(sum(r) / len(r)) if r else out[-1])
+    return out
+
+
+def chain_now(P, ids, last):
+    """The month-to-date point: products with a newer print move, the rest are carried flat."""
+    r = []
+    for k in ids:
+        p, base = P[k], P[k]["values"][-1]
+        r.append(math.log(p["now"][1] / base) if p["now"] and base else 0.0)
+    return last * math.exp(sum(r) / len(r))
+
+
+def zx_index(M, H):
+    P = products(M, H, M["spot_now"])
+    n = len(M["months"])
+    groups = {"all": list(P), "dram": [k for k in P if P[k]["group"] == "DRAM"], "nand": [k for k in P if P[k]["group"] == "NAND"]}
+    X = {g: chain(P, ids, n) for g, ids in groups.items()}
+    nows = [p["now"][0] for p in P.values() if p["now"]]
+    if nows:
+        X["now_date"] = max(nows)
+        for g, ids in groups.items():
+            X[g + "_now"] = chain_now(P, ids, X[g][-1])
+    return P, X
+
+
 def ym(s, zh):
     return f"{s[:4]}年{int(s[5:])}月" if zh else s
+
+
+def spark(v, m=None):
+    pts = [(i, x) for i, x in enumerate(v) if x is not None]
+    if len(pts) < 2:
+        return ""
+    lo, hi = min(math.log(x) for _, x in pts), max(math.log(x) for _, x in pts)
+    n = len(v) - 1
+    d = " ".join(f"{i / n * 96 + 2:.1f},{24 - (math.log(x) - lo) / ((hi - lo) or 1) * 20:.1f}" for i, x in pts)
+    m = (pts[-1][1] / pts[-2][1] - 1) if m is None else m / 100
+    c = "up" if m > 0.0005 else "dn" if m < -0.0005 else "fl"
+    return f'<svg width="100" height="28" viewBox="0 0 100 28" aria-hidden="true"><polyline class="spk {c}" points="{d}"/></svg>'
+
+
+def chg(a, b):
+    return None if a is None or b is None else (a / b - 1) * 100
+
+
+def chip(label, v):
+    if v is None:
+        return ""
+    c = "up" if v > 0 else "dn" if v < 0 else ""
+    return f'<div><small>{label}</small><b class="{c}">{"+" if v > 0 else ""}{v:.1f}%</b></div>'
+
+
+def hero(zh, M, P, X):
+    ms = M["months"]
+    last = len(ms) - 1
+    A = X["all"]
+    now = X.get("all_now")
+    cur = now if now else A[last]
+    ref = A[last] if now else A[last - 1]
+    d1 = (cur / ref - 1) * 100
+    when = (T(zh, f"{X['now_date']} · 月内最新，较 {ym(ms[last], zh)}", f"{X['now_date']} · month to date vs {ms[last]}") if now
+            else T(zh, f"{ym(ms[last], zh)} · 较上月", f"{ms[last]} · vs the month before"))
+    c = "up" if d1 > 0 else "dn" if d1 < 0 else ""
+    h = '<section class="zx-hero"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="zxg" x1="0" y1="0" x2="0" y2="1">' \
+        '<stop offset="0" stop-color="#00dc82" stop-opacity=".34"/><stop offset=".7" stop-color="#00dc82" stop-opacity=".06"/><stop offset="1" stop-color="#00dc82" stop-opacity="0"/></linearGradient>' \
+        '<linearGradient id="zxo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a050" stop-opacity=".26"/><stop offset="1" stop-color="#f0a050" stop-opacity="0"/></linearGradient></defs></svg>'
+    h += ('<div class="zx-top"><div><div class="zx-name">' + T(zh, "珍兴资本存储价格指数<span>ZX Memory Price Index</span>", "ZX Capital Memory Price Index<span>珍兴资本存储价格指数</span>")
+          + f'</div><div class="zx-val"><b>{cur:,.1f}</b><em class="{c}">{"+" if d1 > 0 else ""}{d1:.1f}%</em><small>{when}</small></div></div>')
+    h += ('<div class="zx-chips">' + chip(T(zh, "3 个月", "3 months"), chg(A[last], A[last - 3]))
+          + chip(T(zh, "1 年", "1 year"), chg(A[last], A[last - 12])) + f'<div><small>{T(zh, "自基期", "Since base")}</small><b class="up">{A[last] / A[0]:.1f}×</b></div>'
+          + f'<div><small>{T(zh, "高点", "High")}</small><b>{max(A):,.0f}</b></div></div></div>')
+    h += ('<div class="zx-ctl">' + seg("zx-r", [("all", T(zh, "两年", "2 years")), ("1y", T(zh, "一年", "1 year"))], "all")
+          + seg("zx-s", [("log", T(zh, "对数", "Log")), ("lin", T(zh, "线性", "Linear"))], "log")
+          + lg([("c1", T(zh, "总指数", "Index")), ("c2", T(zh, "DRAM 分项", "DRAM")), ("c3", T(zh, "NAND 分项", "NAND"))]) + "</div>")
+    h += '<div class="ct" id="zx-ix"></div>'
+    nd = sum(1 for p in P.values() if p["group"] == "DRAM")
+    h += ('<p class="zx-meth">' + T(zh,
+          f"{ym(ms[0], zh)} = 100。{len(P)} 个真实报价品项（DRAM {nd} 个、NAND {len(P) - nd} 个）等权：每月取各品项环比涨跌的几何平均，再逐月连乘。现货取当月最后一个盘后均价，合约取 TrendForce 当月下半月公开价；当月没有公开价的品项不参与当月计算，中间缺一两个月的按前后两月几何插值。不加权、不平滑、不预测。",
+          f"{ms[0]} = 100. {len(P)} quoted products ({nd} DRAM, {len(P) - nd} NAND), equally weighted: each month takes the geometric mean of every product's month-on-month change and chains it on. Spot is the month's last session average; contract is TrendForce's public second-half figure. A product with no public price that month sits it out, and a one- or two-month gap is filled geometrically. No weights, no smoothing, no forecasts.") + "</p>")
+    return h + "</section>"
+
+
+def members(zh, M, P):
+    ms = M["months"]
+    h = ('<div class="ut zx-tb"><table><thead><tr><th style="text-align:left">' + T(zh, "品项", "Product") + "</th><th>" + T(zh, "类型", "Type") + "</th><th>"
+         + T(zh, "最新价（美元）", "Latest ($)") + "</th><th>" + T(zh, "截至", "As of") + "</th><th>" + T(zh, "1 个月", "1 month") + "</th><th>" + T(zh, "1 年", "1 year")
+         + "</th><th>" + T(zh, "两年倍数", "2-yr ×") + "</th><th>" + T(zh, "两年走势", "2-yr path") + "</th></tr></thead><tbody>")
+    for grp in ("DRAM", "NAND"):
+        h += f'<tr class="gp"><td colspan="8">{grp}</td></tr>'
+        for k, p in P.items():
+            if p["group"] != grp:
+                continue
+            v = p["values"]
+            lv = p["now"][1] if p["now"] else p["last"][1]
+            li = ms.index(p["last"][0])
+            prev = next((v[j] for j in range(li - 1, -1, -1) if v[j] is not None), None)
+            m1 = chg(p["now"][1], p["last"][1]) if p["now"] else chg(p["last"][1], prev)
+            y1 = chg(p["last"][1], filled(v)[li - 12]) if li >= 12 else None
+            f0 = next(x for x in v if x is not None)
+            kind = T(zh, "合约", "Contract") if p["kind"] == "contract" else T(zh, "现货", "Spot")
+            asof = p["asof"] if len(p["asof"]) > 7 else ym(p["asof"], zh)
+            h += (f'<tr><td class="nm">{esc(p["zh"] if zh else p["en"])}<small>{esc(p["unit_zh"] if zh else p["unit_en"])}</small></td><td>{kind}</td>'
+                  f'<td>{lv:,.2f}</td><td class="mut">{asof}</td>{pc(m1)}{pc(y1)}<td>{p["last"][1] / f0:.1f}×</td><td class="sp">{spark(v, m1)}</td></tr>')
+    h += "</tbody></table></div>"
+    h += '<p class="tcap">' + T(zh, "“1 个月”：现货品项是月内最新价较上月末，合约品项是最近一个月的环比。合约品项按 TrendForce 公开页更新，比韩国媒体转引晚约一个月。走势线为对数刻度。",
+                                 "“1 month”: for spot, the latest print against last month end; for contract, the latest month-on-month change. Contract products follow TrendForce's public page, about a month behind the press. Path lines are on a log scale.") + "</p>"
+    return h
 
 
 def shell(lang, title, desc, path):
@@ -186,7 +382,7 @@ def credit_line(zh, C):
     return '<p class="tcap" style="margin-top:6px">' + T(zh, "图片来自 Wikimedia Commons · ", "Photos via Wikimedia Commons · ") + " · ".join(parts) + "</p>"
 
 
-def memory_page(lang, M, C, H):
+def memory_page(lang, M, C, H, HI):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/industry/memory/"
@@ -194,8 +390,8 @@ def memory_page(lang, M, C, H):
     dc, ds, nc = M["dram_contract"], M["dram_spot"], M["nand_contract"]
     last = len(ms) - 1
     title = T(zh, "存储芯片", "Memory chips")
-    lede = T(zh, "DRAM、NAND 闪存和 HBM 三类存储芯片是什么、用在哪里、谁在生产，以及近两年逐月合约价与现货价。",
-             "What DRAM, NAND flash and HBM are, where they go and who makes them, with two years of monthly contract and spot prices.")
+    lede = T(zh, "珍兴资本存储价格指数，以及 DRAM、NAND 闪存和 HBM 三类存储芯片是什么、用在哪里、谁在生产，和近两年逐月合约价与现货价。",
+             "The ZX Capital Memory Price Index, plus what DRAM, NAND flash and HBM are, where they go and who makes them, with two years of monthly contract and spot prices.")
     meta = T(zh, f"<b>合约价截至 {ym(ms[last], zh)}</b> · 现货价截至 {M['spot_now']['date']} · TrendForce / DRAMeXchange（经韩国媒体转引）· 合约价每月更新，现货价每个交易日更新",
              f"<b>Contract prices to {ms[last]}</b> · spot to {M['spot_now']['date']} · TrendForce / DRAMeXchange, as reported by the Korean press · contract prices monthly, spot every trading day")
     d0, n0 = first(dc), first(nc)
@@ -210,6 +406,11 @@ def memory_page(lang, M, C, H):
     h = shell(lang, title, lede, path)
     h += (f'<header class="hub-h">{crumbs(zh, p, [("/industry/", T(zh, "行业研究", "Industry research")), (None, title)])}'
           f'<h1>{esc(title)}</h1><p>{esc(lede)}</p><div class="meta">{meta}</div></header>')
+    P, X = zx_index(M, {"items": HI})
+    h += hero(zh, M, P, X)
+    h += h2(T(zh, "指数成分", "What is in the index"),
+            T(zh, f"{len(P)} 个品项全部来自 DRAMeXchange / TrendForce 公开报价，按产品线分组。", f"All {len(P)} products are public DRAMeXchange / TrendForce quotes, grouped by product line."))
+    h += members(zh, M, P)
     h += kpis([
         (T(zh, "DDR4 8Gb 合约价", "DDR4 8Gb contract"), f"${dc[last]:.2f}",
          T(zh, f"环比 {d_m:+.1f}% · 两年 {d_mult:.1f} 倍", f"{d_m:+.1f}% m/m · {d_mult:.1f}× in two years"), ""),
@@ -280,28 +481,24 @@ def memory_page(lang, M, C, H):
                nand_story(zh, ms, nc) + sp_s,
                seg("mm-nand-s", [("lin", T(zh, "线性坐标", "Linear")), ("log", T(zh, "对数坐标", "Log scale"))], "lin")
                + lg([("c3", T(zh, "合约价（128Gb MLC 颗粒）", "Contract (128Gb MLC chip)")), ("c4", T(zh, "现货价（512Gb TLC 晶圆，每周报价取月末）", "Spot (512Gb TLC wafer, last weekly print of the month)"))]))
-    h += chart(T(zh, f"两年涨幅对比（{ym(ms[0], zh)} = 1 倍，对数坐标）", f"Two-year rise compared ({ms[0]} = 1×, log scale)"), "mm-idx", "",
-               lg([("c1", "DRAM DDR4 8Gb"), ("c3", "NAND 128Gb MLC")]))
 
     # ---- table
     h += h2(T(zh, "逐月数据", "Monthly data"))
-    h += ('<div class="ut" style="max-height:460px"><table><thead><tr><th>' + T(zh, "月份", "Month") + "</th><th>" + T(zh, "DDR4 8Gb 合约", "DDR4 8Gb contract")
+    h += ('<div class="ut" style="max-height:460px"><table><thead><tr><th>' + T(zh, "月份", "Month") + "</th><th>" + T(zh, "珍兴指数", "ZX index") + "</th><th>" + T(zh, "DDR4 8Gb 合约", "DDR4 8Gb contract")
           + "</th><th>" + T(zh, "环比", "m/m") + "</th><th>" + T(zh, "DDR4 8Gb 现货", "DDR4 8Gb spot") + "</th><th>" + T(zh, "NAND 128Gb 合约", "NAND 128Gb contract")
           + "</th><th>" + T(zh, "环比", "m/m") + "</th><th>" + T(zh, "NAND 512Gb 晶圆现货", "NAND 512Gb wafer spot") + "</th></tr></thead><tbody>")
     for i in range(last, -1, -1):
         nv = nc[i]
         nd = "—" if nv is None else f"${nv:.2f}" + ("*" if ms[i] in M["nand_derived"] else "") + ("†" if f"{ms[i]}:nand_contract" in auto else "")
         dd = money2(dc[i]) + ("†" if f"{ms[i]}:dram_contract" in auto else "")
-        h += (f"<tr><td>{ym(ms[i], zh)}</td><td>{dd}</td>{pc(mom(dc, i))}<td>{'—' if ds[i] is None else f'${ds[i]:.2f}'}</td>"
+        h += (f"<tr><td>{ym(ms[i], zh)}</td><td>{X['all'][i]:,.1f}</td><td>{dd}</td>{pc(mom(dc, i))}<td>{'—' if ds[i] is None else f'${ds[i]:.2f}'}</td>"
               f"<td{' class=\"mut\"' if nv is None else ''}>{nd}</td>{pc(mom(nc, i))}<td>{money2(nsp[i] if i < len(nsp) else None)}</td></tr>")
     h += "</tbody></table></div>"
     note = T(zh, "* 由当月公布的环比涨幅倒推。现货价为当月最后一个交易日附近的报价", "* Worked back from the reported month-on-month change. Spot is the last print of the month")
-    if "2026-11" in ms:
-        note += T(zh, "，2026 年 11 月为 17 日报价", "; November 2026 is the 17 November reading")
-    note += T(zh, "。NAND 晶圆现货取 TrendForce 每周报价中当月最后一期", ". NAND wafer spot is the last weekly TrendForce print of each month")
-    if "2026-04" in ms:
-        note += T(zh, "，2026 年 4 月为 13 日报价", "; April 2026 is the 13 April reading")
-    note += T(zh, "。", ".")
+    for mo, day in sorted(M.get("midmonth", {}).items()):
+        if mo in ms:
+            note += T(zh, f"；{ym(mo, zh)} DDR5/DDR4 16Gb 现货为 {int(day)} 日报价（存档缺月末页面）", f"; {mo} DDR5/DDR4 16Gb spot is the {int(day)}th's print (no archived month-end page)")
+    note += T(zh, "。NAND 晶圆现货取当月最后一期周报价。", ". NAND wafer spot is the last weekly print of each month.")
     if auto:
         note += T(zh, " † 由 TrendForce 公开价格页自动补入（比韩国媒体转引晚约一个月）。", " † Filled in automatically from TrendForce's public price page, which runs about a month behind the press.")
     h += '<p class="tcap">' + note + "</p>"
@@ -351,6 +548,7 @@ def memory_page(lang, M, C, H):
           "temporalCoverage": f"{ms[0]}/{ms[last]}", "creator": {"@type": "Organization", "name": "ZX Capital"}}
     h = gh.close(h, lang, ld)
     data = {k: M[k] for k in ("months", "dram_contract", "dram_spot", "nand_contract", "nand_derived", "nand_spot") if k in M}
+    data["ix"] = {k: ([round(x, 2) for x in v] if isinstance(v, list) else round(v, 2) if isinstance(v, float) else v) for k, v in X.items()}
     if len(days) >= 5:
         data["daily"] = [days] + [[H[d].get(k) for d in days] for k in ("DDR4 8Gb (1Gx8) 3200", "DDR5 16Gb (2Gx8) 4800/5600", "DDR4 16Gb (2Gx8) 3200")]
     js = "<script>window.MD=" + json.dumps(data, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}</script>"
@@ -358,7 +556,7 @@ def memory_page(lang, M, C, H):
     return path
 
 
-def hub_page(lang, M):
+def hub_page(lang, M, HI):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
@@ -367,12 +565,13 @@ def hub_page(lang, M):
              "Industries taken apart along the supply chain: what the products are, who makes them and where prices are going. Memory chips come first.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
-    dc, nc = M["dram_contract"], M["nand_contract"]
+    P, X = zx_index(M, {"items": HI})
+    xv = X.get("all_now") or X["all"][-1]
     h += '<div class="ind-grid">'
     h += (f'<a class="ind-card" href="{p}/industry/memory/"><img src="/assets/industry/hbm.jpg" alt="" width="720" height="450" loading="lazy">'
           f'<div><b>{T(zh, "存储芯片", "Memory chips")}</b><span>'
-          + T(zh, f"DRAM、NAND、HBM 三类产品与近两年逐月价格。两年里 DDR4 合约价涨了 {dc[-1] / dc[first(dc)]:.0f} 倍，NAND 涨了 {nc[-1] / nc[first(nc)]:.0f} 倍。",
-              f"DRAM, NAND and HBM with two years of monthly prices. Over two years DDR4 contract prices rose {dc[-1] / dc[first(dc)]:.0f}× and NAND {nc[-1] / nc[first(nc)]:.0f}×.")
+          + T(zh, f"珍兴资本存储价格指数（{ym(M['months'][0], zh)} = 100）现为 {xv:,.0f}。DRAM、NAND、HBM 三类产品，{len(P)} 个品项近两年逐月价格。",
+              f"The ZX Capital Memory Price Index ({M['months'][0]} = 100) stands at {xv:,.0f}. DRAM, NAND and HBM, with two years of monthly prices for {len(P)} products.")
           + "</span></div></a>")
     h += f'<div class="ind-card soon"><div><b>{T(zh, "更多行业", "More to come")}</b><span>{T(zh, "陆续加入", "Being added")}</span></div></div>'
     h += "</div></div>"
@@ -387,10 +586,11 @@ def main():
     M = json.load(open(os.path.join(ROOT, "content", "memory_prices.json"), encoding="utf-8"))
     C = json.load(open(os.path.join(ROOT, "assets", "industry", "credits.json"), encoding="utf-8"))
     hp = os.path.join(ROOT, "data", "memory_spot.json")
-    H = json.load(open(hp, encoding="utf-8"))["days"] if os.path.exists(hp) else {}
+    HJ = json.load(open(hp, encoding="utf-8")) if os.path.exists(hp) else {}
+    H, HI = HJ.get("days", {}), HJ.get("items", {})
     out = []
     for lang in ("en", "zh"):
-        out += [hub_page(lang, M), memory_page(lang, M, C, H)]
+        out += [hub_page(lang, M, HI), memory_page(lang, M, C, H, HI)]
     print("wrote", *out)
 
 

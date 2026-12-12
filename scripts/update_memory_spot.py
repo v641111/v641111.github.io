@@ -19,6 +19,11 @@ pages show the DDR4 8Gb and NAND 128Gb MLC contract averages one month late
 one in the file, that month is appended and marked in "auto"; a value that is
 null in the file is filled in. Hand-entered values are never overwritten.
 The series is kept to the last 24 months.
+
+The extra products of the ZX memory price index ("items" in the prices file)
+follow the same rules: spot items take the last board print of each month,
+recorded day by day under "items" in data/memory_spot.json; contract items
+take TrendForce's public 2H table, filling nulls and new months only.
 """
 import datetime
 import html
@@ -27,6 +32,9 @@ import os
 import re
 import sys
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import memory_tables as mt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRICES = os.path.join(ROOT, "content", "memory_prices.json")
@@ -78,6 +86,41 @@ def rows(s, names):
 
 TF = "https://www.trendforce.com/price/"
 KEEP = 24
+# index products: id -> item-name pattern on the DRAMeXchange board / TrendForce 2H contract tables
+SPOT_RX = {"ddr5_16g_spot": r"^DDR5 16Gb? \(2Gx8\) 4800/5600$", "ddr4_16g_spot": r"^DDR4 16Gb \(2Gx8\) ?3200$",
+           "gddr6_8g_spot": r"^GDDR6 8Gb$", "wafer_256_spot": r"^256Gb TLC$", "mlc_64g_spot": r"^MLC 64Gb 8GBx8$"}
+CONTRACT_RX = {"ddr4_16g_contract": ("dram/dram_contract", r"^DDR4 16Gb 2Gx8$"),
+               "ddr5_8gb_sodimm_contract": ("dram/dram_contract", r"^DDR5 8GB SO-DIMM$"),
+               "nand_64_contract": ("flash/flash_contract", r"^NAND 64Gb 8Gx8 MLC$")}
+
+
+def board_items(tabs):
+    """{id: (date, value)} for the index's spot items found on the board."""
+    out = {}
+    for tb in tabs:
+        if tb.get("half"):
+            continue
+        for name, v, _ in tb["rows"]:
+            for k, rx in SPOT_RX.items():
+                if k not in out and re.search(rx, name) and 0 < v < 100000:
+                    out[k] = (tb["date"], v)
+    return out
+
+
+def tf_items():
+    """{id: ('YYYY-MM', value)} from TrendForce's public 2H contract tables."""
+    out, pages = {}, {}
+    for k, (page, rx) in CONTRACT_RX.items():
+        if page not in pages:
+            pages[page] = mt.tables(fetch(TF + page))
+        for tb in pages[page]:
+            if tb.get("half") != "2H" or not tb.get("half_mon"):
+                continue
+            y = int(tb["date"][:4]) - (1 if tb["half_mon"] == 12 and tb["date"][5:7] == "01" else 0)
+            for name, v, _ in tb["rows"]:
+                if re.search(rx, name) and 0 < v < 100000:
+                    out.setdefault(k, (f"{y}-{tb['half_mon']:02d}", v))
+    return out
 
 
 def fetch(url):
@@ -123,8 +166,18 @@ def update_contracts(M, H):
         print("::warning::contract backup skipped: TrendForce tables did not parse")
         return
     print(f"TrendForce public contract: DDR4 8Gb {dr}, NAND 128Gb MLC {na}")
+    try:
+        ti = tf_items()
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::index contract items skipped ({e})")
+        ti = {}
     auto = M.setdefault("auto", [])
     ms = M["months"]
+    items = M.get("items", {})
+    for k, (ym, v) in ti.items():
+        if k in items and ym in ms and items[k]["values"][ms.index(ym)] is None:
+            items[k]["values"][ms.index(ym)] = v
+            auto.append(f"{ym}:{k}")
     for (ym, v), key in ((dr, "dram_contract"), (na, "nand_contract")):
         if ym in ms and M[key][ms.index(ym)] is None:
             M[key][ms.index(ym)] = v
@@ -142,6 +195,15 @@ def update_contracts(M, H):
             if "nand_spot" in M:
                 wds = sorted(d for d in H.get("wafer", {}) if d[:7] == ym)
                 M["nand_spot"].append(H["wafer"][wds[-1]].get("512Gb TLC") if wds else None)
+            for k, it in items.items():
+                if k in CONTRACT_RX:
+                    v = ti[k][1] if k in ti and ti[k][0] == ym else None
+                    if v is not None:
+                        auto.append(f"{ym}:{k}")
+                else:
+                    ids = sorted(d for d, r in H.get("items", {}).items() if d[:7] == ym and k in r)
+                    v = H["items"][ids[-1]][k] if ids else None
+                it["values"].append(v)
             if new:
                 auto += [f"{ym}:dram_contract", f"{ym}:nand_contract"]
             print(f"appended {ym} from TrendForce's public page")
@@ -151,6 +213,8 @@ def update_contracts(M, H):
             if k not in M:
                 continue
             M[k] = M[k][cut:]
+        for it in items.values():
+            it["values"] = it["values"][cut:]
     M["auto"] = sorted({a for a in auto if a[:7] >= M["months"][0]})
 
 
@@ -187,6 +251,17 @@ def main():
     if wafer and wd:
         H.setdefault("wafer", {})[wd] = {n: v for n, v, _ in wafer}
         H["wafer"] = dict(sorted(H["wafer"].items()))
+    try:
+        tabs = mt.tables(raw)
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::board tables did not parse ({e})")
+        tabs = []
+    for k, (d, v) in board_items(tabs).items():
+        H.setdefault("items", {}).setdefault(d, {})[k] = v
+        if k in M.get("items", {}) and d[:7] in M["months"]:
+            M["items"][k]["values"][M["months"].index(d[:7])] = v
+    if "items" in H:
+        H["items"] = dict(sorted(H["items"].items()))
     update_contracts(M, H)
     M["updated"] = datetime.date.today().isoformat()
     with open(PRICES, "w", encoding="utf-8") as fh:
