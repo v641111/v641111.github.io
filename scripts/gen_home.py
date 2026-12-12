@@ -61,6 +61,11 @@ TOOLS = {
                                "against each board's float."),
         zh=("解禁日历", "前后各 12 个月的限售解禁规模，按板块拆分，并对照各板块流通市值。"),
         src="/data/unlock.json", ts="fetched_utc", stale=80),
+    "/a-share/new-funds/": dict(
+        en=("New Fund Issuance", "How much new Chinese mutual funds raise each month, equity split from bonds, "
+                                 "against the CSI 300."),
+        zh=("新发基金", "每月新基金募集规模，权益与债券分开，对照沪深 300，看场外增量资金。"),
+        src="/data/newfunds.json", ts="fetched_utc", stale=80),
     LOF: dict(
         en=("LOF Arbitrage", "Premium and discount to NAV across 350 listed funds, "
                              "with subscription limits."),
@@ -941,6 +946,8 @@ SOURCES = [
     ("/a-share/unlock/", ("Eastmoney data centre (lockup schedule); SSE and SZSE market overviews (float)",
                           "东方财富数据中心（限售解禁）；上交所、深交所市场概况（流通市值）"),
      ("Daily", "每日")),
+    ("/a-share/new-funds/", ("Eastmoney Tiantian fund new-issue lists; Eastmoney CSI 300 monthly",
+                             "天天基金新发基金（新成立与在售）；东方财富沪深 300 月线"), ("Daily", "每日")),
     (LOF, ("Eastmoney fund notices and NAV; Tencent quotes; Sina index quotes",
            "东方财富基金公告与净值；腾讯行情；新浪指数"), ("Every 10 min in session", "盘中每 10 分钟")),
     (OPT, ("Eastmoney option quotes", "东方财富期权行情"), ("Intraday", "盘中")),

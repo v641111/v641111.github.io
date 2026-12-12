@@ -83,6 +83,7 @@ SECTIONS = [
     ]),
     ("ashare", "China Stocks", "A股", [
         ("/a-share/unlock/", "Lockup Expiries", "解禁日历"),
+        ("/a-share/new-funds/", "New Fund Issuance", "新发基金"),
         ("https://lof.zxcapitalgroup.com/", "LOF Arbitrage", "LOF套利"),
         ("https://options.zxcapitalgroup.com/", "ETF Options", "A股期权"),
         ("/cb/", "Convertible Bonds", "可转债"),
@@ -2705,6 +2706,7 @@ def gen_sitemap():
         for _s in ('ai', 'optical', 'power'):
             add(f'{p}/industry/{_s}/', 'monthly', '0.9')
         add(f'{p}/calculator/fire-cities/', 'monthly', '0.9')
+        add(f'{p}/a-share/new-funds/', 'daily', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
         for calc in ['portfolio','compound','fire','cost-of-living']:
             add(f'{p}/calculator/{calc}.html', 'monthly')

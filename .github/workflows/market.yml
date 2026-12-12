@@ -81,6 +81,15 @@ jobs:
           python scripts/update_unlock.py
           python scripts/update_hkipo.py
 
+      # New fund launches (天天基金). A failed fetch keeps yesterday's file and
+      # the page is rebuilt from it, so the date on the page stays honest.
+      - name: Refresh new fund issuance
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python scripts/update_newfunds.py || echo "::warning::new-fund data not refreshed"
+          python scripts/gen_newfunds.py
+
       # Convertible bonds: Eastmoney's data centre answers from outside China
       # (the push2 quote servers do not), and A-shares closed hours ago, so
       # this is the previous session's close.
@@ -116,7 +125,7 @@ jobs:
           # one path at a time: a single missing path (hkipo_facts.json does
           # not exist until the first prospectus is read) fails a whole
           # `git add` and nothing gets committed
-          for f in data/market.json data/strategies.json data/picks.json assets/picks data/wechat.json assets/wechat us-stock/data.json data/unlock.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
+          for f in data/market.json data/strategies.json data/picks.json assets/picks data/wechat.json assets/wechat us-stock/data.json data/unlock.json data/newfunds.json data/hkipo.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then
