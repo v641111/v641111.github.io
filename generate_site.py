@@ -159,6 +159,12 @@ def section_links(lang, p, flat=False, current=None):
 LOGO_ALT = "珍興資本 ZX Capital"
 
 
+# Default share card for link previews (Slack, Telegram, X, iMessage ...).
+OG_IMAGE = ('<meta property="og:image" content="https://zxcapitalgroup.com/assets/og-default.png">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta name="twitter:image" content="https://zxcapitalgroup.com/assets/og-default.png">')
+
+
 def logo_img(h=42, src="/assets/logo.svg"):
     return f'<img src="{src}" alt="{LOGO_ALT}" width="{round(h * 2.486)}" height="{h}" style="display:block;height:{h}px;width:auto">'
 
@@ -192,6 +198,8 @@ def nav(lang='en', prefix='', current=None, path=None):
 # copy of CSS, so anything new site-wide goes here and patch_section_nav.py
 # keeps a <style id="zx-site"> block in sync on all of them.
 SITE_CSS = """.ndrop a.ndt{cursor:pointer;text-decoration:none}.mmenu a.ndgrp{text-decoration:none}
+@media(min-width:769px) and (max-width:1100px){.nlinks{gap:15px}.nav-in{padding:0 14px}}
+@media(min-width:769px) and (max-width:900px){html[lang=en] .nlinks{display:none!important}html[lang=en] .mbtn{display:flex!important}html[lang=en] .mmenu.open{display:block!important}}
 ::selection{background:rgba(0,220,130,.28);color:#fff}
 html{scrollbar-color:#1e2636 #06080d}
 :focus-visible{outline:2px solid #00dc82;outline-offset:2px;border-radius:4px}
@@ -389,8 +397,8 @@ def head(title, desc, path, lang='en'):
 <link rel="alternate" hreflang="zh" href="{DOMAIN}{zh_path}">
 <link rel="alternate" hreflang="x-default" href="{DOMAIN}{en_path}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}">
-<meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc[:160])}">
+<meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital">{OG_IMAGE}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc[:160])}">
 {FONTS}
 <style>{CSS}</style><style id="zx-site">{SITE_CSS}</style>{ICONS}{ANALYTICS}</head><body>'''
 

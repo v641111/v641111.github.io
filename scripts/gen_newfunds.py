@@ -219,7 +219,7 @@ def page(lang, d):
           + ",H=" + json.dumps(head, ensure_ascii=False) + ",E=" + json.dumps(T(zh, "这个月没有权益类新基金成立。", "No equity funds launched this month."), ensure_ascii=False)
           + ",s=document.getElementById('nf-mo'),b=document.getElementById('nf-top');"
           "function e(x){return String(x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}"
-          "s.addEventListener('change',function(){var r=T[s.value]||[];if(!r.length){b.innerHTML='<p class=\"tcap\">'+E+'</p>';return}"
+          "s.addEventListener('change',function(){try{window.gtag&&gtag('event','newfunds_month',{month:s.value})}catch(e){}var r=T[s.value]||[];if(!r.length){b.innerHTML='<p class=\"tcap\">'+E+'</p>';return}"
           "b.innerHTML='<div class=\"ut\"><table><thead><tr>'+H+'</tr></thead><tbody>'+r.map(function(x){var k=K[x[3]];"
           "return '<tr><td style=\"font-family:inherit\"><a href=\"https://fund.eastmoney.com/'+x[0]+'.html\" target=\"_blank\" rel=\"noopener\">'+e(x[1])+'</a> <small style=\"color:#475569\">'+x[0]+'</small></td>'"
           "+'<td style=\"font-family:inherit;text-align:left\">'+e(x[2])+'</td><td style=\"font-family:inherit;text-align:left\"><i class=\"nf-dot\" style=\"background:'+k[1]+'\"></i>'+e(k[0])+'</td>'"

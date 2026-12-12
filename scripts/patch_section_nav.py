@@ -88,7 +88,14 @@ def chrome(src, lang):
         out = SITE_STYLE.sub(lambda m: block, out, count=1)
     else:
         out = out.replace("</head>", block + "</head>", 1)
-    return icons(analytics(logo(out, g.logo_img())))
+    return icons(analytics(logo(og(out), g.logo_img())))
+
+
+def og(src):
+    """A share image on every page, and the large card for it."""
+    if 'property="og:image"' not in src:
+        src = src.replace("</head>", g.OG_IMAGE + "</head>", 1)
+    return src.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
 
 
 # the sub-sites live on their own domains, so their links must be absolute

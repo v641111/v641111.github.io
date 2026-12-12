@@ -208,7 +208,7 @@ CSS = r"""
 JS = r"""
 (function(){var F=window.FC,Z=F.zh,$=function(i){return document.getElementById(i)};
 var list=$('fc-list'),rows={};F.c.forEach(function(c){rows[c.id]=$('c-'+c.id)});
-var W=F.w0;function tot(c){var s=0;F.d.forEach(function(d){s+=c.f[d[0]]*W[d[0]]});return s}
+var W=F.w0;function ga(n,o){try{window.gtag&&gtag('event',n,o)}catch(e){}}function tot(c){var s=0;F.d.forEach(function(d){s+=c.f[d[0]]*W[d[0]]});return s}
 function col(s){return s>=70?'#00dc82':s>=60?'#a3e635':s>=50?'#facc15':s>=40?'#f0a050':'#f04a5a'}
 function rank(){var o=F.c.slice().sort(function(a,b){return tot(b)-tot(a)});
  o.forEach(function(c,i){var r=rows[c.id],s=tot(c);c.rank=i+1;c.s=s;list.appendChild(r);r.querySelector('.fc-rk').textContent=i+1;
@@ -216,9 +216,9 @@ function rank(){var o=F.c.slice().sort(function(a,b){return tot(b)-tot(a)});
   F.d.forEach(function(d){var k=d[0],seg=r.querySelector('.fc-bar i[data-k="'+k+'"]');if(seg)seg.style.width=(c.f[k]*W[k])+'%';
    var b=r.querySelector('b[data-d="'+k+'"]');if(b)b.textContent=(c.f[k]*W[k]).toFixed(1);var w=r.querySelector('span[data-w="'+k+'"]');if(w)w.textContent=W[k]})})}
 document.querySelectorAll('.fc-prof button').forEach(function(b){b.addEventListener('click',function(){
- document.querySelectorAll('.fc-prof button').forEach(function(x){x.classList.toggle('on',x===b)});W=F.p[b.dataset.p];rank()})});
-function open(id,scroll){var r=rows[id];if(!r)return;r.classList.add('open');if(scroll)r.scrollIntoView({behavior:'smooth',block:'start'})}
-F.c.forEach(function(c){rows[c.id].querySelector('.fc-sum').addEventListener('click',function(){var r=rows[c.id];r.classList.toggle('open');if(r.classList.contains('open'))spinTo(c)})});
+ document.querySelectorAll('.fc-prof button').forEach(function(x){x.classList.toggle('on',x===b)});W=F.p[b.dataset.p];rank();ga('fire_weights',{profile:b.dataset.p})})});
+function open(id,scroll,via){var r=rows[id];if(!r)return;if(!r.classList.contains('open'))ga('fire_city_open',{city:id,via:via||'list'});r.classList.add('open');if(scroll)r.scrollIntoView({behavior:'smooth',block:'start'})}
+F.c.forEach(function(c){rows[c.id].querySelector('.fc-sum').addEventListener('click',function(){var r=rows[c.id];if(r.classList.contains('open')){r.classList.remove('open')}else{open(c.id,false,'list');spinTo(c)}})});
 rank();
 /* ---------------- globe ---------------- */
 var cv=$('fc-globe');if(!cv||!cv.getContext)return;var ctx=cv.getContext('2d'),dots=F.g,D2R=Math.PI/180;
@@ -269,14 +269,14 @@ cv.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY,l:lo
 cv.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4)down.m=true;
  if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)*1.5&&!down.m2)return;down.m2=true;
  lon0=down.l-dx*0.35;lat0=Math.max(-60,Math.min(70,down.a+dy*0.3))});
-function up(e){if(!down)return;var m=down.m;down=null;drag=false;resume=performance.now()+3000;
+var dragged=0;function up(e){if(!down)return;var m=down.m;if(m&&!dragged){dragged=1;ga('fire_globe_drag',{})}down=null;drag=false;resume=performance.now()+3000;
  if(!m){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,hit=null,bd=400;
   F.c.forEach(function(c){var p=c.px;if(!p||p[2]<=0.02)return;var d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y);if(d<bd){bd=d;hit=c}});
-  if(hit){spinTo(hit);open(hit.id,true)}}}
+  if(hit){spinTo(hit);open(hit.id,true,'globe')}}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){down=null;drag=false});
-chip.addEventListener('click',function(){if(hot)open(hot.id,true)});
+chip.addEventListener('click',function(){if(hot)open(hot.id,true,'chip')});
 if('IntersectionObserver'in window)new IntersectionObserver(function(e){run=e[0].isIntersecting}).observe(cv);
-var h=location.hash.replace('#c-','');if(rows[h]){open(h,false);var c0=F.c.filter(function(c){return c.id===h})[0];if(c0)spinTo(c0)}
+var h=location.hash.replace('#c-','');if(rows[h]){open(h,false,'link');var c0=F.c.filter(function(c){return c.id===h})[0];if(c0)spinTo(c0)}
 })();
 """
 
