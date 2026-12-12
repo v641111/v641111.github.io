@@ -1,0 +1,11 @@
+{
+ "_doc": "DRAMeXchange daily DRAM spot session averages, $ per chip, by quote date (Taipei).",
+ "days": {
+  "2026-12-11": {
+   "DDR5 16Gb (2Gx8) 4800/5600": 54.833,
+   "DDR4 16Gb (2Gx8) 3200": 70.625,
+   "DDR4 8Gb (1Gx8) 3200": 40.321,
+   "DDR4 8Gb (1Gx8) eTT": 4.82
+  }
+ }
+}

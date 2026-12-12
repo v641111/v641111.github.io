@@ -53,7 +53,7 @@ CSS = """
 .ind-card span{display:block;color:#94a3b8;font-size:13px;line-height:1.7}
 .ind-card.soon{opacity:.55;pointer-events:none;border-style:dashed}
 .ind-card.soon div{padding:22px 16px}
-#mm-nand .s3,#mm-idx .s3{stroke-dasharray:none;stroke-width:2.2}
+#mm-nand .s3,#mm-idx .s3,#mm-daily .s3{stroke-dasharray:none;stroke-width:2.2}
 @media(max-width:860px){.mm-cards,.ind-grid{grid-template-columns:1fr}}
 """
 
@@ -78,6 +78,10 @@ function idx(){var a=nn(D.dram_contract),b=nn(D.nand_contract),A=a.map(function(
 if($('mm-dram')){R.push(dram);tabs('mm-dram-s',function(v){st.d=v;dram()})}
 if($('mm-nand')){R.push(nand);tabs('mm-nand-s',function(v){st.n=v;nand()})}
 if($('mm-idx'))R.push(idx);
+if($('mm-daily')&&D.daily){var Y=D.daily,dd=Y[0],nm=['DDR4 8Gb','DDR5 16Gb','DDR4 16Gb'],cl=['s1','s2','s3'];R.push(function(){
+ ZT.line($('mm-daily'),{n:dd.length,h:230,zero:false,xfmt:function(i){return dd[i].slice(5)},yfmt:money,
+  series:[1,2,3].map(function(k,j){return {ys:nn(Y[k]),cls:cl[j]}}),
+  tip:function(i){return dd[i]+[1,2,3].map(function(k,j){var v=Y[k][i];return v===null?'':'<br><i class="c'+(j+1)+'"></i>'+nm[j]+' <b>$'+v.toFixed(2)+'</b>'}).join('')}})})}
 function draw(){R.forEach(function(f){f()})}draw();
 var w=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-w)>30){w=window.innerWidth;draw()}});
 })();
@@ -144,7 +148,7 @@ def credit_line(zh, C):
     return '<p class="tcap" style="margin-top:6px">' + T(zh, "图片来自 Wikimedia Commons · ", "Photos via Wikimedia Commons · ") + " · ".join(parts) + "</p>"
 
 
-def memory_page(lang, M, C):
+def memory_page(lang, M, C, H):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/industry/memory/"
@@ -154,8 +158,8 @@ def memory_page(lang, M, C):
     title = T(zh, "存储芯片", "Memory chips")
     lede = T(zh, "DRAM、NAND 闪存和 HBM 三类存储芯片是什么、用在哪里、谁在生产，以及近两年逐月合约价与现货价。",
              "What DRAM, NAND flash and HBM are, where they go and who makes them, with two years of monthly contract and spot prices.")
-    meta = T(zh, f"<b>合约价截至 {ym(ms[last], zh)}</b> · 现货价截至 {M['spot_now']['date']} · TrendForce / DRAMeXchange（经韩国媒体转引）· 每月更新",
-             f"<b>Contract prices to {ms[last]}</b> · spot to {M['spot_now']['date']} · TrendForce / DRAMeXchange, as reported by the Korean press · updated monthly")
+    meta = T(zh, f"<b>合约价截至 {ym(ms[last], zh)}</b> · 现货价截至 {M['spot_now']['date']} · TrendForce / DRAMeXchange（经韩国媒体转引）· 合约价每月更新，现货价每个交易日更新",
+             f"<b>Contract prices to {ms[last]}</b> · spot to {M['spot_now']['date']} · TrendForce / DRAMeXchange, as reported by the Korean press · contract prices monthly, spot every trading day")
     d_mult, n_mult = dc[last] / dc[0], nc[last] / nc[0]
     d_m, n_m = mom(dc, last), mom(nc, last)
     spot8 = next(r for r in M["spot_now"]["rows"] if r[0].startswith("DDR4 8Gb (1Gx8) 3200"))
@@ -246,8 +250,8 @@ def memory_page(lang, M, C):
     # ---- spot snapshot
     S = M["spot_now"]
     h += h2(T(zh, "最新现货报价", "Latest spot quotes"),
-            T(zh, f"DRAMeXchange 盘后均价，DRAM 截至 {S['date']}，NAND 晶圆截至 {S['wafer_date']}。eTT 是未经原厂完整测试的颗粒，价格低得多。",
-              f"DRAMeXchange session averages: DRAM to {S['date']}, NAND wafers to {S['wafer_date']}. eTT parts are not fully tested by the maker and sell far cheaper."))
+            T(zh, f"DRAMeXchange 盘后均价，DRAM 截至 {S['date']}，NAND 晶圆截至 {S['wafer_date']}，每个交易日自动更新。eTT 是未经原厂完整测试的颗粒，价格低得多。",
+              f"DRAMeXchange session averages: DRAM to {S['date']}, NAND wafers to {S['wafer_date']}, refreshed every trading day. eTT parts are not fully tested by the maker and sell far cheaper."))
     h += ('<div class="ut"><table><thead><tr><th>' + T(zh, "品项", "Item") + "</th><th>" + T(zh, "均价（美元）", "Average ($)") + "</th><th>"
           + T(zh, "较前一日/周", "Change") + "</th></tr></thead><tbody>")
     for name, v, c in S["rows"]:
@@ -255,6 +259,10 @@ def memory_page(lang, M, C):
     for name, v, c in S["wafer"]:
         h += f"<tr><td>NAND {T(zh, '晶圆', 'wafer')} {esc(name)}</td><td>{v:.3f}</td>{pc(c)}</tr>"
     h += "</tbody></table></div>"
+    days = sorted(H)[-260:]
+    if len(days) >= 5:
+        h += chart(T(zh, f"DRAM 日度现货价（自 {days[0]} 起逐日记录）", f"Daily DRAM spot (recorded daily since {days[0]})"), "mm-daily", "",
+                   lg([("c1", "DDR4 8Gb 3200"), ("c2", "DDR5 16Gb 4800/5600"), ("c3", "DDR4 16Gb 3200")]))
 
     # ---- HBM
     h += h2(T(zh, "HBM 价格", "HBM prices"),
@@ -284,6 +292,8 @@ def memory_page(lang, M, C):
           "temporalCoverage": f"{ms[0]}/{ms[last]}", "creator": {"@type": "Organization", "name": "ZX Capital"}}
     h = gh.close(h, lang, ld)
     data = {k: M[k] for k in ("months", "dram_contract", "dram_spot", "nand_contract", "nand_derived")}
+    if len(days) >= 5:
+        data["daily"] = [days] + [[H[d].get(k) for d in days] for k in ("DDR4 8Gb (1Gx8) 3200", "DDR5 16Gb (2Gx8) 4800/5600", "DDR4 16Gb (2Gx8) 3200")]
     js = "<script>window.MD=" + json.dumps(data, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}</script>"
     g.page(path.lstrip("/") + "index.html", h.replace("</body>", js + "</body>"))
     return path
@@ -317,9 +327,11 @@ def main():
     g.OUT = ROOT
     M = json.load(open(os.path.join(ROOT, "content", "memory_prices.json"), encoding="utf-8"))
     C = json.load(open(os.path.join(ROOT, "assets", "industry", "credits.json"), encoding="utf-8"))
+    hp = os.path.join(ROOT, "data", "memory_spot.json")
+    H = json.load(open(hp, encoding="utf-8"))["days"] if os.path.exists(hp) else {}
     out = []
     for lang in ("en", "zh"):
-        out += [hub_page(lang, M), memory_page(lang, M, C)]
+        out += [hub_page(lang, M), memory_page(lang, M, C, H)]
     print("wrote", *out)
 
 
