@@ -1,0 +1,20 @@
+{
+ "dram": {
+  "file": "Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - front view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg",
+  "artist": "ITEagle Europe - Sebastiaan Broekhoven",
+  "license": "CC BY-SA 4.0"
+ },
+ "hbm": {
+  "file": "AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:AMD_Fiji_GPU_package_with_GPU,_HBM_memory_and_interposer.jpg",
+  "artist": "C. Spille/pcgameshardware.de",
+  "license": "CC BY-SA 4.0"
+ },
+ "ssd": {
+  "file": "Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-top PNr°0915.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg",
+  "artist": "D-Kuru",
+  "license": "CC BY-SA 4.0"
+ }
+}

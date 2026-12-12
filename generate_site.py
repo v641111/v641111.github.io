@@ -91,6 +91,9 @@ SECTIONS = [
         ("/hk/ipo/", "IPO Subscriptions", "打新日历"),
         ("/hk/", "Overview", "板块概览"),
     ]),
+    ("industry", "Industry Research", "行业研究", [
+        ("/industry/memory/", "Memory Chips", "存储"),
+    ]),
 ]
 
 
@@ -99,7 +102,7 @@ SECTIONS = [
 # the Chinese page so nobody is dropped from a Chinese menu into English.
 ZH_ONLY = ("/a-share/", "/cb/", "/blog/")
 # where clicking a group's own label goes (the dropdown still opens on hover)
-SECTION_HOME = {"us": "/us/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/"}
+SECTION_HOME = {"us": "/us/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/", "industry": "/industry/"}
 
 
 def loc(href, p):
@@ -207,7 +210,7 @@ footer.zf{border-top:1px solid #161d2a;padding:52px 20px 26px;background:linear-
 .zf-wxa small{display:block;font-size:10.5px;color:#64748b;margin-bottom:3px}
 .zf-wxa b{font-size:13px;color:#e2e8f0;font-weight:600;line-height:1.5}
 .zf-wxa[hidden]{display:none}
-.zf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.zf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .zf-cols h4{font-size:11.5px;letter-spacing:.06em;color:#f1f5f9;margin:0 0 12px;font-weight:700}
 .zf-cols a{display:block;color:#64748b;font-size:12.5px;padding:4px 0;transition:color .15s}
 .zf-cols a:hover{color:#00dc82}
@@ -259,7 +262,7 @@ ANALYTICS = ("<!--zx-analytics--><script>(function(){var h=location.hostname,"
 "/^(lof|options)\\./.test(h)||/^\\/(a-share|cb)\\//.test(p)?'A股':"
 "/^usoption\\./.test(h)||/^\\/(us|valuation|us-stock|etf|stock)\\//.test(p)?'美股':"
 "/^\\/hk\\//.test(p)?'港股':/^\\/gold\\//.test(p)?'黄金':/^\\/(btc|crypto|defi)\\//.test(p)?'加密':"
-"/^\\/calculator\\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';"
+"/^\\/industry\\//.test(p)?'行业研究':/^\\/calculator\\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';"
 "gtag('js',new Date());gtag('config','" + GA_ID + "',{content_group:g,"
 "page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});"
 "var ua=navigator.userAgent||'';if(navigator.webdriver||/HeadlessChrome|bot|spider|crawl|Lighthouse|PhantomJS|Python|curl/i.test(ua))"
@@ -2691,6 +2694,8 @@ def gen_sitemap():
         add(f'{p}/hk/', 'monthly', '0.6')
         add(f'{p}/hk/ipo/', 'daily', '0.9')
         add(f'{p}/us/', 'weekly', '0.9')
+        add(f'{p}/industry/', 'monthly', '0.8')
+        add(f'{p}/industry/memory/', 'monthly', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
         for calc in ['portfolio','compound','fire','cost-of-living']:
             add(f'{p}/calculator/{calc}.html', 'monthly')
