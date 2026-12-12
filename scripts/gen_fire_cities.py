@@ -90,13 +90,23 @@ def wan(usd, zh):
     return T(zh, f"${usd / 1e4:,.0f} 万", f"${usd / 1e6:.2f}M")
 
 
-def details(zh, c, env, raw, f, cred, src):
+def cny_of(zh, c, fx):
+    """Chinese page, Chinese city: a dollar amount also gets its yuan value."""
+    rate = fx["USDCNY"] if zh and c["rent"]["cur"] == "CNY" else None
+    def usd(v, nd=0):
+        s = f"${v:,.{nd}f}"
+        return s + (f"（¥{v * rate:,.0f}）" if rate else "")
+    return rate, usd
+
+
+def details(zh, c, env, raw, f, cred, src, fx):
     n, cl, r = c["numbeo"], env["climate"], c["rent"]
+    rate, usd = cny_of(zh, c, fx)
     sym = {"USD": "$", "CNY": "¥", "JPY": "¥"}[r["cur"]]
     if r["basis"] == "zumper":
         rent_t = T(zh, f"两居室中位数 ${r['amount']:,}/月（Zumper，2026 年 12 月）", f"Two-bedroom median ${r['amount']:,}/month (Zumper, Dec 2026)")
     elif r["basis"] == "cric":
-        rent_t = T(zh, f"{r['per_m2']} 元/㎡/月 × 90㎡ ≈ ¥{r['amount']:,}/月，约 ${raw['rent_usd']:,}（中指研究院 2026 年 5 月）",
+        rent_t = T(zh, f"{r['per_m2']} 元/㎡/月 × 90㎡ ≈ ¥{r['amount']:,}/月，约合 ${raw['rent_usd']:,}（中指研究院 2026 年 5 月）",
                    f"¥{r['per_m2']}/m²/month × 90 m² ≈ ¥{r['amount']:,}, about ${raw['rent_usd']:,} (CRIC, May 2026)")
     else:
         rent_t = T(zh, f"23 区 50–70㎡ 公寓平均 ¥{r['amount']:,}/月，约 ${raw['rent_usd']:,}（At Home 2026 年 10 月）",
@@ -104,14 +114,14 @@ def details(zh, c, env, raw, f, cred, src):
     tr = c["transit"]
     tr_t = (T(zh, f"月票 ${n['pass']:.0f} · Walk Score 公交分 {tr['score']}", f"Pass ${n['pass']:.0f}/month · Walk Score transit {tr['score']}")
             + (T(zh, "（不用买车）", " (car-free)") if raw["carfree"] == 1 else T(zh, "（多数人要开车）", " (most people drive)") if raw["carfree"] == 0 else T(zh, "（部分区域可不开车）", " (car-free in parts)"))
-            if tr["kind"] == "ws" else T(zh, f"月票约 ${n['pass']:.0f} · {tr['zh']}", f"Pass about ${n['pass']:.0f}/month · {tr['en']}"))
+            if tr["kind"] == "ws" else T(zh, f"月票约 {usd(n['pass'])} · {tr['zh']}", f"Pass about ${n['pass']:.0f}/month · {tr['en']}"))
     pm = c["pm25"]
     rows = [
         ("rent", rent_t),
-        ("food", T(zh, f"便宜餐馆一顿 ${n['meal']:.2f} · 中档餐厅两人三道菜 ${n['meal2']:.0f} · 食品杂货指数 {n['groceries']} / 餐馆指数 {n['restaurant']}（纽约 = 100）",
+        ("food", T(zh, f"便宜餐馆一顿 {usd(n['meal'], 2)} · 中档餐厅两人三道菜 {usd(n['meal2'])} · 食品杂货指数 {n['groceries']} / 餐馆指数 {n['restaurant']}（纽约 = 100）",
                    f"Inexpensive meal ${n['meal']:.2f} · three courses for two, mid-range ${n['meal2']:.0f} · groceries {n['groceries']} / restaurants {n['restaurant']} (New York = 100)")),
         ("transit", tr_t),
-        ("util", T(zh, f"水电暖气 ${n['util']:.0f} + 宽带 ${n['net']:.0f} = ${raw['util']}/月（85㎡）", f"Power, heat, water ${n['util']:.0f} + broadband ${n['net']:.0f} = ${raw['util']}/month (85 m²)")),
+        ("util", T(zh, f"水电暖气 {usd(n['util'])} + 宽带 {usd(n['net'])} = {usd(raw['util'])}/月（85㎡）", f"Power, heat, water ${n['util']:.0f} + broadband ${n['net']:.0f} = ${raw['util']}/month (85 m²)")),
         ("tax", T(zh, f"约 {c['tax']['rate']:g}% · ", f"about {c['tax']['rate']:g}% · ") + esc(c["tax"]["zh" if zh else "en"])),
         ("air", T(zh, f"PM2.5 年均 {pm['v']:g} μg/m³（{pm['year']}，{src[pm['src']][0].split('（')[0].split(' (')[0]}）· 世卫指导值 5",
                   f"PM2.5 annual mean {pm['v']:g} μg/m³ ({pm['year']}) · WHO guideline 5")),
@@ -138,9 +148,9 @@ def details(zh, c, env, raw, f, cred, src):
              f'<figcaption><a href="{cr["page"]}" target="_blank" rel="noopener">{esc(cr["author"] or "Wikimedia Commons")}</a> · '
              f'<a href="{cr["license_url"] or cr["page"]}" target="_blank" rel="noopener">{esc(cr["license"])}</a></figcaption></figure>')
     return (f'<div class="fc-det">{photo}<div class="fc-dx"><p class="fc-take">{esc(c["take"]["zh" if zh else "en"])}</p>'
-            f'<div class="fc-kp"><div><small>{T(zh, "两人每月预算", "Monthly budget for two")}</small><b>{money(budget, zh)}</b>'
+            f'<div class="fc-kp"><div><small>{T(zh, "两人每月预算", "Monthly budget for two")}</small><b>{money(budget, zh)}</b>{f'<em class="fc-cny">≈ ¥{budget * rate:,.0f}</em>' if rate else ''}'
             f'<span>{T(zh, "房租 + 2 × Numbeo 单人非房租开销", "rent + 2 × Numbeo single-person costs")}</span></div>'
-            f'<div><small>{T(zh, "按 4% 法则需要本金", "Nest egg at 4%")}</small><b>{wan(budget * 12 * 25, zh)}</b>'
+            f'<div><small>{T(zh, "按 4% 法则需要本金", "Nest egg at 4%")}</small><b>{wan(budget * 12 * 25, zh)}</b>{f'<em class="fc-cny">≈ ¥{budget * 12 * 25 * rate / 1e4:,.0f} 万</em>' if rate else ''}'
             f'<span>{T(zh, "年开销 × 25，未含医疗保险", "yearly spend × 25, before health insurance")}</span></div>'
             f'<div><small>{T(zh, "月均最高/最低气温（°C）", "Monthly high / low (°C)")}</small>{chart}</div></div>'
             f'<div class="ut fc-tb"><table><tbody>{tb}</tbody></table></div></div></div>')
@@ -179,6 +189,7 @@ CSS = r"""
 .fc-kp{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin-bottom:12px}
 .fc-kp>div{background:#070a10;border:1px solid #161d2a;border-radius:12px;padding:10px 12px}
 .fc-kp small{display:block;color:#64748b;font-size:11.5px}.fc-kp b{display:block;font-family:'Space Mono',monospace;color:#00dc82;font-size:19px;margin:3px 0}
+.fc-kp em.fc-cny{display:block;font-style:normal;font-family:'Space Mono',monospace;color:#94a3b8;font-size:12.5px;margin:-2px 0 3px}
 .fc-kp span{color:#475569;font-size:11px;line-height:1.5;display:block}
 .fc-temp{width:100%;height:64px;margin-top:4px}.fc-temp text{fill:#475569;font-size:9px}
 .fc-tb td{font-family:inherit!important;font-size:12.5px;vertical-align:top}
@@ -299,14 +310,15 @@ def page(lang, C, E, dots, cred):
     h += '<div class="fc-list" id="fc-list">'
     for i, (s, c, env, f, raw) in enumerate(rows):
         nm = c["zh"] if zh else c["en"]
-        sub = T(zh, f"两居 ${raw['rent_usd']:,}/月 · PM2.5 {c['pm25']['v']:g} · 舒适 {env['climate']['comfy_days']} 天",
+        rent_s = f"${raw['rent_usd']:,}" + (f"（¥{c['rent']['amount']:,}）" if cny_of(zh, c, fx)[0] else "")
+        sub = T(zh, f"两居 {rent_s}/月 · PM2.5 {c['pm25']['v']:g} · 舒适 {env['climate']['comfy_days']} 天",
                 f"2-bed ${raw['rent_usd']:,}/mo · PM2.5 {c['pm25']['v']:g} · {env['climate']['comfy_days']} comfy days")
         bar = "".join(f'<i data-k="{k}" style="width:{f[k] * w:.2f}%;background:{col}" title="{z if zh else e} {f[k] * w:.1f}/{w}"></i>' for k, z, e, w, col in DIMS)
         h += (f'<div class="fc-row" id="c-{c["id"]}"><div class="fc-sum"><div class="fc-rk">{i + 1}</div>'
               f'<img class="fc-th" src="/assets/fire-cities/{c["id"]}-s.jpg" alt="" width="360" height="240" loading="lazy">'
               f'<div class="fc-nm"><b>{esc(nm)}</b><small>{esc(c["region_zh"] if zh else c["region_en"])}</small><em>{sub}</em></div>'
               f'<div class="fc-barw"><div class="fc-bar">{bar}</div></div><div class="fc-sc"><b>{s:.1f}</b><small>/100</small></div></div>'
-              + details(zh, c, env, raw, f, cred[c["id"]], src) + "</div>")
+              + details(zh, c, env, raw, f, cred[c["id"]], src, fx) + "</div>")
     h += "</div>"
     # method
     rules = [
