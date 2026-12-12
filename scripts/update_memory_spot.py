@@ -12,6 +12,13 @@ DRAMeXchange publishes DRAM spot around 18:10 Taipei time on trading days.
 Flash and wafer tables lag on the free page, so they carry their own date.
 On any fetch or parse problem it leaves the files alone and exits 0 with a
 warning, so a bad day never blanks the page.
+
+Contract prices, as a backup to the hand-kept rows: TrendForce's public price
+pages show the DDR4 8Gb and NAND 128Gb MLC contract averages one month late
+(paying members see the newest month). When both name a month after the last
+one in the file, that month is appended and marked in "auto"; a value that is
+null in the file is filled in. Hand-entered values are never overwritten.
+The series is kept to the last 24 months.
 """
 import datetime
 import html
@@ -69,10 +76,82 @@ def rows(s, names):
     return out
 
 
+TF = "https://www.trendforce.com/price/"
+KEEP = 24
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ZX Capital site build)"})
+    return urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "ignore")
+
+
+def contract(page, title, item):
+    """(month 'YYYY-MM', average) from a TrendForce contract table, or None.
+
+    Only the second-half ("2H") table is taken: that is the month's final
+    figure, the one the press reports; a "1H" table is a mid-month reading.
+    """
+    t = text_of(fetch(TF + page))
+    h = re.search(re.escape(title) + r"[^(]{0,20}\((1H|2H) ([A-Z][a-z]{2})\.?\)", t)
+    if not h or h.group(1) != "2H":
+        return None
+    s = t[h.start():h.start() + 1500]
+    d = re.search(r"Last Update (\d{4})-(\d{2})-\d{2}", s)
+    m = re.search(re.escape(item) + NUM * 3, s)
+    if not d or not m:
+        return None
+    mon, y = MON[h.group(2)], int(d.group(1))
+    if mon == 12 and d.group(2) == "01":
+        y -= 1  # a December table posted in January
+    v = float(m.group(3))
+    return (f"{y}-{mon:02d}", v) if 0 < v < 1000 else None
+
+
+def next_month(ym):
+    y, m = int(ym[:4]), int(ym[5:])
+    return f"{y + m // 12}-{m % 12 + 1:02d}"
+
+
+def update_contracts(M, H):
+    try:
+        dr = contract("dram/dram_contract", "DRAM Contract Price", "DDR4 8Gb 1Gx8")
+        na = contract("flash/flash_contract", "NAND Flash Contract Price in Memory Card/UFD", "NAND 128Gb 16Gx8 MLC")
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::contract backup skipped: fetch failed ({e})")
+        return
+    if not dr or not na:
+        print("::warning::contract backup skipped: TrendForce tables did not parse")
+        return
+    print(f"TrendForce public contract: DDR4 8Gb {dr}, NAND 128Gb MLC {na}")
+    auto = M.setdefault("auto", [])
+    ms = M["months"]
+    for (ym, v), key in ((dr, "dram_contract"), (na, "nand_contract")):
+        if ym in ms and M[key][ms.index(ym)] is None:
+            M[key][ms.index(ym)] = v
+            auto.append(f"{ym}:{key}")
+    # a new month only when both series have it, so the newest row is never half empty
+    if dr[0] == na[0] and dr[0] > ms[-1]:
+        while ms[-1] < dr[0]:
+            ym = next_month(ms[-1])
+            ms.append(ym)
+            new = ym == dr[0]
+            M["dram_contract"].append(dr[1] if new else None)
+            M["nand_contract"].append(na[1] if new else None)
+            days = sorted(d for d in H.get("days", {}) if d[:7] == ym)
+            M["dram_spot"].append(H["days"][days[-1]].get("DDR4 8Gb (1Gx8) 3200") if days else None)
+            if new:
+                auto += [f"{ym}:dram_contract", f"{ym}:nand_contract"]
+            print(f"appended {ym} from TrendForce's public page")
+    cut = max(0, len(ms) - KEEP)
+    if cut:
+        for k in ("months", "dram_contract", "dram_spot", "nand_contract"):
+            M[k] = M[k][cut:]
+    M["auto"] = sorted({a for a in auto if a[:7] >= M["months"][0]})
+
+
 def main():
     try:
-        req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (ZX Capital site build)"})
-        raw = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "ignore")
+        raw = fetch(URL)
     except Exception as e:  # noqa: BLE001
         warn(f"fetch failed ({e})")
     t = text_of(raw)
@@ -94,14 +173,15 @@ def main():
     avg8 = next(v for n, v, _ in dram if n == "DDR4 8Gb (1Gx8) 3200")
     if dd[:7] in M["months"]:
         M["dram_spot"][M["months"].index(dd[:7])] = avg8
+    H = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {"_doc": "DRAMeXchange daily DRAM spot session averages, $ per chip, by quote date (Taipei).", "days": {}}
+    H["days"][dd] = {n: v for n, v, _ in dram}
+    H["days"] = dict(sorted(H["days"].items()))
+    update_contracts(M, H)
     M["updated"] = datetime.date.today().isoformat()
     with open(PRICES, "w", encoding="utf-8") as fh:
         json.dump(M, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
 
-    H = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {"_doc": "DRAMeXchange daily DRAM spot session averages, $ per chip, by quote date (Taipei).", "days": {}}
-    H["days"][dd] = {n: v for n, v, _ in dram}
-    H["days"] = dict(sorted(H["days"].items()))
     with open(HIST, "w", encoding="utf-8") as fh:
         json.dump(H, fh, ensure_ascii=False, indent=1)
         fh.write("\n")

@@ -72,7 +72,7 @@ function dram(){var c=nn(D.dram_contract),s=nn(D.dram_spot);ZT.line($('mm-dram')
 function nand(){var c=nn(D.nand_contract);ZT.line($('mm-nand'),{n:m.length,h:240,log:st.n==='log',zero:false,xfmt:lab,yfmt:money,
  series:[{ys:c,cls:'s3'}],
  tip:function(i){return tl(i)+'<br><i class="c3"></i>'+(Z?'合约价 ':'Contract ')+(isFinite(c[i])?'<b>$'+c[i].toFixed(2)+'</b>'+(D.nand_derived.indexOf(m[i])>=0?(Z?'（由涨幅推算）':' (worked back)'):''):(Z?'未找到':'not found'))}})}
-function idx(){var a=nn(D.dram_contract),b=nn(D.nand_contract),A=a.map(function(v){return v/a[0]*100}),B=b.map(function(v){return v/b[0]*100});
+function idx(){var a=nn(D.dram_contract),b=nn(D.nand_contract),fa=a.filter(isFinite)[0],fb=b.filter(isFinite)[0],A=a.map(function(v){return v/fa*100}),B=b.map(function(v){return v/fb*100});
  ZT.line($('mm-idx'),{n:m.length,h:230,log:true,zero:false,xfmt:lab,yfmt:function(v){return (v/100).toFixed(0)+'×'},series:[{ys:A,cls:'s1'},{ys:B,cls:'s3'}],refs:[{y:100,t:''}],
  tip:function(i){return tl(i)+'<br><i class="c1"></i>DRAM <b>'+(A[i]/100).toFixed(1)+'×</b>'+(isFinite(B[i])?'<br><i class="c3"></i>NAND <b>'+(B[i]/100).toFixed(1)+'×</b>':'')}})}
 if($('mm-dram')){R.push(dram);tabs('mm-dram-s',function(v){st.d=v;dram()})}
@@ -124,6 +124,43 @@ def pc(v):
     return f'<td class="{c}">{"+" if v > 0 else ""}{v:.1f}%</td>'
 
 
+def first(a):
+    return next(i for i, v in enumerate(a) if v is not None)
+
+
+def money2(v):
+    return "—" if v is None else f"${v:.2f}"
+
+
+def nand_story(zh, ms, nc):
+    """Latest NAND move in words, worked out from the data so it never goes stale."""
+    last = len(ms) - 1
+    m = mom(nc, last)
+    if m is None:
+        return ""
+    prev = [i for i in range(1, last) if (mom(nc, i) or 0) < 0]
+    if m < 0 and (mom(nc, last - 1) or 0) >= 0:
+        gap = last - (prev[-1] if prev else 0)
+        s = T(zh, f"{ym(ms[last], zh)}环比下跌 {abs(m):.1f}%，为 {gap} 个月来首次下跌。", f"It fell {abs(m):.1f}% in {ms[last]}, the first fall in {gap} months.")
+    else:
+        run = 0
+        while last - run >= 1 and mom(nc, last - run) is not None and (mom(nc, last - run) > 0) == (m > 0) and mom(nc, last - run) != 0:
+            run += 1
+        s = T(zh, f"{ym(ms[last], zh)}环比 {m:+.1f}%", f"{m:+.1f}% month on month in {ms[last]}")
+        if run >= 2:
+            s += T(zh, f"，已连续 {run} 个月{'上涨' if m > 0 else '下跌'}", f", {run} {'rises' if m > 0 else 'falls'} in a row")
+        s += T(zh, "。", ".")
+    pk = max((i for i in range(len(nc)) if nc[i] is not None), key=lambda i: nc[i])
+    if pk < last:
+        s += T(zh, f"高点是 {ym(ms[pk], zh)}的 ${nc[pk]:.2f}。", f" The high was ${nc[pk]:.2f} in {ms[pk]}.")
+    if ms[last] < "2027-03":
+        s += T(zh, "TrendForce 预计 2027 年一季度 NAND 合约价持平到下跌 5%。", " TrendForce expects NAND contract prices flat to 5% lower in Q1 2027.")
+    gaps = [ms[i] for i in range(len(nc)) if nc[i] is None]
+    if gaps:
+        s += T(zh, "、".join(ym(g, zh) for g in gaps) + "数值未找到。", " Not found: " + ", ".join(gaps) + ".")
+    return s
+
+
 def ym(s, zh):
     return f"{s[:4]}年{int(s[5:])}月" if zh else s
 
@@ -160,7 +197,12 @@ def memory_page(lang, M, C, H):
              "What DRAM, NAND flash and HBM are, where they go and who makes them, with two years of monthly contract and spot prices.")
     meta = T(zh, f"<b>合约价截至 {ym(ms[last], zh)}</b> · 现货价截至 {M['spot_now']['date']} · TrendForce / DRAMeXchange（经韩国媒体转引）· 合约价每月更新，现货价每个交易日更新",
              f"<b>Contract prices to {ms[last]}</b> · spot to {M['spot_now']['date']} · TrendForce / DRAMeXchange, as reported by the Korean press · contract prices monthly, spot every trading day")
-    d_mult, n_mult = dc[last] / dc[0], nc[last] / nc[0]
+    d0, n0 = first(dc), first(nc)
+    d_mult, n_mult = dc[last] / dc[d0], nc[last] / nc[n0]
+    pk = max((i for i in range(len(ds)) if ds[i] is not None), key=lambda i: ds[i])
+    spot_s = (T(zh, f"现货价在 {ym(ms[pk], zh)}见顶（${ds[pk]:.2f}），之后回落。", f"Spot peaked at ${ds[pk]:.2f} in {ms[pk]} and has eased since.")
+              if pk < last else T(zh, "现货价仍在高位。", "Spot is still at its high."))
+    auto = set(M.get("auto", []))
     d_m, n_m = mom(dc, last), mom(nc, last)
     spot8 = next(r for r in M["spot_now"]["rows"] if r[0].startswith("DDR4 8Gb (1Gx8) 3200"))
 
@@ -217,8 +259,8 @@ def memory_page(lang, M, C, H):
             T(zh, "PC 用 DDR4 8Gb（1Gx8）颗粒，美元/颗。合约价是原厂与大客户每月议定的平均成交价，现货价是贸易商之间的即时报价，通常领先合约价。",
               "PC DDR4 8Gb (1Gx8) chips, dollars per chip. The contract price is the monthly average agreed between makers and large buyers; spot is what traders pay each other on the day and usually moves first."))
     h += chart(T(zh, "DDR4 8Gb 合约价与现货价", "DDR4 8Gb contract and spot"), "mm-dram",
-               T(zh, f"两年里合约价从 ${dc[0]:.2f} 涨到 ${dc[last]:.2f}，约 {d_mult:.0f} 倍。2025 年中原厂陆续停产 DDR4、产能转向 HBM 和 DDR5，现货价先涨，合约价随后追上。现货价在 2026 年 10 月见顶后回落。",
-                 f"The contract price went from ${dc[0]:.2f} to ${dc[last]:.2f} in two years, about {d_mult:.0f}×. Makers began ending DDR4 in mid-2025 and moved capacity to HBM and DDR5; spot jumped first and contracts followed. Spot peaked in October 2026 and has eased since."),
+               T(zh, f"两年里合约价从 ${dc[d0]:.2f} 涨到 ${dc[last]:.2f}，约 {d_mult:.0f} 倍。2025 年中原厂陆续停产 DDR4、产能转向 HBM 和 DDR5，现货价先涨，合约价随后追上。" + spot_s,
+                 f"The contract price went from ${dc[d0]:.2f} to ${dc[last]:.2f} in two years, about {d_mult:.0f}×. Makers began ending DDR4 in mid-2025 and moved capacity to HBM and DDR5; spot jumped first and contracts followed. " + spot_s),
                seg("mm-dram-s", [("log", T(zh, "对数坐标", "Log scale")), ("lin", T(zh, "线性坐标", "Linear"))], "log")
                + lg([("c1", T(zh, "合约价", "Contract")), ("c2", T(zh, "现货价（月末附近）", "Spot (near month end)"))]))
 
@@ -227,10 +269,9 @@ def memory_page(lang, M, C, H):
             T(zh, "存储卡和 U 盘用的通用型 128Gb（16Gx8）MLC 颗粒，美元/颗。这是 DRAMeXchange 唯一按月公开的 NAND 合约价，SSD 用的 TLC/QLC 晶圆价走势方向相同。",
               "General-purpose 128Gb (16Gx8) MLC chips for memory cards and USB drives, dollars per chip. It is the one NAND contract price DRAMeXchange publishes monthly; TLC/QLC wafers for SSDs have moved the same way."))
     h += chart(T(zh, "NAND 128Gb MLC 合约价", "NAND 128Gb MLC contract"), "mm-nand",
-               T(zh, f"连续 23 个月上涨后，2026 年 11 月首次下跌 {abs(n_m):.1f}%。TrendForce 预计 2027 年一季度 NAND 合约价持平到下跌 5%。2025 年 8 月数值未找到。",
-                 f"After 23 straight monthly rises it fell {abs(n_m):.1f}% in November 2026. TrendForce expects NAND contract prices flat to 5% lower in Q1 2027. August 2025 was not found."),
+               nand_story(zh, ms, nc),
                seg("mm-nand-s", [("lin", T(zh, "线性坐标", "Linear")), ("log", T(zh, "对数坐标", "Log scale"))], "lin"))
-    h += chart(T(zh, "两年涨幅对比（2024 年 12 月 = 1 倍，对数坐标）", "Two-year rise compared (Dec 2024 = 1×, log scale)"), "mm-idx", "",
+    h += chart(T(zh, f"两年涨幅对比（{ym(ms[0], zh)} = 1 倍，对数坐标）", f"Two-year rise compared ({ms[0]} = 1×, log scale)"), "mm-idx", "",
                lg([("c1", "DRAM DDR4 8Gb"), ("c3", "NAND 128Gb MLC")]))
 
     # ---- table
@@ -240,12 +281,18 @@ def memory_page(lang, M, C, H):
           + "</th><th>" + T(zh, "环比", "m/m") + "</th></tr></thead><tbody>")
     for i in range(last, -1, -1):
         nv = nc[i]
-        nd = "—" if nv is None else f"${nv:.2f}" + ("*" if ms[i] in M["nand_derived"] else "")
-        h += (f"<tr><td>{ym(ms[i], zh)}</td><td>${dc[i]:.2f}</td>{pc(mom(dc, i))}<td>{'—' if ds[i] is None else f'${ds[i]:.2f}'}</td>"
+        nd = "—" if nv is None else f"${nv:.2f}" + ("*" if ms[i] in M["nand_derived"] else "") + ("†" if f"{ms[i]}:nand_contract" in auto else "")
+        dd = money2(dc[i]) + ("†" if f"{ms[i]}:dram_contract" in auto else "")
+        h += (f"<tr><td>{ym(ms[i], zh)}</td><td>{dd}</td>{pc(mom(dc, i))}<td>{'—' if ds[i] is None else f'${ds[i]:.2f}'}</td>"
               f"<td{' class=\"mut\"' if nv is None else ''}>{nd}</td>{pc(mom(nc, i))}</tr>")
     h += "</tbody></table></div>"
-    h += '<p class="tcap">' + T(zh, "* 由当月公布的环比涨幅倒推。现货价为当月最后一个交易日附近的报价，2026 年 11 月为 17 日报价。",
-                                 "* Worked back from the reported month-on-month change. Spot is the last print of the month; November 2026 is the 17 November reading.") + "</p>"
+    note = T(zh, "* 由当月公布的环比涨幅倒推。现货价为当月最后一个交易日附近的报价", "* Worked back from the reported month-on-month change. Spot is the last print of the month")
+    if "2026-11" in ms:
+        note += T(zh, "，2026 年 11 月为 17 日报价", "; November 2026 is the 17 November reading")
+    note += T(zh, "。", ".")
+    if auto:
+        note += T(zh, " † 由 TrendForce 公开价格页自动补入（比韩国媒体转引晚约一个月）。", " † Filled in automatically from TrendForce's public price page, which runs about a month behind the press.")
+    h += '<p class="tcap">' + note + "</p>"
 
     # ---- spot snapshot
     S = M["spot_now"]
@@ -312,8 +359,8 @@ def hub_page(lang, M):
     h += '<div class="ind-grid">'
     h += (f'<a class="ind-card" href="{p}/industry/memory/"><img src="/assets/industry/hbm.jpg" alt="" width="720" height="450" loading="lazy">'
           f'<div><b>{T(zh, "存储芯片", "Memory chips")}</b><span>'
-          + T(zh, f"DRAM、NAND、HBM 三类产品与近两年逐月价格。DDR4 合约价两年涨了 {dc[-1] / dc[0]:.0f} 倍，NAND 在 2026 年 11 月首次回落。",
-              f"DRAM, NAND and HBM with two years of monthly prices. DDR4 contract prices rose {dc[-1] / dc[0]:.0f}× in two years; NAND dipped for the first time in November 2026.")
+          + T(zh, f"DRAM、NAND、HBM 三类产品与近两年逐月价格。两年里 DDR4 合约价涨了 {dc[-1] / dc[first(dc)]:.0f} 倍，NAND 涨了 {nc[-1] / nc[first(nc)]:.0f} 倍。",
+              f"DRAM, NAND and HBM with two years of monthly prices. Over two years DDR4 contract prices rose {dc[-1] / dc[first(dc)]:.0f}× and NAND {nc[-1] / nc[first(nc)]:.0f}×.")
           + "</span></div></a>")
     h += f'<div class="ind-card soon"><div><b>{T(zh, "更多行业", "More to come")}</b><span>{T(zh, "陆续加入", "Being added")}</span></div></div>'
     h += "</div></div>"
