@@ -1,0 +1,51 @@
+name: After-hours Page
+
+# /us/after-hours/ ("美股暗盘"): US stocks from the last regular-session close
+# to the latest Hyperliquid stock-perp price. Hourly, every day: while the
+# market is shut each run refreshes the page; during the session the first
+# run marks the window finished and later ones find nothing to do. The page
+# also refreshes prices in the reader's browser straight from Hyperliquid and
+# rolls to a new window by itself, so a late cron run only delays the
+# 30-minute chart and what crawlers see.
+on:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: afterhours-page
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild after-hours page
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_afterhours.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/afterhours.json us/after-hours zh/us/after-hours us/weekend zh/us/weekend sitemap.xml; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
+          if git diff --quiet --staged; then
+            echo "No changes."
+          else
+            git commit -q -m "data: after-hours page ($(date -u +%Y-%m-%dT%H:%MZ))"
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs || git rebase --abort || true
+              git push -q && break
+              sleep $((5 * i))
+            done
+          fi

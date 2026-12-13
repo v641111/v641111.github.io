@@ -66,7 +66,7 @@ def pn(v):
 SECTIONS = [
     ("us", "US Markets", "美股", [
         ("/valuation/", "Valuation Dashboard", "估值看板"),
-        ("/us/weekend/", "Weekend Trading", "周末暗盘"),
+        ("/us/after-hours/", "After Hours", "美股暗盘"),
         ("https://usoption.zxcapitalgroup.com/", "Options Yield", "美股期权"),
         ("/us-stock/", "Technical Screener", "技术面筛选"),
         ("/etf/", "ETF Picks", "精选ETF"),
@@ -2754,10 +2754,10 @@ def gen_sitemap():
                 add(f'/stock/{fn}', 'daily', '0.6')
                 add(f'/zh/stock/{fn}', 'daily', '0.6')
 
-    # Weekend trading page (scripts/gen_weekend.py)
+    # After-hours page (scripts/gen_afterhours.py)
     for lang_p in ('', '/zh'):
-        if os.path.exists(os.path.join(OUT, lang_p.strip('/'), 'us', 'weekend', 'index.html')):
-            add(f'{lang_p}/us/weekend/', 'hourly', '0.8')
+        if os.path.exists(os.path.join(OUT, lang_p.strip('/'), 'us', 'after-hours', 'index.html')):
+            add(f'{lang_p}/us/after-hours/', 'hourly', '0.8')
 
     # Monthly lockup pages (scripts/gen_unlock_months.py), Chinese only
     u_dir = os.path.join(OUT, 'zh', 'a-share', 'unlock')

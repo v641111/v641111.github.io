@@ -1,24 +1,26 @@
-"""Weekend trading in US stocks: /us/weekend/ and /zh/us/weekend/.
+"""US after-hours ("美股暗盘"): /us/after-hours/ and /zh/us/after-hours/.
 
-    python scripts/gen_weekend.py
+    python scripts/gen_afterhours.py
 
-The US market is shut from Friday 16:00 to Monday 09:30 New York time, but
-the stock perpetuals on Hyperliquid (the trade.xyz deployer, dex "xyz") trade
-around the clock. This page shows each watched stock's move from Friday's
-official close to the latest Hyperliquid price.
+The US market trades 09:30-16:00 New York time; the stock perpetuals on
+Hyperliquid (the trade.xyz deployer, dex "xyz") trade around the clock. This
+page shows each watched stock's move from the most recent regular-session
+close (weeknight: that day's close; weekend: Friday's) to the latest
+Hyperliquid price, until the next open.
 
-- Friday close: Yahoo daily bars (the official close).
-- Latest: Hyperliquid mark price while the weekend is running; once Monday's
-  open has passed, the last 30-minute close before the open, so the page then
-  reads as "last weekend's result" until the next Friday close.
+- Close: Yahoo daily bars (the official close).
+- Latest: Hyperliquid mark price while the market is shut. During the
+  regular session the page shows the window that just ended (last close to
+  the last 30-minute price before the open).
 - A stock whose perp tracks the share 1:1 is compared directly with the
   close. Anything else (an index perp standing in for an ETF, a perp on a
-  different share basis) uses the perp's own move since Friday 16:00 applied
-  to the share's close.
+  different share basis) uses the perp's own move since the close applied to
+  the share's close.
 
-Data goes to data/weekend.json; the page also refreshes prices in the
-browser straight from the Hyperliquid API (CORS is open) every minute while
-the weekend is live.
+Data goes to data/afterhours.json. In the browser the page refreshes prices
+from the Hyperliquid API (CORS is open) every minute, and if the build is
+older than the current window it rolls over by itself, taking the base from
+Hyperliquid's own candle at the close.
 """
 import datetime as dt
 import json
@@ -30,7 +32,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-_argv, sys.argv = sys.argv, ["gen_weekend"]
+_argv, sys.argv = sys.argv, ["gen_afterhours"]
 import gen_home as gh  # noqa: E402
 import tools_ui as ui  # noqa: E402
 import seo  # noqa: E402
@@ -138,22 +140,28 @@ def close_at(d):
 
 
 def window(now):
-    """(start, end): the last close before the weekend and the next open after it.
-    The current weekend starts at the most recent Friday close; until Monday's
-    open it is live, after that the page shows it as finished."""
+    """(start, end): the most recent regular-session close and the next open.
+    Before that open the window is live (weeknights, weekends, holidays);
+    during the session the page shows the window that just ended. The same
+    rule is repeated in JS so the page can roll to a new window by itself."""
     ny = now.astimezone(NY)
-    fri = ny.date() - dt.timedelta(days=(ny.weekday() - 4) % 7)
-    if fri == ny.date() and ny < close_at(fri):
-        fri -= dt.timedelta(days=7)
-    last = fri
-    while not trading(last):  # Good Friday and other Friday holidays
-        last -= dt.timedelta(days=1)
-    start = close_at(last)
-    mon = fri + dt.timedelta(days=3)
-    while not trading(mon):
-        mon += dt.timedelta(days=1)
-    end = dt.datetime(mon.year, mon.month, mon.day, 9, 30, tzinfo=NY)
+    d = ny.date()
+    while not (trading(d) and close_at(d) <= ny):
+        d -= dt.timedelta(days=1)
+    start = close_at(d)
+    n = d + dt.timedelta(days=1)
+    while not trading(n):
+        n += dt.timedelta(days=1)
+    end = dt.datetime(n.year, n.month, n.day, 9, 30, tzinfo=NY)
     return start, end
+
+
+WD_ZH, WD_EN = "一二三四五六日", ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def close_label(start, zh):
+    """周一收盘 / Mon close"""
+    return f"周{WD_ZH[start.weekday()]}收盘" if zh else f"{WD_EN[start.weekday()]} close"
 
 
 def candles(coin, t0, t1):
@@ -242,7 +250,7 @@ def spark_svg(s, w=120, h=30):
 
 
 def main_chart(d, zh):
-    """VOO, QQQ and the Magnificent 7 average through the weekend."""
+    """VOO, QQQ and the Magnificent 7 average since the close."""
     by = {r["t"]: r for r in d["rows"]}
     lines = []
     for key, name, col in (("VOO", T(zh, "标普500（VOO）", "S&P 500 (VOO)"), "#60a5fa"),
@@ -266,7 +274,7 @@ def main_chart(d, zh):
     n = max(len(s) for _, _, s in lines)
     x = lambda i: ml + i * iw / max(n - 1, 1)
     y = lambda v: mt + (hi - v) / (hi - lo) * ih
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{T(zh, "周末走势", "Weekend moves")}">']
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{T(zh, "暗盘走势", "After-hours moves")}">']
     step = [0.1, 0.25, 0.5, 1, 2, 5][next((i for i, s in enumerate([0.1, 0.25, 0.5, 1, 2, 5]) if (hi - lo) / s <= 7), 5)]
     v = (lo // step) * step
     while v <= hi:
@@ -274,13 +282,11 @@ def main_chart(d, zh):
             out.append(f'<line x1="{ml}" x2="{ml + iw}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="{"rgba(255,255,255,.18)" if abs(v) < 1e-9 else "rgba(255,255,255,.05)"}"/>'
                        f'<text x="{ml - 8}" y="{y(v) + 3.5:.1f}" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">{v:+.2f}%</text>')
         v += step
-    seen = set()
+    every = 3 if len(ts) <= 48 else 12
     for i, t in enumerate(ts[:n]):
         tt = dt.datetime.fromtimestamp(t + 1800, NY)
-        lab = tt.strftime("%a %H:%M") if not zh else f'{"一二三四五六日"[tt.weekday()]} {tt.strftime("%H:%M")}'
-        key = (tt.date(), tt.hour // 12)
-        if tt.minute == 0 and tt.hour in (0, 12) and key not in seen:
-            seen.add(key)
+        lab = tt.strftime("%a %H:%M") if not zh else f'{WD_ZH[tt.weekday()]} {tt.strftime("%H:%M")}'
+        if tt.minute == 0 and tt.hour % every == 0:
             out.append(f'<line x1="{x(i):.1f}" x2="{x(i):.1f}" y1="{mt}" y2="{mt + ih}" stroke="rgba(255,255,255,.04)"/>'
                        f'<text x="{x(i):.1f}" y="{H - 12}" text-anchor="middle" fill="#64748b" font-size="10">{(T(zh, "周", "") + lab) if zh else lab}</text>')
     for name, col, s in lines:
@@ -296,27 +302,31 @@ def main_chart(d, zh):
 def page(lang, d):
     zh = lang == "zh"
     p = "/zh" if zh else ""
-    path = f"{p}/us/weekend/"
+    path = f"{p}/us/after-hours/"
     rows = d["rows"]
     by = {r["t"]: r for r in rows}
     sny, eny = d["start_ny"], d["end_ny"]
+    st = dt.datetime.strptime(sny, "%Y-%m-%d %H:%M")
+    en_ = dt.datetime.strptime(eny, "%Y-%m-%d %H:%M")
+    cl = close_label(st, zh)
+    op = (f"周{WD_ZH[en_.weekday()]}开盘前" if zh else f"{WD_EN[en_.weekday()]} pre-open")
     upd = dt.datetime.strptime(d["updated"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     upd_s = (upd.astimezone(ZoneInfo("Asia/Shanghai")).strftime("%m-%d %H:%M") + " 北京时间") if zh else (upd.astimezone(NY).strftime("%b %d %H:%M") + " ET")
-    title = T(zh, "美股周末暗盘", "US stocks weekend trading")
-    lede = T(zh, "美股周末休市，Hyperliquid 上的美股永续合约 7×24 小时交易。这里看标普、纳指、七姐妹、存储芯片和热门股从周五收盘到现在的涨跌。",
-             "The US market shuts for the weekend, but stock perpetuals on Hyperliquid trade around the clock. Here is how the S&P 500, Nasdaq-100, the Magnificent 7, memory and chip stocks and other popular names have moved since Friday's close.")
+    title = T(zh, "美股暗盘", "US after-hours")
+    lede = T(zh, "美股收盘以后、周末和假期，Hyperliquid 上的美股永续合约照样 7×24 小时交易。这里看标普、纳指、七姐妹、存储芯片和热门股从上一个收盘到现在的涨跌：工作日晚上比当天收盘，周末比周五收盘。",
+             "After the close, over weekends and on holidays, stock perpetuals on Hyperliquid keep trading around the clock. Here is how the S&P 500, Nasdaq-100, the Magnificent 7, memory and chip stocks and other popular names have moved since the last close: on weeknights against that day's close, at weekends against Friday's.")
     status = (T(zh, "进行中", "Live") if d["live"] else T(zh, "已结束", "Finished"))
-    span = T(zh, f"周五收盘（美东 {sny[5:]}）→ {'最新' if d['live'] else '周一开盘前（美东 ' + eny[5:] + '）'}",
-             f"Friday close ({sny[5:]} ET) → {'latest' if d['live'] else 'Monday pre-open (' + eny[5:] + ' ET)'}")
-    h = gh.shell(lang, T(zh, "美股周末暗盘：七姐妹、纳指、标普周五收盘后最新涨跌（Hyperliquid 24 小时行情）| 珍兴资本",
-                         "US stocks weekend trading: Magnificent 7, Nasdaq and S&P moves since Friday's close | ZX Capital"),
-                 lede[:155], path, "/us/weekend/")
+    span = T(zh, f"{cl}（美东 {sny[5:]}）→ {'最新' if d['live'] else op + '（美东 ' + eny[5:] + '）'}",
+             f"{cl} ({sny[5:]} ET) → {'latest' if d['live'] else op + ' (' + eny[5:] + ' ET)'}")
+    h = gh.shell(lang, T(zh, "美股暗盘：盘后与周末七姐妹、纳指、标普最新涨跌（Hyperliquid 24 小时行情）| 珍兴资本",
+                         "US after-hours: Magnificent 7, Nasdaq and S&P moves since the close, nights and weekends | ZX Capital"),
+                 lede[:155], path, "/us/after-hours/")
     h = h.replace("</head>", f"<style>{ui.CSS}{CSS}</style></head>")
     h += f'<div class="hx zt wk {"wk-cn" if zh else "wk-en"}">'
     h += (f'<header class="hub-h"><div class="bc" style="margin:0"><a href="{p}/">{T(zh, "首页", "Home")}</a> <span>/</span> '
           f'<a href="{p}/us/">{T(zh, "美股", "US")}</a> <span>/</span> <span style="color:var(--t)">{title}</span></div>'
           f'<h1>{title}</h1><p>{esc(lede)}</p>'
-          f'<div class="meta"><span class="wk-st {"on" if d["live"] else ""}" id="wk-st">{status}</span> <b>{span}</b> · '
+          f'<div class="meta"><span class="wk-st {"on" if d["live"] else ""}" id="wk-st">{status}</span> <b id="wk-span">{span}</b> · '
           f'{T(zh, "更新于", "Updated")} <span id="wk-upd">{upd_s}</span> · {T(zh, "数据：Hyperliquid（trade.xyz）、Yahoo Finance", "Data: Hyperliquid (trade.xyz), Yahoo Finance")}</div></header>')
 
     # headline cards
@@ -325,7 +335,7 @@ def page(lang, d):
         if not r:
             return ""
         return (f'<div data-t="{t}"><small>{label}</small><b class="wk-c {cls(r["chg"])}">{pct(r["chg"])}</b>'
-                f'<span><em class="wk-l">{px(r["last"])}</em> · {T(zh, "周五", "Fri")} {px(r["close"])}</span></div>')
+                f'<span><em class="wk-l">{px(r["last"])}</em> · <i class="wk-cl">{T(zh, "收盘", "close")} {px(r["close"])}</i></span></div>')
     m7 = [by[t]["chg"] for t in M7 if t in by]
     avg = sum(m7) / len(m7) if m7 else 0
     ups = sum(1 for r in rows if r["chg"] > 0)
@@ -341,12 +351,12 @@ def page(lang, d):
         f'<a href="#r-{r["t"]}" data-t="{r["t"]}" class="wk-tile" style="{tile_bg(r["chg"], zh)}"><b>{r["t"]}</b><span class="wk-c">{pct(r["chg"])}</span></a>'
         for r in rows) + "</div>"
 
-    h += h2(T(zh, "周末走势", "Through the weekend"),
-            T(zh, "从周五收盘起，每 30 分钟一个点。", "From Friday's close, one point every 30 minutes."))
-    h += f'<div class="wk-card">{main_chart(d, zh)}</div>'
+    h += '<div id="wk-chart">' + h2(T(zh, "暗盘走势", "Since the close"),
+            T(zh, f"从{cl}起，每 30 分钟一个点。", f"From the {cl}, one point every 30 minutes."))
+    h += f'<div class="wk-card">{main_chart(d, zh)}</div></div>'
 
-    head = "".join(f"<th>{x}</th>" for x in T(zh, ["代码", "名称", "周五收盘", "最新", "涨跌幅", "周末走势"],
-                                                 ["Ticker", "Name", "Fri close", "Latest", "Change", "Weekend"]))
+    head = "".join(f'<th{" class=wk-thc" if i == 2 else ""}>{x}</th>' for i, x in enumerate(T(zh, ["代码", "名称", cl, "最新", "涨跌幅", "暗盘走势"],
+                                                 ["Ticker", "Name", cl, "Latest", "Change", "Since close"])))
     for key, zn, en in GROUPS:
         rs = [r for r in rows if r["g"] == key]
         if not rs:
@@ -356,29 +366,29 @@ def page(lang, d):
         for r in sorted(rs, key=lambda r: -r["chg"]):
             link = stock_link(r["t"], p)
             nm = esc(r["zh"] if zh else r["en"])
-            h += (f'<tr id="r-{r["t"]}" data-t="{r["t"]}"><td><b>{link}</b></td><td>{nm}</td><td>{px(r["close"])}</td>'
+            h += (f'<tr id="r-{r["t"]}" data-t="{r["t"]}"><td><b>{link}</b></td><td>{nm}</td><td class="wk-cv">{px(r["close"])}</td>'
                   f'<td class="wk-l">{px(r["last"])}</td><td><b class="wk-c {cls(r["chg"])}">{pct(r["chg"])}</b></td>'
-                  f'<td>{spark_svg(r["spark"])}</td></tr>')
+                  f'<td class="wk-spc">{spark_svg(r["spark"])}</td></tr>')
         h += "</tbody></table></div>"
 
-    qas = [(T(zh, "什么是美股周末暗盘？", "What is weekend trading in US stocks?"),
-            T(zh, "美股周五 16:00（美东）收盘后到周一 9:30 开盘前不交易，但 Hyperliquid 上的美股永续合约全天候交易，周末的价格反映了市场对周一开盘的预期，所以常被称为周末暗盘。",
-              "The US market is closed from 16:00 Friday to 09:30 Monday New York time, but stock perpetuals on Hyperliquid trade all weekend. Their prices show what traders expect for Monday's open.")),
+    qas = [(T(zh, "什么是美股暗盘？", "What is after-hours trading in US stocks here?"),
+            T(zh, "美股正常交易时间是美东 9:30–16:00。收盘后、周末和假期正股不交易（盘前盘后时段成交也很少），但 Hyperliquid 上的美股永续合约 7×24 小时交易，它的价格反映了市场对下一次开盘的预期，所以常被称为美股暗盘。",
+              "The regular US session runs 09:30-16:00 New York time. After the close, at weekends and on holidays the shares barely trade, but stock perpetuals on Hyperliquid trade around the clock; their prices show what traders expect for the next open.")),
            (T(zh, "涨跌幅是怎么算的？", "How is the change calculated?"),
-            T(zh, "从周五正式收盘价算到 Hyperliquid 最新成交参考价（标记价格）。周一开盘后，页面保留开盘前的最后价格，直到下一个周五收盘。",
-              "From Friday's official close to the latest Hyperliquid mark price. After Monday's open the page keeps the last pre-open price until the next Friday close.")),
-           (T(zh, f"这个周末七姐妹表现怎么样？", "How did the Magnificent 7 do this weekend?"),
-            T(zh, f"截至{upd_s}，七姐妹等权平均{pct(avg)}，" + "，".join(f"{by[t]['zh']}{pct(by[t]['chg'])}" for t in M7 if t in by) + "。",
-              f"As of {upd_s}, the equal-weight average is {pct(avg)}: " + ", ".join(f"{by[t]['en']} {pct(by[t]['chg'])}" for t in M7 if t in by) + "."))]
+            T(zh, "从最近一个交易日的正式收盘价算到 Hyperliquid 最新标记价格：工作日晚上比当天收盘，周末比周五收盘，假期比假期前最后一个交易日收盘。正股开盘后，页面保留开盘前的最后价格，直到当天收盘后开始新一轮。",
+              "From the latest official close to the latest Hyperliquid mark price: on weeknights against that day's close, at weekends against Friday's, over holidays against the last session before them. Once the shares open, the page keeps the last pre-open price until the next close starts a new round.")),
+           (T(zh, f"现在七姐妹暗盘表现怎么样？", "How are the Magnificent 7 doing after hours?"),
+            T(zh, f"截至{upd_s}，相对{cl}，七姐妹等权平均{pct(avg)}，" + "，".join(f"{by[t]['zh']}{pct(by[t]['chg'])}" for t in M7 if t in by) + "。",
+              f"As of {upd_s}, against the {cl}, the equal-weight average is {pct(avg)}: " + ", ".join(f"{by[t]['en']} {pct(by[t]['chg'])}" for t in M7 if t in by) + "."))]
     h += seo.faq_html(qas, T(zh, "常见问题", "FAQ"))
-    h += '<p class="tdisc">' + T(zh, "周末价格来自链上永续合约，流动性比正股小，周一开盘价可能与之不同。仅供参考，不构成投资建议。",
-                                  "Weekend prices come from on-chain perpetuals, which are thinner than the stocks themselves; Monday's open can differ. For reference only, not investment advice.") + "</p></div>"
+    h += '<p class="tdisc">' + T(zh, "暗盘价格来自链上永续合约，流动性比正股小，开盘价可能与之不同。仅供参考，不构成投资建议。",
+                                  "After-hours prices come from on-chain perpetuals, which are thinner than the stocks themselves; the open can differ. For reference only, not investment advice.") + "</p></div>"
     crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美股", "US"), f"{p}/us/"), (title, path)]
     ld = seo.ld({"@type": "Dataset", "name": title, "description": lede, "url": "https://zxcapitalgroup.com" + path,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
                 crumbs, qas, d["updated"][:10])
     out = gh.close(h, lang, ld)
-    cfg = dict(start=d["start"], end=d["end"], dex=d["dex"], zh=zh, m7=M7,
+    cfg = dict(start=d["start"], end=d["end"], dex=d["dex"], zh=zh, m7=M7, hol=sorted(HOLIDAYS), early=sorted(EARLY),
                rows={r["t"]: [r["coin"], r["close"], r["base"], 1 if r["direct"] else 0] for r in rows})
     out = out.replace("</body>", "<script>var WK=" + json.dumps(cfg, ensure_ascii=False, separators=(",", ":")) + ";" + JS + "</script></body>")
     g.page(path.lstrip("/") + "index.html", out)
@@ -439,48 +449,89 @@ CSS = r"""
 .wk-hm{grid-template-columns:repeat(4,1fr)}.wk-sp{width:80px}}
 """
 
-# Live refresh while the weekend runs: one call for every mark price.
+# Live refresh while the market is shut: one call for every mark price.
 JS = r"""
-(function(){var C=WK,end=Date.parse(C.end),st=Date.parse(C.start);
+(function(){var C=WK,R=C.rows,TZ='America/New_York';
 function cl(v){return v>0.005?'wk-up':v<-0.005?'wk-dn':'wk-fl'}
 function f(v){return (v>=0?'+':'')+v.toFixed(2)+'%'}
-function px(v){return v<1000?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})}
+function px(v){var d=v<1000?2:1;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function bg(v){var a=Math.min(Math.abs(v)/4,1)*.55+.08,u=C.zh?'240,74,90':'22,199,132',d=C.zh?'22,199,132':'240,74,90';return 'rgba('+(v>0?u:v<0?d:'100,116,139')+','+a.toFixed(2)+')'}
-function set(el,v){if(!el)return;el.textContent=f(v);el.className=el.className.replace(/wk-(up|dn|fl)/,'')+' '+cl(v)}
-function tick(){if(Date.now()>=end||Date.now()<st)return;
-fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs',dex:C.dex})})
-.then(function(r){return r.json()}).then(function(j){var U=j[0].universe,X=j[1],M={},chg={};
+function set(el,v){if(!el)return;el.textContent=f(v);el.className=el.className.replace(/\s*wk-(up|dn|fl)/g,'')+' '+cl(v)}
+function post(b){return fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+/* the same window rule as window() in the generator, in New York time */
+function ny(ms){var p={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value});return p}
+function at(ds,h,m){var a=ds.split('-'),g=Date.UTC(+a[0],a[1]-1,+a[2],h,m),p=ny(g),w=Date.UTC(+p.year,p.month-1,+p.day,(+p.hour)%24,+p.minute);return g-(w-g)}
+function ymd(ms){var p=ny(ms);return p.year+'-'+p.month+'-'+p.day}
+function add(ds,n){var a=ds.split('-');return new Date(Date.UTC(+a[0],a[1]-1,+a[2]+n)).toISOString().slice(0,10)}
+function dow(ds){var a=ds.split('-');return new Date(Date.UTC(+a[0],a[1]-1,+a[2])).getUTCDay()}
+function trading(ds){var w=dow(ds);return w>0&&w<6&&C.hol.indexOf(ds)<0}
+function closeAt(ds){return C.early.indexOf(ds)>=0?at(ds,13,0):at(ds,16,0)}
+function win(now){var d=ymd(now);for(var i=0;i<14&&!(trading(d)&&closeAt(d)<=now);i++)d=add(d,-1);var n=add(d,1);while(!trading(n))n=add(n,1);return{s:closeAt(d),e:at(n,9,30),sd:d,ed:n}}
+var W=win(Date.now()),S0=Date.parse(C.start),WD=C.zh?'日一二三四五六':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function lab(ds){return C.zh?'周'+WD[dow(ds)]+'收盘':WD[dow(ds)]+' close'}
+function stamp(){var d=new Date(),u=document.getElementById('wk-upd');if(u)u.textContent=C.zh?d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})+' 北京时间':d.toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' ET'}
+function tick(){if(Date.now()>=W.e)return;
+post({type:'metaAndAssetCtxs',dex:C.dex}).then(function(j){var U=j[0].universe,X=j[1],M={},chg={};
 U.forEach(function(u,i){if(X[i]&&X[i].markPx)M[u.name.split(':')[1]]=+X[i].markPx});
-Object.keys(C.rows).forEach(function(t){var r=C.rows[t],m=M[r[0]];if(!m)return;var c=r[3]?m/r[1]-1:m/r[2]-1,last=r[3]?m:r[1]*(1+c);c*=100;chg[t]=c;
+Object.keys(R).forEach(function(t){var r=R[t],m=M[r[0]];if(!m||!r[2])return;var c=r[3]?m/r[1]-1:m/r[2]-1,last=r[3]?m:r[1]*(1+c);c*=100;chg[t]=c;
 document.querySelectorAll('[data-t="'+t+'"]').forEach(function(el){set(el.querySelector('.wk-c'),c);var l=el.querySelector('.wk-l');if(l)l.textContent=px(last);
 if(el.classList.contains('wk-tile'))el.style.background=bg(c)})});
-var m7=C.m7.filter(function(t){return t in chg});if(m7.length){var a=m7.reduce(function(s,t){return s+chg[t]},0)/m7.length;set(document.querySelector('#wk-m7 .wk-c'),a)}
+var m7=C.m7.filter(function(t){return t in chg});if(m7.length)set(document.querySelector('#wk-m7 .wk-c'),m7.reduce(function(s,t){return s+chg[t]},0)/m7.length);
 var ks=Object.keys(chg),up=ks.filter(function(t){return chg[t]>0}).length,b=document.querySelector('#wk-br b');if(b&&ks.length)b.innerHTML='<span class="wk-up">'+up+'</span> / <span class="wk-dn">'+(ks.length-up)+'</span>';
-var d=new Date(),u=document.getElementById('wk-upd');if(u)u.textContent=C.zh?d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})+' 北京时间':d.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' ET';
-}).catch(function(){})}
-tick();setInterval(tick,60000);})();
+stamp()}).catch(function(){})}
+function go(){tick();setInterval(tick,60000)}
+if(W.s===S0||W.s<S0){go();return}
+if(Date.now()>=W.e)return;
+/* the build predates this window: take each base from Hyperliquid's candle at the close */
+var ts=Object.keys(R);Promise.all(ts.map(function(t){return post({type:'candleSnapshot',req:{coin:C.dex+':'+R[t][0],interval:'30m',startTime:W.s-7200000,endTime:W.s+60000}}).then(function(c){var b=c.filter(function(k){return k.t+1800000<=W.s});return b.length?+b[b.length-1].c:0}).catch(function(){return 0})}))
+.then(function(bs){var ok=0;ts.forEach(function(t,i){var r=R[t];if(bs[i]){R[t]=r[3]||!r[2]?[r[0],bs[i],bs[i],1]:[r[0],r[1]*bs[i]/r[2],bs[i],0];ok++}else r[2]=0});if(!ok)return;
+var L=lab(W.sd),p=ny(W.s);document.getElementById('wk-span').textContent=C.zh?L+'（美东 '+p.month+'-'+p.day+' '+p.hour+':'+p.minute+'）→ 最新':L+' ('+p.month+'-'+p.day+' '+p.hour+':'+p.minute+' ET) → latest';
+var st=document.getElementById('wk-st');st.textContent=C.zh?'进行中':'Live';st.classList.add('on');
+document.querySelectorAll('.wk-thc').forEach(function(e){e.textContent=L});
+ts.forEach(function(t){document.querySelectorAll('[data-t="'+t+'"]').forEach(function(el){var v=el.querySelector('.wk-cv'),k=el.querySelector('.wk-cl');if(v)v.textContent=px(R[t][1]);if(k)k.textContent=(C.zh?'收盘 ':'close ')+px(R[t][1])})});
+var ch=document.getElementById('wk-chart');if(ch)ch.style.display='none';document.querySelectorAll('.wk-spc svg').forEach(function(e){e.style.display='none'});
+go()})})();
 """
 
 
 def patch_sitemap():
     p = os.path.join(ROOT, "sitemap.xml")
     s = open(p, encoding="utf-8").read()
-    for u in ("/us/weekend/", "/zh/us/weekend/"):
+    s = s.replace("  <url><loc>https://zxcapitalgroup.com/us/weekend/</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>\n", "")
+    s = s.replace("  <url><loc>https://zxcapitalgroup.com/zh/us/weekend/</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>\n", "")
+    for u in ("/us/after-hours/", "/zh/us/after-hours/"):
         if f"<loc>https://zxcapitalgroup.com{u}</loc>" not in s:
             s = s.replace("</urlset>", f"  <url><loc>https://zxcapitalgroup.com{u}</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>\n</urlset>")
     open(p, "w", encoding="utf-8", newline="\n").write(s)
 
 
+def redirects():
+    """/us/weekend/ was this page's first address (live for a few hours)."""
+    for p in ("", "/zh"):
+        to = f"{p}/us/after-hours/"
+        html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Moved to {to}</title>'
+                f'<link rel="canonical" href="https://zxcapitalgroup.com{to}"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={to}"></head><body><a href="{to}">{to}</a></body></html>')
+        d = os.path.join(ROOT, p.strip("/"), "us", "weekend")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(html)
+
+
 def main():
     g.OUT = ROOT
+    out = os.path.join(ROOT, "data", "afterhours.json")
+    old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else None
     d = collect()
-    if len(d["rows"]) < len(ROWS) // 2:
-        prev = os.path.join(ROOT, "data", "weekend.json")
-        if os.path.exists(prev):
-            log("too few rows; keeping the previous page")
-            return
-    json.dump(d, open(os.path.join(ROOT, "data", "weekend.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if len(d["rows"]) < len(ROWS) // 2 and old:
+        log("too few rows; keeping the previous page")
+        return
+    # during the session the finished window does not change: skip the rewrite
+    if old and not d["live"] and not old.get("live") and old.get("start") == d["start"] and "--force" not in sys.argv:
+        log("window already finished and written; nothing to do")
+        return
+    json.dump(d, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("wrote", *[page(lang, d) for lang in ("zh", "en")], f"({len(d['rows'])} rows, {'live' if d['live'] else 'finished'})")
+    redirects()
     patch_sitemap()
 
 

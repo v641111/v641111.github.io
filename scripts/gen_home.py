@@ -102,10 +102,10 @@ TOOLS = {
         en=("Technical Screener", "13 technical patterns on 105 US large caps, each backtested over 3 months and a year."),
         zh=("技术面筛选", "105 只美股、13 种技术形态，逐一回测近三个月和一年的真实胜率。"),
         src="/us-stock/data.json", ts="fetched_utc", stale=80),
-    "/us/weekend/": dict(
-        en=("Weekend Trading", "S&P 500, Nasdaq-100, the Magnificent 7 and chip stocks from Friday's close to the latest 24/7 Hyperliquid price."),
-        zh=("周末暗盘", "标普、纳指、七姐妹、存储芯片和热门股从周五收盘到现在的涨跌，来自 Hyperliquid 7×24 小时美股合约。"),
-        src="/data/weekend.json", ts="updated", stale=80),
+    "/us/after-hours/": dict(
+        en=("After Hours", "S&P 500, Nasdaq-100, the Magnificent 7 and chip stocks from the last close to the latest 24/7 Hyperliquid price, nights and weekends."),
+        zh=("美股暗盘", "收盘后和周末，标普、纳指、七姐妹、存储芯片和热门股相对上一个收盘的涨跌，来自 Hyperliquid 7×24 小时美股合约。"),
+        src="/data/afterhours.json", ts="updated", stale=80),
     "/etf/": dict(
         en=("ETFs", "81 ETFs: expense, yield, size and returns from one month to ten years."),
         zh=("ETF", "81 只 ETF 的费率、股息、规模，以及 1 个月到 10 年的回报。"),
@@ -970,7 +970,7 @@ SOURCES = [
                   "AAStocks 新股页面；港交所披露易招股章程（由大模型读取）"), ("Daily", "每日")),
     ("/valuation/", ("Yahoo Finance", "Yahoo Finance"), ("Hourly in session", "盘中每小时")),
     (USO, ("Yahoo Finance option chains", "Yahoo Finance 期权链"), ("Each trading day", "每个交易日")),
-    ("/us/weekend/", ("Hyperliquid (trade.xyz stock perpetuals); Yahoo Finance for Friday closes", "Hyperliquid（trade.xyz 美股永续合约）；周五收盘价来自 Yahoo Finance"), ("Hourly over the weekend, live in the browser", "周末每小时，网页内实时刷新")),
+    ("/us/after-hours/", ("Hyperliquid (trade.xyz stock perpetuals); Yahoo Finance for closing prices", "Hyperliquid（trade.xyz 美股永续合约）；收盘价来自 Yahoo Finance"), ("Hourly while the market is shut, live in the browser", "休市期间每小时，网页内实时刷新")),
     ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
