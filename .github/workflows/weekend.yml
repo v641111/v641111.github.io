@@ -1,0 +1,50 @@
+name: Weekend Trading Page
+
+# /us/weekend/: US stocks from Friday's close to the latest Hyperliquid
+# stock-perp price. Hourly from the Friday close to Monday's open (both
+# EST and EDT covered), plus a run just after the open that marks the
+# weekend finished. The page also refreshes prices in the reader's browser
+# straight from the Hyperliquid API, so a late cron run only delays the
+# hourly chart and what crawlers see. market.yml rebuilds it too.
+on:
+  schedule:
+    - cron: '12 20-23 * * 5'     # Fri, from the close
+    - cron: '12 * * * 0,6'       # Sat, Sun
+    - cron: '12 0-15 * * 1'      # Mon, to just after the open
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekend-page
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild weekend page
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_weekend.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/weekend.json us/weekend zh/us/weekend sitemap.xml
+          if git diff --quiet --staged; then
+            echo "No changes."
+          else
+            git commit -q -m "data: weekend trading page ($(date -u +%Y-%m-%dT%H:%MZ))"
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs || git rebase --abort || true
+              git push -q && break
+              sleep $((5 * i))
+            done
+          fi
