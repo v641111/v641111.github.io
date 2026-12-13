@@ -73,6 +73,11 @@ SECTIONS = [
         ("/stock/", "Stock Picks", "精选个股"),
         ("/stock/list/", "All Stocks", "全部个股"),
     ]),
+    ("realestate", "Real Estate", "房地产", [
+        ("/realestate/", "US House Prices", "美国房价指数"),
+        ("/realestate/map/", "For-Sale Price Map", "在售房价地图"),
+        ("/realestate/metros/", "Metro Ranking", "城市房价排行"),
+    ]),
     ("gold", "Gold", "黄金", [
         ("/gold/", "Gold Dashboard", "金价看板"),
         ("/gold/etf.html", "Gold ETFs", "黄金ETF"),
@@ -116,7 +121,7 @@ SECTIONS = [
 # the Chinese page so nobody is dropped from a Chinese menu into English.
 ZH_ONLY = ("/a-share/", "/cb/", "/blog/")
 # where clicking a group's own label goes (the dropdown still opens on hover)
-SECTION_HOME = {"us": "/us/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/", "industry": "/industry/", "tools": "/calculator/"}
+SECTION_HOME = {"us": "/us/", "realestate": "/realestate/", "gold": "/gold/", "btc": "/btc/", "ashare": "/a-share/", "hk": "/hk/", "industry": "/industry/", "tools": "/calculator/"}
 
 
 def loc(href, p):
@@ -2758,6 +2763,12 @@ def gen_sitemap():
     for lang_p in ('', '/zh'):
         if os.path.exists(os.path.join(OUT, lang_p.strip('/'), 'us', 'after-hours', 'index.html')):
             add(f'{lang_p}/us/after-hours/', 'hourly', '0.8')
+
+    # US real estate (scripts/gen_realestate.py)
+    for lang_p in ('', '/zh'):
+        for sub in ('', 'map/', 'metros/'):
+            if os.path.exists(os.path.join(OUT, lang_p.strip('/'), 'realestate', sub, 'index.html')):
+                add(f'{lang_p}/realestate/{sub}', 'weekly', '0.8')
 
     # Monthly lockup pages (scripts/gen_unlock_months.py), Chinese only
     u_dir = os.path.join(OUT, 'zh', 'a-share', 'unlock')

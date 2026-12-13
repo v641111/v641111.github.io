@@ -102,6 +102,18 @@ TOOLS = {
         en=("Technical Screener", "13 technical patterns on 105 US large caps, each backtested over 3 months and a year."),
         zh=("技术面筛选", "105 只美股、13 种技术形态，逐一回测近三个月和一年的真实胜率。"),
         src="/us-stock/data.json", ts="fetched_utc", stale=80),
+    "/realestate/": dict(
+        en=("US House Prices", "The Case-Shiller index nationally and for 20 cities since 1987, after inflation, mortgage rates and affordability."),
+        zh=("美国房价指数", "Case-Shiller 全美与 20 城房价指数（1987 年起）、扣除通胀的实际房价、房贷利率与购房负担。"),
+        src="/data/re-meta.json", ts="updated", stale=24 * 45),
+    "/realestate/map/": dict(
+        en=("For-Sale Price Map", "Median listing price, price per square foot and price cuts for every US county and 28,000 ZIP codes, zoomable."),
+        zh=("在售房价地图", "全美各县与 2.8 万个邮编的在售挂牌中位价、每平方英尺价格、涨跌与降价占比，可缩放。"),
+        src="/data/re-meta.json", ts="updated", stale=24 * 45),
+    "/realestate/metros/": dict(
+        en=("Metro Ranking", "900+ US metro areas by listing price, year-on-year change, homes for sale and days on market."),
+        zh=("城市房价排行", "全美 900 多个都市区按挂牌价、同比涨跌、在售房源和在售天数排序。"),
+        src="/data/re-meta.json", ts="updated", stale=24 * 45),
     "/us/after-hours/": dict(
         en=("After Hours", "S&P 500, Nasdaq-100, the Magnificent 7 and chip stocks from the last close to the latest 24/7 Hyperliquid price, nights and weekends."),
         zh=("美股暗盘", "收盘后和周末，标普、纳指、七姐妹、存储芯片和热门股相对上一个收盘的涨跌，来自 Hyperliquid 7×24 小时美股合约。"),
@@ -970,6 +982,9 @@ SOURCES = [
                   "AAStocks 新股页面；港交所披露易招股章程（由大模型读取）"), ("Daily", "每日")),
     ("/valuation/", ("Yahoo Finance", "Yahoo Finance"), ("Hourly in session", "盘中每小时")),
     (USO, ("Yahoo Finance option chains", "Yahoo Finance 期权链"), ("Each trading day", "每个交易日")),
+    ("/realestate/", ("S&P Cotality Case-Shiller via FRED; Freddie Mac PMMS; Census median sale price and household income", "S&P Cotality Case-Shiller（经 FRED）；Freddie Mac 房贷利率调查；美国人口普查局中位售价与家庭收入"), ("Monthly (checked daily)", "每月（每日检查）")),
+    ("/realestate/map/", ("Realtor.com Economic Research; Census ZCTA centroids; us-atlas county outlines", "Realtor.com Economic Research；人口普查局 ZCTA 中心点；us-atlas 县界"), ("Monthly (checked daily)", "每月（每日检查）")),
+    ("/realestate/metros/", ("Realtor.com Economic Research", "Realtor.com Economic Research"), ("Monthly (checked daily)", "每月（每日检查）")),
     ("/us/after-hours/", ("Hyperliquid (trade.xyz stock perpetuals); Yahoo Finance for closing prices", "Hyperliquid（trade.xyz 美股永续合约）；收盘价来自 Yahoo Finance"), ("Hourly while the market is shut, live in the browser", "休市期间每小时，网页内实时刷新")),
     ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
