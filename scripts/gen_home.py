@@ -106,6 +106,10 @@ TOOLS = {
         en=("US House Prices", "The Case-Shiller index nationally and for 20 cities since 1987, after inflation, mortgage rates and affordability."),
         zh=("美国房价指数", "Case-Shiller 全美与 20 城房价指数（1987 年起）、扣除通胀的实际房价、房贷利率与购房负担。"),
         src="/data/re-meta.json", ts="updated", stale=24 * 45),
+    "/realestate/zx-index/": dict(
+        en=("ZX Home-Buying Index", "House prices and mortgage rates in one 0-100 score for buying a rental home with 20% down, backtested since 1987, by metro."),
+        zh=("珍兴买房指数", "把房价和房贷利率合成 0–100 的买房时机分（首付两成、独立屋），1987 年以来回测，分城市给分。"),
+        src="/data/re-meta.json", ts="updated", stale=24 * 45),
     "/realestate/map/": dict(
         en=("For-Sale Price Map", "Median listing price, price per square foot and price cuts for every US county and 28,000 ZIP codes, zoomable."),
         zh=("在售房价地图", "全美各县与 2.8 万个邮编的在售挂牌中位价、每平方英尺价格、涨跌与降价占比，可缩放。"),
@@ -983,6 +987,7 @@ SOURCES = [
     ("/valuation/", ("Yahoo Finance", "Yahoo Finance"), ("Hourly in session", "盘中每小时")),
     (USO, ("Yahoo Finance option chains", "Yahoo Finance 期权链"), ("Each trading day", "每个交易日")),
     ("/realestate/", ("S&P Cotality Case-Shiller via FRED; Freddie Mac PMMS; Census median sale price and household income", "S&P Cotality Case-Shiller（经 FRED）；Freddie Mac 房贷利率调查；美国人口普查局中位售价与家庭收入"), ("Monthly (checked daily)", "每月（每日检查）")),
+    ("/realestate/zx-index/", ("S&P Cotality Case-Shiller and FHFA house price indexes, BLS CPI rent, Freddie Mac PMMS (via FRED); Zillow Research ZHVI/ZORI", "Case-Shiller 与 FHFA 房价指数、美国劳工统计局 CPI 房租、Freddie Mac 房贷利率（经 FRED）；Zillow Research ZHVI/ZORI"), ("Monthly (checked daily)", "每月（每日检查）")),
     ("/realestate/map/", ("Realtor.com Economic Research; Census ZCTA centroids; us-atlas county outlines", "Realtor.com Economic Research；人口普查局 ZCTA 中心点；us-atlas 县界"), ("Monthly (checked daily)", "每月（每日检查）")),
     ("/realestate/metros/", ("Realtor.com Economic Research", "Realtor.com Economic Research"), ("Monthly (checked daily)", "每月（每日检查）")),
     ("/us/after-hours/", ("Hyperliquid (trade.xyz stock perpetuals); Yahoo Finance for closing prices", "Hyperliquid（trade.xyz 美股永续合约）；收盘价来自 Yahoo Finance"), ("Hourly while the market is shut, live in the browser", "休市期间每小时，网页内实时刷新")),

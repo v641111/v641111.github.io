@@ -43,6 +43,7 @@ _argv, sys.argv = sys.argv, ["gen_realestate"]
 import gen_home as gh  # noqa: E402
 import tools_ui as ui  # noqa: E402
 import seo  # noqa: E402
+import zx_index as zx  # noqa: E402
 sys.argv = _argv
 g, esc = gh.g, gh.esc
 
@@ -51,6 +52,10 @@ RDC = "https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/"
 ZILLOW = "https://files.zillowstatic.com/research/public_csvs/"
 ZHVI = ZILLOW + "zhvi/Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"   # typical home value
 ZORI = ZILLOW + "zori/Metro_zori_uc_sfrcondomfr_sm_month.csv"                    # typical rent
+ZHVI_SFR = ZILLOW + "zhvi/Metro_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv"        # single-family homes only
+ZHVI_CONDO = ZILLOW + "zhvi/Metro_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month.csv"    # condos / co-ops only
+ZORI_SFR = ZILLOW + "zori/Metro_zori_uc_sfr_sm_month.csv"                          # single-family rents
+ZORI_MFR = ZILLOW + "zori/Metro_zori_uc_mfr_sm_month.csv"                          # apartment rents (condo proxy)
 SITE = "https://zxcapitalgroup.com"
 
 # Case-Shiller 20-city composite members (seasonally adjusted series)
@@ -68,7 +73,8 @@ CS_SLUG = {"NYXRSA": "new-york-ny", "LXXRSA": "los-angeles-ca", "CHXRSA": "chica
            "PHXRSA": "phoenix-az", "SFXRSA": "san-francisco-ca", "DEXRSA": "detroit-mi", "SEXRSA": "seattle-wa",
            "MNXRSA": "minneapolis-mn", "SDXRSA": "san-diego-ca", "TPXRSA": "tampa-fl", "DNXRSA": "denver-co",
            "POXRSA": "portland-or", "CRXRSA": "charlotte-nc", "LVXRSA": "las-vegas-nv", "CEXRSA": "cleveland-oh"}
-OTHER = ["CSUSHPINSA", "SPCS20RSA", "MORTGAGE30US", "MSPUS", "MEHOINUSA646N", "CPIAUCSL"]
+OTHER = ["CSUSHPINSA", "SPCS20RSA", "MORTGAGE30US", "MSPUS", "MEHOINUSA646N", "CPIAUCSL",
+         "CUUR0000SEHA", "USSTHPI", "CUUR0100SEHA", "CUUR0200SEHA", "CUUR0300SEHA", "CUUR0400SEHA"]
 
 # Chinese names for the larger metros (matched on the first city of the CBSA title)
 METRO_ZH = {
@@ -189,11 +195,11 @@ def collect():
         names = ["RDC_Inventory_Core_Metrics_Country_History.csv", "RDC_Inventory_Core_Metrics_Metro.csv",
                  "RDC_Inventory_Core_Metrics_County.csv", "RDC_Inventory_Core_Metrics_Zip.csv"]
         us_h, metro, county, zips = ex.map(rdc, names)
-    with cf.ThreadPoolExecutor(3) as ex:
-        zv_f = ex.submit(zillow, ZHVI)
-        zr_f = ex.submit(zillow, ZORI)
+    with cf.ThreadPoolExecutor(4) as ex:
+        zf = [ex.submit(zillow, u) for u in (ZHVI, ZORI, ZHVI_SFR, ZHVI_CONDO, ZORI_SFR, ZORI_MFR)]
         mh_f = ex.submit(rdc, "RDC_Inventory_Core_Metrics_Metro_History.csv")
-        zv, zr, mh = zv_f.result(), zr_f.result(), mh_f.result()
+        zv, zr, zvs, zvc, zrs, zrm = [f.result() for f in zf]
+        mh = mh_f.result()
     hist = {}
     for r in mh:
         hist.setdefault(r["cbsa_code"], []).append([f"{r['month_date_yyyymm'][:4]}-{r['month_date_yyyymm'][4:]}",
@@ -264,12 +270,49 @@ def collect():
         if m[12] in seen:
             m[12] += "-" + m[0]
         seen[m[12]] = 1
+    # ---- ZX home-buying index (scripts/zx_index.py)
+    D = lambda sid: {ym(a): v for a, v in F[sid]}
+    rate_now = mort_w[-1][1]
+    zx_rows, zx_hist = zx.national(D("CSUSHPINSA"), D("USSTHPI"), zx.fill(D("CUUR0000SEHA")), dict(mort_m),
+                                   dict(zvs["united states"]), dict(zrs["united states"]))
+    zx_now = zx.evaluate(zx_rows[-1][1], zx_hist, rate_now)
+    zx_now.update(month=zx_rows[-1][0], rate=rate_now, rate_date=mort_w[-1][0])
+    reg = {sid: zx.fill(D(sid)) for sid in set(zx.REGION.values())}
+    reg[""] = zx.fill(D("CUUR0000SEHA"))
+    us_rh = zx.metro_ratio_history(zvs["united states"], zrs["united states"], reg[""])
+
+    def type_eval(hv, rv, st, kind):
+        """single-family: the index (needs 5+ years of price-to-rent history). condo: comparison only"""
+        if not hv or len(hv) < 61:
+            return None
+        rh = zx.metro_ratio_history(hv, rv, reg.get(zx.REGION.get(st, ""), {}))
+        if kind == "sfr":
+            # small metros' single-family rent series are short and jumpy: score only with 5+ years of real rents
+            rel = zx.metro_rel(rh, us_rh, zx_rows[-1][1]) if len(rh) >= 60 and len(rv) >= 60 else None
+            if rel is None:
+                return None
+            e = zx.evaluate(rh[-1][1], zx_hist, rate_now, zx.FIXED[kind], rel)
+            e.update(month=rh[-1][0], since=rh[0][0])
+        else:
+            e = dict(pr=round(rh[-1][1], 2) if rh else None)
+        pk = max((v for m_, v in hv if m_ >= "2022-01"), default=None)
+        e.update(price=hv[-1][1], rent=rv[-1][1] if rv else None,
+                 y1=None if (x := chg(hv, 12)) is None else round(x, 1), y5=None if (x := chg(hv, 60)) is None else round(x, 1),
+                 peak=None if not pk else round((hv[-1][1] / pk - 1) * 100, 1))
+        return e
     detail = {}
     for m in metros:
         k = zkey(m[1])
+        st_ = principal(m[1])[1]
         hv, rv = zv.get(k) or [], zr.get(k) or []
-        detail[m[0]] = dict(zhvi=hv, zori=rv, ratio=ratio(hv, rv), hist=hist.get(m[0], []))
+        ix = {"sfr": type_eval(zvs.get(k) or [], zrs.get(k) or [], st_, "sfr"),
+              "condo": type_eval(zvc.get(k) or [], zrm.get(k) or [], st_, "condo")}
+        m += [ix["sfr"]["score"] if ix["sfr"] else None]
+        detail[m[0]] = dict(zhvi=hv, zori=rv, ratio=ratio(hv, rv), hist=hist.get(m[0], []), zx=ix,
+                            sfr=[x for x in (zvs.get(k) or []) if x[0] >= "2000-01"], condo=[x for x in (zvc.get(k) or []) if x[0] >= "2000-01"])
     us_z = dict(zhvi=zv["united states"], zori=zr["united states"], ratio=ratio(zv["united states"], zr["united states"]))
+    us_types = {"sfr": type_eval(zvs["united states"], zrs["united states"], "", "sfr"),
+                "condo": type_eval(zvc["united states"], zrm["united states"], "", "condo")}
 
     # map: [price, $/sqft, price yoy %, days on market, active, active yoy %, price-cut share %, name]
     def cells(r):
@@ -295,8 +338,9 @@ def collect():
     d = dict(updated=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), cs=cs, mort=mort_m,
              mort_last=list(mort_w[-1]), mort_yago=yago[-1] if yago else None, aff=aff, inc_last=inc_last,
              rdc_us=rdc_us, rdc_month=rdc_month, metros=metros, zmonth=us_z["zhvi"][-1][0],
-             zus=dict(zhvi=us_z["zhvi"][-1][1], zori=us_z["zori"][-1][1], ratio=us_z["ratio"][-1][1]))
-    d["sig"] = hashlib.md5(json.dumps([us[-1], mort_w[-1], rdc_month, aff[-1], cs["c20"][-1], d["zmonth"], 2]).encode()).hexdigest()[:12]
+             zus=dict(zhvi=us_z["zhvi"][-1][1], zori=us_z["zori"][-1][1], ratio=us_z["ratio"][-1][1]),
+             zx=dict(now=zx_now, rows=zx_rows, hist=[round(v, 2) for v in zx_hist], types=us_types))
+    d["sig"] = hashlib.md5(json.dumps([us[-1], mort_w[-1], rdc_month, aff[-1], cs["c20"][-1], d["zmonth"], 3]).encode()).hexdigest()[:12]
     log(f"CS {us[-1]}  mortgage {mort_w[-1]}  RDC {rdc_month}  metros {len(metros)} counties {len(cty)} zips {len(zp)}")
     return d, cty, zp, detail, us_z
 
@@ -358,7 +402,8 @@ def header(zh, p, path, title, lede, meta, crumb_mid=None):
 
 
 def subnav(zh, p, cur):
-    items = [("/realestate/", T(zh, "房价指数", "Price index")), ("/realestate/map/", T(zh, "在售房价地图", "For-sale map")),
+    items = [("/realestate/", T(zh, "房价指数", "Price index")), ("/realestate/zx-index/", T(zh, "珍兴买房指数", "ZX Buy Index")),
+             ("/realestate/map/", T(zh, "在售房价地图", "For-sale map")),
              ("/realestate/metros/", T(zh, "城市排行", "Metro ranking"))]
     return '<nav class="re-tabs">' + "".join(
         f'<a href="{p}{h}"{" class=on" if h == cur else ""}>{n}</a>' for h, n in items) + "</nav>"
@@ -392,7 +437,7 @@ def asset(name, text):
 
 def shell(zh, lang, title, desc, path, extra_head="", current=None):
     h = gh.shell(lang, title, desc[:155], path, current or (path[3:] if zh else path))
-    return h.replace("</head>", f'<link rel="stylesheet" href="{asset("re.css", ui.CSS + CSS + METRO_CSS)}">{extra_head}</head>')
+    return h.replace("</head>", f'<link rel="stylesheet" href="{asset("re.css", ui.CSS + CSS + METRO_CSS + ZX_CSS)}">{extra_head}</head>')
 
 
 SRC = ("数据：S&P Cotality Case-Shiller（经 FRED）、Realtor.com、Freddie Mac、美国人口普查局",
@@ -438,6 +483,11 @@ def page_hub(lang, d):
     h += kp(T(zh, "月供占家庭收入", "Payment / income"), f"{aff[1]:.1f}%",
             T(zh, f"中位价房、首付两成 · {aff[0][:4]}Q{(int(aff[0][5:7]) + 2) // 3}", f"median home, 20% down · {aff[0][:4]}Q{(int(aff[0][5:7]) + 2) // 3}"))
     h += "</div>"
+    zn = d["zx"]["now"]
+    h += (f'<a class="re-hcta" href="{p}{ZX_PATH}" style="--zc:{ZCOL[zx.zone(zn["score"])]}"><b>{zn["score"]:.0f}</b><span>'
+          + T(zh, f"<strong>珍兴买房指数</strong> · {zname(zn['score'], zh)}：房价和房贷利率合成的买房时机分（首付两成、独立屋，0–100）",
+              f"<strong>ZX Home-Buying Index</strong> · {zname(zn['score'], zh)}: prices and mortgage rates in one timing score (single-family, 20% down, 0-100)")
+          + f'</span><em>{T(zh, "看模型 →", "See the model →")}</em></a>')
 
     h += h2(T(zh, "Case-Shiller 全美房价指数", "Case-Shiller national index"),
             T(zh, "2000 年 1 月 = 100，未经季节调整。切换“扣除通胀”看按今天物价折算的实际房价。", "January 2000 = 100, not seasonally adjusted. Switch to “after inflation” for the index in today's prices."))
@@ -534,9 +584,9 @@ def page_metros(lang, d):
     h += ('<div class="re-ctl re-mctl">'
           f'<input id="m-q" type="search" placeholder="{T(zh, "搜索城市，例如 Seattle、纽约", "Search a metro, e.g. Seattle")}">'
           f'<span class="re-seg" id="m-n"><button data-v="100" class="on">{T(zh, "前 100 大", "Top 100")}</button><button data-v="300">{T(zh, "前 300 大", "Top 300")}</button><button data-v="0">{T(zh, "全部", "All")} {len(ms)}</button></span></div>')
-    head = T(zh, ["规模排名", "都市区", "挂牌中位价", "同比", "每平方英尺", "月租金", "租售比", "在售房源", "在售同比", "在售天数", "降价占比"],
-             ["Size rank", "Metro area", "Median list price", "1 yr", "Per sq ft", "Rent / mo", "Price / rent", "For sale", "For sale 1 yr", "Days on market", "Price cuts"])
-    keys = [3, 1, 4, 5, 6, 13, 14, 7, 8, 9, 10]
+    head = T(zh, ["规模排名", "都市区", "挂牌中位价", "同比", "每平方英尺", "月租金", "租售比", "买房指数", "在售房源", "在售同比", "在售天数", "降价占比"],
+             ["Size rank", "Metro area", "Median list price", "1 yr", "Per sq ft", "Rent / mo", "Price / rent", "Buy index", "For sale", "For sale 1 yr", "Days on market", "Price cuts"])
+    keys = [3, 1, 4, 5, 6, 13, 14, 15, 7, 8, 9, 10]
     h += '<div class="ut re-t re-sort" id="m-tbl"><table><thead><tr>' + "".join(f'<th data-i="{i}" data-k="{k}">{x}</th>' for i, (x, k) in enumerate(zip(head, keys))) + "</tr></thead><tbody>"
     for m in big:
         h += metro_row(m, zh)
@@ -558,12 +608,14 @@ def page_metros(lang, d):
 
 
 def metro_row(m, zh):
-    code, title, mzh, rank, price, yy, ppsf, act, ayy, dom, cut, pend, sl, rent, rr = m
+    code, title, mzh, rank, price, yy, ppsf, act, ayy, dom, cut, pend, sl, rent, rr = m[:15]
+    zs = m[15] if len(m) > 15 else None
     nm = (f'{esc(mzh)} <span class="mut">{esc(title)}</span>' if zh and mzh else esc(title))
     p = "/zh" if zh else ""
     return (f'<tr><td data-v="{rank or 9999}">{rank or "—"}</td><td data-v="{esc(title)}" class="re-nm"><a href="{p}/realestate/metros/{sl}/">{nm}</a></td>'
             f'<td data-v="{price or 0}">{usd(price)}</td><td data-v="{yy if yy is not None else -999}" class="{cls(yy)}">{pct(yy)}</td>'
             f'<td data-v="{ppsf or 0}">{usd(ppsf)}</td><td data-v="{rent or ''}">{usd(rent)}</td><td data-v="{'' if rr is None else rr}">{"—" if rr is None else f"{rr:.1f}"}</td>'
+            f'<td data-v="{'' if zs is None else zs}">{"—" if zs is None else f'<b class="zx-s" style="--zc:{ZCOL[zx.zone(zs)]}">{zs:.0f}</b>'}</td>'
             f'<td data-v="{act or 0}">{act or 0:,}</td>'
             f'<td data-v="{ayy if ayy is not None else -999}" class="{cls(ayy)}">{pct(ayy)}</td><td data-v="{dom or 0}">{dom if dom is not None else "—"}</td>'
             f'<td data-v="{cut or 0}">{"—" if cut is None else f"{cut:.1f}%"}</td></tr>')
@@ -659,7 +711,7 @@ def metro_name(m, zh):
 def page_metro(lang, d, m, det, us_z, city_zips, imgs):
     zh = lang == "zh"
     p = "/zh" if zh else ""
-    code, title, mzh, rank, price, yy, ppsf, act, ayy, dom, cut, pend, sl, rent, rr = m
+    code, title, mzh, rank, price, yy, ppsf, act, ayy, dom, cut, pend, sl, rent, rr = m[:15]
     path = f"{p}/realestate/metros/{sl}/"
     city, st = principal(title)
     nm = metro_name(m, zh)
@@ -732,6 +784,7 @@ def page_metro(lang, d, m, det, us_z, city_zips, imgs):
                 T(zh, f"左：Zillow 典型月租金（2015 年起）。右：租售比 = 典型房屋价值 ÷ 一年租金，越高说明相对租金房子越贵、买来出租的回报越低；灰线为全美。", "Left: Zillow typical monthly rent (since 2015). Right: price-to-rent = typical home value ÷ a year's rent; higher means homes are dear relative to rents and buying to let yields less. Grey: the US."))
         h += ('<div class="re-two"><div class="re-card"><div id="c-rent" class="re-ch sm"></div></div>'
               '<div class="re-card"><div id="c-rr" class="re-ch sm"></div></div></div>')
+    h += metro_zx_html(zh, p, det, nm if zh else city)
     if len(hi) > 12:
         h += h2(T(zh, "在售市场", "The for-sale market"), T(zh, "Realtor.com 月度数据：在售房源越多、在售天数越长、降价占比越高，买方议价空间越大。", "Realtor.com monthly: more listings, longer days on market and more price cuts give buyers more room to negotiate."))
         h += '<div class="re-four re-three">' + "".join(f'<div class="re-card"><div id="{i}" class="re-ch xs"></div></div>' for i in ("c-act", "c-dom", "c-cut")) + "</div>"
@@ -775,7 +828,8 @@ def page_metro(lang, d, m, det, us_z, city_zips, imgs):
                 crumbs, qas, d["updated"][:10])
     data = dict(zh=zh, nm=nm, hv=pack(hv), lp=pack([(x[0], x[1]) for x in hi if x[1]]), rv=pack(rv), rt=pack(rt),
                 usrt=pack(us_z["ratio"]), act=pack([(x[0], x[2]) for x in hi if x[2] is not None]),
-                dom=pack([(x[0], x[3]) for x in hi if x[3] is not None]), cut=pack([(x[0], x[4]) for x in hi if x[4] is not None]))
+                dom=pack([(x[0], x[3]) for x in hi if x[3] is not None]), cut=pack([(x[0], x[4]) for x in hi if x[4] is not None]),
+                sfr=pack(det["sfr"]) if det["zx"]["sfr"] and det["zx"]["condo"] else [], condo=pack(det["condo"]) if det["zx"]["sfr"] and det["zx"]["condo"] else [])
     return finish(h, lang, path, ld, METRO_JS, data)
 
 
@@ -785,6 +839,7 @@ function sm(){LC(document.getElementById('c-rent'),[{n:'',p:P(RE.rv)}],{title:Z?
 LC(document.getElementById('c-rr'),[{n:RE.nm,p:P(RE.rt)},{n:Z?'全美':'US',p:P(RE.usrt),c:'#64748b'}],{title:Z?'租售比':'Price-to-rent ratio',fmt:function(v){return v.toFixed(1)}});
 LC(document.getElementById('c-act'),[{n:'',p:P(RE.act)}],{title:Z?'在售房源（套）':'Homes for sale',fmt:function(v){return Math.round(v).toLocaleString('en-US')}});
 LC(document.getElementById('c-dom'),[{n:'',p:P(RE.dom)}],{title:Z?'在售天数中位数':'Median days on market',fmt:function(v){return Math.round(v)+(Z?'天':'d')}});
+if(RE.sfr.length)LC(document.getElementById('c-ty'),[{n:Z?'独立屋典型价格':'Single-family',p:P(RE.sfr)},{n:Z?'公寓典型价格':'Condo / co-op',p:P(RE.condo)}],{fmt:function(v){return Z?(v/1e4).toFixed(1)+'万':'$'+Math.round(v/1e3)+'k'}});
 LC(document.getElementById('c-cut'),[{n:'',p:P(RE.cut)}],{title:Z?'降价房源占比':'Share with a price cut',fmt:function(v){return v.toFixed(1)+'%'},yfmt:function(v){return v+'%'}})}
 sm();var tm;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(sm,150)});
 var zt=document.querySelector('.re-zt');if(zt)sortable(zt);
@@ -806,6 +861,318 @@ METRO_CSS = r"""
 .re-rel a:hover{border-color:rgba(0,220,130,.45)}.re-rel b{display:block;color:#e2e8f0;font-size:14px;font-weight:600}.re-rel span{font-size:12px;color:#94a3b8;font-family:'Space Mono',monospace}.re-rel em{font-style:normal}
 .re-zt{max-height:520px}.re-zt td:first-child{font-family:'Space Mono',monospace}
 @media(max-width:900px){.re-kp4{grid-template-columns:1fr 1fr}.re-rel{grid-template-columns:1fr 1fr}.re-three{grid-template-columns:1fr}.re-hin{padding:16px}}
+"""
+
+
+# ---------------------------------------------------------------- ZX home-buying index
+ZONE = (("很差", "Poor"), ("偏贵", "Expensive"), ("中性", "Neutral"), ("较好", "Good"), ("极佳", "Excellent"))
+ZCOL = ("#eb6263", "#f59a9a", "#94a3b8", "#6aabf1", "#338ced")
+
+
+def zname(s, zh):
+    return ZONE[zx.zone(s)][0 if zh else 1]
+
+
+def zbadge(s, zh):
+    return f'<span class="zx-b" style="--zc:{ZCOL[zx.zone(s)]}">{zname(s, zh)}</span>'
+
+
+def gauge(s):
+    """half-dial, five zones, needle at s"""
+    cx, cy, r = 100, 96, 78
+
+    def pt(a, rr=r):
+        return cx + rr * math.cos(math.radians(a)), cy - rr * math.sin(math.radians(a))
+    h = '<svg class="zx-g" viewBox="0 0 200 104" aria-hidden="true">'
+    for i in range(5):
+        a0, a1 = 180 - 36 * i - (0 if i == 0 else 1), 180 - 36 * (i + 1) + (0 if i == 4 else 1)
+        (x0, y0), (x1, y1) = pt(a0), pt(a1)
+        h += f'<path d="M{x0:.1f},{y0:.1f} A{r},{r} 0 0 1 {x1:.1f},{y1:.1f}" stroke="{ZCOL[i]}" stroke-width="14" fill="none" opacity=".85"/>'
+    nx, ny = pt(180 - 1.8 * s, r - 22)
+    h += (f'<line x1="{cx}" y1="{cy}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="6" fill="#f1f5f9"/></svg>')
+    return h
+
+
+def need_text(e, zh):
+    if e["score"] >= 50:
+        return T(zh, "已在历史中位水平（50 分）之上。", "Already above the historical middle (50).")
+    drop = e["need_drop"]
+    a = T(zh, f"房贷利率降到 <b>{e['need_rate']:.2f}%</b>（房价不变）", f"mortgage rates falling to <b>{e['need_rate']:.2f}%</b> (prices unchanged)")
+    b = (T(zh, f"房价跌 <b>{drop:.0f}%</b>（利率和租金不变）", f"prices falling <b>{drop:.0f}%</b> (rates and rents unchanged)")
+         if drop is not None else T(zh, "单靠房价下跌达不到", "no plausible price fall alone"))
+    return T(zh, f"要回到历史中位水平（50 分），需要{a}，或者{b}。", f"Getting back to the historical middle (50) takes {a}, or {b}.")
+
+
+ZX_PATH = "/realestate/zx-index/"
+
+
+def page_zx(lang, d, detail):
+    zh = lang == "zh"
+    p = "/zh" if zh else ""
+    path = f"{p}{ZX_PATH}"
+    z = d["zx"]
+    now, rows = z["now"], z["rows"]
+    s = now["score"]
+    mon = month_label(now["month"], zh)
+    best = max(rows, key=lambda r: r[6])
+    worst = min(rows, key=lambda r: r[6])
+    title = T(zh, "珍兴买房指数", "ZX Home-Buying Index")
+    lede = T(zh, f"珍兴买房指数把房价和房贷利率合成一个 0–100 的分数，衡量首付两成买一套独立屋出租的时机。最新读数 {s:.0f} 分（{zname(s, zh)}）：独立屋租售比 {now['pr']:.1f}，处在 1975 年以来第 {now['pct']:.0f} 百分位；30 年房贷利率 {now['rate']:.2f}%，首付两成第一年的现金回报约 {now['carry']:+.1f}%。1987 年以来最好的时点是 {month_label(best[0], zh)}（{best[6]:.0f} 分），最差是 {month_label(worst[0], zh)}（{worst[6]:.0f} 分）。",
+             f"The ZX Home-Buying Index rolls house prices and mortgage rates into one 0-100 score for buying a single-family home to rent out with 20% down. It now reads {s:.0f} ({zname(s, zh)}): single-family homes sell for {now['pr']:.1f} years of rent, the {nth(round(now['pct']))} percentile since 1975, the 30-year rate is {now['rate']:.2f}%, and the first-year cash return on the down payment is about {now['carry']:+.1f}%. The best moment since 1987 was {month_label(best[0], zh)} ({best[6]:.0f}); the worst {month_label(worst[0], zh)} ({worst[6]:.0f}).")
+    h = shell(zh, lang, T(zh, f"珍兴买房指数：现在是买房出租的好时机吗？房价×房贷利率模型（首付两成，{mon}）| 珍兴资本",
+                          f"ZX Home-Buying Index: is now a good time to buy a rental home? Prices × mortgage rates, 20% down ({mon}) | ZX Capital"),
+              lede, path)
+    h += f'<div class="hx zt re {"re-cn" if zh else "re-en"}">'
+    h += header(zh, p, path, title, lede, T(zh, "更新于 ", "Updated ") + d["updated"][:10] + " · "
+                + T(zh, "数据：Case-Shiller、FHFA、美国劳工统计局 CPI 房租、Freddie Mac、Zillow Research",
+                    "Data: Case-Shiller, FHFA, BLS CPI rent, Freddie Mac, Zillow Research"), crumb_mid=True)
+    h += subnav(zh, p, ZX_PATH)
+
+    def kp(label, big, sub, c=""):
+        return f'<div><small>{label}</small><b class="{c}">{big}</b><span>{sub}</span></div>'
+    h += ('<div class="zx-hero"><div class="zx-dial">' + gauge(s) + f'<b>{s:.0f}</b>{zbadge(s, zh)}'
+          f'<small>{T(zh, "全美独立屋 · ", "US single-family · ")}{mon}</small></div>')
+    h += '<div class="re-kp zx-kp">'
+    h += kp(T(zh, "首付两成 · 首年现金回报", "First-year cash return, 20% down"), f"{now['carry']:+.1f}%",
+            T(zh, "（净租金 − 房贷利息）÷ 首付和过户费", "(net rent − interest) ÷ cash in"), cls(now["carry"]))
+    h += kp(T(zh, "独立屋租售比", "Single-family price / rent"), f"{now['pr']:.1f}",
+            T(zh, f"1975 年以来第 {now['pct']:.0f} 百分位", f"{nth(round(now['pct']))} percentile since 1975"))
+    h += kp(T(zh, "30 年固定房贷利率", "30-year mortgage rate"), f"{now['rate']:.2f}%", f"Freddie Mac · {now['rate_date']}")
+    h += kp(T(zh, "模型隐含 10 年年化回报", "Model 10-year return, a year"), f"{now['fit']:+.1f}%",
+            T(zh, "首付本金的年化，回测拟合值", "on the down payment, backtest fit"), cls(now["fit"]))
+    h += "</div></div>"
+    h += f'<p class="zx-need">{need_text(now, zh)}</p>'
+
+    h += h2(T(zh, "机会地图：房价 × 利率", "The opportunity map: prices × rates"),
+            T(zh, "横轴是 30 年房贷利率，纵轴是独立屋租售比（房价相当于几年租金）。底色是这对组合的买房指数：蓝色越亮越值得买，红色越亮越不值得。白线是全美 1987 年至今走过的路径，每个点是一年的 1 月，绿点是现在。左下角是“房价低、利率也低”的双低区，1987 年以来只有 2011–2013 年真正走进去过。",
+              "Across: the 30-year mortgage rate. Up: single-family price-to-rent (how many years of rent a home costs). The background is the index for each pair: brighter blue is a better time to buy, brighter red a worse one. The white line is the US path since 1987, a dot each January; green is now. The lower left, low prices and low rates together, was only really reached in 2011-13."))
+    h += ('<div class="re-card"><div id="zx-map" class="zx-map"></div><div class="zx-lg"><i></i>'
+          + "".join(f'<em>{ZONE[i][0 if zh else 1]}</em>' for i in range(5)) + "</div></div>")
+
+    sp = z["types"]["sfr"] or {}
+    h += h2(T(zh, "自己算一算", "Try it yourself"),
+            T(zh, "拖动利率和房价，看指数怎么变；地图上的虚线圆跟着移动。月供按全美独立屋典型价格、首付两成、30 年固定计算。",
+              "Move the rate and the price and watch the score; the dashed circle on the map moves with you. The payment is for a typical US single-family home, 20% down, 30-year fixed."))
+    h += (f'<div class="re-card zx-calc"><div class="zx-in"><label>{T(zh, "30 年房贷利率", "30-year mortgage rate")} <b id="zx-rv"></b>'
+          f'<input type="range" id="zx-r" min="2" max="10" step="0.01" value="{now["rate"]}"></label>'
+          f'<label>{T(zh, "房价变化（租金不变）", "Price change (rent unchanged)")} <b id="zx-dv"></b>'
+          f'<input type="range" id="zx-d" min="-40" max="20" step="1" value="0"></label>'
+          f'<button type="button" id="zx-reset">{T(zh, "回到当前", "Reset to today")}</button></div>'
+          f'<div class="zx-out" id="zx-out"></div></div>')
+
+    h += h2(T(zh, "指数历史", "The index since 1987"),
+            T(zh, "每月读数。50 是 1987 年以来全美和 9 个大城市所有月份的中位水平。", "Monthly. 50 is the middle of every month since 1987 across the US and nine big metros."))
+    h += '<div class="re-card"><div id="c-zx" class="re-ch"></div></div>'
+
+    h += h2(T(zh, "回测：指数说对了吗", "Backtest: did the index get it right?"),
+            T(zh, "按买入月份对比：模型在买入当时给出的 10 年年化回报，和这笔投资后来真实的 10 年年化回报（首付两成、房贷利率降 1 个点就再融资、按真实房价和房租走、10 年后扣 6% 卖房成本）。真实回报只能算到 10 年前买入的那批。",
+              "By month of purchase: the 10-year return the model expected at the time, and the return that buyer actually earned (20% down, refinancing whenever rates fell a point, real prices and rents, sold after 10 years less 6% costs). Real returns exist only for purchases at least 10 years old."))
+    h += '<div class="re-card"><div id="c-bt" class="re-ch"></div></div>'
+    q = zx.FIT
+    h += ('<div class="ut re-t zx-q"><table><thead><tr><th>' + T(zh, "按指数分五档（低→高）", "Index fifth (low → high)") + "</th>"
+          + "".join(f"<th>{i + 1}</th>" for i in range(5)) + "</tr></thead><tbody><tr><td>" + T(zh, "之后 10 年平均年化", "Average return, next 10 years")
+          + "</td>" + "".join(f'<td class="{cls(v)}">{v:+.1f}%</td>' for v in q["quint"]) + "</tr><tr><td>" + T(zh, "其中亏钱的比例", "Share that lost money")
+          + "</td>" + "".join(f"<td>{v}%</td>" for v in q["loss"]) + "</tr></tbody></table></div>")
+    h += ('<p class="tcap">' + T(zh, f"样本：纽约、波士顿、芝加哥、底特律、亚特兰大、迈阿密、达拉斯、旧金山、西雅图 9 个城市 1987–2016 年每个月买入，共 {q['n']:,} 笔；模型解释了 10 年回报差异的 {q['r2'] * 100:.0f}%（只看全美为 {q['r2_us'] * 100:.0f}%）。10 年窗口彼此重叠，真正独立的样本远少于笔数，回测好看不代表以后一定准。",
+                                 f"Sample: buying every month 1987-2016 in nine metros (New York, Boston, Chicago, Detroit, Atlanta, Miami, Dallas, San Francisco, Seattle), {q['n']:,} purchases; the model explains {q['r2'] * 100:.0f}% of the spread in 10-year returns ({q['r2_us'] * 100:.0f}% for the US alone). The 10-year windows overlap, so there are far fewer independent observations than purchases; a good backtest does not guarantee the future.") + "</p>")
+
+    # metros
+    ms = [m for m in d["metros"] if (m[3] or 9999) <= 300 and detail[m[0]]["zx"]["sfr"]]
+    ms.sort(key=lambda m: -m[15])
+    h += h2(T(zh, "各城市独立屋买房指数", "The index by metro (single-family)"),
+            T(zh, f"全美最大的 300 个都市区里，有独立屋价格和至少 5 年独立屋租金数据的 {len(ms)} 个。利率全国统一，城市之间的差别来自租售比的高低，以及它相对本地常态贵了多少。点表头排序，点城市名看详情。",
+              f"The {len(ms)} of the 300 largest metros with single-family prices and at least five years of single-family rents. The rate is the same everywhere; metros differ by price-to-rent and how far it sits above its local norm. Click a header to sort, a metro for its page."))
+    head = T(zh, ["都市区", "买房指数", "独立屋典型价格", "独立屋月租", "租售比", "历史分位", "首年现金回报", "到 50 分需利率", "或房价跌"],
+             ["Metro", "Index", "Typical home", "Rent / mo", "Price / rent", "Percentile", "1st-yr cash return", "Rate for 50", "Or price fall"])
+    h += ('<div class="ut re-t re-sort zx-mt"><table><thead><tr>'
+          + "".join(f'<th data-i="{i}"{" class=s1" if i == 1 else ""}>{x}</th>' for i, x in enumerate(head)) + "</tr></thead><tbody>")
+    for m in ms:
+        e = detail[m[0]]["zx"]["sfr"]
+        nr = "—" if e["score"] >= 50 else f"{e['need_rate']:.2f}%"
+        nd = "—" if e["score"] >= 50 or e["need_drop"] is None else f"{e['need_drop']:.0f}%"
+        h += (f'<tr><td data-v="{esc(m[1])}" class="re-nm"><a href="{p}/realestate/metros/{m[12]}/">{esc(metro_name(m, zh))}</a> '
+              f'<span class="mut">{esc(principal(m[1])[1])}</span></td>'
+              f'<td data-v="{e["score"]}"><b class="zx-s" style="--zc:{ZCOL[zx.zone(e["score"])]}">{e["score"]:.0f}</b></td>'
+              f'<td data-v="{e["price"]}">{usd(e["price"])}</td><td data-v="{e["rent"] or ""}">{usd(e["rent"])}</td>'
+              f'<td data-v="{e["pr"]}">{e["pr"]:.1f}</td><td data-v="{e["pct"]}">{e["pct"]:.0f}</td>'
+              f'<td data-v="{e["carry"]}" class="{cls(e["carry"])}">{e["carry"]:+.1f}%</td>'
+              f'<td data-v="{"" if e["score"] >= 50 else e["need_rate"]}">{nr}</td>'
+              f'<td data-v="{"" if nd == "—" else e["need_drop"]}">{nd}</td></tr>')
+    h += "</tbody></table></div>"
+
+    # single-family vs condo
+    ty = z["types"]
+    h += h2(T(zh, "独立屋和公寓要分开看", "Houses and condos are different markets"),
+            T(zh, "Zillow 分别发布独立屋和公寓（condo/co-op）的典型价格。近几年两者走势差得很远，混在一起会把两头都看偏。指数只给独立屋打分，原因见表下。",
+              "Zillow publishes typical values for single-family homes and for condos and co-ops separately. They have moved very differently lately; lumping them together blurs both. The index scores houses only; see why below the table."))
+    if ty["sfr"] and ty["condo"]:
+        th = T(zh, ["全美", "典型价格", "1 年", "5 年", "较 2022 年以来高点", "月租金", "租售比"],
+               ["US", "Typical value", "1 yr", "5 yr", "From 2022+ peak", "Rent / mo", "Price / rent"])
+        h += '<div class="ut re-t"><table><thead><tr>' + "".join(f"<th>{x}</th>" for x in th) + "</tr></thead><tbody>"
+        for k, nm in (("sfr", T(zh, "独立屋", "Single-family")), ("condo", T(zh, "公寓", "Condo / co-op"))):
+            h += type_row(nm, ty[k], k)
+        h += "</tbody></table></div>"
+    h += ('<p class="tcap">' + T(zh, "* 公寓月租和租售比用的是出租公寓楼的租金，Zillow 没有单独的 condo 租金，只能近似。<br>公寓为什么不打分：公寓的大头成本是 HOA 物业费和不定期的特别摊派（special assessment），这两项没有任何公开的分城市数据。佛州等地 2021 年后公寓跌得多，很大程度正是因为保险、HOA 和大修摊派暴涨，账面上的租售比会显得很便宜。不扣这些成本去打分，会把风险最大的公寓评成“极佳”。",
+                                 "* Condo rent and price-to-rent use apartment rents; Zillow has no condo-only rent series.<br>Why condos are not scored: a condo's big costs are HOA fees and special assessments, and neither is published by metro. Where condos have fallen most since 2021, as in Florida, it is largely because insurance, HOA fees and repair assessments jumped, which makes their price-to-rent look cheap. Scoring them without those costs would rate the riskiest condos as excellent.") + "</p>")
+
+    # method
+    h += h2(T(zh, "模型怎么算", "How it works"))
+    li = T(zh, [
+        "两个输入，对应房价和利率。<b>首年现金回报</b> =（净租金回报率 − 0.8 × 房贷利率）÷ 23%。净租金回报率 = 年租金扣 10% 空置和管理，再扣房产税 1.0%、保险 0.4%、维修 1.0%（都按房价算）；23% 是首付两成加 3% 过户费；还掉的本金算作回报。房价低、利率低都会把它推高。",
+        "<b>租售比历史分位</b>：今天的租售比在自身历史里排第几（0 最便宜，100 最贵）。全美从 1975 年算起（1987 年前用 FHFA 房价指数补），城市的租售比历史只能从 2000 年算起（2015 年前的租金按所在大区的 CPI 房租倒推），而 2000 年以来整体偏贵，直接排位会把城市评得偏便宜；所以先看城市相对自身 2000 年以来均值高多少、再减去同期全美的这个差，折算到全美 1975 年以来的分布上排位。租售比远高于常态时，之后的涨幅往往偏低。",
+        f"<b>模型</b>：预期 10 年年化回报 = {zx.B0 * 100:.1f}% + {zx.B1:.3f} × 首年现金回报 − {abs(zx.B2) * 100:.1f}% × 分位。系数用 9 个城市 1987–2016 年每月买入、持有 10 年的真实回报回归得到，之后固定不再调整。",
+        "<b>分数</b>：把预期回报放到 1987 年以来全美和 9 城所有月份里排位，0–100。50 是历史中位，2012 年初约 95，2006 年中约 14。",
+        "<b>城市覆盖</b>：只给有至少 5 年真实独立屋租金数据（Zillow ZORI）的都市区打分；小城市的租金样本少、跳动大，不打分。",
+        "<b>局限</b>：房产税和保险用全国平均（得州房产税接近 2%、佛州保险远高于平均，这些地方的真实现金回报会更差）；城市租金历史 2015 年前是推算的；不含个人所得税、折旧抵税和自住需求；回测样本有限。这是看时机的工具，不是买卖建议。"],
+        [
+        "Two inputs, one for prices and one for rates. <b>First-year cash return</b> = (net rent yield − 0.8 × mortgage rate) ÷ 23%. Net rent yield is a year's rent less 10% vacancy and management, less property tax 1.0%, insurance 0.4% and upkeep 1.0% of value; 23% is the 20% down payment plus 3% closing costs; principal paid down counts as return. Cheaper homes and lower rates both raise it.",
+        "<b>Price-to-rent percentile</b>: where today's ratio ranks in its own history (0 cheapest, 100 dearest). The US from 1975 (FHFA before 1987). Metro history only starts in 2000 (rents before 2015 carried back with the regional CPI rent index), a mostly expensive stretch that would flatter them, so a metro is placed on the US 1975+ scale by how far it sits above its own 2000+ average, less the US gap over the same months. Prices far above their usual multiple of rent have tended to rise slowly afterwards.",
+        f"<b>Model</b>: expected 10-year annual return = {zx.B0 * 100:.1f}% + {zx.B1:.3f} × first-year cash return − {abs(zx.B2) * 100:.1f}% × percentile. Fitted on actual 10-year returns from buying every month 1987-2016 in nine metros, then frozen.",
+        "<b>Score</b>: that expected return ranked against every month since 1987 in the US and the nine metros, 0-100. 50 is the historical middle; early 2012 is about 95, mid-2006 about 14.",
+        "<b>Coverage</b>: only metros with at least five years of actual single-family rent data (Zillow ZORI) are scored; small metros' rent samples are thin and jumpy.",
+        "<b>Limits</b>: property tax and insurance are national averages (Texas taxes near 2% and Florida insurance well above average make real returns there worse); metro rents before 2015 are estimated; no income tax, depreciation or owner-occupier benefit; the backtest sample is limited. A timing gauge, not a recommendation to buy or sell."])
+    h += '<ul class="zx-m">' + "".join(f"<li>{x}</li>" for x in li) + "</ul>"
+    plain = need_text(now, zh).replace("<b>", "").replace("</b>", "")
+    qas = [(T(zh, "珍兴买房指数是什么？", "What is the ZX Home-Buying Index?"),
+            T(zh, "一个 0–100 的分数，把房价（用租售比衡量）和 30 年房贷利率合在一起，衡量首付两成买一套独立屋出租的时机。分数越高，按历史规律之后 10 年的回报越好。",
+              "A 0-100 score that combines house prices (as price-to-rent) and the 30-year mortgage rate to rate the timing of buying a single-family home to rent out with 20% down. Higher scores have historically been followed by better 10-year returns.")),
+           (T(zh, "现在适合买房吗？", "Is now a good time to buy?"),
+            T(zh, f"按模型，{mon}全美独立屋读数 {s:.0f} 分（{zname(s, zh)}）。{plain}具体城市差别很大，可以在城市表里比较。",
+              f"On the model, US single-family homes read {s:.0f} ({zname(s, zh)}) in {mon}. {plain} Metros differ a lot; compare them in the table.")),
+           (T(zh, "利率高的时候买房一定不划算吗？", "Is buying when rates are high always a mistake?"),
+            T(zh, "不一定。房价买贵了改不了，利率高了以后可以再融资。回测里 1989 年 10% 利率买入、之后降息再融资的人，10 年年化约 +2.5%；不再融资只有 −1.2%。所以指数里租售比的分量不比利率轻。",
+              "Not necessarily. An expensive price is locked in; a high rate can be refinanced later. In the backtest a 1989 buyer at 10% who refinanced as rates fell earned about +2.5% a year over 10 years, against −1.2% without refinancing.")),
+           (T(zh, "为什么公寓不打分？", "Why are condos not scored?"),
+            T(zh, "公寓的 HOA 物业费和特别摊派没有公开的分城市数据，而它们恰恰是近年公寓下跌的主因。不扣这些成本，模型会把风险最大的公寓评成高分。",
+              "HOA fees and special assessments are not published by metro, and they are exactly what has pushed condo prices down lately. Without them the model would score the riskiest condos highest."))]
+    h += seo.faq_html(qas, T(zh, "常见问题", "FAQ"))
+    h += '<p class="tdisc">' + T(zh, "仅供参考，不构成投资建议。", "For reference only, not investment advice.") + "</p></div>"
+    crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美国房地产", "US real estate"), f"{p}/realestate/"), (title, path)]
+    ld = seo.ld({"@type": "Dataset", "name": title, "description": lede, "url": SITE + path,
+                 "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True}, crumbs, qas, d["updated"][:10])
+    data = dict(zh=zh, rows=[[r[0], r[1], r[2], r[6], r[5], r[7]] for r in rows], hist=sorted(z["hist"]),
+                B=[zx.B0, zx.B1, zx.B2], Q=zx.QUANT, now=now, home=sp.get("price"), rent=sp.get("rent"),
+                zl=[x[0 if zh else 1] for x in ZONE], zc=list(ZCOL))
+    return finish(h, lang, path, ld, ZX_JS, data)
+
+
+def type_row(lab, x, k):
+    star = "" if k == "sfr" else "*"
+    prs = "—" if x.get("pr") is None else f"{x['pr']:.1f}"
+    return (f'<tr><td>{lab}</td><td>{usd(x["price"])}</td><td class="{cls(x["y1"])}">{pct(x["y1"])}</td>'
+            f'<td class="{cls(x["y5"])}">{pct(x["y5"])}</td><td class="{cls(x["peak"])}">{pct(x["peak"])}</td>'
+            f'<td>{usd(x["rent"])}{star if x["rent"] else ""}</td><td>{prs}{star if x.get("pr") else ""}</td></tr>')
+
+
+def metro_zx_html(zh, p, det, nm):
+    e = det["zx"]["sfr"]
+    c = det["zx"]["condo"]
+    h = ""
+    if e:
+        h += h2(T(zh, "珍兴买房指数（独立屋）", "ZX Home-Buying Index (single-family)"),
+                T(zh, f"首付两成买一套独立屋出租的时机，0–100 分，50 为历史中位。<a href=\"{p}{ZX_PATH}\">方法和全美读数 →</a>",
+                  f"The timing of buying a single-family home to rent out with 20% down, 0-100; 50 is the historical middle. <a href=\"{p}{ZX_PATH}\">Method and the US reading →</a>"))
+        h += ('<div class="zx-hero zx-sm"><div class="zx-dial">' + gauge(e["score"]) + f'<b>{e["score"]:.0f}</b>{zbadge(e["score"], zh)}</div><div class="re-kp zx-kp">'
+              f'<div><small>{T(zh, "首付两成 · 首年现金回报", "First-year cash return")}</small><b class="{cls(e["carry"])}">{e["carry"]:+.1f}%</b><span>{T(zh, "含还掉的本金", "principal counted")}</span></div>'
+              f'<div><small>{T(zh, "独立屋租售比", "Single-family price / rent")}</small><b>{e["pr"]:.1f}</b><span>{T(zh, f"折算到全美 1975 年以来第 {e["pct"]:.0f} 百分位", f"{nth(round(e["pct"]))} percentile on the US 1975+ scale")}</span></div>'
+              f'<div><small>{T(zh, "独立屋典型价格", "Typical single-family home")}</small><b>{usd(e["price"])}</b><span>{T(zh, "月租", "Rent")} {usd(e["rent"])}</span></div>'
+              f'<div><small>{T(zh, "模型隐含 10 年年化", "Model 10-yr return")}</small><b class="{cls(e["fit"])}">{e["fit"]:+.1f}%</b><span>{T(zh, "回测拟合值，非保证", "backtest fit, not a promise")}</span></div>'
+              "</div></div>")
+        h += f'<p class="zx-need">{need_text(e, zh)}</p>'
+    if e and c:
+        h += h2(T(zh, f"{esc(nm)}：独立屋 vs 公寓", f"{esc(nm)}: houses vs condos"),
+                T(zh, "两类房子的价格和走势常常差很多，分开看更准。公寓只做对比、不打分（HOA 物业费和特别摊派没有公开数据）。",
+                  "The two often differ a lot in price and trend. Condos are compared, not scored (HOA fees and special assessments are not published)."))
+        th = T(zh, ["", "典型价格", "1 年", "5 年", "较 2022 年以来高点", "月租金", "租售比"], ["", "Typical value", "1 yr", "5 yr", "From 2022+ peak", "Rent / mo", "Price / rent"])
+        h += '<div class="ut re-t"><table><thead><tr>' + "".join(f"<th>{x}</th>" for x in th) + "</tr></thead><tbody>"
+        h += type_row(T(zh, "独立屋", "Single-family"), e, "sfr") + type_row(T(zh, "公寓", "Condo / co-op"), c, "condo")
+        h += "</tbody></table></div>"
+        h += f'<p class="tcap">{T(zh, "* 公寓月租和租售比用出租公寓楼的租金近似。", "* Condo rent and price-to-rent use apartment rents as a stand-in.")}</p>'
+        h += '<div class="re-card"><div id="c-ty" class="re-ch sm"></div></div>'
+    return h
+
+
+ZX_JS = r"""
+var R=RE.rows,HI=RE.hist,NOW=RE.now;
+function carry(pr,r){return ((1-.1)/pr-.024-.8*r/100)/.23}
+function prank(x){var lo=0,hi=HI.length;while(lo<hi){var m=(lo+hi)>>1;if(HI[m]<x)lo=m+1;else hi=m}return lo/HI.length}
+function fit(c,p){return RE.B[0]+RE.B[1]*c+RE.B[2]*p}
+function sc(f){var Q=RE.Q;if(f<=Q[0])return 0;if(f>=Q[20])return 100;for(var i=0;i<20;i++)if(f<Q[i+1])return 5*(i+(f-Q[i])/(Q[i+1]-Q[i]));return 100}
+function zi(s){return s<20?0:s<40?1:s<60?2:s<80?3:4}
+var DV=['#6aabf1','#338ced','#2370cd','#1b4f8f','#383838','#8f3434','#c94a4b','#eb6263','#f59a9a'];
+function hx(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function col(s){var x=(100-s)/100*8,i=Math.min(7,Math.floor(x)),t=x-i,a=hx(DV[i]),b=hx(DV[i+1]);return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*t)}).join(',')+')'}
+var SIM=null;
+function drawMap(){var el=document.getElementById('zx-map');if(!el)return;var W=el.clientWidth,H=el.clientHeight,ml=50,mr=14,mt=12,mb=36,iw=W-ml-mr,ih=H-mt-mb;
+var r0=2,r1=11,p0=1/0,p1=-1/0;R.forEach(function(q){p0=Math.min(p0,q[1]);p1=Math.max(p1,q[1])});p0=Math.floor(p0-.8);p1=Math.ceil(p1+.8);
+function X(r){return ml+(r-r0)/(r1-r0)*iw}function Y(p){return mt+(p1-p)/(p1-p0)*ih}
+var h=[],nx=Math.max(24,Math.round(iw/14)),ny=Math.max(16,Math.round(ih/14)),cw=iw/nx,chh=ih/ny;
+for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){var r=r0+(i+.5)/nx*(r1-r0),pr=p1-(j+.5)/ny*(p1-p0);h.push('<rect x="'+(ml+i*cw).toFixed(1)+'" y="'+(mt+j*chh).toFixed(1)+'" width="'+(cw+.6).toFixed(1)+'" height="'+(chh+.6).toFixed(1)+'" fill="'+col(sc(fit(carry(pr,r),prank(pr))))+'"/>')}
+for(var r=2;r<=11;r+=(iw<420?2:1))h.push('<text class="ax" x="'+X(r)+'" y="'+(H-18)+'" text-anchor="middle">'+r+'%</text>');
+h.push('<text class="ax" x="'+(ml+iw/2)+'" y="'+(H-3)+'" text-anchor="middle">'+(Z?'30 年房贷利率':'30-year mortgage rate')+'</text>');
+for(var p=Math.ceil(p0);p<=p1;p++)h.push('<text class="ax" x="'+(ml-6)+'" y="'+(Y(p)+3.5)+'" text-anchor="end">'+p+'</text>');
+h.push('<text class="ax" transform="translate(11,'+(mt+ih/2)+') rotate(-90)" text-anchor="middle">'+(Z?'租售比':'price / rent')+'</text>');
+h.push('<polyline fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linejoin="round" points="'+R.map(function(q){return X(q[2]).toFixed(1)+','+Y(q[1]).toFixed(1)}).join(' ')+'"/>');
+var lab={'1989':1,'1995':1,'2000':1,'2006':1,'2009':1,'2012':1,'2016':1,'2021':1,'2023':1};
+R.forEach(function(q){if(q[0].slice(5)!=='01')return;h.push('<circle cx="'+X(q[2])+'" cy="'+Y(q[1])+'" r="2.6" fill="#fff"/>');if(lab[q[0].slice(0,4)])h.push('<text class="zx-yl" x="'+(X(q[2])+6)+'" y="'+(Y(q[1])-5)+'">'+q[0].slice(0,4)+'</text>')});
+var nX=X(NOW.rate),nY=Y(NOW.pr);h.push('<circle cx="'+nX+'" cy="'+nY+'" r="7" fill="#00dc82" stroke="#0b0f16" stroke-width="2.5"/><text class="zx-yl zx-now" x="'+(nX+10)+'" y="'+(nY+4)+'">'+(Z?'现在':'Now')+'</text>');
+if(SIM)h.push('<circle cx="'+X(SIM[0])+'" cy="'+Y(SIM[1])+'" r="9" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/>');
+h.push('<circle class="hv" r="5" fill="none" stroke="#fff" stroke-width="2" style="display:none"/>');
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+h.join('')+'</svg><div class="re-tip" style="display:none"></div>';
+var sv=el.querySelector('svg'),tip=el.querySelector('.re-tip'),hv=sv.querySelector('.hv');
+function mv(e){var b=sv.getBoundingClientRect(),px=((e.touches?e.touches[0].clientX:e.clientX)-b.left)*W/b.width,py=((e.touches?e.touches[0].clientY:e.clientY)-b.top)*H/b.height,best=null,bd=1/0;
+R.forEach(function(q){var dx=X(q[2])-px,dy=Y(q[1])-py,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=q}});if(!best||bd>900){out();return}
+hv.setAttribute('cx',X(best[2]));hv.setAttribute('cy',Y(best[1]));hv.style.display='';
+tip.innerHTML='<b>'+mlab(tms(best[0]))+'</b><div>'+(Z?'房贷利率':'Rate')+'<span>'+best[2].toFixed(2)+'%</span></div><div>'+(Z?'租售比':'Price / rent')+'<span>'+best[1].toFixed(1)+'</span></div><div>'+(Z?'买房指数':'Index')+'<span>'+best[3].toFixed(0)+'</span></div>'+(best[5]!=null?'<div>'+(Z?'之后 10 年年化':'Next 10 yrs, a year')+'<span>'+pctf(best[5])+'</span></div>':'');
+tip.style.display='';var tw=tip.offsetWidth,lx=X(best[2])*b.width/W,ly=Y(best[1])*b.height/H;tip.style.left=(lx+14+tw>b.width?lx-tw-14:lx+14)+'px';tip.style.top=Math.max(4,ly-40)+'px'}
+function out(){tip.style.display='none';hv.style.display='none'}
+sv.addEventListener('mousemove',mv);sv.addEventListener('touchstart',mv,{passive:true});sv.addEventListener('mouseleave',out)}
+function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
+function calc(){var r=+document.getElementById('zx-r').value,dp=+document.getElementById('zx-d').value,pr=NOW.pr*(1+dp/100),c=carry(pr,r),p=prank(pr),f=fit(c,p),s=sc(f),z=zi(s);
+document.getElementById('zx-rv').textContent=r.toFixed(2)+'%';document.getElementById('zx-dv').textContent=(dp>0?'+':'')+dp+'%';
+SIM=(Math.abs(r-NOW.rate)<.001&&dp===0)?null:[r,pr];
+var o='<div class="zx-big"><b style="color:'+RE.zc[z]+'">'+s.toFixed(0)+'</b><span>'+RE.zl[z]+'</span></div><dl>'
++'<dt>'+(Z?'首年现金回报':'1st-year cash return')+'</dt><dd>'+pctf(c*100)+'</dd>'
++'<dt>'+(Z?'租售比 · 历史分位':'Price / rent · percentile')+'</dt><dd>'+pr.toFixed(1)+' · '+(p*100).toFixed(0)+'</dd>'
++'<dt>'+(Z?'模型 10 年年化':'Model 10-yr return')+'</dt><dd>'+pctf(f*100)+'</dd>';
+if(RE.home){var price=RE.home*(1+dp/100),L=price*.8,i=r/1200,pm=L*i/(1-Math.pow(1+i,-360));o+='<dt>'+(Z?'典型独立屋 · 月供':'Typical home · payment')+'</dt><dd>'+money(price)+' · '+money(pm)+(Z?'/月':'/mo')+'</dd>';if(RE.rent)o+='<dt>'+(Z?'对应月租':'Its rent')+'</dt><dd>'+money(RE.rent)+(Z?'/月':'/mo')+'</dd>'}
+document.getElementById('zx-out').innerHTML=o+'</dl>';drawMap()}
+['zx-r','zx-d'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+document.getElementById('zx-reset').addEventListener('click',function(){document.getElementById('zx-r').value=NOW.rate;document.getElementById('zx-d').value=0;calc()});
+function charts(){LC(document.getElementById('c-zx'),[{n:'',p:R.map(function(q){return[tms(q[0]),q[3]]})}],{fmt:function(v){return v.toFixed(0)}});
+LC(document.getElementById('c-bt'),[{n:Z?'模型当时的预期（10 年年化）':'Expected at the time (10-yr, a year)',p:R.map(function(q){return[tms(q[0]),q[4]]})},{n:Z?'后来实际的 10 年年化':'Actually earned (10-yr, a year)',p:R.filter(function(q){return q[5]!=null}).map(function(q){return[tms(q[0]),q[5]]})}],{fmt:function(v){return pctf(v)},yfmt:function(v){return v+'%'},zero:1})}
+calc();charts();var tz;window.addEventListener('resize',function(){clearTimeout(tz);tz=setTimeout(function(){drawMap();charts()},150)});
+document.querySelectorAll('.zx-mt').forEach(sortable);
+"""
+
+ZX_CSS = r"""
+.zx-hero{display:grid;grid-template-columns:240px 1fr;gap:12px;align-items:stretch;margin:6px 0 4px}
+.zx-dial{background:#0b0f16;border:1px solid #161d2a;border-radius:14px;padding:10px 14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.zx-g{width:100%;max-width:200px;display:block}.zx-dial>b{font-family:'Space Mono',monospace;font-size:40px;line-height:1;margin-top:-8px;color:#f1f5f9}
+.zx-dial small{display:block;color:#64748b;font-size:12px;margin-top:6px}
+.zx-b{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--zc);border:1px solid var(--zc)}
+.re-kp.zx-kp{grid-template-columns:1fr 1fr}.re-kp.zx-kp>div:last-child{grid-column:auto}
+.zx-need{background:rgba(0,220,130,.06);border:1px solid rgba(0,220,130,.2);border-radius:12px;padding:10px 14px;color:#cbd5e1;font-size:14px;margin:10px 0 4px}
+.zx-need b{color:#00dc82}
+.zx-map{position:relative;height:430px}.zx-map svg{width:100%;height:100%;display:block}
+.zx-yl{font-size:11px;fill:#e2e8f0;font-family:'Space Mono',monospace;paint-order:stroke;stroke:#0b0f16;stroke-width:3px}.zx-now{fill:#00dc82;font-weight:700}
+.zx-lg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 0;max-width:460px;margin:10px auto 0;font-size:11.5px;color:#94a3b8}
+.zx-lg i{grid-column:1/6;height:8px;border-radius:4px;background:linear-gradient(90deg,#f59a9a,#eb6263,#c94a4b,#8f3434,#383838,#1b4f8f,#2370cd,#338ced,#6aabf1)}
+.zx-lg em{font-style:normal;text-align:center}
+.zx-calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.zx-in label{display:block;color:#94a3b8;font-size:13px;margin-bottom:16px}.zx-in label b{color:#f1f5f9;font-family:'Space Mono',monospace;float:right}
+.zx-in input{width:100%;margin-top:8px;accent-color:#00dc82}
+.zx-in button{background:transparent;border:1px solid #243041;color:#cbd5e1;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12.5px}
+.zx-big{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.zx-big b{font-family:'Space Mono',monospace;font-size:38px}.zx-big span{color:#cbd5e1}
+.zx-out dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13.5px}.zx-out dt{color:#64748b}.zx-out dd{margin:0;color:#e2e8f0;font-family:'Space Mono',monospace;text-align:right}
+.zx-q td:first-child,.zx-q th:first-child{text-align:left}
+.zx-s{font-family:'Space Mono',monospace;color:var(--zc)}
+.zx-mt{max-height:560px}.zx-m{color:#cbd5e1;font-size:14px;line-height:1.85;padding-left:20px}.zx-m li{margin-bottom:8px}.zx-m b{color:#f1f5f9}
+.zx-sm{grid-template-columns:200px 1fr}
+.re-hcta{display:flex;align-items:center;gap:14px;background:#0b0f16;border:1px solid #161d2a;border-radius:14px;padding:12px 16px;margin:12px 0 0;text-decoration:none!important}
+.re-hcta:hover{border-color:rgba(0,220,130,.45)}.re-hcta b{font-family:'Space Mono',monospace;font-size:28px;color:var(--zc)}.re-hcta span{color:#cbd5e1;font-size:14px}.re-hcta em{font-style:normal;color:#00dc82;margin-left:auto;white-space:nowrap}
+@media(max-width:900px){.zx-hero,.zx-sm{grid-template-columns:1fr}.zx-calc{grid-template-columns:1fr}.zx-map{height:340px}}
 """
 
 
@@ -931,8 +1298,9 @@ function usd(v){return v==null?'—':'$'+Math.round(v).toLocaleString('en-US')}
 function pc(v){return v==null?'—':(v>=0?'+':'')+v.toFixed(1)+'%'}
 function cl(v){return (v||0)>0.05?'re-up':(v||0)<-0.05?'re-dn':'re-fl'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ZC=['#eb6263','#f59a9a','#94a3b8','#6aabf1','#338ced'];
 function row(m){var nm=Z&&m[2]?esc(m[2])+' <span class="mut">'+esc(m[1])+'</span>':esc(m[1]);
-return '<tr><td data-v="'+(m[3]||9999)+'">'+(m[3]||'—')+'</td><td data-v="'+esc(m[1])+'" class="re-nm"><a href="'+(Z?'/zh':'')+'/realestate/metros/'+m[12]+'/">'+nm+'</a></td><td data-v="'+(m[4]||0)+'">'+usd(m[4])+'</td><td data-v="'+(m[5]==null?-999:m[5])+'" class="'+cl(m[5])+'">'+pc(m[5])+'</td><td data-v="'+(m[6]||0)+'">'+usd(m[6])+'</td><td data-v="'+(m[13]||'')+'">'+usd(m[13])+'</td><td data-v="'+(m[14]==null?'':m[14])+'">'+(m[14]==null?'—':m[14].toFixed(1))+'</td><td data-v="'+(m[7]||0)+'">'+(m[7]||0).toLocaleString('en-US')+'</td><td data-v="'+(m[8]==null?-999:m[8])+'" class="'+cl(m[8])+'">'+pc(m[8])+'</td><td data-v="'+(m[9]||0)+'">'+(m[9]==null?'—':m[9])+'</td><td data-v="'+(m[10]||0)+'">'+(m[10]==null?'—':m[10].toFixed(1)+'%')+'</td></tr>'}
+return '<tr><td data-v="'+(m[3]||9999)+'">'+(m[3]||'—')+'</td><td data-v="'+esc(m[1])+'" class="re-nm"><a href="'+(Z?'/zh':'')+'/realestate/metros/'+m[12]+'/">'+nm+'</a></td><td data-v="'+(m[4]||0)+'">'+usd(m[4])+'</td><td data-v="'+(m[5]==null?-999:m[5])+'" class="'+cl(m[5])+'">'+pc(m[5])+'</td><td data-v="'+(m[6]||0)+'">'+usd(m[6])+'</td><td data-v="'+(m[13]||'')+'">'+usd(m[13])+'</td><td data-v="'+(m[14]==null?'':m[14])+'">'+(m[14]==null?'—':m[14].toFixed(1))+'</td><td data-v="'+(m[15]==null?'':m[15])+'">'+(m[15]==null?'—':'<b class="zx-s" style="--zc:'+ZC[m[15]<20?0:m[15]<40?1:m[15]<60?2:m[15]<80?3:4]+'">'+Math.round(m[15])+'</b>')+'</td><td data-v="'+(m[7]||0)+'">'+(m[7]||0).toLocaleString('en-US')+'</td><td data-v="'+(m[8]==null?-999:m[8])+'" class="'+cl(m[8])+'">'+pc(m[8])+'</td><td data-v="'+(m[9]||0)+'">'+(m[9]==null?'—':m[9])+'</td><td data-v="'+(m[10]||0)+'">'+(m[10]==null?'—':m[10].toFixed(1)+'%')+'</td></tr>'}
 function render(){var Q=q.toLowerCase(),rs=RE.rows.filter(function(m){return (!lim||(m[3]||9999)<=lim)&&(!Q||m[1].toLowerCase().indexOf(Q)>=0||(m[2]&&m[2].indexOf(q)>=0))});
 body.innerHTML=rs.map(row).join('');var th=tb.querySelector('th.s0,th.s1');if(th){var c=th.className;th.classList.remove('s0','s1');th.classList.add(c.indexOf('s1')>=0?'s0':'s1');th.click()}}
 document.getElementById('m-n').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});lim=+b.dataset.v;render()});
@@ -1004,7 +1372,7 @@ if(hit.length===1){map.flyTo({center:[hit[0][2],hit[0][1]],zoom:11.5});return}va
 
 
 # ---------------------------------------------------------------- sitemap / main
-PAGES = ["/realestate/", "/realestate/map/", "/realestate/metros/"]
+PAGES = ["/realestate/", "/realestate/zx-index/", "/realestate/map/", "/realestate/metros/"]
 
 
 def patch_sitemap(slugs=()):
@@ -1033,7 +1401,7 @@ def main():
               open(os.path.join(ROOT, "data", "re-meta.json"), "w", encoding="utf-8"))
     made = []
     for lang in ("zh", "en"):
-        made += [page_hub(lang, d), page_map(lang, d, cty), page_metros(lang, d)]
+        made += [page_hub(lang, d), page_zx(lang, d, detail), page_map(lang, d, cty), page_metros(lang, d)]
     try:
         imgs = json.load(open(os.path.join(ROOT, "data", "metro_images.json"), encoding="utf-8"))
     except (OSError, ValueError):

@@ -75,6 +75,7 @@ SECTIONS = [
     ]),
     ("realestate", "Real Estate", "房地产", [
         ("/realestate/", "US House Prices", "美国房价指数"),
+        ("/realestate/zx-index/", "ZX Home-Buying Index", "珍兴买房指数"),
         ("/realestate/map/", "For-Sale Price Map", "在售房价地图"),
         ("/realestate/metros/", "Metro Ranking", "城市房价排行"),
     ]),
@@ -2766,7 +2767,7 @@ def gen_sitemap():
 
     # US real estate (scripts/gen_realestate.py)
     for lang_p in ('', '/zh'):
-        for sub in ('', 'map/', 'metros/'):
+        for sub in ('', 'zx-index/', 'map/', 'metros/'):
             if os.path.exists(os.path.join(OUT, lang_p.strip('/'), 'realestate', sub, 'index.html')):
                 add(f'{lang_p}/realestate/{sub}', 'weekly', '0.8')
         m_dir = os.path.join(OUT, lang_p.strip('/'), 'realestate', 'metros')
