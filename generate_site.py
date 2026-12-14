@@ -2769,6 +2769,11 @@ def gen_sitemap():
         for sub in ('', 'map/', 'metros/'):
             if os.path.exists(os.path.join(OUT, lang_p.strip('/'), 'realestate', sub, 'index.html')):
                 add(f'{lang_p}/realestate/{sub}', 'weekly', '0.8')
+        m_dir = os.path.join(OUT, lang_p.strip('/'), 'realestate', 'metros')
+        if os.path.isdir(m_dir):
+            for sl in sorted(os.listdir(m_dir)):
+                if os.path.exists(os.path.join(m_dir, sl, 'index.html')):
+                    add(f'{lang_p}/realestate/metros/{sl}/', 'monthly', '0.6')
 
     # Monthly lockup pages (scripts/gen_unlock_months.py), Chinese only
     u_dir = os.path.join(OUT, 'zh', 'a-share', 'unlock')
