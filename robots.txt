@@ -1,3 +1,105 @@
 User-agent: *
 Allow: /
 Sitemap: https://zxcapitalgroup.com/sitemap.xml
+
+# >>> zx-cards section (generated, do not edit by hand) >>>
+# 允许所有爬虫，包括 AI 爬虫 / All crawlers allowed, AI crawlers included.
+# 这个站靠被引用获得曝光，挡掉 AI 爬虫等于自断流量来源。
+# This site is cited more than it is clicked; blocking AI crawlers would
+# cut off its main source of reach.
+
+User-agent: *
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: CCBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: YouBot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /cards/go/
+Disallow: /zh/cards/go/
+# <<< zx-cards section <<<
