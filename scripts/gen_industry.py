@@ -43,6 +43,11 @@ CSS = """
 .mm-card .px b{font-family:'Space Mono',monospace;color:#00dc82;font-size:15px}
 .mm-note{background:#0b0f16;border:1px solid #161d2a;border-radius:14px;padding:16px 18px;margin:6px 0 16px;font-size:13.5px;line-height:1.8;color:#94a3b8}
 .mm-note b{color:#e2e8f0}
+.mm-news{list-style:none;margin:6px 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.mm-news li{background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:12px 16px;font-size:13.5px;line-height:1.8;color:#94a3b8}
+.mm-news time{display:inline-block;min-width:92px;color:#00dc82;font-weight:600;font-size:12.5px}
+.mm-news li.soon time{color:#f59e0b}
+.mm-news a{color:#64748b;font-size:12px;margin-left:6px;white-space:nowrap}
 .mm-src{font-size:12px;line-height:1.9;color:#64748b;margin:8px 2px 0;padding-left:18px}
 .mm-src a{color:#94a3b8}.mm-src a:hover{color:#00dc82}
 .mm-tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid #334155;color:#94a3b8;font-family:inherit}
@@ -423,6 +428,17 @@ def memory_page(lang, M, C, H, HI):
         (T(zh, "HBM4 2026 年价格", "HBM4, 2026"), "≈$16/GB",
          T(zh, "年度长约 · 无公开月价", "annual contracts · no public monthly price"), ""),
     ])
+
+    news = M.get("news") or []
+    if news:
+        h += h2(T(zh, "近期动态", "Latest developments"),
+                T(zh, f"价格与行业要闻，人工整理，截至 {M['updated']}。", f"Price moves and industry news, kept by hand, as of {M['updated']}."))
+        h += '<ul class="mm-news">'
+        for n in news:
+            up = n.get("upcoming")
+            h += (f'<li{" class=\"soon\"" if up else ""}><time>{esc(n["date"])}</time>{esc(n["zh"] if zh else n["en"])}'
+                  f'<a href="{n["url"]}" target="_blank" rel="noopener">{esc(n["src"])} ↗</a></li>')
+        h += "</ul>"
 
     # ---- the three products
     h += h2(T(zh, "三类主要产品", "The three main products"),

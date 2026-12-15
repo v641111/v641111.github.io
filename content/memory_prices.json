@@ -1,6 +1,6 @@
 {
  "_doc": "Monthly memory prices for /industry/memory/. Contract prices are TrendForce / DRAMeXchange month-end averages as reported by Korean press (Yonhap, News1, Newsis, Edaily, Asia Economy, SBS Biz, Seoul Economic Daily, Hankyung, ZDNet Korea). Spot = DRAMeXchange session average near month end. Add one row per month after DRAMeXchange's month-end release (last business day), then run scripts/gen_industry.py. 'd' marks a value worked back from a reported month-on-month change rather than printed directly; null = not found.",
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "months": [
   "2024-12",
   "2025-01",
@@ -112,40 +112,40 @@
   "2025-11"
  ],
  "spot_now": {
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "rows": [
    [
     "DDR5 16Gb (2Gx8) 4800/5600",
-    54.833,
-    -1.79
+    53.333,
+    -1.24
    ],
    [
     "DDR4 16Gb (2Gx8) 3200",
-    70.625,
-    -1.4
+    69.0,
+    -0.9
    ],
    [
     "DDR4 8Gb (1Gx8) 3200",
-    40.321,
-    -0.7
+    40.143,
+    -0.22
    ],
    [
     "DDR4 8Gb (1Gx8) eTT",
-    4.82,
-    -1.27
+    4.682,
+    -1.14
    ]
   ],
-  "wafer_date": "2026-11-30",
+  "wafer_date": "2026-12-07",
   "wafer": [
    [
     "512Gb TLC",
-    12.659,
-    -8.18
+    10.069,
+    -20.46
    ],
    [
     "256Gb TLC",
-    16.646,
-    -8.25
+    12.696,
+    -23.73
    ],
    [
     "128Gb TLC",
@@ -207,6 +207,10 @@
   }
  ],
  "sources": [
+  [
+   "TrendForce — 512Gb TLC wafer spot −20.46% (Dec 2026)",
+   "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/"
+  ],
   [
    "Silicon Analysts — DDR4 8Gb contract and spot history (citing Yonhap, News1, Newsis, TrendForce)",
    "https://siliconanalysts.com/market-data/dram-ddr4-price"
@@ -569,5 +573,50 @@
  "midmonth": {
   "2025-11": "13"
  },
- "_items_doc": "items: extra products for the ZX memory price index. Spot = last DRAMeXchange board print of the month (back-filled from Wayback Machine copies, then kept daily by update_memory_spot.py); contract = TrendForce public 2H table of the month. null = no public print found."
+ "_items_doc": "items: extra products for the ZX memory price index. Spot = last DRAMeXchange board print of the month (back-filled from Wayback Machine copies, then kept daily by update_memory_spot.py); contract = TrendForce public 2H table of the month. null = no public print found.",
+ "news": [
+  {
+   "date": "2026-12-17",
+   "zh": "待看：美光 12 月 17 日（美国时间）公布 2027 财年第一季度业绩，是 NAND 价格转跌后第一家发财报的大厂，管理层对合约价和 2027 年资本开支的表态值得关注。",
+   "en": "Ahead: Micron reports fiscal Q1 2027 results on 17 December (US time), the first major maker to report since NAND prices turned down. Watch what it says about contract prices and 2027 capital spending.",
+   "src": "Micron IR",
+   "url": "https://investors.micron.com/",
+   "upcoming": true
+  },
+  {
+   "date": "2026-12-15",
+   "zh": "DDR4 8Gb 现货报 $40.14，比 10 月底的 $46.86 低约 14%；DDR5 16Gb 现货 $53.33。消费电子需求偏弱，贸易商没有补货意愿，但合约价还在高位，现货仍比合约价高四成多。",
+   "en": "DDR4 8Gb spot was $40.14, about 14% below the $46.86 of late October; DDR5 16Gb spot was $53.33. Weak consumer demand leaves traders with no reason to restock, though spot is still more than 40% above the contract price.",
+   "src": "DRAMeXchange",
+   "url": "https://www.dramexchange.com/"
+  },
+  {
+   "date": "2026-12-09",
+   "zh": "512Gb TLC 晶圆现货一周跌 20.46%，至 $10.069；前一周已跌 8.18%。TrendForce 认为是模组厂和贸易商集中抛售库存，比 8 月底的 $21.21 低了一半还多。",
+   "en": "512Gb TLC wafer spot fell 20.46% in a week to $10.069, after an 8.18% drop the week before. TrendForce puts it down to module makers and traders dumping inventory; spot is now less than half the $21.21 of late August.",
+   "src": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/"
+  },
+  {
+   "date": "2026-12-02",
+   "zh": "TrendForce 把第四季度 NAND 合约价涨幅预测从 15–20% 下调到 8–13%，并预计 2027 年第一季度持平到下跌 5%；DRAM 合约价涨幅预计逐季收窄，2027 年下半年可能走平。也有分析指出 2027 年 DRAM 位元产出增速约 20%，低于约 26% 的需求增速，供应仍偏紧。",
+   "en": "TrendForce cut its Q4 NAND contract forecast from +15–20% to +8–13% and sees flat to −5% in Q1 2027. DRAM contract gains are expected to narrow quarter by quarter and may flatten in the second half of 2027, though some analysts put 2027 DRAM bit output growth near 20%, short of roughly 26% demand growth.",
+   "src": "Global Economic (g-enews)",
+   "url": "https://www.g-enews.com/article/Industry/2026/12/202612021052241930139bf6e4b2_1"
+  },
+  {
+   "date": "2026-12-01",
+   "zh": "11 月合约价：NAND 128Gb MLC 跌 8% 至 $28.20，是 23 个月来首次下跌；PC 用 DDR4 8Gb 涨 1.8% 至 $28.00，连涨八个月并创新高，但涨幅明显放缓。",
+   "en": "November contracts: NAND 128Gb MLC fell 8% to $28.20, its first drop in 23 months; PC DDR4 8Gb rose 1.8% to a record $28.00, an eighth straight monthly gain but a much smaller one.",
+   "src": "Edaily",
+   "url": "https://en.edaily.co.kr/news/eda202612015613/"
+  },
+  {
+   "date": "2026-10 – 12",
+   "zh": "HBM 走的是另一条路：SK 海力士在三季度业绩会上表示 2027 年 HBM 供货谈判已经谈完，美光也已签下 2027 年大部分 HBM 产能；据报道三星为 2027 年 HBM4 开价每 Gb 4.5 美元以上，约为 HBM3E 的三倍。TrendForce 预计 2027 年 HBM 综合均价同比上涨约 121%。",
+   "en": "HBM is on a different path: SK hynix said on its Q3 call that 2027 HBM supply talks are done, Micron has signed most of its 2027 HBM output, and Samsung reportedly asked more than $4.50/Gb for 2027 HBM4, about three times HBM3E. TrendForce expects the blended HBM average price to rise about 121% in 2027.",
+   "src": "VLSI Korea",
+   "url": "https://www.vlsi.kr/en/samsung-hbm-asp-150-forecast-en/"
+  }
+ ]
 }
