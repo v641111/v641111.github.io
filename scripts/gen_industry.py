@@ -599,8 +599,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A Tesla page follows robotaxi and FSD as they roll out.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -634,6 +634,14 @@ def hub_page(lang, M, HI):
                       T(zh, f"PJM 容量电价 {pj[-1][0]}（美元/兆瓦·天）", f"PJM capacity price {pj[-1][0]} ($/MW-day)"), bars=True),
                       T(zh, "电力", "Power"),
                       T(zh, "数据中心用电、电网容量电价、电价和燃气轮机订单：Leopold 说的终极瓶颈走到了哪一步。", "Data-centre demand, grid capacity prices, power prices and turbine orders: how far Leopold's ultimate bottleneck has come.")))
+    tp = os.path.join(ROOT, "data", "tesla.json")
+    TR = (json.load(open(tp, encoding="utf-8")).get("robotaxi") or {}) if os.path.exists(tp) else {}
+    ta = [v for v in (TR.get("series") or {}).get("active", []) if v]
+    if ta:
+        cards.append((f"{p}/industry/tesla/", fig(ta[::max(1, len(ta) // 40)] + [ta[-1]], "#f472b6", f"{TR['active']:,}",
+                      T(zh, f"Robotaxi 在运营车队 · {TR['day']}", f"Robotaxis in service · {TR['day']}"), log=True),
+                      T(zh, "特斯拉", "Tesla"),
+                      T(zh, "Robotaxi 车队逐日规模、FSD 付费客户和各市场开通情况、全球与中欧美销量。", "The robotaxi fleet day by day, paying FSD customers by market, and sales worldwide, in China, Europe and the US.")))
     h += '<div class="ind-grid g2">'
     for href, f, t, d in cards:
         h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'

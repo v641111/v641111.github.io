@@ -1,0 +1,275 @@
+{
+ "_doc": "Hand-kept quarterly facts for /industry/tesla/. Add a row to deliveries after Tesla's production and deliveries release (2nd day of each quarter), and to fsd after the quarterly shareholder update. Daily and monthly series are in data/tesla.json (scripts/update_tesla.py). Then run scripts/gen_industry_tesla.py.",
+ "updated": "2026-12-14",
+ "deliveries": [
+  [
+   "2023Q1",
+   422875,
+   3.9
+  ],
+  [
+   "2023Q2",
+   466140,
+   3.7
+  ],
+  [
+   "2023Q3",
+   435059,
+   4.0
+  ],
+  [
+   "2023Q4",
+   484507,
+   3.2
+  ],
+  [
+   "2024Q1",
+   386810,
+   4.1
+  ],
+  [
+   "2024Q2",
+   443956,
+   9.4
+  ],
+  [
+   "2024Q3",
+   462890,
+   6.9
+  ],
+  [
+   "2024Q4",
+   495570,
+   11.0
+  ],
+  [
+   "2025Q1",
+   336681,
+   10.4
+  ],
+  [
+   "2025Q2",
+   384122,
+   9.6
+  ],
+  [
+   "2025Q3",
+   497099,
+   12.5
+  ],
+  [
+   "2025Q4",
+   418227,
+   14.2
+  ],
+  [
+   "2026Q1",
+   358023,
+   8.8
+  ],
+  [
+   "2026Q2",
+   480126,
+   13.5
+  ],
+  [
+   "2026Q3",
+   486532,
+   13.7
+  ]
+ ],
+ "_deliveries_doc": "[quarter, vehicles delivered, energy storage deployed GWh], from Tesla's quarterly production and deliveries releases (8-K exhibit 99.1).",
+ "cum_before_2023": 3648975,
+ "_cum_doc": "Vehicles delivered 2012-2022 (sum of Tesla's annual delivery reports), the base for FSD penetration of the fleet.",
+ "fsd": [
+  [
+   "2025Q3",
+   1.04
+  ],
+  [
+   "2025Q4",
+   1.1
+  ],
+  [
+   "2026Q1",
+   1.28
+  ],
+  [
+   "2026Q2",
+   1.48
+  ],
+  [
+   "2026Q3",
+   1.74
+  ]
+ ],
+ "_fsd_doc": "Active FSD (Supervised) customers, millions, upfront purchases plus monthly subscriptions, excluding free trials (Tesla's definition from the 2025 CEO award). Q4 2025 was the first disclosure; Q3 2025 is backed out from the +67% y/y given with Q3 2026.",
+ "us_kbb": [
+  [
+   "2025Q3",
+   179525
+  ],
+  [
+   "2026Q3",
+   144094
+  ]
+ ],
+ "_us_doc": "Cox Automotive / Kelley Blue Book estimates of Tesla US sales; Tesla does not report US sales.",
+ "fsd_markets": [
+  {
+   "zh": "美国、加拿大",
+   "en": "United States, Canada",
+   "st": "on",
+   "s_zh": "FSD（监督版）全面可用",
+   "s_en": "FSD (Supervised) generally available",
+   "n_zh": "2026 年三季度北美交付的新车中，超过 75% 在交付时开通了付费 FSD（含首月免费期，分析师估算真正付费的约三到四成）",
+   "n_en": "Over 75% of North American Q3 2026 deliveries signed up for paid FSD at delivery (this includes a free first month; one analyst put truly paying take-up at 30-40%)"
+  },
+  {
+   "zh": "墨西哥、波多黎各",
+   "en": "Mexico, Puerto Rico",
+   "st": "on",
+   "s_zh": "已开通",
+   "s_en": "Available",
+   "n_zh": "墨西哥 2025 年 2 月开通，是美加之外的第一个市场",
+   "n_en": "Mexico, from February 2025, was the first market outside the US and Canada"
+  },
+  {
+   "zh": "澳大利亚、新西兰",
+   "en": "Australia, New Zealand",
+   "st": "on",
+   "s_zh": "已开通",
+   "s_en": "Available",
+   "n_zh": "2025 年 8 月底上线",
+   "n_en": "Launched at the end of August 2025"
+  },
+  {
+   "zh": "韩国",
+   "en": "South Korea",
+   "st": "on",
+   "s_zh": "已开通",
+   "s_en": "Available",
+   "n_zh": "特斯拉 2025 年四季度报告列为已开通市场",
+   "n_en": "Listed as live in Tesla's Q4 2025 update"
+  },
+  {
+   "zh": "欧洲",
+   "en": "Europe",
+   "st": "mid",
+   "s_zh": "部分国家",
+   "s_en": "Some countries",
+   "n_zh": "荷兰 RDW 2026 年 4 月 10 日给出临时型式认证，按驾驶辅助管理；约 12 个欧盟国家已承认，欧盟层面的委员会表决排在 12 月 15 日",
+   "n_en": "The Dutch RDW gave provisional type approval on 10 April 2026, as driver assistance; about 12 EU states recognise it, and an EU committee vote was set for 15 December"
+  },
+  {
+   "zh": "中国",
+   "en": "China",
+   "st": "mid",
+   "s_zh": "有限推送",
+   "s_en": "Limited",
+   "n_zh": "2025 年起只推送部分功能；据报道 2026 年 12 月 4 日开始推送基于 FSD 的辅助驾驶，范围仍有限",
+   "n_en": "Partial features since 2025; an FSD-based assisted-driving rollout reportedly began on 4 December 2026, still selective"
+  },
+  {
+   "zh": "智利、哥伦比亚、乌拉圭、阿根廷",
+   "en": "Chile, Colombia, Uruguay, Argentina",
+   "st": "soon",
+   "s_zh": "即将开通",
+   "s_en": "Announced",
+   "n_zh": "特斯拉 2026 年 12 月 12 日宣布即将上线，未给日期和价格",
+   "n_en": "Announced by Tesla on 12 December 2026, with no date or price"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-12-15",
+   "zh": "欧盟机动车技术委员会原定当天就 FSD（监督版）进行表决，马斯克此前表示预计本月在欧盟和中国获批，结果以官方公告为准。",
+   "en": "The EU Technical Committee on Motor Vehicles was due to vote on FSD (Supervised); Musk had said he expected EU and China approval this month. The outcome is pending an official notice.",
+   "src": "Paul Tan",
+   "url": "https://paultan.org/2026/12/06/musk-sees-unsupervised-tesla-fsd-worldwide-in-2027-china-rollout-starts-eu-may-vote-dec-15/"
+  },
+  {
+   "date": "2026-12-12",
+   "zh": "特斯拉宣布 FSD（监督版）将在智利、哥伦比亚、乌拉圭和阿根廷上线，未公布日期和价格。",
+   "en": "Tesla said FSD (Supervised) is coming to Chile, Colombia, Uruguay and Argentina, without a date or price.",
+   "src": "Wisevoter",
+   "url": "https://wisevoter.com/world/2026/12/14/tesla-fsd-supervised-latin-america-rollout"
+  },
+  {
+   "date": "2026-12-11",
+   "zh": "得州机动车管理局的 Robotaxi 登记名单一次新增 337 辆 Cybercab，总数升到 2,295 辆，其中 Cybercab 1,561 辆。登记数是获准上路的车辆，不等于同时在运营的车。",
+   "en": "The Texas DMV robotaxi list added 337 Cybercabs in one update, to 2,295 vehicles, 1,561 of them Cybercabs. Registered means allowed on the road, not all running at once.",
+   "src": "The Robotaxi Log",
+   "url": "https://robotaxilog.com/"
+  },
+  {
+   "date": "2026-12-04",
+   "zh": "据报道特斯拉当晚开始在中国大陆推送基于 FSD 的辅助驾驶，覆盖范围仍有限。",
+   "en": "Tesla reportedly began rolling out FSD-based assisted driving in mainland China that evening, to a limited set of cars.",
+   "src": "Paul Tan",
+   "url": "https://paultan.org/2026/12/06/musk-sees-unsupervised-tesla-fsd-worldwide-in-2027-china-rollout-starts-eu-may-vote-dec-15/"
+  },
+  {
+   "date": "2026-12-03",
+   "zh": "股东大会上特斯拉称付费购买或订阅 FSD（监督版）的客户约 170 万。",
+   "en": "At its annual meeting Tesla said about 1.7 million customers have bought or subscribe to FSD (Supervised).",
+   "src": "Not a Tesla App",
+   "url": "https://www.notateslaapp.com/news/5126/musk-tesla-has-17m-fsd-customers-eu-approval-this-month"
+  },
+  {
+   "date": "2026-12-02",
+   "zh": "特斯拉中国 11 月批发 85,729 辆，同比减 1.1%，是今年首次同比下滑；前 11 个月 896,618 辆，同比增 18.8%，已超过 2025 全年。",
+   "en": "Tesla China wholesale was 85,729 in November, down 1.1% year on year, its first fall this year; 896,618 in eleven months, up 18.8% and already above all of 2025.",
+   "src": "CnEVPost",
+   "url": "https://cnevpost.com/2026/12/02/tesla-china-nov-2026-wholesale-sales/"
+  },
+  {
+   "date": "2026-10-21",
+   "zh": "三季报：有效 FSD 客户 174 万，同比增 67%，其中一半是月度订阅；北美新车交付时开通付费 FSD 的比例超过 75%。",
+   "en": "Q3 results: 1.74 million active FSD customers, up 67%, half of them on monthly subscriptions; over 75% of North American deliveries signed up for paid FSD at delivery.",
+   "src": "Electrek",
+   "url": "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+  },
+  {
+   "date": "2026-10-02",
+   "zh": "三季度交付 486,532 辆，生产 464,391 辆，储能部署 13.7 GWh。",
+   "en": "Q3 deliveries were 486,532 on production of 464,391, with 13.7 GWh of energy storage deployed.",
+   "src": "Tesla 8-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001318605/000162828026064366/exhibit991111111.htm"
+  }
+ ],
+ "sources": [
+  [
+   "The Robotaxi Log — Tesla robotaxi fleet, registries and miles (robotaxilog.com)",
+   "https://robotaxilog.com/"
+  ],
+  [
+   "Tesla — quarterly production and deliveries releases (SEC 8-K)",
+   "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001318605&type=8-K"
+  ],
+  [
+   "CnEVPost — Tesla China monthly wholesale (CPCA)",
+   "https://cnevpost.com/tesla/"
+  ],
+  [
+   "ACEA — monthly new car registrations by manufacturer",
+   "https://www.acea.auto/nav/?content=press-releases"
+  ],
+  [
+   "Electrek — FSD subscriptions 1.74 million (Oct 2026)",
+   "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+  ],
+  [
+   "Electrek — first FSD subscriber disclosure, 1.1 million (Jan 2026)",
+   "https://electrek.co/2026/01/28/tesla-discloses-fsd-subscriber-count-first-time-1-million/"
+  ],
+  [
+   "Kelley Blue Book / Cox Automotive — Q3 2026 EV sales report",
+   "https://www.coxautoinc.com/"
+  ],
+  [
+   "WeNeedFSD.eu — FSD approvals in Europe",
+   "https://weneedfsd.eu/"
+  ]
+ ]
+}
