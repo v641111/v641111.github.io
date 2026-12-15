@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Long-running refresher for the /industry/ pages on GitHub Actions.
+
+GitHub's `schedule:` cron is best-effort on this account and can fire hours
+late or not at all (the 11:40 UTC run of 2026-12-14 never started), so it
+cannot be trusted to catch DRAMeXchange's daily spot print. One job instead
+stays alive for up to ~5h45m, refreshes on a fixed Taipei timetable, commits
+and pushes each refresh, then re-dispatches the workflow so the chain never
+breaks. Cron stays in the workflow only to resurrect the chain if it dies.
+
+Timetable (Asia/Taipei, Mon-Fri):
+  18:40  DRAMeXchange posts DRAM spot around 18:10
+  23:40  catch-up, in case the board was late or the first fetch failed
+
+Each refresh runs update_memory_spot.py, update_industry_ai.py and both page
+generators, and commits only when something changed, so a quiet slot costs
+no Pages build.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+TPE = ZoneInfo("Asia/Taipei")
+MAX_RUNTIME = timedelta(hours=5, minutes=45)
+SLOTS = [(18, 40), (23, 40)]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/industry_ai.json", "industry", "zh/industry"]
+
+
+def slots_for(day):
+    if day.weekday() >= 5:
+        return []
+    return [datetime(day.year, day.month, day.day, h, m, tzinfo=TPE) for h, m in SLOTS]
+
+
+def next_slot(now, last_done=None):
+    d = now.date()
+    for i in range(8):
+        for s in slots_for(d + timedelta(days=i)):
+            if last_done is not None and s <= last_done:
+                continue
+            if s + timedelta(minutes=6) >= now:
+                return s
+    return None
+
+
+def sh(*args):
+    print("$ " + " ".join(args), flush=True)
+    return subprocess.run(args, check=True)
+
+
+def refresh_and_push():
+    py = sys.executable
+    # The job lives for hours; start from the latest main so hand edits to
+    # content/memory_prices.json made meanwhile are built on, not overwritten.
+    subprocess.run(["git", "pull", "-q", "--rebase"])
+    subprocess.run([py, "scripts/update_memory_spot.py"])
+    if subprocess.run([py, "scripts/update_industry_ai.py"]).returncode != 0:
+        print("industry_ai update failed; keeping last data", flush=True)
+    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py"):
+        if subprocess.run([py, gen]).returncode != 0:
+            print(f"{gen} failed, skipping commit", flush=True)
+            subprocess.run(["git", "checkout", "--", *PATHS])
+            return
+    sh("git", "add", "--", *PATHS)
+    if subprocess.run(["git", "diff", "--quiet", "--staged"]).returncode == 0:
+        print("no changes", flush=True)
+        return
+    sh("git", "commit", "-q", "-m", f"data: industry research ({datetime.now(TPE):%Y-%m-%d %H:%M} Taipei)")
+    for attempt in range(4):
+        if subprocess.run(["git", "pull", "-q", "--rebase", "-X", "theirs"]).returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"])
+        if subprocess.run(["git", "push", "-q"]).returncode == 0:
+            return
+        time.sleep(5 * (attempt + 1))
+    print("push failed after retries", flush=True)
+
+
+def spot_date():
+    try:
+        with open("content/memory_prices.json", encoding="utf-8") as fh:
+            return json.load(fh)["spot_now"]["date"]
+    except (OSError, KeyError, ValueError):
+        return ""
+
+
+def main():
+    started = datetime.now(TPE)
+    deadline = started + MAX_RUNTIME
+    print(f"loop start {started:%Y-%m-%d %H:%M} Taipei, deadline {deadline:%H:%M}", flush=True)
+
+    # A chain that (re)starts after today's first slot refreshes at once if
+    # today's print is not in yet. force_refresh on a manual dispatch does the
+    # same at any hour.
+    forced = os.environ.get("FORCE_REFRESH", "").lower() in ("1", "true", "yes")
+    todays = slots_for(started.date())
+    behind = bool(todays) and started >= todays[0] and spot_date() < started.date().isoformat()
+    if forced or behind:
+        print("forced refresh" if forced else "today's print missing, refreshing now", flush=True)
+        refresh_and_push()
+
+    last_done = datetime.now(TPE)
+    while True:
+        now = datetime.now(TPE)
+        slot = next_slot(now, last_done)
+        if slot is None or slot > deadline:
+            wait = (deadline - now).total_seconds()
+            print(f"next slot {slot} is past the deadline; idling {wait / 60:.0f} min then handing off", flush=True)
+            if wait > 0:
+                time.sleep(wait)
+            break
+        wait = (slot - now).total_seconds()
+        if wait > 0:
+            print(f"sleep {wait / 60:.1f} min until {slot:%m-%d %H:%M} Taipei", flush=True)
+            time.sleep(wait)
+        refresh_and_push()
+        last_done = slot
+    print("loop end", flush=True)
+
+
+if __name__ == "__main__":
+    main()

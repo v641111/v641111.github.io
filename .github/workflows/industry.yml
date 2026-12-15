@@ -1,29 +1,38 @@
 name: Refresh industry research
 
 # /industry/memory/: DRAMeXchange posts DRAM spot prices around 18:10 Taipei
-# (10:10 UTC) on trading days. This takes them off its public home page, adds
-# the day to data/memory_spot.json and rebuilds the four /industry/ pages.
-# Monthly contract prices stay hand-kept in content/memory_prices.json.
-# /industry/ai/, /optical/, /power/: update_industry_ai.py pulls Epoch AI data
-# centres, SEC capex and revenue, East Money filings, FRED power prices and
-# yfinance baskets into data/industry_ai.json; a failed source keeps its last data.
-# GitHub cron can fire hours late; the page prints the quote date either way.
+# on trading days. /industry/ai/, /optical/, /power/: update_industry_ai.py
+# pulls Epoch AI data centres, SEC capex and revenue, East Money filings, FRED
+# power prices and yfinance baskets. Monthly memory contract prices and the
+# "latest developments" list stay hand-kept in content/memory_prices.json.
+#
+# One long-lived job (scripts/industry_loop.py) refreshes at 18:40 and 23:40
+# Taipei on weekdays and re-dispatches itself before it times out. GitHub cron
+# fires hours late on this repo or not at all, so the schedule below exists
+# only to restart the chain if it ever breaks; extra triggers queue behind the
+# running job because of the concurrency group.
 on:
   schedule:
-    - cron: '40 11 * * 1-5'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Refresh once immediately, ignoring the timetable'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-industry
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  loop:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -33,27 +42,19 @@ jobs:
 
       - run: pip install --quiet yfinance
 
-      - name: Fetch spot prices and rebuild pages
-        env:
-          PYTHONIOENCODING: utf-8
-        run: |
-          python scripts/update_memory_spot.py
-          python scripts/update_industry_ai.py || echo "industry_ai update failed; keeping last data"
-          python scripts/gen_industry.py
-          python scripts/gen_industry_ai.py
-
-      - name: Commit if changed
+      - name: Configure git
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- content/memory_prices.json data/memory_spot.json data/industry_ai.json industry zh/industry
-          if git diff --quiet --staged; then
-            echo "No changes."
-          else
-            git commit -q -m "data: industry research ($(date -u +%Y-%m-%d))"
-            for i in 1 2 3; do
-              git pull -q --rebase -X theirs || git rebase --abort || true
-              git push -q && break
-              sleep $((5 * i))
-            done
-          fi
+
+      - name: Refresh loop
+        env:
+          PYTHONIOENCODING: utf-8
+          FORCE_REFRESH: ${{ inputs.force_refresh }}
+        run: python scripts/industry_loop.py
+
+      - name: Hand off to next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run industry.yml --ref main
