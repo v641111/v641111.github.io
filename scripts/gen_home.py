@@ -619,7 +619,8 @@ def close(h, lang, ld=None):
     h += g.footer(lang)
     h += f'<script>{HOME_JS}</script>'
     if ld:
-        h += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+        import seo  # Dataset nodes need a 50+ character description, creator and license
+        h += '<script type="application/ld+json">' + json.dumps(seo.dataset_fix(ld, lang), ensure_ascii=False) + '</script>'
     return h + '</body></html>'
 
 

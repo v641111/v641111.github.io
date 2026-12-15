@@ -38,6 +38,33 @@ def ld(main, crumbs, qas=(), modified=None):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
+# ---------------------------------------------------------------- Dataset rich results
+_DS_PAD = {"zh": "由珍兴资本（ZX Capital）根据公开数据整理并定期更新，仅供研究参考，不构成投资建议。",
+           "en": " Compiled by ZX Capital from public sources and updated regularly; for research only, not investment advice."}
+
+
+def dataset_fix(ld, lang="en"):
+    """Bring every Dataset node up to Google's Dataset rules, in place.
+
+    description must be 50-5000 characters (short Chinese ledes fall under 50),
+    and creator and license are expected. license points to the About page,
+    whose disclaimer sets the terms of use; the underlying data stays its
+    third-party owners'."""
+    zh = lang == "zh"
+    nodes = ld.get("@graph", [ld]) if isinstance(ld, dict) else (ld or [])
+    for n in nodes:
+        if not isinstance(n, dict) or n.get("@type") != "Dataset":
+            continue
+        d = (n.get("description") or n.get("name") or "").strip()
+        if len(d) < 50:
+            d = (d + ("。" if zh and d and d[-1] not in "。！？." else "") + _DS_PAD["zh" if zh else "en"]).strip()
+        n["description"] = d[:5000]
+        n.setdefault("creator", {"@type": "Organization", "name": "ZX Capital", "url": DOMAIN + "/"})
+        n.setdefault("license", DOMAIN + ("/zh/about.html" if zh else "/about.html"))
+        n.setdefault("isAccessibleForFree", True)
+    return ld
+
+
 # ---------------------------------------------------------------- related stocks
 import json as _json  # noqa: E402
 import os as _os  # noqa: E402

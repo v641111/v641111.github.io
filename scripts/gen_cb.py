@@ -651,7 +651,7 @@ def gen_strategy(lang, d, bs, res, today, s):
           f'<div class="warn"><h3>{"要注意" if zh else "Watch out"}</h3><p>{esc(b)}</p></div></div>')
     h += table(rows, cols, zh, "s")
     h += disclaimer(zh) + "</div>"
-    h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "Dataset", "name": name,
+    h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "Dataset", "name": name, "description": lede,
                            "url": "https://zxcapitalgroup.com" + path, "dateModified": d["fetched_utc"]})
     h = h.replace("</body>", f"<script>{CB_JS}</script></body>")
     g.page(path.lstrip("/"), h)

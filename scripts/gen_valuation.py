@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 _argv, sys.argv = sys.argv, ["gen_valuation"]
 import generate_site as gs  # noqa: E402
+import seo  # noqa: E402
 sys.argv = _argv
 
 import update_valuation as uv  # noqa: E402
@@ -814,13 +815,13 @@ def build(lang):
 
     h += gs.footer(lang)
     h += f'<script>{js}</script>'
-    h += ('<script type="application/ld+json">' + json.dumps({
+    h += ('<script type="application/ld+json">' + json.dumps(seo.dataset_fix({
         "@context": "https://schema.org", "@type": "Dataset",
         "name": L["title"].split(" | ")[0], "description": L["desc"],
         "url": f"https://zxcapitalgroup.com{path}",
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
-    }, ensure_ascii=False) + '</script>')
+    }, lang), ensure_ascii=False) + '</script>')
     h += '</body></html>'
 
     out = os.path.join(ROOT, path.strip("/").replace("/", os.sep), "index.html")

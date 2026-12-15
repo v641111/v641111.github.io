@@ -22,6 +22,8 @@ sys.path.insert(0, ROOT)
 _argv, sys.argv = sys.argv, ["gen_sections"]
 os.chdir(ROOT)
 import generate_site as g  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import seo  # noqa: E402
 sys.argv = _argv
 
 UNLOCK = os.path.join(ROOT, "data", "unlock.json")
@@ -887,13 +889,13 @@ def gen_unlock(lang):
           f'{d["window"]["start"][:7]} → {d["window"]["end"][:7]}</p>')
     h += '</div>'
     h += g.footer(lang)
-    h += ('<script type="application/ld+json">' + json.dumps({
+    h += ('<script type="application/ld+json">' + json.dumps(seo.dataset_fix({
         "@context": "https://schema.org", "@type": "Dataset",
         "name": L["u_title"].split(" | ")[0], "description": L["u_desc"],
         "url": f"https://zxcapitalgroup.com{path}",
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
-    }, ensure_ascii=False) + '</script></body></html>')
+    }, lang), ensure_ascii=False) + '</script></body></html>')
     g.page(path.strip('/') + '/index.html', h)
     return path
 
@@ -975,13 +977,13 @@ def gen_hkipo(lang):
                                                     ensure_ascii=False))
                        .replace("__F__", json.dumps(factors, ensure_ascii=False)))
     h += f'<script>{tooljs}</script>'
-    h += ('<script type="application/ld+json">' + json.dumps({
+    h += ('<script type="application/ld+json">' + json.dumps(seo.dataset_fix({
         "@context": "https://schema.org", "@type": "Dataset",
         "name": L["hk_i_title"].split(" | ")[0], "description": L["hk_i_desc"],
         "url": f"https://zxcapitalgroup.com{path}",
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
-    }, ensure_ascii=False) + '</script></body></html>')
+    }, lang), ensure_ascii=False) + '</script></body></html>')
     g.page(path.strip('/') + '/index.html', h)
     return path
 
