@@ -132,7 +132,7 @@ def results(dates):
         try:
             rows = em("RPT_LICO_FN_CPD", f"(REPORTDATE='{d}')",
                       "SECURITY_CODE,REPORTDATE,BASIC_EPS,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT,WEIGHTAVG_ROE,YSTZ,SJLTZ,"
-                      "BPS,XSMLL,ASSIGNDSCRPT,ZXGXL,DATATYPE,NOTICE_DATE")
+                      "BPS,XSMLL,ASSIGNDSCRPT,ZXGXL,DATATYPE,NOTICE_DATE,MGJYXJJE")
         except Exception as e:  # noqa: BLE001
             print(f"  results {d} failed: {str(e)[:60]}")
             continue
@@ -422,6 +422,7 @@ def page(c, v, prof, res, lift, bond, st, h, peers, asof, names):
     pe_p = pctl(h["e"], pe) if h else None
     pb_p = pctl(h["b"], pb) if h else None
     rk = sorted(res.items(), reverse=True)  # [(date, row)]
+    rk = rk[:1] + [x for x in rk[1:] if x[0].endswith("12-31")]  # latest report + year-ends only
     last = rk[0][1] if rk else None
     dy = num(last.get("ZXGXL")) if last else None
     plan = last.get("ASSIGNDSCRPT") if last else None
@@ -653,6 +654,12 @@ def list_page(rows, asof):
     out += ('<header class="hub-h"><div class="bc" style="margin:0"><a href="/zh/">首页</a> <span>/</span> <a href="/zh/a-share/">A股</a>'
             f' <span>/</span> <span>A股个股</span></div><h1>A股个股</h1><p>{esc(lede)}</p>'
             f'<div class="meta"><b>{asof} 收盘</b> · 东方财富数据中心、腾讯行情 · 每个交易日更新</div></header>')
+    try:
+        import gen_a_screens as scr
+        out += "<!--screens-->" + scr.nav_from_file() + "<!--/screens-->"
+        out = out.replace("</head>", f"<style>{scr.CSS}</style></head>", 1)
+    except Exception as e:  # noqa: BLE001
+        print(f"  screens bar skipped: {str(e)[:60]}")
     cols = ["公司", "行业", "股价", "涨跌", "近1年", "总市值", "市盈率", "PE分位", "市净率", "股息率"]
     th = "".join(f'<th data-k="{i}" class="{"nm" if i == 0 else ""}">{c}</th>' for i, c in enumerate(cols))
     body = ""
@@ -709,7 +716,8 @@ def main():
         uni |= set(old.get("codes", []))
         uni = sorted(c for c in uni if c in V)
         log(f"universe {len(uni)}; lockups for {len(LIFT)} stocks")
-        R = results(report_dates(today))
+        import gen_a_screens as scr  # the screens need this year's interim reports too
+        R = results(sorted(set(report_dates(today)) | set(scr.periods(today)), reverse=True))
         log(f"results for {len(R)} stocks")
         P = profiles(uni)
         log(f"profiles {len(P)}")
@@ -789,6 +797,11 @@ def main():
         peers = [x for x in mine[max(0, i - 5): i + 6] if x["c"] != c][:10]
         page(c, V[c], P.get(c) or (old.get("prof") or {}).get(c, {}), R.get(c, {}), LIFT.get(c, []),
              bonds.get(c), ST.get(c), H[c], peers, asof, names)
+    try:  # classic screens (/zh/a-share/stock/<key>.html) from the same downloads
+        import gen_a_screens as scr
+        scr.run(asof, V, R, [r["c"] for r in rows], today)
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::A-share screens not refreshed: {str(e)[:120]}")
     list_page(rows, asof)
     keep = {r["c"] for r in rows}
     gone = 0

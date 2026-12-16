@@ -63,7 +63,7 @@ TOOLS = {
         src="/data/unlock.json", ts="fetched_utc", stale=80),
     "/a-share/stock/": dict(
         en=("Stocks", "A page for each of 1,500 larger A-shares: PE and PB against their own five years, results, dividends, lockups."),
-        zh=("A股个股", "约 1500 只大中盘股各有单独页面：市盈率和市净率的 5 年分位、业绩、分红、收入构成与解禁。"),
+        zh=("A股个股与选股", "约 1500 只大中盘股的单独页面，加上高股息、三年高 ROE、神奇公式、格雷厄姆、PEG、估值低位、红利低波 7 个经典选股策略，按最新财报每日重算。"),
         src="/data/a_stocks.json", ts="fetched_utc", stale=80),
     "/a-share/new-funds/": dict(
         en=("New Fund Issuance", "How much new Chinese mutual funds raise each month, equity split from bonds, "
@@ -404,19 +404,6 @@ body{overflow-x:clip}
 .hq-zh blockquote em{font-style:normal}
 .hq figcaption::before{content:"";width:28px;height:1px;background:#00dc82}
 .hcta .bp,.hcta .bo{padding:12px 24px}
-.snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
- box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
-.snap-h{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:11px;color:#64748b;
- letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #161d2a;background:rgba(255,255,255,.012)}
-.snap-h b{color:#94a3b8;font-weight:600;font-family:'Space Mono',monospace;letter-spacing:0;text-transform:none}
-.snap-r{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:16px 22px;border-top:1px solid rgba(22,29,42,.75);
- align-items:center;transition:background .15s;color:inherit}
-.snap-r:first-of-type{border-top:none}
-.snap-r:hover{background:rgba(0,220,130,.035)}
-.snap-m{font-size:11px;font-weight:700;color:#5ff0b4;background:rgba(0,220,130,.08);border-radius:6px;padding:3px 0;text-align:center}
-.snap-k{font-size:12px;color:#94a3b8}
-.snap-s{font-size:11.5px;color:#64748b;margin-top:3px}
-.snap-v{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:#f1f5f9;letter-spacing:-.02em;text-align:right;white-space:nowrap}
 .shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
 .shd h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#f1f5f9}
 .shd p{color:#64748b;font-size:13.5px;margin-top:6px}
@@ -490,11 +477,6 @@ body{overflow-x:clip}
 .mo:hover{border-color:rgba(0,220,130,.4);transform:translateY(-2px)}
 .mo .n{font-size:14.5px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mo .d{font-size:12px;color:#64748b;line-height:1.6;margin-top:6px}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #161d2a;border-radius:16px;overflow:hidden;margin-bottom:28px}
-.trust>div{padding:20px 22px;border-left:1px solid #161d2a}
-.trust>div:first-child{border-left:none}
-.trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
-.trust p{font-size:12.5px;color:#64748b;line-height:1.7}
 .wxs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
 .wxc{display:flex;flex-direction:column;border:1px solid #1c2433;border-radius:14px;overflow:hidden;background:#0b0f16;color:inherit;transition:border-color .2s,transform .2s}
 .wxc:hover{border-color:#00dc82;transform:translateY(-2px)}
@@ -505,6 +487,15 @@ body{overflow-x:clip}
 .wxc p{font-size:13px;color:#94a3b8;line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wxc span{font-size:12.5px;color:#00dc82;margin-top:auto}
 .shd .sub a{color:#00dc82;margin-left:6px}
+.hbook{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;padding:26px;border:1px solid #1b2333;border-radius:20px;background:radial-gradient(120% 120% at 0% 0%,rgba(0,220,130,.09),transparent 60%),linear-gradient(180deg,#0e131b,#0a0e15);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hb-cover{display:block;transform:perspective(900px) rotateY(-9deg);transition:transform .35s}
+.hb-cover:hover{transform:perspective(900px) rotateY(0)}
+.hb-cover img{display:block;width:150px;height:240px;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:-2px 0 0 rgba(255,255,255,.06) inset,0 24px 40px -12px rgba(0,0,0,.8),18px 18px 40px -20px rgba(0,220,130,.25)}
+.hb-t h2{font-size:22px;color:#f1f5f9;margin:8px 0 4px;letter-spacing:-.01em}
+.hb-t p{font-size:13px;color:#94a3b8;line-height:1.8;margin:12px 0 16px}
+.hb-t .bk-c{display:inline-block}.hb-t .bk-c:hover{background:#5ff0b4}
+.hb-alt{font-size:12.5px;color:#94a3b8}.hb-alt:hover{color:#00dc82}
+.hb-t .bk-m{margin-top:12px}
 .bookband{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;margin-bottom:28px;padding:26px 30px;border:1px solid #1c2433;border-radius:16px;color:inherit;background:radial-gradient(120% 140% at 0% 0%,rgba(0,220,130,.07),transparent 55%),#0b0f16;transition:border-color .2s}
 .bookband:hover{border-color:#00dc82}
 .bookband.hub{margin-top:22px}
@@ -568,11 +559,10 @@ body{overflow-x:clip}
 }
 @media(max-width:620px){
  .hx{padding:0 16px}
- .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
  .more{grid-template-columns:1fr}
  .wxs{grid-template-columns:1fr}
  .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
- .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
+ .hbook{grid-template-columns:110px 1fr;gap:18px;padding:18px}.hb-cover{transform:none}.hb-cover img{width:110px;height:176px}.hb-t h2{font-size:19px}.hb-t p{display:none}
  .tl .d{display:none}
  .src td:first-child{white-space:normal}
 }
@@ -668,44 +658,9 @@ def gen_home(lang, today):
           '<figcaption>Sam Hinkie</figcaption></figure>')
     h += '</div>'
 
-    # --- snapshot
-    snap = []
-    if hk:
-        first = next((r for r in hk["rows"] if r["_open"]), None)
-        sub = ((f'{"最早" if zh else "first closes"} {first["_close"].strftime("%m/%d")}'
-                f'{" 截止" if zh else ""} · {esc(first["name"])}') if first else
-               ("眼下没有正在招股的新股" if zh else "nothing open right now"))
-        snap.append((f'{p}/hk/ipo/', "港股" if zh else "HK",
-                     "正在招股" if zh else "Open for subscription", sub,
-                     f'<span id="hk-open">{hk["n_open"]}</span>{" 只" if zh else ""}'))
-    if u:
-        snap.append((href('/a-share/unlock/', p), "A股" if zh else "CN",
-                     "本月解禁市值" if zh else "Unlocking this month",
-                     (f'未来 12 个月合计 {yi(u["fwd"], zh)}' if zh else
-                      f'next 12 months {yi(u["fwd"], zh)}'),
-                     esc(yi(u["this_month"], zh))))
-    if us:
-        snap.append((f'{p}/valuation/', "美股" if zh else "US",
-                     "大盘股远期 PE 中位数" if zh else "Median forward PE, large caps",
-                     (f'{us["n"]} 只 · 最贵板块 {us["sectors"][0]["zh"]} {us["sectors"][0]["med"]:.1f}x'
-                      if zh else
-                      f'{us["n"]} names · richest sector {us["sectors"][0]["en"]} '
-                      f'{us["sectors"][0]["med"]:.1f}x'),
-                     f'{us["med"]:.1f}x'))
-    if hk and hk["stats"].get("scored_n"):
-        s = hk["stats"]
-        snap.append((f'{p}/hk/ipo/', "港股" if zh else "HK",
-                     "近三个月新股首日平均" if zh else "HK IPOs, avg day one (3 mo)",
-                     (f'{s["scored_n"]} 只中 {s["win_rate"]:.0f}% 首日上涨' if zh else
-                      f'{s["win_rate"]:.0f}% of {s["scored_n"]} rose on day one'),
-                     f'{s["avg_day1"]:+.1f}%'))
-    h += ('<div><div class="snap"><div class="snap-h"><span>'
-          + ("今日快照" if zh else "Today") + f'</span><b>{today.isoformat()}</b></div>')
-    for hr, m, k, s, v in snap:
-        h += (f'<a class="snap-r" href="{hr}"><span class="snap-m">{m}</span>'
-              f'<span><div class="snap-k">{k}</div><div class="snap-s">{s}</div></span>'
-              f'<span class="snap-v">{v}</span></a>')
-    h += '</div></div></section>'
+    # --- the author's book (replaced the daily snapshot, 2026-12)
+    h += hero_book(zh)
+    h += '</section>'
 
     # --- strategies
     h += strategies_block(zh, p)
@@ -729,20 +684,7 @@ def gen_home(lang, today):
           f'<div class="d">{"每个工具用什么数据源、多久更新一次。" if zh else "Which source feeds each tool, and how often it refreshes."}</div></a>')
     h += '</div>'
 
-    trust = ([("写明日期", "每一页都印出数据截至的日期。上面每个工具旁的小标签是在你打开页面时现查的。"),
-              ("宁可标黄", "某只标的或某个数据源这次没取到，页面会用琥珀色说明，而不是沿用旧数字假装是今天的。"),
-              ("一手来源", "解禁取自东方财富数据中心并对照沪深交易所的流通市值；港股招股书字段直接读港交所披露易的招股章程。")]
-             if zh else
-             [("Dated", "Every page prints the date its numbers were taken. The chips beside each "
-                        "tool above are checked live when you open this page."),
-              ("Flagged, not faked", "If a ticker or a source fails to refresh, the page says so in "
-                                     "amber instead of carrying old numbers under today's date."),
-              ("Primary sources", "Lockups come from Eastmoney's data centre, measured against "
-                                  "exchange float; prospectus fields are read from HKEX filings.")])
     h += wechat_band(zh, p)
-    h += book_band(zh)
-    h += '<div class="trust">' + ''.join(
-        f'<div><h4>{a}</h4><p>{b}</p></div>' for a, b in trust) + '</div>'
     h += (f'<p class="fine">{"本站所有内容仅供研究与学习参考，不构成任何投资建议或买卖证券的要约。投资有风险，过往表现不代表未来。" if zh else "Everything here is for research and education only. It is not investment advice or an offer to buy or sell securities. Investing involves risk; past performance does not predict future results."}'
           f' <a href="{p}/about.html">{"了解更多" if zh else "More"}</a></p>')
     h += '</div>'
@@ -887,6 +829,30 @@ def wechat_band(zh, p, n=3):
     return (f'<div class="shd"><div><h2>公众号文章</h2><p class="sub">「珍兴资本」最新推送：美股复盘、港股打新分析。'
             f'<a href="{g.WECHAT_QR}" target="_blank" rel="noopener" data-wx="home">扫码关注 →</a></p></div></div>'
             f'<div class="wxs">{cards}</div>')
+
+
+
+def hero_book(zh):
+    """The book, large, in the right half of the hero."""
+    bk, other = g.BOOK["zh" if zh else "en"], g.BOOK["en" if zh else "zh"]
+    if zh:
+        eyebrow, cta, alt_l = "作者著作 · Kindle 电子书", "在 Amazon 阅读", "English edition"
+        body = ("从 1996 年的科网泡沫到 2026 年的 AI 浪潮，十一篇、三十七章，按时间顺序把美国股市整整三十年重走一遍："
+                "每一轮泡沫怎么起来、怎么破，每一次危机里谁活了下来。不荐股，只给你看市场周期的历史坐标。")
+        meta = "约 19.5 万字 · 2026 年第二版"
+    else:
+        eyebrow, cta, alt_l = "By the author · Kindle edition", "Read on Amazon", "中文版"
+        body = ("From the dot-com bubble of 1996 to the AI boom of 2026, thirty-seven chapters walk through three "
+                "decades of the US stock market in order: how each bubble formed and burst, and who came through "
+                "each crisis. No stock tips, just the historical frame for reading market cycles.")
+        meta = "Second edition, 2026"
+    t = f"《{bk['title']}》" if zh else bk["title"]
+    return (f'<div class="hbook"><a class="hb-cover" data-book="hero" href="{bk["url"]}" target="_blank" rel="noopener">'
+            f'<img src="/assets/{bk["cover"].rsplit("/", 1)[1]}" alt="{esc(t)}" width="150" height="240" fetchpriority="high"></a>'
+            f'<div class="hb-t"><div class="bk-e">{eyebrow}</div><h2>{esc(t)}</h2><div class="bk-s">{esc(bk["sub"])}</div>'
+            f'<p>{esc(body)}</p><div class="bk-f"><a class="bk-c" data-book="hero" href="{bk["url"]}" target="_blank" rel="noopener">{cta} →</a>'
+            f'<a class="hb-alt" data-book="hero-alt" href="{other["url"]}" target="_blank" rel="noopener">{alt_l} ↗</a></div>'
+            f'<div class="bk-m">{meta}</div></div></div>')
 
 
 # ---------------------------------------------------------------- book
