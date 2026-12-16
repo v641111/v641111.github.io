@@ -1,6 +1,6 @@
 {
  "_doc": "Monthly memory prices for /industry/memory/. Contract prices are TrendForce / DRAMeXchange month-end averages as reported by Korean press (Yonhap, News1, Newsis, Edaily, Asia Economy, SBS Biz, Seoul Economic Daily, Hankyung, ZDNet Korea). Spot = DRAMeXchange session average near month end. Add one row per month after DRAMeXchange's month-end release (last business day), then run scripts/gen_industry.py. 'd' marks a value worked back from a reported month-on-month change rather than printed directly; null = not found.",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "months": [
   "2024-12",
   "2025-01",
@@ -112,27 +112,27 @@
   "2025-11"
  ],
  "spot_now": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "rows": [
    [
     "DDR5 16Gb (2Gx8) 4800/5600",
-    53.2,
-    -1.48
+    52.5,
+    -1.32
    ],
    [
     "DDR4 16Gb (2Gx8) 3200",
-    69.0,
-    -0.9
+    68.5,
+    -0.73
    ],
    [
     "DDR4 8Gb (1Gx8) 3200",
-    40.143,
-    -0.22
+    39.8,
+    -0.85
    ],
    [
     "DDR4 8Gb (1Gx8) eTT",
-    4.65,
-    -1.82
+    4.58,
+    -1.51
    ]
   ],
   "wafer_date": "2026-12-07",
