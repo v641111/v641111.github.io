@@ -338,7 +338,27 @@ def viz_hk(hk, zh, limit=6):
     cap = "正在招股与待上市" if zh else "Open and about to list"
     feeh = "入场费" if zh else "Entry"
     return (f'<div class="cap"><span>{cap}</span><span>{feeh}</span></div>'
-            f'<div class="ipos">{listing}</div>{day1_strip(hk, zh)}{foot}')
+            f'<div class="ipos">{listing}</div>{day1_strip(hk, zh)}{foot}{recent_hk(hk, zh)}')
+
+
+def recent_hk(hk, zh, n=6):
+    """The latest listings: oversubscription, day one and since listing."""
+    rows = sorted(hk.get("listed") or [], key=lambda r: r.get("list_date") or "", reverse=True)[:n]
+    if not rows:
+        return ''
+    up, dn = ("#f04a5a", "#16c784") if zh else ("#16c784", "#f04a5a")
+
+    def pc(v):
+        if v is None:
+            return '<td>—</td>'
+        return f'<td class="{"u" if v > 0 else "d" if v < 0 else ""}">{v:+.1f}%</td>'
+    body = "".join(
+        f'<tr><td title="{esc(r["name"])} {r["code"]}">{esc(r["name"])}</td><td>{(r.get("list_date") or "")[5:]}</td>'
+        f'<td>{f"{r["oversub"]:,.0f}x" if r.get("oversub") else "—"}</td>{pc(r.get("day1"))}{pc(r.get("cum"))}</tr>'
+        for r in rows)
+    th = ("<th>近期上市</th><th>上市日</th><th>超购</th><th>首日</th><th>至今</th>" if zh else
+          "<th>Recent listings</th><th>Listed</th><th>Book</th><th>Day 1</th><th>Since</th>")
+    return f'<table class="hkl" style="--hk-up:{up};--hk-dn:{dn}"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>'
 
 
 def viz_float(u, zh):
@@ -526,6 +546,17 @@ body{overflow-x:clip}
 .prose{max-width:760px}
 .prose p{color:#94a3b8;font-size:14.5px;line-height:1.9;margin-bottom:14px}
 .prose h2{font-size:20px;color:#f1f5f9;margin:36px 0 12px;letter-spacing:-.02em}
+.nws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:64px}
+.nw{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid #161d2a;border-radius:14px;background:#0b0f16;color:inherit;transition:border-color .15s}
+.nw:hover{border-color:#00dc82}
+.nw-t{font-size:15px;font-weight:700;color:#f1f5f9;display:flex;align-items:center;gap:8px}
+.nw-t i{font-style:normal;font-size:10px;font-weight:700;color:#04120b;background:#00dc82;border-radius:999px;padding:1px 7px}
+.nw-d{font-size:12.5px;color:#94a3b8;line-height:1.7}
+.hkl{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+.hkl th{font-weight:500;color:#64748b;text-align:right;padding:6px 0;border-bottom:1px solid #161d2a;text-transform:none;letter-spacing:0}
+.hkl td{text-align:right;padding:7px 0;border-bottom:1px solid rgba(22,29,42,.7);color:#cbd5e1;font-family:'Space Mono',monospace;white-space:nowrap}
+.hkl th:first-child,.hkl td:first-child{text-align:left;font-family:inherit;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.hkl td.u{color:var(--hk-up)}.hkl td.d{color:var(--hk-dn)}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:64px}
 .qc{position:relative;background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;padding:24px 24px 20px;
  display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,box-shadow .2s}
@@ -552,6 +583,7 @@ body{overflow-x:clip}
 .qnote{font-size:11.5px;color:#64748b;line-height:1.7;margin:-48px 0 64px}
 @media(max-width:980px){
  .qs{grid-template-columns:1fr}.qnote{margin-top:-46px}
+ .nws{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hhero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
  .mkts{grid-template-columns:1fr}
  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -560,6 +592,7 @@ body{overflow-x:clip}
 @media(max-width:620px){
  .hx{padding:0 16px}
  .more{grid-template-columns:1fr}
+ .nws{grid-template-columns:1fr}
  .wxs{grid-template-columns:1fr}
  .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
  .hbook{grid-template-columns:110px 1fr;gap:18px;padding:18px}.hb-cover{transform:none}.hb-cover img{width:110px;height:176px}.hb-t h2{font-size:19px}.hb-t p{display:none}
@@ -635,12 +668,12 @@ def gen_home(lang, today):
     path = f'{p}/'
     u, hk, us = unlock_facts(), hk_facts(today), us_facts()
 
-    title = ("ZX Capital 珍兴资本 - 全品类资产套利策略：美股、黄金、比特币、A股、港股" if zh else
-             "ZX Capital - Cross-Asset Arbitrage Strategies: US Stocks, Gold, Bitcoin, China and Hong Kong")
-    desc = ("A股解禁日历与 LOF 套利、港股打新日历、美股估值看板与期权收益率。数据取自交易所与行情源，每日自动更新，每页标注数据日期。"
+    title = ("ZX Capital 珍兴资本 - 全球市场数据与量化策略：美股、A股、港股、黄金、比特币" if zh else
+             "ZX Capital - Market Data and Rules-Based Strategies: US, China, Hong Kong, Gold, Bitcoin")
+    desc = ("今日行情看板，美股估值与暗盘，A股经典选股策略、解禁日历与可转债，港股打新，美国房价与行业研究。数据取自交易所与一手来源，每个交易日自动更新。"
             if zh else
-            "A-share lockup expiries and LOF arbitrage, Hong Kong IPO calendar, US valuation "
-            "dashboard and options yields. Primary-source data, rebuilt daily, every page dated.")
+            "Live market board, US valuations and after-hours moves, Hong Kong IPOs, China screens and "
+            "convertibles, US house prices and industry research. Primary-source data, rebuilt every trading day.")
     h = shell(lang, title, desc, path).replace(
         "</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@500;700&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@500;700&display=swap"></noscript></head>', 1)
     h += '<div class="hx">'
@@ -648,8 +681,12 @@ def gen_home(lang, today):
     # --- hero
     h += '<section class="hhero"><div class="hglow"></div><div>'
     h += f'<span class="eyebrow"><i></i>{"美股 · 黄金 · 比特币 · A股 · 港股" if zh else "US · GOLD · BITCOIN · CHINA · HONG KONG"}</span>'
-    h += ('<h1>全品类资产<br><b>套利策略</b></h1>' if zh else
-          '<h1>Cross-asset<br><b>arbitrage strategies</b></h1>')
+    h += ('<h1>全球市场<br><b>数据与策略</b></h1>' if zh else
+          '<h1>Market data<br><b>and strategies</b></h1>')
+    h += ('<p class="lede">美股估值与暗盘、A股选股与解禁、港股打新、可转债、美国房价和行业研究。'
+          '数据取自交易所和一手来源，每个交易日自动更新，规则事先写明。</p>' if zh else
+          '<p class="lede">US valuations and after-hours moves, Hong Kong IPOs, China screens and convertibles, '
+          'US house prices and industry research. Primary-source data, rebuilt every trading day, rules written down in advance.</p>')
     h += ('<figure class="hq hq-zh"><blockquote>要实现这个目标，就必须把<em>过程</em>和<em>结果</em>分开。'
           '在我们这一行，侥幸命中常常赢得掌声。但我想说，坚持正确的过程却依然出错，要难得多。</blockquote>'
           '<figcaption>萨姆·辛基 Sam Hinkie</figcaption></figure>' if zh else
@@ -661,6 +698,11 @@ def gen_home(lang, today):
     # --- the author's book (replaced the daily snapshot, 2026-12)
     h += hero_book(zh)
     h += '</section>'
+
+    # --- live market board, then what is new
+    import home_board
+    h += home_board.board(zh, p)
+    h += new_block(zh, p)
 
     # --- strategies
     h += strategies_block(zh, p)
@@ -693,6 +735,26 @@ def gen_home(lang, today):
                         "description": desc, "inLanguage": "zh-CN" if zh else "en"})
     g.page(f"{'zh/' if zh else ''}index.html", h)
     return path
+
+
+# ---------------------------------------------------------------- new
+NEW = {
+    "zh": [("/zh/a-share/stock/", "A股选股策略", "高股息、三年高 ROE、神奇公式、格雷厄姆等 7 个经典策略，按最新财报每日重算。"),
+           ("/zh/industry/memory/", "存储芯片", "珍兴存储价格指数，DRAM、NAND 和 HBM 近两年逐月合约价与现货价。"),
+           ("/zh/industry/tesla/", "特斯拉", "Robotaxi 车队逐日规模、FSD 付费客户、全球与中国欧美销量，每天自动刷新。"),
+           ("/zh/realestate/map/", "美国房价地图", "按县和邮编看在售房源挂牌中位价、同比涨跌、在售天数和库存。")],
+    "en": [("/industry/memory/", "Memory chips", "The ZX memory price index, with two years of monthly DRAM, NAND and HBM contract and spot prices."),
+           ("/industry/tesla/", "Tesla", "Robotaxi fleet size day by day, paying FSD customers, and deliveries worldwide and by market."),
+           ("/realestate/map/", "US house price map", "Median list prices, yearly change, days on market and inventory by county and ZIP code."),
+           ("/us/after-hours/", "After-hours", "Index, Mag 7 and memory-chip moves after the close and over weekends, from 24/7 perps.")],
+}
+
+
+def new_block(zh, p):
+    cards = "".join(f'<a class="nw" href="{h}"><span class="nw-t">{esc(n)}<i>{"新" if zh else "New"}</i></span>'
+                    f'<span class="nw-d">{esc(d)}</span></a>' for h, n, d in NEW["zh" if zh else "en"])
+    return (f'<div class="shd"><div><h2>{"最近上线" if zh else "Recently added"}</h2></div></div>'
+            f'<div class="nws">{cards}</div>')
 
 
 # ---------------------------------------------------------------- strategies
@@ -742,16 +804,13 @@ def strategies_block(zh, p):
         if st["best"] == "rh":
             ys += (f'（借贷 {best["base"]:.2f}% + 激励 {best["reward"]:.2f}%）' if zh else
                    f' ({best["base"]:.2f}% lending + {best["reward"]:.2f}% incentive)')
-        body = ("把闲置美元换成稳定币，放进当天收益最高的那一家。Robinhood 和 Coinbase 的借出档都是通过 Morpho "
-                "把稳定币借给超额抵押的借款人；Coinbase 和 Kraken 的持有档是交易所直接发的奖励；"
-                "Ethena 的 sUSDe 收益来自期货资金费率，不是放贷。利率全部浮动，本卡每天重新抓取比较。" if zh else
-                "Park idle dollars in a stablecoin wherever it pays most today. The Robinhood and Coinbase "
-                "lending tiers lend through Morpho to over-collateralised borrowers; the Coinbase and Kraken "
-                "holding tiers are rewards the exchange pays; Ethena's sUSDe earns futures funding, not loan "
-                "interest. Every rate floats; this card fetches and compares them again each day.")
+        body = ("把闲置美元换成稳定币，放进当天收益最高的那一家。借出档经 Morpho 放给超额抵押借款人，"
+                "持有档是交易所奖励；利率全部浮动，每天重新比较。" if zh else
+                "Park idle dollars in a stablecoin wherever it pays most today: Morpho lending to "
+                "over-collateralised borrowers, or exchange rewards. Every rate floats; compared daily.")
         keys = [(f'{NAME[k]}<small>（{note(k, st[k])}）</small>' if zh else
                  f'{NAME[k]}<small> ({note(k, st[k])})</small>', f'{st[k]["apy"]:.2f}%', k == st["best"])
-                for k in order if st.get(k)]
+                for k in order if st.get(k)][:3]  # top three only
         stale = [NAME[k] for k in order if (st.get(k) or {}).get("stale")]
         status = ((f'<i class="amb">待更新</i>{"、".join(stale)} 今天没取到，沿用上次的数字。' if zh else
                    f'<i class="amb">Stale</i>{", ".join(stale)} failed today; the last figure is shown.') if stale else
@@ -766,12 +825,10 @@ def strategies_block(zh, p):
     def smart(n, tag, name, d, asset, link):
         ys = (f'回测 {d["start"]}–{d["end"][:4]}，按月定投的内部收益率' if zh else
               f'Backtest {d["start"]}–{d["end"][:4]}, money-weighted return of monthly buying')
-        body = (f"每月第一个交易日定投{asset}，投多少看价格离 250 日均线（年线）多远：低于年线 10% 以上投 3 倍，"
-                "低 5–10% 投 2 倍，低 0–5% 投 1.5 倍，高 0–10% 照常投，高 10% 以上只投一半。"
-                "便宜时多买、贵时少买，总投入只比普通定投多一点。" if zh else
-                f"Buy {asset} on the first trading day of every month, sized by how far the price sits from its "
-                "250-day (one-year) average: 10%+ below, 3x; 5-10% below, 2x; 0-5% below, 1.5x; 0-10% above, the "
-                "usual amount; 10%+ above, half. More when cheap, less when dear, with little extra money overall.")
+        body = (f"每月定投{asset}，看价格离年线（250 日均线）多远：低于年线 10% 以上投 3 倍、5–10% 投 2 倍、"
+                "0–5% 投 1.5 倍；高于年线 0–10% 照常，10% 以上投一半。" if zh else
+                f"Buy {asset} monthly, sized by distance from the 250-day average: 10%+ below, 3x; 5-10%, 2x; "
+                "0-5%, 1.5x; up to 10% above, 1x; further above, half.")
         w = d.get("win", {})
         keys = [("普通定投年化" if zh else "Plain monthly buying", f'{d["irr_plain"]:.2f}%', False),
                 ((f"{len(w)} 个分段都跑赢，每年多" if zh else f"Ahead in all {len(w)} sub-periods, per year")
