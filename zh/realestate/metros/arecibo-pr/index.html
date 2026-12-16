@@ -107,19 +107,6 @@ body{overflow-x:clip}
 .hq-zh blockquote em{font-style:normal}
 .hq figcaption::before{content:"";width:28px;height:1px;background:#00dc82}
 .hcta .bp,.hcta .bo{padding:12px 24px}
-.snap{background:linear-gradient(180deg,#0e131b,#0a0e15);border:1px solid #1b2333;border-radius:20px;
- box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.015) inset;overflow:hidden}
-.snap-h{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:11px;color:#64748b;
- letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #161d2a;background:rgba(255,255,255,.012)}
-.snap-h b{color:#94a3b8;font-weight:600;font-family:'Space Mono',monospace;letter-spacing:0;text-transform:none}
-.snap-r{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:16px 22px;border-top:1px solid rgba(22,29,42,.75);
- align-items:center;transition:background .15s;color:inherit}
-.snap-r:first-of-type{border-top:none}
-.snap-r:hover{background:rgba(0,220,130,.035)}
-.snap-m{font-size:11px;font-weight:700;color:#5ff0b4;background:rgba(0,220,130,.08);border-radius:6px;padding:3px 0;text-align:center}
-.snap-k{font-size:12px;color:#94a3b8}
-.snap-s{font-size:11.5px;color:#64748b;margin-top:3px}
-.snap-v{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:#f1f5f9;letter-spacing:-.02em;text-align:right;white-space:nowrap}
 .shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
 .shd h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#f1f5f9}
 .shd p{color:#64748b;font-size:13.5px;margin-top:6px}
@@ -193,11 +180,6 @@ body{overflow-x:clip}
 .mo:hover{border-color:rgba(0,220,130,.4);transform:translateY(-2px)}
 .mo .n{font-size:14.5px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mo .d{font-size:12px;color:#64748b;line-height:1.6;margin-top:6px}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #161d2a;border-radius:16px;overflow:hidden;margin-bottom:28px}
-.trust>div{padding:20px 22px;border-left:1px solid #161d2a}
-.trust>div:first-child{border-left:none}
-.trust h4{font-size:13.5px;color:#e2e8f0;margin-bottom:6px}
-.trust p{font-size:12.5px;color:#64748b;line-height:1.7}
 .wxs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
 .wxc{display:flex;flex-direction:column;border:1px solid #1c2433;border-radius:14px;overflow:hidden;background:#0b0f16;color:inherit;transition:border-color .2s,transform .2s}
 .wxc:hover{border-color:#00dc82;transform:translateY(-2px)}
@@ -208,6 +190,15 @@ body{overflow-x:clip}
 .wxc p{font-size:13px;color:#94a3b8;line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wxc span{font-size:12.5px;color:#00dc82;margin-top:auto}
 .shd .sub a{color:#00dc82;margin-left:6px}
+.hbook{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;padding:26px;border:1px solid #1b2333;border-radius:20px;background:radial-gradient(120% 120% at 0% 0%,rgba(0,220,130,.09),transparent 60%),linear-gradient(180deg,#0e131b,#0a0e15);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hb-cover{display:block;transform:perspective(900px) rotateY(-9deg);transition:transform .35s}
+.hb-cover:hover{transform:perspective(900px) rotateY(0)}
+.hb-cover img{display:block;width:150px;height:240px;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:-2px 0 0 rgba(255,255,255,.06) inset,0 24px 40px -12px rgba(0,0,0,.8),18px 18px 40px -20px rgba(0,220,130,.25)}
+.hb-t h2{font-size:22px;color:#f1f5f9;margin:8px 0 4px;letter-spacing:-.01em}
+.hb-t p{font-size:13px;color:#94a3b8;line-height:1.8;margin:12px 0 16px}
+.hb-t .bk-c{display:inline-block}.hb-t .bk-c:hover{background:#5ff0b4}
+.hb-alt{font-size:12.5px;color:#94a3b8}.hb-alt:hover{color:#00dc82}
+.hb-t .bk-m{margin-top:12px}
 .bookband{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;margin-bottom:28px;padding:26px 30px;border:1px solid #1c2433;border-radius:16px;color:inherit;background:radial-gradient(120% 140% at 0% 0%,rgba(0,220,130,.07),transparent 55%),#0b0f16;transition:border-color .2s}
 .bookband:hover{border-color:#00dc82}
 .bookband.hub{margin-top:22px}
@@ -271,11 +262,10 @@ body{overflow-x:clip}
 }
 @media(max-width:620px){
  .hx{padding:0 16px}
- .trust{grid-template-columns:1fr}.trust>div{border-left:none;border-top:1px solid #161d2a}.trust>div:first-child{border-top:none}
  .more{grid-template-columns:1fr}
  .wxs{grid-template-columns:1fr}
  .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
- .snap-r{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.snap-v{font-size:17px}.snap-s{font-size:11px}
+ .hbook{grid-template-columns:110px 1fr;gap:18px;padding:18px}.hb-cover{transform:none}.hb-cover img{width:110px;height:176px}.hb-t h2{font-size:19px}.hb-t p{display:none}
  .tl .d{display:none}
  .src td:first-child{white-space:normal}
 }
@@ -308,7 +298,7 @@ document.querySelectorAll('.ipo[data-close]').forEach(function(r){
   st.textContent=(zh?'待上市 ':'Listing ')+(l?l.slice(5).replace('-','/'):'')}});
 var n=document.getElementById('hk-open');if(n)n.textContent=open;
 })();
-</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "Arecibo房价", "description": "Arecibo都市区（Arecibo, PR）2026 年 11 月在售房源挂牌中位价 31.1 万美元，同比 +8.6%。", "url": "https://zxcapitalgroup.com/zh/realestate/metros/arecibo-pr/", "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": true, "dateModified": "2026-12-14", "license": "https://zxcapitalgroup.com/zh/about.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://zxcapitalgroup.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "美国房价指数", "item": "https://zxcapitalgroup.com/zh/realestate/"}, {"@type": "ListItem", "position": 3, "name": "城市排行", "item": "https://zxcapitalgroup.com/zh/realestate/metros/"}, {"@type": "ListItem", "position": 4, "name": "Arecibo房价", "item": "https://zxcapitalgroup.com/zh/realestate/metros/arecibo-pr/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Arecibo房价多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年 11 月，Arecibo都市区在售房源的挂牌中位价是 $311,250（约 31.1 万美元），每平方英尺 $195，在全美 935 个都市区里排第 472 贵。"}}, {"@type": "Question", "name": "Arecibo房价是涨还是跌？", "acceptedAnswer": {"@type": "Answer", "text": "挂牌中位价同比 +8.6%。在售房源同比 -14.9%，8.8% 的房源降过价，在售天数中位数 88 天。"}}]}]}</script><script>var RE={"zh":true,"nm":"Arecibo","hv":[],"lp":[],"rv":[],"rt":[],"usrt":["2015-01",13.9,13.9,13.8,13.8,13.7,13.7,13.7,13.8,13.8,13.9,14.0,14.1,14.1,14.1,14.1,14.1,14.0,14.0,14.0,14.0,14.1,14.2,14.3,14.3,14.4,14.4,14.3,14.3,14.3,14.3,14.3,14.3,14.4,14.5,14.5,14.6,14.7,14.7,14.6,14.6,14.6,14.6,14.6,14.6,14.7,14.8,14.8,14.8,14.9,14.9,14.8,14.8,14.7,14.7,14.7,14.7,14.8,14.8,14.9,15.0,15.0,15.0,15.0,15.1,15.1,15.1,15.1,15.2,15.4,15.6,15.9,16.1,16.2,16.3,16.4,16.4,16.4,16.4,16.3,16.2,16.1,16.1,16.1,16.2,16.3,16.4,16.6,16.7,16.8,16.8,16.8,16.7,16.6,16.6,16.6,16.6,16.5,16.4,16.3,16.3,16.2,16.3,16.3,16.3,16.4,16.5,16.5,16.6,16.6,16.5,16.5,16.5,16.5,16.4,16.4,16.4,16.4,16.5,16.5,16.6,16.5,16.5,16.4,16.3,16.2,16.1,16.1,16.1,16.1,16.2,16.2,16.3,16.3,16.2,16.2,16.1,16.0,15.9,15.9,15.9,15.9,15.9],"act":[],"dom":[],"cut":[],"sfr":[],"condo":[]};</script><script src="/assets/re-chart.js?v=3adac590"></script><script>
+</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "Arecibo房价", "description": "Arecibo都市区（Arecibo, PR）2026 年 11 月在售房源挂牌中位价 31.1 万美元，同比 +8.6%。", "url": "https://zxcapitalgroup.com/zh/realestate/metros/arecibo-pr/", "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": true, "dateModified": "2026-12-16", "license": "https://zxcapitalgroup.com/zh/about.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://zxcapitalgroup.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "美国房价指数", "item": "https://zxcapitalgroup.com/zh/realestate/"}, {"@type": "ListItem", "position": 3, "name": "城市排行", "item": "https://zxcapitalgroup.com/zh/realestate/metros/"}, {"@type": "ListItem", "position": 4, "name": "Arecibo房价", "item": "https://zxcapitalgroup.com/zh/realestate/metros/arecibo-pr/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Arecibo房价多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年 11 月，Arecibo都市区在售房源的挂牌中位价是 $311,250（约 31.1 万美元），每平方英尺 $195，在全美 935 个都市区里排第 472 贵。"}}, {"@type": "Question", "name": "Arecibo房价是涨还是跌？", "acceptedAnswer": {"@type": "Answer", "text": "挂牌中位价同比 +8.6%。在售房源同比 -14.9%，8.8% 的房源降过价，在售天数中位数 88 天。"}}]}]}</script><script>var RE={"zh":true,"nm":"Arecibo","hv":[],"lp":[],"rv":[],"rt":[],"usrt":["2015-01",13.9,13.9,13.9,13.8,13.8,13.8,13.8,13.8,13.9,13.9,14.0,14.1,14.1,14.2,14.1,14.1,14.1,14.0,14.0,14.1,14.1,14.2,14.3,14.4,14.4,14.4,14.3,14.3,14.3,14.3,14.3,14.3,14.4,14.5,14.6,14.7,14.7,14.7,14.7,14.6,14.6,14.6,14.6,14.7,14.7,14.8,14.8,14.9,14.9,14.9,14.9,14.8,14.8,14.7,14.7,14.7,14.8,14.9,14.9,15.0,15.0,15.1,15.1,15.1,15.2,15.2,15.2,15.2,15.4,15.7,15.9,16.1,16.2,16.3,16.4,16.4,16.4,16.4,16.3,16.2,16.1,16.1,16.1,16.2,16.3,16.5,16.6,16.8,16.8,16.9,16.8,16.8,16.7,16.7,16.7,16.7,16.6,16.5,16.4,16.3,16.3,16.3,16.3,16.4,16.4,16.5,16.6,16.6,16.6,16.6,16.6,16.5,16.5,16.5,16.4,16.4,16.4,16.5,16.5,16.6,16.6,16.5,16.4,16.3,16.2,16.2,16.1,16.1,16.1,16.2,16.3,16.3,16.3,16.3,16.2,16.1,16.0,16.0,15.9,15.9,15.9,15.9,15.9],"act":[],"dom":[],"cut":[],"sfr":[],"condo":[]};</script><script src="/assets/re-chart.js?v=3adac590"></script><script>
 segs('c-px',function(st){var from=since(st.range);LC(document.getElementById('c-px'),[{n:Z?'Zillow 典型房屋价值':'Zillow typical home value',p:P(RE.hv,from)},{n:Z?'挂牌中位价':'Median listing price',p:P(RE.lp,from)}],{ml:54,fmt:function(v){return Z?(v/1e4).toFixed(1)+'万':'$'+Math.round(v/1e3)+'k'}})});
 function sm(){LC(document.getElementById('c-rent'),[{n:'',p:P(RE.rv)}],{title:Z?'典型月租金（美元）':'Typical monthly rent ($)',fmt:function(v){return '$'+Math.round(v).toLocaleString('en-US')}});
 LC(document.getElementById('c-rr'),[{n:RE.nm,p:P(RE.rt)},{n:Z?'全美':'US',p:P(RE.usrt),c:'#64748b'}],{title:Z?'租售比':'Price-to-rent ratio',fmt:function(v){return v.toFixed(1)}});
