@@ -2,7 +2,7 @@
 
     python scripts/gen_picks.py            # PICKS_CACHE=x.pkl to reuse a download
 
-The ten ETFs and the stock picks get hand-written pages with backtests; every
+The curated ETFs and the stock picks get hand-written pages with backtests; every
 other ticker keeps its template page from refresh_market.py, listed in a
 collapsed, searchable table at the bottom of the index.
 """
@@ -688,8 +688,8 @@ def etf_index(lang, d, ST):
     p = "/zh" if zh else ""
     path = f"{p}/etf/"
     body = ('<header class="hub-h"><h1>' + T(zh, "精选 ETF", "ETF picks") + "</h1><p>" + T(zh,
-            "我们挑了 10 只普通投资者最常用的美股 ETF：宽基指数、高股息和期权收入、半导体主题和现金管理。每一只都有单独的介绍页，包括特点、适合谁、成立以来的回测、定投收益和税务处理。",
-            "Ten US ETFs that ordinary investors use most: broad index funds, dividend and option-income funds, semiconductors and cash. Each has its own page with features, who it suits, a backtest since launch, dollar-cost averaging and tax treatment.")
+            "我们挑了 11 只普通投资者最常用的美股 ETF：宽基指数、高股息和期权收入、半导体主题和现金管理。每一只都有单独的介绍页，包括特点、适合谁、成立以来的回测、定投收益和税务处理。",
+            "Eleven US ETFs that ordinary investors use most: broad index funds, dividend and option-income funds, semiconductors and cash. Each has its own page with features, who it suits, a backtest since launch, dollar-cost averaging and tax treatment.")
             + f'</p><div class="meta"><b>{T(zh, "数据截至", "Data to")} {ST["VOO"]["end"]:%Y-%m-%d}</b> · Yahoo Finance · {T(zh, "回测按分红再投资计算", "returns include reinvested distributions")}</div></header>')
     for k in C.GROUPS:
         ts = [x for x in C.ETF_ORDER if C.ETF[x]["grp"] == k]
@@ -700,16 +700,16 @@ def etf_index(lang, d, ST):
         sx, fx = ST[x], d["info"][x].get("netExpenseRatio")
         rows += (f'<tr><td><a class="tk" href="{p}/etf/{x}.html">{x}</a> <span class="mut">{esc(C.ETF[x][lang]["name"])}</span></td><td>{f"{fx:.2f}%" if fx is not None else "—"}</td>'
                  f'<td>{f"{sx["yld"]:.2f}%" if sx.get("yld") else "—"}</td><td>{pv(sx["ytd"])}</td><td>{pv(sx["1y"])}</td><td>{pv(sx["3y"])}</td><td>{pv(sx["5y"])}</td><td>{pv(sx["10y"])}</td><td>{pv(sx["mdd"], sign=False)}</td><td>{sx["start"]:%Y}</td></tr>')
-    body += (f'<section class="grp"><h2>{T(zh, "10 只放在一起比", "All ten side by side")}</h2><p>{T(zh, "总回报含分红再投资，年化数字在成立时间不够时留空。", "Total returns with distributions reinvested; blank where the fund is too young.")}</p>'
+    body += (f'<section class="grp"><h2>{T(zh, "11 只放在一起比", "All eleven side by side")}</h2><p>{T(zh, "总回报含分红再投资，年化数字在成立时间不够时留空。", "Total returns with distributions reinvested; blank where the fund is too young.")}</p>'
              '<div class="ut"><table><thead><tr><th>ETF</th><th>' + T(zh, "费率", "Fee") + "</th><th>" + T(zh, "分配率", "Yield") + "</th><th>" + T(zh, "今年", "YTD") + "</th><th>"
              + T(zh, "近1年", "1Y") + "</th><th>" + T(zh, "3年年化", "3Y /yr") + "</th><th>" + T(zh, "5年年化", "5Y /yr") + "</th><th>" + T(zh, "10年年化", "10Y /yr") + "</th><th>"
              + T(zh, "最大回撤", "Max fall") + "</th><th>" + T(zh, "成立", "Since") + f"</th></tr></thead><tbody>{rows}</tbody></table></div></section>")
     body += ('<div class="pz"><p>' + T(zh, f'黄金和比特币 ETF 在各自的板块：<a class="tk" href="{p}/gold/etf.html">黄金 ETF</a>、<a class="tk" href="{p}/btc/etf.html">比特币 ETF</a>。',
                                        f'Gold and bitcoin ETFs live in their own sections: <a class="tk" href="{p}/gold/etf.html">gold ETFs</a>, <a class="tk" href="{p}/btc/etf.html">bitcoin ETFs</a>.') + "</p></div>")
     body += full_table("etf", lang)
-    title = T(zh, "精选 ETF：VOO、QQQ、SCHD、SPYI、QQQI、JEPQ 等 10 只的回测与税务", "ETF picks: VOO, QQQ, SCHD, SPYI, QQQI, JEPQ and more, with backtests and tax")
-    desc = T(zh, "10 只常用美股 ETF 的特点、适合人群、成立以来回测、定投收益、分配率和美国税务处理，以及中国投资者需要注意的地方。",
-             "Ten widely used US ETFs: features, who they suit, backtests since launch, dollar-cost averaging, yields and US tax treatment.")
+    title = T(zh, "精选 ETF：VOO、QQQ、SCHD、SPYI、QQQI、JEPI、JEPQ 等 11 只的回测与税务", "ETF picks: VOO, QQQ, SCHD, SPYI, QQQI, JEPQ and more, with backtests and tax")
+    desc = T(zh, "11 只常用美股 ETF 的特点、适合人群、成立以来回测、定投收益、分配率和美国税务处理，以及中国投资者需要注意的地方。",
+             "Eleven widely used US ETFs: features, who they suit, backtests since launch, dollar-cost averaging, yields and US tax treatment.")
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": DOMAIN + path}
     return wrap(lang, path, title + " | ZX Capital", desc, body, {}, "/etf/", ld, [(T(zh, "精选 ETF", "ETF picks"), None)])
 

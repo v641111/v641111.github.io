@@ -27,7 +27,7 @@ warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_DIR = os.path.join(ROOT, "assets", "picks")
 
-ETF_T = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPQ", "SOXX", "SMH", "SGOV"]
+ETF_T = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPI", "JEPQ", "SOXX", "SMH", "SGOV"]
 STOCK_T = ["AAPL", "GOOGL", "META", "TSLA", "JPM", "BRK.B", "JNJ", "MAR", "MU", "SNDK", "BE"]  # last three: seasonal picks
 BENCH = ["SPY"]
 # ETFs that also get the technical section (the S&P 500 card on the homepage

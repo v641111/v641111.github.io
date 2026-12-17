@@ -7,11 +7,11 @@ page fills them from data, so this text stays true between edits.
 
 GROUPS = {
     "core": ("核心宽基", "Core index funds", "一只基金买下一整个市场，适合长期定投、作为组合的底仓。", "One fund for a whole market: the base of a long-term portfolio."),
-    "income": ("高股息与期权收入", "Dividends and option income", "追求现金流的四种做法：分红股，或者持有股票的同时卖出看涨期权换取权利金。", "Four ways to draw cash: dividend payers, or stocks paired with sold call options."),
+    "income": ("高股息与期权收入", "Dividends and option income", "追求现金流的几种做法：分红股，或者持有股票的同时卖出看涨期权换取权利金。", "Ways to draw cash: dividend payers, or stocks paired with sold call options."),
     "sector": ("半导体主题", "Semiconductors", "AI 和算力周期的直接受益者，弹性大、波动也大。", "The most direct play on the AI and compute cycle, with swings to match."),
     "cash": ("现金管理", "Cash", "暂时不用的钱放在这里，收短期国债利息。", "Where idle cash earns Treasury-bill interest."),
 }
-ETF_ORDER = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPQ", "SOXX", "SMH", "SGOV"]
+ETF_ORDER = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPI", "JEPQ", "SOXX", "SMH", "SGOV"]
 
 ETF = {
 "VOO": dict(grp="core", bench="QQQ", peers=["VT", "QQQ", "SCHD", "SPYI"], issuer="Vanguard",
@@ -137,6 +137,26 @@ ETF = {
          "NEOS harvests losses, and much of past distributions has been return of capital: untaxed when received, lowering your basis, taxed as a gain on sale. That is QQQI's main edge over JEPQ for US investors drawing income in a taxable account.",
          "A common setup is QQQI or SPYI in taxable accounts and JEPQ in IRAs and Roths. The ROC share varies by year; see the 19a-1 notices and your 1099."],
     cn="These advantages largely don't apply to investors in China: non-residents owe no US tax on gains, so 60/40 is moot; dividend-classified payouts are withheld at 10% or 30%, and whether ROC is withheld first depends on the broker. China taxes the income at 20% in principle.")),
+
+"JEPI": dict(grp="income", bench="SPY", peers=["SPYI", "JEPQ", "SCHD", "VOO"], issuer="J.P. Morgan",
+  zh=dict(name="摩根大通股票溢价收益 ETF", tag="低波动的标普 500 选股，加卖期权换月度现金流",
+    intro=["JEPI 由摩根大通主动管理：基金经理从标普 500 里挑选一百只左右波动较低、偏价值风格的股票作为底仓，同时通过股票挂钩票据（ELN）卖出标普 500 指数的虚值看涨期权，把权利金和股息按月分给投资者。",
+           "它 2020 年上市，是规模最大的主动管理 ETF 之一，费率 0.35%。持仓偏防御，所以下跌时通常比 [[VOO]] 跌得少，但大牛市里会明显落后，长期总回报一般不如直接持有标普 500。想要纳斯达克版本可以看 [[JEPQ]]，想要税务更有利的标普 500 期权收入可以看 [[SPYI]]。"],
+    feat=["低波动选股加期权收入，每月派息", "费率 0.35%", "期权收入通过 ELN 获得，税务上按普通收入处理", "防御性强，但上涨被部分封顶"],
+    fit="想要稳定月度现金流、能接受牺牲部分上涨，并且主要用 IRA、Roth 等免税或递延账户持有的投资者，例如退休后取现。",
+    unfit="追求长期最大总回报的年轻投资者，直接定投 [[VOO]] 更合适；高税率的应税账户可以先比较 [[SPYI]] 的税后收益。",
+    tax=["JEPI 的期权收入通过股票挂钩票据（ELN）获得，按普通收入计税，不是合格股息，也不享受 1256 条款的 60/40 待遇；只有底仓股票派发的那一小部分股息可能算合格股息。高税率投资者的联邦税率可能高达 37%，再加 3.8% 的投资收入税和州税。",
+         "所以在美国，JEPI 最适合放在 IRA、Roth IRA、401(k) 这类账户里。如果只能用应税账户，[[SPYI]] 的分配大部分按 1256 条款处理并常有资本返还，税后收入通常更高。"],
+    cn="对中国投资者来说，JEPI 的分配基本都按股息处理，预扣 10%（填 W-8BEN 并适用协定）或 30%，没有 ROC 部分。境内原则上按 20% 申报。"),
+  en=dict(name="JPMorgan Equity Premium Income ETF", tag="Low-volatility S&P 500 stocks plus sold calls for monthly income",
+    intro=["JEPI is actively managed by J.P. Morgan: managers hold around a hundred lower-volatility, value-leaning S&P 500 stocks and sell out-of-the-money S&P 500 index calls through equity-linked notes (ELNs), paying premium and dividends monthly.",
+           "Launched in 2020, it is one of the largest actively managed ETFs, at a 0.35% fee. Its defensive holdings usually fall less than [[VOO]] in sell-offs but lag clearly in bull markets, so its long-run total return is usually below the S&P 500's. [[JEPQ]] is the Nasdaq version; [[SPYI]] offers S&P 500 option income with friendlier tax treatment."],
+    feat=["Low-volatility stock picks plus option income, paid monthly", "0.35% fee", "Option income arrives through ELNs and is taxed as ordinary income", "Defensive, with upside partly capped"],
+    fit="Investors who want steady monthly income, accept giving up some upside, and hold it mainly in IRAs, Roths or 401(k)s, for example in retirement.",
+    unfit="Young investors after the highest long-run return are better served by [[VOO]]; high-bracket taxable accounts should compare [[SPYI]] after tax.",
+    tax=["JEPI's option income comes through ELNs and is taxed as ordinary income: not qualified dividends and no Section 1256 60/40 treatment; only the small share from its stocks' dividends may qualify. In a top bracket that can mean 37% federal, plus the 3.8% NIIT and state tax.",
+         "So in the US, JEPI fits best in an IRA, Roth IRA or 401(k). In a taxable account, [[SPYI]], whose distributions are mostly Section 1256 income and often return of capital, usually leaves more after tax."],
+    cn="For investors in China, JEPI's payouts are treated as dividends and withheld at 10% (treaty) or 30%, with no return-of-capital portion. China taxes the income at 20% in principle.")),
 
 "JEPQ": dict(grp="income", bench="QQQ", peers=["QQQI", "QQQ", "SPYI"], issuer="J.P. Morgan",
   zh=dict(name="摩根大通纳斯达克股票溢价收益 ETF", tag="主动管理的纳斯达克 100 期权收入基金",
