@@ -2,8 +2,10 @@
 
     python scripts/gen_industry.py
 
-Prices come from content/memory_prices.json, kept by hand: add a month after
-DRAMeXchange's month-end contract release and re-run. Photos and their credits
+Prices come from content/memory_prices.json (monthly contracts kept by hand,
+spot filled daily by update_memory_spot.py); memory stocks and earnings from
+data/memory_stocks.json (update_memory_stocks.py). "Latest developments" mixes
+the hand-written news in memory_prices.json with items written from that data. Photos and their credits
 are in assets/industry/.
 """
 import json
@@ -47,6 +49,10 @@ CSS = """
 .mm-news li{background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:12px 16px;font-size:13.5px;line-height:1.8;color:#94a3b8}
 .mm-news time{display:inline-block;min-width:92px;color:#00dc82;font-weight:600;font-size:12.5px}
 .mm-news li.soon time{color:#f59e0b}
+.mm-auto{display:inline-block;font-size:11px;color:#a78bfa;border:1px solid rgba(167,139,250,.4);border-radius:6px;padding:0 6px;margin-right:8px;line-height:18px}
+.mm-lead{color:#cbd5e1;font-size:14.5px;line-height:1.85;margin:4px 2px 12px}
+.mm-biz{display:block;font-size:11.5px;color:#64748b;margin-top:2px}
+.ut td.l,.ut th.l{text-align:left}
 .mm-news a{color:#64748b;font-size:12px;margin-left:6px;white-space:nowrap}
 .mm-src{font-size:12px;line-height:1.9;color:#64748b;margin:8px 2px 0;padding-left:18px}
 .mm-src a{color:#94a3b8}.mm-src a:hover{color:#00dc82}
@@ -389,7 +395,218 @@ def credit_line(zh, C):
     return '<p class="tcap" style="margin-top:6px">' + T(zh, "图片来自 Wikimedia Commons · ", "Photos via Wikimedia Commons · ") + " · ".join(parts) + "</p>"
 
 
-def memory_page(lang, M, C, H, HI):
+
+# ---------------------------------------------------------------- latest developments + memory stocks
+CUR = {"USD": "$", "KRW": "₩", "JPY": "JP¥", "CNY": "CN¥"}
+
+
+def dkey(d):
+    return d if len(d) >= 10 and d[4] == "-" and d[7] == "-" else d[:7] + "-01"
+
+
+def md(d, zh):
+    y, m, dd = d[:10].split("-")
+    return f"{int(m)}月{int(dd)}日" if zh else datetime.date(int(y), int(m), int(dd)).strftime("%b %-d" if os.name != "nt" else "%b %#d")
+
+
+def big(v, cur, zh):
+    """Revenue-sized amounts in the company's own currency."""
+    if v is None:
+        return "—"
+    a = abs(v)
+    if cur == "USD":
+        return f"${v / 1e8:,.0f} 亿" if zh else (f"${v / 1e9:,.1f}B" if a < 1e12 else f"${v / 1e12:,.2f}T")
+    unit = {"KRW": ("韩元", "KRW"), "JPY": ("日元", "JPY"), "CNY": ("元", "CNY")}.get(cur, (cur, cur))
+    if zh:
+        return f"{v / 1e12:,.1f} 万亿{unit[0]}" if a >= 1e12 else f"{v / 1e8:,.0f} 亿{unit[0]}"
+    return f"{unit[1]} {v / 1e12:,.1f}tn" if a >= 1e12 else f"{unit[1]} {v / 1e9:,.1f}bn"
+
+
+def sgn(v, d=1):
+    return f"{'+' if v > 0 else ''}{v:.{d}f}%"
+
+
+def streak(a, i):
+    m = mom(a, i)
+    if not m:
+        return 0
+    n = 0
+    while i - n >= 1 and mom(a, i - n) is not None and (mom(a, i - n) > 0) == (m > 0) and mom(a, i - n) != 0:
+        n += 1
+    return n
+
+
+def auto_news(zh, M, HJ, S, today):
+    """Items written from the data each day: earnings ahead and results, the
+    month's contract print, and big weekly spot moves. Hand items of the same
+    kind close by in time win, so nothing is said twice."""
+    hand = [n for n in (M.get("news") or [])]
+    out = []
+
+    def hand_near(kind, d, days=4):
+        for n in hand:
+            if n.get("kind") == kind:
+                try:
+                    if abs((datetime.date.fromisoformat(dkey(n["date"])) - datetime.date.fromisoformat(d)).days) <= days:
+                        return True
+                except ValueError:
+                    pass
+        return False
+
+    # earnings ahead and results
+    st = (S or {}).get("stocks", {})
+    t0 = datetime.date.fromisoformat(today)
+    for t, e in ((S or {}).get("earn") or {}).items():
+        x = st.get(t)
+        nd = e.get("next")
+        if not x or not nd:
+            continue
+        dd = (datetime.date.fromisoformat(nd) - t0).days
+        if 0 <= dd <= 21 and not any(n.get("upcoming") and n.get("tk") == t for n in hand):
+            out.append(dict(date=nd, upcoming=True, auto=True,
+                            text=T(zh, f"待看：{x['zh']}预计 {md(nd, True)}公布季度业绩。", f"Ahead: {x['en']} is due to report quarterly results on {md(nd, False)}."),
+                            src="Yahoo Finance", url=f"https://finance.yahoo.com/quote/{t}/"))
+    for ev in (S or {}).get("events", []):
+        x = st.get(ev["tk"])
+        if not x or (t0 - datetime.date.fromisoformat(ev["date"])).days > 120:
+            continue
+        cur = x["cur"]
+        q = ev["qend"]
+        zh_t = f"{x['zh']}公布截至 {int(q[:4])} 年 {int(q[5:7])} 月的季度业绩：营收 {big(ev['rev'], cur, True)}"
+        en_t = f"{x['en']} reported the quarter to {datetime.date.fromisoformat(q):%b %Y}: revenue {big(ev['rev'], cur, False)}"
+        if ev.get("yoy") is not None:
+            zh_t += f"，同比 {sgn(ev['yoy'], 0)}"
+            en_t += f", {sgn(ev['yoy'], 0)} year on year"
+        if ev.get("gm") is not None:
+            zh_t += f"；毛利率 {ev['gm']:.0f}%"
+            en_t += f"; gross margin {ev['gm']:.0f}%"
+        if ev.get("ni") is not None:
+            zh_t += f"；净利润 {big(ev['ni'], cur, True)}"
+            en_t += f"; net income {big(ev['ni'], cur, False)}"
+        out.append(dict(date=ev["date"], auto=True, text=T(zh, zh_t + "。", en_t + "."), src="Yahoo Finance",
+                        url=f"https://finance.yahoo.com/quote/{ev['tk']}/financials/"))
+
+    # the month's contract print
+    ms, dc, nc = M["months"], M["dram_contract"], M["nand_contract"]
+    last = len(ms) - 1
+    if dc[last] is not None and nc[last] is not None and not any(n.get("contract") == ms[last] for n in hand):
+        y, m = int(ms[last][:4]), int(ms[last][5:])
+        d = f"{y + m // 12}-{m % 12 + 1:02d}-01"
+        parts_zh, parts_en = [], []
+        for name, a in (("DDR4 8Gb", dc), ("NAND 128Gb MLC", nc)):
+            mm, k = mom(a, last), streak(a, last)
+            if mm is None:
+                continue
+            run_zh = f"，连续 {k} 个月{'上涨' if mm > 0 else '下跌'}" if k >= 2 else ""
+            run_en = f", {k} {'rises' if mm > 0 else 'falls'} in a row" if k >= 2 else ""
+            parts_zh.append(f"{name} {sgn(mm)} 至 ${a[last]:.2f}{run_zh}")
+            parts_en.append(f"{name} {sgn(mm)} to ${a[last]:.2f}{run_en}")
+        if parts_zh:
+            out.append(dict(date=d, auto=True, text=T(zh, f"{ym(ms[last], True)}合约价：" + "；".join(parts_zh) + "。",
+                                                       f"{datetime.date(y, m, 1):%B} contracts: " + "; ".join(parts_en) + "."),
+                            src="TrendForce", url="https://www.trendforce.com/price/dram/dram_contract"))
+
+    # big weekly spot moves
+    days = (HJ or {}).get("days", {})
+    if days:
+        dl = max(days)
+        base = [d for d in days if d <= (datetime.date.fromisoformat(dl) - datetime.timedelta(days=7)).isoformat()]
+        if base and not hand_near("spot", dl):
+            b = max(base)
+            pz, pe = [], []
+            for key, nm in (("DDR4 8Gb (1Gx8) 3200", "DDR4 8Gb"), ("DDR5 16Gb (2Gx8) 4800/5600", "DDR5 16Gb")):
+                v, v0 = days[dl].get(key), days[b].get(key)
+                if v and v0 and abs(v / v0 - 1) >= 0.05:
+                    pz.append(f"{nm} {sgn((v / v0 - 1) * 100)} 至 ${v:.2f}")
+                    pe.append(f"{nm} {sgn((v / v0 - 1) * 100)} to ${v:.2f}")
+            if pz:
+                out.append(dict(date=dl, auto=True, text=T(zh, f"DRAM 现货较 {md(b, True)}：" + "，".join(pz) + "。", f"DRAM spot since {md(b, False)}: " + ", ".join(pe) + "."),
+                                src="DRAMeXchange", url="https://www.dramexchange.com/"))
+    wf = (HJ or {}).get("wafer", {})
+    if len(wf) >= 2:
+        w1, w0 = sorted(wf)[-1], sorted(wf)[-2]
+        v, v0 = wf[w1].get("512Gb TLC"), wf[w0].get("512Gb TLC")
+        if v and v0 and abs(v / v0 - 1) >= 0.05 and not hand_near("spot", w1, 5):
+            out.append(dict(date=w1, auto=True, text=T(zh, f"512Gb TLC 晶圆现货一周 {sgn((v / v0 - 1) * 100)}，至 ${v:.3f}。", f"512Gb TLC wafer spot {sgn((v / v0 - 1) * 100)} on the week, to ${v:.3f}."),
+                            src="DRAMeXchange", url="https://www.dramexchange.com/"))
+    return out
+
+
+def news_block(zh, M, HJ, S, today):
+    t0 = datetime.date.fromisoformat(today)
+    hand = []
+    for n in M.get("news") or []:
+        if n.get("upcoming"):
+            try:
+                if (t0 - datetime.date.fromisoformat(dkey(n["date"]))).days > 1:
+                    continue  # it has happened; the result item takes over
+            except ValueError:
+                pass
+        hand.append(dict(date=n["date"], upcoming=n.get("upcoming"), text=n["zh"] if zh else n["en"], src=n["src"], url=n["url"]))
+    items = sorted(hand + auto_news(zh, M, HJ, S, today), key=lambda n: dkey(n["date"]), reverse=True)[:10]
+    if not items:
+        return ""
+    hd = max((dkey(n["date"]) for n in hand if not n.get("upcoming") and len(n["date"]) == 10), default=None)
+    sub = T(zh, f"价格与行业要闻。人工整理的条目截至 {hd}；标“自动”的条目每天由价格和财报数据生成。" if hd else "价格与行业要闻；标“自动”的条目每天由价格和财报数据生成。",
+            f"Price moves and industry news. Hand-written items run to {hd}; items marked 'auto' are written each day from price and earnings data." if hd else "Price moves and industry news; items marked 'auto' are written each day from price and earnings data.")
+    h = h2(T(zh, "近期动态", "Latest developments"), sub) + '<ul class="mm-news">'
+    for n in items:
+        tag = f'<span class="mm-auto">{T(zh, "自动", "auto")}</span>' if n.get("auto") else ""
+        h += (f'<li{" class=\"soon\"" if n.get("upcoming") else ""}><time>{esc(n["date"])}</time>{tag}{esc(n["text"])}'
+              f'<a href="{n["url"]}" target="_blank" rel="noopener">{esc(n["src"])} ↗</a></li>')
+    return h + "</ul>"
+
+
+def stocks_block(zh, p, S, X, ms):
+    st = (S or {}).get("stocks") or {}
+    if not st:
+        return ""
+    rows = list(st.items())
+    hi = {}
+    for t, x in rows:
+        hi.setdefault(x["hi_date"][:7], []).append(t)
+    mm, who = max(hi.items(), key=lambda kv: len(kv[1]))
+    avg = sum(x["dd"] for _, x in rows) / len(rows)
+    ix = X["all"]
+    pk = max(range(len(ix)), key=lambda i: ix[i])
+    if pk == len(ix) - 1:
+        ixs = T(zh, f"珍兴存储价格指数仍在月度高点（{ym(ms[pk], True)}）。", f"The ZX Memory Price Index is still at its monthly high ({ms[pk]}).")
+    else:
+        ixs = T(zh, f"珍兴存储价格指数的月度高点在 {ym(ms[pk], True)}，{ym(ms[-1], True)}比高点低 {abs(ix[-1] / ix[pk] * 100 - 100):.0f}%。",
+                f"The ZX Memory Price Index peaked in {ms[pk]} and was {abs(ix[-1] / ix[pk] * 100 - 100):.0f}% below that in {ms[-1]}.")
+    n = len(rows)
+    some_zh = f"{n} 只存储股的一年高点都出现在 {ym(mm, True)}" if len(who) == n else f"{n} 只存储股里有 {len(who)} 只的一年高点出现在 {ym(mm, True)}"
+    some_en = f"All {n} memory stocks set their one-year high in {mm}" if len(who) == n else f"{len(who)} of these {n} memory stocks set their one-year high in {mm}"
+    lead = T(zh, some_zh + f"，目前平均比各自高点低 {abs(avg):.0f}%。" + ixs + "股价通常先于合约价见顶。",
+             some_en + f"; on average they now sit {abs(avg):.0f}% below it. " + ixs + " Share prices usually turn before contract prices.")
+    asof = sorted({x["asof"] for _, x in rows})
+    h = h2(T(zh, "存储股", "Memory stocks"),
+           T(zh, f"美、韩、日、A 股的主要存储公司，收盘价截至 {asof[-1]}（美股为 {st.get('MU', {}).get('asof', asof[0])}），Yahoo Finance，每天自动更新。",
+             f"The main listed memory makers in the US, Korea, Japan and China. Closes to {asof[-1]} (US: {st.get('MU', {}).get('asof', asof[0])}), Yahoo Finance, refreshed daily."))
+    h += f'<p class="mm-lead">{lead}</p>'
+    h += ('<div class="ut zx-tb"><table><thead><tr><th>' + T(zh, "公司", "Company") + "</th><th>" + T(zh, "股价", "Price") + "</th><th>" + T(zh, "今日", "Day")
+          + "</th><th>" + T(zh, "近1月", "1M") + "</th><th>" + T(zh, "今年", "YTD") + "</th><th>" + T(zh, "近1年", "1Y") + "</th><th>"
+          + T(zh, "距一年高点", "From 1Y high") + "</th><th>" + T(zh, "市盈率", "P/E") + "</th><th>" + T(zh, "市值（美元）", "Mkt cap ($)") + "</th><th>"
+          + T(zh, "下次财报", "Next report") + '</th><th class="l">' + T(zh, "近一年走势", "Past year") + "</th></tr></thead><tbody>")
+    earn = (S or {}).get("earn") or {}
+    for t, x in rows:
+        nm = esc(x["zh"] if zh else x["en"])
+        nm = f'<a class="tk" href="{p}{x["page"]}">{nm}</a>' if x.get("page") else nm
+        px = x["px"]
+        pxs = f'{CUR.get(x["cur"], "")}{px:,.0f}' if px >= 1000 else f'{CUR.get(x["cur"], "")}{px:,.2f}'
+        cap = x.get("mcap_usd")
+        caps = "—" if not cap else (f"${cap / 1e8:,.0f} 亿" if zh else (f"${cap / 1e12:.2f}T" if cap >= 1e12 else f"${cap / 1e9:,.0f}B"))
+        nd = (earn.get(t) or {}).get("next") or "—"
+        h += (f'<tr><td>{nm} <span class="mut" style="font-family:\'Space Mono\',monospace;font-size:11px">{t}</span>'
+              f'<small class="mm-biz">{esc(x["biz_zh"] if zh else x["biz_en"])}</small></td><td>{pxs}</td>{pc(x["d1"])}{pc(x["m1"])}{pc(x["ytd"])}{pc(x["y1"])}{pc(x["dd"])}'
+              f'<td>{f"{x["pe"]:.1f}" if x.get("pe") else "—"}</td><td>{caps}</td><td>{nd}</td><td class="sp">{spark(x["spark"], x["y1"] if x.get("y1") is not None else None)}</td></tr>')
+    h += "</tbody></table></div>"
+    h += '<p class="tcap">' + T(zh, "市值按当日汇率折算成美元。市盈率为过去 12 个月，亏损或缺数据时留空。财报日期来自 Yahoo 日历，以公司公告为准。",
+                                "Market caps converted to dollars at the day's exchange rate. P/E is trailing twelve months, blank when negative or missing. Report dates are Yahoo's calendar; the companies' own announcements prevail.") + "</p>"
+    return h
+
+
+def memory_page(lang, M, C, H, HI, HJ=None, S=None):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = f"{p}/industry/memory/"
@@ -429,16 +646,8 @@ def memory_page(lang, M, C, H, HI):
          T(zh, "年度长约 · 无公开月价", "annual contracts · no public monthly price"), ""),
     ])
 
-    news = M.get("news") or []
-    if news:
-        h += h2(T(zh, "近期动态", "Latest developments"),
-                T(zh, f"价格与行业要闻，人工整理，截至 {M['updated']}。", f"Price moves and industry news, kept by hand, as of {M['updated']}."))
-        h += '<ul class="mm-news">'
-        for n in news:
-            up = n.get("upcoming")
-            h += (f'<li{" class=\"soon\"" if up else ""}><time>{esc(n["date"])}</time>{esc(n["zh"] if zh else n["en"])}'
-                  f'<a href="{n["url"]}" target="_blank" rel="noopener">{esc(n["src"])} ↗</a></li>')
-        h += "</ul>"
+    h += news_block(zh, M, HJ, S, datetime.date.today().isoformat())
+    h += stocks_block(zh, p, S, X, ms)
 
     # ---- the three products
     h += h2(T(zh, "三类主要产品", "The three main products"),
@@ -659,9 +868,11 @@ def main():
     hp = os.path.join(ROOT, "data", "memory_spot.json")
     HJ = json.load(open(hp, encoding="utf-8")) if os.path.exists(hp) else {}
     H, HI = HJ.get("days", {}), HJ.get("items", {})
+    sp = os.path.join(ROOT, "data", "memory_stocks.json")
+    S = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else None
     out = []
     for lang in ("en", "zh"):
-        out += [hub_page(lang, M, HI), memory_page(lang, M, C, H, HI)]
+        out += [hub_page(lang, M, HI), memory_page(lang, M, C, H, HI, HJ, S)]
     print("wrote", *out)
 
 

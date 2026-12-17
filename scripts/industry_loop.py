@@ -14,7 +14,7 @@ Timetable (Asia/Taipei, every day):
   18:40  DRAMeXchange posts DRAM spot around 18:10
   23:40  catch-up, in case the board was late or the first fetch failed
 
-Each refresh runs update_memory_spot.py, update_industry_ai.py, update_tesla.py
+Each refresh runs update_memory_spot.py, update_memory_stocks.py, update_industry_ai.py, update_tesla.py
 (robotaxi fleet, China/Europe monthly sales, TSLA) and the three page generators, and commits only when something changed, so a quiet slot costs
 no Pages build.
 """
@@ -31,7 +31,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/industry_ai.json", "data/tesla.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -62,6 +62,7 @@ def refresh_and_push():
     # content/memory_prices.json made meanwhile are built on, not overwritten.
     subprocess.run(["git", "pull", "-q", "--rebase"])
     subprocess.run([py, "scripts/update_memory_spot.py"])
+    subprocess.run([py, "scripts/update_memory_stocks.py"])
     if subprocess.run([py, "scripts/update_industry_ai.py"]).returncode != 0:
         print("industry_ai update failed; keeping last data", flush=True)
     subprocess.run([py, "scripts/update_tesla.py"])
