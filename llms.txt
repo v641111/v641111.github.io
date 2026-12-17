@@ -36,6 +36,7 @@ English pages exist for most sections under the same paths without /zh. Data com
 
 ## 博客
 - [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法
+- [纳指暴涨4%，美光交出636亿却在盘后下跌](https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html) (2026-12-17): 英伟达反弹近12%，标普录得年内第二大单日涨幅；美光一季度营收636亿美元、毛利率87%，指引全线超预期，盘后却跌约4%。
 - [美光一季营收542亿 毛利87%](https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html) (2026-12-16): 美光上季营收542亿美元、毛利率87%、自由现金流332亿美元；苹果刚签下85亿美元美国产内存订单。周四新一季财报前，看懂存储超级周期的成色与风险。
 
 ## 关于
