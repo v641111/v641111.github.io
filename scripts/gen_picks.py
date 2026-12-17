@@ -261,6 +261,9 @@ html[lang=zh] .sp-u{stroke:#f04a5a}html[lang=zh] .sp-d{stroke:#16c784}
 .pcard.ph .bgp{position:absolute;inset:0 0 auto 0;height:86px;background-size:cover;background-position:center;opacity:.35}
 .pcard.ph .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,19,.2),#0b1018)}
 .pcard.ph>*:not(.bgp){position:relative}
+.ssn{background:#0b0f16;border:1px solid #2a2340;border-left:3px solid #a78bfa;border-radius:14px;padding:14px 18px;margin:18px 0 4px;font-size:14.5px;line-height:1.85;color:#cbd5e1}
+.ssn b{color:#a78bfa;font-size:13px;display:block;margin-bottom:2px}.ssn a{color:#a78bfa;border-bottom:1px dashed rgba(167,139,250,.5)}
+.pcard .sb{font-size:11px;color:#a78bfa;letter-spacing:.02em}
 .pcard.soon{border-style:dashed;justify-content:center;text-align:center;color:#64748b;min-height:180px}
 .grp{margin:30px 0 4px}
 .grp h2{font-size:19px;color:#f1f5f9;margin:0 2px 4px}
@@ -557,6 +560,9 @@ def stock_page(lang, t, d, ST, cred):
             f'<div class="px"><b>${st["price"]:,.2f}</b><em>{pv(st["chg"], 2)}</em><small>{T(zh, "收盘价 · ", "Close · ")}{st["end"]:%Y-%m-%d}</small></div></div>{credit}</div>')
     toc = [("ov", T(zh, "公司", "Company")), ("pp", T(zh, "看点与风险", "Bull & bear")), ("ta", T(zh, "技术分析", "Technicals")), ("bt", T(zh, "走势与回测", "Price & backtest")), ("fn", T(zh, "财务", "Financials")), ("rel", T(zh, "相关", "Related"))]
     body = hero + '<nav class="toc">' + "".join(f'<a href="#{a}">{b}</a>' for a, b in toc) + "</nav>"
+    if S.get("since"):
+        body += (f'<div class="ssn"><b>{T(zh, f"季节限定 · {S['since']} 入选", f"Seasonal pick · added {S['since']}")}</b>{esc(X["season"])}'
+                 + (f' <a href="{p}{S["link"]}">{T(zh, "看行业数据 →", "Industry data →")}</a>' if S.get("link") else "") + "</div>")
     yl = st.get("yld") or 0
     pe, fpe = info.get("trailingPE"), info.get("forwardPE")
     body += kpis([(T(zh, "市值", "Market cap"), money(info.get("marketCap"), zh), T(zh, f"52 周 ${st['lo52']:,.0f}–{st['hi52']:,.0f}", f"52w ${st['lo52']:,.0f}–{st['hi52']:,.0f}"), ""),
@@ -633,7 +639,8 @@ def stock_page(lang, t, d, ST, cred):
     else:
         body += '<div class="pz"><p>' + T(zh, f'它是标普 500 成分股，持有 <a class="tk" href="{p}/etf/VOO.html">VOO</a> 就间接持有了它。',
                                           f'It is in the S&P 500, so <a class="tk" href="{p}/etf/VOO.html">VOO</a> holds it.') + "</p></div>"
-    body += '<div class="pcards">' + "".join(stock_card(x, lang, d, ST) for x in C.STOCK_ORDER if x != t) + "</div>"
+    peers = (C.SEASON_ORDER + C.STOCK_ORDER) if S.get("since") else C.STOCK_ORDER
+    body += '<div class="pcards">' + "".join(stock_card(x, lang, d, ST) for x in peers if x != t) + "</div>"
 
     title = T(zh, f"{X['name']}（{t}）：公司介绍、看点风险与历史回测", f"{X['name']} ({t}): business, bull and bear case, backtest")
     desc = T(zh, f"{X['name']}（{t}）{X['tag']}。市值、市盈率、股息、近 10 年回测与定投收益、最大回撤、年度营收和利润。",
@@ -652,7 +659,8 @@ def stock_card(x, lang, d, ST):
     f = x.replace(".", "-")
     return (f'<a class="pcard ph" href="{p}/stock/{x}.html"><div class="bgp" style="background-image:url(/assets/picks/photo/{f}.jpg)"></div>'
             f'<div class="top">{logo(x, 46)}<div><b>{x}</b><small>{esc(X["name"])}</small></div></div>{tah.chip(TA[x], zh, True) if x in TA else ""}'
-            f'<p>{esc(X["tag"])}</p><div class="sp">{spark(d["pr"][x])}</div><div class="mt">'
+            + (f'<span class="sb">{T(zh, f"季节限定 · {C.STOCK[x]['since'][:7]} 入选", f"Seasonal · added {C.STOCK[x]['since'][:7]}")}</span>' if C.STOCK[x].get("since") else "")
+            + f'<p>{esc(X["tag"])}</p><div class="sp">{spark(d["pr"][x])}</div><div class="mt">'
             f'<div><span>{T(zh, "近1年", "1Y")}</span><i>{pv(sx["1y"])}</i></div>'
             f'<div><span>{T(zh, "市值", "Mkt cap")}</span><i>{money(d["info"][x].get("marketCap"), zh)}</i></div>'
             f'<div><span>{T(zh, "市盈率", "P/E")}</span><i>{f"{pe:.0f}" if pe else "—"}</i></div></div></a>')
@@ -717,9 +725,11 @@ def stock_index(lang, d, ST):
     body += (f'<section class="grp"><h2>{T(zh, "长期精选", "Long-term picks")}</h2><p>{T(zh, "按我们关注的顺序排列。", "In no particular order of conviction.")}</p><div class="pcards">'
              + "".join(stock_card(x, lang, d, ST) for x in C.STOCK_ORDER) + "</div></section>")
     body += (f'<section class="grp"><h2>{T(zh, "季节限定", "Seasonal picks")}</h2><p>{T(zh, "某些公司只在特定的周期或季节值得关注，我们会写明入选的理由和时间，过季后保留记录。", "Some stocks matter only in a particular cycle or season. Each will note why and when it was added, and stay on record after its season ends.")}</p>'
-             f'<div class="pcards"><div class="pcard soon">{T(zh, "整理中，即将上线", "Coming soon")}</div></div></section>')
+             '<div class="pcards">' + "".join(stock_card(x, lang, d, ST) for x in C.SEASON_ORDER) + "</div>"
+             + "".join(f'<div class="ssn"><b>{esc(C.STOCK[x][lang]["name"])} · {x} · {T(zh, f"{C.STOCK[x]['since']} 入选", f"added {C.STOCK[x]['since']}")}</b>{esc(C.STOCK[x][lang]["season"])}</div>' for x in C.SEASON_ORDER)
+             + "</section>")
     rows = ""
-    for x in C.STOCK_ORDER:
+    for x in C.STOCK_ORDER + C.SEASON_ORDER:
         sx, ix = ST[x], d["info"][x]
         rows += (f'<tr><td><a class="tk" href="{p}/stock/{x}.html">{x}</a> <span class="mut">{esc(C.STOCK[x][lang]["name"])}</span></td><td>${sx["price"]:,.2f}</td><td>{money(ix.get("marketCap"), zh)}</td>'
                  f'<td>{tah.chip(TA[x], zh)}</td><td>{f"{ix["trailingPE"]:.1f}" if ix.get("trailingPE") else "—"}</td><td>{f"{sx["yld"]:.2f}%" if sx.get("yld") else "—"}</td><td>{pv(sx["ytd"])}</td><td>{pv(sx["1y"])}</td><td>{pv(sx["5y"])}</td><td>{pv(sx["10y"])}</td><td>{pv(sx["mdd"], sign=False)}</td></tr>')
@@ -732,8 +742,8 @@ def stock_index(lang, d, ST):
              f'<p style="margin-top:6px">{T(zh, "500 多只成分股各有单独页面：股价、市值、市盈率、股息、5 年走势、分析师目标价和同板块对比。", "500-plus constituents, each with its own page: price, market cap, P/E, yield, five-year chart, analyst targets and sector peers.")}</p></a>')
     body += full_table("stock", lang)
     title = T(zh, "精选个股：苹果、谷歌、Meta、特斯拉、摩根大通、伯克希尔、强生、万豪", "Stock picks: Apple, Alphabet, Meta, Tesla, JPMorgan, Berkshire, J&J, Marriott")
-    desc = T(zh, "我们长期关注的美股公司：公司介绍、看点与风险、近 10 年回测和定投收益、财务数据。",
-             "US companies we follow: business overview, bull and bear points, 10-year backtests with dollar-cost averaging, and financials.")
+    desc = T(zh, "我们长期关注的美股公司，以及季节限定的美光、闪迪和 Bloom Energy：公司介绍、看点与风险、近 10 年回测和定投收益、财务数据。",
+             "US companies we follow, plus seasonal picks Micron, Sandisk and Bloom Energy: business overview, bull and bear points, 10-year backtests with dollar-cost averaging, and financials.")
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": DOMAIN + path}
     return wrap(lang, path, title + " | ZX Capital", desc, body, {}, "/stock/", ld, [(T(zh, "精选个股", "Stock picks"), None)])
 
@@ -768,9 +778,9 @@ def main():
         out.append(stock_index(lang, d, ST))
         for t in C.ETF_ORDER:
             out.append(etf_page(lang, t, d, ST))
-        for t in C.STOCK_ORDER:
+        for t in C.STOCK_ORDER + C.SEASON_ORDER:
             out.append(stock_page(lang, t, d, ST, cred))
-    summ = {t: dict(price=ST[t].get("price"), y1=r4(ST[t]["1y"]), yld=r4(ST[t].get("yld"))) for t in C.ETF_ORDER + C.STOCK_ORDER}
+    summ = {t: dict(price=ST[t].get("price"), y1=r4(ST[t]["1y"]), yld=r4(ST[t].get("yld"))) for t in C.ETF_ORDER + C.STOCK_ORDER + C.SEASON_ORDER}
     for t, r in TA.items():
         summ[t]["score"] = round(r["score"], 2)
     with open(os.path.join(ROOT, "data", "picks.json"), "w", encoding="utf-8") as fh:

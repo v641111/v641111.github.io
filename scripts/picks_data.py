@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_DIR = os.path.join(ROOT, "assets", "picks")
 
 ETF_T = ["VOO", "VT", "QQQ", "SCHD", "SPYI", "QQQI", "JEPQ", "SOXX", "SMH", "SGOV"]
-STOCK_T = ["AAPL", "GOOGL", "META", "TSLA", "JPM", "BRK.B", "JNJ", "MAR"]
+STOCK_T = ["AAPL", "GOOGL", "META", "TSLA", "JPM", "BRK.B", "JNJ", "MAR", "MU", "SNDK", "BE"]  # last three: seasonal picks
 BENCH = ["SPY"]
 # ETFs that also get the technical section (the S&P 500 card on the homepage
 # links to VOO's arrows)
@@ -45,6 +45,9 @@ PHOTOS = {
     "BRK.B": "OmahaKiewitPlaza.jpg",
     "JNJ": "Johnson_&_Johnson_(J&J)_(55143119004).jpg",
     "MAR": "Marriott_International_Headquarters_01.jpg",
+    "MU": "Micron_Fab_in_Taichung,_Taiwan.jpeg",
+    "SNDK": "SanDisk_headquarters_in_Milpitas.gk.jpg",
+    "BE": "Bloom_Energy_Servers_at_eBay_HQ.jpg",
 }
 UA = {"User-Agent": "ZXCapitalSiteBuilder/1.0 (static site build script)"}
 

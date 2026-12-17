@@ -314,3 +314,52 @@ STOCK = {
     pros=["The largest brand portfolio and loyalty programme", "Asset-light fees: high margins, steady cash", "Steady buybacks and dividends", "A deep pipeline of new hotels"],
     cons=["Travel is cyclical", "Meaningful debt", "Slower recovery in some regions such as China", "Competition from short-term rentals"])),
 }
+
+
+# Seasonal picks: worth following only in a particular cycle. Each carries the
+# date it was added and why (season=…); they stay listed after the season ends.
+SEASON_ORDER = ["MU", "SNDK", "BE"]
+
+STOCK.update({
+"MU": dict(etfs=["VOO", "QQQ", "SOXX", "SMH"], tile="#ffffff", since="2026-12-16", link="/industry/memory/",
+  zh=dict(name="美光科技", full="Micron Technology, Inc.", tag="美国唯一的存储芯片大厂，HBM 让它站上 AI 存储超级周期的风口", hq="爱达荷州博伊西",
+    season="AI 服务器对 HBM 和高容量内存的需求，把 DRAM 和 NAND 推进了一轮少见的涨价周期。美光 2026 财年营收比上一年多了两倍多，净利润从 85 亿美元跳到 850 亿美元。股价在 2026 年 6 月见顶，到入选时已回落约四成。存储是典型的周期行业：合约价掉头、三大厂资本开支大幅加码、客户库存回升，任何一个出现都是过季信号。",
+    intro=["美光是全球三大 DRAM 内存厂之一（另外两家是三星和 SK 海力士），也是主要的 NAND 闪存厂商，总部在爱达荷州博伊西，晶圆厂分布在中国台湾、日本、新加坡和美国。DRAM 贡献了大部分收入，其中给 AI 加速卡配套的高带宽内存（HBM）是增长最快、利润最高的部分。",
+           "存储芯片是标准化产品，价格随供需大起大落，美光的利润也跟着剧烈波动：2023 财年还亏损 58 亿美元，到 2026 财年净利润已经超过 800 亿美元，毛利率升到八成左右。它的财年在 8 月底或 9 月初结束，下面财务数据里的年份是财年。"],
+    pros=["HBM 产能被 AI 芯片厂提前锁定，供不应求", "DRAM 和 NAND 合约价大幅上涨，利润弹性极大", "美国本土唯一的存储大厂，受益于芯片法案补贴和供应链本土化", "按预期利润算市盈率很低"],
+    cons=["存储是强周期行业，景气顶点往往正是市盈率最低的时候", "三星、SK 海力士和中国厂商扩产可能让价格转跌", "AI 资本开支一旦放缓，HBM 需求会首先受冲击", "股价波动极大，近一年最大跌幅可以超过三成"]),
+  en=dict(name="Micron", full="Micron Technology, Inc.", tag="America's only big memory maker, riding the AI memory super-cycle on HBM", hq="Boise, Idaho",
+    season="Demand from AI servers for HBM and high-capacity memory has pushed DRAM and NAND into an unusually strong pricing cycle. Micron's fiscal 2026 revenue more than tripled and net income jumped from $8.5 billion to $85 billion. The shares peaked in June 2026 and were about 40% below that high when added. Memory is a classic cyclical: falling contract prices, a big step-up in the big three's capex, or rising customer inventories would each signal that the season is over.",
+    intro=["Micron is one of the three big DRAM makers (with Samsung and SK hynix) and a major NAND flash supplier, headquartered in Boise, Idaho, with fabs in Taiwan, Japan, Singapore and the US. DRAM is most of revenue, and high-bandwidth memory (HBM) for AI accelerators is its fastest-growing, most profitable part.",
+           "Memory chips are commodities whose prices swing with supply and demand, and Micron's profits swing with them: a $5.8 billion loss in fiscal 2023, more than $80 billion of net income in fiscal 2026, with gross margins near 80%. The fiscal year ends in late August or early September, so the years below are fiscal years."],
+    pros=["HBM capacity pre-sold to AI chipmakers", "Soaring DRAM and NAND contract prices give huge operating leverage", "The only large US memory maker, helped by CHIPS Act subsidies and onshoring", "Low P/E on forward earnings"],
+    cons=["A deeply cyclical industry where the lowest P/E often marks the peak", "Capacity additions by Samsung, SK hynix and Chinese makers could turn prices", "HBM demand is first in line if AI capex slows", "Extreme volatility; drawdowns of 30%+ within a year are common"])),
+
+"SNDK": dict(etfs=["VOO"], tile="#ffffff", since="2026-12-16", link="/industry/memory/",
+  zh=dict(name="闪迪", full="Sandisk Corporation", tag="从西部数据分拆的 NAND 闪存公司，吃到企业级 SSD 和闪存涨价", hq="加州米尔皮塔斯",
+    season="NAND 闪存合约价大涨，AI 数据中心又在大量采购大容量企业级 SSD，闪迪 2026 财年从亏损转为净赚 114 亿美元。不过股价在 2026 年 6 月见顶后已经跌去七成多，市场在提前交易周期见顶。它几乎只做 NAND，比美光更纯粹，也更依赖价格：闪存价格见顶回落、行业库存回升，就是过季信号。",
+    intro=["闪迪做 NAND 闪存及其产品：数据中心和个人电脑用的固态硬盘（SSD）、手机和汽车里的嵌入式存储，以及消费者熟悉的 U 盘、存储卡和移动硬盘。它和日本铠侠（Kioxia）合资经营位于日本的晶圆厂，共同生产闪存颗粒。",
+           "闪迪 2016 年被西部数据收购，2025 年 2 月重新分拆独立上市，所以股价历史只有两年左右，下面的 10 年回测和长期指标会留空。公司在 2026 年 11 月按 1 拆 8 拆股，图表价格已经按拆股调整。它的财年在 6 月底结束，2025 财年的亏损主要来自分拆前后的商誉减值。公司不派息。"],
+    pros=["纯 NAND 标的，对闪存涨价的利润弹性最大", "AI 训练和推理带动大容量企业级 SSD 需求", "与铠侠合资，制造成本和规模有优势", "分拆后管理层专注单一业务"],
+    cons=["NAND 是比 DRAM 更拥挤、更容易过剩的市场", "三星、SK 海力士、长江存储等竞争者众多", "独立上市时间短，没有经历过完整的下行周期", "利润对价格极度敏感，周期反转时可能迅速转亏"]),
+  en=dict(name="Sandisk", full="Sandisk Corporation", tag="The NAND flash company spun out of Western Digital, riding enterprise SSDs and flash prices", hq="Milpitas, California",
+    season="NAND contract prices have surged and AI data centres are buying high-capacity enterprise SSDs in bulk; Sandisk swung from a loss to $11.4 billion of net income in fiscal 2026. The shares have since fallen more than 70% from their June 2026 peak as the market prices in a turn in the cycle. It is almost pure NAND, more so than Micron, and more exposed to price: flash prices peaking or industry inventories rebuilding would signal the end of the season.",
+    intro=["Sandisk makes NAND flash and the products built on it: solid-state drives for data centres and PCs, embedded storage for phones and cars, and the USB drives, memory cards and portable drives consumers know. It runs its Japanese fabs in a joint venture with Kioxia.",
+           "Western Digital bought Sandisk in 2016 and spun it off again in February 2025, so the share history is only about two years and the 10-year backtest and long-run figures are blank. It split its shares 8-for-1 in November 2026; charts are split-adjusted. The fiscal year ends in late June, and the fiscal 2025 loss mainly reflects goodwill impairment around the spin-off. It pays no dividend."],
+    pros=["A pure NAND play with the most leverage to flash prices", "AI training and inference driving high-capacity enterprise SSDs", "Scale and cost advantages from the Kioxia joint venture", "A focused management team after the spin-off"],
+    cons=["NAND is more crowded and more prone to gluts than DRAM", "Many rivals: Samsung, SK hynix, YMTC and others", "A short public history that has not seen a full downturn", "Profits are extremely price-sensitive and can vanish when the cycle turns"])),
+
+"BE": dict(etfs=["VOO"], tile="#ffffff", since="2026-12-16", link="/industry/power/",
+  zh=dict(name="Bloom Energy", full="Bloom Energy Corporation", tag="固体氧化物燃料电池厂商，给缺电的 AI 数据中心现场供电", hq="加州圣何塞",
+    season="AI 数据中心最大的瓶颈之一是电：电网接入要排队好几年，而 Bloom 的燃料电池可以在几个月内装在园区里直接发电。2026 年它的季度营收同比翻了一倍多，并开始稳定盈利；股价在 2026 年 6 月见顶，入选时已回落近一半。过季信号是电网和燃气轮机产能跟上、数据中心改回电网供电，或者新订单增速明显放缓。",
+    intro=["Bloom Energy 生产固体氧化物燃料电池发电系统（Bloom Energy Server），用天然气、沼气或氢气在现场发电，不需要燃烧，效率高于传统发电机组，可以做成数据中心、医院、工厂的主电源或备用电源。另外它也做电解槽，用于生产氢气。",
+           "公司长期亏损，2025 年全年仍小幅亏损，但随着 AI 数据中心订单放量，2026 年起季度利润转正，下面的年度财务数据还没有包含 2026 年。它和公用事业公司 AEP、资产管理公司 Brookfield、甲骨文等签了大额供电协议。公司不派息，股价波动在整个美股里都属于最剧烈的一档。"],
+    pros=["现场发电绕开电网排队，交付速度快", "数据中心订单放量，营收高速增长并开始盈利", "与 Brookfield、AEP 等大客户的长期合作", "燃料可以从天然气逐步过渡到沼气和氢气"],
+    cons=["依赖天然气，碳排放和燃料价格都是风险", "估值很高，按过去一年利润算市盈率超过一百倍", "电网扩容和燃气轮机产能释放后，优势可能缩小", "历史上长期亏损，股价波动极大"]),
+  en=dict(name="Bloom Energy", full="Bloom Energy Corporation", tag="Solid-oxide fuel cells powering power-starved AI data centres on site", hq="San Jose, California",
+    season="Power is one of the biggest bottlenecks for AI data centres: grid connections take years, while Bloom's fuel cells can be installed on campus and generating within months. Its quarterly revenue more than doubled year on year in 2026 and it turned steadily profitable; the shares peaked in June 2026 and were nearly 50% below that high when added. The season ends if grid and gas-turbine capacity catch up, data centres switch back to grid power, or new orders slow sharply.",
+    intro=["Bloom Energy makes solid-oxide fuel-cell power systems (the Bloom Energy Server) that generate electricity on site from natural gas, biogas or hydrogen without combustion, more efficiently than conventional generators. They serve as primary or backup power for data centres, hospitals and factories. Bloom also makes electrolysers for producing hydrogen.",
+           "The company lost money for years and still posted a small loss for 2025, but data-centre orders turned it profitable quarter by quarter in 2026; the annual figures below do not yet include 2026. It has large supply agreements with the utility AEP, the asset manager Brookfield and Oracle, among others. It pays no dividend, and its share price is among the most volatile in the US market."],
+    pros=["On-site power sidesteps years-long grid queues", "Data-centre orders driving rapid growth and new profits", "Long-term partnerships with Brookfield, AEP and others", "A path from natural gas to biogas and hydrogen"],
+    cons=["Reliance on natural gas brings emissions and fuel-price risk", "A rich valuation: over 100 times trailing earnings", "The edge may shrink as grid and turbine capacity expand", "A long loss-making history and extreme volatility"])),
+})

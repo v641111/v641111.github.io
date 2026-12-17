@@ -46,5 +46,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Marriott_International_Headquarters_01.jpg",
   "artist": "Farragutful",
   "license": "CC BY-SA 4.0"
+ },
+ "MU": {
+  "file": "Micron_Fab_in_Taichung,_Taiwan.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Micron_Fab_in_Taichung,_Taiwan.jpeg",
+  "artist": "Thingreenline4546",
+  "license": "CC BY-SA 4.0"
+ },
+ "SNDK": {
+  "file": "SanDisk_headquarters_in_Milpitas.gk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SanDisk_headquarters_in_Milpitas.gk.jpg",
+  "artist": "Grendelkhan",
+  "license": "CC BY-SA 3.0"
+ },
+ "BE": {
+  "file": "Bloom_Energy_Servers_at_eBay_HQ.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bloom_Energy_Servers_at_eBay_HQ.jpg",
+  "artist": "Bloom Energy",
+  "license": "CC BY 2.0"
  }
 }

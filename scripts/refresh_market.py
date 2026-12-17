@@ -510,7 +510,8 @@ def rebuild(asof, stale):
     # which runs after this; writing templates over them would undo it
     # whenever gen_picks fails.
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
-    from picks_content import ETF_ORDER, STOCK_ORDER
+    from picks_content import ETF_ORDER, STOCK_ORDER, SEASON_ORDER
+    STOCK_ORDER = STOCK_ORDER + SEASON_ORDER
     import page_analysis
     page_analysis.reset()
     g.EXTRA = page_analysis.render
