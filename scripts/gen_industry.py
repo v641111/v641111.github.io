@@ -808,8 +808,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A Tesla page follows robotaxi and FSD as they roll out.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“肿瘤新药”板块跟踪癌症疫苗和胰腺癌新药的临床试验。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A Tesla page follows robotaxi and FSD as they roll out, and an oncology group tracks cancer vaccines and new pancreatic cancer drugs through their trials.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -854,7 +854,30 @@ def hub_page(lang, M, HI):
     h += '<div class="ind-grid g2">'
     for href, f, t, d in cards:
         h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'
-    h += "</div></div>"
+    h += "</div>"
+    op = os.path.join(ROOT, "data", "oncology.json")
+    OS = (json.load(open(op, encoding="utf-8")).get("stocks") or {}) if os.path.exists(op) else {}
+    onc = []
+    for href, tk, col, nz, ne, tz, te, dz, de in (
+            ("cancer-vaccine", "MRNA", "#22d3ee", "Moderna", "Moderna", "癌症疫苗", "Cancer vaccines",
+             "Moderna 和默沙东的个体化 mRNA 疫苗在黑色素瘤三期成功，逐个癌种跟踪试验结果和进度，对照 BioNTech 等同类疫苗。",
+             "Moderna and Merck's personalised mRNA vaccine succeeded in a melanoma phase 3; trial results and progress cancer by cancer, with BioNTech's and others' vaccines alongside."),
+            ("pancreatic-cancer", "RVMD", "#fb923c", "Revolution Medicines", "Revolution Medicines", "胰腺癌", "Pancreatic cancer",
+             "Revolution Medicines 的口服 RAS 抑制剂让二线胰腺癌中位生存几乎翻倍并已获批，以及胰腺癌疫苗的尝试。",
+             "Revolution Medicines' oral RAS inhibitor nearly doubled median survival in second-line pancreatic cancer and is approved; plus the vaccine attempts.")):
+        x = OS.get(tk)
+        if not x or not x.get("spark") or x.get("ytd") is None:
+            continue
+        onc.append((f"{p}/industry/{href}/", fig(x["spark"], col, f"{'+' if x['ytd'] >= 0 else ''}{x['ytd']:.0f}%",
+                    T(zh, f"{nz}（{tk}）今年以来 · 截至 {x['asof']}", f"{ne} ({tk}) year to date · to {x['asof']}"), log=True), T(zh, tz, te), T(zh, dz, de)))
+    if onc:
+        h += h2(T(zh, "肿瘤新药", "Oncology"), T(zh, "临床试验状态每天从 ClinicalTrials.gov 自动读取，疗效数据逐条注明出处。不是医疗建议。",
+                                                 "Trial status is read from ClinicalTrials.gov every day; every efficacy number is sourced. Not medical advice."))
+        h += '<div class="ind-grid g2">'
+        for href, f, t, d in onc:
+            h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'
+        h += "</div>"
+    h += "</div>"
     h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": lede,
                            "url": "https://zxcapitalgroup.com" + path})
     g.page(path.lstrip("/") + "index.html", h)

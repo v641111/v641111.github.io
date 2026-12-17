@@ -15,7 +15,8 @@ Timetable (Asia/Taipei, every day):
   23:40  catch-up, in case the board was late or the first fetch failed
 
 Each refresh runs update_memory_spot.py, update_memory_stocks.py, update_industry_ai.py, update_tesla.py
-(robotaxi fleet, China/Europe monthly sales, TSLA) and the three page generators, and commits only when something changed, so a quiet slot costs
+(robotaxi fleet, China/Europe monthly sales, TSLA), update_oncology.py (ClinicalTrials.gov
+trial status and biotech share prices) and the four page generators, and commits only when something changed, so a quiet slot costs
 no Pages build.
 """
 import json
@@ -31,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -66,7 +67,8 @@ def refresh_and_push():
     if subprocess.run([py, "scripts/update_industry_ai.py"]).returncode != 0:
         print("industry_ai update failed; keeping last data", flush=True)
     subprocess.run([py, "scripts/update_tesla.py"])
-    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py"):
+    subprocess.run([py, "scripts/update_oncology.py"])
+    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py", "scripts/gen_industry_onco.py"):
         if subprocess.run([py, gen]).returncode != 0:
             print(f"{gen} failed, skipping commit", flush=True)
             subprocess.run(["git", "checkout", "--", *PATHS])

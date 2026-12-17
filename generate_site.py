@@ -107,6 +107,8 @@ SECTIONS = [
         ("/industry/optical/", "Optical Modules", "光模块"),
         ("/industry/power/", "Power", "电力"),
         ("/industry/tesla/", "Tesla", "特斯拉"),
+        ("/industry/cancer-vaccine/", "Cancer Vaccines", "癌症疫苗"),
+        ("/industry/pancreatic-cancer/", "Pancreatic Cancer", "胰腺癌"),
     ]),
     ("tools", "Tools", "工具", [
         ("/calculator/fire-cities/", "FIRE City Ranking", "FIRE 城市榜"),
@@ -2728,6 +2730,8 @@ def gen_sitemap():
         for _s in ('ai', 'optical', 'power'):
             add(f'{p}/industry/{_s}/', 'monthly', '0.9')
         add(f'{p}/industry/tesla/', 'daily', '0.9')
+        add(f'{p}/industry/cancer-vaccine/', 'daily', '0.9')
+        add(f'{p}/industry/pancreatic-cancer/', 'daily', '0.9')
         add(f'{p}/calculator/fire-cities/', 'monthly', '0.9')
         add(f'{p}/a-share/new-funds/', 'daily', '0.9')
         add(f'{p}/calculator/', 'weekly', '0.9')
