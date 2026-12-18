@@ -229,6 +229,17 @@ body{overflow-x:clip}
 .prose{max-width:760px}
 .prose p{color:#94a3b8;font-size:14.5px;line-height:1.9;margin-bottom:14px}
 .prose h2{font-size:20px;color:#f1f5f9;margin:36px 0 12px;letter-spacing:-.02em}
+.nws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:64px}
+.nw{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid #161d2a;border-radius:14px;background:#0b0f16;color:inherit;transition:border-color .15s}
+.nw:hover{border-color:#00dc82}
+.nw-t{font-size:15px;font-weight:700;color:#f1f5f9;display:flex;align-items:center;gap:8px}
+.nw-t i{font-style:normal;font-size:10px;font-weight:700;color:#04120b;background:#00dc82;border-radius:999px;padding:1px 7px}
+.nw-d{font-size:12.5px;color:#94a3b8;line-height:1.7}
+.hkl{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+.hkl th{font-weight:500;color:#64748b;text-align:right;padding:6px 0;border-bottom:1px solid #161d2a;text-transform:none;letter-spacing:0}
+.hkl td{text-align:right;padding:7px 0;border-bottom:1px solid rgba(22,29,42,.7);color:#cbd5e1;font-family:'Space Mono',monospace;white-space:nowrap}
+.hkl th:first-child,.hkl td:first-child{text-align:left;font-family:inherit;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.hkl td.u{color:var(--hk-up)}.hkl td.d{color:var(--hk-dn)}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:64px}
 .qc{position:relative;background:linear-gradient(180deg,#0e131b,#0b0f16);border:1px solid #161d2a;border-radius:18px;padding:24px 24px 20px;
  display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,box-shadow .2s}
@@ -255,6 +266,7 @@ body{overflow-x:clip}
 .qnote{font-size:11.5px;color:#64748b;line-height:1.7;margin:-48px 0 64px}
 @media(max-width:980px){
  .qs{grid-template-columns:1fr}.qnote{margin-top:-46px}
+ .nws{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hhero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
  .mkts{grid-template-columns:1fr}
  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -263,6 +275,7 @@ body{overflow-x:clip}
 @media(max-width:620px){
  .hx{padding:0 16px}
  .more{grid-template-columns:1fr}
+ .nws{grid-template-columns:1fr}
  .wxs{grid-template-columns:1fr}
  .bookband{grid-template-columns:84px 1fr;gap:16px;padding:18px}.bookband img{width:84px;height:134px}.bookband h3{font-size:18px}.bookband p{display:none}
  .hbook{grid-template-columns:110px 1fr;gap:18px;padding:18px}.hb-cover{transform:none}.hb-cover img{width:110px;height:176px}.hb-t h2{font-size:19px}.hb-t p{display:none}
@@ -298,7 +311,7 @@ document.querySelectorAll('.ipo[data-close]').forEach(function(r){
   st.textContent=(zh?'待上市 ':'Listing ')+(l?l.slice(5).replace('-','/'):'')}});
 var n=document.getElementById('hk-open');if(n)n.textContent=open;
 })();
-</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "美国在售房价地图", "description": "全美在售房源挂牌中位价地图（Realtor.com，2026 年 11 月）：缩小看各县，放大到城市后显示每个邮编。可切换每平方英尺价格、同比涨跌、在售天数、库存变化和降价房源占比，也可以按邮编或城市名搜索。", "url": "https://zxcapitalgroup.com/zh/realestate/map/", "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": true, "dateModified": "2026-12-16", "license": "https://zxcapitalgroup.com/zh/about.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://zxcapitalgroup.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "美国房价指数", "item": "https://zxcapitalgroup.com/zh/realestate/"}, {"@type": "ListItem", "position": 3, "name": "美国在售房价地图", "item": "https://zxcapitalgroup.com/zh/realestate/map/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "地图上的价格是什么价？", "acceptedAnswer": {"@type": "Answer", "text": "是 Realtor.com 上当月在售房源的挂牌中位价，即卖家要价的中位数，不是成交价。邮编层面房源少的地方波动较大，看县的颜色更稳。"}}, {"@type": "Question", "name": "能看到单套房源吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。单套房源数据属于 MLS 和各房产网站，不能公开转载；这里给的是每个邮编、每个县的汇总统计，适合比较地区之间的价格水平和冷热。"}}]}]}</script><script>var RE={"zh":true,"cty":"/data/re-county.json?v=765efeed3625","zip":"/data/re-zip.json?v=765efeed3625","topo":"/assets/us-counties-10m.json","js":"/assets/maplibre-gl.js?v=3a542956"};</script><script src="/assets/re-chart.js?v=3adac590"></script><script>
+</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "美国在售房价地图", "description": "全美在售房源挂牌中位价地图（Realtor.com，2026 年 11 月）：缩小看各县，放大到城市后显示每个邮编。可切换每平方英尺价格、同比涨跌、在售天数、库存变化和降价房源占比，也可以按邮编或城市名搜索。", "url": "https://zxcapitalgroup.com/zh/realestate/map/", "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": true, "dateModified": "2026-12-18", "license": "https://zxcapitalgroup.com/zh/about.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://zxcapitalgroup.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "美国房价指数", "item": "https://zxcapitalgroup.com/zh/realestate/"}, {"@type": "ListItem", "position": 3, "name": "美国在售房价地图", "item": "https://zxcapitalgroup.com/zh/realestate/map/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "地图上的价格是什么价？", "acceptedAnswer": {"@type": "Answer", "text": "是 Realtor.com 上当月在售房源的挂牌中位价，即卖家要价的中位数，不是成交价。邮编层面房源少的地方波动较大，看县的颜色更稳。"}}, {"@type": "Question", "name": "能看到单套房源吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。单套房源数据属于 MLS 和各房产网站，不能公开转载；这里给的是每个邮编、每个县的汇总统计，适合比较地区之间的价格水平和冷热。"}}]}]}</script><script>var RE={"zh":true,"cty":"/data/re-county.json?v=2134a60ce2ab","zip":"/data/re-zip.json?v=2134a60ce2ab","topo":"/assets/us-counties-10m.json","js":"/assets/maplibre-gl.js?v=3a542956"};</script><script src="/assets/re-chart.js?v=3adac590"></script><script>
 var K='p',CTY=null,ZIP=null,map,pop,STY='https://tiles.openfreemap.org/styles/dark';
 var SEQ=['#0e3d7e','#0f4a96','#1757ac','#1b64be','#2370cd','#338ced','#6aabf1','#9dc8f7','#cce3fd'],
 SQ11=['#0e3d7e','#0f4a96','#1757ac','#1b64be','#2370cd','#257de0','#338ced','#6aabf1','#84b9f3','#b6d5f8','#cce3fd'],
