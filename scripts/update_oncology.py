@@ -2,7 +2,8 @@
 
     python scripts/update_oncology.py
 
-Reads the trial list (NCT numbers) and tickers from content/oncology.json and
+Reads the trial list (NCT numbers under cancers[].programs[].trials) and tickers
+from content/oncology.json and
 writes data/oncology.json: each trial's status, phase, enrolment, primary
 completion date and last registry update from the ClinicalTrials.gov API (v2,
 public, no key), and daily quotes from Yahoo Finance. Run by industry_loop.py.
@@ -74,14 +75,16 @@ def stocks(tickers, old):
         pe = ms.num(info.get("trailingPE"))
         mcap = ms.num(info.get("marketCap"))
         out[t] = dict(q, pe=ms.r(pe, 3) if pe and 0 < pe < 1000 else None, mcap_usd=ms.r(mcap, 4) if mcap else None, next=nd)
+        if t in old and old[t].get("asof", "") > out[t]["asof"]:
+            out[t] = old[t]  # Yahoo sometimes drops the latest bar; never go backwards
     return out
 
 
 def main():
     C = json.load(open(CONTENT, encoding="utf-8"))
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
-    ids = sorted({t["nct"] for k in ("vaccine", "pancreatic") for t in C[k]["trials"]})
-    tick = sorted({s[0] for k in ("vaccine", "pancreatic") for s in C[k]["stocks"]})
+    ids = sorted({t[0] for c in C["cancers"] for pr in c["programs"] for t in pr.get("trials", [])})
+    tick = sorted({s[0] for s in C["stocks"]})
     out = dict(old)
     out["_doc"] = "Written by scripts/update_oncology.py: ClinicalTrials.gov status and Yahoo Finance quotes."
     try:

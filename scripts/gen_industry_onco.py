@@ -1,16 +1,18 @@
-"""Oncology pages of the industry section ("肿瘤新药"):
-
-    /industry/cancer-vaccine/     personalised cancer vaccines, Moderna/Merck's
-                                  intismeran first, cancer by cancer
-    /industry/pancreatic-cancer/  Revolution Medicines' daraxonrasib and the
-                                  vaccines being tried in pancreatic cancer
-    (+ /zh/ for both)
+"""Cancer vaccine page of the industry section: /industry/cancer-vaccine/ (+ /zh/).
 
     python scripts/gen_industry_onco.py
 
-Reads content/oncology.json (hand-kept results, settings, news and sources,
-each with a link) and data/oncology.json (update_oncology.py: trial status,
-phase, enrolment and dates from ClinicalTrials.gov, share prices from Yahoo).
+The major cancers ranked by how deadly they are (US five-year survival from
+ACS Cancer statistics 2026, world deaths from GLOBOCAN 2024, China from the
+NCC 2022 report), how survival and death rates have moved, and one tab per
+cancer with the latest result of every vaccine (or, for pancreatic cancer,
+the RAS inhibitor that is not a vaccine) and the live registry status of its
+trials.
+
+Reads content/oncology.json (hand-kept, every result linked to its source) and
+data/oncology.json (update_oncology.py: ClinicalTrials.gov status and Yahoo
+quotes). /industry/pancreatic-cancer/ was merged into this page; its old URL is
+written as a redirect stub to the pancreatic tab.
 """
 import datetime
 import json
@@ -24,133 +26,146 @@ import gen_industry as gi  # noqa: E402
 import seo  # noqa: E402
 sys.argv = _argv
 gh, ui, g, esc, T = gi.gh, gi.ui, gi.g, gi.esc, gi.T
-h2, kpis, pc, spark = gi.h2, gi.kpis, gi.pc, gi.spark
+h2, pc, spark = gi.h2, gi.pc, gi.spark
 
-VAX, PAN = "/industry/cancer-vaccine/", "/industry/pancreatic-cancer/"
+VAX, OLD_PAN = "/industry/cancer-vaccine/", "/industry/pancreatic-cancer/"
+RANK = ["approved", "prevent", "pos", "early", "ongoing", "neg", "stop", "none"]
+COL = {"approved": "#22d3ee", "prevent": "#22d3ee", "pos": "#00dc82", "early": "#f0a050", "ongoing": "#60a5fa",
+       "neg": "#f04a5a", "stop": "#64748b", "none": "#475569"}
 
 CSS = """
-.on-warn{background:#0b0f16;border:1px solid rgba(240,160,80,.45);border-left:3px solid #f0a050;border-radius:12px;padding:12px 16px;margin:4px 0 18px;font-size:13px;line-height:1.8;color:#94a3b8}
-.on-warn b{color:#f0a050}
-.on-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 16px}
-.on-c{background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:7px}
-.on-c h3{margin:0;font-size:16px;color:#f1f5f9;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.on-c h3 small{font-size:11.5px;color:#64748b;font-weight:500;white-space:nowrap}
-.on-c p{margin:0;font-size:12.5px;line-height:1.7;color:#94a3b8}
-.on-c .tg{display:flex;flex-wrap:wrap;gap:5px}
-.on-g{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;white-space:nowrap;border:1px solid #334155;color:#94a3b8;line-height:18px}
-.on-g.pos{border-color:#00dc82;color:#00dc82}.on-g.neg{border-color:#f04a5a;color:#f04a5a}.on-g.early{border-color:#f0a050;color:#f0a050}.on-g.stop{border-color:#64748b;color:#64748b}
-.on-st{font-size:12px;white-space:nowrap}.on-st.r{color:#00dc82}.on-st.a{color:#60a5fa}.on-st.t{color:#f04a5a}.on-st.c{color:#a78bfa}.on-st.n{color:#94a3b8}
-.on-tb td{vertical-align:top}
-.on-tb td small{display:block;color:#64748b;font-size:11px;font-weight:400;margin-top:2px}
-.on-tb td.nm{font-family:inherit;text-align:left;white-space:nowrap}
-.on-tb td.nm a{color:#e2e8f0;font-weight:600;border-bottom:1px dashed #334155}.on-tb td.nm a:hover{color:#00dc82}
-.on-tb td.nm small,.on-tb td.tx small{display:block;color:#64748b;font-size:11px;font-weight:400;margin-top:2px}
-.on-tb td.tx{font-family:inherit;text-align:left;color:#94a3b8;white-space:normal;min-width:260px;line-height:1.7;font-size:12.5px}
-.on-tb td.tx a{color:#64748b;font-size:11.5px;white-space:nowrap}
-.on-tb td.ce{font-family:inherit;text-align:left;white-space:normal;min-width:120px;color:#cbd5e1;font-size:12.5px}
-.on-tb td.ce small{display:block;color:#64748b;font-size:11px}
-.on-ex{list-style:none;counter-reset:s;margin:6px 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.on-ex li{counter-increment:s;background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.75;color:#94a3b8}
-.on-ex li:before{content:counter(s);display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:rgba(0,220,130,.12);color:#00dc82;font-weight:700;font-size:12px;margin-bottom:6px}
-.on-ex li b{display:block;color:#e2e8f0;font-size:13.5px;margin-bottom:2px}
-.on-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:4px 0 6px}
-.on-bars h4{margin:0 0 8px;font-size:13px;color:#cbd5e1;font-weight:600}
-.on-bar{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;margin:7px 0;font-size:12.5px;color:#94a3b8}
-.on-bar span.t{height:22px;border-radius:0 4px 4px 0;position:relative;min-width:2px}
-.on-bar span.t em{position:absolute;left:calc(100% + 8px);top:0;line-height:22px;font-style:normal;font-family:'Space Mono',monospace;color:#e2e8f0;font-size:12.5px;white-space:nowrap}
-.on-bar .d{background:#00dc82}.on-bar .c{background:#475569}
-.on-next{margin:6px 0 16px;padding-left:20px;color:#94a3b8;font-size:13.5px;line-height:1.85}
-.on-next li{margin:4px 0}
-.on-x{display:flex;gap:14px;align-items:center;background:#0b0f16;border:1px solid #161d2a;border-radius:14px;padding:14px 18px;margin:28px 0 8px;transition:border-color .2s}
-.on-x:hover{border-color:#00dc82}.on-x b{color:#f1f5f9;font-size:15px;display:block;margin-bottom:2px}.on-x span{color:#94a3b8;font-size:13px;line-height:1.7}
-.on-x i{font-style:normal;color:#00dc82;font-size:20px;margin-left:auto}
-@media(max-width:860px){.on-ex{grid-template-columns:1fr 1fr}.on-bars{grid-template-columns:1fr}}
-@media(max-width:520px){.on-ex{grid-template-columns:1fr}.on-bar{grid-template-columns:80px 1fr}}
+.oc-warn{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(90deg,rgba(240,74,90,.12),rgba(240,74,90,.03));border:1px solid rgba(240,74,90,.55);border-radius:14px;padding:16px 18px;margin:6px 0 22px}
+.oc-warn i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#f04a5a;color:#0b0f16;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+.oc-warn b{display:block;color:#fecdd3;font-size:16px;margin-bottom:4px}
+.oc-warn p{margin:0;color:#cbd5e1;font-size:13.5px;line-height:1.8}
+.oc-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.oc-kpi div{background:#0b0f16;border:1px solid #161d2a;border-radius:14px;padding:14px 16px}
+.oc-kpi small{display:block;color:#64748b;font-size:12px;margin-bottom:6px}
+.oc-kpi b{display:block;font-family:'Space Mono',monospace;font-size:26px;color:#f1f5f9;line-height:1.15;letter-spacing:-.02em}
+.oc-kpi b s{text-decoration:none;color:#64748b;font-size:18px}
+.oc-kpi em{display:block;font-style:normal;color:#94a3b8;font-size:12px;margin-top:5px;line-height:1.5}
+.oc-sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:12.5px;color:#64748b}
+.oc-sort button{background:#0b0f16;border:1px solid #1c2433;color:#94a3b8;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.oc-sort button.on{border-color:#00dc82;color:#00dc82;background:rgba(0,220,130,.08)}
+.oc-rk{border:1px solid #161d2a;border-radius:14px;background:#0b0f16;overflow:auto;margin-bottom:8px}
+.oc-rk table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.oc-rk th{text-align:left;font-weight:500;color:#64748b;font-size:12px;padding:10px 12px;border-bottom:1px solid #1c2433;white-space:nowrap;background:#0e131b}
+.oc-rk td{padding:10px 12px;border-bottom:1px solid rgba(28,36,51,.6);vertical-align:middle}
+.oc-rk tbody tr{cursor:pointer;transition:background .15s}.oc-rk tbody tr:hover td{background:rgba(255,255,255,.025)}
+.oc-rk td.n{color:#475569;font-family:'Space Mono',monospace;width:28px}
+.oc-rk td.c b{color:#f1f5f9;font-size:14px;font-weight:600;white-space:nowrap}
+.oc-rk td.c small{display:block;color:#64748b;font-size:11px}
+.oc-num{font-family:'Space Mono',monospace;color:#e2e8f0;white-space:nowrap}
+.oc-bar{height:6px;border-radius:0 3px 3px 0;background:#f04a5a;opacity:.75;margin-top:5px;min-width:2px}
+.oc-trk{position:relative;height:18px;min-width:180px}
+.oc-trk:before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:#1c2433;border-radius:2px}
+.oc-trk .ln{position:absolute;top:8px;height:2px;background:linear-gradient(90deg,#475569,#00dc82)}
+.oc-trk .d0,.oc-trk .d1,.oc-trk .d2{position:absolute;top:4px;width:10px;height:10px;border-radius:50%;margin-left:-5px}
+.oc-trk .d0{border:2px solid #64748b;background:#0b0f16}.oc-trk .d1{background:#64748b;width:6px;height:6px;top:6px;margin-left:-3px}.oc-trk .d2{background:#00dc82;box-shadow:0 0 0 2px #0b0f16}
+.oc-sv{display:flex;align-items:center;gap:10px}.oc-sv span{font-family:'Space Mono',monospace;font-size:12px;color:#94a3b8;white-space:nowrap;min-width:78px}.oc-sv span b{color:#f1f5f9;font-size:13.5px}
+.oc-tr{font-family:'Space Mono',monospace;font-size:12.5px;white-space:nowrap}
+.oc-st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:18px}
+.oc-st:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.oc-cap{font-size:12px;color:#64748b;line-height:1.75;margin:6px 2px 0}
+.oc-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#94a3b8;margin:0 2px 10px}
+.oc-leg span{display:inline-flex;align-items:center;gap:6px}.oc-leg i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.oc-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:4px 0 0;scrollbar-width:thin;position:sticky;top:60px;z-index:5;background:#06080d}
+.oc-tabs button{flex:none;background:#0b0f16;border:1px solid #1c2433;color:#94a3b8;border-radius:10px;padding:8px 13px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.oc-tabs button i{width:7px;height:7px;border-radius:50%;flex:none}
+.oc-tabs button.on{border-color:#00dc82;color:#f1f5f9;background:rgba(0,220,130,.08)}
+.oc-pn{display:none;border:1px solid #161d2a;border-radius:16px;background:linear-gradient(180deg,#0d131c,#0a0e14);padding:20px 20px 16px;margin-bottom:10px}
+.oc-pn.on{display:block}
+.oc-ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.oc-ph h3{margin:0;font-size:24px;color:#f8fafc}
+.oc-ph h3 small{display:block;font-size:12px;color:#64748b;font-weight:500;margin-top:4px}
+.oc-big{display:flex;gap:10px;flex-wrap:wrap}
+.oc-big div{background:rgba(6,8,13,.6);border:1px solid #1c2433;border-radius:12px;padding:8px 12px;min-width:110px}
+.oc-big small{display:block;font-size:11px;color:#64748b;margin-bottom:2px}
+.oc-big b{font-family:'Space Mono',monospace;font-size:17px;color:#f1f5f9}
+.oc-big b.g{color:#00dc82}.oc-big b.r{color:#f04a5a}
+.oc-txt{color:#cbd5e1;font-size:14px;line-height:1.9;margin:4px 0 14px}
+.oc-stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.oc-stg div{font-size:12px;color:#94a3b8}
+.oc-stg div b{font-family:'Space Mono',monospace;color:#f1f5f9;font-size:15px;margin-left:6px}
+.oc-stg span{display:block;height:6px;border-radius:3px;background:#1c2433;margin-top:6px;overflow:hidden}
+.oc-stg span i{display:block;height:100%;background:#00dc82;border-radius:3px}
+.oc-h4{font-size:13px;color:#94a3b8;font-weight:600;margin:4px 0 10px;letter-spacing:.02em}
+.oc-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.oc-pg>div{background:#0b0f16;border:1px solid #161d2a;border-left:3px solid var(--c);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:7px}
+.oc-pg>div.w{grid-column:1/-1}
+.oc-pg h5{margin:0;font-size:15px;color:#f1f5f9;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.oc-pg h5 small{display:block;font-size:11.5px;color:#64748b;font-weight:500;margin-top:2px}
+.oc-pg p{margin:0;font-size:13px;line-height:1.8;color:#94a3b8}
+.oc-pg a.s{font-size:11.5px;color:#64748b}.oc-pg a.s:hover{color:#00dc82}
+.oc-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:4px 0 2px}
+.oc-bars h6{margin:0 0 6px;font-size:12px;color:#cbd5e1;font-weight:600}
+.oc-b{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;margin:5px 0;font-size:12px;color:#94a3b8}
+.oc-b span.t{height:18px;border-radius:0 4px 4px 0;position:relative}
+.oc-b span.t em{position:absolute;left:calc(100% + 6px);top:0;line-height:18px;font-style:normal;font-family:'Space Mono',monospace;color:#e2e8f0;font-size:12px}
+details.oc-tr2{margin-top:12px}
+details.oc-tr2 summary{cursor:pointer;color:#64748b;font-size:12.5px}
+details.oc-tr2 summary:hover{color:#00dc82}
+.oc-tt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.oc-tt td{padding:7px 8px;border-bottom:1px solid rgba(28,36,51,.6);color:#94a3b8;vertical-align:top}
+.oc-tt td a{color:#e2e8f0;font-weight:600}.oc-tt td small{display:block;color:#64748b;font-size:11px}
+.oc-tt .r{color:#00dc82}.oc-tt .a{color:#60a5fa}.oc-tt .t{color:#f04a5a}.oc-tt .c{color:#a78bfa}
+@media(max-width:860px){.oc-kpi{grid-template-columns:1fr 1fr}.oc-pg,.oc-bars{grid-template-columns:1fr}}
+@media(max-width:520px){.oc-kpi b{font-size:21px}.oc-pn{padding:14px 12px}.oc-ph h3{font-size:20px}.oc-stg{grid-template-columns:1fr}.oc-tabs{top:56px}}
 """
 
-STATUS = {
-    "RECRUITING": ("招募中", "Recruiting", "r"),
-    "NOT_YET_RECRUITING": ("尚未开始招募", "Not yet recruiting", "n"),
-    "ACTIVE_NOT_RECRUITING": ("进行中，已停止招募", "Active, not recruiting", "a"),
-    "ENROLLING_BY_INVITATION": ("受邀入组", "Enrolling by invitation", "r"),
-    "COMPLETED": ("已完成", "Completed", "c"),
-    "TERMINATED": ("已终止", "Terminated", "t"),
-    "SUSPENDED": ("暂停", "Suspended", "t"),
-    "WITHDRAWN": ("已撤回", "Withdrawn", "t"),
-    "APPROVED_FOR_MARKETING": ("已批准上市", "Approved for marketing", "c"),
-}
-GRADE = {"pos": ("达到主要终点", "Met primary endpoint"), "early": ("早期信号", "Early signal"),
-         "neg": ("未达终点 / 不利", "Missed / unfavourable"), "stop": ("已终止", "Stopped")}
-GORDER = ["pos", "early", "neg", "stop"]
+JS = r"""
+(function(){
+var tabs=document.querySelectorAll('.oc-tabs button'),pns=document.querySelectorAll('.oc-pn');
+function show(k,scroll){var ok=false;tabs.forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('on',on);if(on){ok=true;var bar=b.parentNode;bar.scrollLeft=b.offsetLeft-bar.clientWidth/2+b.clientWidth/2}});
+ if(!ok)return;pns.forEach(function(p){p.classList.toggle('on',p.id==='c-'+k)});
+ if(scroll){var t=document.getElementById('oc-cancers');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:scroll==='jump'?'auto':'smooth'})}}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)})});
+document.querySelectorAll('.oc-rk tbody tr').forEach(function(r){r.addEventListener('click',function(){show(r.dataset.k,true);history.replaceState(null,'','#'+r.dataset.k)})});
+var h=location.hash.slice(1);if(h){show(h);window.addEventListener('load',function(){setTimeout(function(){show(h,'jump')},150)})}
+var sb=document.querySelectorAll('.oc-sort button'),tb=document.querySelector('.oc-rk tbody');
+sb.forEach(function(b){b.addEventListener('click',function(){sb.forEach(function(x){x.classList.toggle('on',x===b)});
+ var key=b.dataset.s,dir=key==='surv'?1:-1,rows=Array.prototype.slice.call(tb.children);
+ rows.sort(function(a,c){return dir*(+a.dataset[key]-(+c.dataset[key]))});
+ rows.forEach(function(r,i){r.querySelector('.n').textContent=i+1;tb.appendChild(r)})})});
+})();
+"""
+
+TT = {"RECRUITING": ("招募中", "Recruiting", "r"), "NOT_YET_RECRUITING": ("尚未招募", "Not yet recruiting", ""),
+      "ACTIVE_NOT_RECRUITING": ("进行中，停止招募", "Active, not recruiting", "a"), "COMPLETED": ("已完成", "Completed", "c"),
+      "TERMINATED": ("已终止", "Terminated", "t"), "WITHDRAWN": ("已撤回", "Withdrawn", "t"), "UNKNOWN": ("状态未知", "Unknown", ""),
+      "SUSPENDED": ("暂停", "Suspended", "t")}
+
+
+def st_chip(C, s, zh):
+    return f'<span class="oc-st" style="color:{COL[s]};border-color:{COL[s]}66">{C["status"][s][0 if zh else 1]}</span>'
+
+
+def best(c):
+    return min((p["st"] for p in c["programs"]), key=RANK.index)
+
+
+def wan(v, zh):
+    """People count: 万 in Chinese, k/M in English."""
+    if zh:
+        return f"{v / 1e4:,.1f} 万" if v < 1e6 else f"{v / 1e4:,.0f} 万"
+    return f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v / 1e3:,.0f}k"
+
+
+def cnw(v, zh):
+    """China figures are given in units of 10,000 people."""
+    return wan(v * 1e4, zh)
 
 
 def phase(ph, zh):
     n = [x.replace("PHASE", "") for x in ph or [] if x.startswith("PHASE")]
-    if not n:
-        return "—"
-    return ("/".join(n) + " 期") if zh else ("Phase " + "/".join(n))
+    return ("—" if not n else ("/".join(n) + " 期") if zh else "Phase " + "/".join(n))
 
 
-def ymd(s, zh):
-    if not s:
-        return "—"
-    p = s.split("-")
-    if zh:
-        return f"{p[0]}年{int(p[1])}月" if len(p) >= 2 else f"{p[0]}年"
-    return s[:7]
+def pct(v):
+    return ">99%" if v >= 99 else f"{v}%"
 
 
-def status(tr, R, zh):
-    st = tr.get("status") or (R or {}).get("status")
-    a, b, c = STATUS.get(st, (st or "—", st or "—", "n"))
-    note = ""
-    if tr.get("status") and R and R.get("status") != tr["status"]:
-        note = T(zh, "<small>公司已宣布，登记尚未更新</small>", "<small>Announced; registry not yet updated</small>")
-    return f'<span class="on-st {c}">{T(zh, a, b)}</span>{note}'
-
-
-def grade_tag(g_, zh):
-    if not g_:
-        return ""
-    return f'<span class="on-g {g_}">{T(zh, *GRADE[g_])}</span>'
-
-
-def enrol(R, zh):
-    if not R or R.get("n") is None:
-        return "—"
-    est = R.get("n_type") == "ESTIMATED"
-    return f'{R["n"]:,}' + (T(zh, "<small>计划</small>", "<small>planned</small>") if est else T(zh, "<small>实际</small>", "<small>actual</small>"))
-
-
-def ct(nct):
-    return f"https://clinicaltrials.gov/study/{nct}"
-
-
-def result_cell(tr, zh):
-    r = tr.get("result_zh" if zh else "result_en")
-    if not r:
-        return f'<td class="tx mut">{T(zh, "尚未公布疗效数据", "No efficacy data yet")}</td>'
-    src = f' <a href="{tr["url"]}" target="_blank" rel="noopener">{esc(tr.get("src", T(zh, "来源", "source")))} ↗</a>' if tr.get("url") else ""
-    return f'<td class="tx">{grade_tag(tr.get("grade"), zh)} {esc(r)}{src}</td>'
-
-
-def header(zh, p, path, title, lede, meta, short):
-    h = gi.shell("zh" if zh else "en", short, lede, path).replace("</style></head>", CSS + "</style></head>")
-    h += (f'<header class="hub-h">{gi.crumbs(zh, p, [("/industry/", T(zh, "行业研究", "Industry research")), (None, short)])}'
-          f'<h1>{esc(title)}</h1><p>{esc(lede)}</p><div class="meta">{meta}</div></header>')
-    h += ('<div class="on-warn">' + T(zh, "<b>不是医疗建议。</b>本页整理已公开的临床试验结果，用来理解相关公司和行业，不能用来做治疗决定。除特别注明已获批的药物外，这里的疗法都还在试验阶段。患者请与主治医生讨论，或在 ClinicalTrials.gov 查找可以参加的试验。",
-                                      "<b>Not medical advice.</b> This page collects published trial results to help understand the companies and the field; it is not a basis for treatment decisions. Apart from drugs marked as approved, everything here is still experimental. Patients should talk to their oncologist or look for open trials on ClinicalTrials.gov.") + "</div>")
-    return h
-
-
-def meta_line(zh, D, C):
-    tf = (D.get("trials_fetched") or "")[:10] or "—"
-    asof = max((x["asof"] for x in (D.get("stocks") or {}).values()), default="—")
-    return T(zh, f"<b>试验状态截至 {tf}</b>（ClinicalTrials.gov）· 股价截至 {asof} · 疗效数据人工整理截至 {C['updated']} · 每天自动更新",
-             f"<b>Trial status to {tf}</b> (ClinicalTrials.gov) · prices to {asof} · efficacy data hand-checked to {C['updated']} · refreshed daily")
-
-
-def stocks_table(zh, p, rows, S):
+def stocks_table(zh, rows, S):
     h = ('<div class="ut zx-tb"><table><thead><tr><th>' + T(zh, "公司", "Company") + "</th><th>" + T(zh, "股价", "Price") + "</th><th>" + T(zh, "今日", "Day")
          + "</th><th>" + T(zh, "近1月", "1M") + "</th><th>" + T(zh, "今年", "YTD") + "</th><th>" + T(zh, "近1年", "1Y") + "</th><th>"
          + T(zh, "距一年高点", "From 1Y high") + "</th><th>" + T(zh, "市值", "Mkt cap") + "</th><th>" + T(zh, "下次财报", "Next report")
@@ -167,234 +182,175 @@ def stocks_table(zh, p, rows, S):
         else:
             caps = f"${cap / 1e12:.2f}T" if cap >= 1e12 else f"${cap / 1e9:,.0f}B" if cap >= 1e10 else f"${cap / 1e9:,.1f}B" if cap >= 1e9 else f"${cap / 1e6:,.0f}M"
         px = x["px"]
-        pxs = f"${px:,.2f}" if px >= 1 else f"${px:.3f}"
         h += (f'<tr><td>{esc(T(zh, nz, ne))} <span class="mut" style="font-family:\'Space Mono\',monospace;font-size:11px">{t}</span>'
-              f'<small class="mm-biz">{esc(T(zh, bz, be))}</small></td><td>{pxs}</td>{pc(x["d1"])}{pc(x["m1"])}{pc(x["ytd"])}{pc(x["y1"])}{pc(x["dd"])}'
+              f'<small class="mm-biz">{esc(T(zh, bz, be))}</small></td><td>{f"${px:,.2f}" if px >= 1 else f"${px:.3f}"}</td>{pc(x["d1"])}{pc(x["m1"])}{pc(x["ytd"])}{pc(x["y1"])}{pc(x["dd"])}'
               f'<td>{caps}</td><td>{x.get("next") or "—"}</td><td class="sp">{spark(x["spark"], x["y1"] if x.get("y1") is not None else None)}</td></tr>')
     h += "</tbody></table></div>"
-    h += '<p class="tcap">' + T(zh, "Yahoo Finance 收盘价，每天自动更新。生物科技股常因单次数据公布单日涨跌几成，走势线为一年周收盘、对数刻度。财报日期以公司公告为准。",
-                                "Yahoo Finance closes, refreshed daily. Biotech shares often move by tens of percent on a single data readout; the sparkline is a year of weekly closes on a log scale. Report dates are as the companies announce them.") + "</p>"
-    return h
+    return h + '<p class="oc-cap">' + T(zh, "Yahoo Finance 收盘价，每天自动更新。生物科技股常因一次数据公布单日涨跌几成；走势线为一年周收盘、对数刻度。",
+                                       "Yahoo Finance closes, refreshed daily. Biotech shares often move by tens of percent on a single readout; sparklines are a year of weekly closes on a log scale.") + "</p>"
 
 
-def news(zh, items):
-    h = '<ul class="mm-news">'
-    for n in items:
-        h += (f'<li><time>{esc(n["date"])}</time>{esc(n["zh"] if zh else n["en"])}'
-              f'<a href="{n["url"]}" target="_blank" rel="noopener">{esc(n["src"])} ↗</a></li>')
-    return h + "</ul>"
+def program(C, p, R, zh):
+    nm = esc(p.get("name_en") if (not zh and p.get("name_en")) else p["name"])
+    co = esc(p.get("co_en") if (not zh and p.get("co_en")) else p["co"])
+    kind = esc(p["kind_zh" if zh else "kind_en"])
+    if p["st"] == "none":
+        return f'<div class="w" style="--c:{COL["none"]}"><p>{esc(p["zh" if zh else "en"])}</p></div>'
+    src = ""
+    if p.get("url"):
+        src = f'<a class="s" href="{p["url"]}" target="_blank" rel="noopener">{esc(p.get("src_en") if (not zh and p.get("src_en")) else p.get("src", ""))} ↗</a>'
+    h = (f'<div class="{"w" if p.get("bars") else ""}" style="--c:{COL[p["st"]]}"><h5><span>{nm}<small>{co}{" · " + kind if kind else ""}</small></span>{st_chip(C, p["st"], zh)}</h5>'
+         f'<p>{esc(p["zh" if zh else "en"])}</p>')
+    if p.get("bars"):
+        rows = [(T(zh, "中位总生存（月）", "Median overall survival (months)"), 13.2, 6.7), (T(zh, "中位无进展生存（月）", "Median progression-free survival (months)"), 7.2, 3.6)]
+        h += '<div class="oc-bars">'
+        for lab, a, b in rows:
+            h += (f'<div><h6>{lab}</h6><div class="oc-b"><span>daraxonrasib</span><span class="t" style="width:{a / 14 * 80:.1f}%;background:#00dc82"><em>{a}</em></span></div>'
+                  f'<div class="oc-b"><span>{T(zh, "化疗", "Chemotherapy")}</span><span class="t" style="width:{b / 14 * 80:.1f}%;background:#475569"><em>{b}</em></span></div></div>')
+        h += "</div>"
+    return h + src + "</div>"
 
 
-def sources(zh, src, extra):
-    h = h2(T(zh, "数据来源", "Sources"))
-    h += '<ul class="mm-src">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in src) + "</ul>"
-    h += ('<p class="tdisc">' + extra + T(zh, "试验状态、期别、入组人数和日期每天从 ClinicalTrials.gov 读取；疗效数字来自公司公告、学术会议和期刊论文，逐条注明出处。风险比（HR）小于 1 表示试验组的风险更低，例如 HR 0.58 即风险降低 42%。本页仅供研究参考，不是医疗建议，也不构成投资建议。",
-                                          "Trial status, phase, enrolment and dates are read daily from ClinicalTrials.gov; efficacy numbers come from company releases, meetings and journals, each linked. A hazard ratio (HR) below 1 means lower risk in the treatment arm: HR 0.58 is a 42% reduction. For research only; not medical or investment advice.") + "</p></div>")
-    return h
-
-
-def close(h, zh, path, title, lede):
-    lang = "zh" if zh else "en"
-    h += seo.related(h, lang)
-    h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": lede,
-                           "url": "https://zxcapitalgroup.com" + path, "dateModified": datetime.date.today().isoformat(),
-                           "author": {"@type": "Organization", "name": "ZX Capital"}})
-    g.page(path.lstrip("/") + "index.html", h)
-    return path
-
-
-def trial_rows(zh, trials, R, drugs, first_col):
-    h = ""
-    for tr in trials:
-        r = R.get(tr["nct"]) or {}
-        nm = tr.get("name_en") if (not zh and tr.get("name_en")) else tr["name"]
-        d = drugs[tr["drug"]]
-        h += (f'<tr><td class="nm"><a href="{ct(tr["nct"])}" target="_blank" rel="noopener">{esc(nm)}</a><small>{tr["nct"]}</small></td>'
-              + first_col(tr, d)
-              + f'<td>{phase(r.get("phases"), zh)}</td><td>{enrol(r, zh)}</td><td class="ce">{status(tr, r, zh)}'
-              + (f'<small>{T(zh, "主要完成", "Primary completion")} {ymd(r.get("pcd"), zh)}{T(zh, "（预计）", " (est.)") if r.get("pcd_type") == "ESTIMATED" else ""}</small>' if r.get("pcd") else "")
-              + "</td>" + result_cell(tr, zh) + "</tr>")
-    return h
-
-
-def stock_lead(zh, S, t, nz, ne):
-    x = S.get(t)
-    if not x or x.get("ytd") is None:
+def trials_table(c, R, zh):
+    rows = [(t, p) for p in c["programs"] for t in p.get("trials", [])]
+    if not rows:
         return ""
-    up = x["ytd"] >= 0
-    return T(zh, f"{nz}今年以来{'上涨' if up else '下跌'} {abs(x['ytd']):.0f}%，一年高点在 {x['hi_date']}（${x['hi']:,.2f}），目前比高点{'低' if x['dd'] < 0 else '高'} {abs(x['dd']):.0f}%。",
-             f"{ne} is {'up' if up else 'down'} {abs(x['ytd']):.0f}% this year; its one-year high was ${x['hi']:,.2f} on {x['hi_date']}, and it is now {abs(x['dd']):.0f}% {'below' if x['dd'] < 0 else 'above'} that.")
+    h = (f'<details class="oc-tr2"><summary>{T(zh, f"登记的试验（{len(rows)} 项，状态每天从 ClinicalTrials.gov 更新）", f"Registered trials ({len(rows)}, status updated daily from ClinicalTrials.gov)")}</summary>'
+         '<table class="oc-tt"><tbody>')
+    for t, p in rows:
+        nct, nz, ne, sz, se = t[:5]
+        r = R.get(nct) or {}
+        st = t[5] if len(t) > 5 else r.get("status")
+        a, b, k = TT.get(st, (st or "—", st or "—", ""))
+        n = r.get("n")
+        ns = "—" if n is None else (f"{n:,}" + T(zh, " 人（计划）", " planned") if r.get("n_type") == "ESTIMATED" else f"{n:,}" + T(zh, " 人", " enrolled"))
+        h += (f'<tr><td><a href="https://clinicaltrials.gov/study/{nct}" target="_blank" rel="noopener">{esc(T(zh, nz, ne))}</a><small>{nct}</small></td>'
+              f'<td>{esc(T(zh, sz, se))}<small>{esc(p.get("name_en") if (not zh and p.get("name_en")) else p["name"])}</small></td>'
+              f'<td>{phase(r.get("phases"), zh)}<small>{ns}</small></td><td class="{k}">{T(zh, a, b)}</td></tr>')
+    return h + "</tbody></table></details>"
 
 
-# ---------------------------------------------------------------- cancer vaccine
-def vaccine_page(lang, C, D):
+def page(lang, C, D):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     path = p + VAX
-    V, R, S = C["vaccine"], D.get("trials") or {}, D.get("stocks") or {}
-    short = T(zh, "癌症疫苗", "Cancer vaccines")
-    title = T(zh, "癌症疫苗：Moderna 的个体化 mRNA 疫苗在各类癌症里的进展", "Cancer vaccines: how Moderna's personalised mRNA vaccine is doing, cancer by cancer")
-    lede = T(zh, "以 Moderna 和默沙东的 intismeran autogene 为主线，逐个癌种整理个体化癌症疫苗的试验结果和进度，同时对照 BioNTech 和 Elicio 的同类疫苗，以及相关公司股价。",
-             "Following Moderna and Merck's intismeran autogene cancer by cancer, with trial results and progress for personalised cancer vaccines, BioNTech's and Elicio's rival vaccines alongside, and the companies' share prices.")
-    h = header(zh, p, path, title, lede, meta_line(zh, D, C), short)
+    R, S, O = D.get("trials") or {}, D.get("stocks") or {}, C["overall"]
+    title = T(zh, "癌症疫苗", "Cancer vaccines")
+    desc = T(zh, "主要癌症的死亡人数、五年生存率和几十年来的变化，按致死程度排序，以及各癌种疫苗和新药的最新试验结果：Moderna/默沙东 mRNA 疫苗、HPV 和乙肝疫苗、胰腺癌 RAS 抑制剂等。",
+             "Deaths, five-year survival and decades of change for the major cancers, ranked by how deadly they are, with the latest trial results for vaccines and new drugs in each: Moderna/Merck's mRNA vaccine, HPV and hepatitis B vaccines, a RAS inhibitor for pancreatic cancer and more.")
+    tf = (D.get("trials_fetched") or "")[:10] or "—"
+    asof = max((x["asof"] for x in S.values()), default="—")
+    meta = T(zh, f"统计：ACS 2026 · GLOBOCAN 2024 · 中国国家癌症中心 2022 · 试验状态截至 {tf} · 股价截至 {asof} · 疗效数据人工核对至 {C['updated']}",
+             f"Statistics: ACS 2026 · GLOBOCAN 2024 · China NCC 2022 · trial status to {tf} · prices to {asof} · results checked to {C['updated']}")
+    h = gi.shell(lang, title, desc, path).replace("</style></head>", CSS + "</style></head>")
+    h += (f'<header class="hub-h">{gi.crumbs(zh, p, [("/industry/", T(zh, "行业研究", "Industry research")), (None, title)])}'
+          f'<h1>{esc(title)}</h1><div class="meta">{meta}</div></header>')
+    warn = ('<div class="oc-warn"><i>!</i><div><b>' + T(zh, "仅供研究参考，不是医疗建议，也不是投资建议", "For research only: not medical advice, not investment advice")
+            + "</b><p>" + T(zh, "本页整理公开的统计数据和临床试验结果，用来理解疾病负担和相关公司，不能用来做任何治疗或投资决定。除标注“已获批”的产品外，这里的疗法都还在试验阶段，试验结果也可能被后续数据推翻。患者请与主治医生讨论，或在 ClinicalTrials.gov 查找可以参加的试验。",
+                            "This page collects published statistics and trial results to help understand the disease burden and the companies involved. It is not a basis for any treatment or investment decision. Apart from products marked approved, everything here is experimental, and results can be overturned by later data. Patients should talk to their oncologist or look for open trials on ClinicalTrials.gov.") + "</p></div></div>")
+    h += warn
 
-    it = [t for t in V["trials"] if t["drug"] == "intismeran"]
-    p3 = [t for t in it if "PHASE3" in ((R.get(t["nct"]) or {}).get("phases") or [])]
-    kinds = {t["group"] for t in it}
-    mx = S.get("MRNA") or {}
-    h += kpis([
-        (T(zh, "黑色素瘤三期 · 复发或死亡风险", "Melanoma phase 3 · recurrence or death"), "−42%", "HR 0.58 · INTerpath-001", ""),
-        (T(zh, "本页跟踪的 intismeran 试验", "intismeran trials tracked here"), str(len(it)), T(zh, f"其中三期 {len(p3)} 项", f"{len(p3)} in phase 3"), ""),
-        (T(zh, "覆盖癌种", "Cancer types"), str(len(kinds)), T(zh, "黑色素瘤以外尚无三期结果", "No phase 3 result outside melanoma yet"), ""),
-        (T(zh, "Moderna 今年以来", "Moderna this year"), (f"{'+' if mx.get('ytd', 0) >= 0 else ''}{mx['ytd']:.0f}%" if mx.get("ytd") is not None else "—"),
-         T(zh, f"收盘 ${mx['px']:,.2f} · {mx['asof']}", f"Close ${mx['px']:,.2f} · {mx['asof']}") if mx else "", "up" if mx.get("ytd", 0) >= 0 else "dn"),
-    ])
+    # ---- headline numbers
+    h += ('<div class="oc-kpi">'
+          + f'<div><small>{T(zh, "全球每年癌症死亡", "Cancer deaths worldwide, per year")}</small><b>{wan(O["global_deaths"], zh)}</b><em>{T(zh, "新发 " + wan(O["global_cases"], zh) + " · GLOBOCAN 2024", wan(O["global_cases"], zh) + " new cases · GLOBOCAN 2024")}</em></div>'
+          + f'<div><small>{T(zh, "中国癌症死亡（2022）", "Cancer deaths in China (2022)")}</small><b>{cnw(O["cn_deaths"], zh)}</b><em>{T(zh, "新发 " + cnw(O["cn_cases"], zh) + " · 国家癌症中心", cnw(O["cn_cases"], zh) + " new cases · NCC")}</em></div>'
+          + f'<div><small>{T(zh, "美国五年生存率", "US five-year survival")}</small><b>{O["us_surv"][0]}<s>% → </s>{O["us_surv"][2]}<s>%</s></b><em>{T(zh, "1975–77 → 2015–21 确诊", "Diagnosed 1975–77 → 2015–21")}</em></div>'
+          + f'<div><small>{T(zh, "美国癌症死亡率", "US cancer death rate")}</small><b>−{O["us_decline"]}<s>%</s></b><em>{T(zh, f"较 1991 年峰值 · 累计少死约 {O['us_averted'] * 100:.0f} 万人", f"Since the 1991 peak · about {O['us_averted']} million deaths averted")}</em></div>'
+          + "</div>")
 
-    # ---- how it works
-    h += h2(T(zh, "个体化癌症疫苗怎么做", "How a personalised cancer vaccine is made"),
-            T(zh, "和预防传染病的疫苗不同，它是给已经确诊、做完手术的患者用的治疗手段，目标是防止复发。", "Unlike vaccines against infections, it is a treatment for patients already diagnosed and operated on, meant to stop the cancer coming back."))
-    steps = [
-        (T(zh, "测序", "Sequence"), T(zh, "手术切下的肿瘤和一管血分别做基因测序，比对出只在肿瘤里出现的突变。", "The removed tumour and a blood sample are both sequenced to find mutations present only in the tumour.")),
-        (T(zh, "挑新抗原", "Pick neoantigens"), T(zh, "算法从这些突变里挑出最可能被免疫系统认出来的片段，intismeran 每人最多 34 个。", "An algorithm picks the fragments the immune system is most likely to recognise; up to 34 per patient for intismeran.")),
-        (T(zh, "做成 mRNA", "Make the mRNA"), T(zh, "把这些片段编码进一条 mRNA，按这一位患者单独生产，别人不能用。", "The fragments are encoded into one mRNA strand, made for that patient alone.")),
-        (T(zh, "配合免疫药", "Pair with a checkpoint drug"), T(zh, "疫苗教会 T 细胞认出癌细胞，Keytruda 这类 PD-1 抑制剂松开免疫系统的刹车，两者一起用。", "The vaccine trains T cells to spot the cancer, and a PD-1 drug such as Keytruda takes the brakes off the immune system; they are given together.")),
-    ]
-    h += '<ol class="on-ex">' + "".join(f"<li><b>{a}</b>{b}</li>" for a, b in steps) + "</ol>"
-    h += '<p class="mm-lead">' + T(zh, "它先在黑色素瘤里成功，原因不难理解：黑色素瘤的突变多、可选的新抗原多，而且本来就对免疫治疗敏感。肺癌、肾癌、膀胱癌的突变少一些，胰腺癌更少，所以每个癌种都要单独做试验，一个癌种的结果不能直接套到另一个上。",
-                                   "It worked first in melanoma for a simple reason: melanoma carries many mutations, so there are many neoantigens to choose from, and it already responds to immunotherapy. Lung, kidney and bladder tumours carry fewer, pancreatic tumours fewer still, so every cancer needs its own trial and one result cannot be carried over to another.") + "</p>"
+    cs = sorted(C["cancers"], key=lambda c: c["surv"][2])
+    mx = max(c["global"][1] for c in cs)
 
-    # ---- cancer by cancer
-    h += h2(T(zh, "各癌种一览", "Cancer by cancer"),
-            T(zh, "每张卡片汇总该癌种的所有疫苗试验：登记了几项、最高到了几期、已经公布的结果是好是坏。", "Each card sums up every vaccine trial in that cancer: how many are registered, the furthest phase reached, and whether published results were good or bad."))
-    h += '<div class="on-grid">'
-    for gk, gz, ge in V["groups"]:
-        ts = [t for t in V["trials"] if t["group"] == gk]
-        if not ts:
-            continue
-        top = max((int(x.replace("PHASE", "")) for t in ts for x in (R.get(t["nct"]) or {}).get("phases") or [] if x.startswith("PHASE")), default=0)
-        gs = [x for x in GORDER if any(t.get("grade") == x for t in ts)]
-        tags = "".join(grade_tag(x, zh) for x in gs) or f'<span class="on-g">{T(zh, "尚无结果", "No results yet")}</span>'
-        drugs = sorted({V["drugs"][t["drug"]]["co_zh" if zh else "co_en"] for t in ts})
-        best = next((t for x in GORDER for t in ts if t.get("grade") == x), None)
-        line = (best.get("result_zh" if zh else "result_en") or "").split("。")[0].split(". ")[0] if best else ""
-        line = (line + ("。" if zh else ".")) if line else T(zh, "试验进行中，尚未公布疗效。", "Trials under way; no efficacy reported yet.")
-        h += (f'<div class="on-c"><h3>{T(zh, gz, ge)}<small>{T(zh, f"{len(ts)} 项试验 · 最高 {top} 期", f"{len(ts)} trial{'s' if len(ts) > 1 else ''} · up to phase {top}")}</small></h3>'
-              f'<div class="tg">{tags}</div><p>{esc(line)}</p><p class="mut" style="font-size:11.5px;color:#64748b">{esc(" · ".join(drugs))}</p></div>')
-    h += "</div>"
-
-    # ---- trial table
-    h += h2(T(zh, "全部试验", "Every trial"),
-            T(zh, "状态、期别、入组人数和主要完成日每天从 ClinicalTrials.gov 读取；点试验名可以看登记原文。", "Status, phase, enrolment and primary completion date are read from ClinicalTrials.gov every day; click a trial for its registry entry."))
-    h += ('<div class="ut zx-tb on-tb"><table><thead><tr><th>' + T(zh, "试验", "Trial") + '</th><th class="l">' + T(zh, "癌种 / 用法", "Cancer / setting")
-          + "</th><th>" + T(zh, "期别", "Phase") + "</th><th>" + T(zh, "入组", "Patients") + '</th><th class="l">' + T(zh, "状态", "Status")
-          + '</th><th class="l">' + T(zh, "结果", "Result") + "</th></tr></thead><tbody>")
-    for dk in ("intismeran", "cevumeran", "eli002"):
-        d = V["drugs"][dk]
-        ts = [t for t in V["trials"] if t["drug"] == dk]
-        h += f'<tr class="gp"><td colspan="6">{esc(d["zh" if zh else "en"])} · {esc(d["co_zh" if zh else "co_en"])} — {esc(d["what_zh" if zh else "what_en"])}</td></tr>'
-        h += trial_rows(zh, ts, R, V["drugs"], lambda tr, d: f'<td class="ce">{esc(T(zh, tr["cancer_zh"], tr["cancer_en"]))}<small>{esc(T(zh, tr["setting_zh"], tr["setting_en"]))}</small></td>')
+    # ---- ranking
+    h += h2(T(zh, "主要癌症有多致命", "How deadly the major cancers are"))
+    h += ('<div class="oc-sort">' + T(zh, "排序：", "Sort by:")
+          + f'<button type="button" class="on" data-s="surv">{T(zh, "五年生存率（低→高）", "Five-year survival (low → high)")}</button>'
+          + f'<button type="button" data-s="deaths">{T(zh, "全球死亡人数", "Deaths worldwide")}</button>'
+          + f'<button type="button" data-s="mi">{T(zh, "死亡/新发比", "Deaths per new case")}</button></div>')
+    h += ('<div class="oc-leg"><span><i style="border:2px solid #64748b;width:6px;height:6px"></i>1975–77</span><span><i style="background:#64748b;width:6px;height:6px"></i>1995–97</span>'
+          f'<span><i style="background:#00dc82"></i>2015–21</span><span>{T(zh, "（美国五年相对生存率）", "(US five-year relative survival)")}</span></div>')
+    h += ('<div class="oc-rk"><table><thead><tr><th>#</th><th>' + T(zh, "癌种", "Cancer") + "</th><th>" + T(zh, "全球每年死亡", "Deaths worldwide")
+          + "</th><th>" + T(zh, "死亡/新发", "Deaths per case") + "</th><th>" + T(zh, "五年生存率变化（美国）", "Five-year survival over time (US)")
+          + "</th><th>" + T(zh, "近十年死亡率", "Death rate, last decade") + "</th><th>" + T(zh, "疫苗/新药进展", "Vaccines / new drugs") + "</th></tr></thead><tbody>")
+    for i, c in enumerate(cs):
+        gc, gd = c["global"]
+        mi = gd / gc * 100
+        s0, s1, s2 = c["surv"]
+        lo, hi = min(s0, s2), max(s0, s2)
+        a = c["aapc"]
+        ac = "—" if a is None else (f'<span class="oc-tr" style="color:{"#00dc82" if a < -0.5 else "#f04a5a" if a > 0.5 else "#94a3b8"}">{"+" if a > 0 else ""}{a:.1f}%{T(zh, "/年", "/yr")}</span>')
+        h += (f'<tr data-k="{c["key"]}" data-surv="{s2}" data-deaths="{gd}" data-mi="{mi:.1f}"><td class="n">{i + 1}</td>'
+              f'<td class="c"><b>{esc(T(zh, c["zh"], c["en"]))}</b><small>{T(zh, "中国每年死亡 ", "China: ")}{cnw(c["cn"][1], zh)}{T(zh, "", " deaths")}</small></td>'
+              f'<td><span class="oc-num">{wan(gd, zh)}</span><div class="oc-bar" style="width:{gd / mx * 100:.1f}%"></div></td>'
+              f'<td class="oc-num">{mi:.0f}%</td>'
+              f'<td><div class="oc-sv"><div class="oc-trk" style="flex:1"><div class="ln" style="left:{lo}%;width:{hi - lo}%"></div>'
+              f'<div class="d0" style="left:{s0}%"></div><div class="d1" style="left:{s1}%"></div><div class="d2" style="left:{s2}%"></div></div>'
+              f'<span>{s0}% → <b>{s2}%</b></span></div></td><td>{ac}</td><td>{st_chip(C, best(c), zh)}</td></tr>')
     h += "</tbody></table></div>"
-    h += '<p class="tcap">' + T(zh, "“主要完成”是登记的主要终点数据收集完成日期，公司可以在此之前按预设的中期分析公布结果，INTerpath-001 就是这样。",
-                                "'Primary completion' is when the registry says primary-endpoint data collection ends; companies can report earlier at a prespecified interim analysis, as INTerpath-001 did.") + "</p>"
+    h += ('<p class="oc-cap">' + T(zh, "全球死亡和新发为 GLOBOCAN 2024 估算；“死亡/新发”是同一年死亡人数除以新发病例，粗略反映一种癌症有多难治。五年生存率是美国 SEER 数据（ACS 2026，表 6），中国整体五年生存率明显更低。近十年死亡率为美国 2014–2023 年年均变化（ACS 2026，表 8），报告未单列的癌种留空。中国死亡人数来自国家癌症中心 2022 年数据。点击任一行查看该癌种的疫苗进展。",
+                                  "World deaths and new cases are GLOBOCAN 2024 estimates; 'deaths per case' divides one by the other as a rough gauge of how hard a cancer is to treat. Five-year survival is US SEER data (ACS 2026, Table 6); survival in China is markedly lower. The last-decade death rate is the US average annual change for 2014–2023 (ACS 2026, Table 8), blank where the report does not break it out. China deaths are from the National Cancer Center's 2022 data. Click a row for that cancer's vaccine progress.") + "</p>")
 
-    # ---- stocks
+    # ---- per-cancer tabs
+    h += f'<div id="oc-cancers"></div>' + h2(T(zh, "各癌种：疫苗和新药进展", "Cancer by cancer: vaccines and new drugs"))
+    h += '<p class="oc-cap" style="margin:-4px 2px 10px">' + T(zh, "每个项目只写最新的一次结果：已经有三期数据的，不再列早期试验。", "Each program shows only its latest result: where there are phase 3 data, earlier trials are not repeated.") + "</p>"
+    h += '<div class="oc-tabs" role="tablist">' + "".join(
+        f'<button type="button" role="tab" data-k="{c["key"]}" class="{"on" if j == 0 else ""}"><i style="background:{COL[best(c)]}"></i>{esc(T(zh, c["zh"], c["en"]))}</button>'
+        for j, c in enumerate(cs)) + "</div>"
+    for j, c in enumerate(cs):
+        gc, gd = c["global"]
+        uc, ud = c["us"]
+        s0, s1, s2 = c["surv"]
+        h += (f'<section class="oc-pn{" on" if j == 0 else ""}" id="c-{c["key"]}" role="tabpanel"><div class="oc-ph"><h3>{esc(T(zh, c["zh"], c["en"]))}'
+              f'<small>{T(zh, f"全球每年新发 {wan(gc, zh)}，死亡 {wan(gd, zh)}", f"{wan(gc, zh)} new cases and {wan(gd, zh)} deaths a year worldwide")}</small></h3><div class="oc-big">'
+              f'<div><small>{T(zh, "五年生存率（美国）", "Five-year survival (US)")}</small><b class="{"r" if s2 < 40 else "g" if s2 >= 75 else ""}">{s2}%</b></div>'
+              f'<div><small>{T(zh, "1975–77 时", "In 1975–77")}</small><b>{s0}%</b></div>'
+              f'<div><small>{T(zh, "中国每年死亡", "Deaths in China")}</small><b>{cnw(c["cn"][1], zh)}</b></div>'
+              f'<div><small>{T(zh, "美国 2026 年预计死亡", "US deaths, 2026 est.")}</small><b>{ud:,}</b></div></div></div>')
+        h += f'<p class="oc-txt">{esc(c["trend_zh" if zh else "trend_en"])}</p>'
+        if c.get("stage"):
+            lab = [T(zh, "局部期", "Localised"), T(zh, "区域转移", "Regional"), T(zh, "远处转移", "Distant")]
+            h += f'<div class="oc-h4">{T(zh, "按确诊时分期的五年生存率（美国 2015–21）", "Five-year survival by stage at diagnosis (US, 2015–21)")}</div><div class="oc-stg">'
+            for l, v in zip(lab, c["stage"]):
+                h += f'<div>{l}<b>{pct(v)}</b><span><i style="width:{min(v, 100)}%;background:{"#00dc82" if v >= 60 else "#f0a050" if v >= 25 else "#f04a5a"}"></i></span></div>'
+            h += "</div>"
+        h += f'<div class="oc-h4">{T(zh, "疫苗和新药", "Vaccines and new drugs")}</div><div class="oc-pg">'
+        h += "".join(program(C, pr, R, zh) for pr in sorted(c["programs"], key=lambda q: RANK.index(q["st"])))
+        h += "</div>" + trials_table(c, R, zh) + "</section>"
+
+    # ---- stocks, news, sources
     h += h2(T(zh, "相关公司股价", "The companies' shares"))
-    h += '<p class="mm-lead">' + stock_lead(zh, S, "MRNA", "Moderna ", "Moderna") + " " + stock_lead(zh, S, "BNTX", "BioNTech ", "BioNTech") + "</p>"
-    h += stocks_table(zh, p, V["stocks"], S)
-
-    # ---- news + next
+    h += stocks_table(zh, C["stocks"], S)
     h += h2(T(zh, "大事记", "Timeline"))
-    h += news(zh, V["news"])
-    h += h2(T(zh, "接下来看什么", "What to watch"))
-    h += '<ul class="on-next">' + "".join(f"<li>{esc(x)}</li>" for x in V["next_zh" if zh else "next_en"]) + "</ul>"
-
-    h += (f'<a class="on-x" href="{p}{PAN}"><div><b>{T(zh, "胰腺癌：疫苗以外的突破", "Pancreatic cancer: the breakthrough that is not a vaccine")}</b>'
-          f'<span>{T(zh, "Revolution Medicines 的口服 RAS 抑制剂 daraxonrasib 让二线胰腺癌的中位生存几乎翻倍，2026 年 8 月获 FDA 批准。疫苗在胰腺癌里的进展也放在那一页。", "Revolution Medicines' oral RAS inhibitor daraxonrasib nearly doubled median survival in second-line pancreatic cancer and won FDA approval in August 2026. Vaccine progress in pancreatic cancer is on that page too.")}</span></div><i>→</i></a>')
-    h += sources(zh, V["sources"], "")
-    return close(h, zh, path, title, lede)
-
-
-# ---------------------------------------------------------------- pancreatic cancer
-def bars(zh):
-    rows = [(T(zh, "中位总生存", "Median overall survival"), 13.2, 6.7), (T(zh, "中位无进展生存", "Median progression-free survival"), 7.2, 3.6)]
-    mx = 14.0
-    h = '<div class="uch"><h4>' + T(zh, "RASolute 302：daraxonrasib 对比化疗（月）", "RASolute 302: daraxonrasib vs chemotherapy (months)") + "</h4>"
-    h += '<p class="tcap">' + T(zh, "既往治疗过的转移性胰腺导管腺癌，500 人随机开放标签三期，全部患者。", "Previously treated metastatic pancreatic ductal adenocarcinoma; 500-patient randomised open-label phase 3, all patients.") + "</p>"
-    h += gi.lg([("c1", "daraxonrasib"), ("c5", T(zh, "化疗", "Chemotherapy"))]).replace('class="c5"', 'class="c5" style="background:#475569"').replace('class="c1"', 'class="c1" style="background:#00dc82"')
-    h += '<div class="on-bars">'
-    for lab, a, b in rows:
-        h += (f'<div><h4>{lab}</h4>'
-              f'<div class="on-bar" title="daraxonrasib {a}"><span>daraxonrasib</span><span class="t d" style="width:{a / mx * 82:.1f}%"><em>{a}</em></span></div>'
-              f'<div class="on-bar" title="{T(zh, "化疗", "Chemotherapy")} {b}"><span>{T(zh, "化疗", "Chemotherapy")}</span><span class="t c" style="width:{b / mx * 82:.1f}%"><em>{b}</em></span></div></div>')
-    h += "</div></div>"
-    return h
+    h += '<ul class="mm-news">' + "".join(
+        f'<li><time>{esc(n["date"])}</time>{esc(n["zh"] if zh else n["en"])}<a href="{n["url"]}" target="_blank" rel="noopener">{esc(n["src"])} ↗</a></li>'
+        for n in C["news"]) + "</ul>"
+    h += h2(T(zh, "数据来源", "Sources"))
+    h += '<ul class="mm-src">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in C["sources"]) + "</ul>"
+    h += ('<p class="tdisc">' + T(zh, "风险比（HR）小于 1 表示试验组风险更低，例如 HR 0.58 即风险降低 42%。五年相对生存率是与同龄普通人群相比的生存比例。试验状态、期别和入组人数每天从 ClinicalTrials.gov 读取；疗效数字来自公司公告、学术会议和期刊论文，逐条注明出处。本页仅供研究参考，不是医疗建议，也不构成投资建议。",
+                                  "A hazard ratio (HR) below 1 means lower risk in the treatment arm: HR 0.58 is a 42% reduction. Five-year relative survival compares patients with people of the same age in the general population. Trial status, phase and enrolment are read daily from ClinicalTrials.gov; efficacy figures come from company releases, meetings and journals, each linked. For research only; not medical or investment advice.") + "</p></div>")
+    h += seo.related(h, lang)
+    h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+                           "url": "https://zxcapitalgroup.com" + path, "dateModified": datetime.date.today().isoformat(),
+                           "author": {"@type": "Organization", "name": "ZX Capital"}})
+    g.page(path.lstrip("/") + "index.html", h.replace("</body>", f"<script>{JS}</script></body>"))
+    return path
 
 
-def pancreatic_page(lang, C, D):
+def redirect_stub(lang):
+    """The old pancreatic page now lives in the pancreatic tab."""
     zh = lang == "zh"
     p = "/zh" if zh else ""
-    path = p + PAN
-    P, V, R, S = C["pancreatic"], C["vaccine"], D.get("trials") or {}, D.get("stocks") or {}
-    short = T(zh, "胰腺癌", "Pancreatic cancer")
-    title = T(zh, "胰腺癌：Revolution Medicines 的 RAS 抑制剂，以及疫苗的尝试", "Pancreatic cancer: Revolution Medicines' RAS inhibitor, and the vaccine attempts")
-    lede = T(zh, "2026 年胰腺癌最大的进展不是疫苗，而是一种口服靶向药：Revolution Medicines 的 daraxonrasib 直接关掉驱动肿瘤生长的 RAS 蛋白，让二线患者的中位生存几乎翻倍。本页跟踪它的试验、获批进度和股价，并对照胰腺癌疫苗的结果。",
-             "Pancreatic cancer's biggest advance of 2026 is not a vaccine but an oral targeted drug: Revolution Medicines' daraxonrasib switches off the RAS protein that drives the tumour and nearly doubled median survival in second-line patients. This page tracks its trials, approvals and share price, alongside the results for pancreatic cancer vaccines.")
-    h = header(zh, p, path, title, lede, meta_line(zh, D, C), short)
-    rx = S.get("RVMD") or {}
-    h += kpis([
-        (T(zh, "中位总生存", "Median overall survival"), T(zh, "13.2 月", "13.2 mo"), T(zh, "化疗 6.7 月", "Chemo 6.7 mo"), ""),
-        (T(zh, "死亡风险", "Risk of death"), "−60%", "HR 0.40 · RASolute 302", ""),
-        (T(zh, "FDA 批准", "FDA approval"), "2026-08-26", T(zh, "比审评期限早约半年", "About six months early"), ""),
-        (T(zh, "RVMD 今年以来", "RVMD this year"), (f"{'+' if rx.get('ytd', 0) >= 0 else ''}{rx['ytd']:.0f}%" if rx.get("ytd") is not None else "—"),
-         T(zh, f"收盘 ${rx['px']:,.2f} · {rx['asof']}", f"Close ${rx['px']:,.2f} · {rx['asof']}") if rx else "", "up" if rx.get("ytd", 0) >= 0 else "dn"),
-    ])
-
-    h += h2(T(zh, "为什么是 RAS", "Why RAS"))
-    h += '<p class="mm-lead">' + T(zh, "超过九成的胰腺导管腺癌带有 KRAS 基因突变。RAS 蛋白像细胞里的生长开关，突变后一直卡在“开”的位置。它表面光滑、缺少药物能结合的口袋，几十年里被认为“无法成药”。早几年获批的 KRAS 药只针对 G12C 一种突变，而这种突变在胰腺癌里很少见。",
-                                   "More than nine in ten pancreatic ductal adenocarcinomas carry a KRAS mutation. RAS proteins act as growth switches inside the cell, and a mutation jams them in the 'on' position. Smooth and lacking pockets for a drug to grip, RAS was called 'undruggable' for decades. The first KRAS drugs, approved a few years ago, hit only the G12C mutation, which is rare in pancreatic cancer.") + "</p>"
-    h += '<p class="mm-lead">' + T(zh, "daraxonrasib 换了一个思路：它先和细胞里的一种伴侣蛋白结合，再一起卡住处于“开”状态的 RAS，而且不挑突变类型，G12D、G12V、G12R 等常见突变都能覆盖。它是每天口服的药片，不是疫苗；疫苗是训练免疫系统去找癌细胞，两者原理完全不同，但在胰腺癌里都在往更早期的患者推进。",
-                                   "Daraxonrasib takes another route: it first binds a helper protein inside the cell, and the pair then clamps RAS in its 'on' state, whatever the mutation, covering common ones such as G12D, G12V and G12R. It is a daily pill, not a vaccine; vaccines train the immune system to find cancer cells. The two work in entirely different ways, but in pancreatic cancer both are moving towards earlier-stage patients.") + "</p>"
-
-    h += h2(T(zh, "关键三期结果", "The pivotal phase 3"))
-    h += bars(zh)
-    h += '<p class="tcap">' + T(zh, "RAS G12 突变亚组结果相近：中位总生存 13.2 对 6.6 个月，无进展生存 7.3 对 3.5 个月。来源：《新英格兰医学杂志》NEJMoa2605555、FDA。",
-                                "The RAS G12-mutant subgroup looked much the same: median overall survival 13.2 vs 6.6 months, progression-free survival 7.3 vs 3.5. Sources: NEJM (NEJMoa2605555) and the FDA.") + "</p>"
-
-    h += h2(T(zh, "在研试验", "Trials"),
-            T(zh, "从二线往一线、再往术后推进。状态每天从 ClinicalTrials.gov 读取。", "Moving from second line to first line and then to after surgery. Status is read from ClinicalTrials.gov every day."))
-    h += ('<div class="ut zx-tb on-tb"><table><thead><tr><th>' + T(zh, "试验", "Trial") + '</th><th class="l">' + T(zh, "药物 / 用法", "Drug / setting")
-          + "</th><th>" + T(zh, "期别", "Phase") + "</th><th>" + T(zh, "入组", "Patients") + '</th><th class="l">' + T(zh, "状态", "Status")
-          + '</th><th class="l">' + T(zh, "结果", "Result") + "</th></tr></thead><tbody>")
-    groups = [(T(zh, "RAS 抑制剂 · Revolution Medicines", "RAS inhibitors · Revolution Medicines"), ("daraxonrasib", "zoldonrasib")),
-              (T(zh, "癌症疫苗", "Cancer vaccines"), ("cevumeran", "eli002"))]
-    for lab, ds in groups:
-        ts = [t for t in P["trials"] if t["drug"] in ds]
-        h += f'<tr class="gp"><td colspan="6">{lab}</td></tr>'
-        h += trial_rows(zh, ts, R, P["drugs"], lambda tr, d: f'<td class="ce">{esc(T(zh, d["zh"], d["en"]).split("（")[0].split(" (")[0])} · {esc(T(zh, tr["line_zh"], tr["line_en"]))}<small>{esc(T(zh, tr["vs_zh"], tr["vs_en"]))}</small></td>')
-    h += "</tbody></table></div>"
-
-    # vaccines in pancreatic cancer, from the vaccine page's data
-    pv = [t for t in V["trials"] if t["group"] == "pancreas" and t.get("result_zh")]
-    h += h2(T(zh, "疫苗在胰腺癌里走到哪一步", "Where vaccines stand in pancreatic cancer"))
-    h += '<p class="mm-lead">' + T(zh, "胰腺癌的突变少、肿瘤周围的免疫环境又“冷”，一直被认为是疫苗最难攻的癌种之一。目前的结果有好有坏：",
-                                   "Pancreatic tumours carry few mutations and sit in an immunologically 'cold' environment, long seen as among the hardest cancers for a vaccine. The results so far are mixed:") + "</p>"
-    def pvline(t):
-        nm = esc(t.get("name_en") if (not zh and t.get("name_en")) else t["name"])
-        co = esc(V["drugs"][t["drug"]]["co_zh" if zh else "co_en"])
-        r = esc(t["result_zh" if zh else "result_en"])
-        return f'<li><b style="color:#e2e8f0">{nm}</b>（{co}）：{r}</li>' if zh else f'<li><b style="color:#e2e8f0">{nm}</b> ({co}): {r}</li>'
-    h += '<ul class="on-next">' + "".join(pvline(t) for t in pv) + "</ul>"
-
-    h += h2(T(zh, "相关公司股价", "The companies' shares"))
-    h += '<p class="mm-lead">' + stock_lead(zh, S, "RVMD", "Revolution Medicines ", "Revolution Medicines") + "</p>"
-    h += stocks_table(zh, p, P["stocks"], S)
-
-    h += h2(T(zh, "大事记", "Timeline"))
-    h += news(zh, P["news"])
-    h += (f'<a class="on-x" href="{p}{VAX}"><div><b>{T(zh, "癌症疫苗：各癌种进展", "Cancer vaccines, cancer by cancer")}</b>'
-          f'<span>{T(zh, "Moderna 和默沙东的个体化 mRNA 疫苗在黑色素瘤三期成功，膀胱癌出现早期信号，肺癌、肾癌三期仍在进行。", "Moderna and Merck's personalised mRNA vaccine succeeded in a melanoma phase 3, shows an early signal in bladder cancer, and has lung and kidney trials under way.")}</span></div><i>→</i></a>')
-    h += sources(zh, P["sources"], "")
-    return close(h, zh, path, title, lede)
+    to = f"{p}{VAX}#pancreas"
+    html = (f'<!doctype html><html lang="{"zh" if zh else "en"}"><head><meta charset="utf-8">'
+            f'<title>{T(zh, "胰腺癌 → 癌症疫苗", "Pancreatic cancer → Cancer vaccines")} | ZX Capital</title>'
+            f'<link rel="canonical" href="https://zxcapitalgroup.com{p}{VAX}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0;url={to}"><script>location.replace("{to}")</script></head>'
+            f'<body><p><a href="{to}">{T(zh, "胰腺癌内容已并入“癌症疫苗”页面", "Pancreatic cancer has moved to the Cancer vaccines page")}</a></p></body></html>')
+    out = os.path.join(ROOT, (p + OLD_PAN).lstrip("/"), "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    return p + OLD_PAN
 
 
 def main():
@@ -403,7 +359,7 @@ def main():
     D = json.load(open(os.path.join(ROOT, "data", "oncology.json"), encoding="utf-8"))
     out = []
     for lang in ("en", "zh"):
-        out += [vaccine_page(lang, C, D), pancreatic_page(lang, C, D)]
+        out += [page(lang, C, D), redirect_stub(lang)]
     print("wrote", *out)
 
 
