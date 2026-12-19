@@ -808,8 +808,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“癌症疫苗”页跟踪主要癌症的致死率趋势和疫苗、新药的临床试验。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A Tesla page follows robotaxi and FSD as they roll out, and a cancer page tracks how deadly the major cancers are and how vaccines and new drugs fare in trials.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型开发”页讲模型本身怎样训练出来、花多少钱。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“癌症疫苗”页跟踪主要癌症的致死率趋势和疫苗、新药的临床试验。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. A Tesla page follows robotaxi and FSD as they roll out, and a cancer page tracks how deadly the major cancers are and how vaccines and new drugs fare in trials.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -827,6 +827,20 @@ def hub_page(lang, M, HI):
                       T(zh, "AI 算力集群", "AI compute"),
                       T(zh, "以 Leopold Aschenbrenner《Situational Awareness》的预测为尺，对照真实数据中心规模和五大云厂商资本开支。",
                         "Leopold Aschenbrenner's Situational Awareness forecasts set against real data-centre sizes and the big five's capital spending.")))
+    lp = os.path.join(ROOT, "data", "llm_dev.json")
+    if os.path.exists(lp):
+        LM = json.load(open(lp, encoding="utf-8"))["models"]
+        ym_ = {}
+        for m in LM:
+            if m["date"] >= "2018":
+                ym_[m["date"][:4]] = max(ym_.get(m["date"][:4], 0), m["flop"])
+        tm = max(LM, key=lambda m: m["flop"])
+        e = int(math.floor(math.log10(tm["flop"])))
+        cards.append((f"{p}/industry/llm/", fig([ym_[k] for k in sorted(ym_)], "#22d3ee", f"{tm['flop'] / 10 ** e:.1f}e{e} FLOP",
+                      T(zh, f"已知最大训练算力 · {tm['name']}", f"Largest known training run · {tm['name']}"), bars=True, log=True),
+                      T(zh, "大模型开发", "Building LLMs"),
+                      T(zh, "算力、数据和代码，预训练、后训练和对齐各步骤，评估方法，训练成本与推理价格。",
+                        "Compute, data and code; pre-training, post-training and alignment; evaluation; training cost and serving prices.")))
     cards.append((f"{p}/industry/memory/", fig(X["all"], "#00dc82", f"{xv:,.0f}", T(zh, f"珍兴资本存储价格指数 · {ym(M['months'][0], zh)} = 100", f"ZX Memory Price Index · {M['months'][0]} = 100"), log=True),
                   T(zh, "存储芯片", "Memory chips"),
                   T(zh, f"DRAM、NAND、HBM 三类产品，{len(P)} 个品项近两年逐月价格。", f"DRAM, NAND and HBM, with two years of monthly prices for {len(P)} products.")))

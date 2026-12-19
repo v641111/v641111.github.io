@@ -1,0 +1,385 @@
+{
+ "updated": "2026-12-19",
+ "intro_zh": "一个大模型从无到有大致分三段：先用海量文本做预训练，得到只会续写的基座模型；再做后训练，教它听指令、合人意、会推理，并做安全对齐；最后经过评估，部署成产品或 API。下面按顺序讲每一步做什么、要多少算力和数据、用什么代码，以及训练和推理各花多少钱。模型、芯片、基准分数和 API 价格每天自动更新，方法性的说明逐条注明出处。",
+ "intro_en": "Building a large model takes three stretches. Pre-training on vast amounts of text gives a base model that can only continue text. Post-training teaches it to follow instructions, suit people's preferences and reason, and aligns it for safety. Then it is evaluated and served as a product or API. Below, each step in order: what it does, how much compute and data it needs, what code it runs on, and what training and serving cost. Models, chips, benchmark scores and API prices update daily; explanations of method are linked to their sources.",
+ "needs": [
+  {
+   "k": "compute",
+   "zh": "算力",
+   "en": "Compute",
+   "zh_b": "前沿模型要把上万到十几万块加速卡连成一个集群，卡与卡之间用 NVLink、InfiniBand 或高速以太网互联，连续跑几个月。Meta 训练 Llama 3 405B 用了 16,384 块 H100。真正用在计算上的比例并不高：Llama 3 在 BF16 精度下的算力利用率（MFU）为 38%–43%，其余时间耗在通信、等待和故障恢复上。训练量用浮点运算次数（FLOP）衡量，可按 6 × 参数量 × 训练 token 数估算。",
+   "en_b": "A frontier model needs tens of thousands to over a hundred thousand accelerators wired into one cluster with NVLink, InfiniBand or fast Ethernet, running for months. Meta trained Llama 3 405B on 16,384 H100s. Only part of that capacity does useful arithmetic: Llama 3 reached 38%–43% model FLOPs utilisation (MFU) in BF16, with the rest lost to communication, waiting and recovering from faults. Training is measured in floating-point operations (FLOP), roughly 6 × parameters × training tokens.",
+   "src": [
+    6,
+    0
+   ]
+  },
+  {
+   "k": "data",
+   "zh": "数据",
+   "en": "Data",
+   "zh_b": "预训练语料以公开网页为主，再配上代码、数学、论文、书籍和多语种文本，规模以万亿 token 计：Llama 3 用了 15.6 万亿，DeepSeek-V3 用了 14.8 万亿。后训练的数据量小得多，但要精挑细选：人工或模型写的指令和回答、人对回答好坏的比较、能自动判对错的数学题和带测试的编程题。",
+   "en_b": "Pre-training text is mostly public web pages, mixed with code, maths, papers, books and other languages, counted in trillions of tokens: 15.6 trillion for Llama 3, 14.8 trillion for DeepSeek-V3. Post-training uses far less, chosen with care: instructions and answers written by people or models, people's comparisons of answers, and maths and coding problems whose answers can be checked automatically.",
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "k": "code",
+   "zh": "代码",
+   "en": "Code",
+   "zh_b": "模型本身的定义并不长，Transformer 的核心几百行 Python 就能写完。难的是把一个模型拆到成千上万块卡上，高效、稳定地跑几个月：数据怎样切分，参数和计算怎样在卡之间分摊，通信怎样和计算重叠，某块卡坏了怎样从检查点接着跑。下表按层次列出常用的开源代码。",
+   "en_b": "The model itself is short: a Transformer's core fits in a few hundred lines of Python. The hard part is splitting one model across thousands of chips and running it efficiently and reliably for months: how data is sharded, how parameters and work are divided between chips, how communication overlaps computation, and how a run resumes from a checkpoint when a chip fails. The table lists widely used open-source code layer by layer.",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "stack": [
+  [
+   "深度学习框架",
+   "Framework",
+   "PyTorch · JAX",
+   "定义网络、自动求导。Meta、OpenAI 和多数开源项目用 PyTorch，Google 用 JAX。",
+   "Define the network and compute gradients. Meta, OpenAI and most open projects use PyTorch; Google uses JAX."
+  ],
+  [
+   "分布式训练",
+   "Distributed training",
+   "Megatron-LM · DeepSpeed · PyTorch FSDP / TorchTitan",
+   "把模型和数据拆到多卡：数据并行、张量并行、流水线并行、专家并行、上下文并行。Llama 3 同时用了四种（“4D 并行”）。",
+   "Split model and data across chips: data, tensor, pipeline, expert and context parallelism. Llama 3 combined four at once (\"4D parallelism\")."
+  ],
+  [
+   "算子与通信",
+   "Kernels and communication",
+   "CUDA · Triton · FlashAttention · NCCL",
+   "注意力等核心运算的高效实现；多卡之间的集合通信。FlashAttention 通过减少显存读写加快注意力计算。",
+   "Fast implementations of attention and other core operations; collective communication between chips. FlashAttention speeds attention by cutting memory reads and writes."
+  ],
+  [
+   "数据处理",
+   "Data pipeline",
+   "datatrove · Spark · tokenizers / tiktoken",
+   "抽取正文、去重、质量和安全过滤，再用分词器切成 token。",
+   "Extract text, deduplicate, filter for quality and safety, then cut into tokens."
+  ],
+  [
+   "后训练",
+   "Post-training",
+   "TRL · OpenRLHF · verl",
+   "监督微调、DPO 偏好训练、PPO/GRPO 强化学习。",
+   "Supervised fine-tuning, DPO preference training, PPO/GRPO reinforcement learning."
+  ],
+  [
+   "评估",
+   "Evaluation",
+   "lm-evaluation-harness · Inspect",
+   "批量跑基准测试和安全评估，记录每道题的答案以便复查。",
+   "Run benchmarks and safety evaluations in bulk, keeping every answer for review."
+  ],
+  [
+   "推理服务",
+   "Serving",
+   "vLLM · SGLang · TensorRT-LLM · llama.cpp",
+   "批处理请求、管理 KV 缓存、量化；llama.cpp 让小模型在笔记本和手机上跑。",
+   "Batch requests, manage the KV cache, quantise; llama.cpp runs small models on laptops and phones."
+  ]
+ ],
+ "stages": [
+  {
+   "id": "data",
+   "zh": "数据准备",
+   "en": "Data",
+   "zh_b": "预训练语料的主体是网页。Common Crawl 每月抓取数十亿个网页，原始 HTML 要依次经过正文抽取、语言识别、去重（同一段文字在网上会出现成千上万次）、质量过滤和有害内容过滤，最后能用的只剩一小部分。Hugging Face 的 FineWeb 从 96 次 Common Crawl 快照中清洗出约 15 万亿 token。网页之外还要加代码、数学、论文和多语种文本，配比本身就要靠实验确定：Llama 3 最终的配比约为一半通用知识、四分之一数学和推理、17% 代码、8% 多语种。文本最后用分词器切成 token，Llama 3 的词表有 12.8 万个 token。近两年，由更强的模型生成、再经过自动验证的合成数据，在数学和代码上占比越来越高。",
+   "en_b": "Most pre-training text is web pages. Common Crawl captures billions of pages a month; the raw HTML goes through text extraction, language identification, deduplication (the same passage can appear thousands of times online), quality filtering and harmful-content filtering, and only a small share survives. Hugging Face's FineWeb distilled about 15 trillion tokens from 96 Common Crawl snapshots. Code, maths, papers and other languages are added, and the mix itself is set by experiment: Llama 3 ended at roughly half general knowledge, a quarter maths and reasoning, 17% code and 8% multilingual. A tokenizer then cuts the text into tokens; Llama 3's vocabulary has 128,000. In the last two years synthetic data, generated by stronger models and checked automatically, has taken a growing share in maths and code.",
+   "src": [
+    10,
+    6
+   ]
+  },
+  {
+   "id": "pretrain",
+   "zh": "预训练",
+   "en": "Pre-training",
+   "zh_b": "预训练只做一件事：给定前文，预测下一个 token。网络结构是 2017 年提出的 Transformer。如今的前沿模型多数采用混合专家（MoE）结构，总参数很大，但每个 token 只激活其中一小部分：DeepSeek-V3 总参数 6710 亿，每个 token 只用 370 亿。按 6 × 370 亿 × 14.8 万亿 token 估算，其预训练约 3.3×10²⁴ 次浮点运算。2020 年 OpenAI 的缩放定律研究发现，损失随参数、数据和算力的增加按幂律下降。2022 年 DeepMind 的 Chinchilla 进一步算出，固定算力下参数和数据应同比例增长，大约每个参数 20 个 token；700 亿参数、1.4 万亿 token 的 Chinchilla 胜过了 2800 亿参数的 Gopher。如今的模型还要考虑推理成本，常常让较小的模型多“吃”数据：Llama 3 的 80 亿参数版本也训练了超过 15 万亿 token，每个参数近 2000 个。预训练是最贵的一步，DeepSeek-V3 全部 278.8 万 GPU 小时中有 95.6% 花在这里。",
+   "en_b": "Pre-training does one thing: given the text so far, predict the next token. The network is the Transformer, introduced in 2017. Most frontier models now use a mixture of experts (MoE): many parameters in total, few active for any one token. DeepSeek-V3 has 671 billion parameters but uses 37 billion per token; 6 × 37 billion × 14.8 trillion tokens gives about 3.3×10²⁴ FLOP. OpenAI's 2020 scaling-law study found loss falls as a power law in parameters, data and compute. DeepMind's Chinchilla (2022) showed that for a fixed budget parameters and data should grow together, about 20 tokens per parameter; the 70-billion-parameter Chinchilla, trained on 1.4 trillion tokens, beat the 280-billion-parameter Gopher. Because serving cost matters too, models are now often smaller and fed far more data: even Llama 3's 8-billion-parameter version saw over 15 trillion tokens, nearly 2,000 per parameter. Pre-training is the costliest step: 95.6% of DeepSeek-V3's 2.788 million GPU hours went here.",
+   "src": [
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "mid",
+   "zh": "退火与长上下文",
+   "en": "Annealing and long context",
+   "zh_b": "预训练的最后一段通常换上一批质量更高的数据，同时把学习率降到接近零（称为退火），然后把上下文窗口从几千个 token 扩展到十几万甚至上百万。DeepSeek-V3 以 4K 长度预训练，再分两步扩展到 32K 和 128K，用了 11.9 万 GPU 小时。Llama 3 以 8K 预训练，最后阶段逐步扩展到 128K，并用上下文并行把超长序列切到多块卡上计算。",
+   "en_b": "Late in pre-training the data usually shifts to a higher-quality mix while the learning rate is brought close to zero (annealing); then the context window is stretched from a few thousand tokens to over a hundred thousand, sometimes a million. DeepSeek-V3 pre-trained at 4K and was extended in two steps to 32K and 128K, using 119,000 GPU hours. Llama 3 pre-trained at 8K and was extended step by step to 128K at the end, using context parallelism to split very long sequences across chips.",
+   "src": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "sft",
+   "zh": "监督微调",
+   "en": "Supervised fine-tuning",
+   "zh_b": "预训练得到的基座模型只会续写，并不会按指令回答。监督微调用“指令—回答”对继续训练，教会模型对话格式、工具调用格式和拒答的分寸。这些数据由人撰写，或由模型生成后经人工和规则筛选，数量从几十万到几百万条不等，远少于预训练，但质量要求高：DeepSeek-V3 的指令数据约 150 万条，覆盖多个领域。",
+   "en_b": "A base model only continues text; it does not answer instructions. Supervised fine-tuning trains it further on instruction–answer pairs, teaching the chat format, how to call tools and when to decline. The pairs are written by people, or generated by models and filtered by people and rules: hundreds of thousands to a few million, far fewer than pre-training tokens but held to a high standard. DeepSeek-V3's instruction set had about 1.5 million examples across many domains.",
+   "src": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "pref",
+   "zh": "偏好对齐",
+   "en": "Preference tuning",
+   "zh_b": "让人比较同一问题的两个回答哪个更好，用这些比较训练一个奖励模型，再用强化学习（PPO）让模型朝奖励高的方向调整，这就是基于人类反馈的强化学习（RLHF）。OpenAI 2022 年的 InstructGPT 论文中，标注员更喜欢 13 亿参数 InstructGPT 的回答，而不是 1750 亿参数的 GPT-3。2023 年提出的 DPO 省去了单独的奖励模型，直接用偏好对训练，更简单稳定，被开源社区广泛采用。Anthropic 的“宪法式 AI”则用一份写明原则的文件，让模型自己批评和修改回答，以 AI 反馈替代部分人工标注。",
+   "en_b": "People compare two answers to the same prompt; the comparisons train a reward model, and reinforcement learning (PPO) moves the model toward higher reward. That is reinforcement learning from human feedback (RLHF). In OpenAI's 2022 InstructGPT paper, labellers preferred the answers of the 1.3-billion-parameter InstructGPT to those of the 175-billion-parameter GPT-3. DPO (2023) drops the separate reward model and trains on the preference pairs directly; it is simpler and steadier, and open projects adopted it widely. Anthropic's Constitutional AI has the model critique and revise its own answers against a written set of principles, replacing part of the human labelling with AI feedback.",
+   "src": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "rl",
+   "zh": "强化学习与推理",
+   "en": "Reinforcement learning and reasoning",
+   "zh_b": "2024 年以来最大的变化，是在可以自动判分的任务上做大规模强化学习：数学题看最终答案是否正确，编程题看能否通过测试，不需要人来打分。模型在训练中学会先写出很长的思考过程，检查、回溯，再给出答案，这类模型被称为推理模型。DeepSeek-R1-Zero 直接在基座模型上用 GRPO 算法做强化学习，没有经过监督微调，AIME 2024 数学竞赛题的单次正确率从 15.6% 升到 71.0%。DeepSeek 在 Nature 论文中披露，R1 这一阶段在 512 块 H800 上花费约 29.4 万美元，但不含基座 V3 本身约 560 万美元的训练。强化学习在整个训练中的比重还在上升，训练环境也从数学题扩展到编程代理、浏览网页和操作电脑。",
+   "en_b": "The biggest change since 2024 is large-scale reinforcement learning on tasks that can be graded automatically: maths answers are right or wrong, code passes its tests or not, and no person needs to score them. In training the model learns to write long chains of thought, check itself and backtrack before answering; these are reasoning models. DeepSeek-R1-Zero ran reinforcement learning with the GRPO algorithm straight on the base model, with no supervised fine-tuning, and its single-attempt accuracy on AIME 2024 problems rose from 15.6% to 71.0%. DeepSeek's Nature paper put R1's stage at about $294,000 on 512 H800s, not counting the roughly $5.6 million to train the V3 base. Its share of total training keeps growing, and training environments have spread from maths to coding agents, web browsing and computer use.",
+   "src": [
+    8,
+    9,
+    14
+   ]
+  },
+  {
+   "id": "safety",
+   "zh": "安全对齐与红队",
+   "en": "Safety and red-teaming",
+   "zh_b": "发布前要做红队测试：内部和外部专家设法让模型给出危险信息（生物、化学武器、网络攻击），尝试越狱，或检查它在代理任务中会不会越权行事。主要实验室都有书面的分级框架（Anthropic 的负责任扩展政策、OpenAI 的准备度框架、Google DeepMind 的前沿安全框架），模型能力超过某个阈值，就必须先加上对应的防护才能发布，评估结果写进随模型公布的系统卡。美国和英国政府的 AI 安全机构也会在发布前测试部分模型。",
+   "en_b": "Before release comes red-teaming: internal and outside experts try to draw out dangerous information (biological and chemical weapons, cyberattacks), attempt jailbreaks, and check whether the model oversteps when acting as an agent. The major labs keep written tiered frameworks (Anthropic's Responsible Scaling Policy, OpenAI's Preparedness Framework, Google DeepMind's Frontier Safety Framework): past a capability threshold, matching safeguards must be in place before release, and the results go into the system card published with the model. US and UK government AI safety institutes also test some models before release.",
+   "src": [
+    22,
+    23,
+    24
+   ]
+  }
+ ],
+ "monitor": [
+  [
+   "训练过程监控",
+   "Watching the run",
+   "训练时要实时盯住损失曲线、梯度范数和每块卡的吞吐。损失突然飙升（loss spike）往往意味着数值不稳定，需要回滚到前一个检查点、跳过某批数据或调小学习率。硬件故障是常态：Llama 3 在 54 天的训练期间中断了 466 次，其中 419 次是意外中断，大约每 3 小时一次；58.7% 与 GPU 有关（GPU 本身 30.1%，HBM3 显存 17.2%）。靠自动检测和频繁保存检查点，有效训练时间仍保持在 90% 以上。",
+   "During training the loss curve, gradient norm and per-chip throughput are watched live. A sudden loss spike usually signals numerical instability and calls for rolling back to an earlier checkpoint, skipping a batch or lowering the learning rate. Hardware faults are routine: in 54 days Llama 3's run was interrupted 466 times, 419 of them unexpectedly, about once every three hours; 58.7% involved GPUs (the GPU itself 30.1%, HBM3 memory 17.2%). Automatic detection and frequent checkpoints kept effective training time above 90%.",
+   [
+    6
+   ]
+  ],
+  [
+   "能力基准",
+   "Capability benchmarks",
+   "用固定题库打分。早期的 MMLU 等常识题已被做到接近满分，失去区分度，于是不断出现更难的题库：GPQA Diamond 有 198 道研究生水平的理科题，出题时博士级专家的正确率约 65%，可以上网的非专家只有 34%；SWE-bench Verified 是 500 个经人工确认的真实 GitHub 问题，要求模型改代码并通过测试；FrontierMath 是数学家新出的未公开研究级题目；ARC-AGI-2 是考察抽象推理的图形谜题。下方四张图来自 Epoch AI 的独立评测。",
+   "Fixed question sets give a score. Early sets such as MMLU are now near the ceiling and no longer separate models, so harder ones keep appearing. GPQA Diamond has 198 graduate-level science questions; when it was written, PhD experts scored about 65% and skilled non-experts with web access 34%. SWE-bench Verified is 500 human-checked real GitHub issues that the model must fix so the tests pass. FrontierMath is new, unpublished research-level problems written by mathematicians. ARC-AGI-2 is visual puzzles that test abstract reasoning. The four charts below are from Epoch AI's independent runs.",
+   [
+    15,
+    16,
+    0
+   ]
+  ],
+  [
+   "人类偏好与长任务",
+   "Human preference and long tasks",
+   "LMArena 让用户对两个匿名模型的回答盲选，用累计投票排名，反映的是普通用户的偏好。METR 则测量模型能以 50% 成功率完成人类专家需要多长时间的软件任务，2025 年 3 月的研究发现这个时长大约每 7 个月翻一倍。",
+   "LMArena has users pick blindly between two anonymous models' answers and ranks them by the accumulated votes, a measure of ordinary users' preferences. METR measures how long a software task, timed on human experts, a model can finish with 50% success; its March 2025 study found that length doubling roughly every seven months.",
+   [
+    17
+   ]
+  ],
+  [
+   "污染与刷榜",
+   "Contamination and gaming",
+   "公开题库的题目可能混进训练数据，模型“背过答案”，分数虚高；厂商自报的分数也常在设置上做有利于自己的选择（多次尝试取最好、额外工具、特殊提示）。所以第三方用统一设置重测（如 Epoch AI、Artificial Analysis）、不公开的新题、以及上线后的真实使用反馈都很重要。",
+   "Public test questions can leak into training data so the model has effectively seen the answers, inflating scores; self-reported scores often use favourable settings (best of several attempts, extra tools, special prompts). Independent reruns under uniform settings (such as Epoch AI or Artificial Analysis), new unpublished questions and feedback from real use all matter.",
+   [
+    0
+   ]
+  ]
+ ],
+ "infer": [
+  [
+   "预填充与解码",
+   "Prefill and decode",
+   "推理分两步：先把整段输入一次性并行算完（预填充，受算力限制），再一个 token 一个 token 地生成输出（解码，受显存带宽限制，每生成一个 token 都要把模型权重读一遍）。所以输出比输入贵得多，API 定价里输出多为输入的 3 到 5 倍。",
+   "Serving has two phases: the whole input is processed in parallel at once (prefill, limited by compute), then the output is generated one token at a time (decode, limited by memory bandwidth, since every token means reading the weights again). That is why output costs far more than input: API prices mostly charge 3 to 5 times as much per output token.",
+   []
+  ],
+  [
+   "KV 缓存与批处理",
+   "KV cache and batching",
+   "每生成一个 token，都要用到前面所有 token 的中间结果（KV 缓存），长对话会占满显存。vLLM 的 PagedAttention 像操作系统管理内存页一样管理 KV 缓存，把同等延迟下的吞吐量提高了 2 到 4 倍；连续批处理则让新请求随时插入正在运行的批次。重复的前缀（系统提示、长文档）可以缓存复用，API 对缓存命中的输入大幅打折。",
+   "Each new token draws on intermediate results for every earlier token (the KV cache), and long conversations fill GPU memory. vLLM's PagedAttention manages the KV cache the way an operating system pages memory, raising throughput 2 to 4 times at the same latency; continuous batching lets new requests join a running batch at any step. Repeated prefixes (system prompts, long documents) can be cached and reused, and APIs charge much less for cached input.",
+   [
+    18
+   ]
+  ],
+  [
+   "量化",
+   "Quantisation",
+   "把权重和计算从 16 位降到 8 位甚至 4 位，显存和带宽需求减半或更多，速度相应提高，精度损失通常很小。DeepSeek-V3 连训练都用了 FP8；英伟达 Blackwell 一代芯片支持 FP4，芯片表里可以看到 FP4 算力是 BF16 的数倍。",
+   "Cutting weights and arithmetic from 16 bits to 8 or even 4 halves memory and bandwidth needs or better, with matching speed-ups and usually little loss of accuracy. DeepSeek-V3 even trained in FP8; Nvidia's Blackwell chips support FP4, and the chip table shows FP4 throughput several times BF16.",
+   [
+    7
+   ]
+  ],
+  [
+   "投机解码",
+   "Speculative decoding",
+   "用一个小模型先快速起草几个 token，再让大模型一次性验证，被接受的部分直接采用。输出分布与大模型完全一致，原论文在 T5-XXL 上实现了 2 到 3 倍加速。",
+   "A small model drafts a few tokens quickly and the large model checks them in one pass, keeping those it accepts. The output distribution is exactly the large model's; the original paper sped T5-XXL up 2 to 3 times.",
+   [
+    19
+   ]
+  ],
+  [
+   "混合专家与蒸馏",
+   "Mixture of experts and distillation",
+   "推理成本取决于每个 token 激活的参数，而不是总参数，所以 MoE 模型能以较低成本提供大模型的能力。蒸馏则让大模型生成数据去训练小模型：DeepSeek 用 R1 的推理数据微调了 15 亿到 700 亿参数的 Qwen 和 Llama 模型，小模型因此获得了不少推理能力。",
+   "Serving cost follows the parameters active per token, not the total, so MoE models deliver large-model ability at lower cost. Distillation uses a large model's outputs to train a small one: DeepSeek fine-tuned Qwen and Llama models of 1.5 to 70 billion parameters on R1's reasoning data, giving them much of its reasoning ability.",
+   [
+    8
+   ]
+  ]
+ ],
+ "cost_case": {
+  "rows": [
+   [
+    "预训练",
+    "Pre-training",
+    2664,
+    5.328
+   ],
+   [
+    "上下文扩展",
+    "Context extension",
+    119,
+    0.238
+   ],
+   [
+    "后训练",
+    "Post-training",
+    5,
+    0.01
+   ]
+  ],
+  "zh_b": "DeepSeek-V3 技术报告按每 GPU 小时 2 美元的租价，列出了完整一次训练的成本：共 278.8 万 H800 GPU 小时，约 557.6 万美元。报告也写明，这不含此前架构、算法和数据上的研究与消融实验。买卡建机房的投入、失败的训练、数据采购和人员薪酬，往往比最终一次训练贵得多，所以“几百万美元训出一个模型”只说明了最后一步。",
+  "en_b": "DeepSeek-V3's technical report costed one full training run at $2 per GPU hour: 2.788 million H800 GPU hours, about $5.576 million. The report states this excludes earlier research and ablations on architecture, algorithms and data. Buying chips and building data centres, failed runs, data and salaries usually cost far more than the final run, so \"a model for a few million dollars\" describes only the last step."
+ },
+ "sources": [
+  [
+   "Epoch AI — Data on AI Models, ML Hardware and Benchmarking Hub (CC BY 4.0): models, chips, benchmark scores on this page",
+   "https://epoch.ai/data/ai-models"
+  ],
+  [
+   "Karpathy — nanoGPT: a GPT in a few hundred lines of PyTorch",
+   "https://github.com/karpathy/nanoGPT"
+  ],
+  [
+   "Vaswani et al. — Attention Is All You Need (2017)",
+   "https://arxiv.org/abs/1706.03762"
+  ],
+  [
+   "Kaplan et al. — Scaling Laws for Neural Language Models (2020)",
+   "https://arxiv.org/abs/2001.08361"
+  ],
+  [
+   "Hoffmann et al. — Training Compute-Optimal Large Language Models (Chinchilla, 2022)",
+   "https://arxiv.org/abs/2203.15556"
+  ],
+  [
+   "OpenRouter — model list and prices (API)",
+   "https://openrouter.ai/models"
+  ],
+  [
+   "Meta — The Llama 3 Herd of Models (2024): hardware, MFU, interruptions, data mix",
+   "https://arxiv.org/abs/2407.21783"
+  ],
+  [
+   "DeepSeek — DeepSeek-V3 Technical Report (2024): MoE, FP8, training cost table",
+   "https://arxiv.org/abs/2412.19437"
+  ],
+  [
+   "DeepSeek — DeepSeek-R1: reinforcement learning for reasoning (2025), distillation",
+   "https://arxiv.org/abs/2501.12948"
+  ],
+  [
+   "Nature — DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning (2025): $294,000 RL cost",
+   "https://www.nature.com/articles/s41586-025-09422-z"
+  ],
+  [
+   "Penedo et al. — The FineWeb Datasets (2024)",
+   "https://arxiv.org/abs/2406.17557"
+  ],
+  [
+   "Ouyang et al. — Training language models to follow instructions with human feedback (InstructGPT, 2022)",
+   "https://arxiv.org/abs/2203.02155"
+  ],
+  [
+   "Rafailov et al. — Direct Preference Optimization (2023)",
+   "https://arxiv.org/abs/2305.18290"
+  ],
+  [
+   "Bai et al. — Constitutional AI: Harmlessness from AI Feedback (2022)",
+   "https://arxiv.org/abs/2212.08073"
+  ],
+  [
+   "Shao et al. — DeepSeekMath (2024): the GRPO algorithm",
+   "https://arxiv.org/abs/2402.03300"
+  ],
+  [
+   "Rein et al. — GPQA: A Graduate-Level Google-Proof Q&A Benchmark (2023)",
+   "https://arxiv.org/abs/2311.12022"
+  ],
+  [
+   "OpenAI — Introducing SWE-bench Verified (2024)",
+   "https://openai.com/index/introducing-swe-bench-verified/"
+  ],
+  [
+   "METR — Measuring AI Ability to Complete Long Software Tasks (2025)",
+   "https://arxiv.org/abs/2503.14499"
+  ],
+  [
+   "Kwon et al. — PagedAttention / vLLM (2023)",
+   "https://arxiv.org/abs/2309.06180"
+  ],
+  [
+   "Leviathan et al. — Fast Inference from Transformers via Speculative Decoding (2023)",
+   "https://arxiv.org/abs/2211.17192"
+  ],
+  [
+   "Dao et al. — FlashAttention (2022)",
+   "https://arxiv.org/abs/2205.14135"
+  ],
+  [
+   "OpenAI — GPT-4 (March 2023): launch API price $0.03/$0.06 per 1K tokens",
+   "https://openai.com/index/gpt-4-research/"
+  ],
+  [
+   "Anthropic — Responsible Scaling Policy",
+   "https://www.anthropic.com/responsible-scaling-policy"
+  ],
+  [
+   "OpenAI — Preparedness Framework",
+   "https://openai.com/index/updating-our-preparedness-framework/"
+  ],
+  [
+   "Google DeepMind — Frontier Safety Framework",
+   "https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/"
+  ]
+ ]
+}

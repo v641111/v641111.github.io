@@ -182,6 +182,7 @@
   <url><loc>https://zxcapitalgroup.com/industry/power/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/industry/tesla/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/industry/cancer-vaccine/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zxcapitalgroup.com/industry/llm/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/calculator/fire-cities/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/a-share/new-funds/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/calculator/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -397,6 +398,7 @@
   <url><loc>https://zxcapitalgroup.com/zh/industry/power/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/industry/tesla/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/industry/cancer-vaccine/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/industry/llm/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/calculator/fire-cities/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/a-share/new-funds/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/calculator/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -4956,6 +4958,9 @@
   <url><loc>https://zxcapitalgroup.com/zh/cb/118076/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/118077/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/118078/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/cb/123090/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/cb/123091/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/cb/123092/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/123104/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/123107/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/cb/123109/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>

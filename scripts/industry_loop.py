@@ -32,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -68,8 +68,9 @@ def refresh_and_push():
         print("industry_ai update failed; keeping last data", flush=True)
     subprocess.run([py, "scripts/update_tesla.py"])
     subprocess.run([py, "scripts/update_oncology.py"])
+    subprocess.run([py, "scripts/update_llm_dev.py"])        # Epoch AI models/chips/benchmarks, OpenRouter prices; once a day
     subprocess.run([py, "scripts/update_cancer_stats.py"])   # GLOBOCAN/SEER/WHO mortality; refetches only when a week old
-    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py", "scripts/gen_industry_onco.py"):
+    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py", "scripts/gen_industry_onco.py", "scripts/gen_industry_llm.py"):
         if subprocess.run([py, gen]).returncode != 0:
             print(f"{gen} failed, skipping commit", flush=True)
             subprocess.run(["git", "checkout", "--", *PATHS])

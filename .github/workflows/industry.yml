@@ -7,7 +7,9 @@ name: Refresh industry research
 # robotaxilog.com, CnEVPost (CPCA) and ACEA's monthly PDFs.
 # /industry/cancer-vaccine/: update_oncology.py reads
 # trial status from the ClinicalTrials.gov API and quotes from yfinance, and
-# update_cancer_stats.py refreshes GLOBOCAN, SEER and WHO mortality statistics weekly; trial
+# update_cancer_stats.py refreshes GLOBOCAN, SEER and WHO mortality statistics weekly;
+# /industry/llm/: update_llm_dev.py reads Epoch AI (models, chips, benchmarks) and
+# OpenRouter prices once a day. Cancer trial
 # results stay hand-kept in content/oncology.json. Monthly memory
 # contract prices, Tesla's quarterly figures and the
 # "latest developments" lists stay hand-kept in content/memory_prices.json

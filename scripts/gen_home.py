@@ -739,14 +739,14 @@ def gen_home(lang, today):
 
 # ---------------------------------------------------------------- new
 NEW = {
-    "zh": [("/zh/a-share/stock/", "A股选股策略", "高股息、三年高 ROE、神奇公式、格雷厄姆等 7 个经典策略，按最新财报每日重算。"),
+    "zh": [("/zh/industry/llm/", "大模型开发", "大模型怎么开发：算力、数据、代码，预训练到对齐各步骤，评估方法，训练成本和 API 价格。"),
+           ("/zh/a-share/stock/", "A股选股策略", "高股息、三年高 ROE、神奇公式、格雷厄姆等 7 个经典策略，按最新财报每日重算。"),
            ("/zh/industry/cancer-vaccine/", "癌症疫苗", "主要癌症按致死程度排序，生存率趋势，以及各癌种疫苗和新药的最新试验结果。"),
-           ("/zh/industry/tesla/", "特斯拉", "Robotaxi 车队逐日规模、FSD 付费客户、全球与中国欧美销量，每天自动刷新。"),
-           ("/zh/realestate/map/", "美国房价地图", "按县和邮编看在售房源挂牌中位价、同比涨跌、在售天数和库存。")],
-    "en": [("/industry/cancer-vaccine/", "Cancer vaccines", "The major cancers ranked by how deadly they are, survival trends, and the latest vaccine and drug trial results for each."),
+           ("/zh/industry/tesla/", "特斯拉", "Robotaxi 车队逐日规模、FSD 付费客户、全球与中国欧美销量，每天自动刷新。")],
+    "en": [("/industry/llm/", "Building LLMs", "How large language models are built: compute, data and code, each step from pre-training to alignment, evaluation, training cost and API prices."),
+           ("/industry/cancer-vaccine/", "Cancer vaccines", "The major cancers ranked by how deadly they are, survival trends, and the latest vaccine and drug trial results for each."),
            ("/industry/tesla/", "Tesla", "Robotaxi fleet size day by day, paying FSD customers, and deliveries worldwide and by market."),
-           ("/realestate/map/", "US house price map", "Median list prices, yearly change, days on market and inventory by county and ZIP code."),
-           ("/us/after-hours/", "After-hours", "Index, Mag 7 and memory-chip moves after the close and over weekends, from 24/7 perps.")],
+           ("/realestate/map/", "US house price map", "Median list prices, yearly change, days on market and inventory by county and ZIP code.")],
 }
 
 
