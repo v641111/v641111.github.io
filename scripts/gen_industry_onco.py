@@ -84,6 +84,11 @@ CSS = """
 .oc-big b{font-family:'Space Mono',monospace;font-size:17px;color:#f1f5f9}
 .oc-na{color:#475569;font-size:12px}.oc-sv span small{display:block;font-size:10.5px;color:#64748b;font-family:inherit}.oc-big b.na{color:#64748b;font-size:14px}.oc-big b.g{color:#00dc82}.oc-big b.r{color:#f04a5a}
 .oc-txt{color:#cbd5e1;font-size:14px;line-height:1.9;margin:4px 0 14px}
+.oc-lns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.oc-ln{margin:0;background:#0b0f16;border:1px solid #161d2a;border-radius:12px;padding:10px 12px 8px}
+.oc-ln figcaption{font-size:12px;color:#cbd5e1;font-weight:600}.oc-ln svg{width:100%;height:auto;display:block}
+.oc-ln .ax{stroke:#1c2433;stroke-width:1}.oc-ln text{font-family:'Space Mono',monospace;font-size:10px;fill:#64748b}
+.oc-ln text.v{fill:#e2e8f0;font-size:11px}.oc-ln text.e{text-anchor:end}.oc-ln small{font-size:10.5px;color:#475569}
 .oc-stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .oc-stg div{font-size:12px;color:#94a3b8}
 .oc-stg div b{font-family:'Space Mono',monospace;color:#f1f5f9;font-size:15px;margin-left:6px}
@@ -109,7 +114,7 @@ details.oc-tr2 summary:hover{color:#00dc82}
 .oc-tt td{padding:7px 8px;border-bottom:1px solid rgba(28,36,51,.6);color:#94a3b8;vertical-align:top}
 .oc-tt td a{color:#e2e8f0;font-weight:600}.oc-tt td small{display:block;color:#64748b;font-size:11px}
 .oc-tt .r{color:#00dc82}.oc-tt .a{color:#60a5fa}.oc-tt .t{color:#f04a5a}.oc-tt .c{color:#a78bfa}
-@media(max-width:860px){.oc-kpi{grid-template-columns:1fr 1fr}.oc-pg,.oc-bars{grid-template-columns:1fr}}
+@media(max-width:860px){.oc-kpi{grid-template-columns:1fr 1fr}.oc-pg,.oc-bars,.oc-lns{grid-template-columns:1fr}}
 @media(max-width:520px){.oc-kpi b{font-size:21px}.oc-pn{padding:14px 12px}.oc-ph h3{font-size:20px}.oc-stg{grid-template-columns:1fr}.oc-tabs{top:56px}}
 """
 
@@ -139,6 +144,91 @@ TT = {"RECRUITING": ("招募中", "Recruiting", "r"), "NOT_YET_RECRUITING": ("�
 
 def st_chip(C, s, zh):
     return f'<span class="oc-st" style="color:{COL[s]};border-color:{COL[s]}66">{C["status"][s][0 if zh else 1]}</span>'
+
+
+NOSTAGE = {"brain", "leukemia", "nhl", "hodgkin", "myeloma"}   # SEER summary stage means little for these
+
+
+def merge(C, ST):
+    """Overlay the fetched statistics (data/cancer_stats.json) on the hand-written content.
+
+    One source per measure: GLOBOCAN for cases and deaths (world, China, US),
+    SEER for survival, the WHO Mortality Database (via IARC) for US death-rate
+    trends. Where a source has nothing for a cancer, the hand-written value stays
+    and is labelled with its own source."""
+    G, M, SE = ST.get("globocan") or {}, ST.get("mortality_us") or {}, ST.get("seer") or {}
+
+    def per(sr):
+        p = sr.get("period", "")
+        return f"{p[:4]}–{p[-2:]}" if len(p) == 9 else p
+
+    def avg(sr, a, b):
+        v = [x for y, x in zip(sr["years"], sr["rate"]) if a <= y <= b]
+        return round(sum(v) / len(v)) if v else None
+
+    for c in C["cancers"]:
+        k = c["key"]
+        w, cn, us = ((G.get(p) or {}).get(k) for p in ("world", "china", "us"))
+        if w:
+            c["global"] = w[:2]
+        if cn:
+            c["cn"] = [cn[0] / 1e4, cn[1] / 1e4]
+        c["us_src"] = "acs"
+        if us:
+            c["us"], c["us_src"] = us[:2], "glo"
+        sr = SE.get(k)
+        if sr:
+            a0, lab = avg(sr, 1975, 1977), "1975–77"
+            if a0 is None:
+                a0, lab = avg(sr, sr["years"][0], sr["years"][0] + 2), f"{sr['years'][0]}–{str(sr['years'][0] + 2)[2:]}"
+            c["surv"] = [a0, avg(sr, 1995, 1997), round(sr["now"])]
+            c["s0_lab"], c["s_per"], c["sv"] = lab, per(sr), sr
+            st = sr.get("stage") or []
+            c["stage"] = None if k in NOSTAGE or None in st or len(st) != 3 else [round(v) for v in st]
+            c["stage_src"] = "seer"
+            c.pop("surv_note_zh", None), c.pop("surv_note_en", None)
+        m = M.get(k)
+        c["aapc"], c["mort"] = (m["aapc10"], m) if m else (None, None)
+    O = C["overall"]
+    if (G.get("world") or {}).get("all"):
+        O["global_cases"], O["global_deaths"] = G["world"]["all"]
+    if (G.get("china") or {}).get("all"):
+        O["cn_cases"], O["cn_deaths"] = G["china"]["all"][0] / 1e4, G["china"]["all"][1] / 1e4
+    if SE.get("_all"):
+        sr = SE["_all"]
+        O["us_surv"] = [avg(sr, 1975, 1977), avg(sr, 1995, 1997), round(sr["now"])]
+        O["s_per"] = per(sr)
+    if M.get("_all"):
+        mm = M["_all"]
+        pk = max(range(len(mm["asr"])), key=lambda i: mm["asr"][i])
+        O["peak_year"], O["last_year"] = mm["years"][pk], mm["years"][-1]
+        O["us_decline"] = round((1 - mm["asr"][-1] / mm["asr"][pk]) * 100)
+    O["glo_ver"] = G.get("version", "2024")
+    C["stats_fetched"] = ST.get("fetched", "")
+
+
+def line(xs, ys, col, unit, zh, title, src):
+    """Small line chart: one series, first/last labels, min/max gridlines."""
+    pts = [(x, y) for x, y in zip(xs, ys) if y is not None]
+    if len(pts) < 5:
+        return ""
+    W, H, L, Rr, Tp, B = 320, 120, 6, 6, 18, 20
+    x0, x1 = pts[0][0], pts[-1][0]
+    lo, hi = 0, max(y for _, y in pts) * 1.12
+    X = lambda x: L + (x - x0) / max(1, x1 - x0) * (W - L - Rr)
+    Y = lambda y: Tp + (1 - (y - lo) / (hi - lo or 1)) * (H - Tp - B)
+    d = " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in pts)
+    fx, fy = pts[0]
+    lx, ly = pts[-1]
+    fmt = (lambda v: f"{v:.0f}{unit}") if unit == "%" else (lambda v: f"{v:.1f}")
+    return (f'<figure class="oc-ln"><figcaption>{title}</figcaption><svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)}">'
+            f'<line x1="{L}" x2="{W - Rr}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" class="ax"/>'
+            f'<polyline points="{d}" fill="none" stroke="{col}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<circle cx="{X(lx):.1f}" cy="{Y(ly):.1f}" r="3.5" fill="{col}"/>'
+            f'<text x="{X(fx):.1f}" y="{Y(fy) - 7:.1f}" class="v">{fmt(fy)}</text>'
+            f'<text x="{X(lx):.1f}" y="{Y(ly) - 8:.1f}" class="v e">{fmt(ly)}</text>'
+            f'<text x="{L}" y="{H - 4}" class="t">{x0}</text><text x="{W - Rr}" y="{H - 4}" class="t e">{x1}</text></svg>'
+            f'<small>{src}</small></figure>')
 
 
 def best(c):
@@ -241,8 +331,10 @@ def page(lang, C, D):
              "Deaths, five-year survival and decades of change for the major cancers, ranked by how deadly they are, with the latest trial results for vaccines and new drugs in each: Moderna/Merck's mRNA vaccine, HPV and hepatitis B vaccines, a RAS inhibitor for pancreatic cancer and more.")
     tf = (D.get("trials_fetched") or "")[:10] or "—"
     asof = max((x["asof"] for x in S.values()), default="—")
-    meta = T(zh, f"统计：ACS 2026 · GLOBOCAN 2024 · 中国国家癌症中心 2022 · 试验状态截至 {tf} · 股价截至 {asof} · 疗效数据人工核对至 {C['updated']}",
-             f"Statistics: ACS 2026 · GLOBOCAN 2024 · China NCC 2022 · trial status to {tf} · prices to {asof} · results checked to {C['updated']}")
+    sf = C.get("stats_fetched") or "—"
+    gv = O.get("glo_ver", "2024")
+    meta = T(zh, f"统计：IARC GLOBOCAN {gv} · 美国 SEER · WHO 死亡率数据库，自动更新于 {sf} · 试验状态截至 {tf} · 股价截至 {asof} · 疗效数据人工核对至 {C['updated']}",
+             f"Statistics: IARC GLOBOCAN {gv} · US SEER · WHO Mortality Database, refreshed {sf} · trial status to {tf} · prices to {asof} · results checked to {C['updated']}")
     h = gi.shell(lang, title, desc, path).replace("</style></head>", CSS + "</style></head>")
     h += (f'<header class="hub-h">{gi.crumbs(zh, p, [("/industry/", T(zh, "行业研究", "Industry research")), (None, title)])}'
           f'<h1>{esc(title)}</h1><div class="meta">{meta}</div></header>')
@@ -253,10 +345,10 @@ def page(lang, C, D):
 
     # ---- headline numbers
     h += ('<div class="oc-kpi">'
-          + f'<div><small>{T(zh, "全球每年癌症死亡", "Cancer deaths worldwide, per year")}</small><b>{wan(O["global_deaths"], zh)}</b><em>{T(zh, "新发 " + wan(O["global_cases"], zh) + " · GLOBOCAN 2024", wan(O["global_cases"], zh) + " new cases · GLOBOCAN 2024")}</em></div>'
-          + f'<div><small>{T(zh, "中国癌症死亡（2022）", "Cancer deaths in China (2022)")}</small><b>{cnw(O["cn_deaths"], zh)}</b><em>{T(zh, "新发 " + cnw(O["cn_cases"], zh) + " · 国家癌症中心", cnw(O["cn_cases"], zh) + " new cases · NCC")}</em></div>'
-          + f'<div><small>{T(zh, "美国五年生存率", "US five-year survival")}</small><b>{O["us_surv"][0]}<s>% → </s>{O["us_surv"][2]}<s>%</s></b><em>{T(zh, "1975–77 → 2015–21 确诊", "Diagnosed 1975–77 → 2015–21")}</em></div>'
-          + f'<div><small>{T(zh, "美国癌症死亡率", "US cancer death rate")}</small><b>−{O["us_decline"]}<s>%</s></b><em>{T(zh, f"较 1991 年峰值 · 累计少死约 {O['us_averted'] * 100:.0f} 万人", f"Since the 1991 peak · about {O['us_averted']} million deaths averted")}</em></div>'
+          + f'<div><small>{T(zh, "全球每年癌症死亡", "Cancer deaths worldwide, per year")}</small><b>{wan(O["global_deaths"], zh)}</b><em>{T(zh, "新发 " + wan(O["global_cases"], zh) + f" · GLOBOCAN {gv}", wan(O["global_cases"], zh) + f" new cases · GLOBOCAN {gv}")}</em></div>'
+          + f'<div><small>{T(zh, "中国每年癌症死亡", "Cancer deaths in China, per year")}</small><b>{cnw(O["cn_deaths"], zh)}</b><em>{T(zh, "新发 " + cnw(O["cn_cases"], zh) + f" · GLOBOCAN {gv}", cnw(O["cn_cases"], zh) + f" new cases · GLOBOCAN {gv}")}</em></div>'
+          + f'<div><small>{T(zh, "美国五年生存率", "US five-year survival")}</small><b>{O["us_surv"][0]}<s>% → </s>{O["us_surv"][2]}<s>%</s></b><em>{T(zh, f"1975–77 → {O.get('s_per', '2016–22')} 确诊 · SEER", f"Diagnosed 1975–77 → {O.get('s_per', '2016–22')} · SEER")}</em></div>'
+          + f'<div><small>{T(zh, "美国癌症死亡率", "US cancer death rate")}</small><b>−{O["us_decline"]}<s>%</s></b><em>{T(zh, f"{O.get('last_year', '')} 年较 {O.get('peak_year', '')} 年峰值 · 年龄标化", f"{O.get('last_year', '')} vs the {O.get('peak_year', '')} peak · age-standardised")}</em></div>'
           + "</div>")
 
     cs = sorted(C["cancers"], key=lambda c: (c["surv"][2] is None, c["surv"][2] or 0, -((c["global"] or [1, 0])[1])))
@@ -271,7 +363,7 @@ def page(lang, C, D):
           + f'<button type="button" data-s="deaths">{T(zh, "全球死亡人数", "Deaths worldwide")}</button>'
           + f'<button type="button" data-s="mi">{T(zh, "死亡/新发比", "Deaths per new case")}</button></div>')
     h += ('<div class="oc-leg"><span><i style="border:2px solid #64748b;width:6px;height:6px"></i>1975–77</span><span><i style="background:#64748b;width:6px;height:6px"></i>1995–97</span>'
-          f'<span><i style="background:#00dc82"></i>2015–21</span><span>{T(zh, "（美国五年相对生存率）", "(US five-year relative survival)")}</span></div>')
+          f'<span><i style="background:#00dc82"></i>{O.get("s_per", "2016–22")}</span><span>{T(zh, "（美国 SEER 五年相对生存率，按确诊年份）", "(US SEER five-year relative survival, by year of diagnosis)")}</span></div>')
     h += ('<div class="oc-rk"><table><thead><tr><th>#</th><th>' + T(zh, "癌种", "Cancer") + "</th><th>" + T(zh, "全球每年死亡", "Deaths worldwide")
           + "</th><th>" + T(zh, "死亡/新发", "Deaths per case") + "</th><th>" + T(zh, "五年生存率变化（美国）", "Five-year survival over time (US)")
           + "</th><th>" + T(zh, "近十年死亡率", "Death rate, last decade") + "</th><th>" + T(zh, "疫苗/新药进展", "Vaccines / new drugs") + "</th></tr></thead><tbody>")
@@ -288,9 +380,10 @@ def page(lang, C, D):
                   f'<span><b>{s2}%</b>{f"<small>{note}</small>" if note else ""}</span></div>')
         else:
             lo, hi = min(s0, s2), max(s0, s2)
+            s0l = c.get("s0_lab", "1975–77")
             sv = (f'<div class="oc-sv"><div class="oc-trk" style="flex:1"><div class="ln" style="left:{lo}%;width:{hi - lo}%"></div>'
-                  f'<div class="d0" style="left:{s0}%"></div><div class="d1" style="left:{s1}%"></div><div class="d2" style="left:{s2}%"></div></div>'
-                  f'<span>{s0}% → <b>{s2}%</b></span></div>')
+                  f'<div class="d0" style="left:{s0}%"></div>' + (f'<div class="d1" style="left:{s1}%"></div>' if s1 is not None else "") + f'<div class="d2" style="left:{s2}%"></div></div>'
+                  f'<span>{s0}% → <b>{s2}%</b>{"" if s0l == "1975–77" else f"<small>{T(zh, s0l + ' 起', 'from ' + s0l)}</small>"}</span></div>')
         cnd = f'{T(zh, "中国每年死亡 ", "China: ")}{cnw(c["cn"][1], zh)}{T(zh, "", " deaths")}' if c["cn"] else T(zh, "中国：未单列", "China: not reported separately")
         ac = "—" if a is None else (f'<span class="oc-tr" style="color:{"#00dc82" if a < -0.5 else "#f04a5a" if a > 0.5 else "#94a3b8"}">{"+" if a > 0 else ""}{a:.1f}%{T(zh, "/年", "/yr")}</span>')
         h += (f'<tr data-k="{c["key"]}" data-surv="{999 if s2 is None else s2}" data-deaths="{gd or -1}" data-mi="{-1 if mi is None else round(mi, 1)}"><td class="n">{i + 1}</td>'
@@ -298,8 +391,8 @@ def page(lang, C, D):
               + (f'<td><span class="oc-num">{wan(gd, zh)}</span><div class="oc-bar" style="width:{gd / mx * 100:.1f}%"></div></td><td class="oc-num">{mi:.0f}%</td>' if gd else f'<td>{dash}</td><td>{dash}</td>')
               + f'<td>{sv}</td><td>{ac}</td><td>{st_chip(C, best(c), zh)}</td></tr>')
     h += "</tbody></table></div>"
-    h += ('<p class="oc-cap">' + T(zh, "全球死亡和新发为 GLOBOCAN 2024 估算；“死亡/新发”是同一年死亡人数除以新发病例，粗略反映一种癌症有多难治。五年生存率是美国 SEER 数据（ACS 2026，表 6），中国整体五年生存率明显更低。近十年死亡率为美国 2014–2023 年年均变化（ACS 2026，表 8），报告未单列的癌种留空。中国死亡人数来自国家癌症中心 2022 年数据。鼻咽癌、胆囊癌和间皮瘤的分期生存率取自美国癌症协会各癌种页面，骨癌取自 SEER；骨癌没有全球数据，鼻咽癌和胆囊癌没有美国总体生存率，排在最后。点击任一行查看该癌种的疫苗进展。",
-                                  "World deaths and new cases are GLOBOCAN 2024 estimates; 'deaths per case' divides one by the other as a rough gauge of how hard a cancer is to treat. Five-year survival is US SEER data (ACS 2026, Table 6); survival in China is markedly lower. The last-decade death rate is the US average annual change for 2014–2023 (ACS 2026, Table 8), blank where the report does not break it out. China deaths are from the National Cancer Center's 2022 data. Stage survival for nasopharyngeal, gallbladder and mesothelioma comes from the ACS pages for each cancer, and bone from SEER; bone has no world figure, and nasopharyngeal and gallbladder have no overall US survival, so they sit at the bottom. Click a row for that cancer's vaccine progress.") + "</p>")
+    h += ('<p class="oc-cap">' + T(zh, f"全球和中国的死亡、新发人数均为 IARC GLOBOCAN {gv} 估算，同一年份、同一口径；“死亡/新发”是死亡人数除以新发病例，粗略反映一种癌症有多难治。五年相对生存率来自美国 SEER 登记数据：1975–77 和 1995–97 为 SEER 8 登记区按确诊年份的三年平均，最新一栏为 {O.get('s_per', '2016–22')} 确诊。近十年死亡率是美国年龄标化死亡率（世界标准人口，WHO 死亡率数据库，经 IARC Cancer Over Time）最近十年的年均变化，由本站按对数线性回归计算，间皮瘤、鼻咽癌、骨癌无单列数据。骨癌不在 GLOBOCAN 分类内，鼻咽癌没有 SEER 单列生存率。数据每周自动检查更新。点击任一行查看该癌种的疫苗进展。",
+                                  f"World and China deaths and new cases are IARC GLOBOCAN {gv} estimates, one year and one method for all; 'deaths per case' divides one by the other as a rough gauge of how hard a cancer is to treat. Five-year relative survival is US SEER registry data: 1975–77 and 1995–97 are three-year averages by year of diagnosis from the SEER 8 areas, and the latest column covers diagnoses in {O.get('s_per', '2016–22')}. The last-decade death rate is the average annual change in the US age-standardised death rate (world standard population; WHO Mortality Database via IARC Cancer Over Time) over the latest ten years, fitted log-linearly by us; there is no separate series for mesothelioma, nasopharyngeal or bone cancer. Bone cancer is not a GLOBOCAN category and nasopharyngeal cancer has no separate SEER survival. The data are checked for updates weekly. Click a row for that cancer's vaccine progress.") + "</p>")
 
     # ---- per-cancer tabs
     h += f'<div id="oc-cancers"></div>' + h2(T(zh, "各癌种：疫苗和新药进展", "Cancer by cancer: vaccines and new drugs"))
@@ -312,22 +405,35 @@ def page(lang, C, D):
         uc, ud = c["us"] or (None, None)
         s0, s1, s2 = c["surv"]
         sub = (T(zh, f"全球每年新发 {wan(gc, zh)}，死亡 {wan(gd, zh)}", f"{wan(gc, zh)} new cases and {wan(gd, zh)} deaths a year worldwide") if gc
-               else T(zh, f"美国 2026 年预计新发 {uc:,}，死亡 {ud:,}", f"US 2026 estimate: {uc:,} new cases, {ud:,} deaths"))
+               else T(zh, f"美国 2026 年预计新发 {uc:,}，死亡 {ud:,}（ACS；GLOBOCAN 不单列）", f"US 2026 estimate: {uc:,} new cases, {ud:,} deaths (ACS; not a GLOBOCAN category)"))
         note = c.get("surv_note_zh" if zh else "surv_note_en")
         h += (f'<section class="oc-pn{" on" if j == 0 else ""}" id="c-{c["key"]}" role="tabpanel"><div class="oc-ph"><h3>{esc(T(zh, c["zh"], c["en"]))}'
               f'<small>{sub}</small></h3><div class="oc-big">'
               f'<div><small>{T(zh, "五年生存率（美国）", "Five-year survival (US)")}{f" · {note}" if note else ""}</small>'
               + (f'<b class="{"r" if s2 < 40 else "g" if s2 >= 75 else ""}">{s2}%</b>' if s2 is not None else f'<b class="na">—</b>') + '</div>'
-              + (f'<div><small>{T(zh, "1975–77 时", "In 1975–77")}</small><b>{s0}%</b></div>' if s0 is not None else
+              + (f'<div><small>{T(zh, c.get("s0_lab", "1975–77") + " 时", "In " + c.get("s0_lab", "1975–77"))}</small><b>{s0}%</b></div>' if s0 is not None else
                  f'<div><small>{T(zh, "全球死亡/新发", "Deaths per case, world")}</small><b>{gd / gc * 100:.0f}%</b></div>' if gc else "")
               + f'<div><small>{T(zh, "中国每年死亡", "Deaths in China")}</small><b{"" if c["cn"] else " class=na"}>{cnw(c["cn"][1], zh) if c["cn"] else nsep}</b></div>'
-              + (f'<div><small>{T(zh, "美国 2026 年预计死亡", "US deaths, 2026 est.")}</small><b>{ud:,}</b></div>' if ud else
+              + (f'<div><small>{T(zh, "美国每年死亡", "US deaths a year") if c.get("us_src") == "glo" else T(zh, "美国 2026 年预计死亡（ACS）", "US deaths, 2026 est. (ACS)")}</small><b>{ud:,}</b></div>' if ud else
                  f'<div><small>{T(zh, "全球每年死亡", "Deaths worldwide")}</small><b>{wan(gd, zh)}</b></div>')
               + '</div></div>')
         h += f'<p class="oc-txt">{esc(c["trend_zh" if zh else "trend_en"])}</p>'
+        ch = ""
+        if c.get("sv"):
+            sr = c["sv"]
+            ch += line(sr["years"], sr["rate"], "#00dc82", "%", zh, T(zh, "美国五年生存率，按确诊年份", "US five-year survival, by year of diagnosis"),
+                       T(zh, "SEER，单年观察值；最近几年确诊的病人还没满五年", "SEER, single-year observed values; recent years await five years of follow-up"))
+        if c.get("mort"):
+            mm = c["mort"]
+            ch += line(mm["years"], mm["asr"], "#f04a5a", "", zh, T(zh, "美国死亡率（每 10 万人，年龄标化）", "US death rate (per 100,000, age-standardised)"),
+                       T(zh, "WHO 死亡率数据库，世界标准人口", "WHO Mortality Database, world standard population"))
+        if ch:
+            h += f'<div class="oc-h4">{T(zh, "几十年的变化", "Decades of change")}</div><div class="oc-lns">{ch}</div>'
         if c.get("stage"):
             lab = [T(zh, "局部期", "Localised"), T(zh, "区域转移", "Regional"), T(zh, "远处转移", "Distant")]
-            h += f'<div class="oc-h4">{T(zh, "按确诊时分期的五年生存率（美国 2015–21 确诊）", "Five-year survival by stage at diagnosis (US, 2015–21)")}</div><div class="oc-stg">'
+            per = c.get("s_per") or "2015–21"
+            src_ = "SEER" if c.get("stage_src") == "seer" else T(zh, "美国癌症协会", "ACS")
+            h += f'<div class="oc-h4">{T(zh, f"按确诊时分期的五年生存率（美国 {per} 确诊，{src_}）", f"Five-year survival by stage at diagnosis (US, {per}, {src_})")}</div><div class="oc-stg">'
             for l, v in zip(lab, c["stage"]):
                 h += f'<div>{l}<b>{pct(v)}</b><span><i style="width:{min(v, 100)}%;background:{"#00dc82" if v >= 60 else "#f0a050" if v >= 25 else "#f04a5a"}"></i></span></div>'
             h += "</div>"
@@ -375,6 +481,9 @@ def main():
     g.OUT = ROOT
     C = json.load(open(os.path.join(ROOT, "content", "oncology.json"), encoding="utf-8"))
     D = json.load(open(os.path.join(ROOT, "data", "oncology.json"), encoding="utf-8"))
+    sp = os.path.join(ROOT, "data", "cancer_stats.json")
+    if os.path.exists(sp):
+        merge(C, json.load(open(sp, encoding="utf-8")))
     out = []
     for lang in ("en", "zh"):
         out += [page(lang, C, D), redirect_stub(lang)]

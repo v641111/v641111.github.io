@@ -858,6 +858,10 @@ def hub_page(lang, M, HI):
     cp = os.path.join(ROOT, "content", "oncology.json")
     if os.path.exists(cp):
         OC = json.load(open(cp, encoding="utf-8"))
+        sp = os.path.join(ROOT, "data", "cancer_stats.json")
+        if os.path.exists(sp):
+            import gen_industry_onco
+            gen_industry_onco.merge(OC, json.load(open(sp, encoding="utf-8")))
         sv = sorted(c["surv"][2] for c in OC["cancers"] if c["surv"][2] is not None)
         nc = len(OC["cancers"])
         us = OC["overall"]["us_surv"]
@@ -865,7 +869,7 @@ def hub_page(lang, M, HI):
                                               "How deadly the major cancers are and how that is changing, with the latest vaccine and drug trial results. Not medical advice."))
         h += '<div class="ind-grid g2">'
         h += (f'<a class="ind-card" href="{p}/industry/cancer-vaccine/">'
-              + fig(sv, "#22d3ee", f"{us[0]}% → {us[2]}%", T(zh, f"美国癌症五年生存率，1975–77 → 2015–21 · 下方为 {len(sv)} 个主要癌种", f"US five-year cancer survival, 1975–77 → 2015–21 · bars: {len(sv)} major cancers"), bars=True)
+              + fig(sv, "#22d3ee", f"{us[0]}% → {us[2]}%", T(zh, f"美国癌症五年生存率，1975–77 → {OC['overall'].get('s_per', '2016–22')} · 下方为 {len(sv)} 个癌种", f"US five-year cancer survival, 1975–77 → {OC['overall'].get('s_per', '2016–22')} · bars: {len(sv)} cancers"), bars=True)
               + "<div><b>" + T(zh, "癌症疫苗", "Cancer vaccines") + "</b><span>"
               + T(zh, f"{nc} 个主要癌种按致死程度排序，死亡人数、五年生存率和几十年来的变化；各癌种疫苗和新药（含胰腺癌 RAS 抑制剂）的最新结果。",
                   f"{nc} major cancers ranked by how deadly they are, with deaths, five-year survival and decades of change; the latest results for vaccines and new drugs in each, including a RAS inhibitor for pancreatic cancer.")

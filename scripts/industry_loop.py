@@ -15,7 +15,7 @@ Timetable (Asia/Taipei, every day):
   23:40  catch-up, in case the board was late or the first fetch failed
 
 Each refresh runs update_memory_spot.py, update_memory_stocks.py, update_industry_ai.py, update_tesla.py
-(robotaxi fleet, China/Europe monthly sales, TSLA), update_oncology.py (ClinicalTrials.gov
+(robotaxi fleet, China/Europe monthly sales, TSLA), update_oncology.py and update_cancer_stats.py (ClinicalTrials.gov
 trial status and biotech share prices) and the four page generators, and commits only when something changed, so a quiet slot costs
 no Pages build.
 """
@@ -32,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -68,6 +68,7 @@ def refresh_and_push():
         print("industry_ai update failed; keeping last data", flush=True)
     subprocess.run([py, "scripts/update_tesla.py"])
     subprocess.run([py, "scripts/update_oncology.py"])
+    subprocess.run([py, "scripts/update_cancer_stats.py"])   # GLOBOCAN/SEER/WHO mortality; refetches only when a week old
     for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py", "scripts/gen_industry_onco.py"):
         if subprocess.run([py, gen]).returncode != 0:
             print(f"{gen} failed, skipping commit", flush=True)

@@ -79,8 +79,8 @@
    ],
    "stage": null,
    "aapc": 0.1,
-   "trend_zh": "五年生存率从 4% 升到 13%，但 ACS 指出这部分是统计假象：体检意外发现的神经内分泌瘤（预后好得多）占比从 4% 升到 10%。死亡率近 30 年几乎没降，是唯一一个在美国死亡人数排前三、死亡率却不下降的癌症。",
-   "trend_en": "Five-year survival rose from 4% to 13%, but the ACS says this is partly an artefact: incidentally found neuroendocrine tumours, which do far better, grew from 4% to 10% of cases. The death rate has barely moved in 30 years.",
+   "trend_zh": "五年生存率从 1970 年代的 2% 升到 14%，但 ACS 指出部分是统计假象：体检意外发现、预后好得多的神经内分泌瘤占比从 4% 升到 10%。美国年龄标化死亡率几十年几乎没变，近十年每年 −0.2%。",
+   "trend_en": "Five-year survival rose from 2% in the 1970s to 14%, but the ACS notes part of that is a statistical artefact: incidentally found neuroendocrine tumours, which do far better, grew from 4% to 10% of cases. The US age-standardised death rate has barely moved in decades, −0.2% a year over the last ten.",
    "programs": [
     {
      "name": "daraxonrasib（Rasonque）",
@@ -195,8 +195,8 @@
     3
    ],
    "aapc": 0.0,
-   "trend_zh": "五年生存率从 7% 升到 22%，提升几乎都来自早中期患者（局部期 17%→38%）；晚期仍只有 3%，没有改善。美国男性肝癌死亡率 2017 年起才开始每年下降约 1%，女性仍在上升。中国每年约 32 万人死于肝癌，占全球四成多。",
-   "trend_en": "Five-year survival rose from 7% to 22%, almost entirely in early and regional disease (localised 17%→38%); distant-stage survival is still 3%. The US death rate in men only began falling, by about 1% a year, in 2017, and is still rising in women. China accounts for over 40% of the world's liver cancer deaths.",
+   "trend_zh": "五年生存率从 4% 升到 22%，提升主要来自早中期患者（局部期现为 37%）；远处转移仍只有 4%。中国每年约 30 万人死于肝癌，占全球（73 万）的四成多。",
+   "trend_en": "Five-year survival rose from 4% to 22%, mostly among patients found early (37% when localised); once it has spread it is still 4%. About 300,000 people a year die of liver cancer in China, over 40% of the world's 730,000.",
    "programs": [
     {
      "name": "乙肝疫苗",
@@ -249,8 +249,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "五年生存率从 5% 升到 22%，但仍是最致命的癌症之一。中国病例占全球四成多，以鳞癌为主，与欧美的腺癌不同。",
-   "trend_en": "Five-year survival rose from 5% to 22% but it remains among the deadliest cancers. China has over 40% of the world's cases, mostly squamous cell rather than the adenocarcinoma common in the West.",
+   "trend_zh": "五年生存率从 5% 升到 22%，仍是最致命的癌症之一。中国每年新发约 20 万、死亡约 17 万，占全球的四成左右，以鳞癌为主，与欧美常见的腺癌不同。",
+   "trend_en": "Five-year survival rose from 5% to 22%, and it remains among the deadliest cancers. China has about 200,000 new cases and 170,000 deaths a year, roughly 40% of the world's, mostly squamous cell rather than the adenocarcinoma common in the West.",
    "programs": [
     {
      "name": "—",
@@ -291,8 +291,8 @@
     10
    ],
    "aapc": -4.1,
-   "trend_zh": "全球和中国的头号癌症杀手，每年约 186 万人死亡，中国占 73 万。美国肺癌死亡率男性比 1990 年峰值降了 62%，女性比 2002 年峰值降了 38%，过去十年每年降 4% 以上，是降得最快的癌症：控烟减少了发病，靶向药和免疫治疗延长了生存。晚期五年生存率从 2% 升到 10%。",
-   "trend_en": "The leading cancer killer worldwide and in China, with about 1.86 million deaths a year, 733,000 of them in China. In the US the lung cancer death rate is down 62% from its 1990 peak in men and 38% from its 2002 peak in women, falling more than 4% a year over the past decade, the fastest of any cancer, as smoking fell and targeted and immune drugs extended survival. Distant-stage five-year survival rose from 2% to 10%.",
+   "trend_zh": "全球和中国的头号癌症杀手：全球每年 186 万人死亡，中国 74 万。美国肺癌死亡率近十年每年降 4.6%，是降得最快的癌症之一；ACS 统计男性比 1990 年峰值降了 62%，女性比 2002 年峰值降了 38%。控烟减少了发病，靶向药和免疫治疗延长了生存，远处转移的五年生存率已到 10%。",
+   "trend_en": "The leading cancer killer worldwide and in China: 1.86 million deaths a year, 740,000 of them in China. The US lung cancer death rate has fallen 4.6% a year over the last decade, among the fastest of any cancer; the ACS puts the fall at 62% since the 1990 peak in men and 38% since the 2002 peak in women. Less smoking cut incidence, and targeted drugs and immunotherapy lengthened survival; five-year survival after distant spread is now 10%.",
    "programs": [
     {
      "name": "intismeran autogene",
@@ -380,8 +380,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "五年生存率近 30 年几乎没动（32%→33%）。其中最常见的恶性脑瘤胶质母细胞瘤预后最差。",
-   "trend_en": "Five-year survival has hardly moved in 30 years (32%→33%). Glioblastoma, the commonest malignant brain tumour, has the worst outlook.",
+   "trend_zh": "五年生存率 1990 年代中期是 32%，现在 33%，近 30 年几乎没动。其中最常见的恶性脑瘤胶质母细胞瘤预后最差。",
+   "trend_en": "Five-year survival was 32% in the mid-1990s and is 33% now, barely moved in 30 years. Glioblastoma, the commonest malignant brain tumour, has the worst outlook.",
    "programs": [
     {
      "name": "DCVax-L",
@@ -432,8 +432,8 @@
     8
    ],
    "aapc": null,
-   "trend_zh": "美国五年生存率从 22% 升到 38%，早期发现是关键：局部期 77%，晚期 8%。中国每年约 26 万人死于胃癌，占全球四成。",
-   "trend_en": "US five-year survival rose from 22% to 38%, and early detection is what matters: 77% when localised, 8% when distant. China has about 260,000 stomach cancer deaths a year, some 40% of the world's.",
+   "trend_zh": "美国五年生存率从 16% 升到 40%，早期发现是关键：局部期 78%，远处转移 8%。中国每年约 25 万人死于胃癌，接近全球（64 万）的四成。",
+   "trend_en": "US five-year survival rose from 16% to 40%, and early detection is the key: 78% when localised, 8% when distant. About 250,000 people a year die of stomach cancer in China, close to 40% of the world's 640,000.",
    "programs": [
     {
      "name": "—",
@@ -474,8 +474,8 @@
     32
    ],
    "aapc": -2.7,
-   "trend_zh": "近一半（49%）确诊时已是远处转移，十年前是 57%；晚期五年生存率 32%。美国死亡率过去十年每年降约 2.7%，快于发病率的变化，说明晚期治疗有小幅进步、诊断也在提前。",
-   "trend_en": "Nearly half (49%) of cases are found after the cancer has spread, down from 57% a decade earlier; distant-stage five-year survival is 32%. The US death rate has fallen about 2.7% a year over the past decade, faster than incidence, reflecting small gains in advanced disease and earlier diagnosis.",
+   "trend_zh": "ACS 统计近一半（49%）病人确诊时已远处转移，十年前是 57%；远处转移的五年生存率 32%。美国死亡率近十年每年降 2.8%，晚期治疗有小幅进步，诊断也在提前。",
+   "trend_en": "The ACS reports that almost half of patients (49%) are diagnosed after distant spread, down from 57% a decade earlier; five-year survival at that stage is 32%. The US death rate has fallen 2.8% a year over the last decade, with modest gains in late-stage treatment and earlier diagnosis.",
    "programs": [
     {
      "name": "—",
@@ -516,8 +516,8 @@
     15
    ],
    "aapc": -1.3,
-   "trend_zh": "全球第二大癌症杀手。美国结直肠癌死亡率男性比 1980 年降 55%，女性比 1969 年降 60%，主要靠肠镜筛查；但 55 岁以下人群死亡率每年上升约 1%。",
-   "trend_en": "The second-deadliest cancer worldwide. The US death rate is down 55% in men since 1980 and 60% in women since 1969, largely thanks to screening, but it is rising about 1% a year in adults under 55.",
+   "trend_zh": "全球第二大癌症杀手。ACS 统计美国结直肠癌死亡率男性比 1980 年降 55%、女性比 1969 年降 60%，主要靠肠镜筛查；但 55 岁以下人群死亡率每年上升约 1%。",
+   "trend_en": "The second-deadliest cancer worldwide. The ACS puts the fall in the US colorectal death rate at 55% since 1980 in men and 60% since 1969 in women, mostly thanks to colonoscopy screening; but the rate is rising about 1% a year in people under 55.",
    "programs": [
     {
      "name": "autogene cevumeran",
@@ -566,8 +566,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "五年生存率从 34% 翻倍到 68%，是进步最大的癌症之一。急性髓系白血病（AML）仍是最难治的亚型。",
-   "trend_en": "Five-year survival doubled from 34% to 68%, one of the biggest gains of any cancer. Acute myeloid leukaemia (AML) remains the hardest subtype.",
+   "trend_zh": "五年生存率从 34% 升到 69%，翻了一倍，是进步最大的癌症之一。急性髓系白血病（AML）仍是最难治的亚型。",
+   "trend_en": "Five-year survival doubled from 34% to 69%, one of the biggest gains of any cancer. Acute myeloid leukaemia (AML) remains the hardest subtype.",
    "programs": [
     {
      "name": "galinpepimut-S（GPS）",
@@ -615,8 +615,8 @@
    ],
    "stage": null,
    "aapc": -0.7,
-   "trend_zh": "美国五年生存率 50 年来没有提高（69%→68%），但这是最有希望被消灭的癌症：几乎都由 HPV 引起，而 HPV 疫苗可以预防。",
-   "trend_en": "US five-year survival has not improved in 50 years (69%→68%), yet this is the cancer closest to elimination: nearly all cases are caused by HPV, which a vaccine prevents.",
+   "trend_zh": "美国五年生存率 50 年来没有提高（1970 年代 71%，现在 69%），但这是最有希望被消灭的癌症：几乎都由 HPV 引起，而 HPV 疫苗可以预防。中国每年约 5 万人死于宫颈癌。",
+   "trend_en": "US five-year survival has not improved in 50 years (71% in the 1970s, 69% now), yet this is the cancer most likely to be eliminated: almost all cases are caused by HPV, which vaccines prevent. About 50,000 people a year die of it in China.",
    "programs": [
     {
      "name": "HPV 疫苗",
@@ -658,7 +658,7 @@
    "stage": null,
    "aapc": null,
    "trend_zh": "五年生存率近 30 年停在 80% 左右。非肌层浸润的早期膀胱癌几十年来的标准治疗是膀胱内灌注卡介苗（BCG），也是用免疫反应杀肿瘤。",
-   "trend_en": "Five-year survival has sat near 80% for 30 years. For decades the standard treatment for early, non-muscle-invasive disease has been BCG instilled into the bladder, which also works through an immune response.",
+   "trend_en": "Five-year survival has sat around 80% for 30 years. For decades the standard treatment for early, non-muscle-invasive bladder cancer has been BCG instilled into the bladder, which also works by provoking an immune response.",
    "programs": [
     {
      "name": "intismeran autogene",
@@ -732,8 +732,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "五年生存率从 62% 升到 79%，三分之二病例在局部期被发现，多是体检时偶然查出。",
-   "trend_en": "Five-year survival rose from 62% to 79%; two in three cases are found while still localised, often by chance on scans.",
+   "trend_zh": "五年生存率从 1990 年代中期的 62% 升到 79%；ACS 统计三分之二病例在局部期被发现，多是体检时偶然查出。",
+   "trend_en": "Five-year survival rose from 62% in the mid-1990s to 79%; the ACS reports two-thirds of cases are found while localised, often incidentally on scans.",
    "programs": [
     {
      "name": "intismeran autogene",
@@ -783,8 +783,8 @@
     33
    ],
    "aapc": -1.2,
-   "trend_zh": "全球新发病例第二多，但五年生存率已达 92%，早期发现接近 100%。美国死亡率自 1990 年起持续下降，近十年每年降约 1.2%；转移后五年生存率仍只有 33%。",
-   "trend_en": "The second most common cancer worldwide, but five-year survival is 92% and close to 100% when found early. The US death rate has fallen since 1990, by about 1.2% a year over the past decade; once it has spread, five-year survival is still only 33%.",
+   "trend_zh": "全球新发病例第二多，但美国五年生存率已达 92%，局部期接近 100%。美国死亡率近十年每年降 1.8%；远处转移的五年生存率仍只有 34%。",
+   "trend_en": "The second most diagnosed cancer worldwide, but US five-year survival has reached 92% and is close to 100% when localised. The US death rate has fallen 1.8% a year over the last decade; after distant spread five-year survival is still only 34%.",
    "programs": [
     {
      "name": "GLSI-100（GP2）",
@@ -836,8 +836,8 @@
     35
    ],
    "aapc": -2.8,
-   "trend_zh": "免疫治疗改变最大的癌症：美国死亡率在 2013–2017 年每年降近 6%，晚期五年生存率从 16% 翻倍到 35%。这也是癌症疫苗第一个在三期成功的地方。",
-   "trend_en": "The cancer most changed by immunotherapy: the US death rate fell nearly 6% a year in 2013–2017, and distant-stage five-year survival doubled from 16% to 35%. It is also where a cancer vaccine first succeeded in phase 3.",
+   "trend_zh": "免疫治疗改变最大的癌症：ACS 统计美国死亡率在 2013–2017 年每年降近 6%，近十年平均每年降 3.3%；远处转移的五年生存率现为 34%。这也是癌症疫苗第一个在三期成功的地方。",
+   "trend_en": "The cancer most changed by immunotherapy: the ACS reports the US death rate fell almost 6% a year in 2013–17, and it has fallen 3.3% a year on average over the last decade; five-year survival after distant spread is now 34%. It is also where a cancer vaccine first succeeded in phase 3.",
    "programs": [
     {
      "name": "intismeran autogene",
@@ -917,8 +917,8 @@
     38
    ],
    "aapc": -0.6,
-   "trend_zh": "美国五年生存率 98%，死亡率比 1993 年峰值低 53%，靠 PSA 筛查和新药；但近十年降幅放缓到每年 0.6%。转移后五年生存率 38%。",
-   "trend_en": "US five-year survival is 98% and the death rate is 53% below its 1993 peak, thanks to PSA screening and new drugs, though the decline has slowed to 0.6% a year. Once it has spread, five-year survival is 38%.",
+   "trend_zh": "美国五年生存率 98%；ACS 统计死亡率比 1993 年峰值低 53%，靠 PSA 筛查和新药，但近十年降幅放缓到每年 0.8%。远处转移的五年生存率 40%。",
+   "trend_en": "US five-year survival is 98%; the ACS puts the death rate 53% below its 1993 peak thanks to PSA screening and new drugs, but the decline has slowed to 0.8% a year over the last decade. Five-year survival after distant spread is 40%.",
    "programs": [
     {
      "name": "Provenge（sipuleucel-T）",
@@ -955,8 +955,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "五年生存率从 47% 升到 74%。美国发病率过去十年每年下降约 1%（ACS 2026）。中国国家癌症中心把淋巴瘤合并统计：每年新发 8.5 万、死亡 4.2 万，不区分霍奇金和非霍奇金。",
-   "trend_en": "Five-year survival rose from 47% to 74%, and US incidence has fallen about 1% a year over the past decade (ACS 2026). China's National Cancer Center counts lymphomas together: 85,000 new cases and 42,000 deaths a year, without splitting Hodgkin from non-Hodgkin.",
+   "trend_zh": "五年生存率从 47% 升到 74%，美国死亡率近十年每年降 2.7%。ACS 统计美国发病率过去十年每年下降约 1%。中国每年约 3.9 万人死于非霍奇金淋巴瘤。",
+   "trend_en": "Five-year survival rose from 47% to 74%, and the US death rate has fallen 2.7% a year over the last decade. The ACS reports US incidence falling about 1% a year. About 39,000 people a year die of it in China.",
    "programs": [
     {
      "name": "—",
@@ -990,8 +990,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "五年生存率从 72% 升到 89%。在青少年中比非霍奇金淋巴瘤常见得多，儿童中则相反（ACS 2026）。美国每年新发约 8,900 例、死亡约 1,100 例。中国数据与非霍奇金淋巴瘤合并统计。",
-   "trend_en": "Five-year survival rose from 72% to 89%. It is far more common than non-Hodgkin lymphoma in adolescents, the reverse of children (ACS 2026). The US expects about 8,900 cases and 1,100 deaths a year. China reports it together with non-Hodgkin lymphoma.",
+   "trend_zh": "五年生存率从 73% 升到 89%。ACS 指出它在青少年中比非霍奇金淋巴瘤常见得多，儿童中则相反。全球每年约 2 万人死亡，中国约 1,800 人。",
+   "trend_en": "Five-year survival rose from 73% to 89%. The ACS notes it is far more common than non-Hodgkin lymphoma in adolescents, the reverse of children. About 20,000 people a year die of it worldwide, about 1,800 in China.",
    "programs": [
     {
      "name": "—",
@@ -1028,8 +1028,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "致死率最低的癌种：美国五年生存率 98%，全球死亡/新发比只有 5%。中国每年新发 46.6 万、死亡 1.2 万，新发数是死亡数的 40 倍。美国发病率 1998–2009 年每年涨 7.2%，2013 年以后每年降 1.4%（ACS 2026），一般认为升降主要反映影像检查发现了多少小肿瘤。",
-   "trend_en": "The least deadly cancer here: US five-year survival is 98% and worldwide deaths are 5% of new cases. China has 466,000 new cases and 12,000 deaths a year, 40 diagnoses for every death. US incidence rose 7.2% a year in 1998–2009 and has fallen 1.4% a year since 2013 (ACS 2026), swings generally thought to track how many small tumours imaging picks up.",
+   "trend_zh": "致死率最低的癌种：美国五年生存率 98%，全球死亡/新发比只有 5%。中国每年新发 57 万、死亡 1.3 万，新发数是死亡数的 40 多倍。ACS 统计美国发病率 1998–2009 年每年涨 7.2%，2013 年以后每年降 1.4%，一般认为升降主要反映影像检查发现了多少小肿瘤。",
+   "trend_en": "The least deadly cancer here: US five-year survival is 98% and worldwide deaths are 5% of new cases. China has 570,000 new cases and 13,000 deaths a year, more than 40 diagnoses per death. The ACS reports US incidence rose 7.2% a year in 1998–2009 and has fallen 1.4% a year since 2013, swings generally thought to track how many small tumours imaging picks up.",
    "programs": [
     {
      "name": "—",
@@ -1066,8 +1066,8 @@
    ],
    "stage": null,
    "aapc": 0.8,
-   "trend_zh": "五年生存率从 53% 升到 69%，部分原因是吸烟相关的病例减少、预后较好的 HPV 相关病例增多。但美国与 HPV 相关的舌、扁桃体和口咽癌发病每年增 1.9%，死亡率自 2009 年起每年升约 2%（ACS 2026）。全球数字为唇和口腔、口咽、下咽三项相加，不含鼻咽。",
-   "trend_en": "Five-year survival rose from 53% to 69%, partly because smoking-related cases have fallen and HPV-related cases, which do better, have risen. But US incidence of HPV-linked tongue, tonsil and oropharynx cancers is rising 1.9% a year and their death rate about 2% a year since 2009 (ACS 2026). The world figures add lip and oral cavity, oropharynx and hypopharynx, excluding nasopharynx.",
+   "trend_zh": "五年生存率从 54% 升到 70%，ACS 认为部分原因是吸烟相关的病例减少、预后较好的 HPV 相关病例增多。但美国与 HPV 相关的舌、扁桃体和口咽癌发病每年增 1.9%，死亡率自 2009 年起每年升约 2%（ACS 2026）。全球和中国数字为唇和口腔、口咽、下咽三项相加，不含鼻咽；美国生存率和死亡率含鼻咽。",
+   "trend_en": "Five-year survival rose from 54% to 70%, partly, the ACS says, because smoking-related cases have fallen and HPV-related cases, which do better, have risen. But US incidence of HPV-linked tongue, tonsil and oropharynx cancers is rising 1.9% a year and their death rate about 2% a year since 2009 (ACS 2026). World and China figures add lip and oral cavity, oropharynx and hypopharynx, excluding nasopharynx; US survival and death rates include it.",
    "programs": [
     {
      "name": "HPV 疫苗（Gardasil 9）",
@@ -1133,8 +1133,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "少数五年生存率不升反降的癌种：1975–77 年 66%，2015–21 年 62%。全球死亡/新发比约 50%。主要危险因素是吸烟和饮酒。",
-   "trend_en": "One of the few cancers whose five-year survival has gone down: 66% in 1975–77, 62% in 2015–21. Worldwide, deaths are about half of new cases. Smoking and drinking are the main risks.",
+   "trend_zh": "少数五年生存率不升反降的癌种：1970 年代 67%，现在 62%。全球死亡/新发比约 50%。主要危险因素是吸烟和饮酒。",
+   "trend_en": "One of the few cancers whose five-year survival has gone down: 67% in the 1970s, 62% now. Worldwide, deaths are about half of new cases. Smoking and drinking are the main risks.",
    "programs": [
     {
      "name": "—",
@@ -1171,8 +1171,8 @@
    ],
    "stage": null,
    "aapc": 1.6,
-   "trend_zh": "少数生存率和死亡率都在变差的癌种。五年生存率从 87% 降到 81%，原因是恶性程度更高的非子宫内膜样亚型占比从 9% 升到 21%；美国死亡率 2014–2023 年每年升 1.6%，已连续上升 26 年。黑人女性五年生存率只有 63%，死亡率约为其他女性的两倍（ACS 2026）。",
-   "trend_en": "One of the few cancers getting worse on both counts. Five-year survival fell from 87% to 81% as more aggressive non-endometrioid subtypes grew from 9% to 21% of cases, and the US death rate rose 1.6% a year in 2014–2023, a 26-year climb. Black women's five-year survival is 63% and their death rate about twice that of other women (ACS 2026).",
+   "trend_zh": "少数生存率和死亡率都在变差的癌种。五年生存率从 88% 降到 81%，ACS 指出原因是恶性程度更高的非子宫内膜样亚型占比从 9% 升到 21%；美国死亡率近十年每年升 1.1%（ACS 按美国标准人口算是 1.6%）。ACS 统计黑人女性五年生存率只有 63%，死亡率约为其他女性的两倍。",
+   "trend_en": "One of the few cancers getting worse on both counts. Five-year survival fell from 88% to 81%, which the ACS attributes to more aggressive non-endometrioid subtypes growing from 9% to 21% of cases; the US death rate has risen 1.1% a year over the last decade (1.6% on the ACS's US standard population). The ACS reports Black women's five-year survival at 63% and their death rate about twice that of other women.",
    "programs": [
     {
      "name": "—",
@@ -1206,8 +1206,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "进步最大的血液肿瘤之一：五年生存率 1975–77 年 25%、1990 年代中期 32%，2015–21 年 62%，ACS 将其归功于靶向和免疫治疗药物。全球死亡/新发比仍有 61%。中国国家癌症中心没有单列。",
-   "trend_en": "One of the biggest gains in blood cancers: five-year survival was 25% in 1975–77 and 32% in the mid-1990s, and 62% in 2015–21, which the ACS credits to targeted immunotherapy drugs. Worldwide deaths are still 61% of new cases. China's National Cancer Center does not report it separately.",
+   "trend_zh": "进步最大的血液肿瘤之一：五年生存率 1975–77 年 24%、1990 年代中期 33%，现在 64%，ACS 将其归功于靶向和免疫治疗药物；美国死亡率近十年每年降 3.0%。全球死亡/新发比仍有 61%。",
+   "trend_en": "One of the biggest gains in blood cancers: five-year survival was 24% in 1975–77 and 33% in the mid-1990s, and is 64% now, which the ACS credits to targeted immunotherapy drugs; the US death rate has fallen 3.0% a year over the last decade. Worldwide, deaths are still 61% of new cases.",
    "programs": [
     {
      "name": "—",
@@ -1244,8 +1244,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "多见于年轻男性，五年生存率 95%，1990 年代已达到 96%。美国每年新发约 9,800 例、死亡约 630 例；全球死亡/新发比 13%。",
-   "trend_en": "Mostly a cancer of young men, with five-year survival of 95%, a level already reached in the 1990s (96%). The US expects about 9,800 cases and 630 deaths a year; worldwide, deaths are 13% of new cases.",
+   "trend_zh": "多见于年轻男性，五年生存率 95%，1990 年代已达到 96%。全球死亡/新发比 13%。美国死亡率基数很低（每 10 万人约 0.26），近十年的上升要谨慎看待。",
+   "trend_en": "Mostly a cancer of young men, with five-year survival of 95%, a level already reached in the 1990s (96%). Worldwide, deaths are 13% of new cases. The US death rate is tiny (about 0.26 per 100,000), so its recent rise should be read with caution.",
    "programs": [
     {
      "name": "—",
@@ -1283,8 +1283,8 @@
     40
    ],
    "aapc": null,
-   "trend_zh": "中国是鼻咽癌高发地：每年新发 5.1 万、死亡 2.8 万，接近全球死亡（6.2 万）的一半，以华南最集中，与 EB 病毒感染密切相关。ACS 不单列鼻咽癌的总体五年生存率和美国病例数；按确诊时分期，局部期 86%，远处转移 40%。",
-   "trend_en": "China is the centre of this cancer: 51,000 new cases and 28,000 deaths a year, close to half of the world's 62,000 deaths, concentrated in the south and closely tied to Epstein-Barr virus. The ACS does not report overall US survival or case counts for it; by stage at diagnosis, five-year survival is 86% when localised and 40% when distant.",
+   "trend_zh": "中国是鼻咽癌高发地：每年新发 4.9 万、死亡 2.6 万，占全球死亡（6.2 万）的四成多，以华南最集中，与 EB 病毒感染密切相关。SEER 不单列鼻咽癌的生存率；美国癌症协会按确诊时分期公布：局部期 86%，远处转移 40%。",
+   "trend_en": "China is the centre of this cancer: 49,000 new cases and 26,000 deaths a year, over 40% of the world's 62,000 deaths, concentrated in the south and closely tied to Epstein-Barr virus. SEER does not report its survival separately; the American Cancer Society gives 86% when localised and 40% when distant.",
    "programs": [
     {
      "name": "特瑞普利单抗（Loqtorzi）",
@@ -1338,8 +1338,8 @@
     4
    ],
    "aapc": null,
-   "trend_zh": "最难治的癌种之一：全球死亡/新发比 73%。多数在晚期才发现，局部期五年生存率 67%，远处转移只有 4%。ACS 没有公布总体五年生存率的历年数据。全球和中国数字只算胆囊；美国数字含其他胆道。",
-   "trend_en": "Among the hardest to treat: worldwide deaths are 73% of new cases. Most are found late; five-year survival is 67% when localised and only 4% when distant. The ACS does not publish an overall survival series for it. World and China figures cover the gallbladder only; US figures include other biliary sites.",
+   "trend_zh": "最难治的癌种之一：全球死亡/新发比 73%。多数在晚期才发现，局部期五年生存率 66%，远处转移只有 4%。SEER 的胆囊癌生存率从 2000 年起算，当时 15%，现在 22%。美国死亡率趋势含其他胆道癌。",
+   "trend_en": "Among the hardest to treat: worldwide deaths are 73% of new cases. Most are found late; five-year survival is 66% when localised and only 4% when distant. SEER's gallbladder survival series starts in 2000, at 15%; it is 22% now. The US death-rate trend includes other biliary cancers.",
    "programs": [
     {
      "name": "—",
@@ -1374,8 +1374,8 @@
     11
    ],
    "aapc": null,
-   "trend_zh": "全球死亡/新发比 83%，是本页最高的。绝大多数与石棉接触有关，从接触到发病常隔几十年。美国胸膜间皮瘤五年生存率 15%，即使在局部期也只有 23%。中国国家癌症中心没有单列。",
-   "trend_en": "Worldwide deaths are 83% of new cases, the highest on this page. Most cases trace back to asbestos, often decades earlier. US five-year survival for pleural mesothelioma is 15%, and only 23% even when localised. China's National Cancer Center does not report it separately.",
+   "trend_zh": "全球死亡/新发比 83%，是本页最高的。绝大多数与石棉接触有关，从接触到发病常隔几十年。美国五年生存率 16%，即使在局部期也只有 23%；SEER 数据从 2000 年起算。中国每年约 1,800 人死于间皮瘤。",
+   "trend_en": "Worldwide deaths are 83% of new cases, the highest on this page. Most cases trace back to asbestos, often decades earlier. US five-year survival is 16%, and only 23% even when localised; SEER's series starts in 2000. About 1,800 people a year die of it in China.",
    "programs": [
     {
      "name": "MesoPher",
@@ -1421,8 +1421,8 @@
    ],
    "stage": null,
    "aapc": null,
-   "trend_zh": "原发骨癌很少见，GLOBOCAN 和中国国家癌症中心都没有单列。美国 2026 年预计新发 4,110 例、死亡 2,210 例，五年相对生存率 68.7%（SEER，2016–22 年确诊）。其他癌症转移到骨头不算骨癌。",
-   "trend_en": "Primary bone cancer is rare; neither GLOBOCAN nor China's National Cancer Center reports it separately. The US expects 4,110 cases and 2,210 deaths in 2026, with five-year relative survival of 68.7% (SEER, diagnosed 2016–22). Other cancers that spread to bone do not count.",
+   "trend_zh": "原发骨癌很少见，不在 GLOBOCAN 分类内，人数用美国癌症协会的 2026 年预计：美国新发 4,110 例、死亡 2,210 例。五年生存率从 1970 年代的 53% 升到 69%。其他癌症转移到骨头不算骨癌。",
+   "trend_en": "Primary bone cancer is rare and not a GLOBOCAN category, so the counts are the American Cancer Society's 2026 estimate: 4,110 new US cases and 2,210 deaths. Five-year survival rose from 53% in the 1970s to 69%. Other cancers that spread to bone do not count.",
    "programs": [
     {
      "name": "—",
@@ -1550,32 +1550,24 @@
  ],
  "sources": [
   [
-   "American Cancer Society — Cancer statistics, 2026 (CA Cancer J Clin; Tables 1, 6, 7, 8)",
+   "IARC Global Cancer Observatory — Cancer Today (GLOBOCAN), data read through its public API",
+   "https://gco.iarc.who.int/today/"
+  ],
+  [
+   "IARC — Cancer Over Time (WHO Mortality Database), US mortality trends",
+   "https://gco.iarc.who.int/overtime/"
+  ],
+  [
+   "NCI SEER*Explorer — five-year relative survival by year of diagnosis and by stage",
+   "https://seer.cancer.gov/statistics-network/explorer/"
+  ],
+  [
+   "American Cancer Society — Cancer statistics, 2026 (CA Cancer J Clin): trend facts quoted in the text, bone cancer counts",
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12798275/"
-  ],
-  [
-   "IARC Global Cancer Observatory — GLOBOCAN 2024 world fact sheet",
-   "https://gco.iarc.who.int/media/globocan/factsheets/populations/900-world-fact-sheet.pdf"
-  ],
-  [
-   "National Cancer Center of China — Cancer incidence and mortality in China, 2022 (Tables 1, 2)",
-   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11256708/"
-  ],
-  [
-   "NCI SEER Cancer Stat Facts — Bone and Joint Cancer",
-   "https://seer.cancer.gov/statfacts/html/bones.html"
   ],
   [
    "American Cancer Society — Survival rates for nasopharyngeal cancer",
    "https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/survival-rates.html"
-  ],
-  [
-   "American Cancer Society — Survival rates for gallbladder cancer",
-   "https://www.cancer.org/cancer/types/gallbladder-cancer/detection-diagnosis-staging/survival-rates.html"
-  ],
-  [
-   "American Cancer Society — Survival statistics for mesothelioma",
-   "https://www.cancer.org/cancer/types/malignant-mesothelioma/detection-diagnosis-staging/survival-statistics.html"
   ],
   [
    "NEJM — Intismeran autogene plus pembrolizumab in resected melanoma (INTerpath-001)",
