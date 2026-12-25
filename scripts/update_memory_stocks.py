@@ -164,9 +164,16 @@ def main():
         return
     cut = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()
     events = [x for x in events if x["date"] >= cut]
-    out = {"_doc": "Memory-chip stocks for /industry/memory/, written by scripts/update_memory_stocks.py.",
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import memory_more
+        more = memory_more.block(old.get("more"))
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::memory stocks: extra blocks failed ({e}); keeping last data")
+        more = old.get("more")
+    out = {"_doc": "Memory-chip stocks for /industry/memory/, written by scripts/update_memory_stocks.py; \"more\" by scripts/memory_more.py.",
            "fetched": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-           "fx": {k: r(v, 6) for k, v in fx.items()}, "stocks": stocks, "earn": earn, "events": events}
+           "fx": {k: r(v, 6) for k, v in fx.items()}, "stocks": stocks, "earn": earn, "events": events, "more": more}
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))

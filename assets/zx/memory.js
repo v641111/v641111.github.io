@@ -1,4 +1,4 @@
-/* Memory page. D.months; D.ix: index series {all,dram,nand} with *_now and now_date; D.ev: [month, label];
+/* The memory section (scripts/memory_deep.py): each block below runs where its chart is on the page; the plain charts are drawn by plot.js. D.months; D.ix: index series {all,dram,nand} with *_now and now_date; D.ev: [month, label];
    D.rg: [name, % of own high by month and now, index of the high, % below it, still at the high, key]; D.vs: contract and spot of one part. */
 (function(){
 var $=Z.$,T=Z.T,M=D.months,N=M.length;
@@ -33,8 +33,8 @@ function hero(){var b=box(ix),pad=b[2]?18:Math.min(72,Math.max(18,b[0]*.044)),g=
 function hov(ev){var r=ix.getBoundingClientRect(),q=HX,i=Math.round((ev.clientX-r.left-q.pad)/(q.W-q.pad-q.R)*q.n);if(i<0||i>q.n){Z.tip();$('hl').setAttribute('d','');return}
  $('hl').setAttribute('d','M'+q.X(i)+' '+q.top+'V'+q.B);
  Z.tip(ev,'<b>'+(q.L[i]?mo(q.L[i],1):dy(D.ix.now_date))+'</b><br>'+T('总指数 ','Index ')+Z.fmt(q.S[0][i],0)+(i?' ('+Z.pc((q.S[0][i]/q.S[0][i-1]-1)*100,1)+')':'')+'<br>DRAM '+Z.fmt(q.S[1][i],0)+'<br>NAND '+Z.fmt(q.S[2][i],0))}
-ix.onpointermove=hov;ix.onpointerleave=function(){Z.tip(0,'');$('hl').setAttribute('d','')};
-Z.seg($('ixr'),function(v){from=v==='0'?0:Math.max(0,N-(+v));hero()});Z.seg($('ixs'),function(v){log=v==='log';hero()});
+if(ix){ix.onpointermove=hov;ix.onpointerleave=function(){Z.tip(0,'');$('hl').setAttribute('d','')};
+Z.seg($('ixr'),function(v){from=v==='0'?0:Math.max(0,N-(+v));hero()});Z.seg($('ixs'),function(v){log=v==='log';hero()})}
 
 /* ---- who peaked first: each row is a price as a share of its own high */
 var rg=$('rg'),RX;
@@ -54,9 +54,9 @@ function ridgeS(W,ph,st,amp){
   h+=tx(W,y0-(ph?8:8),q[4]?T('高点','High'):Z.pc(q[3],0),q[4]?'hi':'dd','end')+'</g>'});
  return {h:H,html:h,at:{X:X,l:l,w:W-l-r}}}
 function ridge(){var W=rg.clientWidth,ph=W<700,g=ridgeS(W,ph,ph?58:50,ph?32:54);rg.style.height=g.h+'px';rg.setAttribute('viewBox','0 0 '+W+' '+g.h);rg.innerHTML=g.html;RX=g.at}
-rg.onpointermove=function(ev){var g=ev.target.closest&&ev.target.closest('g');if(!g){Z.tip();return}var q=D.rg[g.dataset.k],b=rg.getBoundingClientRect(),i=Math.max(0,Math.min(N,Math.round((ev.clientX-b.left-RX.l)/RX.w*N)));
+if(rg){rg.onpointermove=function(ev){var g=ev.target.closest&&ev.target.closest('g');if(!g){Z.tip();return}var q=D.rg[g.dataset.k],b=rg.getBoundingClientRect(),i=Math.max(0,Math.min(N,Math.round((ev.clientX-b.left-RX.l)/RX.w*N)));
  if(q[1][i]==null){Z.tip(0,'');return}Z.tip(ev,'<b>'+q[0]+'</b><br>'+(i<N?mo(M[i],1):T('最新','Latest'))+T('，是最高价的 ',': ')+q[1][i].toFixed(0)+'%'+T('',' of its high'))};
-rg.onpointerleave=function(){Z.tip(0,'')};
+rg.onpointerleave=function(){Z.tip(0,'')}}
 
 /* ---- contract and spot of the same part, with the premium underneath */
 var vs=$('vs'),cur=0,VX;
@@ -82,14 +82,14 @@ function verS(W,H,ph){
 function ver(){var b=box(vs),g=verS(b[0],b[1],b[2]);vs.innerHTML=g.html+'<path id="vl" class="hl" d=""/>';VX=g.at;read(VX.e)}
 function read(i){var q=D.vs[cur],p=prem(q,i),c=i<N?q.c[i]:q.cl[1],s=i<N?q.s[i]:q.now&&q.now[1];
  $('vr').innerHTML='<span>'+(i<N?mo(M[i],1):dy(q.now[0]))+'</span><span><i style="background:#7cd6f0"></i>'+T('现货 ','Spot ')+'<b>'+(s?'$'+Z.fmt(s,2):'—')+'</b></span><span><i style="background:#a684e6"></i>'+(i<N?T('合约 ','Contract '):T(mo(q.cl[0])+'合约 ',mo(q.cl[0])+' contract '))+'<b>'+(c?'$'+Z.fmt(c,2):'—')+(i<N&&c&&!q.raw[i]?'*':'')+'</b></span><span>'+T(p<0?'现货便宜 ':'现货贵 ',p<0?'Spot cheaper by ':'Spot dearer by ')+'<b>'+(p==null?'—':Math.abs(p).toFixed(1)+'%')+'</b></span>'+(i<N&&c&&!q.raw[i]?'<span>'+T('* 当月无报价，按前后月推算','* no print that month, interpolated')+'</span>':'')}
-vs.onpointermove=function(ev){var b=vs.getBoundingClientRect(),i=Math.floor((ev.clientX-b.left)/VX.w)+VX.f;if(i>VX.e||i<VX.f){i=VX.e}$('vl').setAttribute('d','M'+VX.X(i)+' 10V'+VX.B);read(i)};
+if(vs){vs.onpointermove=function(ev){var b=vs.getBoundingClientRect(),i=Math.floor((ev.clientX-b.left)/VX.w)+VX.f;if(i>VX.e||i<VX.f){i=VX.e}$('vl').setAttribute('d','M'+VX.X(i)+' 10V'+VX.B);read(i)};
 vs.onpointerleave=function(){$('vl').setAttribute('d','');read(VX.e)};
-Z.seg($('vt'),function(v){cur=+v;ver()});
+Z.seg($('vt'),function(v){cur=+v;ver()})}
 
 /* ---- change or price in the monthly grid */
 var q=[].slice.call(document.querySelectorAll('#hm .q'));q.forEach(function(c){c.dataset.c=c.textContent});
-Z.seg($('hs'),function(v){q.forEach(function(c){c.textContent=c.dataset[v]});$('hm').classList.toggle('pr',v==='p')});
-var tw=$('hm').parentNode;tw.scrollLeft=tw.scrollWidth;
+if($('hm')){Z.seg($('hs'),function(v){q.forEach(function(c){c.textContent=c.dataset[v]});$('hm').classList.toggle('pr',v==='p')});
+var tw=$('hm').parentNode;tw.scrollLeft=tw.scrollWidth}
 
 /* ---- every chart as a picture (share.js); the tables and bars are redrawn from what the page shows */
 function Q(s,e){return [].slice.call((e||document).querySelectorAll(s))}
@@ -137,17 +137,14 @@ var asof=T('截至 '+dy(D.now),'to '+dy(D.now)),P={
  ix:function(){var e=document.querySelector('.ix div span'),st=Q('.st>div').map(function(d){return low(d.children[0].textContent)+' '+d.children[1].textContent}).join(T('，',', '));return {file:T('价格指数','price-index'),title:T('存储芯片：','Memory chips: ')+low(one('.vd')),num:[one('.ix b'),e.textContent,getComputedStyle(e).color,one('.ix p')+T('，',', ')+one('.ix small').replace('the end of ','end-')],sub:st,plot:function(w,wide){return heroS(w,wide?330:330,!wide,0,wide?96:62)}}},
  rg:function(){return {file:T('谁先见顶','who-peaked-first'),title:one('#peak h2'),sub:T('每条线是价格占自身最高价的百分比，按见顶先后排，','Each price as a share of its own high, in order of when it peaked, ')+asof+T('。','.'),legend:[[one('.lgd span'),'#6a58b0'],[Q('.lgd span')[1].textContent,'#d98a3c']],plot:function(w,wide){var g=ridgeS(w,!wide,wide?34:46,wide?38:26);g.cls='pk';return g}}},
  vs:function(){var q=D.vs[cur],p=q.now||q.cl?prem(q,q.now?N:N-1):0,a=Math.abs(p).toFixed(1)+'%';return {file:T('现货与合约-','spot-contract-')+q.n.replace(/ /g,'-'),title:T(q.n+' 现货比合约'+(p<0?'便宜 ':'贵 ')+a,q.n+' spot is '+a+(p<0?' below':' above')+' contract'),sub:T('现货 $'+Z.fmt(q.sl[1],2)+'（'+(q.sl[0].length>7?dy(q.sl[0]):mo(q.sl[0]))+'），合约 $'+Z.fmt(q.cl[1],2)+'（'+mo(q.cl[0])+'）','Spot $'+Z.fmt(q.sl[1],2)+' ('+(q.sl[0].length>7?dy(q.sl[0]):mo(q.sl[0]))+'), contract $'+Z.fmt(q.cl[1],2)+' ('+mo(q.cl[0])+')'),plot:function(w,wide){return verS(w,wide?380:380,!wide)}}},
- sq:function(){return {file:T('最新现货价','spot-prices'),title:T('存储芯片最新现货价','Memory chips: latest spot prices'),sub:one('#spot .lh small'),plot:sqS}},
+ sq:function(){return {file:T('最新现货价','spot-prices'),title:T('存储芯片最新现货价','Memory chips: latest spot prices'),sub:one('#sq-t'),plot:sqS}},
  hm:function(){var p=$('hm').classList.contains('pr');return {file:T(p?'每月价格':'每月涨跌',p?'monthly-prices':'monthly-changes'),title:one('#monthly h2'),sub:p?T('每月底的价格，美元，','Month-end prices in dollars, ')+asof:T('比上个月涨跌多少，单位 %，','Change on the month before, in %, ')+asof,plot:heatS}},
  gb:function(){return {file:T('每GB价格','price-per-gb'),title:one('#gb h2'),sub:T('每 GB 价格，美元，','Dollars per GB, ')+asof,plot:gbS}},
  sh:function(){return {file:T('市场份额','market-share'),title:one('#makers h2'),sub:one('#makers .sub'),plot:shS}},
  co:function(){return {file:T('厂商业绩与股价','makers'),title:T('存储公司：','Memory makers: ')+low(own(document.querySelector('#makers .lh'))),sub:one('#makers .lh small'),plot:coS}}};
-Q('.shr').forEach(function(b){ZShare(b,function(){var s=P[b.dataset.s]();s.file=T('存储芯片-','memory-')+s.file+'-'+D.now;s.url='zxcapitalgroup.com'+(Z.zh?'/zh':'')+'/industry/memory';return s})});
+Q('.shr').forEach(function(b){ZShare(b,function(){var s=P[b.dataset.s]();s.file=T('存储芯片-','memory-')+s.file+'-'+D.now;s.url='zxcapitalgroup.com'+location.pathname.replace(/\.html$|\/$/,'');return s})});
 
-/* ---- section links */
-var A=[].slice.call($('tc').children),I=A.map(function(a){return $(a.hash.slice(1))});
-function spy(){var k=-1;I.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.35)k=i});A.forEach(function(a,i){if(a.classList.contains('on')!==(i===k)){a.classList.toggle('on',i===k);if(i===k)$('tc').scrollLeft=a.offsetLeft-60}})}
-addEventListener('scroll',spy,{passive:true});
-function draw(){hero();ridge();ver()}draw();spy();var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;draw()}});
+if(Z.P)Z.P.wire();
+function draw(){if(ix)hero();if(rg)ridge();if(vs)ver()}draw();var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;draw()}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 })();

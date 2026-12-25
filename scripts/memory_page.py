@@ -1,7 +1,7 @@
-"""The memory-chip page, /industry/memory/ and /zh/industry/memory/ (called by gen_industry.main).
+"""The parts of the memory section, /industry/memory/ and its seven pages (put together by memory_deep.py).
 
 Every sentence that states a number or a direction is worked out from the data,
-because the page is rebuilt every trading day. Sections: the ZX index; who
+because the pages are rebuilt every trading day. Parts: the ZX index; who
 peaked first (every product as a share of its own high); contract against spot;
 month-by-month changes; dollars per GB; who holds the market and what they earn;
 the three kinds of chip; news and what comes next.
@@ -109,8 +109,7 @@ class Page:
                  (T("距高点", "From the high"), pct((cur / max(full) - 1) * 100), cls((cur / max(full) - 1) * 100))]
         segs = (f'<div class="ctl"><div class="sg" id="ixr"><button type="button" class="on" data-v="0">{T("两年", "2 years")}</button><button type="button" data-v="12">{T("一年", "1 year")}</button></div>'
                 f'<div class="sg" id="ixs"><button type="button" class="on" data-v="log">{T("看涨幅", "By growth")}</button><button type="button" data-v="lin">{T("看点位", "By level")}</button></div>{self.share("ix", T("价格指数走势", "price index"))}</div>')
-        return (f'<header class="mh"><div class="bc"><a href="{self.p}/">{T("首页", "Home")}</a> <span>/</span> <a href="{self.p}/industry/">{T("行业研究", "Industry research")}</a> <span>/</span> <span>{T("存储芯片", "Memory chips")}</span></div>'
-                f'<div class="mt"><div><h1>{T("存储芯片", "Memory chips")}</h1><p class="vd">{line}</p></div>'
+        return (f'<header class="mh"><div class="mt"><div><h1>{T("存储芯片", "Memory chips")}</h1><p class="vd">{line}</p></div>'
                 f'<div class="ix"><p>{T("珍兴存储价格指数", "ZX Memory Price Index")}</p><div><b class="n">{cur:,.0f}</b><span class="n {cls(d1)}">{pct(d1)}</span></div><small>{when}</small></div></div><p class="an">{self.answer(s_dir, c_dir, cur, full)}</p>'
                 f'<dl class="st">' + "".join(f'<div><dt>{a}</dt><dd class="n {c}">{b}</dd></div>' for a, b, c in filter(None, chips)) + f"</dl>{segs}"
                 f'<svg id="ix" role="img" aria-label="{T("珍兴存储价格指数走势", "ZX Memory Price Index over time")}"></svg>'
@@ -228,45 +227,51 @@ class Page:
                             now=[S_["now"][0], round(S_["now"][1], 2)] if S_["now"] else None, cl=[C_["last"][0], C_["last"][1]], sl=[S_["asof"], self.cur(s)]))
         return out
 
-    def versus(self):
+    def versus(self, grp="DRAM"):
         T = self.T
-        Q = self.pairs()
-        self.Q = Q
+        Q = [q for q in self.pairs() if ("NAND" in q["n"]) == (grp == "NAND")]
+        if grp == "DRAM":
+            self.Q = Q
         a = Q[0]
+        nm = a["n"].split()[0]
         gap = (a["sl"][1] / a["cl"][1] - 1) * 100
         hist = [(a["s"][i] / a["c"][i] - 1) * 100 for i in range(len(self.ms)) if a["c"][i] and a["s"][i]]
         best = max(range(len(self.ms)), key=lambda i: (a["s"][i] / a["c"][i]) if a["c"][i] and a["s"][i] else 0)
         bg = (a["s"][best] / a["c"][best] - 1) * 100
         cm = self.mon(a["cl"][0], False)
         if gap < 0:
-            h = T(f"{a['n'].split()[0]} 现货已经跌破合约价", f"{a['n'].split()[0]} spot has fallen below contract")
+            h = T(f"{nm} 现货已经跌破合约价", f"{nm} spot has fallen below contract")
             s = T(f"{a['n']} 现货 {usd(a['sl'][1])}，{cm}合约价 {usd(a['cl'][1])}，便宜 {abs(gap):.1f}%。", f"{a['n']} spot is {usd(a['sl'][1])} against a {cm} contract price of {usd(a['cl'][1])}, {abs(gap):.1f}% cheaper. ")
             if all(v > 0 for v in hist):
                 s += T(f"至少是 {self.mon(self.ms[next(i for i in range(len(self.ms)) if a['c'][i] and a['s'][i])])}以来头一次，", f"That has not happened since at least {self.mon(self.ms[next(i for i in range(len(self.ms)) if a['c'][i] and a['s'][i])])}; ")
                 s += T(f"{self.mon(self.ms[best])}时现货还贵 {bg:.0f}%。", f"in {self.mon(self.ms[best])} spot cost {bg:.0f}% more. ")
         else:
-            h = T(f"{a['n'].split()[0]} 现货比合约价高 {gap:.0f}%", f"{a['n'].split()[0]} spot is {gap:.0f}% above contract")
+            h = T(f"{nm} 现货比合约价高 {gap:.0f}%", f"{nm} spot is {gap:.0f}% above contract")
             s = T(f"{a['n']} 现货 {usd(a['sl'][1])}，{cm}合约价 {usd(a['cl'][1])}。溢价最高是 {self.mon(self.ms[best])}的 {bg:.0f}%。", f"{a['n']} spot is {usd(a['sl'][1])}, the {cm} contract price {usd(a['cl'][1])}. The premium was widest in {self.mon(self.ms[best])}, at {bg:.0f}%. ")
         s += T("合约价是原厂和大客户每月谈一次的价格，现货是贸易商当天的成交价，变得更快。", "Contracts are agreed monthly between makers and large buyers; spot is what traders pay on the day, so it turns first.")
         tabs = "".join(f'<button type="button" data-v="{i}"{" class=on" if i == 0 else ""}>{q["n"]}</button>' for i, q in enumerate(Q))
-        # latest spot prints
-        days = sorted(self.H)[-22:]
-        N = self.M["spot_now"]
-        cells = ""
-        got = {r[0]: r for r in N["rows"]}
-        for full, short in SPOT:
-            if full not in got:
-                continue
-            pts = [self.H[d].get(full) for d in days]
-            cells += (f'<div><span>{short}</span><b class="n">{usd(got[full][1])}</b><em class="n {cls(got[full][2])}">{pct(got[full][2])}</em>{self.mini(pts)}</div>')
-        wd = sorted(self.HJ.get("wafer", {}))[-12:]
-        for nm, v, c in N["wafer"]:
-            pts = [self.HJ["wafer"][d].get(nm) for d in wd]
-            cells += f'<div><span>{nm} {T("晶圆", "wafer")}</span><b class="n">{usd(v)}</b><em class="n {cls(c)}">{pct(c)}</em>{self.mini(pts)}</div>'
-        return (f'<section id="spot"><div class="hd"><div><h2>{h}</h2><p class="sub">{s}</p></div><div class="ctl"><div class="sg" id="vt">{tabs}</div>{self.share("vs", T("现货与合约", "spot and contract"))}</div></div>'
+        return (f'<section id="spot"><div class="hd"><div><h2>{h}</h2><p class="sub">{s}</p></div><div class="ctl"><div class="sg" id="vt"{"" if len(Q) > 1 else " hidden"}>{tabs}</div>{self.share("vs", T("现货与合约", "spot and contract"))}</div></div>'
                 f'<div class="ro n" id="vr"></div><svg id="vs" role="img" aria-label="{T("合约价与现货价", "Contract and spot price")}"></svg>'
-                f'<div class="hd"><h3 class="lh">{T("最新现货", "Latest spot prices")}<small>{T(f"DRAM {self.day(N["date"])}，和前一交易日比；晶圆 {self.day(N["wafer_date"])}，和前一周比。线是 {self.day(days[0])}以来的走势。", f"DRAM {self.day(N["date"])}, against the previous session; wafers {self.day(N["wafer_date"])}, against the week before. Lines run from {self.day(days[0])}.")}</small></h3>{self.share("sq", T("最新现货", "latest spot prices"))}</div><div class="sq">{cells}</div>'
-                f'<p class="nt">{T("eTT 是没有经过原厂完整测试的颗粒，所以便宜得多。晶圆按每 512Gb、256Gb、128Gb 的容量计价。", "eTT chips have not been fully tested by the maker, hence the low price. Wafers are priced per 512Gb, 256Gb or 128Gb of capacity.")}</p></section>')
+                "</section>")
+
+    def latest(self, grp):
+        """The newest spot prints of one group, each with its recent path."""
+        T, N = self.T, self.M["spot_now"]
+        cells = ""
+        if grp == "DRAM":
+            days = sorted(self.H)[-22:]
+            got = {r[0]: r for r in N["rows"]}
+            rows = [(short, got[full][1], got[full][2], [self.H[d].get(full) for d in days]) for full, short in SPOT if full in got]
+            t = T(f"{self.day(N['date'])}，和前一交易日比。线是 {self.day(days[0])}以来的走势。", f"{self.day(N['date'])}, against the previous session. Lines run from {self.day(days[0])}.")
+            nt = T("eTT 是没有经过原厂完整测试的颗粒，所以便宜得多。", "eTT chips have not been fully tested by the maker, hence the low price.")
+        else:
+            wd = sorted(self.HJ.get("wafer", {}))[-12:]
+            rows = [(f'{nm} {T("晶圆", "wafer")}', v, c, [self.HJ["wafer"][d].get(nm) for d in wd]) for nm, v, c in N["wafer"]]
+            t = T(f"{self.day(N['wafer_date'])}，和前一周比。", f"{self.day(N['wafer_date'])}, against the week before.")
+            nt = T("晶圆按每 512Gb、256Gb、128Gb 的容量计价。", "Wafers are priced per 512Gb, 256Gb or 128Gb of capacity.")
+        for nm, v, c, pts in rows:
+            cells += f'<div><span>{nm}</span><b class="n">{usd(v)}</b><em class="n {cls(c)}">{pct(c)}</em>{self.mini(pts)}</div>'
+        return (f'<section class="tp"><div class="hd"><h2>{T("最新现货价", "Latest spot prices")}</h2>{self.share("sq", T("最新现货", "latest spot prices"))}</div><p class="sub" id="sq-t">{t}</p><div class="sq k{len(rows)}">{cells}</div><p class="nt">{nt}</p></section>')
 
     def mini(self, v):
         pts = [(i, x) for i, x in enumerate(v) if x]
@@ -278,14 +283,14 @@ class Page:
         return f'<svg viewBox="0 0 100 30" preserveAspectRatio="none" class="{cls((pts[-1][1] / pts[0][1] - 1) * 100) or "fl"}" aria-hidden="true"><path d="M{d}"/></svg>'
 
     # ------------------------------------------------------------ month by month
-    def heat(self):
+    def heat(self, only):
         T, ms = self.T, self.ms
         cols = list(range(1, len(ms)))
-        has_now = any(self.P[k]["now"] for k in self.ids)
+        has_now = any(self.P[k]["now"] for k in self.ids if self.P[k]["group"] == only)
         cells_dn = cells_up = 0
         rows = ""
-        for grp in ("DRAM", "NAND"):
-            rows += f'<tr class="g"><th>{grp}</th><td colspan="{len(cols) + 4}"></td></tr>'
+        ids = [k for k in self.ids if self.P[k]["group"] == only]
+        for grp in (only,):
             for k in self.ids:
                 x = self.P[k]
                 if x["group"] != grp:
@@ -317,14 +322,14 @@ class Page:
                f"{cells_dn} of the {nn} products with new prices are down this month" if cells_dn >= cells_up else f"{cells_up} of the {nn} products with new prices are up this month")
              if has_now and nn else T("两年里每个月的涨跌", "Two years of monthly moves"))
         # the hottest month, over products with a print
-        avg = {i: [ (f[i] / f[i - 1] - 1) * 100 for k in self.ids if (f := self.G.filled(self.P[k]["values"]))[i] and f[i - 1]] for i in cols}
-        hot = max(cols, key=lambda i: sum(avg[i]) / len(avg[i]))
+        avg = {i: [(f[i] / f[i - 1] - 1) * 100 for k in ids if (f := self.G.filled(self.P[k]["values"]))[i] and f[i - 1]] for i in cols}
+        hot = max((i for i in cols if avg[i]), key=lambda i: sum(avg[i]) / len(avg[i]))
         s = T(f"涨得最猛的是 {self.mon(ms[hot])}，平均一个月涨 {sum(avg[hot]) / len(avg[hot]):.0f}%。格子里是比上个月涨跌多少，单位 %。",
               f"The fiercest month was {self.mon(ms[hot])}, up {sum(avg[hot]) / len(avg[hot]):.0f}% on average. Cells show the change on the month before, in %.")
-        return (f'<section class="mo" id="monthly"><div class="hd"><div><h2>{h}</h2><p class="sub">{s}</p></div>'
+        return (f'<section class="mth" id="monthly"><div class="hd"><div><h2>{h}</h2><p class="sub">{s}</p></div>'
                 f'<div class="ctl"><div class="sg" id="hs"><button type="button" class="on" data-v="c">{T("涨跌", "Change")}</button><button type="button" data-v="p">{T("价格", "Price")}</button></div>{self.share("hm", T("每月涨跌", "month by month"))}</div></div>'
                 f'<div class="tw"><table class="hm n" id="hm"><thead><tr><th>{T("品种", "Product")}</th>{head}<th>{T("最新价", "Latest")}</th><th>{T("近 1 年", "1 year")}</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                f'<p class="nt">{T("颜色淡、带下划线的格子是推算的：那个月没有公开报价，按前后两个月补上，或由公布的涨跌幅倒推。DDR5 16Gb 合约不计入珍兴指数。", "Faint underlined cells are worked out: no price was published that month, so it is filled from the months on either side or from the reported change. The DDR5 16Gb contract price is not in the ZX index.")}</p></section>')
+                f'<p class="nt">{T("颜色淡、带下划线的格子是推算的：那个月没有公开报价，按前后两个月补上，或由公布的涨跌幅倒推。", "Faint underlined cells are worked out: no price was published that month, so it is filled from the months on either side or from the reported change.")}</p></section>')
 
     def cell(self, v, price, est):
         if v is None:
@@ -449,8 +454,9 @@ class Page:
         return (f'<section class="light kd" id="kinds"><h2>{T("三种芯片，各管一段", "Three chips, three jobs")}</h2><p class="sub">{T("离处理器越近，速度越快，容量越小。", "The closer to the processor, the faster and the smaller.")}</p><div class="ks">{cards}</div><p class="nt">{cr}</p></section>')
 
     # ------------------------------------------------------------ news and what comes next
-    def news(self):
-        T, G = self.T, self.G
+    def feed(self, top):
+        """(date, kind, text), newest first."""
+        G = self.G
         hand = [n for n in self.M.get("news") or [] if not n.get("upcoming")]
         items = [dict(date=n["date"], text=n["zh" if self.zh else "en"], kind=n.get("kind")) for n in hand]
         for n in G.auto_news(self.zh, self.M, self.HJ, self.S, self.today):
@@ -460,9 +466,11 @@ class Page:
             if tk and any(h.get("tk") == tk and abs((datetime.date.fromisoformat(h["date"]) - datetime.date.fromisoformat(n["date"])).days) <= 5 for h in hand if len(h["date"]) == 10):
                 continue
             items.append(dict(date=n["date"], text=n["text"], kind="earnings" if tk else "contract" if n["src"] == "TrendForce" else "spot"))
-        items = sorted(items, key=lambda n: G.dkey(n["date"]), reverse=True)[:9]
-        li = "".join(f'<li><time class="n">{self.when(n["date"])}</time><span>{KIND.get(n["kind"], ("", ""))[0 if self.zh else 1]}</span><p>{esc(n["text"])}</p></li>' for n in items)
-        up = []
+        items = sorted(items, key=lambda n: G.dkey(n["date"]), reverse=True)[:top]
+        return "".join(f'<li><time class="n">{self.when(n["date"])}</time><span>{KIND.get(n["kind"], ("", ""))[0 if self.zh else 1]}</span><p>{esc(n["text"])}</p></li>' for n in items)
+
+    def coming(self):
+        T, up = self.T, []
         t0 = datetime.date.today()
         m = self.ms[-1]
         nm = f"{int(m[:4]) + (int(m[5:]) == 12)}-{int(m[5:]) % 12 + 1:02d}"
@@ -477,9 +485,12 @@ class Page:
             if e.get("next") and e["next"] >= t0.isoformat() and t in st:
                 by.setdefault(e["next"], []).append(st[t]["zh" if self.zh else "en"])
         up += [(d, T("、", ", ").join(v), T("季度业绩", "Quarterly results")) for d, v in by.items()]
-        ul = "".join(f'<li><time class="n">{self.day(d)}</time><div><b>{esc(a)}</b><small>{esc(b)}</small></div></li>' for d, a, b in sorted(up)[:6])
-        return (f'<section class="nw" id="news"><div><h2>{T("近期动态", "Latest developments")}</h2><ol class="nl">{li}</ol></div>'
-                f'<aside><h2>{T("接下来看什么", "What comes next")}</h2><ul class="nx">{ul}</ul><p class="nt">{T("财报日期是预计时间，以公司公告为准。", "Report dates are expected, not confirmed.")}</p></aside></section>')
+        return "".join(f'<li><time class="n">{self.day(d)}</time><div><b>{esc(a)}</b><small>{esc(b)}</small></div></li>' for d, a, b in sorted(up)[:6])
+
+    def news(self, n, more=""):
+        T = self.T
+        return (f'<section class="nwx" id="news"><div><h2>{T("近期动态", "Latest developments")}</h2><ol class="nl">{self.feed(n)}</ol>{more}</div>'
+                f'<aside><h2>{T("接下来看什么", "What comes next")}</h2><ul class="nx">{self.coming()}</ul><p class="nt">{T("财报日期是预计时间，以公司公告为准。", "Report dates are expected, not confirmed.")}</p></aside></section>')
 
     def when(self, d):
         return self.day(d) if len(d) == 10 and d[4] == "-" and d[7] == "-" else T_range(d, self.zh)
@@ -507,29 +518,6 @@ class Page:
         self.qs = qs
         return f'<section class="qa" id="qa"><h2>{T("常见问题", "Questions")}</h2><div>' + "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{x}</p></details>" for i, (q, x) in enumerate(qs)) + "</div></section>"
 
-    def write(self):
-        T, p = self.T, self.p
-        path = f"{p}/industry/memory/"
-        secs = [self.hero(), self.ridge(), self.versus(), self.heat(), self.pergb(), self.makers(), self.kinds(), self.news(), self.faq()]
-        toc = [("peak", T("谁先见顶", "Who peaked first")), ("spot", T("现货与合约", "Spot and contract")), ("monthly", T("每月涨跌", "Month by month")), ("gb", T("每 GB 多少钱", "Price per GB")), ("makers", T("厂商与股价", "Makers and shares")), ("kinds", T("三种芯片", "Three chips")), ("news", T("动态", "News"))]
-        nav = '<nav class="tc" id="tc">' + "".join(f'<a href="#{a}">{b}</a>' for a, b in toc) + "</nav>"
-        more = [(f"{p}/industry/ai/", T("AI 算力和云厂商开支", "AI compute and cloud spending")), (f"{p}/industry/taiwan-revenue/", T("台湾 AI 供应链月营收", "Taiwan supply chain revenue")), (f"{p}/stock/MU.html", T("美光个股页", "Micron")), (f"{p}/stock/SNDK.html", T("闪迪个股页", "Sandisk"))]
-        end = '<section class="lk2"><p class="lk">' + "".join(f'<a class="go" href="{u}">{t}</a>' for u, t in more) + f'</p><p class="nt">{T("仅供研究参考，不构成投资建议。", "For research, not investment advice.")}</p></section>'
-        body = f'<main class="mm">{secs[0]}{nav}{"".join(secs[1:])}{end}</main>'
-        title = T("存储芯片价格：DRAM、NAND、HBM 现货价与合约价走势", "Memory chip prices: DRAM, NAND and HBM spot and contract trends")
-        a = self.Q[0]
-        desc = T(f"{self.line}。{a['n']} 现货 {usd(a['sl'][1])}，{self.mon(a['cl'][0], False)}合约 {usd(a['cl'][1])}，珍兴存储价格指数近三个月 {pct(self.m3)}。DDR5、DDR4、NAND 每日现货价和每月合约价，三星、SK 海力士、美光的份额和股价。更新到 {self.M['spot_now']['date']}。",
-                 f"{self.line}. {a['n']} is {usd(a['sl'][1])} spot, {usd(a['cl'][1])} on contract in {self.mon(a['cl'][0], False)}. Daily spot and monthly contract prices for DDR5, DDR4, NAND and HBM, with Samsung, SK hynix and Micron. Updated {self.M['spot_now']['date']}.")
-        X = {k: ([round(x, 2) for x in v] if isinstance(v, list) else round(v, 2) if isinstance(v, float) else v) for k, v in self.X.items()}
-        k = next((r for r in self.R if r["k"] == "stocks"), None)
-        ev = [["2025-06", T("原厂开始停产 DDR4", "Makers start ending DDR4"), T("DDR4 停产", "DDR4 ending")]] + ([[self.ms[k["i"]], T("存储股见顶", "Memory stocks peak")]] if k else [])
-        # zx_home.py reads now, months and ix from this block
-        data = dict(now=self.M["spot_now"]["date"], months=self.ms, ix=X, ev=ev, rg=[[r["n"], r["v"], r["i"], round(r["dd"], 1), int(r["high"]), r["k"]] for r in self.R], vs=self.Q)
-        ld = self.G.seo.ld({"@type": "Dataset", "name": title, "description": desc, "url": DOMAIN + path, "temporalCoverage": f"{self.ms[0]}/{self.M['spot_now']['date']}"},
-                           [(T("首页", "Home"), f"{p}/"), (T("行业研究", "Industry research"), f"{p}/industry/"), (T("存储芯片", "Memory chips"), path)], self.qs, self.M["spot_now"]["date"])
-        zx_ui.page(self.lang, title + " | ZX Capital", desc, path, body, "memory", data, current="/industry/memory/", ld=ld, share=True)
-        return path
-
 
 def T_range(d, zh):
     """'2026-10 – 12' style dates of items that cover a few months."""
@@ -538,7 +526,3 @@ def T_range(d, zh):
         return f"{int(a[5:7])}–{int(b)}月" if b else f"{int(a[5:7])}月"
     f = lambda m: datetime.date(2000, int(m), 1).strftime("%b")  # noqa: E731
     return f"{f(a[5:7])}–{f(b)}" if b else f(a[5:7])
-
-
-def write(G, lang, M, C, H, HI, HJ, S):
-    return Page(G, lang, M, C, H, HI, HJ, S).write()

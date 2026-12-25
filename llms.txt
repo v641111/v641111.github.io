@@ -51,7 +51,14 @@ English pages exist for most sections under the same paths without /zh (A-share 
 
 ## 行业研究
 - [AI 算力](https://zxcapitalgroup.com/zh/industry/ai/): AI 算力集群规模、数据中心功率与科技巨头资本开支，以《Situational Awareness》的预测作参照
-- [存储](https://zxcapitalgroup.com/zh/industry/memory/): 珍兴存储价格指数、DRAM 与 NAND 合约价和现货价、HBM、存储股行情与近期动态，每日更新
+- [存储](https://zxcapitalgroup.com/zh/industry/memory/): 珍兴存储价格指数，和 DRAM、NAND、HBM、供需周期、厂商财报、存储股、动态七个板块各一句结论，每日更新
+- [DRAM 内存价格](https://zxcapitalgroup.com/zh/industry/memory/dram.html): DDR5、DDR4、GDDR6 每日现货价与合约价，两年每月涨跌，一条内存条的芯片成本，2027 年价格预测
+- [NAND 闪存价格](https://zxcapitalgroup.com/zh/industry/memory/nand.html): 晶圆现货价与合约价，1TB 固态硬盘的颗粒成本，两年每月涨跌，2027 年价格预测
+- [HBM 高带宽内存](https://zxcapitalgroup.com/zh/industry/memory/hbm.html): 每 GB 价格，三星、SK 海力士、美光份额预测，各款 AI 芯片的 HBM 容量，各代带宽
+- [存储供需周期](https://zxcapitalgroup.com/zh/industry/memory/cycle.html): 美光 2009 年以来的毛利率与库存天数，股价和利润见顶的先后，新厂投产时间表，韩国芯片月度出口，1990 年以来每 GB 价格
+- [存储厂商财报](https://zxcapitalgroup.com/zh/industry/memory/makers.html): 三星、SK 海力士、美光、铠侠、闪迪、长鑫、南亚科的营收、利润率、库存天数与市场份额，美光分业务，长期供货协议
+- [存储股](https://zxcapitalgroup.com/zh/industry/memory/stocks.html): 12 只存储股的涨跌、估值与市值，股价与芯片价格的先后，美光历次大跌和财报后的涨跌
+- [存储行业动态](https://zxcapitalgroup.com/zh/industry/memory/news.html): 近期消息、财报与合约价日历、这一轮行情时间线、术语解释
 - [台湾月营收](https://zxcapitalgroup.com/zh/industry/taiwan-revenue/): 台积电、鸿海、广达等 32 家台湾芯片和 AI 服务器公司的逐月营收（2015 年起），每月 10 日前更新，分七组看同比
 - [光模块](https://zxcapitalgroup.com/zh/industry/optical/): 需求、价格与 A股光模块公司
 - [电力](https://zxcapitalgroup.com/zh/industry/power/): AI 用电需求、美国电价、电网负荷与发电设备

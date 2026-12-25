@@ -1,0 +1,756 @@
+{
+ "_doc": "Kept by hand for the pages under /industry/memory/ (scripts/memory_deep.py). Prices and news stay in memory_prices.json. After each quarter's TrendForce rankings (DRAM about 5 weeks, NAND about 7-9 weeks after quarter end) add a row to rank; add a month to korea on the 1st; units, lta and outlook after the makers report.",
+ "rank": {
+  "_doc": "Revenue by maker, $ billion, TrendForce. DRAM: samsung, skhynix, micron, nanya, total. NAND: samsung, skhynix (with Solidigm), kioxia, micron, sandisk, share of the first (for the market total).",
+  "DRAM": [
+   [
+    "2025Q4",
+    19.3,
+    17.22,
+    11.98,
+    0.97,
+    53.58
+   ],
+   [
+    "2026Q1",
+    37.32,
+    27.98,
+    21.75,
+    1.55,
+    97.0
+   ],
+   [
+    "2026Q2",
+    60.98,
+    38.59,
+    36.0,
+    2.61,
+    154.73
+   ],
+   [
+    "2026Q3",
+    72.8,
+    55.34,
+    39.75,
+    4.18,
+    192.6
+   ]
+  ],
+  "NAND": [
+   [
+    "2025Q4",
+    6.6,
+    5.21,
+    3.31,
+    3.03,
+    3.03
+   ],
+   [
+    "2026Q1",
+    13.51,
+    7.53,
+    5.96,
+    5.95,
+    5.95
+   ],
+   [
+    "2026Q2",
+    23.06,
+    14.27,
+    10.72,
+    11.85,
+    8.97
+   ],
+   [
+    "2026Q3",
+    28.0,
+    17.7,
+    15.0,
+    14.5,
+    11.0
+   ]
+  ],
+  "url": [
+   "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+   "https://www.trendforce.com/presscenter/news/20260907-13219.html",
+   "https://iconnect007.com/article/150222/",
+   "https://evertiq.com/news/2026-02-26-price-rally-lifts-4q25-dram-revenue-294-qoq",
+   "https://www.trendforce.com/presscenter/news/20261202-13336.html",
+   "https://www.trendforce.com/presscenter/news/20260818-13186.html",
+   "https://www.trendforce.com/presscenter/news/20260525-13058.html"
+  ]
+ },
+ "korea": {
+  "_doc": "South Korea's chip exports, $ billion, trade ministry. 2025 is worked back from the reported 2026 growth, April from the year's total of 173.4.",
+  "2025": [
+   10.1,
+   9.6,
+   13.1,
+   11.7,
+   13.8,
+   15.0,
+   14.7,
+   15.1,
+   16.6,
+   15.7,
+   17.3,
+   20.8
+  ],
+  "2026": [
+   20.5,
+   25.2,
+   32.8,
+   31.9,
+   37.2,
+   44.8,
+   41.0,
+   46.7,
+   60.3,
+   56.4,
+   63.0
+  ],
+  "share": [
+   11,
+   51.8
+  ],
+  "part": {
+   "month": 12,
+   "to": 20,
+   "v": 39.3,
+   "yoy": 237.3
+  }
+ },
+ "units": {
+  "_doc": "Micron's four businesses: revenue $ billion, change on the quarter %, gross margin %. Prepared remarks, 17 Dec 2026.",
+  "q": "2026-11",
+  "rows": [
+   [
+    "云端内存（含 HBM）",
+    "Cloud memory, with HBM",
+    20.9,
+    28,
+    83
+   ],
+   [
+    "数据中心核心业务",
+    "Core data centre",
+    20.9,
+    16,
+    90
+   ],
+   [
+    "手机和电脑",
+    "Mobile and client",
+    13.5,
+    3,
+    90
+   ],
+   [
+    "汽车和嵌入式",
+    "Automotive and embedded",
+    8.3,
+    22,
+    85
+   ]
+  ],
+  "dram": [
+   46.5,
+   17,
+   "约 10%",
+   "about 10%"
+  ],
+  "nand": [
+   16.6,
+   18,
+   "20% 出头",
+   "low 20s %"
+  ],
+  "days": 115,
+  "days_prev": 129,
+  "ssd": 13,
+  "guide": [
+   68,
+   1.5,
+   87
+  ],
+  "rpo": 172,
+  "sca": 29
+ },
+ "sandisk": {
+  "q": "2026-09",
+  "_doc": "By end market, $ billion and change on the quarter %.",
+  "rows": [
+   [
+    "数据中心",
+    "Data centre",
+    4.8,
+    61
+   ],
+   [
+    "边缘设备（手机、电脑）",
+    "Edge: phones and PCs",
+    5.83,
+    7
+   ],
+   [
+    "零售消费",
+    "Consumer",
+    0.4,
+    -29
+   ]
+  ]
+ },
+ "lta": [
+  [
+   "美光",
+   "Micron",
+   "29 份多年期协议，照付不议，已锁定的最低收入约 1,720 亿美元，部分客户续到 2030 年以后",
+   "29 multi-year take-or-pay agreements with at least $172 billion of committed revenue; some already run past 2030"
+  ],
+  [
+   "SK 海力士",
+   "SK hynix",
+   "和 14 家大客户签约，覆盖 2027 和 2028 年一半以上的产能，期限一般五年，价格在约定区间内浮动",
+   "14 large customers, covering more than half of 2027 and 2028 capacity, usually for five years at prices within an agreed range"
+  ],
+  [
+   "闪迪",
+   "Sandisk",
+   "2027 财年约一半、2028 财年约三分之二的产量已经有客户承诺",
+   "About half of fiscal 2027 output and two thirds of fiscal 2028 output committed"
+  ]
+ ],
+ "capex": {
+  "_doc": "Chip spending, trillion won (Korea Herald, 21 Dec 2026; SK hynix 2026 is 'high 40s').",
+  "samsung": [
+   47.5,
+   76.8
+  ],
+  "skhynix": [
+   30.2,
+   48
+  ]
+ },
+ "fabs": [
+  [
+   "2026-10",
+   "美光",
+   "Micron",
+   "台中第二座 HBM 封装厂",
+   "Second HBM packaging plant, Taichung",
+   "hbm"
+  ],
+  [
+   "2027-02",
+   "SK 海力士",
+   "SK hynix",
+   "龙仁一期无尘室启用",
+   "Yongin phase 1 cleanroom opens",
+   "dram"
+  ],
+  [
+   "2027 Q1",
+   "美光",
+   "Micron",
+   "新加坡 HBM 封装开始投产",
+   "HBM packaging starts in Singapore",
+   "hbm"
+  ],
+  [
+   "2027 Q2",
+   "三星",
+   "Samsung",
+   "平泽 P5 可能开始装设备，2028 年投产",
+   "Pyeongtaek P5 may start fitting out; output in 2028",
+   "dram"
+  ],
+  [
+   "2027 H2",
+   "美光",
+   "Micron",
+   "爱达荷 ID1 年中产出首批晶圆，台湾铜锣厂同期",
+   "First wafers from Idaho ID1 mid-year, with Tongluo in Taiwan",
+   "dram"
+  ],
+  [
+   "2028 H2",
+   "美光",
+   "Micron",
+   "新加坡 NAND 新厂、日本 DRAM 新厂、爱达荷 ID2 无尘室",
+   "New NAND fab in Singapore, DRAM fab in Japan, ID2 cleanroom in Idaho",
+   "both"
+  ],
+  [
+   "2028-12",
+   "SK 海力士",
+   "SK hynix",
+   "清州 M17 闪存厂",
+   "Cheongju M17, for NAND",
+   "nand"
+  ],
+  [
+   "2029",
+   "三星、SK 海力士",
+   "Samsung, SK hynix",
+   "三星龙仁第一座厂；SK 海力士龙仁二期（6 月）",
+   "Samsung's first Yongin fab; SK hynix Yongin phase 2 in June",
+   "dram"
+  ],
+  [
+   "2030",
+   "美光",
+   "Micron",
+   "纽约州第一座厂产出首批晶圆",
+   "First wafers from New York",
+   "dram"
+  ]
+ ],
+ "outlook": {
+  "_doc": "TrendForce contract forecasts and Micron's view of industry shipments, both December 2026.",
+  "price": [
+   [
+    "2026Q4",
+    [
+     10,
+     15
+    ],
+    [
+     8,
+     13
+    ]
+   ],
+   [
+    "2027Q1",
+    [
+     3,
+     8
+    ],
+    [
+     -5,
+     0
+    ]
+   ]
+  ],
+  "rev": {
+   "DRAM": [
+    1150,
+    69
+   ],
+   "NAND": [
+    419.3,
+    29
+   ]
+  },
+  "bits": [
+   [
+    "DRAM",
+    "接近 30%",
+    "20% 出头",
+    "20% 出头",
+    "high 20s %",
+    "low 20s %",
+    "low 20s %"
+   ],
+   [
+    "NAND",
+    "20% 出头",
+    "20%–25%",
+    "20%–25%，快于 2027 年",
+    "low 20s %",
+    "low to mid 20s %",
+    "low to mid 20s %, faster than 2027"
+   ]
+  ]
+ },
+ "hbm": {
+  "gens": [
+   [
+    "HBM2E",
+    2020,
+    16,
+    460,
+    1024
+   ],
+   [
+    "HBM3",
+    2022,
+    24,
+    819,
+    1024
+   ],
+   [
+    "HBM3E",
+    2024,
+    36,
+    1200,
+    1024
+   ],
+   [
+    "HBM4",
+    2026,
+    36,
+    2000,
+    2048
+   ],
+   [
+    "HBM4E",
+    2027,
+    48,
+    4096,
+    2048
+   ]
+  ],
+  "_gens": "Name, first volume year, GB in the usual tallest stack, GB/s a stack, bits wide. HBM4E: 12 dies of 32Gb at up to 16 Gb/s a pin (Micron).",
+  "chips": [
+   [
+    "AMD MI455X",
+    432,
+    "HBM4",
+    2026
+   ],
+   [
+    "Nvidia Rubin",
+    288,
+    "HBM4",
+    2026
+   ],
+   [
+    "Nvidia B300",
+    288,
+    "HBM3E",
+    2025
+   ],
+   [
+    "AMD MI355X",
+    288,
+    "HBM3E",
+    2025
+   ],
+   [
+    "Microsoft Maia 200",
+    216,
+    "HBM3E",
+    2026
+   ],
+   [
+    "Google TPU v7",
+    192,
+    "HBM3E",
+    2025
+   ],
+   [
+    "Nvidia B200",
+    192,
+    "HBM3E",
+    2024
+   ],
+   [
+    "AWS Trainium3",
+    144,
+    "HBM3E",
+    2025
+   ],
+   [
+    "Nvidia H200",
+    141,
+    "HBM3E",
+    2024
+   ],
+   [
+    "Nvidia H100",
+    80,
+    "HBM3",
+    2022
+   ]
+  ],
+  "share": {
+   "samsung": [
+    34,
+    40
+   ],
+   "skhynix": [
+    45,
+    32
+   ],
+   "micron": [
+    21,
+    23
+   ]
+  },
+  "buyers": [
+   [
+    "英伟达",
+    "Nvidia",
+    60,
+    48
+   ],
+   [
+    "谷歌",
+    "Google",
+    19,
+    27
+   ]
+  ],
+  "demand": [
+   32.9,
+   58.0
+  ],
+  "trade": [
+   [
+    "HBM3E",
+    3
+   ],
+   [
+    "HBM4E",
+    4
+   ],
+   [
+    "HBM5",
+    5
+   ]
+  ],
+  "tam27": 200,
+  "asp27": 121,
+  "bits27": [
+   50,
+   60
+  ],
+  "url": [
+   "https://www.trendforce.com/presscenter/news/20261224-13372.html",
+   "https://www.trendforce.com/presscenter/news/20260929-13255.html",
+   "https://www.itiger.com/news/1175901853"
+  ]
+ },
+ "long": {
+  "_doc": "Lowest retail price per GB of memory and flash, constant 2020 US dollars. Our World in Data, from John C. McCallum's record (CC BY); the page must keep the credit.",
+  "rows": [
+   [
+    1990,
+    90100.0,
+    null
+   ],
+   [
+    1991,
+    75500.0,
+    null
+   ],
+   [
+    1992,
+    48400.0,
+    null
+   ],
+   [
+    1993,
+    47000.0,
+    null
+   ],
+   [
+    1994,
+    45800.0,
+    null
+   ],
+   [
+    1995,
+    44600.0,
+    null
+   ],
+   [
+    1996,
+    8660.0,
+    null
+   ],
+   [
+    1997,
+    3480.0,
+    null
+   ],
+   [
+    1998,
+    1340.0,
+    null
+   ],
+   [
+    1999,
+    1210.0,
+    null
+   ],
+   [
+    2000,
+    1050.0,
+    null
+   ],
+   [
+    2001,
+    216.0,
+    null
+   ],
+   [
+    2002,
+    192.0,
+    null
+   ],
+   [
+    2003,
+    107.0,
+    269.0
+   ],
+   [
+    2004,
+    104.0,
+    262.0
+   ],
+   [
+    2005,
+    101.0,
+    101.0
+   ],
+   [
+    2006,
+    93.4,
+    18.8
+   ],
+   [
+    2007,
+    30.4,
+    9.14
+   ],
+   [
+    2008,
+    11.7,
+    2.2
+   ],
+   [
+    2009,
+    11.8,
+    1.95
+   ],
+   [
+    2010,
+    11.6,
+    1.41
+   ],
+   [
+    2011,
+    5.9,
+    1.16
+   ],
+   [
+    2012,
+    4.13,
+    0.653
+   ],
+   [
+    2013,
+    4.07,
+    0.694
+   ],
+   [
+    2014,
+    4.0,
+    0.41
+   ],
+   [
+    2015,
+    4.0,
+    0.273
+   ],
+   [
+    2016,
+    2.96,
+    0.219
+   ],
+   [
+    2017,
+    2.9,
+    0.214
+   ],
+   [
+    2018,
+    2.83,
+    0.107
+   ],
+   [
+    2019,
+    2.78,
+    0.0801
+   ],
+   [
+    2020,
+    2.75,
+    0.075
+   ],
+   [
+    2021,
+    2.48,
+    0.0716
+   ],
+   [
+    2022,
+    1.86,
+    0.0398
+   ],
+   [
+    2023,
+    1.09,
+    0.0259
+   ]
+  ]
+ },
+ "fix": {
+  "_doc": "Kioxia's fiscal fourth and third quarters, which Yahoo mixes up with year-to-date totals: revenue, gross profit, net income, million yen.",
+  "285A.T": {
+   "2025-12-31": [
+    543631,
+    176640,
+    87810
+   ],
+   "2026-03-31": [
+    1002852,
+    642947,
+    407734
+   ]
+  }
+ },
+ "past": [
+  [
+   "2025-06",
+   "三星、SK 海力士、美光开始停产 DDR4，产能让给 HBM 和 DDR5",
+   "Samsung, SK hynix and Micron begin ending DDR4 to free capacity for HBM and DDR5"
+  ],
+  [
+   "2025-10",
+   "现货一个月翻倍，合约价开始补涨",
+   "Spot prices double in a month and contracts start to follow"
+  ],
+  [
+   "2026-01",
+   "韩国芯片出口首次比去年同期翻倍，之后每个月增幅都超过 100%",
+   "Korean chip exports double on the year for the first time and have more than doubled every month since"
+  ],
+  [
+   "2026-03",
+   "512Gb NAND 晶圆现货见顶，9 月起加速下跌",
+   "The 512Gb NAND wafer peaks in spot trading; the slide speeds up from September"
+  ],
+  [
+   "2026-06",
+   "美光财报后大涨 15.7%，股价见顶",
+   "Micron jumps 15.7% on its results; the shares peak"
+  ],
+  [
+   "2026-07",
+   "长鑫存储在上海科创板上市",
+   "CXMT lists on Shanghai's STAR Market"
+  ],
+  [
+   "2026-11",
+   "NAND 128Gb 合约价 23 个月来首次下跌",
+   "The 128Gb NAND contract price falls for the first time in 23 months"
+  ],
+  [
+   "2026-12",
+   "DDR5 现货跌破合约价",
+   "DDR5 spot falls below contract"
+  ]
+ ]
+}

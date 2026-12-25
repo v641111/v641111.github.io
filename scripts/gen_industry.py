@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_industry"]
 import gen_home as gh  # noqa: E402
-import memory_page  # noqa: E402
+import memory_deep  # noqa: E402
 import seo  # noqa: E402
 import tools_ui as ui  # noqa: E402
 import zx_read  # noqa: E402
@@ -523,7 +523,7 @@ def main():
     S = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else None
     out = []
     for lang in ("en", "zh"):
-        out += [hub_page(lang, M, HI), memory_page.write(sys.modules[__name__], lang, M, C, H, HI, HJ, S)]
+        out += [hub_page(lang, M, HI), *memory_deep.write(sys.modules[__name__], lang, M, C, H, HI, HJ, S)]
     print("wrote", *out)
 
 
