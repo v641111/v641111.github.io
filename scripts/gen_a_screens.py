@@ -33,6 +33,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_a_screens"]
+import a_picks  # noqa: E402
 import gen_a_stocks as A  # noqa: E402
 import seo  # noqa: E402
 import zx_ui  # noqa: E402
@@ -40,6 +41,7 @@ sys.argv = _argv
 g, esc = A.g, A.esc
 
 DATA = os.path.join(ROOT, "data", "a_screen.json")
+PICKS = os.path.join(ROOT, "data", "a_picks.json")
 STOCKS = os.path.join(ROOT, "data", "a_stocks.json")
 DOMAIN = "https://zxcapitalgroup.com"
 BASE = "/zh/a-share/stock/"
@@ -261,6 +263,7 @@ STEPS = {
               ("最近年报 ROE ≥ 10%", lambda x: (x["roe"][0] or 0) >= 10), ("最新一期净利增速 ≥ -10%", lambda x: x["g_q"] is None or x["g_q"] >= -10)],
     "hldb": [("股息率（近 12 个月）≥ 3%", lambda x: x["dy"] >= 3), ("连续 3 年分红", lambda x: x["paid"] >= 3), ("有满一年的行情", lambda x: x["vol"] is not None)],
 }
+RANKED = {"mofa": lambda F: s_mofa(F, len(F)), "hldb": lambda F: s_hldb(F, len(F))}  # the whole ranking, not just the 30 shown
 LAST = {"mofa": "两项名次相加，取前 30", "hldb": "按波动率从低到高，取前 30"}
 
 # The map of the whole pool: two axes that matter to the strategy. zone = the area that
@@ -334,6 +337,7 @@ def value(k, x):
 
 
 _HIST = {}
+NEW = "<em>新进</em>"
 
 
 def spark(c, r1y):
@@ -354,7 +358,50 @@ def industry(x):
     return re.sub("[ⅡⅢ]$", "", x["ind"])
 
 
-def table(rows, cols):
+def md(d):
+    return f"{int(d[5:7])}月{int(d[8:])}日"
+
+
+def moved(key, day):
+    """What came in and what left on the newest day, as a sentence for the opening."""
+    came, left = (day[b].get(key, []) for b in ("in", "out"))
+    if not came and not left:
+        return f"和 {md(day['p'])}相比，名单没有变化。"
+
+    def say(verb, xs):
+        return f"{verb} {len(xs)} 只（{'、'.join(r[1] for r in xs[:3])}{'等' if len(xs) > 3 else ''}）" if xs else f"没有{verb}"
+    return f"和 {md(day['p'])}相比，{say('新进', came)}，{say('调出', left)}。"
+
+
+def change(key, days):
+    """The section on what changed: one panel per trading day, the newest open."""
+    days = [d for d in days if key in d["in"]]
+    if not days:
+        return ""
+
+    def col(cap, xs, c):
+        li = ""
+        for code, name, why in xs:
+            t = f"<b>{esc(name)}</b>"
+            t = f'<a href="{BASE}{code}.html">{t}</a>' if os.path.exists(os.path.join(ROOT, "zh", "a-share", "stock", f"{code}.html")) else t
+            li += f"<li>{t}<span>{esc(why)}</span></li>"
+        return f'<div class="{c}"><h3>{cap}<b class="n">{len(xs)}</b></h3>' + (f"<ul>{li}</ul>" if xs else "<p>没有</p>") + "</div>"
+    btn = pan = ""
+    for i, d in enumerate(days):
+        a, b = d["in"][key], d["out"].get(key, [])
+        n = " ".join(filter(None, (f"+{len(a)}" if a else "", f"−{len(b)}" if b else ""))) or "0"
+        btn += f'<button type="button"{" class=on" if i == 0 else ""} data-v="{i}">{d["d"][5:]}<span class="n">{n}</span></button>'
+        if a or b:
+            body = f'<div class="io">{col("新进", a, "i")}{col("调出", b, "o")}</div>'
+        else:
+            last = next((x for x in days[i + 1:] if x["in"][key] or x["out"].get(key)), None)
+            body = f'<p class="none">{md(d["d"])}名单没有变化' + (f"，上一次变动是 {md(last['d'])}。" if last else "。") + "</p>"
+        pan += f'<div class="pn"{" hidden" if i else ""}>{body}</div>'
+    return (f'<section class="chg" id="chg"><div class="hd"><div><h2>名单变动</h2><p class="sub">每天和前一个交易日比，写着是哪一项条件变了。</p></div>'
+            f'<div class="sg" id="dy">{btn}</div></div>{pan}</section>')
+
+
+def table(rows, cols, new=()):
     if not rows:
         return '<p class="none">今天没有符合条件的股票。</p>'
     x0, bar = rows[0], cols[0]
@@ -377,7 +424,7 @@ def table(rows, cols):
                 tds += f'<td class="k" data-v="{num}"><i style="width:{max(v or 0, 0) / top * 100:.0f}%"></i><b>{t}</b></td>'
             else:
                 tds += f'<td data-v="{num}"{f" class={c}" if c else ""}>{t}</td>'
-        out += (f'<tr data-i="{esc(industry(x))}"><td>{i}</td><td><a href="{BASE}{x["c"]}.html"><b>{esc(x["n"])}</b><small>{x["c"]}　{esc(industry(x))}</small></a></td>{tds}</tr>')
+        out += (f'<tr data-i="{esc(industry(x))}"><td>{i}</td><td><a href="{BASE}{x["c"]}.html"><b>{esc(x["n"])}{NEW if x["c"] in new else ""}</b><small>{x["c"]}　{esc(industry(x))}</small></a></td>{tds}</tr>')
     return f'<div class="tw"><table id="ls">{out}</tbody></table></div>'
 
 
@@ -434,7 +481,9 @@ def cards(d):
     out = '<section class="light"><div class="stg"><div><h2>七个选股策略</h2><p>经典方法的简化版，每个交易日用最新数据重选一遍。</p></div>'
     for s in STRATS:
         top = d.get("top", {}).get(s[0], [])
-        out += (f'<a href="{BASE}{s[0]}.html"><b>{d["counts"].get(s[0], 0)}<small>只</small></b><h3>{s[2]}</h3>'
+        up, dn = d.get("chg", {}).get(s[0], (0, 0))
+        mv = " ".join(filter(None, (f"新进 {up}" if up else "", f"调出 {dn}" if dn else "")))
+        out += (f'<a href="{BASE}{s[0]}.html"><b>{d["counts"].get(s[0], 0)}<small>只</small>{f'<small style="display:inline-block;margin-left:10px">{mv}</small>' if mv else ""}</b><h3>{s[2]}</h3>'
                 f'<p>{esc(s[4])}</p><p class="ex">{esc("、".join(top[:3]) if top else "今天没有符合条件的股票")}</p></a>')
     return out + "</div></section>"
 
@@ -444,12 +493,15 @@ US_DIV = ('<p class="nt">想用基金拿分红，可以对比几只美股红利 
           '费率、分配率和历史回测都在<a style="color:var(--sky)" href="/zh/etf/">精选 ETF</a> 里。</p>')
 
 
-def page(s, rows, counts, asof, F):
+def page(s, rows, counts, asof, F, days=()):
     key, _short, full, _f, _rules, cols, how, warn = s
     path = f"{BASE}{key}.html"
     n, pool = len(rows), len(F)
     steps = funnel(s, rows, F)
     first, lede = summary(s, rows, F, asof, steps)
+    today = days[0] if days and days[0]["d"] == asof and key in days[0]["in"] else None
+    if today:
+        first += moved(key, today)
     title = f"A股{full}选股：今日 {n} 只，每个交易日更新 | 珍兴资本"
     m, pts = MAP[key], points(key, rows, F)
     q = statistics.mode(x["q"] for x in F)
@@ -463,6 +515,7 @@ def page(s, rows, counts, asof, F):
          f'<a href="{BASE}">A股个股</a> <span>/</span> <span>{esc(full)}</span></div>'
          f'<div class="ht"><div><h1>{esc(full)}</h1><p class="sub">{esc(first)}</p></div>'
          f'<p class="big"><b class="n">{n}</b><span>只入选<br>{pool:,} 只里选出</span></p></div>{tabs(key, counts)}</header>')
+    b += change(key, days)
     b += (f'<section class="mp"><div class="lgd"><span><i class="p1"></i>入选</span><span><i class="p0"></i>没入选</span>'
           f'<span>圆越大，市值越大</span></div><div id="mp" role="img" aria-label="{esc(m["xl"])}与{esc(m["yl"])}散点图，{pool} 只股票中 {n} 只入选"><canvas></canvas></div>'
           f'<p class="nt">每个圆是一只股票，点圆看数据和个股页。没入选又超出坐标范围的不画，超出范围的入选股画在边上。</p></section>')
@@ -478,7 +531,7 @@ def page(s, rows, counts, asof, F):
               f'<div><h2>集中在哪些行业</h2><p class="sub">{f"最多的 8 个行业，另有 {rest} 个行业没列出。" if rest > 0 else "入选公司的行业分布。"}</p><div class="ib">{bars}</div></div></section>')
     chips = "".join(f'<button type="button" data-v="{esc(k)}">{esc(k)} {c}</button>' for k, c in ind[:7] if c > 1)
     b += (f'<section class="lst"><div class="hd"><div><h2>入选名单</h2><p class="sub">{LEAD[key][0]}的排在前面，点表头可以换排序。</p></div>'
-          + (f'<div class="sg" id="ig"><button type="button" class="on" data-v="">全部 {n}</button>{chips}</div>' if chips else "") + f'</div>{table(rows, cols)}'
+          + (f'<div class="sg" id="ig"><button type="button" class="on" data-v="">全部 {n}</button>{chips}</div>' if chips else "") + f'</div>{table(rows, cols, {r[0] for r in today["in"][key]} if today else ())}'
           '<button type="button" class="more" id="more" hidden></button>'
           f'<p class="nt">按 {asof} 收盘价计算，财报多数已更新到 {q[:4]} 年{QNAME.get(q[5:], "")}，数据来自东方财富数据中心，每个交易日收盘后重算。'
           '股票池是市值前 1,000 的 A股，加上有可转债或近期有解禁的公司，剔除 ST 和退市整理股。'
@@ -522,12 +575,17 @@ def sitemap():
         open(p, "w", encoding="utf-8").write(s)
 
 
-def build(asof, F):
+def build(asof, F, F0=None, d0=None):
+    """F0, d0: the factors and trading day of the run before, for the reasons behind each change."""
     res = {s[0]: s[3](F) for s in STRATS}
     counts = {k: len(v) for k, v in res.items()}
+    st = a_picks.update(PICKS, asof, {k: [x["c"] for x in v] for k, v in res.items()}, F, F0, d0, STEPS, RANKED)
+    days = st["days"]
     d = dict(asof=asof, counts=counts, top={k: [x["n"] for x in v[:3]] for k, v in res.items()})
+    if days and days[0]["d"] == asof:
+        d["chg"] = {k: [len(days[0]["in"].get(k, [])), len(days[0]["out"].get(k, []))] for k in counts}
     for s in STRATS:
-        page(s, res[s[0]], counts, asof, F)
+        page(s, res[s[0]], counts, asof, F, days)
     return res, d
 
 
@@ -535,7 +593,11 @@ def run(asof, V, R, codes, today, write_list=False, F=None):
     F = F or factors(asof, V, R, codes, today)
     if len(F) < 500:
         raise RuntimeError(f"only {len(F)} stocks with data; keeping the old screens")
-    res, d = build(asof, F)
+    try:
+        old = json.load(open(DATA, encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {}
+    res, d = build(asof, F, old.get("factors"), old.get("asof"))
     d["factors"] = F
     d["fetched_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

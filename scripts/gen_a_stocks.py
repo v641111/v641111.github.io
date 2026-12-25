@@ -344,7 +344,7 @@ def main():
     today = datetime.datetime.now(CN).date()
     old = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else {}
     cache = os.environ.get("A_CACHE")
-    mark = fresh.look("gen_a_stocks.py", "a_stock_page.py", "a_stock_more.py", "stock_page.py", "gen_a_screens.py", "a_list_page.py")
+    mark = fresh.look("gen_a_stocks.py", "a_stock_page.py", "a_stock_more.py", "stock_page.py", "gen_a_screens.py", "a_picks.py", "a_list_page.py")
     if cache and os.path.exists(cache):
         asof, V, R, P, LIFT, PX, VH, X = pickle.load(open(cache, "rb"))
     else:

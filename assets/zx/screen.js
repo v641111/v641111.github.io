@@ -49,6 +49,9 @@ draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;hot=null;draw()}});
 var on=document.querySelector('.st .on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-20;
 
+/* what changed, one panel per trading day */
+if(Z.$('dy')){var pn=document.querySelectorAll('#chg .pn');Z.seg(Z.$('dy'),function(v){[].forEach.call(pn,function(p,i){p.hidden=i!=v})})}
+
 /* the list */
 var t=Z.$('ls');if(!t)return;
 var b=t.tBodies[0],rows=[].slice.call(b.rows),more=Z.$('more'),ind='',all=false,CUT=30;
