@@ -4,7 +4,7 @@
     TOOLS_CACHE=tools.pkl python scripts/gen_tools.py # reuse / save a local download
 
 Data (tools_data.py): real monthly total returns for eight assets, US CPI,
-World Bank PPP and exchange rates. Layout (tools_html*.py), styles and the
+World Bank PPP and exchange rates. Layout (tools_html*.py, portfolio_page.py), styles and the
 shared chart code (tools_ui.py), page scripts (tools_js_*.py).
 """
 import json
@@ -21,7 +21,8 @@ import tools_ui as ui  # noqa: E402
 import zx_ui  # noqa: E402
 import tools_js_a as ja  # noqa: E402
 import tools_js_b as jb  # noqa: E402
-from tools_html import T, compound_body, portfolio_body  # noqa: E402
+from tools_html import T, compound_body  # noqa: E402
+import portfolio_page  # noqa: E402
 from tools_html2 import fire_body, col_body  # noqa: E402
 sys.argv = _argv
 g = gh.g
@@ -122,6 +123,8 @@ def tool_page(lang, d, R, i):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     f, tz, te, lz, le = TOOLS[i]
+    if f == "portfolio.html":
+        return portfolio_page.page(lang, R, td.ASSETS, PRESETS)
     title, lede = (tz, lz) if zh else (te, le)
     path = f"{p}/calculator/{f}"
     m = meta(zh, d)
@@ -130,16 +133,6 @@ def tool_page(lang, d, R, i):
         form, out, nt = compound_body(zh)
         ml = T(zh, "纯公式计算，输入会自动保存在网址里，复制链接就能分享这组参数", "Pure arithmetic; your inputs are kept in the address, so the link shares them")
         script = ja.COMPOUND
-    elif f == "portfolio.html":
-        assets = [dict(k=k, zh=s_zh, en=s_en, w={"spx": 60, "bond": 40}.get(k, 0)) for k, _, _, _, s_zh, s_en, *_ in td.ASSETS]
-        form, out, nt = portfolio_body(zh, assets)
-        src = "；".join(f"{a[4]}：{a[6]}" for a in td.ASSETS) if zh else "; ".join(f"{a[5]}: {a[7]}" for a in td.ASSETS)
-        nt = nt.replace("</section>", f'<div style="grid-column:1/-1"><b>{T(zh, "各资产的数据", "Series used")}</b>{esc(src)}</div></section>')
-        ml = T(zh, f"<b>数据截至 {m['last']}</b> · Yahoo Finance 月度总回报 · 美国 CPI 来自 FRED（至 {m['cpi']}）",
-               f"<b>Data to {m['last']}</b> · Yahoo Finance monthly total returns · US CPI from FRED (to {m['cpi']})")
-        data = dict(r=R, assets=[dict(k=k, zh=a_zh, en=a_en) for k, _, a_zh, a_en, *_ in td.ASSETS],
-                    presets=[dict(zh=a, en=b, w=w) for a, b, w in PRESETS])
-        script = ja.PORTFOLIO
     elif f == "fire.html":
         form, out, nt = fire_body(zh)
         ml = T(zh, f"<b>历史收益截至 {m['cpi']}</b> · 标普500全收益 + 美国债券基金 VBMFX · 扣美国 CPI",

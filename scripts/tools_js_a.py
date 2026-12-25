@@ -1,4 +1,4 @@
-"""Page scripts: compound interest and portfolio backtest."""
+"""Page scripts: compound interest."""
 
 COMPOUND = r"""
 (function(){var Z=ZT.Z,$=ZT.$,num=ZT.num,M=ZT.money,S=ZT.short,P=ZT.pct;
@@ -48,81 +48,6 @@ function render(){showSeg();var mode=$('mode').value,p=num('p'),m=num('m'),g=num
   R.slice(1).map(function(o){return '<tr><td>'+o.y+'</td><td>'+M(o.add)+'</td><td>'+M(o.gain)+'</td><td>'+M(o.inv)+'</td><td>'+M(o.bal)+'</td><td class="mut">'+M(o.real)+'</td></tr>'}).join('')+'</tbody></table>';
 }
 function clear(){$('kpi').innerHTML='';$('ch').innerHTML='';$('grid').innerHTML='';$('yt').innerHTML=''}
-ZT.state(render);
-})();
-"""
-
-PORTFOLIO = r"""
-(function(){var Z=ZT.Z,$=ZT.$,num=ZT.num,M=ZT.money,S=ZT.short,P=ZT.pct,D=window.TD,A=D.assets;
-function idx(ym){var p=ym.split('-');return (+p[0])*12+(+p[1])-1}
-function ym(i){return Math.floor(i/12)+'-'+('0'+(i%12+1)).slice(-2)}
-function lab(i){return Z?Math.floor(i/12)+'年'+(i%12+1)+'月':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i%12]+' '+Math.floor(i/12)}
-function ret(k,i){var a=D.r[k],j=i-idx(a[0]);return j>=0&&j<a[1].length?a[1][j]/100:NaN}
-function cpi(i){return ret('cpi',i)}
-var PRE=D.presets,pend=new URLSearchParams(location.search).get('start')||'';
-$('presets').innerHTML=PRE.map(function(p,i){return '<button type="button" data-i="'+i+'">'+(Z?p.zh:p.en)+'</button>'}).join('');
-$('presets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=PRE[+b.dataset.i];
- A.forEach(function(a){$('w_'+a.k).value=p.w[a.k]||0;$('r_'+a.k).value=p.w[a.k]||0});$('start').value='';$('w_spx').dispatchEvent(new Event('input',{bubbles:true}))});
-A.forEach(function(a){var r=$('r_'+a.k),w=$('w_'+a.k);r.value=w.value;r.addEventListener('input',function(){w.value=r.value});w.addEventListener('input',function(){r.value=w.value})});
-var showRb=ZT.seg('rb_s'),showReal=ZT.seg('real_s');
-function render(){showRb();showReal();var W={},tot=0;A.forEach(function(a){var v=Math.max(0,num('w_'+a.k));$('r_'+a.k).value=v;if(v>0){W[a.k]=v;tot+=v}});
- var ws=$('wsum');if(!tot){ws.className='wsum bad';ws.innerHTML=Z?'<b>至少给一个资产分配比例</b>':'<b>Give at least one asset a weight</b>';return}
- ws.className='wsum'+(Math.abs(tot-100)>.01?' bad':'');ws.innerHTML=(Z?'合计 <b>':'Total <b>')+tot.toFixed(0)+'%</b>'+(Math.abs(tot-100)>.01?(Z?'，计算时按比例换算成 100%':'; scaled to 100% when computing'):'');
- var ks=Object.keys(W);ks.forEach(function(k){W[k]/=tot});
- var real=$('real').value==='1',lo=-1e9,hi=1e9,limit='';
- ks.forEach(function(k){var a=D.r[k],s=idx(a[0]),e=s+a[1].length-1;if(s>lo){lo=s;limit=k}hi=Math.min(hi,e)});
- if(real){var c=D.r.cpi;hi=Math.min(hi,idx(c[0])+c[1].length-1)}
- var sel=$('start'),cur=sel.value||pend,opts='';for(var y=Math.floor(lo/12);y<=Math.floor(hi/12)-1;y++)opts+='<option value="'+y+'">'+y+(Z?' 年':'')+'</option>';
- sel.innerHTML='<option value="">'+(Z?'最早（'+lab(lo)+'）':'Earliest ('+lab(lo)+')')+'</option>'+opts;pend='';sel.value=cur;if(sel.value!==cur)sel.value='';
- var s0=sel.value?Math.max(lo,(+sel.value)*12):lo,n=hi-s0+1;if(n<13){$('verdict').innerHTML=Z?'区间太短。':'Window too short.';return}
- var p0=num('p'),m=num('m'),rb=$('rb').value,h={},bal=[],inv=[],idxv=[1],I=1,dd=[],peak=1,flows=[-p0],invested=p0,mon=[];
- ks.forEach(function(k){h[k]=p0*W[k]});
- for(var t=0;t<n;t++){var i=s0+t,inf=real?cpi(i):0,mr=0;
-  ks.forEach(function(k){var r=(1+ret(k,i))/(1+inf)-1;h[k]*=1+r;mr+=W[k]*r});
-  var b=0;ks.forEach(function(k){b+=h[k]});
-  /* index return uses target weights only when rebalanced monthly; otherwise drift: take it from holdings */
-  var prev=t?bal[t-1]:p0;var pr=prev>0?(b-prev)/prev:mr;mon.push(pr);I*=1+pr;idxv.push(I);peak=Math.max(peak,I);dd.push(I/peak-1);
-  var mm=(i%12===11)&&(rb==='y')||(i%3===2)&&(rb==='q');
-  if(m>0){ks.forEach(function(k){h[k]+=m*W[k]});b+=m;invested+=m;flows.push(-m)}else flows.push(0);
-  if(mm){ks.forEach(function(k){h[k]=b*W[k]})}
-  bal.push(b);inv.push(invested)}
- flows[flows.length-1]+=bal[n-1];
- var yrs=n/12,cagr=Math.pow(I,1/yrs)-1,mean=mon.reduce(function(a,b){return a+b},0)/n,
-  vol=Math.sqrt(mon.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/(n-1))*Math.sqrt(12),mdd=0,mddi=0;
- dd.forEach(function(v,i){if(v<mdd){mdd=v;mddi=i}});
- var irr=(function(){function npv(r){var s=0,d=1;for(var j=0;j<flows.length;j++){s+=flows[j]/d;d*=1+r}return s}
-  var a=-.99/12,b=1/12;if(npv(a)*npv(b)>0)return NaN;for(var q=0;q<100;q++){var c=(a+b)/2;if(npv(a)*npv(c)<=0)b=c;else a=c}return Math.pow(1+(a+b)/2,12)-1})();
- var cy={},cyo=[];mon.forEach(function(r,t){var y=Math.floor((s0+t)/12);if(!(y in cy)){cy[y]=1;cyo.push(y)}cy[y]*=1+r});
- var full=cyo.filter(function(y){return y*12>=s0&&y*12+11<=hi}),best=null,worst=null;
- full.forEach(function(y){var v=cy[y]-1;if(best===null||v>cy[best]-1)best=y;if(worst===null||v<cy[worst]-1)worst=y});
- var last=bal[n-1],RL=real?(Z?'（扣通胀）':' (after inflation)'):'';
- $('verdict').innerHTML=Z?'从 <b>'+lab(s0)+'</b> 起'+(p0>0?'投入 '+M(p0):'')+(m>0?'、每月再投 '+M(m):'')+'，到 '+lab(hi)+' 账户是 <b>'+M(last)+'</b>'+RL+'，累计投入 '+M(invested)+'。组合年化 <b>'+P(cagr*100,1)+'</b>，期间最大回撤 <b>'+P(mdd*100,1)+'</b>（'+lab(s0+mddi)+'）'+(worst!==null?'，最差的自然年是 '+worst+' 年 '+P((cy[worst]-1)*100,1,1):'')+'。'
-  :'Starting <b>'+lab(s0)+'</b>'+(p0>0?' with '+M(p0):'')+(m>0?(p0>0?' plus ':' with ')+M(m)+' a month':'')+', the account reached <b>'+M(last)+'</b>'+RL+' by '+lab(hi)+' on '+M(invested)+' put in. The mix returned <b>'+P(cagr*100,1)+'</b> a year; the worst fall was <b>'+P(mdd*100,1)+'</b> ('+lab(s0+mddi)+')'+(worst!==null?' and the worst calendar year '+worst+' at '+P((cy[worst]-1)*100,1,1):'')+'.';
- $('kpi').innerHTML=[[Z?'期末资产':'Final balance',S(last),Z?'累计投入 '+S(invested):S(invested)+' put in','g'],[Z?'年化收益':'Annual return',P(cagr*100,1),Z?'时间加权，一次性投入口径':'time-weighted',''],
-  [Z?'定投年化':'Your return (IRR)',P(irr*100,1),Z?'按你的现金流算':'on your cash flows',''],[Z?'最大回撤':'Max drawdown',P(mdd*100,1),lab(s0+mddi),''],
-  [Z?'年化波动':'Volatility',P(vol*100,1),Z?'月度收益标准差年化':'annualised monthly',''],[Z?'最好年份':'Best year',best!==null?P((cy[best]-1)*100,1,1):'—',best!==null?best+'':'',''],
-  [Z?'最差年份':'Worst year',worst!==null?P((cy[worst]-1)*100,1,1):'—',worst!==null?worst+'':'',''],[Z?'回测长度':'Length',yrs.toFixed(1)+(Z?' 年':' yrs'),lab(s0)+' – '+lab(hi),'']]
-  .map(function(a){return '<div><small>'+a[0]+'</small><b class="'+a[3]+'">'+a[1]+'</b><em>'+a[2]+'</em></div>'}).join('');
- var lim=$('limit');lim.innerHTML=lo===s0&&ks.length>1?(Z?'起点受 <b>'+A.filter(function(a){return a.k===limit})[0].zh+'</b> 的数据起始月限制（'+lab(lo)+'）。':'The start is set by when <b>'+A.filter(function(a){return a.k===limit})[0].en+'</b> data begins ('+lab(lo)+').'):'';
- ZT.line($('ch'),{n:n,xfmt:function(t){return ''+Math.floor((s0+t)/12)},yfmt:function(x){return S(x)},
-  series:[{ys:bal,cls:'s1'},{ys:inv,cls:'s5'}],tip:function(t){return lab(s0+t)+'<br><i class="c1"></i>'+(Z?'资产 ':'Balance ')+'<b>'+M(bal[t])+'</b><br><i class="c5"></i>'+(Z?'投入 ':'Put in ')+'<b>'+M(inv[t])+'</b>'}});
- ZT.line($('dd'),{n:n,h:170,xfmt:function(t){return ''+Math.floor((s0+t)/12)},yfmt:function(x){return P(x*100,0)},series:[{ys:dd,cls:'a3',area:true,nodot:true},{ys:dd,cls:'s4'}],
-  tip:function(t){return lab(s0+t)+'<br>'+(Z?'距前高 ':'From peak ')+'<b>'+P(dd[t]*100,1)+'</b>'}});
- var yl=cyo.map(function(y){return (cy[y]-1)*100});
- ZT.bars($('yr'),{n:cyo.length,h:200,ys:yl,xfmt:function(i){return ''+cyo[i]},yfmt:function(x){return P(x,0)},cls:function(i){return yl[i]>=0?'up':'dn'},
-  tip:function(i){var y=cyo[i],part=!(y*12>=s0&&y*12+11<=hi);return y+(part?(Z?'（不满一年）':' (part year)'):'')+'<br><b>'+P(yl[i],1,1)+'</b>'}});
- /* each asset over the same window */
- var rows=A.map(function(a){var ok=true,II=1,pk=1,md=0,ms=[];for(var t=0;t<n;t++){var i=s0+t,r=ret(a.k,i);if(!isFinite(r)){ok=false;break}r=(1+r)/(1+(real?cpi(i):0))-1;ms.push(r);II*=1+r;pk=Math.max(pk,II);md=Math.min(md,II/pk-1)}
-  if(!ok)return '<tr><td>'+(Z?a.zh:a.en)+'</td><td colspan="4" class="mut">'+(Z?'该区间无完整数据':'no data for this window')+'</td></tr>';
-  var mu=ms.reduce(function(x,y){return x+y},0)/n,v=Math.sqrt(ms.reduce(function(x,y){return x+(y-mu)*(y-mu)},0)/(n-1))*Math.sqrt(12);
-  return '<tr'+(W[a.k]?' class="me"':'')+'><td>'+(Z?a.zh:a.en)+(W[a.k]?' · '+P(W[a.k]*100,0):'')+'</td><td>'+P((Math.pow(II,1/yrs)-1)*100,1)+'</td><td>'+P(v*100,1)+'</td><td>'+P(md*100,1)+'</td><td>'+II.toFixed(2)+'×</td></tr>'});
- $('assets').innerHTML='<table><thead><tr><th>'+(Z?'资产':'Asset')+'</th><th>'+(Z?'年化收益':'Annual')+'</th><th>'+(Z?'年化波动':'Volatility')+'</th><th>'+(Z?'最大回撤':'Max drawdown')+'</th><th>'+(Z?'1 元变成':'$1 became')+'</th></tr></thead><tbody>'+
-  '<tr class="me"><td><b>'+(Z?'你的组合':'Your mix')+'</b></td><td>'+P(cagr*100,1)+'</td><td>'+P(vol*100,1)+'</td><td>'+P(mdd*100,1)+'</td><td>'+I.toFixed(2)+'×</td></tr>'+rows.join('')+'</tbody></table>';
- /* rolling windows of the mix, lump sum */
- var rw=[1,3,5,10,15].filter(function(y){return y*12<=n}).map(function(y){var L=y*12,a=[];for(var s=0;s+L<=n;s++){a.push(Math.pow(idxv[s+L]/idxv[s],1/y)-1)}a.sort(function(x,z){return x-z});
-  var pos=a.filter(function(x){return x>0}).length/a.length;return '<tr><td>'+y+(Z?' 年':' yr')+'</td><td>'+a.length+'</td><td>'+P(pos*100,0)+'</td><td class="'+ZT.cls(a[0])+'">'+P(a[0]*100,1,1)+'</td><td>'+P(a[Math.floor(a.length/2)]*100,1,1)+'</td><td class="'+ZT.cls(a[a.length-1])+'">'+P(a[a.length-1]*100,1,1)+'</td></tr>'});
- $('roll').innerHTML='<table><thead><tr><th>'+(Z?'持有':'Hold')+'</th><th>'+(Z?'起点数':'Starts')+'</th><th>'+(Z?'赚钱的比例':'Made money')+'</th><th>'+(Z?'最差年化':'Worst/yr')+'</th><th>'+(Z?'中位年化':'Median/yr')+'</th><th>'+(Z?'最好年化':'Best/yr')+'</th></tr></thead><tbody>'+rw.join('')+'</tbody></table>';
-}
 ZT.state(render);
 })();
 """
