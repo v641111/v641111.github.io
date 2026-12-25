@@ -15,7 +15,7 @@ DOMAIN = "https://zxcapitalgroup.com"
 FILE = os.path.join(ROOT, "sitemap.xml")
 # path, how often it changes, priority; each exists in English and under /zh/
 PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", "weekly", "0.8"),
-         ("/realestate/compare/", "weekly", "0.8"))
+         ("/realestate/compare/", "weekly", "0.8"), ("/gold/signals.html", "daily", "0.8"))
 UNLISTED = re.compile(r"^(zh/)?(404\.html|fortune/)")      # public but deliberately not announced
 
 
@@ -23,7 +23,7 @@ def add():
     s = old = open(FILE, encoding="utf-8").read()
     for path, freq, pri in PAGES:
         for u in (path, "/zh" + path):
-            if f"<loc>{DOMAIN}{u}</loc>" not in s and os.path.exists(os.path.join(ROOT, u.strip("/"), "index.html")):
+            if f"<loc>{DOMAIN}{u}</loc>" not in s and os.path.exists(os.path.join(ROOT, u.strip("/"), "" if u.endswith(".html") else "index.html").rstrip("\\/")):
                 s = s.replace("</urlset>", f"  <url><loc>{DOMAIN}{u}</loc><changefreq>{freq}</changefreq><priority>{pri}</priority></url>\n</urlset>")
     if s != old:
         open(FILE, "w", encoding="utf-8", newline="\n").write(s)

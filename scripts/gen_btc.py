@@ -28,18 +28,22 @@ CAP = 21_000_000
 CSS = ("btabs.css", "shr.css")
 
 
-def tab_list(zh):
+def tab_list(zh, sec="btc"):
     T = lambda a, b: a if zh else b  # noqa: E731
+    if sec == "gold":
+        return [("/gold/", T("金价看板", "Dashboard")), ("/gold/signals.html", T("技术信号", "Signals")), ("/gold/etf.html", T("黄金 ETF", "ETFs"))]
     return [("/btc/", T("比特币看板", "Dashboard")), ("/btc/signals.html", T("技术信号", "Signals")), ("/btc/etf.html", T("比特币 ETF", "ETFs")),
             ("/btc/exchanges.html", T("交易所", "Exchanges")), ("/btc/arbitrage.html", T("套利", "Arbitrage")), ("/crypto/", T("加密行情", "Crypto prices")), ("/defi/", T("DeFi 收益", "DeFi yields"))]
 
 
 def tabs(cur, zh, crumb=True):
     p = "/zh" if zh else ""
-    L = tab_list(zh)
+    sec = cur.split("/")[1] if cur.startswith("/gold/") else "btc"
+    top, name = f"/{sec}/", ("黄金" if zh else "Gold") if sec == "gold" else ("比特币" if zh else "Bitcoin")
+    L = tab_list(zh, sec)
     here = dict(L)[cur]
-    bc = f'<a href="{p}/">{"首页" if zh else "Home"}</a><span>/</span>' + (f'<a href="{p}/btc/">{"比特币" if zh else "Bitcoin"}</a><span>/</span>{here}' if cur != "/btc/" else ("比特币" if zh else "Bitcoin"))
-    return ('<div class="bar1"><div class="cr">' + (bc if crumb else "") + f'</div><nav class="btb" aria-label="{"比特币板块" if zh else "Bitcoin section"}">'
+    bc = f'<a href="{p}/">{"首页" if zh else "Home"}</a><span>/</span>' + (f'<a href="{p}{top}">{name}</a><span>/</span>{here}' if cur != top else name)
+    return ('<div class="bar1"><div class="cr">' + (bc if crumb else "") + f'</div><nav class="btb" aria-label="{name + "板块" if zh else name + " section"}">'
             + "".join(f'<a href="{p}{u}"{" aria-current=page" if u == cur else ""}>{n}</a>' for u, n in L) + "</nav></div>"
             + ("<script>(function(n){var a=n.querySelector('[aria-current]');n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})(document.querySelector('.btb'))</script>"))
 
@@ -96,12 +100,19 @@ def seg(i, opts, on=0):
 
 
 def write(lang, path, title, desc, name, body, data, qas, asof, js=()):
+    """The shell shared by the bitcoin and gold sections (the path says which)."""
     zh = lang == "zh"
     p = "/zh" if zh else ""
-    trail = [("首页" if zh else "Home", p + "/"), ("比特币" if zh else "Bitcoin", p + "/btc/")] + ([(name, path)] if not path.endswith("/btc/") else [])
+    q = path[len(p):]
+    gold = q.startswith("/gold/")
+    top = "/gold/" if gold else "/btc/"
+    trail = [("首页" if zh else "Home", p + "/"), (("黄金" if zh else "Gold") if gold else ("比特币" if zh else "Bitcoin"), p + top)] + ([(name, path)] if q != top else [])
     ld = seo.ld({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": DOMAIN + path, "isAccessibleForFree": True,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}}, trail, qas, asof)
-    zx_ui.page(lang, title, desc[:155], path, f'<main class="bt">{body}</main>', "btc", data, "/btc/exchanges.html" if "exchanges" in path else "/btc/arbitrage.html" if "arbitrage" in path or "stablecoin" in path else "/btc/etf.html" if "etf" in path else "/btc/signals.html" if "signals" in path else "/btc/", ld, extra_js=js, css=CSS)
+    menu = "/btc/arbitrage.html" if "arbitrage" in q or "stablecoin" in q else q
+    if gold:
+        data = dict(data, au=1)
+    zx_ui.page(lang, title, desc[:155], path, f'<main class="bt{" au" if gold else ""}">{body}</main>', "btc", data, menu, ld, extra_js=js, css=CSS)
     return path
 
 
@@ -141,10 +152,14 @@ def months(b):
     return [[y, [round(ch[(y, i)], 1) if (y, i) in ch else None for i in range(1, 13)], round((ye[y] / ye[y - 1] - 1) * 100, 1) if y - 1 in ye.index else None] for y in sorted(ye.index, reverse=True)]
 
 
-def holding(b):
+SPANS = ((30, "1 个月", "1 month"), (90, "3 个月", "3 months"), (365, "1 年", "1 year"), (730, "2 年", "2 years"), (1095, "3 年", "3 years"), (1460, "4 年", "4 years"))
+
+
+def holding(b, spans=SPANS):
+    """b: one price for every calendar day."""
     out = []
     v = b.values
-    for n, z, e in ((30, "1 个月", "1 month"), (90, "3 个月", "3 months"), (365, "1 年", "1 year"), (730, "2 年", "2 years"), (1095, "3 年", "3 years"), (1460, "4 年", "4 years")):
+    for n, z, e in spans:
         r = [(v[i + n] / v[i] - 1) * 100 for i in range(len(v) - n)]
         out.append(dict(z=z, e=e, up=sum(x > 0 for x in r) / len(r) * 100, med=statistics.median(r), lo=min(r), hi=max(r)))
     return out
@@ -452,15 +467,19 @@ def exchanges(lang, E=None, Q=None):
 
 # ---------------------------------------------------------------- technical signals
 MARK = {"up": ("超跌反弹", "Oversold rebound"), "mup": ("美元与利率转顺风", "Dollar and rates turn supportive"),
-        "mdn": ("美元与利率转逆风", "Dollar and rates turn adverse"), "m200": ("跌破 200 日均线", "Fell below the 200-day average")}
+        "mdn": ("美元与利率转逆风", "Dollar and rates turn adverse"), "m200": ("跌破 200 日均线", "Fell below the 200-day average"), "dtr": ("下降趋势里又转弱", "Weaker again in a downtrend")}
 
 
-def signals(lang, df, r):
-    """/btc/signals.html. df: whole days only (assets_data.whole_days); r: picks_ta.analyse(df)."""
+def signals(lang, df, r, au=False):
+    """/btc/signals.html, and /gold/signals.html with au. df: whole days only (assets_data.whole_days); r: picks_ta.analyse(df)."""
     import picks_ta as ta
     zh = lang == "zh"
     T = lambda a, b: a if zh else b  # noqa: E731
-    path = ("/zh" if zh else "") + "/btc/signals.html"
+    here = "/gold/signals.html" if au else "/btc/signals.html"
+    path = ("/zh" if zh else "") + here
+    nm, low = (T("黄金", "Gold"), "gold") if au else (T("比特币", "Bitcoin"), "bitcoin")
+    # bitcoin trades every day and closes at midnight UTC; gold's marks are counted in sessions
+    utc, un, un1 = ("", T("个交易日", "sessions"), "session") if au else (T("（UTC）", " (UTC)"), T("天", "days"), "day")
     s, v, M, rc, c, sc, cfg = r["sess"], r["vals"], r["macro"], r["rec"], r["sess"]["c"], r["score"], r["cfg"]
     N, n = len(r["chart"]["s"]), len(df)
     iso = lambda x: x.strftime("%Y-%m-%d")  # noqa: E731
@@ -483,7 +502,7 @@ def signals(lang, df, r):
            pick(M["rr"], T("实际利率下降", "falling real yields"), T("实际利率上升", "rising real yields"), T("实际利率变化不大", "steady real yields")),
            pick(M["fed"], T("市场押降息", "rate cuts being priced in"), T("降息预期退潮", "rate cuts being priced out"), T("利率预期变化不大", "steady rate expectations"))]
     la = r["last_arrow"]
-    say = T(f"{D_(s['d'])}（UTC）收于 <b>{P(c)}</b>，比前一天 <b class={cls(s['chg'])}>{pct(s['chg'])}</b>。{pos}", f"Closed at <b>{P(c)}</b> on {D_(s['d'])} (UTC), <b class={cls(s['chg'])}>{pct(s['chg'])}</b> on the day. {pos}")
+    say = T(f"{D_(s['d'])}{utc}收于 <b>{P(c)}</b>，比前一天 <b class={cls(s['chg'])}>{pct(s['chg'])}</b>。{pos}", f"Closed at <b>{P(c)}</b> on {D_(s['d'])}{utc}, <b class={cls(s['chg'])}>{pct(s['chg'])}</b> on the day. {pos}")
     say += T(f"外部环境：{'、'.join(mac)}。", f" Backdrop: {mac[0]}, {mac[1]} and {mac[2]}.")
     if la:
         say += T(f"最近一次标记是 {D_(la['d'])}的 {'▲' if la['up'] else '▽'}，到现在 <b class={cls(la['since'])}>{pct(la['since'])}</b>。", f" The latest mark is the {'▲' if la['up'] else '▽'} of {D_(la['d'])}: <b class={cls(la['since'])}>{pct(la['since'])}</b> since.")
@@ -492,37 +511,37 @@ def signals(lang, df, r):
         col = cls(x if abs(x) >= 1 else 0)
         return (f'<div class="gg"><p><span>{name}</span><b class="{col}">{w}</b><em class="n">{num(x, d)}</em></p><div class="gt"><i style="left:{(x + full) / 2 / full * 100:.1f}%"></i></div>'
                 f'<div class="fen"><span>−{full}</span><span>0</span><span>+{full}</span></div></div>')
-    H = tabs("/btc/signals.html", zh)
-    H += (f'<header class="ph sgh"><div><h1>{T("比特币技术信号", "Bitcoin technical signals")}</h1><p class="sub">{say}</p></div>'
+    H = tabs(here, zh)
+    H += (f'<header class="ph sgh"><div><h1>{T(nm + "技术信号", nm + " technical signals")}</h1><p class="sub">{say}</p></div>'
           f'<div class="ggs">{gauge(T("技术评分", "Technical score"), word, sc, 10, 1)}{gauge(T("美元与利率", "Dollar and rates"), mword, m, 3, 0)}</div></header>')
     ev = T((("高", "52 周新高"), ("低", "52 周新低"), ("金", "50 日线上穿 200 日线"), ("死", "50 日线下穿 200 日线")), (("H", "52-week high"), ("L", "52-week low"), ("G", "50-day crosses above the 200-day"), ("D", "50-day crosses below")))
-    H += (f'<section class="sgs"><div class="cts"><h2 data-s="sig" data-at="sgb" hidden>{T("比特币价格与信号", "Bitcoin price and signals")}</h2>'
+    H += (f'<section class="sgs"><div class="cts"><h2 data-s="sig" data-at="sgb" hidden>{T(nm + "价格与信号", nm + " price and signals")}</h2>'
           f'<div class="lg"><span><i style="background:var(--amber)"></i>{T("收盘价", "Close")}</span><span><i style="background:var(--violet)"></i>{T("50 日均线", "50-day")}</span><span><i style="background:var(--sky)"></i>{T("200 日均线", "200-day")}</span>'
           f'<span><u class="up">▲</u>{T("看多信号", "Bullish signal")}</span><span><u>▽</u>{T("急跌风险提示", "Sharp-drop risk")}</span></div>'
           f'<span class="r">{seg("sgr", [("1", T("1 年", "1Y")), ("3", T("3 年", "3Y")), ("10", T("10 年", "10Y"))], 1)}<span id="sgb"></span></span></div>'
-          f'<svg id="sg" role="img" aria-label="{T("比特币收盘价、均线和信号标记，下面是技术评分和美元利率评分", "Bitcoin close, averages and signal marks, with the technical and macro scores below")}"></svg>'
+          f'<svg id="sg" role="img" aria-label="{T(nm + "收盘价、均线和信号标记，下面是技术评分和美元利率评分", nm + " close, averages and signal marks, with the technical and macro scores below")}"></svg>'
           f'<p class="nt evk">{T("大 ▲ 更少见。▽ 只表示之后急跌的概率比平时高，不是看空。", "The big ▲ is rarer. ▽ only means a sharp drop is likelier than usual; it is not a call that the price will fall.")} '
           + "".join(f"<span><i>{a}</i>{b}</span>" for a, b in ev) + "</p></section>")
 
     # how the marks have done
-    H += (f'<section class="light"><h2>{T(f"▲ 出现 60 天后，{rc["up_hit"]:.0f}% 的时候涨了", f"After a ▲, the price was higher 60 days later {rc["up_hit"]:.0f}% of the time")}</h2>'
-          f'<p class="sub">{T(f"随便哪天买入，60 天后上涨的占 {rc["base_hit"]:.0f}%。每根柱子是 {rc["since"]} 年以来的一次标记。", f"Buying on any day, it was higher {rc["base_hit"]:.0f}% of the time. Each bar is one mark since {rc["since"]}.")}</p>'
+    H += (f'<section class="light"><h2>{T(f"▲ 出现 60 {un}后，{rc["up_hit"]:.0f}% 的时候涨了", f"After a ▲, the price was higher 60 {un} later {rc["up_hit"]:.0f}% of the time")}</h2>'
+          f'<p class="sub">{T(f"随便哪天买入，60 {un}后上涨的占 {rc["base_hit"]:.0f}%。每根柱子是 {rc["since"]} 年以来的一次标记。", f"Buying on any day, it was higher {rc["base_hit"]:.0f}% of the time. Each bar is one mark since {rc["since"]}.")}</p>'
           '<div class="tw2 sgo">')
     big = T(f"其中大 ▲ {rc['n_big']} 次，{rc['big_hit']:.0f}% 上涨。", f" Of the {rc['n_big']} big ▲, {rc['big_hit']:.0f}% were higher.") if rc.get("n_big") else ""
-    H += (f'<div><h3 data-s="ups">{T("▲ 之后 60 天的涨跌", "Change in the 60 days after a ▲")}</h3><p class="sub">{T(f"{rc["n_up"]} 次，平均 {pct(rc["up_avg"])}；随便哪天买平均 {pct(rc["base_avg"])}。", f"{rc["n_up"]} marks, {pct(rc["up_avg"])} on average, against {pct(rc["base_avg"])} for any day.")}{big}</p><svg class="ch" id="su" role="img" aria-label="{T("每次看多信号之后 60 天的涨跌", "60-day change after each bullish mark")}"></svg></div>'
-          f'<div><h3 data-s="dns">{T("▽ 之后 40 天内的最大跌幅", "Worst drop in the 40 days after a ▽")}</h3><p class="sub">{T(f"{rc["n_dn"]} 次里跌超 15% 的占 {rc["dn_hit"]:.0f}%，平时是 {rc["base_dd"]:.0f}%。", f"{rc["dn_hit"]:.0f}% of {rc["n_dn"]} marks were followed by a drop of more than 15%, against {rc["base_dd"]:.0f}% normally.")}{T("只比平时高一点，别当卖出信号用。", " Only a little above normal, so not a sell signal.") if 0 <= rc["dn_hit"] - rc["base_dd"] < 10 else ""}</p><svg class="ch" id="sd" role="img" aria-label="{T("每次风险提示之后 40 天内的最大跌幅", "Worst 40-day drop after each risk mark")}"></svg></div></div>')
+    H += (f'<div><h3 data-s="ups">{T(f"▲ 之后 60 {un}的涨跌", f"Change in the 60 {un} after a ▲")}</h3><p class="sub">{T(f"{rc["n_up"]} 次，平均 {pct(rc["up_avg"])}；随便哪天买平均 {pct(rc["base_avg"])}。", f"{rc["n_up"]} marks, {pct(rc["up_avg"])} on average, against {pct(rc["base_avg"])} for any day.")}{big}</p><svg class="ch" id="su" role="img" aria-label="{T(f"每次看多信号之后 60 {un}的涨跌", f"60-{un1} change after each bullish mark")}"></svg></div>'
+          f'<div><h3 data-s="dns">{T(f"▽ 之后 40 {un}内的最大跌幅", f"Worst drop in the 40 {un} after a ▽")}</h3><p class="sub">{T(f"{rc["n_dn"]} 次里跌超 {-cfg["ddx"]:.0f}% 的占 {rc["dn_hit"]:.0f}%，平时是 {rc["base_dd"]:.0f}%。", f"{rc["dn_hit"]:.0f}% of {rc["n_dn"]} marks were followed by a drop of more than {-cfg["ddx"]:.0f}%, against {rc["base_dd"]:.0f}% normally.")}{T("只比平时高一点，别当卖出信号用。", " Only a little above normal, so not a sell signal.") if 0 <= rc["dn_hit"] - rc["base_dd"] < 10 else ""}</p><svg class="ch" id="sd" role="img" aria-label="{T("每次风险提示之后 40 天内的最大跌幅", "Worst 40-day drop after each risk mark")}"></svg></div></div>')
     pool, cross = cfg["pool"], cfg["cross"]
     tr = lambda a, u, d: f'<tr><td><b>{a}</b> {u[0]}</td><td><b>{u[1]}%</b></td><td>{u[2]}%</td><td><b>{d[1]}%</b></td><td>{d[2]}%</td></tr>'  # noqa: E731
-    H += (f'<div class="tw2 sgt"><div><h3>{T("分两段时间，再拿以太坊试一遍", "Split in two, then tried on ether")}</h3><table class="ft"><thead><tr><th></th><th>{T("▲ 后上涨", "Up after ▲")}</th><th>{T("随便哪天", "Any day")}</th><th>{T("▽ 后急跌", "Drop after ▽")}</th><th>{T("平时", "Normal")}</th></tr></thead><tbody>'
-          + "".join(tr(T("比特币", "Bitcoin"), u, d) for u, d in zip(pool["up"], pool["dn"])) + "".join(tr(T(cross["zh"], cross["en"].capitalize()), u, d) for u, d in zip(cross["up"], cross["dn"])) + "</tbody></table>"
-          f'<p class="nt">{T("规则是按比特币定的。搬到以太坊上，前一段两个标记都没用，后一段才比平时强。次数都不多，别看得太准。", "The rules were set on bitcoin. On ether neither mark worked in the first period and both did in the second. There are few cases, so treat the figures as rough.")}</p></div>')
+    H += (f'<div class="tw2 sgt"><div><h3>{T(f"分两段时间，再拿{cross["zh"]}试一遍", f"Split in two, then tried on {cross["en"]}")}</h3><table class="ft"><thead><tr><th></th><th>{T("▲ 后上涨", "Up after ▲")}</th><th>{T("随便哪天", "Any day")}</th><th>{T("▽ 后急跌", "Drop after ▽")}</th><th>{T("平时", "Normal")}</th></tr></thead><tbody>'
+          + "".join(tr(nm, u, d) for u, d in zip(pool["up"], pool["dn"])) + "".join(tr(T(cross["zh"], cross["en"].capitalize()), u, d) for u, d in zip(cross["up"], cross["dn"])) + "</tbody></table>"
+          f'<p class="nt">{T("规则是按黄金定的。搬到白银上，▲ 前一段没用，后一段强一点，▽ 两段都只比平时高两三个百分点。标记之后跌多少，黄金按 6% 算，白银按 10% 算。", "The rules were set on gold. On silver the ▲ did nothing in the first period and a little better in the second, and the ▽ was only two or three points above normal in both. A drop means 6% for gold and 10% for silver.") if au else T("规则是按比特币定的。搬到以太坊上，前一段两个标记都没用，后一段才比平时强。次数都不多，别看得太准。", "The rules were set on bitcoin. On ether neither mark worked in the first period and both did in the second. There are few cases, so treat the figures as rough.")}</p></div>')
     rows = ""
     for a in r["arrows"][::-1][:8]:
         f = a["fwd"] if a["up"] or a["fwd"] is None else min(0, a["fwd"])      # ▽: a price that never fell is no drop
         rows += (f'<tr><td>{day(iso(a["d"]), zh)}</td><td class="l"><b class="{"up" if a["up"] else ""}">{"▲" if a["up"] else "▽"}</b> {MARK[a["why"]["k"]][0 if zh else 1]}{T("（大）", " (big)") if a["st"] and a["up"] else ""}</td><td>{P(a["px"])}</td>'
                  f'<td>{T("未满", "open") if f is None else f"<span class={cls(f)}>{pct(f)}</span>"}</td><td class="x"><span class="{cls(a["since"])}">{pct(a["since"])}</span></td></tr>')
     H += (f'<div><h3>{T("最近 8 次标记", "The last eight marks")}</h3><table class="ft"><thead><tr><th>{T("日期", "Date")}</th><th class="l">{T("标记", "Mark")}</th><th>{T("当时价格", "Price")}</th><th>{T("结果", "Result")}</th><th class="x">{T("至今", "Since")}</th></tr></thead><tbody>{rows}</tbody></table>'
-          f'<p class="nt">{T("▲ 的结果是 60 天后的涨跌，▽ 的结果是 40 天内的最大跌幅。", "The result is the 60-day change for ▲ and the worst 40-day drop for ▽.")}</p></div></div></section>')
+          f'<p class="nt">{T(f"▲ 的结果是 60 {un}后的涨跌，▽ 的结果是 40 {un}内的最大跌幅。", f"The result is the 60-{un1} change for ▲ and the worst 40-{un1} drop for ▽.")}</p></div></div></section>')
 
     # what the two scores are made of
     pv = r["pivot"]
@@ -542,7 +561,7 @@ def signals(lang, df, r):
           + row(T("美元指数", "Dollar index"), T(f"{M['dxy']:.1f}，200 日均线 {M['dxy200']:.1f}，半年 {pct(M['dxy126'])}", f"{M['dxy']:.1f}, 200-day {M['dxy200']:.1f}, six months {pct(M['dxy126'])}"), M["usd"], 1, 0)
           + row(T("10 年期实际利率", "10-year real yield"), T(f"{M['ry']:.2f}%，3 个月 {num(M['ry63'], 2)} 个百分点", f"{M['ry']:.2f}%, three months {num(M['ry63'], 2)} pt"), M["rr"], 1, 0)
           + row(T("2 年期美债收益率", "2-year Treasury yield"), T(f"{M['y2']:.2f}%，半年 {num(M['y2126'], 2)} 个百分点", f"{M['y2']:.2f}%, six months {num(M['y2126'], 2)} pt"), M["fed"], 1, 0)
-          + f'</div><p class="nt">{T("比特币以美元计价，本身没有利息。美元走弱、实际利率下降、市场押降息的时候，通常对它有利。", "Bitcoin is priced in dollars and pays no interest, so a weaker dollar, falling real yields and expected rate cuts usually help it.")}</p></div></div></section>')
+          + f'</div><p class="nt">{T(nm + "以美元计价，本身没有利息。美元走弱、实际利率下降、市场押降息的时候，通常对它有利。", nm + " is priced in dollars and pays no interest, so a weaker dollar, falling real yields and expected rate cuts usually help it.")}</p></div></div></section>')
 
     # levels
     vz = T("成交密集区", "Heavy volume")
@@ -557,19 +576,19 @@ def signals(lang, df, r):
     piv = r["piv"]
     H += (f'<section class="light"><h2 data-s="lev">{near}</h2><p class="sub">{T("均线、近半年成交最密集的价位、一年高低点和回撤位，从高到低排在一起。", "Averages, the prices with the most volume in six months, the one-year extremes and retracements, from high to low.")}</p>'
           f'<div class="sgl"><div class="sll">{"".join(lr(*q) for q in ab)}<div class="me"><span>{T("现价", "Price")}</span><b class="n">{P(c)}</b><i></i><em></em></div>{"".join(lr(*q) for q in be)}</div>'
-          f'<div class="slr"><div><small>{T("三个月后，九成可能落在", "In three months, nine times in ten")}</small><b class="n">{P(round(l3, -2))} – {P(round(h3, -2))}</b><p>{T(f"按过去一年 {r["vol"]:.0f}% 的波动率估算，只是波动范围，不是预测方向。", f"From the past year\'s {r["vol"]:.0f}% volatility. A range of normal swings, not a direction.")}</p></div>'
+          f'<div class="slr"><div><small>{T("三个月后，九成可能落在", "In three months, nine times in ten")}</small><b class="n">{P(round(l3, -2 + au))} – {P(round(h3, -2 + au))}</b><p>{T(f"按过去一年 {r["vol"]:.0f}% 的波动率估算，只是波动范围，不是预测方向。", f"From the past year\'s {r["vol"]:.0f}% volatility. A range of normal swings, not a direction.")}</p></div>'
           f'<div><small>{T("下一天的常见波动", "A typical next day")}</small><b class="n">{P(c - r["atr"])} – {P(c + r["atr"])}</b><p>{T("上下各一个 ATR（14 天平均振幅）。", "One ATR (the 14-day average range) either way.")}</p></div>'
           f'<div><small>{T("波动止损参考", "Volatility stop")}</small><b class="n">{P(c - 2 * r["atr"])}</b><p>{T("现价减两个 ATR。", "Price less two ATR.")}</p></div>'
           f'<div><small>{T("下一天的枢轴点", "Next-day pivots")}</small><dl>{"".join(f"<div><dt>{a}</dt><dd class=n>{P(piv[k])}</dd></div>" for k, a in (("R2", "R2"), ("R1", "R1"), ("P", T("枢轴", "Pivot")), ("S1", "S1"), ("S2", "S2")))}</dl></div></div></div></section>')
 
-    qas = [(T("比特币现在技术面偏多还是偏空？", "Is bitcoin technically bullish or bearish now?"), T(f"截至 {D_(s['d'], 1)}（UTC）收盘，技术评分 {num(sc)}（−10 到 +10），属于“{word}”；美元与利率评分 {num(m, 0)}（−3 到 +3），属于“{mword}”。", f"At the {D_(s['d'], 1)} close (UTC) the technical score is {num(sc)} on a −10 to +10 scale: {word.lower()}. The dollar and rates score is {num(m, 0)} on −3 to +3: {mword.lower()}.")),
-           (T("比特币 52 周最高和最低价是多少？", "What are bitcoin's 52-week high and low?"), T(f"最高 {P(r['hi52'])}，最低 {P(r['lo52'])}。现价距最高点 {pct((c / r['hi52'] - 1) * 100)}。", f"High {P(r['hi52'])}, low {P(r['lo52'])}. The price is {pct((c / r['hi52'] - 1) * 100)} from the high.")),
+    qas = [(T(nm + "现在技术面偏多还是偏空？", f"Is {low} technically bullish or bearish now?"), T(f"截至 {D_(s['d'], 1)}{utc}收盘，技术评分 {num(sc)}（−10 到 +10），属于“{word}”；美元与利率评分 {num(m, 0)}（−3 到 +3），属于“{mword}”。", f"At the {D_(s['d'], 1)} close{utc} the technical score is {num(sc)} on a −10 to +10 scale: {word.lower()}. The dollar and rates score is {num(m, 0)} on −3 to +3: {mword.lower()}.")),
+           (T(nm + " 52 周最高和最低价是多少？", f"What are {low}'s 52-week high and low?"), T(f"最高 {P(r['hi52'])}，最低 {P(r['lo52'])}。现价距最高点 {pct((c / r['hi52'] - 1) * 100)}。", f"High {P(r['hi52'])}, low {P(r['lo52'])}. The price is {pct((c / r['hi52'] - 1) * 100)} from the high.")),
            (T("技术评分怎么算？", "How is the technical score worked out?"), T("八项加起来，满分 ±10：价格与 20 日、50 日均线，50 日与 200 日均线，MACD，60 日趋势斜率，每项 ±1.5；RSI 和最近确认的高低点各 ±1；量价配合 ±0.5。它只描述现在的状态，不预测涨跌。", "Eight parts add up to ±10: price against the 20- and 50-day averages, the 50-day against the 200-day, MACD and the 60-day slope count ±1.5 each; RSI and the latest confirmed high or low ±1 each; price with volume ±0.5. It describes the present state and predicts nothing.")),
            (T("美元与利率评分怎么算？", "How is the dollar and rates score worked out?"), T("三项各记 +1、0 或 −1。美元指数低于 200 日均线，并且比半年前低，记 +1，反过来 −1。10 年期实际利率 3 个月下降超过 0.15 个百分点记 +1，上升超过 0.15 记 −1。2 年期美债收益率半年下降超过 0.25 个百分点记 +1，上升超过 0.25 记 −1。一律用前一个交易日的数值。", "Three parts count +1, 0 or −1. The dollar index below its 200-day average and lower than six months ago is +1, the reverse −1. The 10-year real yield down more than 0.15 point in three months is +1, up more than 0.15 is −1. The 2-year Treasury yield down more than 0.25 point in six months is +1, up more than 0.25 is −1. All use the previous session's value.")),
-           (T("▲ 什么时候出现？", "When does a ▲ appear?"), T("两种情况：美元与利率评分升到 +2 以上的那天；或者 RSI(14) 跌破 30 之后第一次收涨。后一种如果发生在 200 日均线向上的时候，画成大 ▲。同方向的标记至少隔 15 天，10 天内刚出现过反向标记的不画。", "In two cases: the day the dollar and rates score reaches +2, or the first up close after RSI(14) falls below 30. The second is drawn as a big ▲ when the 200-day average is rising. Marks in the same direction are at least 15 days apart, and one is skipped if the opposite appeared within 10 days.")),
-           (T("▽ 是看空信号吗？", "Is a ▽ a sell signal?"), T(f"不是。美元与利率评分降到 −2 以下，或者价格跌破 200 日均线，就画一个 ▽。之后 40 天内跌超 15% 的占 {rc['dn_hit']:.0f}%，平时是 {rc['base_dd']:.0f}%，差得不多。", f"No. It marks the day the dollar and rates score falls to −2, or the price falls through its 200-day average. A drop of more than 15% within 40 days followed {rc['dn_hit']:.0f}% of the time, against {rc['base_dd']:.0f}% normally.")),
+           (T("▲ 什么时候出现？", "When does a ▲ appear?"), T("只在 200 日均线向上的时候出现，有两种情况：美元与利率评分升到 +2 以上的那天；或者 RSI(14) 跌破 30 之后第一次收涨，而且美元与利率评分不是负的。三项全部有利（+3）时画成大 ▲。同方向的标记至少隔 15 个交易日。", "Only while the 200-day average is rising, in two cases: the day the dollar and rates score reaches +2, or the first up close after RSI(14) falls below 30 with that score not negative. It is drawn big when all three parts are supportive (+3). Marks in the same direction are at least 15 sessions apart.") if au else T("两种情况：美元与利率评分升到 +2 以上的那天；或者 RSI(14) 跌破 30 之后第一次收涨。后一种如果发生在 200 日均线向上的时候，画成大 ▲。同方向的标记至少隔 15 天，10 天内刚出现过反向标记的不画。", "In two cases: the day the dollar and rates score reaches +2, or the first up close after RSI(14) falls below 30. The second is drawn as a big ▲ when the 200-day average is rising. Marks in the same direction are at least 15 days apart, and one is skipped if the opposite appeared within 10 days.")),
+           (T("▽ 是看空信号吗？", "Is a ▽ a sell signal?"), T(f"不是。美元与利率评分降到 −2 以下，" + ("或者在下降趋势里 RSI 跌破 50 而且评分为负，" if au else "或者价格跌破 200 日均线，") + f"就画一个 ▽。之后 40 {un}内跌超 {-cfg["ddx"]:.0f}% 的占 {rc['dn_hit']:.0f}%，平时是 {rc['base_dd']:.0f}%，差得不多。", f"No. It marks the day the dollar and rates score falls to −2, " + ("or RSI falls through 50 in a downtrend while that score is negative. " if au else "or the price falls through its 200-day average. ") + f"A drop of more than {-cfg["ddx"]:.0f}% within 40 {un} followed {rc['dn_hit']:.0f}% of the time, against {rc['base_dd']:.0f}% normally.")),
            (T("历史标记会不会事后修改？", "Are past marks changed afterwards?"), T("不会用到未来的数据。每天的评分只用当天收盘前知道的数字，高低点要等 5 天确认后才计入，所以图上每个标记在当天就能看到。当天还没走完的不算。", "No future data is used. Each day's score uses only what was known by that close, and a high or low counts only after five more days confirm it, so every mark was visible on its day. The unfinished day is left out.")),
-           (T("能照着买卖吗？", "Can I trade on this?"), T("不建议。比特币只有十来年的历史，标记的次数很少，它和美元、利率的关系也一直在变，规则随时可能失效。这页不构成投资建议。", "Better not. Bitcoin has only about a decade of history, there are few marks, and its link with the dollar and rates keeps changing, so the rules may stop working. This page is not investment advice."))]
+           (T("能照着买卖吗？", "Can I trade on this?"), T("不建议。这些规则只拿黄金自己的历史检验过，次数不多。2022 年以后金价和实际利率的关系明显变弱，规则随时可能失效。这页不构成投资建议。", "Better not. The rules were tested only on gold's own history and the cases are few. Since 2022 gold's link with real yields has weakened, so they may stop working. This page is not investment advice.") if au else T("不建议。比特币只有十来年的历史，标记的次数很少，它和美元、利率的关系也一直在变，规则随时可能失效。这页不构成投资建议。", "Better not. Bitcoin has only about a decade of history, there are few marks, and its link with the dollar and rates keeps changing, so the rules may stop working. This page is not investment advice."))]
     H += faq(T("常见问题", "Questions"), qas)
 
     k0 = n - N
@@ -583,8 +602,8 @@ def signals(lang, df, r):
                 ind=[[T(a, b), round(r["comp"][k] * w, 2)] for k, w, a, b in ta.COMP], lv=[[a, round(x)] for a, x in lv], px=round(c), since=rc["since"], up=round(rc["up_hit"]), base=round(rc["base_hit"]), dn=round(rc["dn_hit"]), bdd=round(rc["base_dd"]))
     if (df.index[-1] - d0).days != N - 1:      # a day is missing: say where every point sits
         data["x"] = [(q - d0).days for q in df.index[k0:]]
-    return write(lang, path, T("比特币技术信号：评分、买卖点标记与支撑阻力 | ZX Capital", "Bitcoin Technical Signals: Score, Marks and Levels | ZX Capital"),
-                 T(f"比特币技术评分 {num(sc)}（{word}）。均线、MACD、RSI、美元和利率合成分数，附 {rc['since']} 年以来每次信号之后的涨跌、支撑阻力和波动区间，每天更新。", f"Bitcoin's technical score is {num(sc)} ({word.lower()}). Averages, MACD, RSI, the dollar and rates, with what followed every mark since {rc['since']}, plus support and resistance. Updated daily."),
+    return write(lang, path, T(nm + "技术信号：评分、买卖点标记与支撑阻力 | ZX Capital", nm + " Technical Signals: Score, Marks and Levels | ZX Capital"),
+                 T(f"{nm}技术评分 {num(sc)}（{word}）。均线、MACD、RSI、美元和利率合成分数，附 {rc['since']} 年以来每次信号之后的涨跌、支撑阻力和波动区间，每天更新。", f"{nm}'s technical score is {num(sc)} ({word.lower()}). Averages, MACD, RSI, the dollar and rates, with what followed every mark since {rc['since']}, plus support and resistance. Updated daily."),
                  T("技术信号", "Signals"), H, data, qas, asof)
 
 

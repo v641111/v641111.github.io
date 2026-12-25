@@ -3,10 +3,14 @@
     load() -> dict(px=DataFrame of daily closes, tips=Series, info={ticker: {...}}, fetched=str)
     ASSETS_CACHE=path.pkl reuses / saves a download.
 """
+import concurrent.futures
 import datetime
 import io
+import json
 import os
 import pickle
+import re
+import time
 import urllib.request
 import warnings
 
@@ -19,17 +23,20 @@ GOLD_ETFS = [
     ("GLD", "SPDR 黄金 ETF", "SPDR Gold Shares", "us", "USD"),
     ("IAU", "iShares 黄金信托", "iShares Gold Trust", "us", "USD"),
     ("GLDM", "SPDR 黄金迷你 ETF", "SPDR Gold MiniShares", "us", "USD"),
+    ("IAUM", "iShares 黄金信托迷你", "iShares Gold Trust Micro", "us", "USD"),
     ("SGOL", "abrdn 实物黄金 ETF", "abrdn Physical Gold Shares", "us", "USD"),
     ("AAAU", "高盛实物黄金 ETF", "Goldman Sachs Physical Gold", "us", "USD"),
+    ("OUNZ", "VanEck Merk 黄金信托", "VanEck Merk Gold Trust", "us", "USD"),
+    ("BAR", "GraniteShares 黄金信托", "GraniteShares Gold Trust", "us", "USD"),
     ("2840.HK", "SPDR 金 ETF（GLD 港股份额）", "SPDR Gold Shares (HK line)", "hk", "HKD"),
     ("3081.HK", "价值黄金 ETF", "Value Gold ETF", "hk", "HKD"),
-    ("518880.SS", "华安黄金 ETF", "Huaan Gold ETF", "cn", "CNY"),
-    ("159934.SZ", "易方达黄金 ETF", "E Fund Gold ETF", "cn", "CNY"),
-    ("518800.SS", "国泰黄金 ETF", "Guotai Gold ETF", "cn", "CNY"),
-    ("159937.SZ", "博时黄金 ETF", "Bosera Gold ETF", "cn", "CNY"),
     ("GDX", "金矿股 ETF", "Gold Miners ETF", "miner", "USD"),
     ("GDXJ", "小型金矿股 ETF", "Junior Gold Miners ETF", "miner", "USD"),
 ]
+# mainland gold funds: code with exchange, manager zh, manager en. Prices, size, turnover and fees come from cn_funds().
+CN_GOLD = [("sh518880", "华安", "Huaan"), ("sz159937", "博时", "Bosera"), ("sh518800", "国泰", "Guotai"), ("sz159934", "易方达", "E Fund"), ("sh518850", "华夏", "ChinaAMC"),
+           ("sh518660", "工银瑞信", "ICBC Credit Suisse"), ("sh518680", "富国", "Fullgoal"), ("sh518600", "广发", "GF"), ("sh518860", "建信", "CCB Principal"), ("sz159830", "天弘", "Tianhong"),
+           ("sh518890", "中银", "BOC"), ("sz159831", "嘉实", "Harvest"), ("sz159834", "南方", "Southern"), ("sz159812", "前海开源", "First Seafront")]
 BTC_ETFS = [
     ("IBIT", "贝莱德 iShares 比特币信托", "iShares Bitcoin Trust", "us", "USD"),
     ("FBTC", "富达比特币 ETF", "Fidelity Wise Origin Bitcoin", "us", "USD"),
@@ -53,7 +60,7 @@ BTC_ETFS = [
 ]
 CORE = ["GC=F", "SI=F", "DX-Y.NYB", "CNY=X", "HKD=X", "^SP500TR", "BTC-USD"]
 TICKERS = CORE + [t for t, *_ in GOLD_ETFS + BTC_ETFS]
-INFO = [t for t, _, _, m, _ in GOLD_ETFS + BTC_ETFS if m in ("us", "miner", "fut")] + ["3042.HK", "3439.HK", "3008.HK"]
+INFO = [t for t, _, _, m, _ in GOLD_ETFS + BTC_ETFS if m in ("us", "miner", "fut")] + ["3042.HK", "3439.HK", "3008.HK", "2840.HK", "3081.HK"]
 
 
 def _get(url, timeout=40):
@@ -69,6 +76,68 @@ def tips(sid="DFII10"):
     df["v"] = pd.to_numeric(df["v"], errors="coerce")
     df = df.dropna()
     return pd.Series(df["v"].values, index=pd.to_datetime(df["date"]))
+
+
+def _ret(k, days=None, year=None):
+    """% change of a list of (date, close) against `days` ago or the last close of `year`; None if it began later."""
+    cut = f"{year}-12-31" if year else (datetime.date.fromisoformat(k[-1][0]) - datetime.timedelta(days=days)).isoformat()
+    old = [c for t, c in k if t <= cut]
+    return round((k[-1][1] / old[-1] - 1) * 100, 2) if old else None
+
+
+def cn_funds():
+    """Mainland gold funds: [{t, zh, en, px, asof, cap (yuan), amt (yuan), ytd, y1, fee}].
+    Prices from Tencent: Yahoo's history of 518800 is 6% too low before April 2026. Fees (management plus custody) from
+    the fund pages of Eastmoney. gold/funds.json keeps the last good answer for whatever fails."""
+    file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gold", "funds.json")
+    try:
+        with open(file, encoding="utf-8") as fh:
+            old = {r["t"]: r for r in json.load(fh)}
+    except (OSError, ValueError):
+        old = {}
+    ua = {"User-Agent": "Mozilla/5.0"}
+
+    def get(u, enc="utf-8"):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=12) as r:
+            return r.read().decode(enc, "ignore")
+
+    try:
+        q = {f[2]: f for f in (ln.split("~") for ln in get("https://qt.gtimg.cn/q=" + ",".join(c for c, *_ in CN_GOLD), "gbk").splitlines()) if len(f) > 45}
+    except Exception as e:  # noqa: BLE001
+        print("mainland fund quotes failed:", e)
+        q = {}
+
+    def one(x):
+        code, zh, en = x
+        t = code[2:]
+        r = dict(old.get(t) or {}, t=t, zh=zh, en=en)
+        try:
+            j = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,,,420,qfq"))["data"][code]
+            k = [(b[0], float(b[2])) for b in (j.get("qfqday") or j["day"])]
+            f = q[t]
+            r.update(px=float(f[3]), asof=k[-1][0], cap=float(f[45]) * 1e8, amt=float(f[37]) * 1e4, ytd=_ret(k, year=int(k[-1][0][:4]) - 1), y1=_ret(k, days=365))
+        except Exception as e:  # noqa: BLE001
+            print("mainland fund", t, "kept from last time:", repr(e)[:80])
+        return r
+
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        rows = list(ex.map(one, CN_GOLD))
+    # fees hardly ever change and the site turns away quick callers: one at a time, once a week
+    today = datetime.date.today()
+    for r in rows:
+        if r.get("fee") is not None and (today - datetime.date.fromisoformat(r.get("fee_on") or "2000-01-01")).days < 7:
+            continue
+        try:
+            h = re.sub(r"<[^>]+>", " ", get(f"https://fundf10.eastmoney.com/jbgk_{r['t']}.html"))
+            r.update(fee=round(sum(float(re.search(n + r"\s*([\d.]+)%", h)[1]) for n in ("管理费率", "托管费率")), 2), fee_on=today.isoformat())
+        except Exception as e:  # noqa: BLE001
+            print("fee of", r["t"], "kept from last time:", repr(e)[:80])
+        time.sleep(1)
+    rows = [r for r in rows if r.get("cap") and r.get("fee") is not None]
+    if rows:
+        with open(file, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(rows, fh, ensure_ascii=False, separators=(",", ":"))
+    return rows
 
 
 def whole_days(d):
@@ -144,7 +213,7 @@ def load():
     except Exception as e:  # noqa: BLE001
         print("FRED DGS2 failed:", e)
         y2 = pd.Series(dtype=float)
-    d = dict(px=px, turn=turn, tips=tp, y2=y2, ohlc=ohlc, info=info, fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+    d = dict(px=px, turn=turn, tips=tp, y2=y2, ohlc=ohlc, info=info, cn=cn_funds(), fetched=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
     if cache:
         with open(cache, "wb") as fh:
             pickle.dump(d, fh)

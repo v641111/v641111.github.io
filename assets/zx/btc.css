@@ -1,4 +1,4 @@
-/* The Bitcoin section: dashboard, ETFs, exchanges (scripts/gen_btc.py). Bitcoin is amber throughout;
+/* The bitcoin and gold sections (scripts/gen_btc.py, gen_gold.py). Bitcoin is amber, gold is yellow;
    red and green stay for price moves, and the thermometer runs from cold sky to hot amber. */
 .bt>section{padding:clamp(48px,6vw,84px) var(--pad)}.bt section h2{font-size:var(--s5)}.bt section>.sub,.bt .hd .sub{font-size:var(--s2);max-width:50em;margin-top:8px}
 .bt .light .up{color:#c4213a}.bt .light .dn{color:#067a50}html[lang=en] .bt .light .up{color:#067a50}html[lang=en] .bt .light .dn{color:#c4213a}
@@ -133,3 +133,9 @@ svg.ch{display:block;width:100%;height:300px;overflow:visible;touch-action:pan-y
 .slr>div{border-top:1px solid #c9c4e6;padding:12px 0 18px}.slr small{display:block;font-size:var(--s2);color:var(--ltm)}.slr b{font-size:var(--s5);line-height:1.35}.slr p{font-size:var(--s2);color:var(--ltm)}.slr dl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}.slr dt{font-size:var(--s1);color:var(--ltm)}.slr dd{font-weight:700;font-size:var(--s2)}
 @media(max-width:900px){.bt .sgh{grid-template-columns:minmax(0,1fr)!important}.sgc,.sgl{grid-template-columns:minmax(0,1fr)}#sg{height:440px}.sgs .r{width:100%;justify-content:space-between}.sgo svg.ch{height:230px}.sgt .ft th{white-space:normal;vertical-align:bottom}.sgt .ft th,.sgt .ft td{padding-left:8px;font-size:var(--s1)}.sgt .ft td b{font-size:var(--s2)}.sgt .ft td.l{white-space:normal}.sgt .x{display:none}.sll>div{grid-template-columns:92px 62px minmax(50px,1fr) 58px;gap:0 10px;font-size:13px}.slr b{font-size:var(--s4)}.slr dd{font-size:var(--s1)}.ggs{grid-template-columns:1fr 1fr;gap:20px}.gg p{grid-template-columns:1fr auto;gap:0 8px}.gg p span{grid-column:1/-1}.gg b{white-space:nowrap}.sgt .ft th:first-child,.sgt .ft td:first-child{padding-left:0}}
 @media(max-width:900px){.bk>.lo{grid-template-columns:1fr 62px}}
+/* gold */
+.au{--amber:#e9cb62}.bt .cy.rl{align-items:start}.rl h3{font-size:var(--s2);font-weight:500;color:var(--mid)}.cy.rl>div:first-child h3+svg{margin:8px 0 22px}.cy #rg{height:270px}.cy #rt{height:170px}.rl dl{margin-top:16px}.rl .nt{margin-top:4px}
+.au>section:not(.light) .fb{background:var(--amber)}.au .tm2 b{white-space:nowrap}
+.hm.vs thead th:first-child,.hm.vs tbody th{width:128px}.hm.vs tbody tr:not(.f) td{height:44px}.hm.vs .f th{font-size:14px;font-weight:700;color:var(--ltx)}
+@media(max-width:900px){.cy #rg{height:230px}.cy #rt{height:150px}.hm.vs thead th:first-child,.hm.vs tbody th{width:104px}
+ .ft.fe{min-width:0}.fe .fb{display:none}.fe th,.fe td{padding-left:8px}.fe tr>:nth-child(2){width:auto!important;text-align:right!important}.fe:not(.cn) tr>:nth-child(3),.fe:not(.cn) tr>:nth-child(5),.cn tr>:nth-child(3),.cn tr>:nth-child(5),.cn tr>:nth-child(6){display:none}.au .hw:has(.fe){margin-right:0}}
