@@ -85,12 +85,6 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/gen_assets.py || echo "::warning::gold/btc pages not refreshed"
 
-      # Calculators: monthly asset returns, US CPI and World Bank PPP.
-      - name: Rebuild calculators
-        env:
-          PYTHONIOENCODING: utf-8
-        run: python scripts/gen_tools.py || echo "::warning::calculator pages not refreshed"
-
       # Expiry dates are known months ahead, but the size is a market value,
       # so it moves with prices and is worth rebuilding on the same cadence.
       - name: Refresh A-share unlocks and HK IPOs
@@ -183,6 +177,14 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/visa_data.py && python scripts/gen_visa.py || echo "::warning::green card dates not refreshed"
+
+      # Calculators: monthly asset returns, US CPI and World Bank PPP.
+      # Their index page shows the asset ranking and the green card dates, so this
+      # comes after both.
+      - name: Rebuild calculators
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_tools.py || echo "::warning::calculator pages not refreshed"
 
       - name: Rebuild section pages
         env:
