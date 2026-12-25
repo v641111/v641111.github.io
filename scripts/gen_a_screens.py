@@ -483,7 +483,7 @@ def cards(d):
         top = d.get("top", {}).get(s[0], [])
         up, dn = d.get("chg", {}).get(s[0], (0, 0))
         mv = " ".join(filter(None, (f"新进 {up}" if up else "", f"调出 {dn}" if dn else "")))
-        out += (f'<a href="{BASE}{s[0]}.html"><b>{d["counts"].get(s[0], 0)}<small>只</small>{f'<small style="display:inline-block;margin-left:10px">{mv}</small>' if mv else ""}</b><h3>{s[2]}</h3>'
+        out += (f'<a href="{BASE}{s[0]}.html"><b>{d["counts"].get(s[0], 0)}<small>只</small>{f'<small style="display:inline-block;margin-left:1px;letter-spacing:-.02em">{mv}</small>' if mv else ""}</b><h3>{s[2]}</h3>'
                 f'<p>{esc(s[4])}</p><p class="ex">{esc("、".join(top[:3]) if top else "今天没有符合条件的股票")}</p></a>')
     return out + "</div></section>"
 
