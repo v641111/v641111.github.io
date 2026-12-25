@@ -56,7 +56,14 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [光模块](https://zxcapitalgroup.com/zh/industry/optical/): 需求、价格与 A股光模块公司
 - [电力](https://zxcapitalgroup.com/zh/industry/power/): AI 用电需求、美国电价、电网负荷与发电设备
 - [大模型开发](https://zxcapitalgroup.com/zh/industry/llm/): 全流程：算力、数据、训练步骤、评估、训练成本与推理价格（Epoch AI、OpenRouter 数据）
-- [特斯拉](https://zxcapitalgroup.com/zh/industry/tesla/): 特斯拉 Robotaxi 车队与里程、中国与欧洲销量、FSD 渗透率
+- [特斯拉](https://zxcapitalgroup.com/zh/industry/tesla/): 特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新
+- [特斯拉 Robotaxi](https://zxcapitalgroup.com/zh/industry/tesla/robotaxi.html): 每天在运营的车辆数、每周新增、各城市数量、登记量、车费与 UberX 对比、上报的事故
+- [特斯拉估值拆解](https://zxcapitalgroup.com/zh/industry/tesla/valuation.html): 按业务设定销量、利润率和市盈率，算出占现在市值的比例；历史市销率，与六家车企的市值对比
+- [马斯克薪酬进度](https://zxcapitalgroup.com/zh/industry/tesla/musk-pay.html): 2025 年方案 12 批的市值目标与经营目标，各自完成了多少
+- [特斯拉销量](https://zxcapitalgroup.com/zh/industry/tesla/sales.html): 全球季度交付，欧洲、中国工厂和美国的销量，库存与储能部署
+- [特斯拉 FSD](https://zxcapitalgroup.com/zh/industry/tesla/fsd.html): 付费客户数、已开通的国家和地区、各地价格
+- [特斯拉财报](https://zxcapitalgroup.com/zh/industry/tesla/earnings.html): 各业务收入与毛利、利润率、研发、现金流
+- [特斯拉股价与大事](https://zxcapitalgroup.com/zh/industry/tesla/stock.html): 财报与交付公布后的涨跌、历年涨跌、历次大跌
 - [癌症疫苗](https://zxcapitalgroup.com/zh/industry/cancer-vaccine/): 27 个癌种的五年生存率与各疫苗项目最新临床结果（不构成医疗建议）
 
 ## 工具

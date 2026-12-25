@@ -268,7 +268,7 @@ LLMS_DESC = {
     "/industry/optical/": "需求、价格与 A股光模块公司",
     "/industry/power/": "AI 用电需求、美国电价、电网负荷与发电设备",
     "/industry/llm/": "全流程：算力、数据、训练步骤、评估、训练成本与推理价格（Epoch AI、OpenRouter 数据）",
-    "/industry/tesla/": "特斯拉 Robotaxi 车队与里程、中国与欧洲销量、FSD 渗透率",
+    "/industry/tesla/": "特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新",
     "/industry/cancer-vaccine/": "27 个癌种的五年生存率与各疫苗项目最新临床结果（不构成医疗建议）",
     "/cards/": "48 张美国信用卡按第一年价值排行，公式和点数估值公开；另有银行账户、里程、酒店和新手指南",
     "/calculator/hk-ipo/": "填入对每只在招新股的预测涨幅，比较从一手到顶格的所有申购档位，算出每只该打多少手、总预期收益最高",
@@ -282,6 +282,17 @@ LLMS_DESC = {
 }
 
 
+# Pages one level below an entry of the menu
+LLMS_SUB = {"/industry/tesla/": [
+    ("robotaxi.html", "特斯拉 Robotaxi", "每天在运营的车辆数、每周新增、各城市数量、登记量、车费与 UberX 对比、上报的事故"),
+    ("valuation.html", "特斯拉估值拆解", "按业务设定销量、利润率和市盈率，算出占现在市值的比例；历史市销率，与六家车企的市值对比"),
+    ("musk-pay.html", "马斯克薪酬进度", "2025 年方案 12 批的市值目标与经营目标，各自完成了多少"),
+    ("sales.html", "特斯拉销量", "全球季度交付，欧洲、中国工厂和美国的销量，库存与储能部署"),
+    ("fsd.html", "特斯拉 FSD", "付费客户数、已开通的国家和地区、各地价格"),
+    ("earnings.html", "特斯拉财报", "各业务收入与毛利、利润率、研发、现金流"),
+    ("stock.html", "特斯拉股价与大事", "财报与交付公布后的涨跌、历年涨跌、历次大跌")]}
+
+
 def llms_sections():
     out = ""
     for _k, _en, zh, items in g.SECTIONS:
@@ -292,6 +303,7 @@ def llms_sections():
             url = href if href.startswith("http") else DOMAIN + "/zh" + href
             d = LLMS_DESC.get(href)
             out += f"- [{izh}]({url})" + (f": {d}\n" if d else "\n")
+            out += "".join(f"- [{t}]({url}{n}): {x}\n" for n, t, x in LLMS_SUB.get(href, []))
     return out
 
 

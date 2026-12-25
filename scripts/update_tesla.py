@@ -19,6 +19,7 @@ europe    ACEA's monthly press-release PDF, "EU + EFTA + UK" manufacturer table:
           Tesla's month and the same month a year earlier. Months already read
           are kept; only missing ones are fetched.
 tsla      TSLA last close and market cap (yfinance), when it is installed.
+fleet, crash, books, stock: see tesla_more.py.
 
 Global deliveries, FSD customers and the market notes are quarterly and hand-kept
 in content/tesla.json.
@@ -33,6 +34,8 @@ import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tesla_more  # noqa: E402
 OUT = os.path.join(ROOT, "data", "tesla.json")
 UA = {"User-Agent": "static-site-build/1.0 (python-urllib)"}
 RL = "https://robotaxilog.com/api/"
@@ -91,7 +94,7 @@ def robotaxi(old):
         "registry": {"total": R.get("total"), "cybercab": R.get("cybercab"), "modelY": R.get("modelY"),
                      "texas": (R.get("texas") or {}).get("count"), "states": R.get("states"),
                      "lastChange": R.get("lastChange")},
-        "miles": {"reported": (M.get("basis") or {}).get("miles"), "day": (M.get("basis") or {}).get("day"),
+        "miles": {"estimate": M.get("estimate"), "next": M.get("next"), "reported": (M.get("basis") or {}).get("miles"), "day": (M.get("basis") or {}).get("day"),
                   "pace": None},
         "fare": {"days": hh.get("days"), "robotaxi": hh.get("robotaxi"), "uber": hh.get("uber"), "uberName": hh.get("uberName")},
         "series": {"days": days, "active": act, "cybercab": cyb},
@@ -228,7 +231,8 @@ def tsla(old):
 def main():
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     new = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
-    for name, fn in (("robotaxi", robotaxi), ("china", china), ("europe", europe), ("tsla", tsla)):
+    for name, fn in (("robotaxi", robotaxi), ("china", china), ("europe", europe), ("tsla", tsla),
+                     ("fleet", lambda o: tesla_more.fleet(o, counted)), ("crash", tesla_more.crash), ("books", tesla_more.books), ("stock", tesla_more.stock)):
         try:
             new[name] = fn(old.get(name))
             new[name].pop("stale", None)

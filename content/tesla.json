@@ -1,6 +1,6 @@
 {
  "_doc": "Hand-kept quarterly facts for /industry/tesla/. Add a row to deliveries after Tesla's production and deliveries release (2nd day of each quarter), and to fsd after the quarterly shareholder update. Daily and monthly series are in data/tesla.json (scripts/update_tesla.py). Then run scripts/gen_industry_tesla.py.",
- "updated": "2026-12-14",
+ "updated": "2026-12-25",
  "deliveries": [
   [
    "2023Q1",
@@ -156,19 +156,19 @@
    "zh": "欧洲",
    "en": "Europe",
    "st": "mid",
-   "s_zh": "部分国家",
-   "s_en": "Some countries",
-   "n_zh": "荷兰 RDW 2026 年 4 月 10 日给出临时型式认证，按驾驶辅助管理；约 12 个欧盟国家已承认，欧盟层面的委员会表决排在 12 月 15 日",
-   "n_en": "The Dutch RDW gave provisional type approval on 10 April 2026, as driver assistance; about 12 EU states recognise it, and an EU committee vote was set for 15 December"
+   "s_zh": "12 国左右承认",
+   "s_en": "About 12 countries",
+   "n_zh": "荷兰 2026 年 4 月 10 日先给出认证，意大利、比利时、丹麦、芬兰等国陆续承认；欧盟成员国委员会 12 月 15 日通过，欧盟委员会预计 2027 年 1 月作出正式决定",
+   "n_en": "The Netherlands approved it on 10 April 2026 and countries such as Italy, Belgium, Denmark and Finland recognised that; an EU committee of member states voted in favour on 15 December, with a formal Commission decision expected in January 2027"
   },
   {
    "zh": "中国",
    "en": "China",
    "st": "mid",
-   "s_zh": "有限推送",
-   "s_en": "Limited",
-   "n_zh": "2025 年起只推送部分功能；据报道 2026 年 12 月 4 日开始推送基于 FSD 的辅助驾驶，范围仍有限",
-   "n_en": "Partial features since 2025; an FSD-based assisted-driving rollout reportedly began on 4 December 2026, still selective"
+   "s_zh": "分批推送",
+   "s_en": "Staged rollout",
+   "n_zh": "2026 年 12 月 4 日起推送，基于 v14，可以脱手，必须随时接管；特斯拉称属于“部分批准”",
+   "n_en": "From 4 December 2026, based on v14, hands off but always supervised; Tesla calls it a partial approval"
   },
   {
    "zh": "智利、哥伦比亚、乌拉圭、阿根廷",
@@ -182,11 +182,18 @@
  ],
  "news": [
   {
+   "date": "2026-12-23",
+   "zh": "奥斯汀交付第一辆卖给个人的 Cybercab，售价 29,990 美元。",
+   "en": "The first Cybercab sold to a private buyer was handed over in Austin, at $29,990.",
+   "src": "Electrek",
+   "url": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt"
+  },
+  {
    "date": "2026-12-15",
-   "zh": "欧盟机动车技术委员会原定当天就 FSD（监督版）进行表决，马斯克此前表示预计本月在欧盟和中国获批，结果以官方公告为准。",
-   "en": "The EU Technical Committee on Motor Vehicles was due to vote on FSD (Supervised); Musk had said he expected EU and China approval this month. The outcome is pending an official notice.",
-   "src": "Paul Tan",
-   "url": "https://paultan.org/2026/12/06/musk-sees-unsupervised-tesla-fsd-worldwide-in-2027-china-rollout-starts-eu-may-vote-dec-15/"
+   "zh": "欧盟成员国委员会通过特斯拉辅助驾驶的认证，据报道 22 票赞成、0 票反对、1 票弃权；欧盟委员会预计 2027 年 1 月作出正式决定。",
+   "en": "An EU committee of member states backed approval of Tesla's assisted driving, reportedly 22 for, none against and one abstention; the Commission's formal decision is planned for January 2027.",
+   "src": "FSD Tracker",
+   "url": "https://fsdtracker.eu/blog/eu-member-states-approve-tesla-assisted-driving-22-in-favour-none-against"
   },
   {
    "date": "2026-12-12",
@@ -197,15 +204,15 @@
   },
   {
    "date": "2026-12-11",
-   "zh": "得州机动车管理局的 Robotaxi 登记名单一次新增 337 辆 Cybercab，总数升到 2,295 辆，其中 Cybercab 1,561 辆。登记数是获准上路的车辆，不等于同时在运营的车。",
-   "en": "The Texas DMV robotaxi list added 337 Cybercabs in one update, to 2,295 vehicles, 1,561 of them Cybercabs. Registered means allowed on the road, not all running at once.",
+   "zh": "得州登记名单一次新增 337 辆 Cybercab，总数升到 2,295 辆。",
+   "en": "The Texas registry added 337 Cybercabs in one update, to 2,295 vehicles.",
    "src": "The Robotaxi Log",
    "url": "https://robotaxilog.com/"
   },
   {
    "date": "2026-12-04",
-   "zh": "据报道特斯拉当晚开始在中国大陆推送基于 FSD 的辅助驾驶，覆盖范围仍有限。",
-   "en": "Tesla reportedly began rolling out FSD-based assisted driving in mainland China that evening, to a limited set of cars.",
+   "zh": "中国开始分批推送特斯拉辅助驾驶，基于 FSD v14，一次性售价 64,000 元。",
+   "en": "China began a staged rollout of Tesla Assisted Driving, based on FSD v14, at CN¥64,000 once.",
    "src": "Paul Tan",
    "url": "https://paultan.org/2026/12/06/musk-sees-unsupervised-tesla-fsd-worldwide-in-2027-china-rollout-starts-eu-may-vote-dec-15/"
   },
@@ -270,6 +277,526 @@
   [
    "WeNeedFSD.eu — FSD approvals in Europe",
    "https://weneedfsd.eu/"
+  ],
+  [
+   "Tesla — 10-Q and 10-K filings (SEC)",
+   "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001318605&type=10-Q"
+  ],
+  [
+   "Tesla — 2025 CEO Performance Award (SEC exhibit 99.2)",
+   "https://www.sec.gov/Archives/edgar/data/1318605/000110465925108507/tm2530590d1_ex99-2.htm"
+  ],
+  [
+   "NHTSA — Standing General Order crash reports",
+   "https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting"
+  ],
+  [
+   "Waymo figures via EVXL (Dec 2026)",
+   "https://evxl.co/2026/12/23/waymo-2026-15-cities-7000-vehicles-925000-weekly-rides/"
+  ]
+ ],
+ "_segments_doc": "From each 10-Q / 10-K, $M: [quarter, vehicle sales, credits, leasing, energy, services, cost of vehicle sales, cost of leasing, cost of energy, cost of services]. 'FY' rows are full years; the page works out Q4.",
+ "segments": [
+  [
+   "2023Q1",
+   18878,
+   521,
+   564,
+   1529,
+   1837,
+   15422,
+   333,
+   1361,
+   1702
+  ],
+  [
+   "2023Q2",
+   20419,
+   282,
+   567,
+   1509,
+   2150,
+   16841,
+   338,
+   1231,
+   1984
+  ],
+  [
+   "2023Q3",
+   18582,
+   554,
+   489,
+   1559,
+   2166,
+   15656,
+   301,
+   1178,
+   2037
+  ],
+  [
+   "2023FY",
+   78509,
+   1790,
+   2120,
+   6035,
+   8319,
+   65121,
+   1268,
+   4894,
+   7830
+  ],
+  [
+   "2024Q1",
+   16460,
+   442,
+   476,
+   1635,
+   2288,
+   13897,
+   269,
+   1232,
+   2207
+  ],
+  [
+   "2024Q2",
+   18530,
+   890,
+   458,
+   3014,
+   2608,
+   15962,
+   245,
+   2274,
+   2441
+  ],
+  [
+   "2024Q3",
+   18831,
+   739,
+   446,
+   2376,
+   2790,
+   15743,
+   247,
+   1651,
+   2544
+  ],
+  [
+   "2024FY",
+   72480,
+   2763,
+   1827,
+   10086,
+   10534,
+   61870,
+   1003,
+   7446,
+   9921
+  ],
+  [
+   "2025Q1",
+   12925,
+   595,
+   447,
+   2730,
+   2638,
+   11461,
+   239,
+   1945,
+   2537
+  ],
+  [
+   "2025Q2",
+   15787,
+   439,
+   435,
+   2789,
+   3046,
+   13567,
+   228,
+   1943,
+   2880
+  ],
+  [
+   "2025Q3",
+   20359,
+   417,
+   429,
+   3415,
+   3475,
+   17365,
+   225,
+   2342,
+   3109
+  ],
+  [
+   "2025FY",
+   65821,
+   1993,
+   1712,
+   12771,
+   12530,
+   56267,
+   898,
+   8969,
+   11599
+  ],
+  [
+   "2026Q1",
+   15473,
+   380,
+   381,
+   2408,
+   3745,
+   12616,
+   196,
+   1456,
+   3399
+  ],
+  [
+   "2026Q2",
+   20006,
+   146,
+   364,
+   3139,
+   4581,
+   16866,
+   187,
+   2499,
+   3933
+  ],
+  [
+   "2026Q3",
+   20094,
+   113,
+   353,
+   2881,
+   4605,
+   16570,
+   184,
+   1927,
+   3871
+  ]
+ ],
+ "_noncash_doc": "Cash-flow statement, $M a quarter: [quarter, depreciation+amortization+impairment, digital assets loss (+) or gain (-)]. Needed for the adjusted EBITDA the CEO award is measured on; neither is in the SEC's common tags.",
+ "noncash": [
+  [
+   "2024Q1",
+   1246,
+   -335
+  ],
+  [
+   "2024Q2",
+   1278,
+   100
+  ],
+  [
+   "2024Q3",
+   1348,
+   -7
+  ],
+  [
+   "2024Q4",
+   1496,
+   -347
+  ],
+  [
+   "2025Q1",
+   1447,
+   125
+  ],
+  [
+   "2025Q2",
+   1433,
+   -284
+  ],
+  [
+   "2025Q3",
+   1625,
+   -80
+  ],
+  [
+   "2025Q4",
+   1643,
+   307
+  ],
+  [
+   "2026Q1",
+   1590,
+   222
+  ],
+  [
+   "2026Q2",
+   1619,
+   112
+  ],
+  [
+   "2026Q3",
+   1852,
+   -288
+  ]
+ ],
+ "_models_doc": "Quarterly production and delivery releases: [quarter, Model 3/Y produced, Model 3/Y delivered, other models produced, other models delivered]",
+ "models": [
+  [
+   "2023Q1",
+   421371,
+   412180,
+   19437,
+   10695
+  ],
+  [
+   "2023Q2",
+   460211,
+   446915,
+   19489,
+   19225
+  ],
+  [
+   "2023Q3",
+   416800,
+   419074,
+   13688,
+   15985
+  ],
+  [
+   "2023Q4",
+   476777,
+   461538,
+   18212,
+   22969
+  ],
+  [
+   "2024Q1",
+   412376,
+   369783,
+   20995,
+   17027
+  ],
+  [
+   "2024Q2",
+   386576,
+   422405,
+   24255,
+   21551
+  ],
+  [
+   "2024Q3",
+   443668,
+   439975,
+   26128,
+   22915
+  ],
+  [
+   "2024Q4",
+   436718,
+   471930,
+   22727,
+   23640
+  ],
+  [
+   "2025Q1",
+   345454,
+   323800,
+   17161,
+   12881
+  ],
+  [
+   "2025Q2",
+   396835,
+   373728,
+   13409,
+   10394
+  ],
+  [
+   "2025Q3",
+   435826,
+   481166,
+   11624,
+   15933
+  ],
+  [
+   "2025Q4",
+   422652,
+   406585,
+   11706,
+   11642
+  ],
+  [
+   "2026Q1",
+   394611,
+   341893,
+   13775,
+   16130
+  ],
+  [
+   "2026Q2",
+   442936,
+   467762,
+   8822,
+   12364
+  ],
+  [
+   "2026Q3",
+   457387,
+   478237,
+   7004,
+   8295
+  ]
+ ],
+ "_next_doc": "Delivery estimates for the quarter not yet reported; clear or replace after each release",
+ "next": {
+  "q": "2026Q4",
+  "due": "2027-01-02",
+  "est": [
+   [
+    "Visible Alpha",
+    477000
+   ],
+   [
+    "Piper Sandler",
+    482500
+   ],
+   [
+    "UBS",
+    485000
+   ],
+   [
+    "Bloomberg",
+    489000
+   ],
+   [
+    "Deutsche Bank",
+    495000
+   ],
+   [
+    "JPMorgan",
+    496000
+   ],
+   [
+    "Goldman Sachs",
+    510000
+   ]
+  ],
+  "url": "https://teslanewswire.com/articles/tesla-q4-2026-delivery-estimates-deutsche-bank-495000-ubs-485000-piper-sandler-482500-consensus-dec-2026"
+ },
+ "us": {
+  "q": "2026Q3",
+  "total": 144094,
+  "prev": 179525,
+  "market": 266630,
+  "models": [
+   [
+    "Model Y",
+    99037
+   ],
+   [
+    "Model 3",
+    40346
+   ]
+  ]
+ },
+ "award": {
+  "approved": "2025-11-06",
+  "shares": 423743904,
+  "tranche": 35311992,
+  "offset": 334.09,
+  "tranches": 12,
+  "caps": [
+   2,
+   2.5,
+   3,
+   3.5,
+   4,
+   4.5,
+   5,
+   5.5,
+   6,
+   6.5,
+   7.5,
+   8.5
+  ],
+  "ebitda": [
+   50,
+   80,
+   130,
+   210,
+   300,
+   400,
+   400,
+   400
+  ],
+  "unvested2018": 286.5,
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925108507/tm2530590d1_ex99-2.htm"
+ },
+ "waymo": {
+  "day": "2026-12-23",
+  "cities": 15,
+  "cars": 7000,
+  "rides": 925000,
+  "url": "https://evxl.co/2026/12/23/waymo-2026-15-cities-7000-vehicles-925000-weekly-rides/"
+ },
+ "fsd_price": [
+  {
+   "zh": "美国",
+   "en": "United States",
+   "p_zh": "每月 99 美元",
+   "p_en": "$99 a month",
+   "n_zh": "2026 年 2 月 14 日起取消买断，取消前的买断价是 8,000 美元",
+   "n_en": "Outright purchase ended on 14 February 2026; the last price was $8,000"
+  },
+  {
+   "zh": "欧元区",
+   "en": "Euro area",
+   "p_zh": "每月 99 欧元",
+   "p_en": "€99 a month",
+   "n_zh": "2026 年 5 月 21 日起取消买断，之前是 7,500 欧元",
+   "n_en": "Outright purchase ended on 21 May 2026, at €7,500"
+  },
+  {
+   "zh": "中国",
+   "en": "China",
+   "p_zh": "一次性 64,000 元",
+   "p_en": "CN¥64,000, once",
+   "n_zh": "名称是“特斯拉辅助驾驶”，只支持 AI4 硬件的 10 种配置；32,000 元的增强版选项已下架",
+   "n_en": "Sold as Tesla Assisted Driving, on ten configurations with AI4 hardware; the CN¥32,000 Enhanced Autopilot option has gone"
+  }
+ ],
+ "fsd_steps": [
+  [
+   "2021-07",
+   "美国推出月度订阅，每月 199 美元",
+   "Monthly subscription launched in the US at $199"
+  ],
+  [
+   "2024-04",
+   "订阅降到每月 99 美元",
+   "Subscription cut to $99"
+  ],
+  [
+   "2025-02",
+   "中国、墨西哥开始推送",
+   "Reached China (in part) and Mexico"
+  ],
+  [
+   "2025-08",
+   "澳大利亚、新西兰上线",
+   "Launched in Australia and New Zealand"
+  ],
+  [
+   "2026-02",
+   "美国取消买断，只剩订阅",
+   "US went subscription-only"
+  ],
+  [
+   "2026-04",
+   "荷兰给出欧洲第一张认证",
+   "First European approval, in the Netherlands"
+  ],
+  [
+   "2026-12",
+   "欧盟成员国委员会通过；中国新一轮推送",
+   "EU committee vote passed; new rollout in China"
   ]
  ]
 }

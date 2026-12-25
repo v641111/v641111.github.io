@@ -732,7 +732,7 @@ NEW = {
     "en": [("/calculator/options/", "Options strategies", "Payoff charts for 18 option strategies, the market view and investor level each suits, pros and cons."),
            ("/industry/llm/", "Building LLMs", "How large language models are built: compute, data and code, each step from pre-training to alignment, evaluation, training cost and API prices."),
            ("/industry/cancer-vaccine/", "Cancer vaccines", "The major cancers ranked by how deadly they are, survival trends, and the latest vaccine and drug trial results for each."),
-           ("/industry/tesla/", "Tesla", "Robotaxi fleet size day by day, paying FSD customers, and deliveries worldwide and by market."),
+           ("/industry/tesla/", "Tesla", "Robotaxis, valuation, Musk's pay, sales, FSD, results and shares, each with its own page."),
 ],
 }
 
