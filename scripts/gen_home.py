@@ -984,6 +984,8 @@ def main():
     g.gen_sitemap()
     import gen_fear
     gen_fear.sitemap()      # added here: generate_site.py is part of every stock page's fingerprint
+    import sitemap_extra
+    sitemap_extra.add()
     for m in made:
         print(f"  wrote {m}")
     print(f"  wrote /sitemap.xml\n\n{len(made)} pages")

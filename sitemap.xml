@@ -5732,4 +5732,10 @@
   <url><loc>https://zxcapitalgroup.com/zh/a-share/stock/920925.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/us/fear-index/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/us/fear-index/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/realestate/afford/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/realestate/afford/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/realestate/rent-or-buy/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/realestate/rent-or-buy/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/realestate/compare/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/realestate/compare/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -198,6 +198,7 @@ jobs:
           python scripts/gen_sections.py
           python scripts/strategies.py || echo "::warning::strategy cards not refreshed"
           python scripts/gen_home.py
+          python scripts/sitemap_extra.py || true
 
       - name: Commit if changed
         run: |
