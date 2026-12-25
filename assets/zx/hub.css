@@ -57,3 +57,15 @@
  .hb2 div{grid-template-columns:92px 1fr 52px;gap:10px}
  .tbw table{font-size:var(--s2)}.tbw td+td,.tbw th+th{padding-left:12px}
 }
+
+/* the fear index on the US page: reading and scale, then the past year */
+.fx{padding-block:clamp(36px,4vw,56px) 0}
+.fx>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(32px,6vw,110px);align-items:end}
+.fx h2{font-size:var(--s5)}.fx>a:hover h2{color:var(--violet)}
+.fv{display:flex;align-items:baseline;gap:14px}.fv b{font-size:var(--s7);font-weight:800;line-height:1.15}.fv span{font-size:var(--s4);font-weight:900}
+.fs{position:relative;display:flex;gap:3px;margin-top:10px}.fs i{flex:1;height:10px;border-radius:2px}
+.fs u{position:absolute;top:-6px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px var(--ink)}
+.fe{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:var(--s1);color:var(--dim)}
+.fx p{font-weight:500}.fx svg{display:block;width:100%;height:110px;margin-top:12px;overflow:visible}
+.fx rect{fill:#ff6464;fill-opacity:.16}.fx polyline{fill:none;stroke:#f0f1ff;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+@media(max-width:900px){.fx>a{grid-template-columns:minmax(0,1fr)}}

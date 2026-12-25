@@ -5730,4 +5730,6 @@
   <url><loc>https://zxcapitalgroup.com/zh/a-share/stock/920748.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/a-share/stock/920779.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/a-share/stock/920925.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zxcapitalgroup.com/us/fear-index/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/us/fear-index/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>

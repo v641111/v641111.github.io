@@ -128,6 +128,8 @@ def us_page(gh, zh, p, name, lede, u, us, T):
     M, asof = us_map(zh)
     b = map_top(zh, p, name, lede, M, T(f"{M['n']} 只标普 500 与纳斯达克 100 成分股，面积是市值，颜色是涨跌。收盘数据，{asof}。点方块看个股。",
                                         f"{M['n']} S&amp;P 500 and Nasdaq-100 stocks. Area is market value, colour is the move. Closing prices, {asof}. Pick a tile for the stock."), T)
+    import gen_fear
+    b += gen_fear.strip(zh, p)
     b += f'<section class="dirs"><h2>{T("美股工具", "US tools")}</h2><div class="hdir">{tools(gh, "us", p, zh, u, us)}</div></section>'
     if us:
         top = us["sectors"][0]["med"]

@@ -134,6 +134,10 @@ TOOLS = {
         en=("After Hours", "S&P 500, Nasdaq-100, the Magnificent 7 and chip stocks from the last close to the latest 24/7 Hyperliquid price, nights and weekends."),
         zh=("美股暗盘", "收盘后和周末，标普、纳指、七姐妹、存储芯片和热门股相对上一个收盘的涨跌，来自 Hyperliquid 7×24 小时美股合约。"),
         src="/data/afterhours.json", ts="updated", stale=80),
+    "/us/fear-index/": dict(
+        en=("ZX Fear Index", "Six measures from the VIX to Treasuries on one 0 to 100 scale, with what the S&P 500 did after every panic since 2008."),
+        zh=("珍兴恐慌指数", "VIX、股价走势、板块、国债等六项合成 0 到 100 分，附 2008 年以来每次恐慌之后标普 500 的涨跌。"),
+        src="/data/fear.json", ts="updated", stale=100),
     "/returns/": dict(
         en=("Asset Returns", "Gold, bitcoin, oil, stock indexes, Moutai, LVMH and more, ranked over this year, 3 and 10 years."),
         zh=("大类资产排行", "黄金、比特币、石油、全球股指、贵州茅台、LV 等 40 多种资产，按今年、近三年、近十年涨跌排名。"),
@@ -837,6 +841,7 @@ SOURCES = [
     ("/realestate/map/", ("Realtor.com Economic Research; Census ZCTA centroids; us-atlas county outlines", "Realtor.com Economic Research；人口普查局 ZCTA 中心点；us-atlas 县界"), ("Monthly (checked daily)", "每月（每日检查）")),
     ("/realestate/metros/", ("Realtor.com Economic Research", "Realtor.com Economic Research"), ("Monthly (checked daily)", "每月（每日检查）")),
     ("/us/after-hours/", ("Hyperliquid (trade.xyz stock perpetuals); Yahoo Finance for closing prices", "Hyperliquid（trade.xyz 美股永续合约）；收盘价来自 Yahoo Finance"), ("Hourly while the market is shut, live in the browser", "休市期间每小时，网页内实时刷新")),
+    ("/us/fear-index/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/returns/", ("Yahoo Finance; Tencent Finance for mainland indexes and the Hang Seng Tech", "Yahoo Finance；A 股指数和恒生科技来自腾讯财经"), ("Daily after the US close", "美股收盘后每日")),
     ("/green-card/", ("US State Department Visa Bulletin; USCIS for which chart applies", "美国国务院签证公告；当月适用哪张表来自美国移民局"), ("Monthly", "每月")),
     ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
@@ -977,6 +982,8 @@ def main():
         made.append(gen_about(lang))
         made.append(gen_license(lang))
     g.gen_sitemap()
+    import gen_fear
+    gen_fear.sitemap()      # added here: generate_site.py is part of every stock page's fingerprint
     for m in made:
         print(f"  wrote {m}")
     print(f"  wrote /sitemap.xml\n\n{len(made)} pages")
