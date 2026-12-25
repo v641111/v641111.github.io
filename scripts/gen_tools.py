@@ -4,8 +4,9 @@
     TOOLS_CACHE=tools.pkl python scripts/gen_tools.py # reuse / save a local download
 
 Data (tools_data.py): real monthly total returns for eight assets, US CPI,
-World Bank PPP and exchange rates. Layout (tools_html*.py, portfolio_page.py), styles and the
-shared chart code (tools_ui.py), page scripts (tools_js_*.py).
+World Bank PPP and exchange rates. The calculators are written by portfolio_page.py and
+calc_pages.py (shared pieces in calc_kit.py; scripts and styles in assets/zx). Only the
+/calculator/ index is written here, with the older tools_ui.py styles.
 """
 import json
 import math
@@ -19,11 +20,8 @@ import gen_home as gh  # noqa: E402
 import tools_data as td  # noqa: E402
 import tools_ui as ui  # noqa: E402
 import zx_ui  # noqa: E402
-import tools_js_a as ja  # noqa: E402
-import tools_js_b as jb  # noqa: E402
-from tools_html import T, compound_body  # noqa: E402
+import calc_pages  # noqa: E402
 import portfolio_page  # noqa: E402
-from tools_html2 import fire_body, col_body  # noqa: E402
 sys.argv = _argv
 g = gh.g
 esc = gh.esc
@@ -64,6 +62,10 @@ EXTRA = [("fire-cities/", "FIRE 城市榜", "FIRE city ranking",
          ("freedom.html", "财富自由计算器", "Money runway",
           "有多少钱、每年花多少，一张表看可以用多少年。",
           "What you have against what you spend a year, in one table: how many years the money lasts.")]
+
+
+def T(zh, a, b):
+    return a if zh else b
 
 
 def ym(p):
@@ -119,37 +121,14 @@ def finish(h, lang, path, name, desc, script, data=None):
     return h.replace("</body>", js + "</body>")
 
 
-def tool_page(lang, d, R, i):
-    zh = lang == "zh"
-    p = "/zh" if zh else ""
-    f, tz, te, lz, le = TOOLS[i]
-    if f == "portfolio.html":
-        return portfolio_page.page(lang, R, td.ASSETS, PRESETS)
-    title, lede = (tz, lz) if zh else (te, le)
-    path = f"{p}/calculator/{f}"
-    m = meta(zh, d)
-    data, script = None, None
+def tool_page(lang, d, R, f):
     if f == "compound.html":
-        form, out, nt = compound_body(zh)
-        ml = T(zh, "纯公式计算，输入会自动保存在网址里，复制链接就能分享这组参数", "Pure arithmetic; your inputs are kept in the address, so the link shares them")
-        script = ja.COMPOUND
-    elif f == "fire.html":
-        form, out, nt = fire_body(zh)
-        ml = T(zh, f"<b>历史收益截至 {m['cpi']}</b> · 标普500全收益 + 美国债券基金 VBMFX · 扣美国 CPI",
-               f"<b>History to {m['cpi']}</b> · S&amp;P 500 total return + VBMFX bonds · less US CPI")
-        data = dict(r={k: R[k] for k in ("spx", "bond", "cpi")})
-        script = jb.FIRE
-    else:
-        form, out, nt = col_body(zh, m)
-        ml = T(zh, f"<b>世界银行 {m['ppp_year']} 年数据</b> · 居民消费购买力平价 + 年均汇率 · {m['n']} 个国家和地区",
-               f"<b>World Bank {m['ppp_year']} data</b> · household-consumption PPP + average exchange rate · {m['n']} countries and territories")
-        data = dict(c=d["countries"], quick=QUICK)
-        script = jb.COL
-    h = shell(lang, f"{title} | ZX Capital", lede, path)
-    h += header(zh, p, title, lede, ml) + tnav(f, zh, p)
-    h += f'<div class="tlx"><aside class="tlin">{form}</aside><div class="tlout">{out}</div></div>{nt}'
-    g.page(path.lstrip("/"), zx_ui.reskin(finish(h, lang, path, title, lede, script, data), lang, path, path.replace("/zh/", "/"), css=("tools.css",), js=("tools.js", "pshare.js")))
-    return path
+        return calc_pages.compound(lang)
+    if f == "fire.html":
+        return calc_pages.fire(lang, R)
+    if f == "cost-of-living.html":
+        return calc_pages.living(lang, d["countries"], QUICK)
+    return portfolio_page.page(lang, R, td.ASSETS, PRESETS)
 
 
 def spark(kind, d):
@@ -323,8 +302,8 @@ def main():
     made = []
     for lang in ("zh", "en"):
         made.append(hub(lang, d))
-        for i in range(len(TOOLS)):
-            made.append(tool_page(lang, d, R, i))
+        for t in TOOLS:
+            made.append(tool_page(lang, d, R, t[0]))
     print("wrote", len(made), "pages:", ", ".join(made))
 
 

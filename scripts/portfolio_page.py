@@ -4,10 +4,8 @@
 The page is assets/zx/portfolio.css and portfolio.js; the same sums are done here once, for the figures in the questions.
 Weights and settings live in the address (w_spx=60, p, m, start, rb, real, cur): other pages link to mixes that way.
 """
-import seo
-import zx_ui
+import calc_kit
 
-DOMAIN, URL = "https://zxcapitalgroup.com", "/calculator/portfolio.html"
 # told apart by colour-blind readers when next to each other; cash is grey on purpose
 COLOURS = dict(spx="#9b72e8", ndx="#d9589a", intl="#d96a2b", hsi="#23a07a", csi="#5468ea", bond="#2b9fc4", gold="#c08f1c", cash="#7b7ea8")
 START = dict(spx=60, bond=40)
@@ -37,11 +35,8 @@ def run(R, w, since=None):
 
 
 def page(lang, R, assets, presets):
-    zh = lang == "zh"
-    T = lambda a, b: a if zh else b  # noqa: E731
-    esc = zx_ui.esc
-    p = "/zh" if zh else ""
-    path = p + URL
+    k = calc_kit.Kit(lang, "portfolio.html")
+    zh, T = k.zh, k.T
     mon = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
     lab = lambda i: T(f"{i // 12} 年 {i % 12 + 1} 月", f"{mon[i % 12]} {i // 12}")  # noqa: E731
     by = {b: w for _, b, w in presets}
@@ -68,31 +63,17 @@ def page(lang, R, assets, presets):
     title = T("投资组合回测", "Portfolio backtest")
     desc = T(f"拖动圆环配出你的组合，用 1988 年以来的真实月度回报算收益、回撤和回本时间。60/40 组合年化 {f(a[2])}，最深跌过 {f(abs(a[3]))}。标普500、纳指、恒指、沪深300、美债、黄金、现金随意搭配。",
              f"Build a mix and run it through real monthly returns since 1988: growth, falls and time to recover. 60/40 returned {f(a[2])} a year; deepest fall {f(abs(a[3]))}.")
-    opt = lambda o: "".join(f'<option value="{v}">{t}</option>' for v, t in o)  # noqa: E731
-    sel = lambda i, label, o: f'<select id="{i}" aria-label="{label}">{opt(o)}</select>'  # noqa: E731
-    inp = lambda i, label, v: f'<span class="mo"><i class="cy"></i><input id="{i}" aria-label="{label}" inputmode="numeric" autocomplete="off" value="{v:,}"></span>'  # noqa: E731
-    cur = sel("cur", T("货币符号", "Currency sign"), [("¥", "¥"), ("$", "$"), ("HK$", "HK$")] if zh else [("$", "$"), ("¥", "¥"), ("HK$", "HK$")])
-    st = sel("start", T("起始年份", "Start"), [("", "")])
-    rb = sel("rb", T("再平衡", "Rebalancing"), [("y", T("每年", "yearly")), ("q", T("每季", "quarterly")), ("n", T("从不", "never"))])
-    real = sel("real", T("收益口径", "Inflation"), [("0", T("不扣通胀", "before inflation")), ("1", T("扣掉美国通胀", "after US inflation"))])
-    say = (f'从 {st} 起，先投 {inp("p", "初始投入", 100000)}，每月再投 {inp("m", "每月定投", 1000)}，{rb} 调回原比例，{real}。' if zh else
-           f'From {st}, put in {inp("p", "Starting amount", 100000)}, then {inp("m", "Added each month", 1000)} a month, rebalance {rb}, {real}.')
-    sec = lambda k, body, cls="": f'<section class="{cls}" id="s_{k}"><div class="shead"><div><h2 id="h_{k}"></h2><p class="sub" id="t_{k}"></p></div><span id="b_{k}"></span></div>{body}</section>'  # noqa: E731
-    faq = "".join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p>{esc(x)}</p></details>' for i, (q, x) in enumerate(qas))
-    more = [("compound.html", "复利计算器", "Compound interest"), ("fire.html", "FIRE 计算器", "FIRE calculator"), ("freedom.html", "财富自由计算器", "Money runway"), ("", "全部工具", "All tools")]
-    h = (f'<main class="pfm"><header class="ph"><h1>{title}</h1><p>{T("拖动圆环配比例，看它在真实历史里能涨多少、会跌多深。", "Drag the ring to set the mix, then see how it grew and how far it fell in real history.")}</p></header>'
-         f'<div class="pre" id="pre" role="group" aria-label="{T("常见配置", "Common mixes")}"></div>'
+    st = k.sel("start", T("起始年份", "Start"), [("", "")])
+    rb = k.sel("rb", T("再平衡", "Rebalancing"), [("y", T("每年", "yearly")), ("q", T("每季", "quarterly")), ("n", T("从不", "never"))])
+    real = k.sel("real", T("收益口径", "Inflation"), [("0", T("不扣通胀", "before inflation")), ("1", T("扣掉美国通胀", "after US inflation"))])
+    p, m = k.money("p", T("初始投入", "Starting amount"), 100000, k.cur()), k.money("m", T("每月定投", "Added each month"), 1000)
+    say = (f"从 {st} 起，先投 {p}，每月再投 {m}，{rb} 调回原比例，{real}。" if zh else f"From {st}, put in {p}, then {m} a month, rebalance {rb}, {real}.")
+    h = (k.head(title, T("拖动圆环配比例，看它在真实历史里能涨多少、会跌多深。", "Drag the ring to set the mix, then see how it grew and how far it fell in real history."))
+         + f'<div class="pre" id="pre" role="group" aria-label="{T("常见配置", "Common mixes")}"></div>'
          f'<div class="wk"><div class="mix"><svg id="ring" viewBox="0 0 300 300" role="img" aria-label="{T("资产比例圆环，可拖动", "Ring of weights; drag to change")}"></svg><div class="ws" id="ws"></div><div class="sl" id="sl"></div></div>'
          f'<div class="out"><p class="say">{say}</p><div class="res"><div><p class="lb" id="lb"></p><p class="big n" id="big"></p></div><p class="gain" id="gain" aria-live="polite"></p><span id="b_main"></span></div>'
          f'<div class="cv"><svg id="ch" class="pc"></svg></div><p class="nt" id="lim"></p></div></div><div class="stx" id="stx"></div>'
-         + sec("dd", '<div class="ep" id="ep"></div>') + sec("yr", '<div class="cv"><svg id="yr" class="pc"></svg></div>', "light") + sec("hold", '<div class="cv"><svg id="hold" class="pc"></svg></div>')
-         + sec("vs", '<div class="vs"><div class="cv"><svg id="vs" class="pc"></svg></div><div><table id="tb"></table><p class="nt" id="miss"></p></div></div>')
-         + f'<section class="qa"><h2>{T("常见问题", "Questions")}</h2><div>{faq}<p class="lk">' + "".join(f'<a class="go" href="{p}/calculator/{u}">{T(x, y)}</a>' for u, x, y in more)
-         + f'</p><p class="nt">{T("只用于学习和参考，不构成投资建议。", "For learning only, not investment advice.")}</p></div></section></main>')
-    # the currency sign is chosen on the first amount and repeated on the second
-    h = h.replace('<i class="cy"></i>', cur, 1)
+         + k.sec("dd", '<div class="ep" id="ep"></div>') + k.sec("yr", '<div class="cv"><svg id="yr" class="pc"></svg></div>', "light") + k.sec("hold", '<div class="cv"><svg id="hold" class="pc"></svg></div>')
+         + k.sec("vs", '<div class="vs"><div class="cv"><svg id="vs" class="pc"></svg></div><div><table class="tb" id="tb"></table><p class="nt" id="miss"></p></div></div>'))
     data = dict(r=R, a=[dict(k=x[0], n=x[4 if zh else 5], c=COLOURS[x[0]], w=START.get(x[0], 0)) for x in assets], p=[dict(n=z if zh else e, w=w) for z, e, w in presets])
-    ld = seo.ld({"@type": "WebApplication", "name": title, "description": desc, "url": DOMAIN + path, "applicationCategory": "FinanceApplication", "operatingSystem": "Web",
-                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, [(T("首页", "Home"), p + "/"), (T("工具", "Tools"), p + "/calculator/"), (title, path)], qas)
-    zx_ui.page(lang, T("投资组合回测：60/40、永久组合、全天候的真实收益和回撤 | 珍兴资本", "Portfolio backtest: 60/40, permanent and all-weather on real returns | ZX Capital"), desc[:155], path, h, "portfolio", data, URL, ld)
-    return path
+    return k.write("portfolio", T("投资组合回测：60/40、永久组合、全天候的真实收益和回撤", "Portfolio backtest: 60/40, permanent and all-weather on real returns"), title, desc, h, data, qas)

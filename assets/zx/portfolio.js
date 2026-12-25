@@ -1,14 +1,13 @@
 /* Portfolio backtest. D.r holds monthly returns in % per asset ([first month, [..]]) and US CPI; D.a the assets, D.p the
    common mixes. Money added comes in at the end of each month in the target weights; portfolio_page.run() repeats the core. */
-(function(Z){var $=Z.$,T=Z.T,A=D.a,TX='#f0f1ff',MID='#b3b6da',DIM='#8487b3',RULE='#2b2e58',SKY='#7cd6f0',UP=Z.zh?'#ff5f6e':'#2ecf90',DN=Z.zh?'#2ecf90':'#ff5f6e';
+(function(Z){var $=Z.$,T=Z.T,A=D.a,TX=K.TX,MID=K.MID,DIM=K.DIM,RULE=K.RULE,SKY=K.SKY,UP=K.UP,DN=K.DN,P=K.P,tx=K.tx,ln=K.ln,bx=K.bx,nice=K.nice;
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],BY={},W={},C=null,want='',last='',kt=0;
 A.forEach(function(a){BY[a.k]=a;W[a.k]=a.w});
 function idx(s){var p=s.split('-');return +p[0]*12+ +p[1]-1}
 function lab(i){return Z.zh?Math.floor(i/12)+' 年 '+(i%12+1)+' 月':MN[i%12]+' '+Math.floor(i/12)}
 function ret(k,i){var a=D.r[k],j=i-idx(a[0]);return j>=0&&j<a[1].length?a[1][j]/100:NaN}
 function amt(i){return Math.max(0,parseFloat($(i).value.replace(/[^\d.]/g,''))||0)}
-function P(v,d,s){var x=(v*100).toFixed(d==null?1:d);if(+x===0)x=(0).toFixed(d==null?1:d);return (v<0&&+x?'−':s&&+x>0?'+':'')+x.replace('-','')+'%'}
-function M(v,big){var s=$('cur').value,a=Math.abs(v),t;if(Z.zh)t=a>=1e8?(a/1e8).toFixed(2)+' 亿':a>=1e4?(a/1e4).toFixed(a>=1e6?0:1)+' 万':Z.fmt(a,0);else t=a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e4?Z.fmt(a/1e3,0)+'K':Z.fmt(a,0);return (v<0?'−':'')+s+t.replace(/(\.\d*?)0+(?=\D*$)/,'$1').replace(/\.(?=\D*$)/,'')}
+function M(v){return K.M(v)}
 function names(w){return A.filter(function(a){return w[a.k]>0}).map(function(a){return a.n+' '+Math.round(w[a.k]*1000)/10+'%'}).join(T('，',', '))}
 function share(w){var t=0,o={};A.forEach(function(a){t+=W[a.k]});A.forEach(function(a){if(W[a.k]>0)o[a.k]=W[a.k]/t});return o}
 
@@ -35,10 +34,6 @@ function span2(a,b,c){return T('跌 '+a+' 个月，','Fell '+a+(a>1?' months, ':
 function why(i){var w=share(),e=EV.filter(function(x){return i>=idx(x[0])&&i<=idx(x[1])&&(x[4]||'spx ndx intl hsi csi').split(' ').reduce(function(a,k){return a+(w[k]||0)},0)>=.2})[0];return e?T(e[2],e[3]):''}
 
 /* ---- drawing: strings of plain shapes, so the shared picture can use the same ones ---- */
-function tx(x,y,s,z,b,col,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'"'+(a?' text-anchor="'+a+'"':'')+' style="font:'+b+' '+z+'px var(--num);fill:'+col+'">'+String(s).replace(/&/g,'&amp;')+'</text>'}
-function ln(x,y,X,Y,col,w,d){return '<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+X.toFixed(1)+'" y2="'+Y.toFixed(1)+'" style="stroke:'+col+';stroke-width:'+(w||1)+(d?';stroke-dasharray:'+d:'')+'"/>'}
-function bx(x,y,w,h,col,r,st){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+(r||0)+'" style="fill:'+col+(st||'')+'"/>'}
-function nice(m,k){var p=Math.pow(10,Math.floor(Math.log(m/k)/Math.LN10)),q=m/k/p;return p*(q>5?10:q>2?5:q>1?2:1)}
 /* geometry shared by the drawing and the crosshair: growth on top, distance from the high below, one time axis */
 function geo(R,w,h){var L=w<560?44:58,hb=Math.round(h*.24),top=8,H1=h-hb-46;return {L:L,w:w-L-6,top:top,h1:H1-top,y2:H1+20,h2:hb,x:function(t){return L+t/R.n*(w-L-6)}}}
 function growth(R,w,h){var g=geo(R,w,h),mx=Math.max.apply(0,R.v)*1.03||1,o='',st=nice(mx,w<560?3:4),ks=A.filter(function(a){return R.H[a.k]}),base=[],z=w<560?10.5:12;
@@ -96,7 +91,7 @@ function scat(R,Q,w,h){var P0=[{n:T('你的组合','Your mix'),me:1,r:R}].concat
  return {html:o,P:P0}}
 
 /* ---- the controls ---- */
-$('sl').innerHTML=A.map(function(a){return '<div id="d_'+a.k+'" style="--c:'+a.c+'"><label for="r_'+a.k+'">'+a.n+'</label><input type="range" id="r_'+a.k+'" min="0" max="100" step="5"><span><input type="text" id="w_'+a.k+'" inputmode="decimal" autocomplete="off" aria-label="'+a.n+T(' 比例',' weight')+'">%</span></div>'}).join('');
+$('sl').innerHTML=A.map(function(a){return '<div id="d_'+a.k+'" style="--c:'+a.c+'"><label for="r_'+a.k+'">'+a.n+'</label><input type="range" class="rg" id="r_'+a.k+'" min="0" max="100" step="5"><span><input type="text" id="w_'+a.k+'" inputmode="decimal" autocomplete="off" aria-label="'+a.n+T(' 比例',' weight')+'">%</span></div>'}).join('');
 $('pre').innerHTML=D.p.map(function(p,i){var t=0,w={};for(var k in p.w)t+=p.w[k];for(k in p.w)w[k]=p.w[k]/t;return '<button type="button" data-i="'+i+'"><svg viewBox="0 0 30 30" aria-hidden="true">'+donut(w,15,15,10,8,1.5)+'</svg>'+p.n+'</button>'}).join('');
 function same(p){return A.every(function(a){return (p.w[a.k]||0)===W[a.k]})}
 function ring(w,R){var s=0,o=donut(w,150,150,116,46,4),L=A.filter(function(a){return w[a.k]});
@@ -132,7 +127,7 @@ function render(fresh){var w=share(),ks=Object.keys(w),tot=0;A.forEach(function(
  var o={p:amt('p'),m:amt('m'),rb:$('rb').value,real:$('real').value==='1'},sp=span(w,o.real),s=$('start'),cur=want||s.value,h='<option value="">'+lab(sp.lo)+'</option>';want='';
  for(var y=Math.floor(sp.lo/12)+1;y<Math.floor(sp.hi/12);y++)h+='<option value="'+y+'">'+y+T(' 年','')+'</option>';s.innerHTML=h;s.value=cur;if(s.selectedIndex<0)s.value='';
  if(!o.p&&!o.m)o.p=1e5;var s0=s.value?Math.max(sp.lo,+s.value*12):sp.lo,R=run(w,s0,sp.hi,o),e=falls(R),Y=years(R).filter(function(q){return q.full}),Q=peers(R,o);C={R:R,o:o,w:w,Q:Q,e:e};
- [].forEach.call(document.querySelectorAll('.mo i'),function(i){i.textContent=$('cur').value});['p','m'].forEach(function(i){$(i).fit()});
+ [].forEach.call(document.querySelectorAll('.cy'),function(i){i.textContent=$('cur').value});['p','m'].forEach(function(i){$(i).fit()});
  if(!fresh||Z.still||document.hidden)ring(w,R);
  var end=R.v[R.n],inp=R.put[R.n],net=end-inp;$('lb').textContent=T('到 '+lab(R.hi)+(o.real?'，按今天的购买力':''),'By '+lab(R.hi)+(o.real?', in today’s money':''));$('big').textContent=M(end);
  $('gain').innerHTML=T('一共投入 <b>'+M(inp)+'</b><br>'+(net>=0?'赚了 <b>':'亏了 <b>')+M(Math.abs(net))+'</b>，是投入的 <b>'+(end/inp).toFixed(1)+' 倍</b>','Put in <b>'+M(inp)+'</b><br>'+(net>=0?'Gained <b>':'Lost <b>')+M(Math.abs(net))+'</b>, <b>'+(end/inp).toFixed(1)+'×</b> the money');
@@ -155,11 +150,11 @@ function render(fresh){var w=share(),ks=Object.keys(w),tot=0;A.forEach(function(
  size(fresh);clearTimeout(kt);kt=setTimeout(keep,350)}
 $('miss').onclick=function(e){if(e.target.dataset.y){want=e.target.dataset.y;render(true)}};
 var TL=[],PT=[];
-function size(fresh){if(!C)return;var R=C.R,e=$('ch'),w=e.clientWidth,h=e.clientHeight;e.setAttribute('viewBox','0 0 '+w+' '+h);e.innerHTML='<g class="rv">'+growth(R,w,h)+'</g><g id="xh"></g>';if(fresh){e.classList.remove('go2');void e.getBoundingClientRect();e.classList.add('go2')}
- function put(i,q,w){var s=$(i);s.setAttribute('viewBox','0 0 '+w+' '+q.h);s.style.height=q.h+'px';s.innerHTML=q.html}
- w=$('yr').parentNode.clientWidth;var q=tiles(R,w,true);TL=q.all;put('yr',q,w);if(!$('s_hold').hidden){w=$('hold').parentNode.clientWidth;put('hold',range(R,w),w)}
- w=$('vs').parentNode.clientWidth;var sh=w<560?340:430;q=scat(R,C.Q,w,sh);PT=q.P;q.h=sh;put('vs',q,w)}
-var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;size()}});
+function size(fresh){if(!C)return;var R=C.R,e=$('ch'),w=e.clientWidth,h=e.clientHeight;e.setAttribute('viewBox','0 0 '+w+' '+h);e.innerHTML='<g class="rv">'+growth(R,w,h)+'</g><g id="xh"></g>';K.sweep(e,fresh);
+ 
+ w=$('yr').parentNode.clientWidth;var q=tiles(R,w,true);TL=q.all;K.put('yr',q,w);if(!$('s_hold').hidden){w=$('hold').parentNode.clientWidth;K.put('hold',range(R,w),w)}
+ w=$('vs').parentNode.clientWidth;var sh=w<560?340:430;q=scat(R,C.Q,w,sh);PT=q.P;q.h=sh;K.put('vs',q,w)}
+K.onwidth(size);
 
 /* ---- pointing at things ---- */
 $('ch').addEventListener('pointermove',function(e){if(!C)return;var R=C.R,b=this.getBoundingClientRect(),g=geo(R,b.width,b.height),t=Math.round((e.clientX-b.left-g.L)/g.w*R.n);if(t<0||t>R.n)return out();var x=g.x(t),mx=Math.max.apply(0,R.v)*1.03||1,y=g.top+g.h1*(1-R.v[t]/mx);

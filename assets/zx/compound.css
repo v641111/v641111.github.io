@@ -1,0 +1,10 @@
+/* /calculator/compound.html */
+.md{padding:18px var(--pad) 0;display:flex}
+#ch{height:410px;margin-top:14px}
+.gw{overflow-x:auto;scrollbar-width:thin}
+.gr{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;min-width:300px}
+.gr th{font:600 var(--s2)/1.4 var(--num);color:var(--dim);padding:4px 0}.gr th:first-child{width:64px;text-align:left}.gr th.me{color:var(--tx)}
+.gr td{padding:0}.gr button{display:block;width:100%;height:46px;border-radius:var(--r1);font:700 var(--s2)/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr button:hover{outline:2px solid var(--sky);outline-offset:-2px}.gr .me button{outline:3px solid #fff;outline-offset:-3px}
+.yt{margin-top:26px}.yt summary{cursor:pointer;color:var(--sky);font-size:var(--s2);font-weight:700;padding:6px 0 14px}
+@media(max-width:640px){.md .sg{width:100%}.md .sg button{padding:7px 4px;flex:1 1 auto;font-size:12.5px;white-space:normal;line-height:1.25}#ch{height:320px}.gr th:first-child{width:46px}.gr button{font-size:12.5px;height:42px}}
