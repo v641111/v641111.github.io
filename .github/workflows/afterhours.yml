@@ -41,7 +41,8 @@ jobs:
         continue-on-error: true
         env:
           PYTHONIOENCODING: utf-8
-        run: python scripts/exchanges_data.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_btc.py
+        # Pillow shapes the logo of an exchange that is new to the list
+        run: pip install -q pillow; python scripts/exchanges_data.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_btc.py
       # Funding rates for the arbitrage page: Hyperliquid history, CoinGecko for the
       # other exchanges. Skips itself in the same way.
       - name: Refresh arbitrage backtest
@@ -68,7 +69,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/afterhours.json data/home_lines.json us/after-hours zh/us/after-hours us/weekend zh/us/weekend data/exchanges.json data/exchanges_hist.json btc/exchanges.html zh/btc/exchanges.html data/crypto_arb.json btc/arbitrage.html zh/btc/arbitrage.html data/crypto_cross.json btc/arbitrage-cross.html zh/btc/arbitrage-cross.html data/stable.json btc/stablecoin.html zh/btc/stablecoin.html sitemap.xml; do
+          for f in data/afterhours.json data/home_lines.json us/after-hours zh/us/after-hours us/weekend zh/us/weekend data/exchanges.json data/exchanges_hist.json assets/ex btc/exchanges.html zh/btc/exchanges.html data/crypto_arb.json btc/arbitrage.html zh/btc/arbitrage.html data/crypto_cross.json btc/arbitrage-cross.html zh/btc/arbitrage-cross.html data/stable.json btc/stablecoin.html zh/btc/stablecoin.html sitemap.xml; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then

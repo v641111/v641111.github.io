@@ -6,6 +6,7 @@
     python scripts/exchanges_data.py --backfill 40    fetch up to 40 missing one-year histories (slow: rate limit)
 
 data/exchanges.json       the last 24 hours, every exchange worth listing
+assets/ex/<exchange>.webp their logos, fetched once each from the same lists
 data/exchanges_hist.json  one figure a day per exchange for a year, in $ million: {id: {"p": [...], "s": [...]}}
 
 Which exchanges the page shows by default follows two rules, applied afresh each run:
@@ -23,6 +24,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOW_F, HIST_F = (os.path.join(ROOT, "data", f) for f in ("exchanges.json", "exchanges_hist.json"))
+LOGO = os.path.join(ROOT, "assets", "ex")
 API = "https://api.coingecko.com/api/v3"
 UA = {"User-Agent": "static-site-build/1.0 (python-urllib)"}
 KEEP, DAYS, GAP = 60, 365, 13
@@ -73,12 +75,70 @@ def key(n):
     return re.sub(r"[^a-z0-9]", "", re.sub(r"\.(com|io)$", "", name(n).lower()))
 
 
+# ---------------------------------------------------------------- logos
+def flat(raw):
+    """A square 72-pixel tile without transparency: see-through logos go on white, or on dark when they are pale."""
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(raw)).convert("RGBA")
+    box = im.getchannel("A").point(lambda a: 255 if a > 16 else 0).getbbox()
+    if not box:
+        return None
+    clear = im.getchannel("A").resize((40, 40)).getextrema()[0] < 128
+    im = im.crop(box) if clear else im
+    side = max(im.size)
+    if clear:
+        seen = [(p[0] * 299 + p[1] * 587 + p[2] * 114) / 1000 for p in im.resize((40, 40)).getdata() if p[3] > 128]
+        pale = seen and sum(seen) / len(seen) > 185
+        bg, side = ((24, 26, 56, 255) if pale else (255, 255, 255, 255)), round(side * 1.24)
+    else:
+        bg = im.getpixel((1, 1))
+    tile = Image.new("RGBA", (side, side), bg)
+    tile.alpha_composite(im, ((side - im.width) // 2, (side - im.height) // 2))
+    out = io.BytesIO()
+    tile.convert("RGB").resize((72, 72), Image.LANCZOS).save(out, "WEBP", quality=88, method=6)
+    return out.getvalue()
+
+
+def logos(rows, src):
+    """Keep one small file per listed exchange in assets/ex, fetched again only when CoinGecko's address for it changes."""
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        return print("logos: Pillow is not installed; keeping those already here")
+    os.makedirs(LOGO, exist_ok=True)
+    for r in rows:
+        u, f = src.get(r["k"]), os.path.join(LOGO, r["k"] + ".webp")
+        seen = load(os.path.join(LOGO, "src.json"), {})
+        if not u or seen.get(r["k"]) == u and os.path.exists(f):
+            continue
+        try:
+            raw = b""
+            for size in ("large", "small"):
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(u.replace("/small/", f"/{size}/"), headers=UA), timeout=20) as q:
+                        raw = q.read(3_000_000)
+                    break
+                except urllib.error.HTTPError:
+                    pass
+            tile = flat(raw)
+            if tile:
+                with open(f, "wb") as fh:
+                    fh.write(tile)
+                save(os.path.join(LOGO, "src.json"), dict(sorted({**seen, r["k"]: u}.items())))
+        except Exception as x:  # noqa: BLE001
+            print("no logo:", r["n"], x)
+
+
 def snapshot(old):
     px = get("/simple/price?ids=bitcoin&vs_currencies=usd")["bitcoin"]["usd"]
     usd = lambda v: round(float(v or 0) * px / 1e6, 2)  # noqa: E731
     spot = [x for p in (1, 2) for x in get(f"/exchanges?per_page=250&page={p}")]
     der = [x for p in (1, 2) for x in get(f"/derivatives/exchanges?per_page=100&page={p}&order=trade_volume_24h_btc_desc")]
-    m = {}
+    m, src = {}, {}
+    for x in spot + der:
+        if str(x.get("image") or "").startswith("https://") and "/small/" in x["image"]:
+            src.setdefault(key(x["name"]), x["image"])
     for x in spot:
         e = m.setdefault(key(x["name"]), dict(n=name(x["name"]), p=0, s=0, oi=0))
         if "sid" not in e:
@@ -107,6 +167,7 @@ def snapshot(old):
         e.update(k=k, main=k in trusted and e["p"] + e["s"] > 0 or bool(dex.get(k)) and e["p"] > 50, dex=bool(dex.get(k)))
     rows = [m[k] for k in top if m[k]["main"]] + [m[k] for k in top[:KEEP] if not m[k]["main"]]
     rows.sort(key=lambda e: -(e["p"] + e["s"]))
+    logos(rows, src)
     return dict(updated=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), btc=px, rows=rows, trusted=trusted, dex=dex)
 
 

@@ -9,6 +9,7 @@ btc_extra.py, exchange volumes by exchanges_data.py. tabs() is the section menu,
 """
 import datetime as dt
 import html
+import hashlib
 import json
 import os
 import statistics
@@ -364,6 +365,20 @@ def etf(lang, d, B, rows, perf, X=None):
 
 
 # ---------------------------------------------------------------- exchanges
+def logo(k):
+    """version of an exchange's logo in assets/ex (kept by exchanges_data.py), or '' when there is none"""
+    try:
+        with open(os.path.join(ROOT, "assets", "ex", k + ".webp"), "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()[:6]
+    except OSError:
+        return ""
+
+
+def mark(k):
+    v = logo(k)
+    return f'<img src="/assets/ex/{k}.webp?v={v}" data-k="{k}" alt="" width="24" height="24">' if v else "<s></s>"
+
+
 def exchanges(lang, E=None, Q=None):
     E, Q = E or read("exchanges.json"), Q or read("exchanges_hist.json")
     zh = lang == "zh"
@@ -380,7 +395,7 @@ def exchanges(lang, E=None, Q=None):
         v = {"d": [round(r["p"], 1) if r.get("did") else None, round(r["s"], 1) if r.get("sid") else None]}
         for a, n in (("w", 7), ("m", 30), ("y", 365)):
             v[a] = [mean(r["k"], q, n) if r.get(i) else None for q, i in (("p", "did"), ("s", "sid"))]
-        rows.append(dict(k=r["k"], n=r["n"], x=int(r["dex"]), m=int(r["main"]), oi=round(r["oi"]), v=v))
+        rows.append(dict(k=r["k"], n=r["n"], l=logo(r["k"]), x=int(r["dex"]), m=int(r["main"]), oi=round(r["oi"]), v=v))
     main_ = [r for r in rows if r["m"]]
     tot = lambda r: (r["v"]["d"][0] or 0) + (r["v"]["d"][1] or 0)  # noqa: E731
     L = sorted(main_, key=tot, reverse=True)
@@ -394,7 +409,7 @@ def exchanges(lang, E=None, Q=None):
            f"Past 24 hours. {top['n']} leads with {m(tot(top))}. Hyperliquid did {m(tot(h))}, no. {rank}, or {tot(h) / tot(top) * 100:.0f}% of {top['n']}.")
     H = tabs("/btc/exchanges.html", zh)
     H += (f'<header class="ph"><div><h1>{T("交易所成交额排行", "Exchanges by volume")}</h1><p class="sub" id="st">{st}</p></div><div class="pf"><b class="n" id="rk">{T(f"第 {rank} 名", f"No. {rank}")}</b><small id="rn">{T(f"Hyperliquid，{len(L)} 家里", f"Hyperliquid, of {len(L)}")}</small></div></header>')
-    noj = "".join(f'<div{" class=me" if r is h else ""}><span class="k n">{i + 1}</span><span class="nm">{esc(r["n"])}</span><span class="br"><i style="width:{(r["v"]["d"][0] or 0) / tot(top) * 100:.2f}%"></i><u style="width:{(r["v"]["d"][1] or 0) / tot(top) * 100:.2f}%"></u></span><b class="t n">{m(tot(r)).replace("美元", "")}</b><span></span><span></span><span></span></div>' for i, r in enumerate(L[:20]))
+    noj = "".join(f'<div{" class=me" if r is h else ""}><span class="k n">{i + 1}</span><span class="nm">{mark(r["k"])}{esc(r["n"])}</span><span class="br"><i style="width:{(r["v"]["d"][0] or 0) / tot(top) * 100:.2f}%"></i><u style="width:{(r["v"]["d"][1] or 0) / tot(top) * 100:.2f}%"></u></span><b class="t n">{m(tot(r)).replace("美元", "")}</b><span></span><span></span><span></span></div>' for i, r in enumerate(L[:20]))
     H += (f'<section class="xr"><div class="cts">{seg("kd", [("a", T("合计", "Total")), ("p", T("合约", "Perpetuals")), ("s", T("现货", "Spot"))])}{seg("pd", [("d", T("24 小时", "24h")), ("w", T("7 天", "7d")), ("m", T("30 天", "30d")), ("y", T("一年", "1y"))])}'
           f'{seg("sc", [("0", T("高可信度", "Trusted")), ("1", T("全部", "All"))])}<span class="r" id="sb"></span></div><h2 data-s="rank" data-at="sb" hidden>{T("交易所成交额排行", "Exchanges by volume")}</h2>'
           f'<div class="lg" id="xg" style="margin-bottom:8px"><span><i style="background:var(--violet)"></i>{T("合约", "Perpetuals")}</span><span><i style="background:var(--sky)"></i>{T("现货", "Spot")}</span></div>'
@@ -412,13 +427,13 @@ def exchanges(lang, E=None, Q=None):
           f'<div class="cts" style="margin-top:16px"><select id="vs" aria-label="{T("和哪家比", "Compare with")}">{"".join(f"<option value={r["k"]}>{esc(r["n"])}</option>" for r in ok)}</select>{seg("hm", [("r", T("占比", "Share")), ("v", T("成交额", "Volume"))])}<span class="r" id="hb"></span></div>'
           f'<div class="lg" id="hlg"></div><svg class="ch" id="hv" style="height:340px;margin-top:8px" role="img" aria-label="{T("Hyperliquid 合约成交额对比", "Hyperliquid perpetuals volume compared")}"></svg><p class="sub" id="hs" style="margin-top:14px"></p></section>')
 
-    turn = sorted(((r["n"], round(r["v"]["d"][0] / r["oi"], 2), int(r["k"] == HL)) for r in sorted(rows, key=lambda r: -(r["v"]["d"][0] or 0))[:24] if r["oi"] and r["v"]["d"][0]), key=lambda x: x[1])
+    turn = sorted(((r["n"], round(r["v"]["d"][0] / r["oi"], 2), int(r["k"] == HL), r["k"]) for r in sorted(rows, key=lambda r: -(r["v"]["d"][0] or 0))[:24] if r["oi"] and r["v"]["d"][0]), key=lambda x: x[1])
     cap = 12
     ht = next(t[1] for t in turn if t[2])
     hot = [t for t in turn if t[1] > 8]
     H += (f'<section><h2 data-s="turn">{T("成交额可以刷，看它是未平仓的几倍", "Volume can be faked: compare it with open interest")}</h2>'
           f'<p class="sub">{T(f"未平仓是还没了结的合约总额，要真押保证金，比成交额难造假。Hyperliquid 一天的成交是未平仓的 {ht:.1f} 倍。倍数特别高，可能是高频交易多，也可能是自己和自己成交，光看这个数分不出来。合约成交额前 {len(turn)} 名里，有 {len(hot)} 家超过 8 倍。", f"Open interest is the value of contracts still open. It ties up real margin, so it is harder to fake than volume. Hyperliquid trades {ht:.1f}× its open interest a day. A very high multiple can mean busy high-frequency traders or an exchange trading with itself; the figure alone cannot tell. Of the {len(turn)} largest by perpetuals volume, {len(hot)} are above 8×.")}</p>'
-          '<div class="bk">' + "".join(f'<div style="grid-template-columns:150px 1fr 92px"{" class=on" if t[2] else ""}><span>{esc(t[0])}</span><i class="b" style="width:{min(1, t[1] / cap) * 100:.1f}%;--c:{"var(--amber)" if t[2] else "var(--violet)"}"></i><b>{">100" if t[1] > 100 else f"{t[1]:.1f}"}×</b></div>' for t in turn) + "</div></section>")
+          '<div class="bk">' + "".join(f'<div class="lo{" on" if t[2] else ""}"><span>{mark(t[3])}{esc(t[0])}</span><i class="b" style="width:{min(1, t[1] / cap) * 100:.1f}%;--c:{"var(--amber)" if t[2] else "var(--violet)"}"></i><b>{">100" if t[1] > 100 else f"{t[1]:.1f}"}×</b></div>' for t in turn) + "</div></section>")
     dexs = [r for r in P if r["x"]]
     qas = [(T("Hyperliquid 是什么？", "What is Hyperliquid?"), T(f"一家链上永续合约交易所，订单和成交都记录在自己的区块链上，用户用钱包交易，资金不交给平台保管。过去 24 小时合约成交 {m(h['v']['d'][0])}，未平仓 {m(h['oi'])}，在表里的合约成交额排第 {prank}。它也有现货，规模小得多，只有 {m(h['v']['d'][1] or 0)}。",
                                                                 f"An on-chain exchange for perpetual futures: orders and trades are recorded on its own blockchain, and users trade from a wallet without handing funds to the exchange. In the past 24 hours it did {m(h['v']['d'][0])} of perpetuals with {m(h['oi'])} of open interest, no. {prank} in this list. Its spot market is far smaller, at {m(h['v']['d'][1] or 0)}.")),
