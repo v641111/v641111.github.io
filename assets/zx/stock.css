@@ -17,6 +17,14 @@ svg.c{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crossh
 svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
 .light svg text{fill:var(--ltm)}
 #pc{height:clamp(230px,calc(100svh - 400px),520px);margin-top:14px}
+/* the four answers of an A-share page, before the chart */
+.an{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,2.4vw,40px);padding:0 var(--pad);margin-top:26px}
+.an>div{border-top:2px solid var(--violet);padding-top:12px}
+.an h2{font-size:var(--s2);font-weight:500;color:var(--mid);letter-spacing:0;line-height:1.5}
+.an div p{font-size:var(--s4);font-weight:700;line-height:1.4;margin:2px 0 6px}
+.an div span{display:block;font-size:var(--s2);line-height:1.65;color:var(--mid)}
+.ins{grid-column:1/-1;margin-top:18px;font-size:var(--s2);color:var(--mid)}
+.ins a{color:var(--sky);margin-right:16px}
 .rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px clamp(28px,4vw,64px);padding:30px var(--pad) clamp(44px,6vw,80px)}
 .rl h2{letter-spacing:0;line-height:1.5;font-size:var(--s2);font-weight:500;color:var(--mid)}
 .rl p{font-size:var(--s3);font-weight:700;line-height:1.5}
@@ -46,6 +54,14 @@ svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
 .mix{margin-top:26px;display:grid;gap:10px;max-width:900px;font-size:var(--s2)}
 .mix div{display:grid;grid-template-columns:minmax(110px,240px) 1fr 60px;gap:16px;align-items:center}
 .mix i{display:block;height:10px;border-radius:2px;background:var(--violet)}.mix b{text-align:right}
+.src{margin-top:30px;display:grid;gap:16px;max-width:1000px}
+.src div{display:grid;grid-template-columns:minmax(200px,260px) 1fr 74px;gap:16px;align-items:center}
+.src span{font-weight:700}.src em{display:block;font-style:normal;font-weight:400;font-size:var(--s1);color:var(--dim)}
+.src u{position:relative;height:22px;text-decoration:none;background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
+.src i{position:absolute;top:0;bottom:0;border-radius:2px}
+.src .p{left:50%;background:var(--up)}.src .m{right:50%;background:var(--dn)}
+.src b{text-align:right;font-size:var(--s3)}
+.dv{overflow-y:hidden}.dv td:last-child{font-family:var(--num);color:var(--mid)}
 .two{display:grid;grid-template-columns:1.35fr 1fr;gap:40px clamp(32px,5vw,80px);margin-top:34px}
 .two>div{min-width:0}
 .two h3{margin-bottom:4px}.two p{font-size:var(--s2);color:var(--mid);margin-bottom:14px}
@@ -64,6 +80,8 @@ svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
  #pc{height:300px}.rl,.two,.eq,.fx{grid-template-columns:1fr}.fx dl{grid-template-columns:1fr 1fr}
  .eq{gap:10px}.eq>div+div:has(h3){margin-top:18px}.mix div{grid-template-columns:minmax(0,1.2fr) 1fr 52px}
  .ah a{display:inline-block;margin-left:0}
+ .an{grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:20px}.an div p{font-size:var(--s3)}.an div span{font-size:var(--s1)}.ins{margin-top:0}
+ .src div{grid-template-columns:104px 1fr 56px;gap:12px}
  .pt{margin-right:calc(-1*var(--pad))}
  .tb{margin-right:calc(-1*var(--pad))}
  .pt td:first-child,.pt th:first-child,.tb td:first-child,.tb th:first-child{position:sticky;left:0;background:var(--ink);z-index:1}

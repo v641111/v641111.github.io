@@ -21,6 +21,7 @@ Sources, all reachable from outside China (the build runs in GitHub Actions):
                              chairman, controlling holder, revenue mix, concepts
                              (no profile prose is copied)
       RPT_LIFT_STAGE         lockup expiries in the next year
+      dividends, report days, forecasts, shareholders: see a_stock_more.py
   * Tencent fqkline: 5 years of forward-adjusted (qfq) daily closes per stock.
 
 Chinese only, like the rest of /a-share/ (ZH_ONLY in generate_site.py).
@@ -47,6 +48,7 @@ import gen_us_stocks as us  # noqa: E402
 import seo  # noqa: E402
 import zx_ui  # noqa: E402
 import a_stock_page  # noqa: E402
+import a_stock_more  # noqa: E402
 import fresh  # noqa: E402
 sys.argv = _argv
 g, esc = gh.g, gh.esc
@@ -129,15 +131,21 @@ def latest_valuation():
 
 
 def results(dates):
-    out = {}
-    for d in dates:
+    def one(d):
         try:
-            rows = em("RPT_LICO_FN_CPD", f"(REPORTDATE='{d}')",
+            return em("RPT_LICO_FN_CPD", f"(REPORTDATE='{d}')",
                       "SECURITY_CODE,REPORTDATE,BASIC_EPS,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT,WEIGHTAVG_ROE,YSTZ,SJLTZ,"
                       "BPS,XSMLL,ASSIGNDSCRPT,ZXGXL,DATATYPE,NOTICE_DATE,MGJYXJJE")
         except Exception as e:  # noqa: BLE001
             print(f"  results {d} failed: {str(e)[:60]}")
-            continue
+            return None
+    out = {}
+    with cf.ThreadPoolExecutor(4) as ex:
+        got = dict(zip(dates, ex.map(one, dates)))
+    for d in dates:
+        rows = got[d] if got[d] is not None else one(d)
+        if rows is None:    # a missing year would shorten every dividend record and empty the dividend screens
+            raise RuntimeError(f"no results for {d}; keeping the old pages")
         for r in rows:
             out.setdefault(r["SECURITY_CODE"], {})[d] = r
     return out
@@ -336,9 +344,9 @@ def main():
     today = datetime.datetime.now(CN).date()
     old = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else {}
     cache = os.environ.get("A_CACHE")
-    mark = fresh.look("gen_a_stocks.py", "a_stock_page.py", "stock_page.py", "gen_a_screens.py", "a_list_page.py")
+    mark = fresh.look("gen_a_stocks.py", "a_stock_page.py", "a_stock_more.py", "stock_page.py", "gen_a_screens.py", "a_list_page.py")
     if cache and os.path.exists(cache):
-        asof, V, R, P, LIFT, PX, VH = pickle.load(open(cache, "rb"))
+        asof, V, R, P, LIFT, PX, VH, X = pickle.load(open(cache, "rb"))
     else:
         asof, V = latest_valuation()
         log(f"valuation {asof}: {len(V)} stocks")
@@ -365,6 +373,8 @@ def main():
         log(f"results for {len(R)} stocks")
         P = profiles(uni)
         log(f"profiles {len(P)}")
+        X = a_stock_more.fetch(sys.modules[__name__], today)
+        log(f"dividends {len(X['div'])}, booked report days {len(X['due'])}, forecasts {len(X['fc'])}, holders {len(X['hold'])}")
         start = (today - datetime.timedelta(days=5 * 365 + 10)).isoformat()
         PX, VH = {}, {}
         secu = {c: V[c]["SECUCODE"] for c in uni}
@@ -383,6 +393,7 @@ def main():
             return c, px, vh
         with cf.ThreadPoolExecutor(8) as ex:
             for k, (c, px, vh) in enumerate(ex.map(one, uni), 1):
+                px = [x for x in px or [] if x[0] <= asof]      # no half-finished day
                 if px:
                     PX[c] = px
                 if vh:
@@ -390,7 +401,7 @@ def main():
                 if k % 100 == 0 or k == len(uni):
                     log(f"prices {k}/{len(uni)} ({len(PX)} ok, {len(VH)} valuation histories)")
         if cache:
-            pickle.dump((asof, V, R, P, LIFT, PX, VH), open(cache, "wb"))
+            pickle.dump((asof, V, R, P, LIFT, PX, VH, X), open(cache, "wb"))
     cbd = json.load(open(cb.DATA, encoding="utf-8"))
     bonds = {}
     for b in cbd["bonds"]:
@@ -418,6 +429,12 @@ def main():
                     b=[(round(ev[k][1], 3) if ev.get(k) and ev[k][1] is not None else None) for k in keys])
         if px:
             ST[c] = stats(px)
+    import gen_a_screens as scr
+    F = scr.factors(asof, V, R, [c for c in uni if c in H], today, H)
+    IN = {}
+    for k, short, _, pick, *_ in scr.STRATS:
+        for x in pick(F):
+            IN.setdefault(x["c"], []).append((k, short))
     rows = []
     for c in uni:
         if c not in H:
@@ -429,7 +446,7 @@ def main():
         rows.append(dict(c=c, n=v["SECURITY_NAME_ABBR"], ind=v.get("BOARD_NAME"), p=num(v["CLOSE_PRICE"]),
                          chg=num(v["CHANGE_RATE"]), mc=num(v["TOTAL_MARKET_CAP"]), pe=num(v["PE_TTM"]), pb=num(v["PB_MRQ"]),
                          r1y=(ST.get(c) or {}).get("r1y"), pep=pctl(h["e"], num(v["PE_TTM"])),
-                         dy=num(last.get("ZXGXL")) if last else None))
+                         dy=(lambda d: d / num(v["CLOSE_PRICE"]) * 100 if d and num(v["CLOSE_PRICE"]) else None)(scr.trailing(r)[0])))
     by_ind = {}
     for r in rows:
         by_ind.setdefault(r["ind"], []).append(r)
@@ -439,14 +456,12 @@ def main():
         i = next((k for k, x in enumerate(mine) if x["c"] == c), 0)
         peers = [x for x in mine[max(0, i - 5): i + 6] if x["c"] != c][:10]
         a_stock_page.write(c, V[c], P.get(c) or (old.get("prof") or {}).get(c, {}), R.get(c, {}), LIFT.get(c, []),
-             bonds.get(c), ST.get(c), H[c], peers, asof, sys.modules[__name__])
+             bonds.get(c), ST.get(c), H[c], peers, asof, sys.modules[__name__], X, r["dy"], scr.trailing(R.get(c, {}))[1], IN.get(c, []))
     try:  # classic screens (/zh/a-share/stock/<key>.html) from the same downloads
-        import gen_a_screens as scr
-        scr.run(asof, V, R, [r["c"] for r in rows], today)
+        scr.run(asof, V, R, [r["c"] for r in rows], today, F=F)
     except Exception as e:  # noqa: BLE001
         print(f"::warning::A-share screens not refreshed: {str(e)[:120]}")
     import a_list_page
-    import gen_a_screens as scr
     a_list_page.write(rows, asof, {c: P.get(c) or (old.get("prof") or {}).get(c) for c in uni}, sys.modules[__name__], scr,
                       json.load(open(scr.DATA, encoding="utf-8")))
     keep = {r["c"] for r in rows}

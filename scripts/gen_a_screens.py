@@ -75,8 +75,18 @@ def weekly_stats(h):
     return (p[-1] / p[0] - 1) * 100, statistics.pstdev(r) * (52 ** 0.5) * 100
 
 
-def factors(asof, V, R, codes, today):
-    """One row of screening inputs per stock."""
+def trailing(rep):
+    """(cash per share: latest annual plan plus later interim plans, the newest plan with cash) from a stock's reports."""
+    yr = max((d for d in rep if d.endswith("12-31")), default=None)
+    if not yr:
+        return 0.0, None
+    use = [yr] + sorted(d for d in rep if d > yr)
+    plans = [rep[d].get("ASSIGNDSCRPT") for d in use if dps_of(rep[d].get("ASSIGNDSCRPT")) > 0]
+    return sum(dps_of(x) for x in plans), plans[-1] if plans else None
+
+
+def factors(asof, V, R, codes, today, hist=None):
+    """One row of screening inputs per stock. hist: histories by code, else read from the pages."""
     out = []
     for c in codes:
         v = V.get(c)
@@ -97,7 +107,7 @@ def factors(asof, V, R, codes, today):
         p = A.num(v["CLOSE_PRICE"])
         if not p:
             continue
-        dps = dps_of(a.get("ASSIGNDSCRPT")) + sum(dps_of(rep[d].get("ASSIGNDSCRPT")) for d in interim)
+        dps = trailing(rep)[0]
         paid = 0
         for d in years[:5]:
             if dps_of(rep[d].get("ASSIGNDSCRPT")) > 0:
@@ -108,7 +118,7 @@ def factors(asof, V, R, codes, today):
         roe_q = A.num(q.get("WEIGHTAVG_ROE"))
         eps = A.num(a.get("BASIC_EPS"))
         ocf = A.num(a.get("MGJYXJJE"))
-        h = A.old_hist(c)
+        h = hist.get(c) if hist else A.old_hist(c)
         r1y, vol = weekly_stats(h)
         pe = A.num(v["PE_TTM"])
         out.append(dict(
@@ -521,8 +531,8 @@ def build(asof, F):
     return res, d
 
 
-def run(asof, V, R, codes, today, write_list=False):
-    F = factors(asof, V, R, codes, today)
+def run(asof, V, R, codes, today, write_list=False, F=None):
+    F = F or factors(asof, V, R, codes, today)
     if len(F) < 500:
         raise RuntimeError(f"only {len(F)} stocks with data; keeping the old screens")
     res, d = build(asof, F)
