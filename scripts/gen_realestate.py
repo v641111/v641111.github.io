@@ -46,6 +46,8 @@ import tools_ui as ui  # noqa: E402
 import zx_ui as zui  # noqa: E402
 import seo  # noqa: E402
 import zx_index as zx  # noqa: E402
+import acs_metro  # noqa: E402
+import re_tools  # noqa: E402
 sys.argv = _argv
 g, esc = gh.g, gh.esc
 
@@ -58,6 +60,10 @@ ZHVI_SFR = ZILLOW + "zhvi/Metro_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv"     
 ZHVI_CONDO = ZILLOW + "zhvi/Metro_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month.csv"    # condos / co-ops only
 ZORI_SFR = ZILLOW + "zori/Metro_zori_uc_sfr_sm_month.csv"                          # single-family rents
 ZORI_MFR = ZILLOW + "zori/Metro_zori_uc_mfr_sm_month.csv"                          # apartment rents (condo proxy)
+ZHVF = ZILLOW + "zhvf_growth/Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"   # forecast change in home value, one year
+HEAT = ZILLOW + "market_temp_index/Metro_market_temp_index_uc_sfrcondo_month.csv"            # 0-100, buyers' to sellers' market
+STL = ZILLOW + "mean_sale_to_list/Metro_mean_sale_to_list_uc_sfrcondo_sm_month.csv"          # sale price / list price
+ABOVE = ZILLOW + "pct_sold_above_list/Metro_pct_sold_above_list_uc_sfrcondo_sm_month.csv"    # share sold above the list price
 SITE = "https://zxcapitalgroup.com"
 
 # Case-Shiller 20-city composite members (seasonally adjusted series)
@@ -182,6 +188,19 @@ def zillow(url):
     return out
 
 
+def zlast(url, k=1.0, nd=0):
+    """{'seattle, wa': (latest month, value, value a year earlier)}"""
+    rows = list(csv.reader(io.StringIO(get(url, timeout=180))))
+    head = rows[0]
+    cols = [i for i, h in enumerate(head) if h[:2] == "20"]
+    f = lambda s: round(float(s) * k, nd or None) if s else None  # noqa: E731
+    out = {}
+    for r in rows[1:]:
+        if r[cols[-1]]:
+            out[r[2].lower()] = (head[cols[-1]][:7], f(r[cols[-1]]), f(r[cols[-13]]) if len(cols) > 12 else None)
+    return out
+
+
 def ratio(hv, rv):
     """price-to-rent: home value / a year's rent, over the months both exist"""
     h = dict(hv)
@@ -202,6 +221,10 @@ def collect():
         mh_f = ex.submit(rdc, "RDC_Inventory_Core_Metrics_Metro_History.csv")
         zv, zr, zvs, zvc, zrs, zrm = [f.result() for f in zf]
         mh = mh_f.result()
+    with cf.ThreadPoolExecutor(4) as ex:
+        z1, z2, z3, z4 = [ex.submit(zlast, *a) for a in ((ZHVF, 1, 1), (HEAT,), (STL, 100, 1), (ABOVE, 100, 1))]
+        fcast, heat, stl, above = z1.result(), z2.result(), z3.result(), z4.result()
+    acs = acs_metro.ensure()
     hist = {}
     for r in mh:
         hist.setdefault(r["cbsa_code"], []).append([f"{r['month_date_yyyymm'][:4]}-{r['month_date_yyyymm'][4:]}",
@@ -309,8 +332,10 @@ def collect():
         hv, rv = zv.get(k) or [], zr.get(k) or []
         ix = {"sfr": type_eval(zvs.get(k) or [], zrs.get(k) or [], st_, "sfr"),
               "condo": type_eval(zvc.get(k) or [], zrm.get(k) or [], st_, "condo")}
-        m += [ix["sfr"]["score"] if ix["sfr"] else None]
-        detail[m[0]] = dict(zhvi=hv, zori=rv, ratio=ratio(hv, rv), hist=hist.get(m[0], []), zx=ix,
+        ht, fc = heat.get(k), fcast.get(k)
+        m += [ix["sfr"]["score"] if ix["sfr"] else None, ht[1] if ht else None, fc[1] if fc else None]
+        lt = lambda t: (t.get(k) or [(0, None)])[-1][1]  # noqa: E731
+        detail[m[0]] = dict(like=(lt(zvs), lt(zrs), lt(zvc), lt(zrm)), heat=ht, stl=stl.get(k), above=above.get(k), acs=acs["m"].get(m[0]), zhvi=hv, zori=rv, ratio=ratio(hv, rv), hist=hist.get(m[0], []), zx=ix,
                             sfr=[x for x in (zvs.get(k) or []) if x[0] >= "2000-01"], condo=[x for x in (zvc.get(k) or []) if x[0] >= "2000-01"])
     us_z = dict(zhvi=zv["united states"], zori=zr["united states"], ratio=ratio(zv["united states"], zr["united states"]))
     us_types = {"sfr": type_eval(zvs["united states"], zrs["united states"], "", "sfr"),
@@ -341,8 +366,10 @@ def collect():
              mort_last=list(mort_w[-1]), mort_yago=yago[-1] if yago else None, aff=aff, inc_last=inc_last,
              rdc_us=rdc_us, rdc_month=rdc_month, metros=metros, zmonth=us_z["zhvi"][-1][0],
              zus=dict(zhvi=us_z["zhvi"][-1][1], zori=us_z["zori"][-1][1], ratio=us_z["ratio"][-1][1]),
+             acs=dict(us=acs["us"], y1=acs["y1"], y5=acs["y5"]),
+             like=[t["united states"][-1][1] for t in (zvs, zrs, zvc, zrm)], heat=heat["united states"], fc=[fcast["united states"][0], fcast["united states"][1]],
              zx=dict(now=zx_now, rows=zx_rows, hist=[round(v, 2) for v in zx_hist], types=us_types))
-    d["sig"] = hashlib.md5(json.dumps([us[-1], mort_w[-1], rdc_month, aff[-1], cs["c20"][-1], d["zmonth"], 3]).encode()).hexdigest()[:12]
+    d["sig"] = hashlib.md5(json.dumps([us[-1], mort_w[-1], rdc_month, aff[-1], cs["c20"][-1], d["zmonth"], d["heat"], d["fc"], acs["y1"], acs["y5"], 5]).encode()).hexdigest()[:12]
     log(f"CS {us[-1]}  mortgage {mort_w[-1]}  RDC {rdc_month}  metros {len(metros)} counties {len(cty)} zips {len(zp)}")
     return d, cty, zp, detail, us_z
 
@@ -406,7 +433,9 @@ def header(zh, p, path, title, lede, meta, crumb_mid=None):
 def subnav(zh, p, cur):
     items = [("/realestate/", T(zh, "房价指数", "Price index")), ("/realestate/zx-index/", T(zh, "珍兴买房指数", "ZX Buy Index")),
              ("/realestate/map/", T(zh, "在售房价地图", "For-sale map")),
-             ("/realestate/metros/", T(zh, "城市排行", "Metro ranking"))]
+             ("/realestate/metros/", T(zh, "城市排行", "Metro ranking")),
+             ("/realestate/afford/", T(zh, "我能买哪里", "What can I buy")), ("/realestate/rent-or-buy/", T(zh, "买还是租", "Rent or buy")),
+             ("/realestate/compare/", T(zh, "城市对比", "Compare cities"))]
     return '<nav class="re-tabs">' + "".join(
         f'<a href="{p}{h}"{" class=on" if h == cur else ""}>{n}</a>' for h, n in items) + "</nav>"
 
@@ -417,12 +446,12 @@ def h2(t, sub="", id_=""):
     return f'<h2{i} class="re-h2">{t}</h2>{s}'
 
 
-def finish(h, lang, path, ld, js="", data=None, first=None):
+def finish(h, lang, path, ld, code="", data=None, first=None, js=(), css=()):
     out = gh.close(h, lang, ld)
-    if data is not None or js:
+    if data is not None or code:
         out = out.replace("</body>", "<script>var RE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-                          + f';</script><script src="{asset("re-chart.js", zui.recolour(CHART_JS))}"></script><script>' + js + "</script></body>")
-    out = zui.reskin(out, lang, path, path[3:] if lang == "zh" else path, js=("home-data.js", "re-hero.js", "pshare.js") if first else ("pshare.js",), data=first)
+                          + f';</script><script src="{asset("re-chart.js", zui.recolour(CHART_JS))}"></script><script>' + code + "</script></body>")
+    out = zui.reskin(out, lang, path, path[3:] if lang == "zh" else path, js=("home-data.js", "re-hero.js", "pshare.js") if first else (*js, "pshare.js"), css=css or ("re-tools.css",), data=first)
     g.page(path.lstrip("/") + "index.html", out)
     return path
 
@@ -495,6 +524,7 @@ def page_hub(lang, d):
               f"<strong>ZX Home-Buying Index</strong> · {zname(zn['score'], zh)}: prices and mortgage rates in one timing score (single-family, 20% down, 0-100)")
           + f'</span><em>{T(zh, "看模型 →", "See the model →")}</em></a>')
 
+    h += re_tools.hub_html(zh, p, d)
     h += h2(T(zh, "Case-Shiller 全美房价指数", "Case-Shiller national index"),
             T(zh, "2000 年 1 月 = 100，未经季节调整。切换“扣除通胀”看按今天物价折算的实际房价。", "January 2000 = 100, not seasonally adjusted. Switch to “after inflation” for the index in today's prices."))
     h += ('<div class="re-card"><div class="re-ctl" data-for="c-us">'
@@ -592,9 +622,9 @@ def page_metros(lang, d):
     h += ('<div class="re-ctl re-mctl">'
           f'<input id="m-q" type="search" placeholder="{T(zh, "搜索城市，例如 Seattle、纽约", "Search a metro, e.g. Seattle")}">'
           f'<span class="re-seg" id="m-n"><button data-v="100" class="on">{T(zh, "前 100 大", "Top 100")}</button><button data-v="300">{T(zh, "前 300 大", "Top 300")}</button><button data-v="0">{T(zh, "全部", "All")} {len(ms)}</button></span></div>')
-    head = T(zh, ["规模排名", "都市区", "挂牌中位价", "同比", "每平方英尺", "月租金", "租售比", "买房指数", "在售房源", "在售同比", "在售天数", "降价占比"],
-             ["Size rank", "Metro area", "Median list price", "1 yr", "Per sq ft", "Rent / mo", "Price / rent", "Buy index", "For sale", "For sale 1 yr", "Days on market", "Price cuts"])
-    keys = [3, 1, 4, 5, 6, 13, 14, 15, 7, 8, 9, 10]
+    head = T(zh, ["规模排名", "都市区", "挂牌中位价", "同比", "每平方英尺", "月租金", "租售比", "买房指数", "冷热指数", "一年预测", "在售房源", "在售同比", "在售天数", "降价占比"],
+             ["Size rank", "Metro area", "Median list price", "1 yr", "Per sq ft", "Rent / mo", "Price / rent", "Buy index", "Heat", "1-yr forecast", "For sale", "For sale 1 yr", "Days on market", "Price cuts"])
+    keys = [3, 1, 4, 5, 6, 13, 14, 15, 16, 17, 7, 8, 9, 10]
     h += '<div class="ut re-t re-sort" id="m-tbl"><table><thead><tr>' + "".join(f'<th data-i="{i}" data-k="{k}">{x}</th>' for i, (x, k) in enumerate(zip(head, keys))) + "</tr></thead><tbody>"
     for m in big:
         h += metro_row(m, zh)
@@ -625,6 +655,7 @@ def metro_row(m, zh):
             f'<td data-v="{price or 0}">{usd(price)}</td><td data-v="{yy if yy is not None else -999}" class="{cls(yy)}">{pct(yy)}</td>'
             f'<td data-v="{ppsf or 0}">{usd(ppsf)}</td><td data-v="{rent or ''}">{usd(rent)}</td><td data-v="{'' if rr is None else rr}">{"—" if rr is None else f"{rr:.1f}"}</td>'
             f'<td data-v="{'' if zs is None else zs}">{"—" if zs is None else f'<b class="zx-s" style="--zc:{ZCOL[zx.zone(zs)]}">{zs:.0f}</b>'}</td>'
+            f'<td data-v="{'' if m[16] is None else m[16]}">{"—" if m[16] is None else m[16]}</td><td data-v="{'' if m[17] is None else m[17]}" class="{cls(m[17])}">{pct(m[17])}</td>'
             f'<td data-v="{act or 0}">{act or 0:,}</td>'
             f'<td data-v="{ayy if ayy is not None else -999}" class="{cls(ayy)}">{pct(ayy)}</td><td data-v="{dom or 0}">{dom if dom is not None else "—"}</td>'
             f'<td data-v="{cut or 0}">{"—" if cut is None else f"{cut:.1f}%"}</td></tr>')
@@ -731,11 +762,12 @@ def living(zh, p, slug, nm):
              f'Beyond house prices: <a href="{col}">cost of living</a> compares countries, and the <a href="{fc}">FIRE city ranking</a> scores ten cities.')
 
 
-def page_metro(lang, d, m, det, us_z, city_zips, imgs):
+def page_metro(lang, d, m, det, us_z, city_zips, imgs, city=None, verdict=None):
     zh = lang == "zh"
     p = "/zh" if zh else ""
     code, title, mzh, rank, price, yy, ppsf, act, ayy, dom, cut, pend, sl, rent, rr = m[:15]
     path = f"{p}/realestate/metros/{sl}/"
+    row = city
     city, st = principal(title)
     nm = metro_name(m, zh)
     mon = month_label(d["rdc_month"], zh)
@@ -807,6 +839,7 @@ def page_metro(lang, d, m, det, us_z, city_zips, imgs):
                 T(zh, f"左：Zillow 典型月租金（2015 年起）。右：租售比 = 典型房屋价值 ÷ 一年租金，越高说明相对租金房子越贵、买来出租的回报越低；灰线为全美。", "Left: Zillow typical monthly rent (since 2015). Right: price-to-rent = typical home value ÷ a year's rent; higher means homes are dear relative to rents and buying to let yields less. Grey: the US."))
         h += ('<div class="re-two"><div class="re-card"><div id="c-rent" class="re-ch sm"></div></div>'
               '<div class="re-card"><div id="c-rr" class="re-ch sm"></div></div></div>')
+    h += re_tools.metro_html(zh, p, d, m, det, nm if zh else city, row, verdict)
     h += metro_zx_html(zh, p, det, nm if zh else city)
     if len(hi) > 12:
         h += h2(T(zh, "在售市场", "The for-sale market"), T(zh, "Realtor.com 月度数据：在售房源越多、在售天数越长、降价占比越高，买方议价空间越大。", "Realtor.com monthly: more listings, longer days on market and more price cuts give buyers more room to negotiate."))
@@ -1325,7 +1358,7 @@ function cl(v){return (v||0)>0.05?'re-up':(v||0)<-0.05?'re-dn':'re-fl'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var ZC=['#eb6263','#f59a9a','#94a3b8','#6aabf1','#338ced'];
 function row(m){var nm=ZHP&&m[2]?esc(m[2])+' <span class="mut">'+esc(m[1])+'</span>':esc(m[1]);
-return '<tr><td data-v="'+(m[3]||9999)+'">'+(m[3]||'—')+'</td><td data-v="'+esc(m[1])+'" class="re-nm"><a href="'+(ZHP?'/zh':'')+'/realestate/metros/'+m[12]+'/">'+nm+'</a></td><td data-v="'+(m[4]||0)+'">'+usd(m[4])+'</td><td data-v="'+(m[5]==null?-999:m[5])+'" class="'+cl(m[5])+'">'+pc(m[5])+'</td><td data-v="'+(m[6]||0)+'">'+usd(m[6])+'</td><td data-v="'+(m[13]||'')+'">'+usd(m[13])+'</td><td data-v="'+(m[14]==null?'':m[14])+'">'+(m[14]==null?'—':m[14].toFixed(1))+'</td><td data-v="'+(m[15]==null?'':m[15])+'">'+(m[15]==null?'—':'<b class="zx-s" style="--zc:'+ZC[m[15]<20?0:m[15]<40?1:m[15]<60?2:m[15]<80?3:4]+'">'+Math.round(m[15])+'</b>')+'</td><td data-v="'+(m[7]||0)+'">'+(m[7]||0).toLocaleString('en-US')+'</td><td data-v="'+(m[8]==null?-999:m[8])+'" class="'+cl(m[8])+'">'+pc(m[8])+'</td><td data-v="'+(m[9]||0)+'">'+(m[9]==null?'—':m[9])+'</td><td data-v="'+(m[10]||0)+'">'+(m[10]==null?'—':m[10].toFixed(1)+'%')+'</td></tr>'}
+return '<tr><td data-v="'+(m[3]||9999)+'">'+(m[3]||'—')+'</td><td data-v="'+esc(m[1])+'" class="re-nm"><a href="'+(ZHP?'/zh':'')+'/realestate/metros/'+m[12]+'/">'+nm+'</a></td><td data-v="'+(m[4]||0)+'">'+usd(m[4])+'</td><td data-v="'+(m[5]==null?-999:m[5])+'" class="'+cl(m[5])+'">'+pc(m[5])+'</td><td data-v="'+(m[6]||0)+'">'+usd(m[6])+'</td><td data-v="'+(m[13]||'')+'">'+usd(m[13])+'</td><td data-v="'+(m[14]==null?'':m[14])+'">'+(m[14]==null?'—':m[14].toFixed(1))+'</td><td data-v="'+(m[15]==null?'':m[15])+'">'+(m[15]==null?'—':'<b class="zx-s" style="--zc:'+ZC[m[15]<20?0:m[15]<40?1:m[15]<60?2:m[15]<80?3:4]+'">'+Math.round(m[15])+'</b>')+'</td><td data-v="'+(m[16]==null?'':m[16])+'">'+(m[16]==null?'—':m[16])+'</td><td data-v="'+(m[17]==null?'':m[17])+'" class="'+cl(m[17])+'">'+pc(m[17])+'</td><td data-v="'+(m[7]||0)+'">'+(m[7]||0).toLocaleString('en-US')+'</td><td data-v="'+(m[8]==null?-999:m[8])+'" class="'+cl(m[8])+'">'+pc(m[8])+'</td><td data-v="'+(m[9]||0)+'">'+(m[9]==null?'—':m[9])+'</td><td data-v="'+(m[10]||0)+'">'+(m[10]==null?'—':m[10].toFixed(1)+'%')+'</td></tr>'}
 function render(){var Q=q.toLowerCase(),rs=RE.rows.filter(function(m){return (!lim||(m[3]||9999)<=lim)&&(!Q||m[1].toLowerCase().indexOf(Q)>=0||(m[2]&&m[2].indexOf(q)>=0))});
 body.innerHTML=rs.map(row).join('');var th=tb.querySelector('th.s0,th.s1');if(th){var c=th.className;th.classList.remove('s0','s1');th.classList.add(c.indexOf('s1')>=0?'s0':'s1');th.click()}}
 document.getElementById('m-n').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});lim=+b.dataset.v;render()});
@@ -1397,7 +1430,7 @@ if(hit.length===1){map.flyTo({center:[hit[0][2],hit[0][1]],zoom:11.5});return}va
 
 
 # ---------------------------------------------------------------- sitemap / main
-PAGES = ["/realestate/", "/realestate/zx-index/", "/realestate/map/", "/realestate/metros/"]
+PAGES = ["/realestate/", "/realestate/zx-index/", "/realestate/map/", "/realestate/metros/", *re_tools.TOOLS]
 
 
 def patch_sitemap(slugs=()):
@@ -1430,7 +1463,8 @@ def main():
     json.dump(zp, open(os.path.join(ROOT, "data", "re-zip.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(dict(updated=d["updated"], cs=d["cs"]["us"][-1][0], listings=d["rdc_month"], mortgage=d["mort_last"][0]),
               open(os.path.join(ROOT, "data", "re-meta.json"), "w", encoding="utf-8"))
-    made = []
+    re_tools.bind(globals())
+    made, rows, verdicts = re_tools.pages(d, detail, zp)
     for lang in ("zh", "en"):
         made += [page_hub(lang, d), page_zx(lang, d, detail), page_map(lang, d, cty), page_metros(lang, d)]
     try:
@@ -1445,7 +1479,7 @@ def main():
         city, st = principal(m[1])
         cz = sorted(by_city.get(f"{city}, {st}".lower(), []), key=lambda z: -(z[3] or 0))
         for lang in ("zh", "en"):
-            page_metro(lang, d, m, detail[m[0]], us_z, cz, imgs)
+            page_metro(lang, d, m, detail[m[0]], us_z, cz, imgs, rows.get(m[12]), verdicts.get(m[12]))
         n += 1
     patch_sitemap([m[12] for m in d["metros"]])
     print("wrote", *made, f"and {n} metro pages in each language ({sum(1 for m in d['metros'] if m[12] in imgs)} with photos)")
