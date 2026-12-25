@@ -1,0 +1,8 @@
+/* the fear index drawn by fear-kit.js, on its own page and on /us/ */
+.fk{position:relative;isolation:isolate}
+.fk-d{display:block;position:relative}
+.fk-d::before{content:"";position:absolute;z-index:-1;inset:-18% -12% -26%;background:radial-gradient(closest-side,var(--fc),transparent);opacity:.2;pointer-events:none}
+.fk svg{display:block;width:100%;overflow:visible}
+.fk-d .on{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--fc) 55%,transparent))}
+@media(prefers-reduced-motion:no-preference){.fk-d .on{animation:lamp .35s backwards}@keyframes lamp{from{fill:#24264d;filter:none}}}
+.fk-l svg{height:20px}

@@ -136,7 +136,7 @@ def us_page(gh, zh, p, name, lede, u, us, T):
         rows = "".join(f'<div><span>{gh.esc(x["zh"] if zh else x["en"])}</span><i style="width:{x["med"] / top * 100:.1f}%"></i><b class="n">{x["med"]:.1f}x</b></div>' for x in us["sectors"])
         b += (f'<section class="light two"><div><h2>{T("哪个板块更贵", "Which sector is dearer")}</h2><p class="sub">{T("各板块大盘股的远期市盈率中位数，不含房地产信托。", "Median forward P/E of the large caps in each sector, without REITs.")}</p>'
               f'<a class="go" href="{p}/valuation/">{T("打开估值看板", "Open the valuation dashboard")}</a></div><div class="hb2">{rows}</div></section>')
-    return b + book(gh, zh, T), dict(k="us", **M)
+    return b + book(gh, zh, T), dict(k="us", f=gen_fear.kit(gen_fear.load(), zh), **M)
 
 
 def a_page(gh, zh, p, name, lede, u, us, T):
@@ -165,4 +165,5 @@ def render(gh, lang, key, path, name, lede, u, us, ld):
     zh, p = lang == "zh", "/zh" if lang == "zh" else ""
     T = lambda a, b: a if zh else b  # noqa: E731
     body, data = {"us": us_page, "ashare": a_page}[key](gh, zh, p, name, lede, u, us, T)
-    zx_ui.page(lang, f"{name} - ZX Capital", lede, path, body, "hub", data, current=key, ld=ld)
+    zx_ui.page(lang, f"{name} - ZX Capital", lede, path, body, "hub", data, current=key, ld=ld,
+               **(dict(extra_js=("fear-kit.js",), css=("fear-kit.css",)) if key == "us" else {}))

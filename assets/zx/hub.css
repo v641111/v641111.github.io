@@ -58,14 +58,13 @@
  .tbw table{font-size:var(--s2)}.tbw td+td,.tbw th+th{padding-left:12px}
 }
 
-/* the fear index on the US page: reading and scale, then the past year */
-.fx{padding-block:clamp(36px,4vw,56px) 0}
-.fx>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(32px,6vw,110px);align-items:end}
-.fx h2{font-size:var(--s5)}.fx>a:hover h2{color:var(--violet)}
-.fv{display:flex;align-items:baseline;gap:14px}.fv b{font-size:var(--s7);font-weight:800;line-height:1.15}.fv span{font-size:var(--s4);font-weight:900}
-.fs{position:relative;display:flex;gap:3px;margin-top:10px}.fs i{flex:1;height:10px;border-radius:2px}
-.fs u{position:absolute;top:-6px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px var(--ink)}
-.fe{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:var(--s1);color:var(--dim)}
-.fx p{font-weight:500}.fx svg{display:block;width:100%;height:110px;margin-top:12px;overflow:visible}
-.fx rect{fill:#ff6464;fill-opacity:.16}.fx polyline{fill:none;stroke:#f0f1ff;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-@media(max-width:900px){.fx>a{grid-template-columns:minmax(0,1fr)}}
+/* the fear index on the US page: dial, the way here, the past year (drawn by fear-kit.js) */
+.fx{padding-block:clamp(28px,3.4vw,48px) 0}
+.fx .fk{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.15fr) minmax(0,1.35fr);gap:24px clamp(24px,3.4vw,56px);align-items:center;padding:26px clamp(20px,2.6vw,40px);border-radius:var(--r2);overflow:hidden;background:linear-gradient(110deg,rgba(48,51,107,.62),rgba(24,26,56,.5));box-shadow:inset 0 0 0 1px rgba(124,128,200,.18)}
+.fx h2{font-size:var(--s5)}.fx h2 a:hover{color:var(--violet)}
+.fxh{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.fxm p{margin-top:6px;color:var(--mid)}.fxm .fk-t{margin-top:10px}
+.fxy{align-self:stretch;display:flex;flex-direction:column}.fxy small{font-size:var(--s1);color:var(--dim)}
+.fk-y{flex:1;min-height:130px;margin:10px 0 12px}.fk-y svg{height:100%}.fxy .go{align-self:flex-end}
+@media(max-width:1100px){.fx .fk{grid-template-columns:minmax(220px,1fr) 1.4fr}.fxy{grid-column:1/3}}
+@media(max-width:900px){.fx .fk{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:16px}.fxy{grid-column:auto}.fx .fk-d{width:min(100%,320px);margin:0 auto}}

@@ -4,7 +4,7 @@
     python scripts/fear_data.py    refreshes data/fear.json (how the index is built is described there)
     python scripts/gen_fear.py     writes the two pages (offline)
 
-zx_hub.py calls strip() for the US market page.
+zx_hub.py calls strip() and kit() for the US market page.
 """
 import json
 import math
@@ -52,19 +52,6 @@ def day(s, zh):
     return f"{s[:4]} 年 {int(s[5:7])} 月 {int(s[8:])} 日" if zh else s
 
 
-def dial(v, zh, note):
-    """The half-circle scale: five arcs, a pointer and the figure."""
-    pt = lambda x, r: (150 - r * math.cos(math.pi * x / 100), 150 - r * math.sin(math.pi * x / 100))  # noqa: E731
-    s = ""
-    for i, c in enumerate(COLS):
-        a, b = pt(i * 20 + .7, 122), pt(i * 20 + 19.3, 122)
-        s += f'<path d="M{a[0]:.1f} {a[1]:.1f}A122 122 0 0 1 {b[0]:.1f} {b[1]:.1f}" style="stroke:{c};opacity:{1 if i == step(v) else .32}"/>'
-    a, b = pt(v, 100), pt(v, 140)
-    s += f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>'
-    return (f'<svg class="dl" viewBox="0 0 300 172" role="img" aria-label="{esc(note)}">{s}<text x="150" y="128" class="v">{v:.0f}</text>'
-            f'<text x="150" y="158" class="w" style="fill:{COLS[step(v)]}">{word(v, zh)}</text><text x="28" y="170">0</text><text x="272" y="170">100</text></svg>')
-
-
 def lead(d, zh):
     """One or two sentences: where it is and how it got there."""
     v, w = d["now"], dict((k, x) for k, _, x in d["prev"])["w1"]
@@ -76,19 +63,20 @@ def lead(d, zh):
     return a
 
 
+def kit(d, zh):
+    """What assets/zx/fear-kit.js draws from."""
+    nm = dict(d1=("前一天", "Day before"), w1=("一周前", "Week ago"), m1=("一个月前", "Month ago"), y1=("一年前", "Year ago"))
+    return dict(now=d["now"], asof=d["asof"], cols=COLS, words=[w[0 if zh else 1] for w in WORDS], lead=lead(d, zh),
+                prev=[[nm[k][0 if zh else 1], v] for k, _, v in d["prev"][::-1]], parts=[list(x[1:]) for x in parts(d, zh)], y=d["y"]["v"][-252:])
+
+
 def strip(zh, p):
-    """For the US market page: the reading, the scale and the past year."""
+    """For the US market page: dial, the way here, the past year. Its data is kit()."""
     d = load()
-    v, ys = d["now"], d["y"]["v"][-252:]
-    W, H = 600, 120
-    y = lambda q: H - q / 100 * H  # noqa: E731
-    pts = " ".join(f"{i / (len(ys) - 1) * W:.1f},{y(q):.1f}" for i, q in enumerate(ys))
     T = lambda a, b: a if zh else b  # noqa: E731
-    return (f'<section class="fx"><a href="{p}{URL}"><div><h2>{T("珍兴恐慌指数", "ZX fear index")}</h2><p class="fv"><b class="n">{v:.0f}</b><span style="color:{COLS[step(v)]}">{word(v, zh)}</span></p>'
-            f'<div class="fs" aria-hidden="true">{"".join(f"<i style=background:{c}></i>" for c in COLS)}<u style="left:{v:.1f}%"></u></div>'
-            f'<div class="fe"><span>{T("0 亢奋", "0 euphoric")}</span><span>{T("100 恐慌", "100 panic")}</span></div></div>'
-            f'<div><p>{esc(lead(d, zh))}</p><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="{T("近一年走势", "The past year")}"><rect width="{W}" height="{H * .2:.0f}"/>'
-            f'<polyline points="{pts}"/></svg><div class="fe"><span>{T("近一年，红色区域是恐慌", "Past year; the red band is panic")}</span><span class="go">{T("看历史和六项指标", "History and the six parts")}</span></div></div></a></section>')
+    return (f'<section class="fx"><div class="fk" id="fk" style="--fc:{COLS[step(d["now"])]}"><a class="fk-d" href="{p}{URL}" aria-label="{esc(lead(d, zh))}"></a>'
+            f'<div class="fxm"><div class="fxh"><h2><a href="{p}{URL}">{T("珍兴恐慌指数", "ZX fear index")}</a></h2></div><p>{esc(lead(d, zh))}</p><div class="fk-t"></div></div>'
+            f'<div class="fxy"><small>{T("近一年，虚线以上是恐慌", "The past year; panic is above the dashes")}</small><div class="fk-y"></div><a class="go" href="{p}{URL}">{T("看历史和六项指标", "History and the six parts")}</a></div></div></section>')
 
 
 def parts(d, zh):
@@ -110,15 +98,9 @@ def build(lang, d):
     p, path = "/zh" if zh else "", ("/zh" if zh else "") + URL
     v, title = d["now"], T("珍兴恐慌指数", "ZX Fear Index")
     ld_ = lead(d, zh)
-    nm = {"d1": T("上一个交易日", "Day before"), "w1": T("一周前", "A week ago"), "m1": T("一个月前", "A month ago"), "y1": T("一年前", "A year ago")}
-    was = "".join(f'<div title="{q}"><small>{nm[k]}</small><b class="n">{x:.0f}</b><span style="color:{COLS[step(x)]}">{word(x, zh)}</span></div>' for k, q, x in d["prev"])
     b, eps, falls = d["bands"], d["eps"], d["falls"]
     P = parts(d, zh)
-    rows = "".join(f'<div><span>{esc(n)}<em>{esc(t)}</em></span><u><i style="width:{max(s, 1)}%;background:{COLS[step(s)]}"></i><s style="left:{w}%"></s></u><b class="n">{s}</b></div>' for _, n, t, s, w in P)
-    hi = [x for x in P if x[3] >= 60]
-    short = dict(vix=("VIX", "the VIX"), term=("短期 VIX", "the VIX curve"), mom=("股价走势", "the price trend"), breadth=("板块", "the sectors"), junk=("高收益债", "high-yield bonds"), haven=("股债对比", "stocks against bonds"))
-    ph = (T(f"六项里只有{short[hi[0][0]][0]}还紧张", f"Only one of the six is tense: {short[hi[0][0]][1]}") if len(hi) == 1 else T("六项都不紧张", "None of the six is tense") if not hi else
-          T("六项全都紧张", "All six are tense") if len(hi) == 6 else T(f"六项里有 {len(hi)} 项紧张", f"{len(hi)} of the six are tense"))
+    cards = [f'<div class="pc"><span>{esc(n)}</span><b class="n">{s}</b><div class="fk-l" data-v="{s}" data-w="{w}"></div><small>{esc(t)}</small></div>' for _, n, t, s, w in P]
     # past panics
     low = min(x[3] for x in falls)
     fh = T(f"2008 年以来标普 500 有 {len(falls)} 次跌超 10%，指数每次都到过 {low} 以上", f"The S&P 500 has fallen 10% or more {len(falls)} times since 2008. Each time the index passed {low - 1}")
@@ -128,15 +110,12 @@ def build(lang, d):
     bs += (T(f"赚钱的机会却差不多，{b[4]['y1'][1]}% 对 {b[5]['y1'][1]}%。", f" The odds of a gain were about the same, {b[4]['y1'][1]}% and {b[5]['y1'][1]}%.") if abs(win) <= 3 else
            T(f"赚钱的比例是 {b[4]['y1'][1]}%，平时是 {b[5]['y1'][1]}%。", f" It gained {b[4]['y1'][1]}% of the time, against {b[5]['y1'][1]}%."))
     ks = [("m1", T("1 个月后", "1 month")), ("m3", T("3 个月后", "3 months")), ("m6", T("半年后", "6 months")), ("y1", T("一年后", "1 year"))]
-    bt = "".join(f'<tr{" class=all" if i == 5 else ""}><td>' + (T("随便哪天", "Any day") if i == 5 else f'<i style="background:{COLS[i]}"></i>{x["lo"]}–{x["hi"]} {WORDS[i][0 if zh else 1]}')
-                 + f'</td><td>{x["share"]:.0f}%</td>' + "".join(f'<td><b>{pct(x[k][0])}</b><small>{T("赚钱", "up")} {x[k][1]}%</small></td>' for k, _ in ks) + "</tr>" for i, x in reversed(list(enumerate(b[:5]))) ) \
-        + "".join(f'<tr class="all"><td>{T("随便哪天", "Any day")}</td><td>100%</td>' + "".join(f'<td><b>{pct(b[5][k][0])}</b><small>{T("赚钱", "up")} {b[5][k][1]}%</small></td>' for k, _ in ks) + "</tr>" for _ in "x")
     bad = sum(e["low"] <= -10 for e in eps)
     worst = min(eps, key=lambda e: e["low"])
     eh = T(f"冲到 80 不等于见底：{len(eps)} 次里有 {bad} 次又跌了 10% 以上", f"80 is not the bottom: {bad} of {len(eps)} times it fell another 10% or more")
     es = T(f"从第一天到 80 算起，往后半年里标普 500 最多又跌多少，中位数是 {pct(st.median(e['low'] for e in eps))}。最惨的是 {day(worst['d'], zh)}那次，又跌了 {abs(worst['low']):.0f}%。",
            f"Counted from the first day at 80, the median further fall over the next six months was {pct(st.median(e['low'] for e in eps))}. The worst began on {worst['d']}: another {abs(worst['low']):.0f}%.")
-    row = lambda e: (f'<tr><td>{e["d"]}</td><td>{e["top"]}</td><td>{pct(e["low"]) if e["low"] else "0"}</td>' + "".join(f"<td>{cell(e[k])}</td>" for k in ("m3", "m6", "y1")) + "</tr>")  # noqa: E731
+    row = lambda e: (f'<tr><td>{e["d"]}</td><td><i style="background:{COLS[step(e["top"])]}"></i>{e["top"]}</td><td class="lo"><u style="width:{abs(e["low"]) / 45 * 100:.0f}%"></u><span>{pct(e["low"]) if e["low"] else "0"}</span></td>' + "".join(f"<td>{cell(e[k])}</td>" for k in ("m3", "m6", "y1")) + "</tr>")  # noqa: E731
     head = "".join(f"<th>{x}</th>" for x in (T("第一天到 80", "First day at 80"), T("最高读数", "Highest"), T("半年内最多又跌", "Further fall, 6 months"), T("3 个月后", "3 months"), T("半年后", "6 months"), T("一年后", "1 year")))
     E = eps[::-1]
     et = f"<table><tr>{head}</tr>" + "".join(map(row, E[:10])) + "</table>"
@@ -154,27 +133,27 @@ def build(lang, d):
               "No. This one is ZX Capital's own and is named for fear, so higher means more fear. CNN's runs the other way: 0 is extreme fear and 100 extreme greed.")),
            (T("多久更新一次？", "How often is it updated?"), T("每个交易日美股收盘后更新一次，盘中不变。", "Once each trading day, after the US close. It does not move during the session."))]
     faq = "".join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(qas))
-    h = (f'<header class="fh"><div class="bc"><a href="{p}/">{T("首页", "Home")}</a> <span>/</span> <a href="{p}/us/">{T("美股", "US stocks")}</a> <span>/</span> <span>{title}</span></div>'
-         f'<div class="fg2"><div id="dl">{dial(v, zh, ld_)}</div><div><h1>{title}</h1><p class="st" id="st">{ld_}</p><div class="was">{was}</div>'
-         f'<p class="nt" id="at">{T(f"{day(d["asof"], zh)}收盘。0 是最亢奋，100 是最恐慌。", f"Close of {d["asof"]}. 0 is the most euphoric, 100 the most afraid.")}</p></div></div></header>'
+    h = (f'<header class="fh fk" id="fk" style="--fc:{COLS[step(v)]}"><div class="bc"><a href="{p}/">{T("首页", "Home")}</a> <span>/</span> <a href="{p}/us/">{T("美股", "US stocks")}</a> <span>/</span> <span>{title}</span></div>'
+         f'<div class="ft0" id="tl"><div><h1>{title}</h1><p class="st">{ld_}</p></div></div>'
+         f'<div class="ck"><div class="pcs">{"".join(cards[:3])}</div><div class="mid"><div class="fk-d" role="img" aria-label="{ld_}"></div><div class="fk-t"></div></div><div class="pcs">{"".join(cards[3:])}</div></div>'
+         f'<p class="nt">{T(f"{day(d["asof"], zh)}收盘。0 最亢奋，100 最恐慌，是六项得分的平均。除了板块，每项都是和自己最近三年比。白线是一周前。", f"Close of {d["asof"]}. 0 is the most euphoric, 100 the most afraid: the average of the six scores. All but the sectors are ranked against their own last three years. White ticks are a week ago.")}</p></header>'
          f'<section class="hs"><h2>{fh}</h2><div class="hc"><div class="lg n"><span id="k1"></span><span><i style="background:#7cd6f0"></i>{T("标普 500，含分红", "S&P 500 with dividends")}</span>'
          f'<span id="k2"></span></div>'
          f'<div class="sg" id="rg"><button data-v="1">{T("近一年", "1Y")}</button><button data-v="3">{T("近三年", "3Y")}</button><button class="on" data-v="0">{T("2008 年以来", "Since 2008")}</button></div></div>'
          f'<div class="ch" id="ch"></div></section>'
-         f'<section class="light"><h2>{ph}</h2><p class="sub">{T("每项 0 到 100 分，越高越害怕，平均就是指数。除了板块，分数都是和自己最近三年比。竖线是一周前。", "Each is scored 0 to 100, higher is more afraid; their average is the index. All but the sectors are ranked against their own last three years. The tick is a week ago.")}</p><div class="pts" id="pts">{rows}</div></section>'
-         f'<section class="bn"><h2>{bh}</h2><p class="sub">{bs}</p><div class="ft bt n" tabindex="0"><table><tr><th>{T("买入那天的指数", "Index on the day")}</th><th>{T("占多少日子", "Share of days")}</th>{"".join(f"<th>{t}</th>" for _, t in ks)}</tr>{bt}</table></div></section>'
-         f'<section style="padding-top:0"><h2>{eh}</h2><p class="sub">{es}</p><div class="ft n" tabindex="0">{et}</div>{more}'
+         f'<section class="light bn"><h2>{bh}</h2><p class="sub">{bs}</p><div class="sg" id="hz">{"".join(f"<button data-v={k}{" class=on" if k == "y1" else ""}>{t}</button>" for k, t in ks)}</div><div class="bc5 n" id="b5"></div>'
+         f'<p class="nt">{T("柱子是标普 500 的平均涨跌，虚线是随便哪天买入的平均。占比是指数落在这一档的日子。", "Bars are the S&P 500\'s average move; the dashed line is the average from any day. The share is how many days fell in that step.")}</p></section>'
+         f'<section><h2>{eh}</h2><p class="sub">{es}</p><div class="ft n" tabindex="0">{et}</div>{more}'
          f'<p class="nt">{T("涨跌是标普 500（SPY，含分红）从第一天到 80 的收盘价算起。指数回到 60 以下才算一次结束。价格来自雅虎财经。过去的表现不代表以后，仅供参考，不构成投资建议。", "Moves are for the S&P 500 (SPY, dividends included) from the close of that first day. A spell ends when the index is back under 60. Prices from Yahoo Finance. The past does not predict the future; for reference only, not investment advice.")}</p></section>'
          f'<section class="qa" style="padding-top:0"><h2>{T("常见问题", "Questions")}</h2><div>{faq}</div></section>')
-    data = dict(now=v, asof=d["asof"], cols=COLS, words=[w[0 if zh else 1] for w in WORDS], m=d["m"], y=d["y"], eps=[[e["d"], e["end"]] for e in eps],
-                bands=[[x["lo"], x["hi"], x["y1"][0], x["y1"][1]] for x in b])
+    data = dict(f=kit(d, zh), m=d["m"], y=d["y"], eps=[[e["d"], e["end"]] for e in eps], b=[[x["lo"], x["hi"], x["share"], *(x[k] for k in ("m1", "m3", "m6", "y1"))] for x in b])
     desc = ld_ + T(f"综合 VIX、股价走势、板块、高收益债和国债六项，0 到 100 分，每个交易日更新，附 2008 年以来 {len(eps)} 次恐慌之后标普 500 的涨跌。",
                    f" Six measures from the VIX to Treasuries on a 0 to 100 scale, updated every trading day, with what the S&P 500 did after {len(eps)} panics since 2008.")
     ld = seo.ld({"@type": "Dataset", "name": title, "description": desc, "url": DOMAIN + path,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
                 [(T("首页", "Home"), p + "/"), (T("美股", "US stocks"), p + "/us/"), (title, path)], qas, d["asof"])
     zx_ui.page(lang, T("珍兴恐慌指数：美股今天恐慌吗？历史走势和恐慌后的涨跌 | 珍兴资本", "ZX Fear Index: is the US stock market panicking today? History since 2008 | ZX Capital"),
-               desc[:155], path, h, "fear", data, "us", ld)
+               desc[:155], path, h, "fear", data, "us", ld, extra_js=("fear-kit.js",), css=("fear-kit.css",))
 
 
 def sitemap():

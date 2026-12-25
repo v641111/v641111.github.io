@@ -27,6 +27,8 @@ if(D.r){var box=$('tm'),col=4,A=[],H=[];
    plot:function(w,wide){var h=wide?460:640,G=D.s.map(function(s){return {n:s,k:[]}}),R=D.r.slice().sort(function(a,b){return b[3]-a[3]}).slice(0,wide?260:150);
     R.forEach(function(r){var n=name(r);G[r[0]].k.push({n:!/[\u4e00-\u9fff]/.test(n)&&n.length>6?r[1]:n,v:r[3],c:r[col]})});return {h:h,html:ZShare.map(w,h,G,yr?60:3,yr?0:2)}}}}))}
  var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;draw()}})}
+/* ---------- the fear index (US) ---------- */
+if(D.f&&window.ZFear){var fk=ZFear(D.f);fk.mount($('fk'));if(Z.share)$('fk').querySelector('.fxh').appendChild(Z.share(T('珍兴恐慌指数','ZX fear index'),fk.spec))}
 /* ---------- freshness ---------- */
 var C={};function ago(ms){var m=Math.max(1,Math.round(ms/6e4)),h=Math.round(m/60),d=Math.round(h/24);return m<60?m+T(' 分钟前',' min ago'):h<48?h+T(' 小时前',' h ago'):d+T(' 天前',' days ago')}
 function put(e,s){var t=Date.parse(s);if(!t)throw 0;var a=Date.now()-t;e.textContent=T('更新于 ','Updated ')+ago(a);e.classList.toggle('old',a>e.dataset.stale*36e5)}
