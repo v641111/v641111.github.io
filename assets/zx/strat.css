@@ -1,0 +1,25 @@
+/* /calculator/options/ */
+.st-w{display:grid;grid-template-columns:276px minmax(0,1fr);gap:0 clamp(28px,3.6vw,60px);padding:22px var(--pad) 0;align-items:start}
+.st-n{display:grid;gap:13px}.st-n h3{font-size:var(--s2);font-weight:500;color:var(--mid);margin-bottom:3px}
+.st-n button{display:flex;gap:12px;align-items:center;width:calc(100% + 10px);margin-left:-10px;height:35px;padding:0 10px;border-radius:var(--r1);font-size:var(--s2);font-weight:500;text-align:left}
+.st-n button:hover{background:var(--ink2)}.st-n button.on{background:var(--violet);color:#fff;font-weight:700}.st-n svg{flex:none;width:56px;height:26px}.st-n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-n .g{fill:var(--sky);fill-opacity:.45}.st-n .l{fill:var(--amber,#f2b56b);fill-opacity:.45}.st-n .k{fill:none;stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.st-h{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.sts .st-h h2{font-size:clamp(30px,3.6vw,50px)}.st-h p{color:var(--mid);line-height:1.7;margin-top:4px;min-height:3.4em}
+.st-b{font-size:clamp(18px,1.7vw,23px);font-weight:700;line-height:1.5;margin:6px 0 10px;min-height:1.5em}.st-b b{color:var(--sky);font-family:var(--num);font-weight:800}
+.st-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(20px,3vw,44px);margin-top:18px}.st-k .kn .mo{font-size:var(--s3)}
+.sts .stx{margin:20px 0 0;grid-template-columns:1.25fr 1fr 1fr 1fr}.stx .u{color:var(--sky)}.stx .v{color:#f2b56b}
+.st-g{font-size:var(--s2);color:var(--mid);line-height:1.8;margin-top:4px}.st-g b{color:var(--tx);font-family:var(--num)}
+.st-x article{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(28px,4vw,60px);margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}.st-x article[hidden],.st-x .nm{display:none}
+.st-x h4{font-size:var(--s3);margin-bottom:6px}.st-x p,.st-x li{font-size:var(--s2);line-height:1.8;color:#cfd1ec}.st-x li{position:relative;padding-left:16px;list-style:none}.st-x li::before{content:"";position:absolute;left:0;top:.78em;width:7px;height:2px;background:var(--dim)}
+.st-x .p li::before{background:var(--sky);height:7px;top:.6em;border-radius:50%}.st-x .c li::before{background:#f2b56b;height:7px;top:.6em;border-radius:50%}
+#od .pt{cursor:pointer}
+.st-t{margin-top:44px}.st-t tr[data-i]{cursor:pointer}.st-t tbody tr:hover td{background:var(--ink2)}.st-t button{font-weight:700;color:var(--tx);text-align:left}.st-t .on button{color:var(--sky)}.st-t .o{font-family:inherit}
+.st-t .q{width:26%;color:var(--tx);font-weight:800;white-space:nowrap}.st-t .q i{display:inline-block;vertical-align:-1px;width:calc((100% - 52px)*.98);height:10px;margin-right:12px;border-radius:2px;background:linear-gradient(90deg,var(--sky) var(--w),var(--ink3) var(--w))}
+.st-5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px clamp(26px,3.6vw,56px);margin-top:32px}.st-5>div{grid-column:span 2}.st-5>div:nth-child(n+4){grid-column:span 3}
+.st-5 svg{display:block;width:100%;max-width:340px;margin-bottom:14px}.st-5 text{font:700 11.5px var(--num),'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}.st-5 h3{margin-bottom:6px}.st-5 p{font-size:var(--s2);line-height:1.8;color:var(--ltm)}
+.qa details p a{color:var(--sky)}
+@media(max-width:1000px){.st-w{grid-template-columns:minmax(0,1fr);gap:22px}.st-n{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 4px}.st-n>div{flex:none;display:grid;grid-auto-flow:column;gap:6px;grid-template-rows:auto 1fr}.st-n h3{grid-column:1/-1;white-space:nowrap;position:sticky;left:0;justify-self:start}
+ .st-n button{flex-direction:column;align-items:flex-start;gap:6px;width:112px;height:auto;margin:0;padding:10px;background:var(--ink2);grid-row:2}.st-n button svg{width:92px;height:40px}.st-n span{white-space:normal;line-height:1.35;font-size:13px}}
+@media(max-width:640px){.st-h{display:block}.st-h p{min-height:0}.st-h>span{display:block;margin-top:12px}.st-b{margin-top:16px}.st-k{grid-template-columns:minmax(0,1fr)}.sts .stx{grid-template-columns:1fr 1fr}.sts .stx div:last-child{grid-column:auto}.st-x article{grid-template-columns:minmax(0,1fr)}
+ .st-t .o,.st-t .q i{display:none}.st-t .q{width:auto}.st-t .tb th,.st-t .tb td{padding-left:8px}.st-t .tb th{white-space:normal;vertical-align:bottom}.st-5{grid-template-columns:minmax(0,1fr);gap:34px}.st-5>div,.st-5>div:nth-child(n+4){grid-column:auto}}
+.kv{color:#b79af5}.ks{color:var(--sky)}

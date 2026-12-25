@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Pieces shared by the calculator pages (portfolio_page.py, calc_pages.py): settings written into a sentence, sliders
+"""Pieces shared by the calculator pages (portfolio_page.py, calc_pages.py, gen_fire_cities.py, gen_options_edu.py): settings written into a sentence, sliders
 with a number beside them, sections with a share button, questions and links. Looks: assets/zx/calc.css; script: calc.js."""
 import seo
 import zx_ui
@@ -48,16 +48,17 @@ class Kit:
     def chart(self, i, label):
         return f'<svg id="{i}" class="pc" role="img" aria-label="{label}"></svg>'
 
-    def faq(self, qas, extra=()):
+    def faq(self, qas, extra=(), raw=""):
+        """raw: more <details> with markup of their own, after the plain questions."""
         q = "".join(f'<details{"" if i else " open"}><summary>{esc(a)}</summary><p>{esc(b)}</p></details>' for i, (a, b) in enumerate(qas))
         k = [(u, self.T(a, b)) for u, a, b in extra] + [(f"/calculator/{f}", self.T(a, b)) for f, a, b in TOOLS if f != self.file]
-        return (f'<section class="qa"><h2>{self.T("常见问题", "Questions")}</h2><div>{q}<p class="lk">' + "".join(f'<a class="go" href="{self.p}{u}">{t}</a>' for u, t in k)
+        return (f'<section class="qa"><h2>{self.T("常见问题", "Questions")}</h2><div>{q}{raw}<p class="lk">' + "".join(f'<a class="go" href="{self.p}{u}">{t}</a>' for u, t in k)
                 + f'</p><p class="nt">{self.T("只用于学习和参考，不构成投资建议。", "For learning only, not investment advice.")}</p></div></section>')
 
-    def write(self, name, seo_title, title, desc, body, data, qas, cls="", extra=()):
-        ld = seo.ld({"@type": "WebApplication", "name": title, "description": desc, "url": DOMAIN + self.path, "applicationCategory": "FinanceApplication", "operatingSystem": "Web",
+    def write(self, name, seo_title, title, desc, body, data, qas, cls="", extra=(), raw="", ld=None):
+        ld = seo.ld(ld or {"@type": "WebApplication", "name": title, "description": desc, "url": DOMAIN + self.path, "applicationCategory": "FinanceApplication", "operatingSystem": "Web",
                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
                     [(self.T("首页", "Home"), self.p + "/"), (self.T("工具", "Tools"), self.p + "/calculator/"), (title, self.path)], qas)
-        zx_ui.page(self.lang, f'{seo_title} | {self.T("珍兴资本", "ZX Capital")}', desc[:155], self.path, f'<main class="cal {cls}">{body}{self.faq(qas, extra)}</main>', name, data, self.url, ld,
+        zx_ui.page(self.lang, f'{seo_title} | {self.T("珍兴资本", "ZX Capital")}', desc[:155], self.path, f'<main class="cal {cls}">{body}{self.faq(qas, extra, raw)}</main>', name, data, self.url, ld,
                    extra_js=("calc.js",), css=("calc.css",))
         return self.path
