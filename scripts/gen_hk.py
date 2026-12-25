@@ -4,8 +4,8 @@
     python scripts/hk_market.py    refreshes data/hk_market.json and data/hk_lines.json
     python scripts/gen_hk.py       writes the two pages (offline)
 
-New listings have their own pages (/hk/ipo/ and the rest); here they are only linked. Look and script: assets/zx/hk.css,
-hk.js, and hub.css / hub.js shared with the US and China hubs.
+New listings have their own pages (/hk/ipo/ and the rest); here they are only linked. Look and script: scripts/mkt_page.py,
+assets/zx/mkt.css, mkt.js and hub.css, shared with /us/ and /a-share/.
 """
 import datetime
 import json
@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_hk"]
 import gen_home as gh  # noqa: E402
 import hk_market as hm  # noqa: E402
+import mkt_page as mp  # noqa: E402
 import seo  # noqa: E402
 import zx_hub  # noqa: E402
 import zx_ui  # noqa: E402
@@ -33,12 +34,7 @@ SETS = [("互联网龙头", "Internet leaders", ["00700", "09988", "03690", "096
         ("芯片与硬件", "Chips, hardware", ["00981", "01347", "01810", "00992"]), ("新消费", "New consumer", ["09992", "02097", "06181"]), ("金融", "Finance", ["00005", "00939", "01299", "00388"])]
 
 
-def pc(v, d=1):
-    return f"{'+' if v > 0 else '−' if v < 0 else ''}{abs(v):.{d}f}%"
-
-
-def cls(v):
-    return "up" if v > 0 else "dn" if v < 0 else ""
+pc = mp.pc
 
 
 def build(lang, d, hk):
@@ -56,31 +52,17 @@ def build(lang, d, hk):
              f"The Hang Seng, tech and China Enterprises indexes, a map of {len(st)} shares, 14 sectors from one day to one year, Tencent, Alibaba, Zhipu and MiniMax side by side.")
 
     # ---- the market now: three indexes, then the map
-    top = "".join(f'<div data-ix="{k}"><small>{INDEX[k][i]}</small><b class="n">{ix[k]["p"]:,.0f}</b><span class="n {cls(ix[k]["chg"])}">{pc(ix[k]["chg"], 2)}</span></div>' for k in ("hsi", "hstech", "hscei") if k in ix)
-    per = T(["今日", "近一周", "近一月", "近三月", "今年", "近一年"], ["Day", "Week", "Month", "3 months", "This year", "1 year"])
-    H = [f'<header class="htop hkm"><div>{zx_hub.crumbs(p, zh, name)}<h1>{name}</h1><p class="sub" id="now"></p></div><div class="ixs">{top}</div></header>'
-         f'<div class="mct"><div class="sg" id="sg">' + "".join(f'<button{" class=on" if not n else ""} data-v="{n}">{x}</button>' for n, x in enumerate(per)) + '</div><span id="ms"></span></div>'
-         f'<div class="tm" id="tm"></div><p class="nt hn">{T("面积是在港股上市部分的市值，颜色是涨跌。点一只股票，下面看它的走势。", "Area is the value of the Hong Kong listed shares, colour is the move. Pick a share to see its line below.")}</p>']
+    H = [mp.top(zh, zx_hub.crumbs(p, zh, name), name, [(k, INDEX[k][i], ix[k]["p"], ix[k]["chg"]) for k in ("hsi", "hstech", "hscei") if k in ix],
+                T("面积是在港股上市部分的市值，颜色是涨跌。点一只股票，下面看它的走势。", "Area is the value of the Hong Kong listed shares, colour is the move. Pick a share to see its line below."))]
 
     # ---- the indexes over time
     y = lambda k: ix[k]["r"][3]  # noqa: E731
     best = max((k for k in ("fin", "util", "prop", "comm") if k in ix), key=y)
     say = T(f"今年到现在，恒生指数 {pc(y('hsi'))}，恒生科技 {pc(y('hstech'))}，比一年高点低 {abs(ix['hstech']['hi']):.0f}%。四个分类指数里最好的是{INDEX[best][0][2:]}，{pc(y(best))}。",
             f"This year the Hang Seng is {pc(y('hsi'))} and the tech index {pc(y('hstech'))}, {abs(ix['hstech']['hi']):.0f}% off its one-year high. The best of the four sub-indexes is {INDEX[best][1][3:]}, {pc(y(best))}.") if "hstech" in ix else ""
-    rng = lambda n, on: f'<div class="sg" id="{n}">' + "".join(f'<button{" class=on" if v == on else ""} data-v="{v}">{x}</button>' for v, x in zip(("30", "91", "182", "ytd", "365"), T(["1 月", "3 月", "6 月", "今年", "1 年"], ["1M", "3M", "6M", "YTD", "1Y"]))) + "</div>"  # noqa: E731
-    H.append(f'<section><h2 id="ih">{T("指数走势", "The indexes")}</h2><p class="sub">{say}</p><div class="cts"><div class="ch" id="ik"></div>{rng("ir", "365")}</div><svg class="pl" id="ip" role="img" aria-label="{T("指数走势", "Index lines")}"></svg></section>')
-
-    # ---- sectors, every period at once
-    H.append(f'<section class="light"><h2 id="sh">{T("板块涨跌", "Sectors")}</h2><p class="sub" id="ss"></p><div class="tbw"><table class="n st" id="st"></table></div>'
-             f'<p class="nt">{T("板块由本站按主营业务划分，每组 5 到 17 只，按港股市值加权。市盈率是组内盈利公司的中位数，过半亏损的不列。点表头排序。", "Sectors are our own grouping by main business, 5 to 17 shares each, weighted by value listed in Hong Kong. P/E is the median of the profitable ones, left out where most lose money. Click a heading to sort.")}</p></section>')
-
-    # ---- well-known shares
-    H.append(f'<section><h2 id="star">{T("明星股", "Shares people watch")}</h2><div class="cds" id="cd"></div>'
-             f'<div class="cmp"><div class="cts"><h3 id="ch">{T("放在一起比", "Side by side")}</h3>{rng("cr", "ytd")}</div>'
-             f'<div class="cts"><div class="ch" id="ps">' + "".join(f'<button data-i="{n}">{x[i]}</button>' for n, x in enumerate(SETS) if all(c in st for c in x[2])) + '</div>'
-             f'<select id="ad" aria-label="{T("加一只股票", "Add a share")}"><option value="">{T("加一只股票", "Add a share")}</option>'
-             + "".join(f'<optgroup label="{esc(SEC[k][i])}">' + "".join(f'<option value="{c}">{esc(nm(c))} {c}</option>' for c in m if c in st) + "</optgroup>" for k, m in hm.SEC.items())
-             + f'</select></div><svg class="pl" id="cp" role="img" aria-label="{T("个股走势对比", "Share price comparison")}"></svg><div class="tbw"><table class="n cpt" id="ct"></table></div><p class="nt" id="cn"></p></div></section>')
+    H.append(mp.indexes(zh, say))
+    H.append(mp.sectors(zh, T("板块由本站按主营业务划分，每组 5 到 17 只，按港股市值加权。市盈率是组内盈利公司的中位数，过半亏损的不列。点表头排序。", "Sectors are our own grouping by main business, 5 to 17 shares each, weighted by value listed in Hong Kong. P/E is the median of the profitable ones, left out where most lose money. Click a heading to sort.")))
+    H.append(mp.shares(zh, [all(c in st for c in x[2]) and x[i] for x in SETS], [(SEC[k][i], [(c, nm(c)) for c in m if c in st]) for k, m in hm.SEC.items()]))
 
     # ---- mainland money
     sb = d.get("sb")
@@ -108,13 +90,15 @@ def build(lang, d, hk):
              f'<section class="src"><p class="nt">{T("行情和市值来自腾讯，历史收盘价来自雅虎财经，恒生科技历史和南向资金来自东方财富。涨跌不含分红。仅供参考，不构成投资建议。", "Quotes and market values from Tencent, closing prices from Yahoo Finance, Hang Seng Tech history and Southbound figures from Eastmoney. Moves exclude dividends. For information only, not investment advice.")}</p></section>')
 
     order = list(hm.SEC)
-    D = dict(asof=d["asof"], ix={k: dict(n=INDEX[k][i], **{a: b for a, b in v.items()}) for k, v in ix.items()}, sec=[[k, SEC[k][i], d["sec"][k]["pe"], d["sec"][k]["r"]] for k in order],
+    M = dict(k="hk", n=T("港股", "Hong Kong"), on=["hsi", "hstech", "hscei"], ref="hsi", q=dict(hkHSI="hsi", hkHSTECH="hstech", hkHSCEI="hscei"), mark="00700", tz="Asia/Hong_Kong", open=[560, 975],
+             w=T("按港股市值加权", "Weighted by value listed in Hong Kong"), pe=T("市盈率", "P/E"), lines="/data/hk_lines.json")
+    D = dict(m=M, asof=d["asof"], ix={k: dict(n=INDEX[k][i], **{a: b for a, b in v.items()}) for k in INDEX if (v := ix.get(k))}, sec=[[k, SEC[k][i], d["sec"][k]["pe"], d["sec"][k]["r"]] for k in order],
              s={c: [order.index(k), nm(c), v["p"], v["chg"], v["mc"], v["tm"], v["pe"], v["r"], v["hi"], v.get("sl")] for k, m in hm.SEC.items() for c in m if (v := st.get(c))},
              cards=[c for c in CARDS if c in st], sets=[x[2] for x in SETS], ver=d["updated"],
              sb=sb and dict(d=sb["d"], v=sb["v"], td=sb["td"], top=[[c, (en.get(c) or c) if not zh else hm.NAME.get(c) or hm.name(n), v, x] for c, n, v, x in sb["top"]]),
              ipo=[[str(r["_close"] or ""), str(r["_list"] or "")] for r in (hk or {}).get("rows", [])])
     ld = seo.ld({"@type": "Dataset", "name": title, "description": desc, "url": DOMAIN + path}, [(T("首页", "Home"), f"{p}/"), (name, path)], [], datetime.date.today().isoformat())
-    zx_ui.page(lang, title, desc, path, "".join(H), "hk", D, current="/hk/", ld=ld, css=("hub.css",), share="chart")
+    zx_ui.page(lang, title, desc, path, "".join(H), "mkt", D, current="/hk/", ld=ld, css=("hub.css",), share="chart")
 
 
 def main():

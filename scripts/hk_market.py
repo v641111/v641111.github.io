@@ -4,7 +4,7 @@
     python scripts/hk_market.py            about 15 s; does nothing when there is nothing new (see due())
     python scripts/hk_market.py --force
 
-Runs after the close and again in the evening; during the day the page reads Tencent's quotes itself (assets/zx/hk.js).
+Runs after the close and again in the evening; during the day the page reads Tencent's quotes itself (assets/zx/mkt.js).
 Sources: Yahoo Finance daily closes; Tencent quotes for the last price, market value and P/E; Eastmoney for the Hang
 Seng Tech history (Yahoo has none) and Southbound trading.
 

@@ -1,4 +1,4 @@
-/* /hk/: the Hong Kong market. Shares hub.css with the US and China hubs. */
+/* a market's page (mkt.js): /hk/, /us/ and /a-share/, on top of hub.css */
 .hkm{align-items:flex-end}.hkm .sub{margin-top:6px}
 .ixs{display:flex;gap:clamp(24px,3.4vw,60px)}.ixs small{display:block;font-size:var(--s2);color:var(--mid)}.ixs b{display:block;font-size:var(--s6);line-height:1.15}.ixs span{font-size:var(--s4);font-weight:600}
 .mct{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px var(--pad) 0}.mct>span{display:flex}
@@ -17,6 +17,9 @@ section>.sub{max-width:62em}
 .st td i{display:block;font-style:normal;font-weight:600;color:#fff;border-radius:var(--r1);line-height:36px;text-align:center;font-size:var(--s2)}
 .st th:nth-child(n+2):nth-child(-n+7){text-align:center}.st td.l{font-family:'Noto Sans SC',sans-serif;font-size:var(--s2);text-align:left;padding-left:16px}.st td.l b{font-weight:600}
 .st th.l{text-align:left;padding-left:16px}
+
+.st .mo td{height:44px;text-align:center;padding:0}.st .mo button{color:#5a3fb0;font-size:var(--s2);font-weight:600;padding:8px 14px}.st .mo button:hover{color:var(--ltx)}
+.cpt a:hover{color:var(--sky)}
 
 /* cards */
 .cds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
@@ -41,7 +44,7 @@ section>.sub{max-width:62em}
  .ixs{gap:0;width:100%;justify-content:space-between}.ixs b{font-size:24px}.ixs span{font-size:var(--s3)}.ixs small{font-size:var(--s1)}
  .hkm~.tm{height:auto}.mct{padding-top:16px}.sg button{padding:6px 12px}.pl{height:300px}#bp{height:220px}
  .cds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cds button{padding:12px}.cds .p{font-size:var(--s3)}.cds svg{height:44px}.cds .f{flex-direction:column}
- .st{min-width:640px}.st td:first-child{position:sticky;left:0;background:var(--lt);z-index:1;font-size:var(--s2)}
+ .st{min-width:640px}.st .mo td{text-align:left}.st .mo button{position:sticky;left:0}.st td:first-child{position:sticky;left:0;background:var(--lt);z-index:1;font-size:var(--s2)}
  .st th:first-child{position:sticky;left:0;background:var(--lt);z-index:1}.tbw .st td+td,.tbw .st th+th{padding-left:3px}.tbw .st td.l,.tbw .st th.l{padding-left:12px}
  .sbt{grid-template-columns:minmax(0,1fr)}.sbt div{grid-template-columns:96px 1fr 70px 58px;gap:8px}
 }

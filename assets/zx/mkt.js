@@ -1,15 +1,18 @@
-/* /hk/. D.s = {code:[sector, name, price, day %, value listed here (HK$100m), whole company, P/E, [week, month, quarter, this year, year] %, off the year's high %, [first day, change] or none]}.
-   Day moves are read live from Tencent; the longer ones, reckoned at the last close, move along with the price. Closes for the charts: /data/hk_lines.json. */
-(function(){var T=Z.T,$=Z.$,zh=Z.zh,pc=Z.pc,cl=Z.cl,S=D.s,CO=['#a684e6','#d18a1f','#2f9fc9','#d6569c'],REF='#b3b6da',DAY=864e5,L=null,per=0,PN=T(['今日','近一周','近一月','近三月','今年以来','近一年'],['today','past week','past month','past three months','this year','past year']);
+/* A market's page: map, indexes, sectors, well-known shares. /hk/, /us/ and /a-share/ (scripts/mkt_page.py). D.m says which market:
+   {k hk|us|a, n its name, on [indexes on the chart at first], ref the index shares are compared with, q {Tencent symbol: index}, mark the share whose quote time is shown,
+   tz, open [minutes of the day], w how shares are weighted (words for the pictures), pe the P/E column's name, lines the closes for the charts}.
+   D.s = {code:[sector, name, price, day %, value on the map, whole company, P/E, [week, month, quarter, this year, year] %, off the year's high %, [first day, change] or none, its page]}.
+   Values are in HK$100m, US$bn or CNY 100m. Day moves are read live from Tencent; the longer ones, reckoned at the last close, move along with the price. */
+(function(){var MK=D.m,HK=MK.k==='hk',US=MK.k==='us',T=Z.T,$=Z.$,zh=Z.zh,pc=Z.pc,cl=Z.cl,S=D.s,CO=['#a684e6','#d18a1f','#2f9fc9','#d6569c'],REF='#b3b6da',DAY=864e5,L=null,per=0,PN=T(['今日','近一周','近一月','近三月','今年以来','近一年'],['today','past week','past month','past three months','this year','past year']);
 var codes=Object.keys(S),P0={},I0={};codes.forEach(function(c){P0[c]=S[c][2]});Object.keys(D.ix).forEach(function(k){I0[k]=D.ix[k].p});
 function get(c,i){var s=S[c];if(!i)return s[3];var v=s[7][i-1];return v==null?null:((1+v/100)*s[2]/P0[c]-1)*100}
-function hkd(y){return zh?(y>=1e4?(y/1e4).toFixed(2)+' 万亿':Z.fmt(y,0)+' 亿'):y>=1e4?'HK$'+(y/1e4).toFixed(2)+'tn':'HK$'+Z.fmt(y/10,0)+'bn'}
-function code(c){return zh?c:c.replace(/^0/,'')}
+function hkd(y){if(US)return Z.usd(y);if(!HK)return zh?(y>=1e4?(y/1e4).toFixed(2)+' 万亿':Z.fmt(y,0)+' 亿')+'元':'¥'+(y>=1e4?(y/1e4).toFixed(2)+'tn':Z.fmt(y/10,0)+'bn');return zh?(y>=1e4?(y/1e4).toFixed(2)+' 万亿':Z.fmt(y,0)+' 亿'):y>=1e4?'HK$'+(y/1e4).toFixed(2)+'tn':'HK$'+Z.fmt(y/10,0)+'bn'}
+function code(c){return zh||!HK?c:c.replace(/^0/,'')}
 function big(v){return pc(v,Math.abs(v)>=100?0:1)}
-function px(v){return Z.fmt(v,v<10?3:v<100?2:1).replace(/(\.\d\d)0$/,'$1')}
+function px(v){return !HK?Z.fmt(v,2):Z.fmt(v,v<10?3:v<100?2:1).replace(/(\.\d\d)0$/,'$1')}
 
 /* ---------- lines ---------- */
-function plot(o,w,h,lt){var B=w>700,MR=B?150:78,P=[],grid=lt?'#cbc6e8':'#20234a',H='';o.s.forEach(function(s){s.y.forEach(function(v){if(v!=null)P.push(v)})});var lo=Math.min.apply(0,P),hi=Math.max.apply(0,P),log=hi/lo>3,F=log?Math.log:function(v){return v},pad=(F(hi)-F(lo))*.05||.01,l=F(lo)-pad,u=F(hi)+pad,x0=o.x[0],x1=o.x[o.x.length-1];
+function plot(o,w,h,lt){var B=w>700,MR=B?Math.max(150,72+Math.max.apply(0,o.s.map(function(s){return s.n.length*(/[\u4e00-\u9fff]/.test(s.n)?12:7)}))):78,P=[],grid=lt?'#cbc6e8':'#20234a',H='';o.s.forEach(function(s){s.y.forEach(function(v){if(v!=null)P.push(v)})});var lo=Math.min.apply(0,P),hi=Math.max.apply(0,P),log=hi/lo>3,F=log?Math.log:function(v){return v},pad=(F(hi)-F(lo))*.05||.01,l=F(lo)-pad,u=F(hi)+pad,x0=o.x[0],x1=o.x[o.x.length-1];
  function X(v){return 2+(v-x0)/(x1-x0||1)*(w-MR-2)}function Y(v){return 10+(u-F(v))/(u-l)*(h-36)}var tk=[],k,st;
  if(log)[.1,.2,.5,1,2,5,10,20,50].forEach(function(v){if(F(v)>l&&F(v)<u)tk.push(v)});else{st=Math.pow(10,Math.floor(Math.log((hi-lo)/4)/Math.LN10));st=[1,2,2.5,5,10].map(function(m){return m*st}).filter(function(q){return (hi-lo)/q<=5})[0]||.01;for(k=Math.ceil((l-1)/st)*st+1;k<=u;k+=st)tk.push(+k.toFixed(6))}
  var E=o.s.map(function(s){var i=s.y.length-1;while(i>0&&s.y[i]==null)i--;return {y:Y(s.y[i]),x:X(o.x[i]),v:s.y[i],c:s.c,n:s.n}}).sort(function(a,b){return a.y-b.y});
@@ -34,9 +37,9 @@ function rel(k,a){return ser(L.ix[k],a,D.ix[k].p)}
 var RN={30:T('近一月','one month'),91:T('近三月','three months'),182:T('近半年','six months'),ytd:T('今年以来','this year'),365:T('近一年','one year')};
 
 /* indexes */
-var IO=['hsi','hstech','hscei','fin','util','prop','comm'].filter(function(k){return D.ix[k]}),IC={hsi:'#a684e6',hstech:'#d18a1f',hscei:'#2f9fc9',fin:'#d6569c',util:'#a684e6',prop:'#d18a1f',comm:'#2f9fc9'},ion=['hsi','hstech','hscei'],ir='365';
+var IO=Object.keys(D.ix),ion=MK.on.slice(),ir='365';
 function ispec(){if(!L)return null;var a=cut(ir);return {x:L.t.slice(a),s:ion.map(function(k,j){return {n:D.ix[k].n,c:col(k),y:rel(k,a)}})}}
-var slot={hsi:0,hstech:1,hscei:2};function col(k){return CO[slot[k]]}
+var slot={};ion.forEach(function(k,i){slot[k]=i});function col(k){return CO[slot[k]]}
 function ichips(){$('ik').innerHTML=IO.map(function(k){var o=ion.indexOf(k)>=0;return '<button data-k="'+k+'" class="'+(o?'on':'')+'" aria-pressed="'+o+'"><i'+(o?' style="background:'+col(k)+'"':'')+'></i>'+D.ix[k].n+'</button>'}).join('')}
 var idraw=live($('ip'),ispec);
 $('ik').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k,i=ion.indexOf(k);if(i>=0){if(ion.length>1){ion.splice(i,1);delete slot[k]}}else{if(ion.length===4)delete slot[ion.shift()];for(var s=0;s<4;s++)if(!ion.some(function(q){return slot[q]===s})){slot[k]=s;break}ion.push(k)}ichips();idraw()};
@@ -44,31 +47,31 @@ Z.seg($('ir'),function(v){ir=v;idraw()});ichips();
 
 /* ---------- map ---------- */
 var box=$('tm'),A=[];
-function show(e,c){var s=S[c],v=per?get(c,per):null;Z.tip(e,'<b>'+s[1]+'</b> '+code(c)+'<br>'+px(s[2])+T(' 港元，今日 ',' HK$, today ')+pc(s[3])+(per?'<br>'+PN[per]+' '+(v==null?'—':big(v)):'')+(s[9]?'<br>'+T('上市至今 ','Since listing ')+big(((1+s[9][1]/100)*s[2]/P0[c]-1)*100):'')+'<br>'+T('公司总市值 ','Company value ')+hkd(s[5]))}
+function show(e,c){var s=S[c],v=per?get(c,per):null;Z.tip(e,'<b>'+s[1]+'</b> '+code(c)+'<br>'+(US?'$':'')+px(s[2])+T(HK?' 港元，今日 ':US?'，今日 ':' 元，今日 ',HK?' HK$, today ':US?', today ':' CNY, today ')+pc(s[3])+(per?'<br>'+PN[per]+' '+(v==null?'—':big(v)):'')+(s[9]?'<br>'+T('上市至今 ','Since listing ')+big(((1+s[9][1]/100)*s[2]/P0[c]-1)*100):'')+'<br>'+(HK?T('公司总市值 ','Company value '):T('市值 ','Market value '))+hkd(s[5]))}
 var FULL=[3,8,15,30,45,45];
 function paint(){A.forEach(function(x){var v=get(x.c,per);x.a.style.backgroundColor=v==null?'#323560':Z.tone(v,FULL[per]);if(x.s)x.s.textContent=v==null?T('新上市','New'):per?big(v).replace(/\.\d/,''):pc(v)})}
-function draw(){var w=box.clientWidth,small=w<700,G=D.sec.map(function(s,i){return {i:i,v:0,k:[]}});if(small)box.style.height=Math.round(w*2)+'px';else box.style.height='';var h=box.clientHeight;
- codes.slice().sort(function(a,b){return S[b][4]-S[a][4]}).forEach(function(c){var g=G[S[c][0]];g.v+=S[c][4];g.k.push({c:c,v:S[c][4]})});G.sort(function(a,b){return b.v-a.v});box.textContent='';A=[];
+function draw(){var w=box.clientWidth,small=w<700,G=D.sec.map(function(s,i){return {i:i,v:0,k:[]}}),C=codes.slice().sort(function(a,b){return S[b][4]-S[a][4]});if(small)C=C.slice(0,170);if(small)box.style.height=Math.round(w*2)+'px';else box.style.height='';var h=box.clientHeight;
+ C.forEach(function(c){var g=G[S[c][0]];g.v+=S[c][4];g.k.push({c:c,v:S[c][4]})});G=G.filter(function(g){return g.v}).sort(function(a,b){return b.v-a.v});box.textContent='';A=[];
  Z.squares(G,0,0,w,h).forEach(function(q){var x=q[1],y=q[2],W=q[3],Hh=q[4],top=W>40&&Hh>46?20:0;if(top){var i=document.createElement('i');i.textContent=D.sec[q[0].i][1];i.style.cssText='left:'+x+'px;top:'+y+'px;width:'+W+'px;height:20px';box.appendChild(i)}
-  Z.squares(q[0].k,x,y+top,W-3,Hh-top-3).forEach(function(t){var c=t[0].c,a=document.createElement('a'),cw=t[3],ch=t[4],n=S[c][1],cj=/[\u4e00-\u9fff]/.test(n),fs;if(!cj&&cw<n.length*7+4)n=code(c);fs=Math.min(30,Math.max(10,Math.min(cw/(n.length*(cj?1.16:.76)),ch/2.6)));
-   a.href='#ch';a.setAttribute('aria-label',S[c][1]);a.style.cssText='left:'+t[1]+'px;top:'+t[2]+'px;width:'+cw+'px;height:'+ch+'px';var o={a:a,c:c};
+  Z.squares(q[0].k,x,y+top,W-3,Hh-top-3).forEach(function(t){var c=t[0].c,a=document.createElement('a'),cw=t[3],ch=t[4],n=US?c:S[c][1],cj=/[\u4e00-\u9fff]/.test(n),fs;if(!cj&&cw<n.length*7+4)n=code(c);fs=Math.min(30,Math.max(10,Math.min(cw/(n.length*(cj?1.16:.76)),ch/2.6)));
+   a.href=S[c][10]||'#ch';a.setAttribute('aria-label',S[c][1]);a.style.cssText='left:'+t[1]+'px;top:'+t[2]+'px;width:'+cw+'px;height:'+ch+'px';var o={a:a,c:c};
    if(cw>=n.length*fs*(cj?1:.6)+3&&ch>fs*1.25){var b=document.createElement('b');b.textContent=n;b.style.fontSize=fs.toFixed(1)+'px';a.appendChild(b);if(cw>44&&ch>fs*1.2+17){o.s=document.createElement('small');a.appendChild(o.s)}}
-   a.onpointermove=function(e){show(e,c)};a.onpointerleave=function(){Z.tip()};a.onclick=function(){if(pk.indexOf(c)<0)pick(c)};box.appendChild(a);A.push(o)})});paint()}
+   a.onpointermove=function(e){show(e,c)};a.onpointerleave=function(){Z.tip()};if(!S[c][10])a.onclick=function(){if(pk.indexOf(c)<0)pick(c)};box.appendChild(a);A.push(o)})});paint()}
 Z.seg($('sg'),function(v){per=+v;paint();words()});
 
 /* ---------- sectors ---------- */
 /* the longer moves come reckoned day by day, so that a share counts from its first day of trading; the live price only carries them on */
 function sector(i,q){var a=0,b=0;codes.forEach(function(c){if(S[c][0]!==i)return;var m=S[c][4]*S[c][2]/P0[c];a+=m;b+=q?S[c][4]:m/(1+S[c][3]/100)});return ((q?1+D.sec[i][3][q-1]/100:1)*a/b-1)*100}
-var SR=[],sk=0,sd=1;
-function sectors(){SR=D.sec.map(function(s,i){var k=codes.filter(function(c){return S[c][0]===i}).sort(function(a,b){return S[b][3]-S[a][3]});return {n:s[1],pe:s[2],v:[0,1,2,3,4,5].map(function(q){return sector(i,q)}),up:k[0],dn:k[k.length-1]}});table()}
+var SR=[],sk=0,sd=1,MANY=D.sec.length>16,all=false;
+function sectors(){SR=D.sec.map(function(s,i){if(!s[3])return null;var k=codes.filter(function(c){return S[c][0]===i}).sort(function(a,b){return S[b][3]-S[a][3]});return {n:s[1],pe:s[2],v:[0,1,2,3,4,5].map(function(q){return sector(i,q)}),up:k[0],dn:k[k.length-1]}}).filter(Boolean);table()}
 function val(r,k){return k<6?r.v[k]:r.pe}
-function table(){var H=T(['板块','今日','一周','一月','三月','今年','一年','市盈率','今日最强','今日最弱'],['Sector','Day','Week','Month','3 mo','YTD','1 year','P/E','Best today','Worst today']),R=SR.slice().sort(function(a,b){var x=val(a,sk),y=val(b,sk);if(x==null)return 1;if(y==null)return -1;return (y-x)*sd});
- function who(c){return '<td class="l">'+S[c][1]+' <b class="n '+cl(S[c][3])+'">'+pc(S[c][3],1)+'</b></td>'}
- $('st').innerHTML='<thead><tr>'+H.map(function(h,i){return '<th'+(i>7?' class="l"':'')+'>'+(i&&i<8?'<button data-k="'+(i-1)+'" class="'+(sk===i-1?'on'+(sd<0?' a':''):'')+'">'+h+'</button>':h)+'</th>'}).join('')+'</tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+r.n+'</td>'+r.v.map(function(v,i){return '<td><i style="background:'+Z.tone(v,FULL[i])+'">'+pc(v,1)+'</i></td>'}).join('')+'<td>'+(r.pe?r.pe.toFixed(1):T('多数亏损','Losses'))+'</td>'+who(r.up)+who(r.dn)+'</tr>'}).join('')+'</tbody>';
+function table(){var H=T(['板块','今日','一周','一月','三月','今年','一年',MK.pe,'今日最强','今日最弱'],['Sector','Day','Week','Month','3 mo','YTD','1 year',MK.pe,'Best today','Worst today']),R=SR.slice().sort(function(a,b){var x=val(a,sk),y=val(b,sk);if(x==null)return 1;if(y==null)return -1;return (y-x)*sd}),n=R.length;if(MANY&&!all)R=R.slice(0,7).concat(R.slice(-5));
+ function who(c){var n=S[c][1];return '<td class="l">'+(n.length>24?n.slice(0,22).trim()+'…':n)+' <b class="n '+cl(S[c][3])+'">'+pc(S[c][3],1)+'</b></td>'}
+ $('st').innerHTML='<thead><tr>'+H.map(function(h,i){return '<th'+(i>7?' class="l"':'')+'>'+(i&&i<8?'<button data-k="'+(i-1)+'" class="'+(sk===i-1?'on'+(sd<0?' a':''):'')+'">'+h+'</button>':h)+'</th>'}).join('')+'</tr></thead><tbody>'+R.map(function(r,j){return (MANY&&!all&&j===7?'<tr class="mo"><td colspan="10"><button data-all="1">'+T('中间还有 '+(n-12)+' 个行业，全部展开',(n-12)+' more in between, show all')+'</button></td></tr>':'')+'<tr><td>'+r.n+'</td>'+r.v.map(function(v,i){return '<td><i style="background:'+Z.tone(v,FULL[i])+'">'+pc(v,1)+'</i></td>'}).join('')+'<td>'+(r.pe?r.pe.toFixed(1):T('多数亏损','Losses'))+'</td>'+who(r.up)+who(r.dn)+'</tr>'}).join('')+'</tbody>';
  var a=SR.slice().sort(function(x,y){return y.v[0]-x.v[0]}),b=SR.slice().sort(function(x,y){return y.v[4]-x.v[4]}),z=a.length-1;
  $('ss').textContent=T('今天最强：'+a[0].n+'（'+pc(a[0].v[0],1)+'），最弱：'+a[z].n+'（'+pc(a[z].v[0],1)+'）。今年领先：'+b[0].n+'（'+pc(b[0].v[4],1)+'），垫底：'+b[z].n+'（'+pc(b[z].v[4],1)+'）。',
   'Strongest today: '+a[0].n+' ('+pc(a[0].v[0],1)+'); weakest: '+a[z].n+' ('+pc(a[z].v[0],1)+'). Ahead this year: '+b[0].n+' ('+pc(b[0].v[4],1)+'); behind: '+b[z].n+' ('+pc(b[z].v[4],1)+').')}
-$('st').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=+b.dataset.k;sd=k===sk?-sd:k===6?-1:1;sk=k;table()};
+$('st').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.all){all=true;return table()}var k=+b.dataset.k;sd=k===sk?-sd:k===6?-1:1;sk=k;table()};
 
 /* ---------- well-known shares ---------- */
 var pk=D.sets[0].slice(),cr='ytd',cs={};
@@ -80,11 +83,11 @@ function spark(c){var a=L.c[c],w=240,h=54,y=a.filter(function(v){return v}).conc
 function cards(){$('cd').innerHTML=D.cards.map(function(c){var s=S[c],y=year(c);return '<button data-c="'+c+'" class="'+(pk.indexOf(c)>=0?'on':'')+'"><b>'+s[1]+'</b><span class="n p">'+px(s[2])+'</span><small class="n">'+code(c)+'</small><span class="n c '+cl(s[3])+'">'+pc(s[3])+'</span><svg viewBox="0 0 240 54" preserveAspectRatio="none" aria-hidden="true">'+(L?spark(c):'')+'</svg><span class="f"><span>'+y[0]+'<span class="n '+cl(y[1])+'">'+big(y[1])+'</span></span><span>'+T('距高点 ','Off high ')+'<span class="n">'+pc(s[8],0)+'</span></span></span></button>'}).join('')}
 $('cd').onclick=function(e){var b=e.target.closest('button');if(b)pick(b.dataset.c)};
 function pick(c){var i=pk.indexOf(c);if(i>=0){if(pk.length>1)pk.splice(i,1)}else{if(pk.length===4)pk.shift();pk.push(c)}both()}
-function cspec(){if(!L)return null;var a=cut(cr);return {x:L.t.slice(a),s:pk.map(function(c){return {n:S[c][1],c:CO[cs[c]],y:ser(L.c[c],a,S[c][2])}}).concat({n:D.ix.hsi.n,c:REF,ref:1,y:rel('hsi',a)})}}
+function cspec(){if(!L)return null;var a=cut(cr);return {x:L.t.slice(a),s:pk.map(function(c){return {n:S[c][1],c:CO[cs[c]],y:ser(L.c[c],a,S[c][2])}}).concat({n:D.ix[MK.ref].n,c:REF,ref:1,y:rel(MK.ref,a)})}}
 var cdraw=live($('cp'),cspec);
 function both(){hue();cards();var sg=$('ps').children;[].forEach.call(sg,function(b){b.classList.toggle('on',D.sets[b.dataset.i].join()===pk.join())});
- $('ct').innerHTML='<thead><tr>'+T(['股票','现价','今日','近一月','今年','距一年高点','市盈率','公司总市值',''],['Share','Price','Day','Month','YTD','Off 1y high','P/E','Company value','']).map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+pk.map(function(c){var s=S[c];function p(v){return '<td class="'+cl(v)+'">'+(v==null?'—':big(v))+'</td>'}return '<tr><td><i style="background:'+CO[cs[c]]+'"></i>'+s[1]+'<small>'+code(c)+'</small></td><td>'+px(s[2])+'</td>'+'<td class="'+cl(s[3])+'">'+pc(s[3])+'</td>'+p(get(c,2))+(get(c,4)==null&&S[c][9]?'<td class="'+cl(year(c)[1])+'"><small>'+T('上市至今 ','Listed ')+'</small>'+big(year(c)[1])+'</td>':p(get(c,4)))+'<td>'+pc(s[8],0)+'</td><td>'+(s[6]?s[6].toFixed(1):T('亏损','Loss'))+'</td><td>'+hkd(s[5])+'</td><td>'+(pk.length>1?'<button data-c="'+c+'" aria-label="'+T('去掉 ','Remove ')+s[1]+'">×</button>':'')+'</td></tr>'}).join('')+'</tbody>';
- if(L){var a=cut(cr),late=pk.filter(function(c){return !L.c[c][a]&&S[c][9]});$('cn').textContent=late.length?late.map(function(c){return S[c][1]}).join(T('、',', '))+T(' 从上市首日收盘价算起，',' counted from the first-day close; ')+T('虚线是恒生指数。','the dashed line is the Hang Seng.'):T('虚线是恒生指数，最多比四只。','The dashed line is the Hang Seng. Up to four shares.')}cdraw()}
+ $('ct').innerHTML='<thead><tr>'+T(['股票','现价','今日','近一月','今年','距一年高点',MK.pe,HK?'公司总市值':'市值',''],['Share','Price','Day','Month','YTD','Off 1y high',MK.pe,HK?'Company value':'Value','']).map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+pk.map(function(c){var s=S[c];function p(v){return '<td class="'+cl(v)+'">'+(v==null?'—':big(v))+'</td>'}return '<tr><td><i style="background:'+CO[cs[c]]+'"></i>'+(s[10]?'<a href="'+s[10]+'">'+s[1]+'</a>':s[1])+(US&&!zh&&s[1]===c?'':'<small>'+code(c)+'</small>')+'</td><td>'+px(s[2])+'</td>'+'<td class="'+cl(s[3])+'">'+pc(s[3])+'</td>'+p(get(c,2))+(get(c,4)==null&&S[c][9]?'<td class="'+cl(year(c)[1])+'"><small>'+T('上市至今 ','Listed ')+'</small>'+big(year(c)[1])+'</td>':p(get(c,4)))+'<td>'+pc(s[8],0)+'</td><td>'+(s[6]?s[6].toFixed(1):T('亏损','Loss'))+'</td><td>'+hkd(s[5])+'</td><td>'+(pk.length>1?'<button data-c="'+c+'" aria-label="'+T('去掉 ','Remove ')+s[1]+'">×</button>':'')+'</td></tr>'}).join('')+'</tbody>';
+ if(L){var a=cut(cr),late=pk.filter(function(c){return !L.c[c][a]&&S[c][9]});$('cn').textContent=late.length?late.map(function(c){return S[c][1]}).join(T('、',', '))+T(' 从上市首日收盘价算起，',' counted from the first-day close; ')+T('虚线是'+D.ix[MK.ref].n+'。','the dashed line is the '+D.ix[MK.ref].n+'.'):T('虚线是'+D.ix[MK.ref].n+'，最多比四只。','The dashed line is the '+D.ix[MK.ref].n+'. Up to four shares.')}cdraw()}
 $('ct').onclick=function(e){var b=e.target.closest('button');if(b){pk.splice(pk.indexOf(b.dataset.c),1);both()}};
 $('ps').onclick=function(e){var b=e.target.closest('button');if(b){pk=D.sets[b.dataset.i].slice();both()}};
 $('ad').onchange=function(){if(this.value&&pk.indexOf(this.value)<0)pick(this.value);this.value=''};
@@ -103,14 +106,19 @@ if(D.sb){Z.seg($('br'),function(v){sbn=+v;sbd()});var M=Math.max.apply(0,D.sb.to
 
 /* ---------- words and live quotes ---------- */
 function words(){var u=0,d=0;codes.forEach(function(c){var v=get(c,per);if(v>0)u++;if(v<0)d++});var a=D.asof.split(/[- ]/);
- $('now').textContent=T(PN[per]+' '+u+' 只涨，'+d+' 只跌。行情时间 '+(+a[1])+' 月 '+(+a[2])+' 日 '+a[3]+'。',PN[per].charAt(0).toUpperCase()+PN[per].slice(1)+': '+u+' up, '+d+' down. Quotes of '+D.asof+', Hong Kong time.')}
+ $('now').textContent=T(PN[per]+' '+u+' 只涨，'+d+' 只跌。行情时间 '+(+a[1])+' 月 '+(+a[2])+' 日 '+a[3]+(US?'，美东时间':'')+'。',PN[per].charAt(0).toUpperCase()+PN[per].slice(1)+': '+u+' up, '+d+' down. Quotes of '+D.asof+', '+(HK?'Hong Kong':US?'New York':'Beijing')+' time.')}
 function heads(){[].forEach.call(document.querySelectorAll('[data-ix]'),function(e){var q=D.ix[e.dataset.ix];e.children[1].textContent=Z.fmt(q.p,0);e.children[2].textContent=pc(q.chg);e.children[2].className='n '+cl(q.chg)})}
-function quotes(){return fetch('https://qt.gtimg.cn/q=hkHSI,hkHSTECH,hkHSCEI,'+codes.map(function(c){return 'hk'+c}).join(','),{cache:'no-store'}).then(function(r){return r.arrayBuffer()}).then(function(b){var t=new TextDecoder('gbk').decode(b),n=0;
- t.split(';').forEach(function(x){var m=/v_hk(\w+)="(.*)"/.exec(x);if(!m)return;var f=m[2].split('~'),p=+f[3],g=+f[32];if(!p||!isFinite(g))return;var k={HSI:'hsi',HSTECH:'hstech',HSCEI:'hscei'}[m[1]];if(k&&D.ix[k]){D.ix[k].p=p;D.ix[k].chg=g}else if(S[m[1]]){if(m[1]==='00700'&&f[30])D.asof=f[30].replace(/\//g,'-').slice(0,16);S[m[1]][2]=p;S[m[1]][3]=g;n++}});
- if(n){heads();paint();words();sectors();if(!document.activeElement||!$('cd').contains(document.activeElement))cards()}}).catch(function(){})}
-function open(){var h=new Date(Date.now()+288e5),m=h.getUTCHours()*60+h.getUTCMinutes(),d=h.getUTCDay();return d&&d<6&&m>=560&&m<975}
+function sym(c){return HK?'hk'+c:US?'us'+c:(/^(6|9(?!2))/.test(c)?'sh':/^[489]/.test(c)?'bj':'sz')+c}
+var BY={};codes.forEach(function(c){BY[sym(c)]=c});
+/* a basket such as the Magnificent 7 has no quote of its own: it moves with its members, by market value */
+function basket(){if(!MK.b||!D.ix[MK.b.k])return;var a=0,b=0,z=0,o=D.ix[MK.b.k];MK.b.c.forEach(function(c){var s=S[c];if(!s)return;var m=s[4]*s[2]/P0[c];z+=s[4];a+=m;b+=m/(1+s[3]/100)});if(z){o.p=I0[MK.b.k]*a/z;o.chg=(a/b-1)*100}}
+function quotes(){var L=Object.keys(MK.q).concat(codes.map(sym)),B=[];for(var i=0;i<L.length;i+=220)B.push(L.slice(i,i+220));
+ return Promise.all(B.map(function(b){return fetch('https://qt.gtimg.cn/q='+b.join(','),{cache:'no-store'}).then(function(r){return r.arrayBuffer()})})).then(function(R){var n=0;R.forEach(function(b){
+ new TextDecoder('gbk').decode(b).split(';').forEach(function(x){var m=/v_([\w.]+)="(.*)"/.exec(x);if(!m)return;var f=m[2].split('~'),p=+f[3],g=+f[32],k=MK.q[m[1]],c=BY[m[1]];if(!p||!isFinite(g))return;if(k){if(D.ix[k]){D.ix[k].p=p;D.ix[k].chg=g}}else if(c){if(c===MK.mark&&f[30])D.asof=f[30].replace(/\//g,'-').replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)\d\d$/,'$1-$2-$3 $4:$5').slice(0,16);S[c][2]=p;S[c][3]=g;n++}})});
+ if(n){basket();heads();paint();words();sectors();if(!document.activeElement||!$('cd').contains(document.activeElement))cards()}}).catch(function(){})}
+function open(){var h=new Date(new Date().toLocaleString('en-US',{timeZone:MK.tz})),m=h.getHours()*60+h.getMinutes(),d=h.getDay();return d&&d<6&&m>=MK.open[0]&&m<MK.open[1]}
 draw();words();sectors();both();quotes();setInterval(function(){if(!document.hidden&&open())quotes()},3e4);
-fetch('/data/hk_lines.json?v='+encodeURIComponent(D.ver)).then(function(r){return r.json()}).then(function(j){j.t=j.days.map(function(d){return Date.parse(d)});
+fetch(MK.lines+'?v='+encodeURIComponent(D.ver)).then(function(r){return r.json()}).then(function(j){j.t=j.days.map(function(d){return Date.parse(d)});
  /* a new trading day the file does not have yet: one more point */
  var q=D.asof.slice(0,10);if(q>j.days[j.days.length-1]){j.days.push(q);j.t.push(Date.parse(q));Object.keys(j.c).forEach(function(c){j.c[c].push(j.c[c][j.c[c].length-1])});Object.keys(j.ix).forEach(function(k){j.ix[k].push(j.ix[k][j.ix[k].length-1])})}
  L=j;idraw();both()}).catch(function(){});
@@ -120,14 +128,15 @@ var io=$('ipn');if(io){var t=new Date(Date.now()+288e5),dy=t.toISOString().slice
 
 /* ---------- pictures ---------- */
 var dt=function(){return D.asof.slice(0,10)};
-$('ms').appendChild(Z.share(T('港股热力图','Hong Kong market map'),function(){var h=D.ix.hsi,x=D.ix.hstech;return {file:T('港股热力图-','hong-kong-map-')+dt(),title:T('港股热力图','Hong Kong market map')+(per?T('：',': ')+PN[per]:''),
- num:[Z.fmt(h.p,0),pc(h.chg),getComputedStyle(document.documentElement).getPropertyValue(h.chg>0?'--up':'--dn').trim(),T('恒生指数；恒生科技 ','Hang Seng; tech index ')+pc(x.chg)+T('，',', ')+dt()],
- plot:function(w,wide){var hh=wide?460:640,G=D.sec.map(function(s){return {n:s[1],k:[]}}),R=codes.slice().sort(function(a,b){return S[b][4]-S[a][4]}).slice(0,wide?140:100);R.forEach(function(c){var n=S[c][1];G[S[c][0]].k.push({n:!/[\u4e00-\u9fff]/.test(n)&&n.length>7?code(c):n,v:S[c][4],c:get(c,per)})});return {h:hh,html:ZShare.map(w,hh,G.filter(function(g){return g.k.length}),FULL[per],per?0:2)}}}}));
+var fn=MK.k==='hk'?'hong-kong':MK.k==='us'?'us':'a-share';
+$('ms').appendChild(Z.share(MK.n+T('热力图',' market map'),function(){var h=D.ix[IO[0]],x=D.ix[IO[1]],mv=function(k,q){return per?((1+q.r[per-1]/100)*q.p/I0[k]-1)*100:q.chg},hv=mv(IO[0],h);return {file:T(MK.n+'热力图-',fn+'-map-')+dt(),title:MK.n+T('热力图',' market map')+(per?T('：',': ')+PN[per]:''),
+ num:[Z.fmt(h.p,0),pc(hv,per?1:2),getComputedStyle(document.documentElement).getPropertyValue(hv>0?'--up':'--dn').trim(),h.n+T('；','; ')+x.n+' '+pc(mv(IO[1],x),per?1:2)+T('，',', ')+dt()],
+ plot:function(w,wide){var hh=wide?460:640,G=D.sec.map(function(s){return {n:s[1],k:[]}}),R=codes.slice().sort(function(a,b){return S[b][4]-S[a][4]}).slice(0,HK?wide?140:100:wide?260:150);R.forEach(function(c){var n=US?c:S[c][1];G[S[c][0]].k.push({n:!/[\u4e00-\u9fff]/.test(n)&&n.length>7?code(c):n,v:S[c][4],c:get(c,per)})});return {h:hh,html:ZShare.map(w,hh,G.filter(function(g){return g.k.length}),FULL[per],per?0:2)}}}}));
 function lines(f,a,b){return function(w,wide){var h=wide?a:b;return {h:h,html:plot(f(),w,h).html,cls:'sp'}}}
 function leg(o){return o.s.map(function(s){return [s.n,s.c]})}
-Z.row($('ih'),Z.share($('ih').textContent,function(){if(!L)return T('走势还在加载。','Still loading.');var o=ispec();return {file:T('港股指数-','hk-indexes-')+dt(),title:T('港股指数：','Hong Kong indexes, ')+RN[ir],sub:T('截至 ','To ')+dt(),legend:leg(o),plot:lines(ispec,380,300)}}));
-Z.row($('ch'),Z.share($('ch').textContent,function(){if(!L)return T('走势还在加载。','Still loading.');var o=cspec(),i=D.sets.map(function(s){return s.join()}).indexOf(pk.join());return {file:T('港股对比-','hk-shares-')+pk.join('-'),title:(i>=0?$('ps').querySelector('[data-i="'+i+'"]').textContent:pk.map(function(c){return S[c][1]}).join(T('、',', ')))+T('：',', ')+RN[cr],sub:T('截至 ','To ')+dt()+T('。',', ')+$('cn').textContent,legend:leg(o),plot:lines(cspec,380,300)}}));
-Z.row($('sh'),Z.share($('sh').textContent,function(){return {file:T('港股板块-','hk-sectors-')+dt(),title:T('港股板块涨跌','Hong Kong sectors'),sub:T('按港股市值加权，截至 ','Weighted by value listed in Hong Kong, to ')+dt(),plot:function(w,wide){var x=ZShare.text,q=ZShare.rect,A=wide?170:104,N=T(['今日','一周','一月','今年','一年'],['Day','Week','Month','YTD','1 year']),K=[0,1,2,4,5],cw=(w-A)/5,ch=33,o='',R=SR.slice().sort(function(a,b){return (val(b,sk)-val(a,sk))*sd});
+Z.row($('ih'),Z.share($('ih').textContent,function(){if(!L)return T('走势还在加载。','Still loading.');var o=ispec();return {file:T(MK.n+'指数-',fn+'-indexes-')+dt(),title:T(MK.n+'指数：',MK.n+' indexes, ')+RN[ir],sub:T('截至 ','To ')+dt(),legend:leg(o),plot:lines(ispec,380,300)}}));
+Z.row($('ch'),Z.share($('ch').textContent,function(){if(!L)return T('走势还在加载。','Still loading.');var o=cspec(),i=D.sets.map(function(s){return s.join()}).indexOf(pk.join());return {file:T(MK.n+'对比-',fn+'-shares-')+pk.join('-'),title:(i>=0?$('ps').querySelector('[data-i="'+i+'"]').textContent:pk.map(function(c){return S[c][1]}).join(T('、',', ')))+T('：',', ')+RN[cr],sub:T('截至 ','To ')+dt()+T('。',', ')+$('cn').textContent,legend:leg(o),plot:lines(cspec,380,300)}}));
+Z.row($('sh'),Z.share($('sh').textContent,function(){return {file:T(MK.n+'板块-',fn+'-sectors-')+dt(),title:T(MK.n+'板块涨跌',MK.n+' sectors'),sub:MK.w+T('，截至 ',', to ')+dt(),plot:function(w,wide){var x=ZShare.text,q=ZShare.rect,A=wide?170:104,N=T(['今日','一周','一月','今年','一年'],['Day','Week','Month','YTD','1 year']),K=[0,1,2,4,5],cw=(w-A)/5,ch=MANY?24:33,o='',R=SR.slice().sort(function(a,b){return (val(b,sk)-val(a,sk))*sd});
  N.forEach(function(n,i){o+=x(A+(i+.5)*cw,12,n,12,500,'#b3b6da','middle')});R.forEach(function(r,j){var y=20+j*ch;o+=x(0,y+ch/2+4,r.n.length>16&&!wide?r.n.slice(0,14)+'…':r.n,wide?14:zh?13:11,700,'#f0f1ff');K.forEach(function(k,i){o+=q(A+i*cw+1.5,y+1.5,cw-3,ch-3,Z.tone(r.v[k],FULL[k]),2)+x(A+(i+.5)*cw,y+ch/2+4,pc(r.v[k],1),wide?13:11,600,'#fff','middle')})});return {h:20+R.length*ch,html:o}}}}));
 if(D.sb)Z.row($('bh'),Z.share($('bh').textContent,function(){return {file:T('南向资金-','southbound-')+D.sb.td,title:T('南向资金每日净买入','Southbound net buying a day'),sub:document.querySelector('#bh').closest('section').querySelector('.sub').textContent,legend:[[T('净买入','Net buying'),'#a684e6'],[T('净卖出','Net selling'),'#d18a1f']],plot:function(w,wide){var h=wide?320:260;return {h:h,html:'<text x="0" y="0" style="font-size:1px"> </text>'+sbp(w,h,0).html,cls:'sp'}}}}));
 })();

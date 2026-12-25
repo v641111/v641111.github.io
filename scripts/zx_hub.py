@@ -1,11 +1,14 @@
-"""Market hubs in the new design: /us/ and /a-share/ (called by gen_home.gen_hub); gen_hk.py makes /hk/ in the same look.
+"""Market pages /us/ and /a-share/ (called by gen_home.gen_hub); gen_hk.py makes /hk/ in the same look.
 
-Both open on a map of the whole market (area = market value, colour = move). Look and script:
-assets/zx/hub.css, hub.js. Everything is read from the data files the tools use.
+The market itself comes first, from data/<us|a>_market.json (market_board.py): indexes, map, sectors, well-known shares,
+drawn by mkt_page.py and assets/zx/mkt.js. Then the tools, each with a figure from its own data file (hub.js, hub.css).
 """
 import json
 import os
 import re
+
+import market_board as mb
+import mkt_page as mp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEC = {"Information Technology": "信息技术", "Financials": "金融", "Industrials": "工业", "Health Care": "医疗保健", "Consumer Discretionary": "可选消费",
@@ -21,6 +24,7 @@ EN = {"601398": "ICBC", "601288": "AgBank", "601988": "Bank of China", "601939":
       "600519": "Moutai", "000858": "Wuliangye", "601628": "China Life", "601318": "Ping An", "601857": "PetroChina", "600938": "CNOOC", "600028": "Sinopec", "600941": "China Mobile",
       "601728": "China Telecom", "300750": "CATL", "002594": "BYD", "601088": "Shenhua", "688981": "SMIC", "601138": "Foxconn FII", "600900": "Yangtze Power", "601899": "Zijin Mining",
       "688256": "Cambricon", "688041": "Hygon", "000333": "Midea", "002475": "Luxshare", "002371": "NAURA", "600030": "CITIC Sec", "300059": "East Money", "300308": "Innolight"}
+SHORT = {"AMD": ("AMD", "AMD"), "MU": ("美光", "Micron"), "PANW": ("派拓网络", "Palo Alto"), "BRK.B": ("伯克希尔", "Berkshire"), "TMUS": ("T-Mobile", "T-Mobile"), "GEV": ("GE Vernova", "GE Vernova"), "LRCX": ("拉姆研究", "Lam Research")}
 SAME = {"GOOG", "FOX", "NWS"}   # second share class: the first one already carries the whole company
 
 
@@ -29,41 +33,54 @@ def load(rel):
         return json.load(f)
 
 
-def _map(rows, secs, zh):
-    """rows: (sector, ticker, name, value, day, year, link); sectors largest first."""
-    val = {}
-    for r in rows:
-        val[r[0]] = val.get(r[0], 0) + r[3]
-    order = sorted(val, key=lambda s: -val[s])
-    tot = sum(r[3] for r in rows)
-    day = sum(r[3] * r[4] for r in rows) / tot
-    return dict(s=[s if (s in SEC) != zh else secs.get(s, s) for s in order],
-                r=[[order.index(r[0]), *r[1:]] for r in sorted(rows, key=lambda r: -r[3])],
-                up=sum(r[4] > 0 for r in rows), dn=sum(r[4] < 0 for r in rows), day=round(day, 2), n=len(rows))
-
-
-def us_map(zh):
-    U = load("data/us_stocks.json")
-    pages = set(os.listdir(os.path.join(ROOT, "stock")))
+def stock_names(m, zh):
+    """{code: (name, page)} for every stock on the map."""
     p = "/zh" if zh else ""
-    link = lambda t: f"{p}/stock/{t}.html" if t + ".html" in pages else f"{p}/stock/{t}/" if t in pages else f"{p}/stock/list/"  # noqa: E731
-    rows = [(r["sec"], r["t"], r["zh"] if zh else r["en"], round(r["mcap"] / 1e9, 1), round(r["chg"], 2), r["r1y"] and round(r["r1y"], 1), link(r["t"]))
-            for r in U["rows"] if r.get("mcap") and r.get("chg") is not None and r["t"] not in SAME]
-    return _map(rows, SEC, zh), U["asof"]
+    if m == "us":
+        pages = set(os.listdir(os.path.join(ROOT, "stock")))
+        link = lambda t: f"{p}/stock/{t}.html" if t + ".html" in pages else f"{p}/stock/{t}/" if t in pages else f"{p}/stock/list/"  # noqa: E731
+        tail = r",?\s+(?:Inc|Incorporated|Corp|Corporation|Holdings?|plc|Ltd|Co|Company|Technologies|Platforms|ADR)\b\.?|\(.*?\)|-[A-C]$|（.*?）"
+        out = {}
+        for r in load("data/us_stocks.json")["rows"]:
+            n = r["zh"] if zh else r["en"]
+            out[r["t"]] = (SHORT[r["t"]][0 if zh else 1] if r["t"] in SHORT else re.sub(tail, "", n).strip() or n, link(r["t"]))
+        return out
+    A = load("data/a_stocks.json")["prof"]
+    out = {}
+    for r in load("data/a_screen.json")["factors"]:
+        n = r["n"]
+        if not zh:
+            n = EN.get(r["c"]) or re.split(r",|\b(?:Co|Corp|Corporation|Company|Group|Limited|Ltd|Inc|Holdings?)\b", (A.get(r["c"]) or {}).get("ORG_NAME_EN") or n, flags=re.I)[0].strip() or n
+            n = n.title() if n.isupper() and len(n) > 5 else n
+        out[r["c"]] = (n.strip(), f'/zh/a-share/stock/{r["c"]}.html')
+    return out
 
 
-def a_map(zh):
-    F, A = load("data/a_screen.json"), load("data/a_stocks.json")["prof"]
-    rows = []
-    for r in F["factors"]:
-        q = A.get(r["c"]) or {}
-        if not r.get("mc") or r.get("chg") is None or not q.get("BOARD_NAME_1LEVEL"):
-            continue
-        name = r["n"] if zh else EN.get(r["c"]) or re.split(r",|\b(?:Co|Corp|Corporation|Company|Group|Limited|Ltd|Inc|Holdings?)\b", q.get("ORG_NAME_EN") or r["n"])[0].strip() or r["n"]
-        rows.append((q["BOARD_NAME_1LEVEL"], r["c"], name.strip(), round(r["mc"] / 1e8), round(r["chg"], 2),
-                     None if r.get("r1y") is None else round(r["r1y"], 1), f'/zh/a-share/stock/{r["c"]}.html'))
-    rows.sort(key=lambda r: -r[3])
-    return _map(rows[:600], IND, zh), F
+def market(m, zh, T):
+    """(the market's file, the page's data for mkt.js, names)"""
+    d, N, IX = load(f"data/{m}_market.json"), stock_names(m, zh), mb.INDEX[m]
+    i = 2 if zh else 3
+    names = SEC if m == "us" else IND
+    sn = lambda k: k if (m == "us") != zh else names.get(k, k)  # noqa: E731
+    st = {c: v for c, v in d["st"].items() if c in N}
+    val = {k: sum(v[3] for v in st.values() if v[0] == k) for k in d["sec"]}
+    order = sorted(val, key=lambda k: -val[k])
+    M = dict(us=dict(k="us", n=T("美股", "US"), on=["spx", "ixic", "dji"], ref="spx", mark="AAPL", tz="America/New_York", open=[570, 965], pe=T("远期市盈率", "Forward P/E")),
+             a=dict(k="a", n=T("A股", "China A-share"), on=["sse", "szc", "cyb"], ref="hs300", mark="600519", tz="Asia/Shanghai", open=[555, 905], pe=T("市盈率", "P/E")))[m]
+    M |= dict(q={v[1]: k for k, v in IX.items() if v[1]}, w=T("按市值加权", "Weighted by market value"), lines=f"/data/{m}_lines.json")
+    if m == "us":
+        M["b"] = dict(k="mag7", c=mb.MAG7)
+    L = set(load(f"data/{m}_lines.json")["c"])
+    D = dict(m=M, asof=d["asof"], ver=d["updated"], ix={k: dict(n=IX[k][i], **d["ix"][k]) for k in IX if k in d["ix"]},
+             sec=[[k, sn(k), d["sec"][k]["pe"], d["sec"][k]["r"] if d["sec"][k]["n"] > 2 else None] for k in order],
+             s={c: [order.index(v[0]), N[c][0], v[1], v[2], v[3], v[3], v[4], v[5], v[6], v[7], N[c][1]] for c, v in sorted(st.items(), key=lambda x: -x[1][3])},
+             cards=[c for c in mb.CARDS[m] if c in st and c in L], sets=[x[2] for x in mb.SETS[m]])
+    groups = [(sn(k), [(c, N[c][0]) for c in D["s"] if c in L and st[c][0] == k]) for k in order]
+    return D, [(all(c in st and c in L for c in x[2]) and x[0 if zh else 1]) for x in mb.SETS[m]], [x for x in groups if x[1]]
+
+
+def head(m, zh, p, name, D, note):
+    return mp.top(zh, crumbs(p, zh, name), name, [(k, D["ix"][k]["n"], D["ix"][k]["p"], D["ix"][k]["chg"]) for k in D["m"]["on"]], note)
 
 
 def facts(key, zh, u, us):
@@ -107,14 +124,6 @@ def crumbs(p, zh, name):
     return f'<div class="bc"><a href="{p}/">{"首页" if zh else "Home"}</a> <span>/</span> <span>{name}</span></div>'
 
 
-def map_top(zh, p, name, lede, M, note, T):
-    return (f'<header class="htop"><div>{crumbs(p, zh, name)}<h1>{name}</h1><p class="sub">{lede}</p></div><div class="hr"><div class="hk3">'
-            f'<div><small>{T("市值加权涨跌", "Weighted by value")}</small><b class="n {"up" if M["day"] > 0 else "dn"}">{"+" if M["day"] > 0 else "−"}{abs(M["day"]):.2f}%</b></div>'
-            f'<div><small>{T("上涨", "Up")}</small><b class="n">{M["up"]}</b></div><div><small>{T("下跌", "Down")}</small><b class="n">{M["dn"]}</b></div></div>'
-            f'<div class="sg" id="sg"><button class="on" data-v="4">{T("今日", "Day")}</button><button data-v="5">{T("近一年", "One year")}</button></div></div></header>'
-            f'<div class="tm" id="tm"></div><p class="nt hn">{note}</p>')
-
-
 def book(gh, zh, T):
     bk = gh.g.BOOK["zh" if zh else "en"]
     t = f"《{bk['title']}》" if zh else bk["title"]
@@ -124,25 +133,35 @@ def book(gh, zh, T):
             f'<a class="bt" data-book="{tag}" href="{bk["url"]}" target="_blank" rel="noopener">{T("在 Amazon 阅读", "Read on Amazon")}</a></div></section>')
 
 
-def us_page(gh, zh, p, name, lede, u, us, T):
-    M, asof = us_map(zh)
-    b = map_top(zh, p, name, lede, M, T(f"{M['n']} 只标普 500 与纳斯达克 100 成分股，面积是市值，颜色是涨跌。收盘数据，{asof}。点方块看个股。",
-                                        f"{M['n']} S&amp;P 500 and Nasdaq-100 stocks. Area is market value, colour is the move. Closing prices, {asof}. Pick a tile for the stock."), T)
+def us_page(gh, zh, p, name, u, us, T):
     import gen_fear
+    D, sets, groups = market("us", zh, T)
+    ix, n = D["ix"], len(D["s"])
+    y = lambda k: mp.pc(ix[k]["r"][3])  # noqa: E731
+    best = max(ix, key=lambda k: ix[k]["r"][3])
+    b = head("us", zh, p, name, D, T(f"{n} 只标普 500 与纳斯达克 100 成分股，面积是市值，颜色是涨跌。点方块看个股。", f"{n} S&amp;P 500 and Nasdaq-100 stocks. Area is market value, colour is the move. Pick a tile for the stock."))
     b += gen_fear.strip(zh, p)
+    b += mp.indexes(zh, T(f"今年到现在，标普 500 {y('spx')}，纳斯达克 {y('ixic')}，科技七姐妹合起来 {y('mag7')}。涨得最多的是{ix[best]['n']}，{y(best)}。",
+                          f"This year the S&amp;P 500 is {y('spx')}, the Nasdaq {y('ixic')} and the Magnificent 7 together {y('mag7')}. The best of these is {ix[best]['n']}, {y(best)}."))
+    b += mp.sectors(zh, T("十一个标准行业，按市值加权。市盈率是行业内盈利公司远期市盈率的中位数。点表头排序。", "The eleven standard sectors, weighted by market value. P/E is the median forward P/E of the profitable companies. Click a heading to sort."),
+                    f'<a class="go" href="{p}/valuation/">{T("打开估值看板", "Open the valuation dashboard")}</a>')
+    b += mp.shares(zh, sets, groups)
     b += f'<section class="dirs"><h2>{T("美股工具", "US tools")}</h2><div class="hdir">{tools(gh, "us", p, zh, u, us)}</div></section>'
-    if us:
-        top = us["sectors"][0]["med"]
-        rows = "".join(f'<div><span>{gh.esc(x["zh"] if zh else x["en"])}</span><i style="width:{x["med"] / top * 100:.1f}%"></i><b class="n">{x["med"]:.1f}x</b></div>' for x in us["sectors"])
-        b += (f'<section class="light two"><div><h2>{T("哪个板块更贵", "Which sector is dearer")}</h2><p class="sub">{T("各板块大盘股的远期市盈率中位数，不含房地产信托。", "Median forward P/E of the large caps in each sector, without REITs.")}</p>'
-              f'<a class="go" href="{p}/valuation/">{T("打开估值看板", "Open the valuation dashboard")}</a></div><div class="hb2">{rows}</div></section>')
-    return b + book(gh, zh, T), dict(k="us", f=gen_fear.kit(gen_fear.load(), zh), **M)
+    src = T("行情来自腾讯，历史收盘价来自雅虎财经。涨跌不含分红，七姐妹按市值加权。仅供参考，不构成投资建议。", "Quotes from Tencent, closing prices from Yahoo Finance. Moves exclude dividends; the Magnificent 7 are weighted by market value. For information only, not investment advice.")
+    return b + f'<section class="src"><p class="nt">{src}</p></section>' + book(gh, zh, T), dict(f=gen_fear.kit(gen_fear.load(), zh), **D)
 
 
-def a_page(gh, zh, p, name, lede, u, us, T):
-    M, F = a_map(zh)
-    b = map_top(zh, p, name, lede, M, T(f"市值最大的 {M['n']} 只 A股，按申万一级行业分组，面积是市值，颜色是涨跌。收盘数据，{F['asof']}。点方块看个股。",
-                                        f"The {M['n']} largest A-shares by industry. Area is market value, colour is the move. Closing prices, {F['asof']}. Tiles open the stock page (in Chinese)."), T)
+def a_page(gh, zh, p, name, u, us, T):
+    F = load("data/a_screen.json")
+    D, sets, groups = market("a", zh, T)
+    ix, n = D["ix"], len(D["s"])
+    y = lambda k: mp.pc(ix[k]["r"][3])  # noqa: E731
+    best, worst = (f(ix, key=lambda k: ix[k]["r"][3]) for f in (max, min))
+    b = head("a", zh, p, name, D, T(f"市值最大的 {n} 只 A股，按申万一级行业分组，面积是市值，颜色是涨跌。点方块看个股。", f"The {n} largest A-shares by industry. Area is market value, colour is the move. Tiles open the stock page (in Chinese)."))
+    b += mp.indexes(zh, T(f"今年到现在，上证指数 {y('sse')}，沪深 300 {y('hs300')}。八个指数里最好的是{ix[best]['n']}，{y(best)}，最差的是{ix[worst]['n']}，{y(worst)}。",
+                          f"This year the SSE Composite is {y('sse')} and the CSI 300 {y('hs300')}. Of the eight, the best is {ix[best]['n']}, {y(best)}, and the worst {ix[worst]['n']}, {y(worst)}."))
+    b += mp.sectors(zh, T(f"申万一级行业，按市值加权，只算市值最大的 {n} 只；不足 3 只的行业不列。市盈率是盈利公司的中位数，过半亏损的不列。点表头排序。", f"Shenwan level-one industries, weighted by market value, from the {n} largest stocks; those with fewer than three are left out. P/E is the median of the profitable ones. Click a heading to sort."))
+    b += mp.shares(zh, sets, groups)
     b += f'<section class="dirs"><h2>{T("A股工具", "China tools")}</h2><div class="hdir">{tools(gh, "ashare", p, zh, u, us)}</div></section>'
     if u:
         mx = max(u["vals"])
@@ -157,13 +176,25 @@ def a_page(gh, zh, p, name, lede, u, us, T):
                  for k, a, e in SCREENS if k in F.get("counts", {}))
     b += (f'<section class="light"><h2>{T("七个经典选股策略，今天选出多少只", "Seven classic screens, and how many pass today")}</h2><p class="sub">'
           + T("按最新财报每日重算，下面是排在前面的三只。", "Recomputed daily from the latest filings. The lists are in Chinese.") + f'</p><div class="scr">{sc}</div></section>')
-    return b, dict(k="a", **M)
+    src = T("行情和市值来自腾讯，个股历史价格按前复权计算，指数不含分红。仅供参考，不构成投资建议。", "Quotes, values and prices from Tencent. Past share prices are adjusted for dividends and splits; the indexes exclude dividends. For information only, not investment advice.")
+    return b + f'<section class="src"><p class="nt">{src}</p></section>', D
+
+
+TITLE = {"us": ("美股大盘", "US Stock Market", "美股大盘：标普 500、纳斯达克走势，板块涨跌与科技七姐妹对比 | 珍兴资本", "US stock market today: S&P 500, Nasdaq, sectors, Magnificent 7 | ZX Capital",
+                "标普 500、纳斯达克、道琼斯和费城半导体走势，五百多只美股热力图，11 个板块从一天到一年的涨跌和市盈率，英伟达、苹果、特斯拉等明星股对比，以及珍兴恐慌指数。",
+                "The S&P 500, Nasdaq, Dow and semiconductor indexes, a map of 500 stocks, 11 sectors from one day to one year, Nvidia, Apple and Tesla side by side, and a fear index."),
+         "ashare": ("A股大盘", "China A-share Market", "A股大盘：上证指数、创业板走势，行业涨跌与茅台、宁德时代对比 | 珍兴资本", "China A-share market today: SSE Composite, ChiNext, industries | ZX Capital",
+                    "上证指数、创业板指、科创 50、沪深 300 和中证红利走势，600 只 A股热力图，申万行业从一天到一年的涨跌和市盈率，茅台、宁德时代、长鑫科技等明星股对比，附解禁和选股策略。",
+                    "The SSE Composite, ChiNext, STAR 50 and CSI 300, a map of 600 A-shares, industries from one day to one year, Moutai, CATL and CXMT side by side.")}
 
 
 def render(gh, lang, key, path, name, lede, u, us, ld):
     import zx_ui
     zh, p = lang == "zh", "/zh" if lang == "zh" else ""
     T = lambda a, b: a if zh else b  # noqa: E731
-    body, data = {"us": us_page, "ashare": a_page}[key](gh, zh, p, name, lede, u, us, T)
-    zx_ui.page(lang, f"{name} - ZX Capital", lede, path, body, "hub", data, current=key, ld=ld,
-               **(dict(extra_js=("fear-kit.js",), css=("fear-kit.css",)) if key == "us" else {}))
+    t = TITLE[key]
+    name, title, desc = T(*t[:2]), T(*t[2:4]), T(*t[4:])
+    body, data = {"us": us_page, "ashare": a_page}[key](gh, zh, p, name, u, us, T)
+    ld = {**ld, "name": name, "description": desc}
+    zx_ui.page(lang, title, desc, path, body, "mkt", data, current=key, ld=ld, share="chart",
+               extra_js=(*(["fear-kit.js"] if key == "us" else []), "hub.js"), css=("hub.css", *(["fear-kit.css"] if key == "us" else [])))
