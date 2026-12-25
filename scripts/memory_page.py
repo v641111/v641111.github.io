@@ -100,7 +100,8 @@ class Page:
         sw, cw = T("现货在跌", "Spot is falling") if s_dir > 0 else T("现货在涨", "Spot is rising") if s_dir < 0 else T("现货走平", "Spot is flat"), \
             T("合约还在涨", "contracts are still rising") if c_dir > 0 else T("合约也在跌" if s_dir > 0 else "合约在跌", "contracts are falling" + (" too" if s_dir > 0 else "")) if c_dir < 0 else T("合约有涨有跌", "contracts are mixed") if any(c_mom) else T("合约走平", "contracts are flat")
         join = T("，", ", while " if (s_dir > 0) == (c_dir > 0) and s_dir and c_dir else " and ")
-        line = f"{sw}{join}{cw}"
+        line = self.line = f"{sw}{join}{cw}"
+        self.m3 = (cur / full[-4] - 1) * 100
         yr = (A[-1] / A[-13] - 1) * 100 if len(A) > 12 else None
         chips = [(T("3 个月", "3 months"), pct((cur / full[-4] - 1) * 100), cls(cur / full[-4] - 1 and (cur / full[-4] - 1) * 100)),
                  (T("1 年", "1 year"), pct((cur / full[-13] - 1) * 100, 0), cls((cur / full[-13] - 1) * 100)) if yr is not None else None,
@@ -110,10 +111,48 @@ class Page:
                 f'<div class="sg" id="ixs"><button type="button" class="on" data-v="log">{T("看涨幅", "By growth")}</button><button type="button" data-v="lin">{T("看点位", "By level")}</button></div>{self.share("ix", T("价格指数走势", "price index"))}</div>')
         return (f'<header class="mh"><div class="bc"><a href="{self.p}/">{T("首页", "Home")}</a> <span>/</span> <a href="{self.p}/industry/">{T("行业研究", "Industry research")}</a> <span>/</span> <span>{T("存储芯片", "Memory chips")}</span></div>'
                 f'<div class="mt"><div><h1>{T("存储芯片", "Memory chips")}</h1><p class="vd">{line}</p></div>'
-                f'<div class="ix"><p>{T("珍兴存储价格指数", "ZX Memory Price Index")}</p><div><b class="n">{cur:,.0f}</b><span class="n {cls(d1)}">{pct(d1)}</span></div><small>{when}</small></div></div>'
+                f'<div class="ix"><p>{T("珍兴存储价格指数", "ZX Memory Price Index")}</p><div><b class="n">{cur:,.0f}</b><span class="n {cls(d1)}">{pct(d1)}</span></div><small>{when}</small></div></div><p class="an">{self.answer(s_dir, c_dir, cur, full)}</p>'
                 f'<dl class="st">' + "".join(f'<div><dt>{a}</dt><dd class="n {c}">{b}</dd></div>' for a, b, c in filter(None, chips)) + f"</dl>{segs}"
                 f'<svg id="ix" role="img" aria-label="{T("珍兴存储价格指数走势", "ZX Memory Price Index over time")}"></svg>'
                 f'<p class="nt">{T(f"{self.mon(ms[0])}为 100，{self.n_index} 个品种等权，每月按各自涨跌幅的几何平均滚动。", f"{self.mon(ms[0])} is 100. {self.n_index} products, equally weighted, chained monthly on the geometric mean of their price changes.")}</p></header>')
+
+    def answer(self, s_dir, c_dir, cur, full):
+        """The state of the market in whole sentences, dated, so a reader or an AI assistant can quote it as it stands."""
+        T = self.T
+
+        def date(d, year=True):
+            x = datetime.date.fromisoformat(d)
+            return T((f"{x.year}年" if year else "") + f"{x.month}月{x.day}日", f"{x:%B} {x.day}" + (f", {x.year}" if year else ""))
+
+        up = lambda v, a, b: a if v > 0 else b  # noqa: E731
+        Q = {q["n"]: q for q in self.pairs()}
+        out = [T(f"截至 {date(self.M['spot_now']['date'])}，内存（DRAM）现货价{'在跌' if s_dir > 0 else '在涨' if s_dir < 0 else '走平'}，合约价{'在涨' if c_dir > 0 else '在跌' if c_dir < 0 else '没有明显方向'}。",
+                 f"As of {date(self.M['spot_now']['date'])}, DRAM spot prices are {'falling' if s_dir > 0 else 'rising' if s_dir < 0 else 'flat'} and contract prices {'are rising' if c_dir > 0 else 'are falling' if c_dir < 0 else 'show no clear direction'}.")]
+        a = Q["DDR5 16Gb"]
+        g = (a["sl"][1] / a["cl"][1] - 1) * 100
+        s = T(f"DDR5 16Gb 颗粒现货 {usd(a['sl'][1])}，比 {self.mon(a['cl'][0], False)}合约价 {usd(a['cl'][1])} {up(g, '高', '低')} {abs(g):.1f}%",
+              f"A 16Gb DDR5 chip costs {usd(a['sl'][1])} on the spot market, {abs(g):.1f}% {up(g, 'above', 'below')} the {self.mon(a['cl'][0], False)} contract price of {usd(a['cl'][1])}")
+        b = Q.get("DDR4 8Gb")
+        if b:
+            s += T(f"；DDR4 8Gb 现货 {usd(b['sl'][1])}，{self.mon(b['cl'][0], False)}合约价 {usd(b['cl'][1])}", f"; an 8Gb DDR4 chip is {usd(b['sl'][1])} spot, against {usd(b['cl'][1])} on contract in {self.mon(b['cl'][0], False)}")
+        out.append(s + T("。", "."))
+        R = {x["k"]: x for x in self.peaks()}
+        w = R.get("wafer_512_spot")
+        if w:
+            v = usd(self.cur("wafer_512_spot"))
+            wd = date(self.M["spot_now"]["wafer_date"], False)
+            out.append(T(f"闪存（NAND）512Gb TLC 晶圆现货 {v}（{wd}），", f"In NAND flash, the 512Gb TLC wafer trades at {v} ({wd}), ")
+                       + (T("在高点附近。", "at or near its high.") if w["high"] else T(f"比 {self.mon(self.ms[w['i']])}的高点低 {abs(w['dd']):.0f}%。", f"{abs(w['dd']):.0f}% below its {self.mon(self.ms[w['i']])} peak.")))
+        y = (cur / full[-13] - 1) * 100 if len(full) > 13 else None
+        if y is not None:
+            m, word = self.m3, T("，但", ", but ") if (self.m3 > 0) != (y > 0) else T("，", " and ")
+            out.append(T(f"珍兴存储价格指数近三个月{up(m, '涨', '跌')} {abs(m):.1f}%{word}比一年前{up(y, '高', '低')} {abs(y):.0f}%。",
+                         f"The ZX Memory Price Index is {up(m, 'up', 'down')} {abs(m):.1f}% over three months{word}{up(y, 'up', 'down')} {abs(y):.0f}% on the year."))
+        k, mu = R.get("stocks"), (self.S.get("stocks") or {}).get("MU")
+        if k and mu:
+            out.append(T(f"存储股在 {self.mon(self.ms[k['i']], False)}见顶，平均比一年高点低 {abs(k['dd']):.0f}%，其中美光低 {abs(mu['dd']):.0f}%。",
+                         f"Memory stocks peaked in {self.mon(self.ms[k['i']], False)} and average {abs(k['dd']):.0f}% below their one-year highs; Micron is {abs(mu['dd']):.0f}% below."))
+        return T("", " ").join(out)
 
     # ------------------------------------------------------------ who peaked first
     def peaks(self):
@@ -478,8 +517,9 @@ class Page:
         end = '<section class="lk2"><p class="lk">' + "".join(f'<a class="go" href="{u}">{t}</a>' for u, t in more) + f'</p><p class="nt">{T("仅供研究参考，不构成投资建议。", "For research, not investment advice.")}</p></section>'
         body = f'<main class="mm">{secs[0]}{nav}{"".join(secs[1:])}{end}</main>'
         title = T("存储芯片价格：DRAM、NAND、HBM 现货价与合约价走势", "Memory chip prices: DRAM, NAND and HBM spot and contract trends")
-        desc = T(f"珍兴存储价格指数，DDR5、DDR4、NAND 每日现货价和每月合约价，HBM 每 GB 价格，三星、SK 海力士、美光的市场份额、毛利率和股价。现货更新到 {self.M['spot_now']['date']}。",
-                 f"ZX Memory Price Index, daily spot and monthly contract prices for DDR5, DDR4 and NAND, HBM per GB, and the share, margins and stocks of Samsung, SK hynix and Micron. Spot to {self.M['spot_now']['date']}.")
+        a = self.Q[0]
+        desc = T(f"{self.line}。{a['n']} 现货 {usd(a['sl'][1])}，{self.mon(a['cl'][0], False)}合约 {usd(a['cl'][1])}，珍兴存储价格指数近三个月 {pct(self.m3)}。DDR5、DDR4、NAND 每日现货价和每月合约价，三星、SK 海力士、美光的份额和股价。更新到 {self.M['spot_now']['date']}。",
+                 f"{self.line}. {a['n']} is {usd(a['sl'][1])} spot, {usd(a['cl'][1])} on contract in {self.mon(a['cl'][0], False)}. Daily spot and monthly contract prices for DDR5, DDR4, NAND and HBM, with Samsung, SK hynix and Micron. Updated {self.M['spot_now']['date']}.")
         X = {k: ([round(x, 2) for x in v] if isinstance(v, list) else round(v, 2) if isinstance(v, float) else v) for k, v in self.X.items()}
         k = next((r for r in self.R if r["k"] == "stocks"), None)
         ev = [["2025-06", T("原厂开始停产 DDR4", "Makers start ending DDR4"), T("DDR4 停产", "DDR4 ending")]] + ([[self.ms[k["i"]], T("存储股见顶", "Memory stocks peak")]] if k else [])
