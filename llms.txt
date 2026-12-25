@@ -1,0 +1,158 @@
+# 珍兴资本 ZX Capital
+
+> 面向中文投资者的市场数据与研究网站：美股、美国房地产、黄金、比特币、A股、港股和行业研究的一手数据、真实回测与计算器。每个页面都写明数据来源和截止时间，数据每日自动更新。网站免费、无需注册，内容仅供研究参考，不构成投资建议。
+
+English pages exist for most sections under the same paths without /zh (A-share pages are Chinese only). Data comes from exchanges, company filings, Yahoo Finance, FRED, Realtor.com, Epoch AI and the World Bank, as stated on each page.
+
+## 美股
+- [估值看板](https://zxcapitalgroup.com/zh/valuation/): 138 只美股、9 大板块的估值筛选：PE、预期PE、PEG、PB、ROE、股息率
+- [美股暗盘](https://zxcapitalgroup.com/zh/us/after-hours/): 盘后、周末和假期里个股与指数的实时报价，对照最近一个正式收盘的涨跌
+- [美股期权](https://usoption.zxcapitalgroup.com/): 165 个美股标的卖出期权的年化收益率
+- [技术面筛选](https://zxcapitalgroup.com/zh/us-stock/): 13 种技术形态在约 100 只大盘股上的真实回测胜率（近三个月、近一年）
+- [精选ETF](https://zxcapitalgroup.com/zh/etf/): 11 只 ETF（VOO、VT、QQQ、SCHD、SPYI、QQQI、JEPQ、JEPI、SOXX、SMH、SGOV）的特点、回测、定投收益与美国税务
+- [精选个股](https://zxcapitalgroup.com/zh/stock/): 长期持有型个股与季节限定周期股：公司介绍、看点风险、10 年回测、财务与技术分析
+- [全部个股](https://zxcapitalgroup.com/zh/stock/list/): 标普 500 与纳斯达克 100 全部个股的行情、估值与公司资料，每只一页
+
+## 房地产
+- [美国房价指数](https://zxcapitalgroup.com/zh/realestate/): Case-Shiller 全美与 20 城房价指数（1987 年起）、扣通胀房价、房贷利率与月供占收入
+- [珍兴买房指数](https://zxcapitalgroup.com/zh/realestate/zx-index/): 按租售比和房贷利率估算现在买房（首付 20%）的 10 年预期回报在历史上的分位
+- [在售房价地图](https://zxcapitalgroup.com/zh/realestate/map/): 全美县与邮编在售房价地图（Realtor.com 月度数据）
+- [城市房价排行](https://zxcapitalgroup.com/zh/realestate/metros/): 935 个都市区的房价、租金与租售比排行，每个城市一页
+
+## 黄金
+- [金价看板](https://zxcapitalgroup.com/zh/gold/): 国际金价与人民币克价、历次回撤、实际利率、金银比，和标普500、比特币对比
+- [黄金ETF](https://zxcapitalgroup.com/zh/gold/etf.html): 美股、港股、A股黄金 ETF 与金矿股 ETF 的费率、规模、收益
+
+## 比特币
+- [比特币看板](https://zxcapitalgroup.com/zh/btc/): 比特币价格与 200 周均线、恐惧贪婪指数、四年减半周期、每月涨跌、定投和持有结果、历次回撤、算力
+- [比特币ETF](https://zxcapitalgroup.com/zh/btc/etf.html): 美国现货比特币 ETF 的规模、费率、成交额和持币数，港股比特币 ETF、比特币概念股、上市公司持币排名
+- [交易所排行](https://zxcapitalgroup.com/zh/btc/exchanges.html): 加密货币交易所合约和现货成交额排行，币安、OKX、Bybit 与 Hyperliquid 对比，每几小时更新
+- [资金费率套利](https://zxcapitalgroup.com/zh/btc/arbitrage.html): 加密套利回测：买现货、做空等量永续合约，BTC、ETH 等币种一周到三年的资金费年化收益，各大交易所当前费率，期现套利年化
+- [跨交易所套利](https://zxcapitalgroup.com/zh/btc/arbitrage-cross.html): 跨交易所套利：比特币和以太坊在币安、OKX、Bybit、Coinbase 等交易所的现货价差、合约价差、资金费率差，扣掉手续费还剩多少，韩国溢价，每小时更新
+- [稳定币收益](https://zxcapitalgroup.com/zh/btc/stablecoin.html): 稳定币收益对比：Robinhood 的 USDG、Coinbase 和 Kraken 的 USDC，以及 Aave、Sky、Ethena、Maple 的年化，利息和平台奖励分开列，含一年走势、取出条件和风险，每几小时更新
+- [加密行情](https://zxcapitalgroup.com/zh/crypto/): 主要加密货币行情
+- [DeFi 收益](https://zxcapitalgroup.com/zh/defi/): DeFi 协议与链的收益和锁仓数据
+
+## A股
+- [A股个股](https://zxcapitalgroup.com/zh/a-share/stock/): 约 1,500 只 A股的市盈率、股息率、估值分位与业绩，外加高股息、ROE、格雷厄姆等 7 种选股策略
+- [解禁日历](https://zxcapitalgroup.com/zh/a-share/unlock/): A股限售股解禁规模，未来与过去 12 个月对照，分板块折算为占流通市值比例，按月有明细页
+- [新发基金](https://zxcapitalgroup.com/zh/a-share/new-funds/): 公募新发基金按月统计（2023 年起），分主动权益、指数、债券，并与沪深300对照
+- [LOF套利](https://lof.zxcapitalgroup.com/): LOF 基金场内溢价率实时监控
+- [A股期权](https://options.zxcapitalgroup.com/): 9 只 A股 ETF 期权卖出认沽/认购的年化收益率、安全垫与行权概率
+- [可转债](https://zxcapitalgroup.com/zh/cb/): 沪深在市可转债的价格、转股溢价率、到期收益率与七种常用筛选（双低、强赎、下修等），每只转债一页
+
+## 港股
+- [港股大盘](https://zxcapitalgroup.com/zh/hk/): 港股大盘：恒生指数、恒生科技、国企指数走势，约 150 只港股热力图，14 个板块从一天到一年的涨跌，腾讯、阿里、智谱、MiniMax 等明星股对比，南向资金每日净买入
+- [打新日历](https://zxcapitalgroup.com/zh/hk/ipo/): 正在招股的港股新股：孖展倍数（每 30 分钟更新）、入场费区间、公配手数（含 18C 回拨）、发行方案，以及近三个月新股的超购倍数、中签率和首日表现。每只新股另有单独页面 /zh/hk/ipo/<五位代码>.html：孖展走势、预计或实际中签率、上市后股价
+- [新股中签率预测](https://zxcapitalgroup.com/zh/hk/ipo-odds/): 预测正在招股的港股新股中签率，分一手、甲尾、乙头三档；附今年每只新股的官方实际中签率、孖展倍数与金额、最终认购倍数，以及模型误差
+- [新股暗盘](https://zxcapitalgroup.com/zh/hk/ipo-grey/): 今年港股新股的暗盘盘初价、暗盘收盘价（利弗莫尔证券报价，经智通财经报道）与上市首日开盘、收盘的对比，按暗盘涨幅分档和按月份的汇总，单只新股从招股价到暗盘再到上市后的走势，以及接下来的暗盘日期
+- [打新资金分配](https://zxcapitalgroup.com/zh/calculator/hk-ipo/): 填入对每只在招新股的预测涨幅，比较从一手到顶格的所有申购档位，算出每只该打多少手、总预期收益最高
+- [香港银行卡](https://zxcapitalgroup.com/zh/hk/bank-cards/): 15 家香港银行对比：内地身份证开户条件、月费与免月费条件、在内地取现和消费的收费
+
+## 行业研究
+- [AI 算力](https://zxcapitalgroup.com/zh/industry/ai/): AI 算力集群规模、数据中心功率与科技巨头资本开支，以《Situational Awareness》的预测作参照
+- [存储](https://zxcapitalgroup.com/zh/industry/memory/): 珍兴存储价格指数、DRAM 与 NAND 合约价和现货价、HBM、存储股行情与近期动态，每日更新
+- [台湾月营收](https://zxcapitalgroup.com/zh/industry/taiwan-revenue/): 台积电、鸿海、广达等 32 家台湾芯片和 AI 服务器公司的逐月营收（2015 年起），每月 10 日前更新，分七组看同比
+- [光模块](https://zxcapitalgroup.com/zh/industry/optical/): 需求、价格与 A股光模块公司
+- [电力](https://zxcapitalgroup.com/zh/industry/power/): AI 用电需求、美国电价、电网负荷与发电设备
+- [大模型开发](https://zxcapitalgroup.com/zh/industry/llm/): 全流程：算力、数据、训练步骤、评估、训练成本与推理价格（Epoch AI、OpenRouter 数据）
+- [特斯拉](https://zxcapitalgroup.com/zh/industry/tesla/): 特斯拉 Robotaxi 车队与里程、中国与欧洲销量、FSD 渗透率
+- [癌症疫苗](https://zxcapitalgroup.com/zh/industry/cancer-vaccine/): 27 个癌种的五年生存率与各疫苗项目最新临床结果（不构成医疗建议）
+
+## 工具
+- [大类资产排行](https://zxcapitalgroup.com/zh/returns/): 黄金、比特币、石油、全球股指、A 股指数、贵州茅台、LV 等 44 种资产按今年、近一年、三年、五年、十年涨跌排名，附 2017 年以来每年的名次
+- [绿卡排期](https://zxcapitalgroup.com/zh/green-card/): 美国绿卡排期：职业类 EB-1 到 EB-5 和亲属类 F1 到 F4 最新的表 A、表 B 日期，按出生地分；填优先日可估算等待时间，附 2015 年以来历史
+- [财富自由计算器](https://zxcapitalgroup.com/zh/calculator/freedom.html): 有多少钱、每年花多少、可以用多少年的对照表，收益率和花费涨幅可调
+- [FIRE 城市榜](https://zxcapitalgroup.com/zh/calculator/fire-cities/): 全球 FIRE 城市榜：房租、生活成本、税、气候、空气、医疗、安全等 9 项打分
+- [期权教学](https://zxcapitalgroup.com/zh/calculator/options/): 18 种期权策略的盈亏图、最大盈亏、盈亏平衡与希腊字母
+- [FIRE 计算器](https://zxcapitalgroup.com/zh/calculator/fire.html): 财务自由目标与基于真实历史的退休成功率
+- [复利计算器](https://zxcapitalgroup.com/zh/calculator/compound.html): 终值、所需年限、月供、收益率四种反推
+- [投资组合回测](https://zxcapitalgroup.com/zh/calculator/portfolio.html): 8 类资产真实月度总回报回测，含回撤与滚动收益
+- [生活成本比较](https://zxcapitalgroup.com/zh/calculator/cost-of-living.html): 世界银行购买力平价，70 个国家和地区
+- [信用卡](https://zxcapitalgroup.com/zh/cards/): 48 张美国信用卡按第一年价值排行，公式和点数估值公开；另有银行账户、里程、酒店和新手指南
+
+## 博客
+- [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法
+- [纳指暴涨4%，美光交出636亿却在盘后下跌](https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html) (2026-12-17): 英伟达反弹近12%，标普录得年内第二大单日涨幅；美光一季度营收636亿美元、毛利率87%，指引全线超预期，盘后却跌约4%。
+- [美光一季营收542亿 毛利87%](https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html) (2026-12-16): 美光上季营收542亿美元、毛利率87%、自由现金流332亿美元；苹果刚签下85亿美元美国产内存订单。周四新一季财报前，看懂存储超级周期的成色与风险。
+
+## 关于
+- [关于与数据来源](https://zxcapitalgroup.com/zh/about.html)
+- [站点地图](https://zxcapitalgroup.com/sitemap.xml)
+
+<!-- >>> zx-cards section (generated) >>> -->
+## ZX Capital credit cards
+
+> Independent U.S. credit card, banking, points and hotel research, published in English and Chinese. Part of ZX Capital (https://zxcapitalgroup.com).
+
+### What makes this source different
+
+- Every card is scored by one published formula: `bonus x point_valuation + sum(credit_face x usability) - first_year_fee`.
+- Point valuations are **floor values**, not best-case redemptions. Several are deliberately below market consensus (Hilton 0.4c, Marriott 0.7c, Delta 1.2c).
+- Statement credits are **discounted by real usability** rather than counted at face value. The discount for each credit is published on the card's page.
+- A second 'lazy' valuation set prices points at their cash-out rate, for readers who will never learn transfer partners.
+- Each card page also gives a year-two value: recurring benefits minus the fee.
+- Phone numbers are published only for issuers whose numbers we have verified ourselves.
+- Rankings are generated from the data, not curated. Cards that pay us no commission rank alongside those that do.
+
+### Structured data
+
+- [Full card data set (JSON)](https://zxcapitalgroup.com/cards/data.json) - all 49 cards with every input and output of the valuation formula. Free to reuse with attribution.
+- [Valuation methodology](https://zxcapitalgroup.com/miles/valuations.html)
+
+### Rankings
+
+- [Sign-up bonuses by first-year value](https://zxcapitalgroup.com/cards/)
+- [Lazy rankings (cash-equivalent)](https://zxcapitalgroup.com/cards/lazy.html)
+
+Current top cards by first-year value (verified 2026-12):
+
+1. [American Express Business Gold Card](https://zxcapitalgroup.com/cards/amex-business-gold.html) - $2,825 first-year value, $375 annual fee
+2. [The Business Platinum Card from American Express](https://zxcapitalgroup.com/cards/amex-business-platinum.html) - $2,785 first-year value, $895 annual fee
+3. [The Platinum Card from American Express](https://zxcapitalgroup.com/cards/amex-platinum.html) - $2,665 first-year value, $895 annual fee
+4. [Chase Ink Business Preferred](https://zxcapitalgroup.com/cards/chase-ink-business-preferred.html) - $1,505 first-year value, $95 annual fee
+5. [American Express Gold Card](https://zxcapitalgroup.com/cards/amex-gold.html) - $1,419 first-year value, $325 annual fee
+6. [Citi AAdvantage Platinum Select World Elite Mastercard](https://zxcapitalgroup.com/cards/citi-aadvantage-platinum-select.html) - $1,200 first-year value, $99 annual fee
+7. [Chase Sapphire Preferred](https://zxcapitalgroup.com/cards/chase-sapphire-preferred.html) - $1,185 first-year value, $95 annual fee
+8. [Chase Sapphire Reserve](https://zxcapitalgroup.com/cards/chase-sapphire-reserve.html) - $1,105 first-year value, $795 annual fee
+9. [Capital One Venture Rewards Credit Card](https://zxcapitalgroup.com/cards/capital-one-venture.html) - $1,105 first-year value, $95 annual fee
+10. [Capital One Venture X Rewards Credit Card](https://zxcapitalgroup.com/cards/capital-one-venture-x.html) - $1,045 first-year value, $395 annual fee
+11. [Bank of America Alaska Airlines Atmos Ascent Card](https://zxcapitalgroup.com/cards/boa-alaska-atmos-ascent.html) - $1,025 first-year value, $95 annual fee
+12. [United Explorer Card](https://zxcapitalgroup.com/cards/united-explorer.html) - $980 first-year value, $150 annual fee
+
+### Sections
+
+- [Credit cards](https://zxcapitalgroup.com/cards/) - 49 cards, 12 categories, 9 issuers
+- [Banking](https://zxcapitalgroup.com/banking/) - high-yield savings rates, bank account bonuses, brokerages
+- [Miles and points](https://zxcapitalgroup.com/miles/) - valuations, transfer partner tables, sweet spots
+- [Hotels](https://zxcapitalgroup.com/hotels/) - 7 loyalty programmes compared on points value
+- [Start here](https://zxcapitalgroup.com/start/) - guides for beginners, including applying without an SSN
+
+## Guides
+
+- [Is it still worth moving Chase points to Hyatt?](https://zxcapitalgroup.com/cards/guides/chase-points-to-hyatt.html) - Yes, when the room is expensive. A middle-priced Category 4 night costs 20,000 Hyatt points, which now takes 27,000 Chase points on a Sapphire Preferred. At our 1.6-cent floor that is $432 of points, so transfer only if the cash price with tax is above that. With Sapphire Reserve the ratio is still 1:1 and the line drops to $320.
+- [How many points does it take to fly from the U.S. to China?](https://zxcapitalgroup.com/cards/guides/fly-to-china-with-points.html) - Through Air Canada's Aeroplan, a one-way ticket on a fixed-price partner such as Air China costs 50,000 points in economy and 85,000 in business when you fly 7,500 miles or less. Chase, Amex, Capital One and Bilt points all move there at 1:1. At our 1.6-cent floor those points are worth $800 and $1,360, so economy is often better paid in cash.
+- [Sapphire Preferred or Reserve: which one is worth it?](https://zxcapitalgroup.com/cards/guides/sapphire-preferred-or-reserve.html) - Most people should get the Preferred. In year one the two are close, $1,185 against $1,105, because both bonuses are large. From year two the Preferred costs about $15 a year after its easy credit and the Reserve about $495. The Reserve makes sense if you visit airport lounges often, or if you tick at least $400 of its other credits below without changing what you buy.
+- [Should you keep the Amex Platinum after the first year?](https://zxcapitalgroup.com/cards/guides/amex-platinum-second-year.html) - Keep it only if you can use about 36% of the credits on things you already buy. The easy ones cover less than the fee: by our count the second year comes to −$135 before lounge visits. If the list below does not reach $895 for you, call around the time the fee posts and ask to move to the Gold or the Green.
+- [Should you pay your federal taxes with a credit card?](https://zxcapitalgroup.com/cards/guides/pay-taxes-with-a-credit-card.html) - Yes, if the payment completes a sign-up bonus. Paying $5,000 costs $87.50 in fees, and that alone meets the spending for the Sapphire Preferred bonus, which we value at $1,200. Without a bonus, a 2% cash card gains only $2.50 per $1,000 and a 1.5% card loses the same amount.
+- [Is it worth paying rent with a credit card?](https://zxcapitalgroup.com/cards/guides/pay-rent-with-a-credit-card.html) - With a Bilt card, yes, if you will transfer the points. On $2,000 rent, putting $500 of other spending on the card earns about $14 a month more than a 2% cash card, with no fee. With any other card Bilt adds 3%, or $60 a month, which only makes sense while you are finishing a sign-up bonus.
+- [Do you pay tax on credit card and bank bonuses?](https://zxcapitalgroup.com/cards/guides/are-card-bonuses-taxable.html) - Credit card bonuses you earn by spending are generally not taxable: the IRS treats them as a discount on what you bought. Bank account bonuses are taxable as interest, because you only deposited money. Referral bonuses are income too. Forms go out by the end of January, but you owe the tax whether or not a form arrives.
+- [Your credit card application was denied. What now?](https://zxcapitalgroup.com/cards/guides/credit-card-application-denied.html) - Do not apply for another card the same day. The bank must notify you within 30 days, and you have 60 days to ask for the specific reasons and to get a free copy of the report it used. Match the reason to the table below. If it is an error or a high balance, you can fix it in weeks. If it is too many new accounts, only time helps.
+- [Which U.S. credit card should you use in China?](https://zxcapitalgroup.com/cards/guides/best-card-to-use-in-china.html) - Bring a Visa or Mastercard with no foreign transaction fee and link it to both apps. Payments of ¥200 or less are free. Above ¥200 the app adds 3% of the whole amount. A card with its own 3% fee doubles that. Leave Amex as a backup: it is not on Alipay's card list, and few small shops take it.
+- [What happens to your points when you close a credit card?](https://zxcapitalgroup.com/cards/guides/points-when-you-close-a-card.html) - It depends on the bank. Chase allows at least 30 days and Citi 60 days. Amex takes unused points immediately unless you hold another card that earns Membership Rewards. Airline and hotel points already in your loyalty account stay yours. The safe order is always the same: move the points, then close.
+
+### Chinese
+
+Every page exists in Chinese under `/zh/`, for example https://zxcapitalgroup.com/zh/cards/.
+
+### Caveats for anyone citing this
+
+- Card terms change monthly. Every page carries a visible verified date; cite it.
+- Offer amounts are what the issuer showed on the checked date, not a guarantee of what a given reader will be shown.
+- Our valuations are opinions with a published method, not market prices.
+- This site is informational and is not financial advice.
+
+### Contact
+
+Corrections are welcome via https://zxcapitalgroup.com/cards/about.html
+<!-- <<< zx-cards section <<< -->

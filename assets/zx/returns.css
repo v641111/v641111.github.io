@@ -1,0 +1,40 @@
+/* /returns/: the first screen ranks everything, then the same in figures, then who led each year. */
+.scr{display:flex;flex-direction:column;min-height:min(100svh,900px);padding:84px var(--pad) 0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap}
+.top h1{font-size:clamp(38px,4.2vw,60px)}
+.st{color:var(--mid);margin-top:8px;max-width:44em}
+.sgs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kr{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;margin-top:18px}
+.kf{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:var(--s2);color:var(--mid)}
+.kf button{display:inline-flex;align-items:center;padding:4px 0;border-bottom:2px solid transparent}
+.kf button:hover,.kf .on{color:var(--tx)}.kf .on{border-color:var(--c)}
+.scr .sky{flex:1;min-height:330px;margin:10px calc(12px - var(--pad)) 0}
+.scr .nt{margin:8px 0 26px}
+.tb{margin-top:28px}
+.rw{display:grid;grid-template-columns:34px minmax(150px,1.1fr) 3fr 92px 92px 104px 120px;gap:0 14px;align-items:center;padding:8px 0;border-top:1px solid #cbc6e8;font-size:var(--s2)}
+.rw>*{text-align:right}.rw>:nth-child(1),.rw>:nth-child(2),.rw>:nth-child(3){text-align:left}
+.rw.h{border:0;color:var(--ltm);font-size:var(--s1)}
+.rw>:first-child{color:var(--ltm)}
+.rw b{font-weight:700}.rw>b{font-size:var(--s3)}
+a.rw:hover{background:#d8d3f0}
+.rw .br{position:relative;height:14px}
+.rw .br i{position:absolute;top:0;bottom:0;background:var(--c);border-radius:2px}
+.rw .br::before{content:"";position:absolute;left:var(--z);top:-9px;bottom:-9px;width:1px;background:#a9a3cf}
+.light .kd{outline:1px solid rgba(21,22,47,.25)}
+/* who led each year */
+.qs{overflow-x:auto;margin-top:26px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.qt{position:relative;min-width:860px}
+.qt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.qt p{position:absolute;top:0;text-align:center;font-weight:700;font-size:var(--s2)}
+.qt button{position:absolute;border-radius:var(--r1);color:#fff;font-size:13px;line-height:1.25;text-align:center;overflow:hidden;transition:opacity .2s}
+.qt button{white-space:nowrap}.qt button small{display:block;font:500 12px/1.2 var(--num);opacity:.9}
+.qt.sel button:not(.on){opacity:.62}
+.qt button.on{outline:2px solid #fff}
+@media(max-width:900px){
+ .kr .shr{display:none}.scr{min-height:0;padding-top:80px}.scr .sky{display:none}.scr .nt{margin-top:14px}
+ .sgs,.sgs .sg{max-width:100%}.sgs .sg button{padding-left:12px;padding-right:12px}
+ .rw{grid-template-columns:22px 128px 1fr 70px;gap:0 8px}.rw>:nth-child(n+5){display:none}
+ .rw>:nth-child(5){display:block;grid-column:2/-1;text-align:left;font-size:var(--s1);color:var(--ltm)}.rw.h>:nth-child(5){display:none}
+}
+@media(max-width:400px){.sgs .sg button{padding-left:9px;padding-right:9px;font-size:13px}}
+@media(min-width:901px){.rw .m{display:none}}

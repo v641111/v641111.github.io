@@ -1,0 +1,695 @@
+{
+ "pages": {
+  "index.html": {
+   "zh": {
+    "title": "DeFi收益仪表盘 - 实时APY与TVL数据 | ZX Capital",
+    "desc": "实时追踪10000+流动性池APY和TVL数据。",
+    "h1": "DeFi 收益仪表盘",
+    "sub": "实时追踪流动性池APY，筛选可靠协议，比较最佳收益机会",
+    "ld": [
+     {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DeFi Yield Dashboard",
+      "url": "https://zxcapitalgroup.com/defi/",
+      "description": "Track APY across 10,000+ DeFi liquidity pools",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web"
+     }
+    ]
+   },
+   "en": {
+    "title": "DeFi Yield Dashboard - Live APY & TVL Data | ZX Capital",
+    "desc": "Track APY and TVL across 10,000+ liquidity pools in real-time. Filter by chain, protocol, and reliability.",
+    "h1": "DeFi Yield Dashboard",
+    "sub": "Track live APY across liquidity pools. Filter by reliability. Compare the best yield opportunities.",
+    "ld": [
+     {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DeFi Yield Dashboard",
+      "url": "https://zxcapitalgroup.com/defi/",
+      "description": "Track APY across 10,000+ DeFi liquidity pools",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web"
+     }
+    ]
+   }
+  },
+  "protocol/index.html": {
+   "zh": {
+    "title": "DeFi协议收益概览 | ZX Capital",
+    "desc": "浏览各DeFi协议的流动性池收益",
+    "h1": "DeFi协议概览",
+    "sub": "选择协议查看对应的流动性池和收益数据",
+    "ld": []
+   },
+   "en": {
+    "title": "DeFi Yields by Protocol | ZX Capital",
+    "desc": "Browse liquidity pool yields across major DeFi protocols",
+    "h1": "DeFi Protocols",
+    "sub": "Select a protocol to view its liquidity pools and yield data",
+    "ld": []
+   }
+  },
+  "chain/index.html": {
+   "zh": {
+    "title": "DeFi各链收益概览 | ZX Capital",
+    "desc": "浏览各区块链的DeFi流动性池收益",
+    "h1": "DeFi各链概览",
+    "sub": "选择区块链查看对应的流动性池和收益数据",
+    "ld": []
+   },
+   "en": {
+    "title": "DeFi Yields by Chain | ZX Capital",
+    "desc": "Browse DeFi liquidity pool yields across all major blockchains",
+    "h1": "DeFi by Chain",
+    "sub": "Select a blockchain to view its liquidity pools and yield data",
+    "ld": []
+   }
+  },
+  "guide/index.html": {
+   "zh": {
+    "title": "DeFi学习指南 | ZX Capital",
+    "desc": "学习DeFi流动性池、无常损失和收益策略",
+    "h1": "DeFi学习指南",
+    "sub": "深入了解DeFi协议和流动性池策略",
+    "ld": []
+   },
+   "en": {
+    "title": "DeFi Learning Guides | ZX Capital",
+    "desc": "Learn about DeFi liquidity pools, impermanent loss, yield farming strategies, and more",
+    "h1": "DeFi Learning Guides",
+    "sub": "Deep dive into DeFi protocols and liquidity pool strategies",
+    "ld": []
+   }
+  }
+ },
+ "protocols": [
+  {
+   "slug": "aave-v3",
+   "zh": {
+    "title": "Aave V3 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Aave V3流动性池数据。",
+    "h1": "Aave V3",
+    "sub": "",
+    "ld": [],
+    "about": "领先的去中心化借贷协议。Aave V3在多条链上提供存借池，具有效率模式和隔离模式进行风险管理。"
+   },
+   "key": "aave-v3",
+   "cat": "Lending",
+   "url": "https://aave.com",
+   "en": {
+    "title": "Aave V3 Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Aave V3 liquidity pools with live APY and TVL data.",
+    "h1": "Aave V3",
+    "sub": "",
+    "ld": [],
+    "about": "The leading decentralized lending protocol. Aave V3 offers supply/borrow pools across multiple chains with efficiency mode and isolation mode for risk management."
+   }
+  },
+  {
+   "slug": "uniswap-v3",
+   "zh": {
+    "title": "Uniswap V3 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Uniswap V3流动性池数据。",
+    "h1": "Uniswap V3",
+    "sub": "",
+    "ld": [],
+    "about": "最广泛使用的去中心化交易所。Uniswap V3引入集中流动性，让LP以更少资本赚取更多手续费。"
+   },
+   "key": "uniswap-v3",
+   "cat": "DEX",
+   "url": "https://uniswap.org",
+   "en": {
+    "title": "Uniswap V3 Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Uniswap V3 liquidity pools with live APY and TVL data.",
+    "h1": "Uniswap V3",
+    "sub": "",
+    "ld": [],
+    "about": "The most widely used decentralized exchange. Uniswap V3 introduced concentrated liquidity, allowing LPs to earn more fees with less capital."
+   }
+  },
+  {
+   "slug": "curve-dex",
+   "zh": {
+    "title": "Curve Finance 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Curve Finance流动性池数据。",
+    "h1": "Curve Finance",
+    "sub": "",
+    "ld": [],
+    "about": "专注于稳定币和锚定资产交换的DEX，滑点极低。DeFi收益生成的核心基础设施。"
+   },
+   "key": "curve-dex",
+   "cat": "DEX",
+   "url": "https://curve.fi",
+   "en": {
+    "title": "Curve Finance Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Curve Finance liquidity pools with live APY and TVL data.",
+    "h1": "Curve Finance",
+    "sub": "",
+    "ld": [],
+    "about": "Specialized DEX optimized for stablecoin and pegged asset swaps with minimal slippage. Core infrastructure for DeFi yield generation."
+   }
+  },
+  {
+   "slug": "lido",
+   "zh": {
+    "title": "Lido 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Lido流动性池数据。",
+    "h1": "Lido",
+    "sub": "",
+    "ld": [],
+    "about": "最大的以太坊流动性质押协议。质押ETH获得stETH，可在DeFi中使用同时赚取质押奖励。"
+   },
+   "key": "lido",
+   "cat": "Liquid Staking",
+   "url": "https://lido.fi",
+   "en": {
+    "title": "Lido Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Lido liquidity pools with live APY and TVL data.",
+    "h1": "Lido",
+    "sub": "",
+    "ld": [],
+    "about": "Largest liquid staking protocol for Ethereum. Stake ETH and receive stETH, which can be used across DeFi while earning staking rewards."
+   }
+  },
+  {
+   "slug": "compound-v3",
+   "zh": {
+    "title": "Compound V3 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Compound V3流动性池数据。",
+    "h1": "Compound V3",
+    "sub": "",
+    "ld": [],
+    "about": "DeFi借贷先驱。Compound V3采用简化的单一可借资产模型，改善风险管理。"
+   },
+   "key": "compound-v3",
+   "cat": "Lending",
+   "url": "https://compound.finance",
+   "en": {
+    "title": "Compound V3 Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Compound V3 liquidity pools with live APY and TVL data.",
+    "h1": "Compound V3",
+    "sub": "",
+    "ld": [],
+    "about": "Pioneer of DeFi lending. Compound V3 (Comet) features a simplified single-borrowable-asset model for improved risk management."
+   }
+  },
+  {
+   "slug": "convex-finance",
+   "zh": {
+    "title": "Convex Finance 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Convex Finance流动性池数据。",
+    "h1": "Convex Finance",
+    "sub": "",
+    "ld": [],
+    "about": "通过汇集CRV投票权增强Curve LP收益。Convex是Curve流动性提供者的核心收益优化层。"
+   },
+   "key": "convex-finance",
+   "cat": "Yield",
+   "url": "https://convexfinance.com",
+   "en": {
+    "title": "Convex Finance Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Convex Finance liquidity pools with live APY and TVL data.",
+    "h1": "Convex Finance",
+    "sub": "",
+    "ld": [],
+    "about": "Boosts Curve LP yields by pooling CRV voting power. Convex is a core yield optimization layer for Curve liquidity providers."
+   }
+  },
+  {
+   "slug": "pancakeswap-amm-v3",
+   "zh": {
+    "title": "PancakeSwap V3 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "PancakeSwap V3流动性池数据。",
+    "h1": "PancakeSwap V3",
+    "sub": "",
+    "ld": [],
+    "about": "BNB Chain上领先的DEX，具有集中流动性。也部署在以太坊、Arbitrum等链上。"
+   },
+   "key": "pancakeswap-amm-v3",
+   "cat": "DEX",
+   "url": "https://pancakeswap.finance",
+   "en": {
+    "title": "PancakeSwap V3 Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all PancakeSwap V3 liquidity pools with live APY and TVL data.",
+    "h1": "PancakeSwap V3",
+    "sub": "",
+    "ld": [],
+    "about": "Leading DEX on BNB Chain with concentrated liquidity. Also deployed on Ethereum, Arbitrum, and other chains."
+   }
+  },
+  {
+   "slug": "gmx",
+   "zh": {
+    "title": "GMX 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "GMX流动性池数据。",
+    "h1": "GMX",
+    "sub": "",
+    "ld": [],
+    "about": "Arbitrum和Avalanche上的去中心化永续交易所。GLP流动性提供者从杠杆交易中赚取手续费。"
+   },
+   "key": "gmx-evm",
+   "cat": "Perps DEX",
+   "url": "https://gmx.io",
+   "en": {
+    "title": "GMX Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all GMX liquidity pools with live APY and TVL data.",
+    "h1": "GMX",
+    "sub": "",
+    "ld": [],
+    "about": "Decentralized perpetual exchange on Arbitrum and Avalanche. GLP liquidity providers earn fees from leverage trading."
+   }
+  },
+  {
+   "slug": "raydium",
+   "zh": {
+    "title": "Raydium 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Raydium流动性池数据。",
+    "h1": "Raydium",
+    "sub": "",
+    "ld": [],
+    "about": "Solana上领先的AMM，具有集中流动性并与Serum订单簿集成以获得深度流动性。"
+   },
+   "key": "raydium-amm",
+   "cat": "DEX",
+   "url": "https://raydium.io",
+   "en": {
+    "title": "Raydium Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Raydium liquidity pools with live APY and TVL data.",
+    "h1": "Raydium",
+    "sub": "",
+    "ld": [],
+    "about": "Leading AMM on Solana with concentrated liquidity and integration with Serum order book for deep liquidity."
+   }
+  },
+  {
+   "slug": "morpho",
+   "zh": {
+    "title": "Morpho 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Morpho流动性池数据。",
+    "h1": "Morpho",
+    "sub": "",
+    "ld": [],
+    "about": "借贷协议，通过在Aave和Compound上进行点对点匹配来优化利率。"
+   },
+   "key": "morpho-blue",
+   "cat": "Lending",
+   "url": "https://morpho.org",
+   "en": {
+    "title": "Morpho Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Morpho liquidity pools with live APY and TVL data.",
+    "h1": "Morpho",
+    "sub": "",
+    "ld": [],
+    "about": "Lending protocol that optimizes rates by matching lenders and borrowers peer-to-peer on top of Aave and Compound."
+   }
+  },
+  {
+   "slug": "pendle",
+   "zh": {
+    "title": "Pendle 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Pendle流动性池数据。",
+    "h1": "Pendle",
+    "sub": "",
+    "ld": [],
+    "about": "收益代币化协议，允许用户交易未来收益。支持固定利率策略和收益投机。"
+   },
+   "key": "pendle-v2",
+   "cat": "Yield",
+   "url": "https://pendle.finance",
+   "en": {
+    "title": "Pendle Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Pendle liquidity pools with live APY and TVL data.",
+    "h1": "Pendle",
+    "sub": "",
+    "ld": [],
+    "about": "Yield tokenization protocol allowing users to trade future yield. Enables fixed-rate strategies and yield speculation."
+   }
+  },
+  {
+   "slug": "yearn-finance",
+   "zh": {
+    "title": "Yearn Finance 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Yearn Finance流动性池数据。",
+    "h1": "Yearn Finance",
+    "sub": "",
+    "ld": [],
+    "about": "自动化收益优化金库，在DeFi协议中寻找并执行最佳收益策略。"
+   },
+   "key": "yearn-finance",
+   "cat": "Yield Aggregator",
+   "url": "https://yearn.fi",
+   "en": {
+    "title": "Yearn Finance Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Yearn Finance liquidity pools with live APY and TVL data.",
+    "h1": "Yearn Finance",
+    "sub": "",
+    "ld": [],
+    "about": "Automated yield optimization vaults that find and execute the best yield strategies across DeFi protocols."
+   }
+  },
+  {
+   "slug": "balancer-v2",
+   "zh": {
+    "title": "Balancer V2 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Balancer V2流动性池数据。",
+    "h1": "Balancer V2",
+    "sub": "",
+    "ld": [],
+    "about": "灵活的DEX，支持加权池、稳定池和增强池。类似投资组合的流动性头寸关键基础设施。"
+   },
+   "key": "balancer-v2",
+   "cat": "DEX",
+   "url": "https://balancer.fi",
+   "en": {
+    "title": "Balancer V2 Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Balancer V2 liquidity pools with live APY and TVL data.",
+    "h1": "Balancer V2",
+    "sub": "",
+    "ld": [],
+    "about": "Flexible DEX supporting weighted pools, stable pools, and boosted pools. Key infrastructure for portfolio-like liquidity positions."
+   }
+  },
+  {
+   "slug": "maker",
+   "zh": {
+    "title": "Maker (Sky) 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Maker (Sky)流动性池数据。",
+    "h1": "Maker (Sky)",
+    "sub": "",
+    "ld": [],
+    "about": "DAI稳定币的创造者。MakerDAO允许用户存入抵押品铸造DAI，DAI储蓄率提供收益。"
+   },
+   "key": "sky-lending",
+   "cat": "CDP",
+   "url": "https://makerdao.com",
+   "en": {
+    "title": "Maker (Sky) Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Maker (Sky) liquidity pools with live APY and TVL data.",
+    "h1": "Maker (Sky)",
+    "sub": "",
+    "ld": [],
+    "about": "Creator of DAI stablecoin. MakerDAO allows users to mint DAI by depositing collateral, with the DAI Savings Rate (DSR) offering yield."
+   }
+  },
+  {
+   "slug": "rocket-pool",
+   "zh": {
+    "title": "Rocket Pool 收益 - APY与TVL数据 | ZX Capital",
+    "desc": "Rocket Pool流动性池数据。",
+    "h1": "Rocket Pool",
+    "sub": "",
+    "ld": [],
+    "about": "去中心化以太坊质押协议。质押任意数量ETH获得rETH流动性质押代币。"
+   },
+   "key": "rocket-pool",
+   "cat": "Liquid Staking",
+   "url": "https://rocketpool.net",
+   "en": {
+    "title": "Rocket Pool Pools - APY, TVL & Yield Data | ZX Capital",
+    "desc": "Track all Rocket Pool liquidity pools with live APY and TVL data.",
+    "h1": "Rocket Pool",
+    "sub": "",
+    "ld": [],
+    "about": "Decentralized Ethereum staking protocol. Stake any amount of ETH and receive rETH, a liquid staking token."
+   }
+  }
+ ],
+ "chains": [
+  {
+   "slug": "ethereum",
+   "zh": {
+    "title": "以太坊 DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "以太坊上的DeFi流动性池和收益数据。",
+    "h1": "以太坊 DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "最大的DeFi生态系统，拥有最成熟的协议、最高的TVL和最深的流动性。Uniswap、Aave、Curve等数百个收益协议的所在地。",
+    "name": "以太坊"
+   },
+   "key": "Ethereum",
+   "en": {
+    "title": "Ethereum DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Ethereum. Live APY and TVL data for all Ethereum liquidity pools.",
+    "h1": "Ethereum DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "The largest DeFi ecosystem with the most established protocols, highest TVL, and deepest liquidity. Home to Uniswap, Aave, Curve, and hundreds of yield-generating protocols.",
+    "name": "Ethereum"
+   }
+  },
+  {
+   "slug": "arbitrum",
+   "zh": {
+    "title": "Arbitrum DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "Arbitrum上的DeFi流动性池和收益数据。",
+    "h1": "Arbitrum DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "领先的以太坊L2 rollup，低手续费和快速交易。包括GMX、Camelot等不断增长的DeFi生态。",
+    "name": "Arbitrum"
+   },
+   "key": "Arbitrum",
+   "en": {
+    "title": "Arbitrum DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Arbitrum. Live APY and TVL data for all Arbitrum liquidity pools.",
+    "h1": "Arbitrum DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "Leading Ethereum L2 rollup with low fees and fast transactions. Growing DeFi ecosystem including GMX, Camelot, and native Arbitrum protocols.",
+    "name": "Arbitrum"
+   }
+  },
+  {
+   "slug": "solana",
+   "zh": {
+    "title": "Solana DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "Solana上的DeFi流动性池和收益数据。",
+    "h1": "Solana DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "高性能区块链，亚秒级确认。DeFi生态包含Raydium、Marinade Finance、Jito和Jupiter。",
+    "name": "Solana"
+   },
+   "key": "Solana",
+   "en": {
+    "title": "Solana DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Solana. Live APY and TVL data for all Solana liquidity pools.",
+    "h1": "Solana DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "High-performance blockchain with sub-second finality. DeFi ecosystem features Raydium, Marinade Finance, Jito, and Jupiter.",
+    "name": "Solana"
+   }
+  },
+  {
+   "slug": "polygon",
+   "zh": {
+    "title": "Polygon DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "Polygon上的DeFi流动性池和收益数据。",
+    "h1": "Polygon DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "流行的EVM兼容侧链，交易成本低。托管Aave、QuickSwap等众多收益农场。",
+    "name": "Polygon"
+   },
+   "key": "Polygon",
+   "en": {
+    "title": "Polygon DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Polygon. Live APY and TVL data for all Polygon liquidity pools.",
+    "h1": "Polygon DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "Popular EVM-compatible sidechain with low transaction costs. Hosts Aave, QuickSwap, and many yield farming opportunities.",
+    "name": "Polygon"
+   }
+  },
+  {
+   "slug": "avalanche",
+   "zh": {
+    "title": "Avalanche DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "Avalanche上的DeFi流动性池和收益数据。",
+    "h1": "Avalanche DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "快速智能合约平台，Trader Joe、Benqi和Platypus Finance驱动其DeFi生态。",
+    "name": "Avalanche"
+   },
+   "key": "Avalanche",
+   "en": {
+    "title": "Avalanche DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Avalanche. Live APY and TVL data for all Avalanche liquidity pools.",
+    "h1": "Avalanche DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "Fast smart contract platform with Trader Joe, Benqi, and Platypus Finance driving its DeFi ecosystem.",
+    "name": "Avalanche"
+   }
+  },
+  {
+   "slug": "bsc",
+   "zh": {
+    "title": "币安智能链 DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "币安智能链上的DeFi流动性池和收益数据。",
+    "h1": "币安智能链 DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "BNB Chain提供低费用和快速区块。PancakeSwap、Venus和Alpaca Finance是主要DeFi协议。",
+    "name": "币安智能链"
+   },
+   "key": "BSC",
+   "en": {
+    "title": "BNB Chain DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on BNB Chain. Live APY and TVL data for all BNB Chain liquidity pools.",
+    "h1": "BNB Chain DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "BNB Chain (formerly BSC) offers low fees and fast blocks. PancakeSwap, Venus, and Alpaca Finance are major DeFi protocols here.",
+    "name": "BNB Chain"
+   }
+  },
+  {
+   "slug": "optimism",
+   "zh": {
+    "title": "Optimism DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "Optimism上的DeFi流动性池和收益数据。",
+    "h1": "Optimism DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "以太坊L2乐观rollup，支持Velodrome、Synthetix及不断增长的DeFi生态，带有OP代币激励。",
+    "name": "Optimism"
+   },
+   "key": "OP Mainnet",
+   "en": {
+    "title": "Optimism DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Optimism. Live APY and TVL data for all Optimism liquidity pools.",
+    "h1": "Optimism DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "Ethereum L2 optimistic rollup powering Velodrome, Synthetix, and a growing DeFi ecosystem with OP token incentives.",
+    "name": "Optimism"
+   }
+  },
+  {
+   "slug": "base",
+   "zh": {
+    "title": "Base DeFi收益 - 最佳流动性池 | ZX Capital",
+    "desc": "Base上的DeFi流动性池和收益数据。",
+    "h1": "Base DeFi 收益",
+    "sub": "",
+    "ld": [],
+    "about": "Coinbase支持的以太坊L2，DeFi活动快速增长。Aerodrome、Moonwell等协议提供有竞争力的收益。",
+    "name": "Base"
+   },
+   "key": "Base",
+   "en": {
+    "title": "Base DeFi Pools - Best APY Opportunities | ZX Capital",
+    "desc": "Track the best DeFi yields on Base. Live APY and TVL data for all Base liquidity pools.",
+    "h1": "Base DeFi Yields",
+    "sub": "",
+    "ld": [],
+    "about": "Coinbase-backed Ethereum L2 with rapidly growing DeFi activity. Aerodrome, Moonwell, and other protocols offer competitive yields.",
+    "name": "Base"
+   }
+  }
+ ],
+ "guides": [
+  {
+   "slug": "liquidity-pools",
+   "zh": {
+    "title": "什么是流动性池？ | ZX Capital",
+    "desc": "了解流动性池的工作原理，LP如何赚取手续费，以及自动做市商(AMM)背后的机制。",
+    "h1": "什么是流动性池？",
+    "sub": "了解流动性池的工作原理，LP如何赚取手续费，以及自动做市商(AMM)背后的机制。",
+    "ld": [],
+    "body": "<p>流动性池是持有代币对的智能合约，实现无需传统订单簿的去中心化交易。它们是DeFi的基础设施，支撑着Uniswap、Curve和Balancer等去中心化交易所（DEX）。</p>\n<h3>它们如何运作？</h3>\n<p>当你提供流动性时，你需要将等值的两种代币存入池中。例如，在ETH/USDC池中，你可能存入价值500美元的ETH和500美元的USDC。交易者可以在这些代币之间兑换，池子使用数学公式（如x*y=k）来确定价格。</p>\n<h3>LP如何赚钱？</h3>\n<p>流动性提供者（LP）通过以下方式赚取收益：</p>\n<ul>\n<li><strong>交易手续费：</strong>每笔交换支付手续费（通常0.3%），按LP份额比例分配。</li>\n<li><strong>奖励代币：</strong>许多协议用额外的代币奖励激励LP（流动性挖矿）。</li>\n<li><strong>收益农场：</strong>LP代币可以在其他协议中质押以获得额外收益。</li>\n</ul>\n<h3>需要关注的关键指标</h3>\n<p>评估池子时，请注意：</p>\n<ul>\n<li><strong>APY（年化收益率）：</strong>你的预期年回报率。</li>\n<li><strong>TVL（总锁仓量）：</strong>池中有多少资金。更高的TVL通常意味着更稳定。</li>\n<li><strong>交易量：</strong>更高的交易量意味着LP获得更多手续费收入。</li>\n</ul>"
+   },
+   "en": {
+    "title": "What Are Liquidity Pools? | ZX Capital",
+    "desc": "Learn how liquidity pools work, how LPs earn fees, and the mechanics behind automated market makers (AMMs).",
+    "h1": "What Are Liquidity Pools?",
+    "sub": "Learn how liquidity pools work, how LPs earn fees, and the mechanics behind automated market makers (AMMs).",
+    "ld": [],
+    "body": "<p>Liquidity pools are smart contracts that hold pairs of tokens, enabling decentralized trading without traditional order books. They are the backbone of DeFi, powering decentralized exchanges (DEXs) like Uniswap, Curve, and Balancer.</p>\n<h3>How Do They Work?</h3>\n<p>When you provide liquidity, you deposit equal value of two tokens into a pool. For example, in an ETH/USDC pool, you might deposit $500 worth of ETH and $500 of USDC. Traders can swap between these tokens, and the pool uses a mathematical formula (like x*y=k) to determine prices.</p>\n<h3>How Do LPs Earn Money?</h3>\n<p>Liquidity providers (LPs) earn money in several ways:</p>\n<ul>\n<li><strong>Trading Fees:</strong> Every swap pays a fee (typically 0.3%) distributed to LPs proportional to their share of the pool.</li>\n<li><strong>Reward Tokens:</strong> Many protocols incentivize LPs with additional token rewards (liquidity mining).</li>\n<li><strong>Yield Farming:</strong> LP tokens can be staked in other protocols for additional yield.</li>\n</ul>\n<h3>Key Metrics to Watch</h3>\n<p>When evaluating a pool, pay attention to:</p>\n<ul>\n<li><strong>APY (Annual Percentage Yield):</strong> Your expected annual return.</li>\n<li><strong>TVL (Total Value Locked):</strong> How much capital is in the pool. Higher TVL generally means more stability.</li>\n<li><strong>Volume:</strong> Higher trading volume means more fee revenue for LPs.</li>\n</ul>"
+   }
+  },
+  {
+   "slug": "impermanent-loss",
+   "zh": {
+    "title": "理解无常损失 | ZX Capital",
+    "desc": "无常损失完全指南：什么是无常损失，何时发生，如何计算，以及减少其影响的策略。",
+    "h1": "理解无常损失",
+    "sub": "无常损失完全指南：什么是无常损失，何时发生，如何计算，以及减少其影响的策略。",
+    "ld": [],
+    "body": "<p>无常损失（IL）是指将代币放在流动性池中与简单持有代币之间的价值差异。当池中代币的价格比率相对于你存入时发生变化时，就会产生无常损失。</p>\n<h3>它是如何发生的？</h3>\n<p>AMM在价格变化时会重新平衡你的头寸。如果ETH上涨100%，ETH/USDC LP头寸的收益少于简单持有ETH，因为池子在ETH上涨时自动卖出ETH。这种\"损失\"是\"无常的\"，因为如果价格回到原始比率，损失就会消失。</p>\n<h3>不同价格变化下的IL</h3>\n<div class=\"gr\">\n<div class=\"met\"><div class=\"met-l\">25%变化</div><div class=\"met-v neg\">-0.6%</div></div>\n<div class=\"met\"><div class=\"met-l\">50%变化</div><div class=\"met-v neg\">-2.0%</div></div>\n<div class=\"met\"><div class=\"met-l\">100%变化</div><div class=\"met-v neg\">-5.7%</div></div>\n<div class=\"met\"><div class=\"met-l\">200%变化</div><div class=\"met-v neg\">-13.4%</div></div>\n</div>\n<h3>如何减少无常损失</h3>\n<ul>\n<li><strong>稳定币对：</strong>相关资产池（如USDC/USDT）的无常损失极小。</li>\n<li><strong>高手续费池：</strong>如果交易量足够，手续费可以抵消无常损失。</li>\n<li><strong>集中流动性：</strong>更窄的范围赚取更多手续费，但会放大无常损失。</li>\n</ul>"
+   },
+   "en": {
+    "title": "Understanding Impermanent Loss | ZX Capital",
+    "desc": "A complete guide to impermanent loss: what it is, when it occurs, how to calculate it, and strategies to minimize its impact.",
+    "h1": "Understanding Impermanent Loss",
+    "sub": "A complete guide to impermanent loss: what it is, when it occurs, how to calculate it, and strategies to minimize its impact.",
+    "ld": [],
+    "body": "<p>Impermanent loss (IL) is the difference between holding tokens in a liquidity pool versus simply holding them in your wallet. It occurs when the price ratio of pooled tokens changes from when you deposited them.</p>\n<h3>How Does It Happen?</h3>\n<p>AMMs rebalance your position as prices change. If ETH rises 100%, an ETH/USDC LP position gains less than simply holding ETH, because the pool automatically sells ETH as it rises. The \"loss\" is \"impermanent\" because it reverses if prices return to the original ratio.</p>\n<h3>IL by Price Change</h3>\n<div class=\"gr\">\n<div class=\"met\"><div class=\"met-l\">25% change</div><div class=\"met-v neg\">-0.6%</div></div>\n<div class=\"met\"><div class=\"met-l\">50% change</div><div class=\"met-v neg\">-2.0%</div></div>\n<div class=\"met\"><div class=\"met-l\">100% change</div><div class=\"met-v neg\">-5.7%</div></div>\n<div class=\"met\"><div class=\"met-l\">200% change</div><div class=\"met-v neg\">-13.4%</div></div>\n</div>\n<h3>How to Minimize IL</h3>\n<ul>\n<li><strong>Stablecoin Pairs:</strong> Pools with correlated assets (USDC/USDT) have minimal IL.</li>\n<li><strong>High Fee Pools:</strong> Trading fees can offset IL if volume is sufficient.</li>\n<li><strong>Concentrated Liquidity:</strong> Narrower ranges earn more fees but amplify IL.</li>\n</ul>"
+   }
+  },
+  {
+   "slug": "yield-farming",
+   "zh": {
+    "title": "收益农场策略 | ZX Capital",
+    "desc": "探索从保守的稳定币池到激进的杠杆农场的收益策略。风险评估和优化技巧。",
+    "h1": "收益农场策略",
+    "sub": "探索从保守的稳定币池到激进的杠杆农场的收益策略。风险评估和优化技巧。",
+    "ld": [],
+    "body": "<p>收益农场是通过在DeFi协议之间转移资产来最大化回报的做法。从保守到激进，每种风险偏好都有对应的策略。</p>\n<h3>保守型：稳定币借贷</h3>\n<p>将稳定币（USDC、USDT、DAI）存入Aave或Compound等借贷协议。典型APY：2-8%。低风险，无无常损失。</p>\n<h3>中等型：蓝筹LP</h3>\n<p>在Uniswap或Curve上的成熟池（如ETH/USDC）提供流动性。典型APY：5-20%。来自无常损失的中等风险，但被可靠的手续费收入抵消。</p>\n<h3>激进型：杠杆农场</h3>\n<p>使用借贷协议借入资产并放大你的LP头寸。更高的收益，但来自无常损失、清算和智能合约风险也被放大。</p>\n<h3>风险管理建议</h3>\n<ul>\n<li><strong>分散投资：</strong>分散到多个池和协议中。</li>\n<li><strong>检查审计：</strong>只使用已完成安全审计的协议。</li>\n<li><strong>监控APY：</strong>收益变化很快，今天50%的APY明天可能只有5%。</li>\n<li><strong>使用我们的仪表盘：</strong>实时追踪池数据做出明智决策。</li>\n</ul>"
+   },
+   "en": {
+    "title": "Yield Farming Strategies | ZX Capital",
+    "desc": "Explore yield farming strategies from conservative stablecoin pools to aggressive leveraged farming. Risk assessment and optimization tips.",
+    "h1": "Yield Farming Strategies",
+    "sub": "Explore yield farming strategies from conservative stablecoin pools to aggressive leveraged farming. Risk assessment and optimization tips.",
+    "ld": [],
+    "body": "<p>Yield farming is the practice of maximizing returns by moving assets between DeFi protocols to capture the best yields. From conservative to aggressive, there's a strategy for every risk appetite.</p>\n<h3>Conservative: Stablecoin Lending</h3>\n<p>Supply stablecoins (USDC, USDT, DAI) to lending protocols like Aave or Compound. Typical APY: 2-8%. Low risk, no impermanent loss.</p>\n<h3>Moderate: Blue-Chip LP</h3>\n<p>Provide liquidity in established pools like ETH/USDC on Uniswap or Curve. Typical APY: 5-20%. Moderate risk from IL, but offset by reliable fee generation.</p>\n<h3>Aggressive: Leveraged Farming</h3>\n<p>Use lending protocols to borrow assets and multiply your LP position. Higher yields but amplified risk from IL, liquidation, and smart contract exposure.</p>\n<h3>Risk Management Tips</h3>\n<ul>\n<li><strong>Diversify:</strong> Spread across multiple pools and protocols.</li>\n<li><strong>Check Audits:</strong> Only use protocols with completed security audits.</li>\n<li><strong>Monitor APY:</strong> Yields change rapidly. What was 50% today may be 5% tomorrow.</li>\n<li><strong>Use Our Dashboard:</strong> Track pools in real-time to make informed decisions.</li>\n</ul>"
+   }
+  },
+  {
+   "slug": "stablecoin-pools",
+   "zh": {
+    "title": "稳定币池指南 | ZX Capital",
+    "desc": "为什么稳定币池受到风险厌恶型收益寻求者的欢迎。比较Curve、Aave等平台的回报。",
+    "h1": "稳定币池指南",
+    "sub": "为什么稳定币池受到风险厌恶型收益寻求者的欢迎。比较Curve、Aave等平台的回报。",
+    "ld": [],
+    "body": "<p>稳定币池是DeFi中最安全的收益机会之一。通过配对稳定币（USDC、USDT、DAI、FRAX），你可以最大限度地减少无常损失，同时赚取交易费和协议激励。</p>\n<h3>为什么选择稳定币池？</h3>\n<ul>\n<li><strong>接近零的IL：</strong>由于两种代币都维持在约1美元，价格偏离极小。</li>\n<li><strong>可预测的回报：</strong>APY比波动性资产池更稳定。</li>\n<li><strong>高需求：</strong>稳定币交换是最常见的DeFi交易之一。</li>\n</ul>\n<h3>稳定币收益顶级平台</h3>\n<p><strong>Curve Finance</strong>是稳定币池的主导平台，提供最深的流动性和最低的滑点。额外的CRV和CVX奖励显著提升收益。</p>\n<p><strong>Aave</strong>和<strong>Compound</strong>提供单边稳定币借贷，完全消除无常损失。只需存入即可从借款人那里赚取利息。</p>\n<h3>需要考虑的风险</h3>\n<p>即使是稳定币池也有风险：脱锚事件（如UST）、智能合约漏洞以及影响稳定币发行方的监管变化。始终在多种稳定币和协议之间分散投资。</p>"
+   },
+   "en": {
+    "title": "Stablecoin Pool Guide | ZX Capital",
+    "desc": "Why stablecoin pools are popular for risk-averse yield seekers. Compare returns across Curve, Aave, and other platforms.",
+    "h1": "Stablecoin Pool Guide",
+    "sub": "Why stablecoin pools are popular for risk-averse yield seekers. Compare returns across Curve, Aave, and other platforms.",
+    "ld": [],
+    "body": "<p>Stablecoin pools are among the safest yield opportunities in DeFi. By pairing stablecoins (USDC, USDT, DAI, FRAX), you minimize impermanent loss while earning trading fees and protocol incentives.</p>\n<h3>Why Stablecoin Pools?</h3>\n<ul>\n<li><strong>Near-Zero IL:</strong> Since both tokens maintain ~$1, price divergence is minimal.</li>\n<li><strong>Predictable Returns:</strong> APY is more stable compared to volatile asset pools.</li>\n<li><strong>High Demand:</strong> Stablecoin swaps are among the most common DeFi transactions.</li>\n</ul>\n<h3>Top Platforms for Stablecoin Yields</h3>\n<p><strong>Curve Finance</strong> is the dominant platform for stablecoin pools, offering the deepest liquidity and lowest slippage. Additional CRV and CVX rewards boost yields significantly.</p>\n<p><strong>Aave</strong> and <strong>Compound</strong> offer single-sided stablecoin lending, eliminating IL entirely. Simply deposit and earn interest from borrowers.</p>\n<h3>Risks to Consider</h3>\n<p>Even stablecoin pools carry risks: depeg events (as seen with UST), smart contract bugs, and regulatory changes affecting stablecoin issuers. Always diversify across multiple stablecoins and protocols.</p>"
+   }
+  },
+  {
+   "slug": "how-to-provide-liquidity",
+   "zh": {
+    "title": "如何提供流动性（图文教程） | ZX Capital",
+    "desc": "完整图文教程：从设置钱包到赚取第一笔LP手续费。涵盖被动借贷和主动集中流动性两种方式。",
+    "h1": "如何提供流动性（图文教程）",
+    "sub": "完整图文教程：从设置钱包到赚取第一笔LP手续费。涵盖被动借贷和主动集中流动性两种方式。",
+    "ld": [],
+    "body": "<p>本指南带你从零开始，一步步赚取第一笔 DeFi 收益。我们提供两条路径：<strong>路径 A（被动/简单）</strong>适合新手，<strong>路径 B（主动/进阶）</strong>适合追求高收益的用户。</p>\n\n<div class=\"bx\">\n<h3>你的收益说明</h3>\n<div class=\"gr\">\n<div class=\"met\"><div class=\"met-l\">赚的是什么</div><div class=\"met-v\">交易手续费(WETH+USDC) 或 利息(USDC)</div></div>\n<div class=\"met\"><div class=\"met-l\">以什么形式发放</div><div class=\"met-v\">和你存入的相同代币</div></div>\n<div class=\"met\"><div class=\"met-l\">收益在哪里</div><div class=\"met-v\">自动累积在你的头寸中</div></div>\n<div class=\"met\"><div class=\"met-l\">如何领取</div><div class=\"met-v\">点击\"领取手续费\"或\"取款\"按钮</div></div>\n</div>\n</div>\n\n<h2>第 0 步：准备工作</h2>\n\n<div class=\"stp\">\n<b class=\"no\">1</b>\n<div>\n<h3>安装 MetaMask 钱包</h3>\n<p>访问 <strong>metamask.io</strong> → 下载浏览器扩展 → 创建新钱包 → <span>用纸写下助记词（绝对不要分享给任何人！）</span></p>\n<div class=\"met\"><div class=\"met-l\">MetaMask 是什么？</div><div>一个浏览器钱包，让你与 DeFi 协议交互。可以理解为你的\"DeFi 银行账户\"，私钥保存在你自己的设备上。</div></div>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">2</b>\n<div>\n<h3>把资金转到正确的链上</h3>\n<p>在交易所（Coinbase、Binance）购买 ETH 或 USDC → 提现到你的 MetaMask 钱包地址 → 确保选择正确的网络（如 Base、Ethereum、Arbitrum）。</p>\n<div class=\"met\"><div class=\"met-l\">重要提示</div><div>先用小金额（$50-100）学习流程。每条链上都需要少量 ETH 作为 Gas 费（交易手续费）。</div></div>\n</div>\n</div>\n\n<div class=\"bx\">\n<h2>选择你的路径</h2>\n<p>根据你的经验和愿意投入的时间来选择</p>\n<div class=\"gr\">\n<div class=\"bx\">\n<h3>路径 A：被动借贷</h3>\n<p>存入一种代币，赚取利息。无需管理。</p>\n<div>\n<div class=\"ok\">无无常损失</div>\n<div class=\"ok\">存了就不用管</div>\n<div class=\"ok\">APY：2-10%</div>\n<div class=\"ok\">最适合新手</div>\n</div>\n</div>\n<div class=\"bx\">\n<h3>路径 B：集中流动性LP</h3>\n<p>提供两种代币设定价格范围。收益更高，需要管理。</p>\n<div>\n<div class=\"wn\">有无常损失风险</div>\n<div class=\"wn\">需要监控和调整</div>\n<div class=\"ok\">APY：20-100%+</div>\n<div class=\"ok\">适合有经验的用户</div>\n</div>\n</div>\n</div>\n</div>\n\n<h2>路径 A：被动借贷（Aave）</h2>\n<p>最简单的 DeFi 赚取收益方式。在 Aave 上存入 USDC，从借款人那里赚取利息。零管理。</p>\n\n<div class=\"stp\">\n<b class=\"no\">A1</b>\n<div>\n<h3>打开 Aave</h3>\n<p>打开 <strong>app.aave.com</strong> → 点击右上角 <strong>\"Connect Wallet\"</strong> → 选择 MetaMask → 在 MetaMask 弹窗中批准连接。</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A2</b>\n<div>\n<h3>选择网络和资产</h3>\n<p>从顶部栏选择网络（Ethereum、Arbitrum、Base等）→ 找到 <strong>USDC</strong> → 查看 <strong>\"Supply APY\"</strong> 列 — 这就是你将获得的收益率。</p>\n<div class=\"met\"><div class=\"met-l\">提示</div><div>Arbitrum 和 Base 的 Gas 费比以太坊主网低得多。收益率相同，使用成本更低。</div></div>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A3</b>\n<div>\n<h3>存入（Supply）</h3>\n<p>点击 USDC 旁边的 <strong>\"Supply\"</strong> → 输入金额 → 点击 <strong>\"Approve USDC\"</strong>（首次需要，授权 Aave 访问你的代币）→ 在 MetaMask 中确认 → 然后点击 <strong>\"Supply USDC\"</strong> → 再次在 MetaMask 中确认。</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A4</b>\n<div>\n<h3>完成！看着余额自动增长</h3>\n<p>你的仪表盘现在显示你的存款。余额<strong>每秒自动增加</strong>。无需任何操作。</p>\n</div>\n</div>\n\n<div class=\"bx\">\n<h3>被动收益工作原理</h3>\n<div class=\"ex\">\n你存入：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,000.000000 USDC<br>\n1天后：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,000.013699 USDC&nbsp;&nbsp;(+$0.014)<br>\n1周后：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,000.095890 USDC&nbsp;&nbsp;(+$0.096)<br>\n1个月后：&nbsp;&nbsp;&nbsp;&nbsp;1,000.410959 USDC&nbsp;&nbsp;(+$0.41)<br>\n1年后：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,005.000000 USDC&nbsp;&nbsp;(+$5.00 按5% APY)\n</div>\n<p>* 利息每个区块（约2秒）累积。随时可以提取——没有锁定期。</p>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A5</b>\n<div>\n<h3>如何提取</h3>\n<p>回到 Aave 仪表盘 → 点击 USDC 旁边的 <strong>\"Withdraw\"</strong> → 输入金额（或点\"MAX\"提取全部）→ 在 MetaMask 中确认 → USDC（包括赚取的利息）返回你的钱包。</p>\n</div>\n</div>\n\n<hr>\n\n<h2>路径 B：集中流动性（Uniswap V3）</h2>\n<p>更高的回报，但需要两种代币和主动管理价格范围。示例：Base 链上的 WETH-USDC。</p>\n\n<div class=\"stp\">\n<b class=\"no\">B1</b>\n<div>\n<h3>打开 Uniswap</h3>\n<p>打开 <strong>app.uniswap.org</strong> → 连接 MetaMask → 切换到 <strong>Base</strong> 网络（左上角链选择器）。</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B2</b>\n<div>\n<h3>创建新头寸</h3>\n<p>点击 <strong>\"Pool\"</strong> 标签 → <strong>\"+ New Position\"</strong> → 选择 <strong>WETH</strong> 和 <strong>USDC</strong> → 选择手续费等级（稳定币选 0.05%，<strong>ETH/USDC 推荐 0.3%</strong>）。</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B3</b>\n<div>\n<h3>设置价格范围（最重要的一步！）</h3>\n<p>这决定了你的风险和收益。你会看到一个价格图表和两个拖动手柄。</p>\n<div class=\"gr\">\n<div class=\"met\"><div class=\"met-l\">安全范围（±20%）</div><div>APY 较低（约20-40%），但在范围内停留更久。每周检查一次。</div></div>\n<div class=\"met\"><div class=\"met-l\">激进范围（±5%）</div><div>APY 更高（约60-120%），但价格容易离开范围。每天检查。</div></div>\n</div>\n<div class=\"met\"><div class=\"met-l\">举例</div><div>如果 ETH = $2,000，你设置范围 $1,600-$2,400（±20%），你就能从这个范围内的每笔交易中赚取手续费。如果 ETH 跌到 $1,500 或涨到 $2,500，你的头寸就会停止赚钱。</div></div>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B4</b>\n<div>\n<h3>输入金额并确认</h3>\n<p>输入 WETH 和 USDC 的数量（界面会根据你的范围自动计算比例）→ 点击 <strong>\"Approve WETH\"</strong> + <strong>\"Approve USDC\"</strong>（首次需要）→ 点击 <strong>\"Add Liquidity\"</strong> → 在 MetaMask 中确认。</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B5</b>\n<div>\n<h3>监控和领取手续费</h3>\n<p>进入 <strong>\"Pool\"</strong> 标签 → 你会看到你的头寸显示 <strong>\"Uncollected fees\"（未领取手续费）</strong>，里面是你赚到的 WETH + USDC → 点击 <strong>\"Collect fees\"</strong> 将手续费发送到你的钱包（不关闭头寸）。</p>\n</div>\n</div>\n\n<div class=\"bx\">\n<h3>主动LP收益工作原理</h3>\n<div class=\"ex\">\n你存入：&nbsp;&nbsp;&nbsp;&nbsp;0.25 WETH ($500) + 500 USDC = $1,000<br>\n价格范围：&nbsp;&nbsp;$1,600 - $2,400 (±20%)<br>\n<br>\n1周后：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;未领取手续费: 0.003 WETH + 4.2 USDC (~$10)<br>\n1个月后：&nbsp;&nbsp;&nbsp;未领取手续费: 0.012 WETH + 17.5 USDC (~$42)<br>\n<br>\n但你的本金会变化：<br>\n如果ETH涨10%：头寸 = 0.21 WETH + 580 USDC ($1,042 + 手续费)<br>\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;对比持有 = 0.25 WETH + 500 USDC ($1,050)<br>\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;无常损失 ≈ $8（但手续费 ~$42 可以抵消）\n</div>\n<p>* 手续费数据为示意。实际手续费取决于每日交易量和你在池中的份额。</p>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B6</b>\n<div>\n<h3>何时关闭/调仓</h3>\n<p>在 Uniswap Pool 页面查看你的头寸：</p>\n<ul>\n<li><strong>绿色 \"In Range\"</strong> → 头寸活跃，正在赚取手续费。不需要操作。</li>\n<li><strong>红色 \"Out of Range\"</strong> → 价格超出了你的范围。你没有在赚钱。选择：等待价格回到范围内，或者撤出流动性并创建新的范围。</li>\n</ul>\n<p>关闭头寸：<strong>\"Remove Liquidity\"</strong> → 选择 100% → 确认 → 你将收到 WETH + USDC（包含所有手续费）回到钱包。</p>\n</div>\n</div>\n\n<hr>\n\n<h2>快速对比</h2>\n<div class=\"tbw\">\n<table>\n<thead><tr>\n<th></th>\n<th>路径A：Aave借贷</th>\n<th>路径B：Uniswap V3 LP</th>\n</tr></thead>\n<tbody>\n<tr><td>需要的代币</td><td>1种（如只需USDC）</td><td>2种（如WETH + USDC）</td></tr>\n<tr><td>典型APY</td><td>2-10%</td><td>20-120%</td></tr>\n<tr><td>无常损失</td><td>无</td><td>有（可能较大）</td></tr>\n<tr><td>管理需求</td><td>存了不用管</td><td>每天/每周检查</td></tr>\n<tr><td>收益币种</td><td>相同代币（USDC）</td><td>两种代币（WETH + USDC）</td></tr>\n<tr><td>如何领取</td><td>余额自动增长 / 点提取</td><td>点\"Collect Fees\"按钮</td></tr>\n<tr><td>适合人群</td><td>新手、风险厌恶者</td><td>有经验、愿意主动管理</td></tr>\n</tbody></table></div>"
+   },
+   "en": {
+    "title": "How to Provide Liquidity (Step-by-Step) | ZX Capital",
+    "desc": "A complete visual step-by-step guide: from setting up a wallet to earning your first LP fees. Covers both passive lending and active concentrated liquidity.",
+    "h1": "How to Provide Liquidity (Step-by-Step)",
+    "sub": "A complete visual step-by-step guide: from setting up a wallet to earning your first LP fees. Covers both passive lending and active concentrated liquidity.",
+    "ld": [],
+    "body": "<p>This guide walks you through every step — from zero to earning your first DeFi yield. We cover two paths: <strong>Path A (Passive/Easy)</strong> for beginners and <strong>Path B (Active/Advanced)</strong> for higher returns.</p>\n\n<div class=\"bx\">\n<h3>Your Earnings Explained</h3>\n<div class=\"gr\">\n<div class=\"met\"><div class=\"met-l\">What You Earn</div><div class=\"met-v\">Trading fees (WETH + USDC) or Interest (USDC)</div></div>\n<div class=\"met\"><div class=\"met-l\">Paid In</div><div class=\"met-v\">Same tokens you deposited</div></div>\n<div class=\"met\"><div class=\"met-l\">Where It Goes</div><div class=\"met-v\">Auto-accumulates in your position</div></div>\n<div class=\"met\"><div class=\"met-l\">How to Collect</div><div class=\"met-v\">\"Collect Fees\" or \"Withdraw\" button</div></div>\n</div>\n</div>\n\n<h2>Step 0: Prerequisites</h2>\n\n<div class=\"stp\">\n<b class=\"no\">1</b>\n<div>\n<h3>Install MetaMask Wallet</h3>\n<p>Go to <strong>metamask.io</strong> → Download browser extension → Create a new wallet → <span>Write down your seed phrase on paper (NEVER share it!)</span></p>\n<div class=\"met\"><div class=\"met-l\">What is MetaMask?</div><div>A browser wallet that lets you interact with DeFi. Think of it as your \"DeFi bank account\". Your crypto keys stay on your device.</div></div>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">2</b>\n<div>\n<h3>Get Funds on the Right Chain</h3>\n<p>Buy ETH or USDC on an exchange (Coinbase, Binance) → Withdraw to your MetaMask wallet address → Make sure you pick the correct network (e.g. Base, Ethereum, Arbitrum).</p>\n<div class=\"met\"><div class=\"met-l\">Important</div><div>Always start with a small amount ($50-100) to learn the process. You need a small amount of ETH on every chain for gas fees (transaction costs).</div></div>\n</div>\n</div>\n\n<div class=\"bx\">\n<h2>Choose Your Path</h2>\n<p>Pick based on your experience and how much time you want to spend</p>\n<div class=\"gr\">\n<div class=\"bx\">\n<h3>Path A: Passive Lending</h3>\n<p>Deposit one token, earn interest. No management needed.</p>\n<div>\n<div class=\"ok\">No impermanent loss</div>\n<div class=\"ok\">Set and forget</div>\n<div class=\"ok\">APY: 2-10%</div>\n<div class=\"ok\">Best for beginners</div>\n</div>\n</div>\n<div class=\"bx\">\n<h3>Path B: Concentrated LP</h3>\n<p>Provide two tokens in a price range. Higher yield, more work.</p>\n<div>\n<div class=\"wn\">Impermanent loss risk</div>\n<div class=\"wn\">Need to monitor & adjust</div>\n<div class=\"ok\">APY: 20-100%+</div>\n<div class=\"ok\">For experienced users</div>\n</div>\n</div>\n</div>\n</div>\n\n<h2>Path A: Passive Lending (Aave)</h2>\n<p>The easiest way to earn DeFi yield. Deposit USDC on Aave, earn interest from borrowers. Zero management.</p>\n\n<div class=\"stp\">\n<b class=\"no\">A1</b>\n<div>\n<h3>Go to Aave</h3>\n<p>Open <strong>app.aave.com</strong> → Click <strong>\"Connect Wallet\"</strong> (top right) → Select MetaMask → Approve the connection in MetaMask popup.</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A2</b>\n<div>\n<h3>Choose Network & Asset</h3>\n<p>Select a network from the top bar (Ethereum, Arbitrum, Base, etc.) → Find <strong>USDC</strong> in the asset list → Check the <strong>\"Supply APY\"</strong> column — this is what you'll earn.</p>\n<div class=\"met\"><div class=\"met-l\">Tip</div><div>Arbitrum and Base have lower gas fees than Ethereum mainnet. Same APY, cheaper to use.</div></div>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A3</b>\n<div>\n<h3>Supply (Deposit)</h3>\n<p>Click <strong>\"Supply\"</strong> next to USDC → Enter the amount → Click <strong>\"Approve USDC\"</strong> (first time only, lets Aave access your tokens) → Confirm in MetaMask → Then click <strong>\"Supply USDC\"</strong> → Confirm again in MetaMask.</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A4</b>\n<div>\n<h3>Done! Watch Your Balance Grow</h3>\n<p>Your dashboard now shows your deposit. The balance <strong>increases every second</strong> automatically. No action needed.</p>\n</div>\n</div>\n\n<div class=\"bx\">\n<h3>How Passive Earnings Work</h3>\n<div class=\"ex\">\nYou deposit:&nbsp;&nbsp;&nbsp;1,000.000000 USDC<br>\nAfter 1 day:&nbsp;&nbsp;&nbsp;1,000.013699 USDC&nbsp;&nbsp;(+$0.014)<br>\nAfter 1 week:&nbsp;&nbsp;1,000.095890 USDC&nbsp;&nbsp;(+$0.096)<br>\nAfter 1 month:&nbsp;1,000.410959 USDC&nbsp;&nbsp;(+$0.41)<br>\nAfter 1 year:&nbsp;&nbsp;1,005.000000 USDC&nbsp;&nbsp;(+$5.00 at 5% APY)\n</div>\n<p>* Interest accrues every block (~2 seconds). You can withdraw anytime — no lock-up period.</p>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">A5</b>\n<div>\n<h3>How to Withdraw</h3>\n<p>Go back to Aave dashboard → Click <strong>\"Withdraw\"</strong> next to USDC → Enter amount (or click \"MAX\" for everything) → Confirm in MetaMask → USDC (including earned interest) returns to your wallet.</p>\n</div>\n</div>\n\n<hr>\n\n<h2>Path B: Concentrated Liquidity (Uniswap V3)</h2>\n<p>Higher returns, but requires two tokens and active price range management. Example: WETH-USDC on Base.</p>\n\n<div class=\"stp\">\n<b class=\"no\">B1</b>\n<div>\n<h3>Go to Uniswap</h3>\n<p>Open <strong>app.uniswap.org</strong> → Connect MetaMask → Switch to <strong>Base</strong> network (top-left chain selector).</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B2</b>\n<div>\n<h3>Create New Position</h3>\n<p>Click <strong>\"Pool\"</strong> tab → <strong>\"+ New Position\"</strong> → Select <strong>WETH</strong> and <strong>USDC</strong> → Choose fee tier (0.05% for stables, <strong>0.3% recommended</strong> for ETH/USDC).</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B3</b>\n<div>\n<h3>Set Price Range (Most Important Step!)</h3>\n<p>This determines your risk and reward. You'll see a price chart with two handles.</p>\n<div class=\"gr\">\n<div class=\"met\"><div class=\"met-l\">Safe Range (±20%)</div><div>Lower APY (~20-40%), but stays in range longer. Check weekly.</div></div>\n<div class=\"met\"><div class=\"met-l\">Aggressive Range (±5%)</div><div>Higher APY (~60-120%), but price leaves range fast. Check daily.</div></div>\n</div>\n<div class=\"met\"><div class=\"met-l\">Example</div><div>If ETH = $2,000 and you set range $1,600-$2,400 (±20%), you earn fees on every trade in that range. If ETH drops to $1,500 or rises to $2,500, your position goes inactive and you stop earning.</div></div>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B4</b>\n<div>\n<h3>Enter Amounts & Confirm</h3>\n<p>Enter how much WETH and USDC (the UI auto-calculates the ratio based on your range) → Click <strong>\"Approve WETH\"</strong> + <strong>\"Approve USDC\"</strong> (first time) → Click <strong>\"Add Liquidity\"</strong> → Confirm in MetaMask.</p>\n</div>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B5</b>\n<div>\n<h3>Monitor & Collect Fees</h3>\n<p>Go to <strong>\"Pool\"</strong> tab → You'll see your position with <strong>\"Uncollected fees\"</strong> showing earned WETH + USDC → Click <strong>\"Collect fees\"</strong> to send them to your wallet (without closing the position).</p>\n</div>\n</div>\n\n<div class=\"bx\">\n<h3>How Active LP Earnings Work</h3>\n<div class=\"ex\">\nYou deposit:&nbsp;&nbsp;&nbsp;&nbsp;0.25 WETH ($500) + 500 USDC = $1,000<br>\nPrice range:&nbsp;&nbsp;&nbsp;&nbsp;$1,600 - $2,400 (±20%)<br>\n<br>\nAfter 1 week:&nbsp;&nbsp;&nbsp;Uncollected fees: 0.003 WETH + 4.2 USDC (~$10)<br>\nAfter 1 month:&nbsp;&nbsp;Uncollected fees: 0.012 WETH + 17.5 USDC (~$42)<br>\n<br>\nBut your principal changes:<br>\nIf ETH +10%:&nbsp;&nbsp;&nbsp;&nbsp;Position = 0.21 WETH + 580 USDC ($1,042 + fees)<br>\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vs holding = 0.25 WETH + 500 USDC ($1,050)<br>\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IL = ~$8 (but fees earned ~$42 offset it)\n</div>\n<p>* Fees shown are illustrative. Actual fees depend on daily trading volume and your share of the pool.</p>\n</div>\n\n<div class=\"stp\">\n<b class=\"no\">B6</b>\n<div>\n<h3>When to Close / Rebalance</h3>\n<p>Check your position on the Uniswap Pool page:</p>\n<ul>\n<li><strong>Green \"In Range\"</strong> → Position is active, earning fees. Do nothing.</li>\n<li><strong>Red \"Out of Range\"</strong> → Price moved outside your range. You're NOT earning. Options: wait for price to return, or remove liquidity and create a new position with an updated range.</li>\n</ul>\n<p>To close: <strong>\"Remove Liquidity\"</strong> → Choose 100% → Confirm → You receive WETH + USDC (including all fees) back in your wallet.</p>\n</div>\n</div>\n\n<hr>\n\n<h2>Quick Comparison</h2>\n<div class=\"tbw\">\n<table>\n<thead><tr>\n<th></th>\n<th>Path A: Aave Lending</th>\n<th>Path B: Uniswap V3 LP</th>\n</tr></thead>\n<tbody>\n<tr><td>Tokens needed</td><td>1 (e.g. USDC only)</td><td>2 (e.g. WETH + USDC)</td></tr>\n<tr><td>Typical APY</td><td>2-10%</td><td>20-120%</td></tr>\n<tr><td>Impermanent loss</td><td>None</td><td>Yes (can be significant)</td></tr>\n<tr><td>Management</td><td>Set & forget</td><td>Check daily/weekly</td></tr>\n<tr><td>Earnings paid in</td><td>Same token (USDC)</td><td>Both tokens (WETH + USDC)</td></tr>\n<tr><td>How to collect</td><td>Auto in balance / Withdraw</td><td>\"Collect Fees\" button</td></tr>\n<tr><td>Best for</td><td>Beginners, risk-averse</td><td>Experienced, active managers</td></tr>\n</tbody></table></div>"
+   }
+  }
+ ]
+}

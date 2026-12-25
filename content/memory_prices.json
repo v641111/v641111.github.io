@@ -1,0 +1,766 @@
+{
+ "_doc": "Monthly memory prices for /industry/memory/. Contract prices are TrendForce / DRAMeXchange month-end averages as reported by Korean press (Yonhap, News1, Newsis, Edaily, Asia Economy, SBS Biz, Seoul Economic Daily, Hankyung, ZDNet Korea). Spot = DRAMeXchange session average near month end. Add one row per month after DRAMeXchange's month-end release (last business day), then run scripts/gen_industry.py. 'd' marks a value worked back from a reported month-on-month change rather than printed directly; null = not found.",
+ "updated": "2026-12-24",
+ "months": [
+  "2024-12",
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "dram_contract": [
+  1.35,
+  1.35,
+  1.35,
+  1.35,
+  1.65,
+  2.1,
+  2.6,
+  3.9,
+  5.7,
+  6.3,
+  7.0,
+  8.1,
+  9.3,
+  11.5,
+  13.0,
+  13.0,
+  16.0,
+  20.0,
+  21.0,
+  24.0,
+  25.0,
+  26.0,
+  27.5,
+  28.0
+ ],
+ "dram_spot": [
+  1.464,
+  1.458,
+  1.447,
+  1.58,
+  1.804,
+  2.731,
+  5.155,
+  5.118,
+  4.899,
+  5.947,
+  10.078,
+  15.9,
+  23.746,
+  30.9,
+  32.9,
+  33.96,
+  32.48,
+  33.8,
+  36.0,
+  42.112,
+  44.367,
+  46.321,
+  46.864,
+  42.429
+ ],
+ "dram_spot_note": "2026-11 is the 17 Nov reading; the others are the last print of the month.",
+ "nand_contract": [
+  2.08,
+  2.18,
+  2.29,
+  2.51,
+  2.79,
+  2.92,
+  3.12,
+  3.39,
+  null,
+  3.79,
+  4.35,
+  5.19,
+  5.74,
+  9.46,
+  12.67,
+  17.73,
+  24.16,
+  26.51,
+  28.8,
+  30.1,
+  30.5,
+  30.61,
+  30.61,
+  28.2
+ ],
+ "nand_derived": [
+  "2025-02",
+  "2025-06",
+  "2025-11"
+ ],
+ "spot_now": {
+  "date": "2026-12-24",
+  "rows": [
+   [
+    "DDR5 16Gb (2Gx8) 4800/5600",
+    49.167,
+    -0.67
+   ],
+   [
+    "DDR4 16Gb (2Gx8) 3200",
+    64.875,
+    -0.95
+   ],
+   [
+    "DDR4 8Gb (1Gx8) 3200",
+    38.1,
+    -0.52
+   ],
+   [
+    "DDR4 8Gb (1Gx8) eTT",
+    4.236,
+    -1.03
+   ]
+  ],
+  "wafer_date": "2026-12-14",
+  "wafer": [
+   [
+    "512Gb TLC",
+    9.375,
+    -6.89
+   ],
+   [
+    "256Gb TLC",
+    11.571,
+    -8.86
+   ],
+   [
+    "128Gb TLC",
+    9.967,
+    0.0
+   ]
+  ]
+ },
+ "hbm": [
+  {
+   "gen": "HBM3E",
+   "period": "2024",
+   "usd_gb": "≈13.6",
+   "kind": "est",
+   "src": "Silicon Analysts, from TrendForce revenue and bit shipments",
+   "url": "https://siliconanalysts.com/market-data/hbm-pricing",
+   "usd_gb_zh": "≈13.6",
+   "src_zh": "Silicon Analysts 按 TrendForce 营收与出货量推算",
+   "lo": 13.6,
+   "hi": 13.6
+  },
+  {
+   "gen": "HBM3E",
+   "period": "2026",
+   "usd_gb": "≈12–13 (+≈20% on 2025 renewals)",
+   "kind": "report",
+   "src": "DigiTimes via Seeking Alpha, Dec 2025",
+   "url": "https://seekingalpha.com/news/4535511-samsung-sk-hynix-increase-hbm3e-prices-by-20-percent-for-2026-orders-report",
+   "usd_gb_zh": "≈12–13（2026 年续约较 2025 年涨约 20%）",
+   "src_zh": "DigiTimes，经 Seeking Alpha 转引，2025 年 12 月",
+   "lo": 12,
+   "hi": 13
+  },
+  {
+   "gen": "HBM4",
+   "period": "2026",
+   "usd_gb": "≈16.4 ($2.05/Gb)",
+   "kind": "report",
+   "src": "TrendForce Seoul roadshow, via TechTimes, Nov 2026",
+   "url": "https://www.techtimes.com/articles/331031/20261118/hbm4-memory-price-forecast-trendforce-sees-3-550-per-gigabit-next-year-205-now.htm",
+   "usd_gb_zh": "≈16.4（$2.05/Gb）",
+   "src_zh": "TrendForce 首尔说明会，经 TechTimes 转引，2026 年 11 月",
+   "lo": 16.4,
+   "hi": 16.4
+  },
+  {
+   "gen": "HBM4",
+   "period": "2027",
+   "usd_gb": "≈24–44 ($3–5.50/Gb)",
+   "kind": "fcst",
+   "src": "TrendForce forecast, Nov 2026",
+   "url": "https://www.techtimes.com/articles/331031/20261118/hbm4-memory-price-forecast-trendforce-sees-3-550-per-gigabit-next-year-205-now.htm",
+   "usd_gb_zh": "≈24–44（$3–5.50/Gb）",
+   "src_zh": "TrendForce 预测，2026 年 11 月",
+   "lo": 24,
+   "hi": 44
+  },
+  {
+   "gen": "HBM4",
+   "period": "2027",
+   "usd_gb": "≥36 (≥$4.50/Gb asked)",
+   "kind": "ask",
+   "src": "Samsung's reported asking price in 2027 talks",
+   "url": "https://finance.biggo.com/news/005d09f6-60ed-41cc-99e7-f81919b78e7d",
+   "usd_gb_zh": "≥36（报价 ≥$4.50/Gb）",
+   "src_zh": "三星 2027 年合约谈判中的报价（媒体报道）",
+   "lo": 36,
+   "hi": 36
+  }
+ ],
+ "sources": [
+  [
+   "TrendForce — 512Gb TLC wafer spot −20.46% (Dec 2026)",
+   "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/"
+  ],
+  [
+   "Silicon Analysts — DDR4 8Gb contract and spot history (citing Yonhap, News1, Newsis, TrendForce)",
+   "https://siliconanalysts.com/market-data/dram-ddr4-price"
+  ],
+  [
+   "DRAMeXchange — daily spot prices",
+   "https://www.dramexchange.com/"
+  ],
+  [
+   "TrendForce — weekly Memory Spot Price Update (512Gb TLC wafer spot)",
+   "https://www.trendforce.com/news/?s=Memory+Spot+Price+Update"
+  ],
+  [
+   "RAMcharts — November 2026 contract prices",
+   "https://ramcharts.com/news/dram-contract-prices-up-1-8-percent-november-2026/"
+  ],
+  [
+   "Edaily — NAND falls for the first time in 23 months (Dec 2026)",
+   "https://en.edaily.co.kr/news/eda202612015613/"
+  ],
+  [
+   "Hankyung — March 2025 NAND +9.6%",
+   "https://www.hankyung.com/article/202504013515i"
+  ],
+  [
+   "ZDNet Korea — October 2025 DRAM and NAND",
+   "https://zdnet.co.kr/view/?no=20251031173951"
+  ],
+  [
+   "TechM — December 2025 NAND $5.74",
+   "https://www.techm.kr/news/articleView.html?idxno=148190"
+  ],
+  [
+   "Money Today — January 2026 NAND +65%",
+   "https://www.mt.co.kr/industry/2026/02/09/2026020820083971031"
+  ],
+  [
+   "Hankyung — April 2026 NAND $24.16",
+   "https://www.hankyung.com/article/2026043096967"
+  ],
+  [
+   "Segye — August 2026 DRAM and NAND",
+   "https://www.segye.com/newsView/20260901504413"
+  ],
+  [
+   "Asia Economy — July 2025 DRAM +50%",
+   "https://www.asiae.co.kr/en/article/2025073120025284463"
+  ]
+ ],
+ "auto": [],
+ "nand_spot": [
+  2.48,
+  2.405,
+  2.42,
+  2.715,
+  2.765,
+  2.725,
+  2.68,
+  2.7,
+  2.795,
+  2.96,
+  4.828,
+  9.072,
+  13.055,
+  16.31,
+  17.948,
+  22.155,
+  20.972,
+  20.638,
+  20.069,
+  19.25,
+  21.208,
+  19.396,
+  16.883,
+  12.659
+ ],
+ "nand_spot_note": "512Gb TLC wafer spot, US$, the last weekly TrendForce print found in each month (Memory Spot Price Update). 2026-04 is the 13 Apr reading; 2024-12, 2025-01/08/10/11, 2026-02/08 may not be the final week.",
+ "items": {
+  "ddr5_16g_spot": {
+   "group": "DRAM",
+   "kind": "spot",
+   "zh": "DDR5 16Gb 现货",
+   "en": "DDR5 16Gb spot",
+   "src_item": "DDR5 16Gb (2Gx8) 4800/5600",
+   "unit_zh": "美元/颗",
+   "unit_en": "$ per chip",
+   "values": [
+    4.686,
+    4.689,
+    4.797,
+    5.225,
+    5.54,
+    5.561,
+    5.854,
+    6.1,
+    6.033,
+    6.844,
+    15.488,
+    23.975,
+    28.226,
+    36.667,
+    39.5,
+    37.458,
+    39.0,
+    41.667,
+    46.733,
+    50.967,
+    53.933,
+    57.9,
+    61.5,
+    60.0
+   ]
+  },
+  "ddr4_16g_spot": {
+   "group": "DRAM",
+   "kind": "spot",
+   "zh": "DDR4 16Gb 现货",
+   "en": "DDR4 16Gb spot",
+   "src_item": "DDR4 16Gb (2Gx8) 3200",
+   "unit_zh": "美元/颗",
+   "unit_en": "$ per chip",
+   "values": [
+    3.188,
+    3.112,
+    2.968,
+    3.129,
+    3.552,
+    5.198,
+    6.46,
+    8.59,
+    9.301,
+    11.127,
+    25.5,
+    34.01,
+    62.385,
+    78.805,
+    79.909,
+    74.341,
+    61.152,
+    61.476,
+    72.988,
+    85.22,
+    91.78,
+    83.686,
+    82.796,
+    76.125
+   ]
+  },
+  "gddr6_8g_spot": {
+   "group": "DRAM",
+   "kind": "spot",
+   "zh": "GDDR6 8Gb 现货",
+   "en": "GDDR6 8Gb spot",
+   "src_item": "GDDR6 8Gb",
+   "unit_zh": "美元/颗",
+   "unit_en": "$ per chip",
+   "values": [
+    2.294,
+    2.303,
+    2.29,
+    2.279,
+    2.276,
+    2.325,
+    2.443,
+    2.608,
+    2.613,
+    2.632,
+    3.088,
+    3.94,
+    5.221,
+    8.865,
+    10.221,
+    12.865,
+    11.962,
+    11.652,
+    11.522,
+    11.613,
+    11.729,
+    12.288,
+    12.473,
+    12.562
+   ]
+  },
+  "ddr4_16g_contract": {
+   "group": "DRAM",
+   "kind": "contract",
+   "zh": "DDR4 16Gb 合约",
+   "en": "DDR4 16Gb contract",
+   "src_item": "DDR4 16Gb 2Gx8",
+   "unit_zh": "美元/颗",
+   "unit_en": "$ per chip",
+   "values": [
+    null,
+    null,
+    2.55,
+    null,
+    3.2,
+    null,
+    null,
+    8.0,
+    12.0,
+    13.2,
+    null,
+    18.0,
+    21.0,
+    26.0,
+    29.5,
+    29.5,
+    33.5,
+    40.0,
+    42.0,
+    null,
+    null,
+    52.0,
+    54.0,
+    null
+   ]
+  },
+  "ddr5_8gb_sodimm_contract": {
+   "group": "DRAM",
+   "kind": "contract",
+   "zh": "DDR5 8GB SO-DIMM 合约",
+   "en": "DDR5 8GB SO-DIMM contract",
+   "src_item": "DDR5 8GB SO-DIMM",
+   "unit_zh": "美元/条",
+   "unit_en": "$ per module",
+   "values": [
+    null,
+    null,
+    23.0,
+    null,
+    24.5,
+    null,
+    null,
+    25.5,
+    26.75,
+    26.75,
+    null,
+    36.5,
+    39.5,
+    75.0,
+    75.0,
+    75.0,
+    109.0,
+    112.0,
+    115.0,
+    null,
+    null,
+    133.0,
+    165.0,
+    null
+   ]
+  },
+  "wafer_256_spot": {
+   "group": "NAND",
+   "kind": "spot",
+   "zh": "256Gb TLC 晶圆现货",
+   "en": "256Gb TLC wafer spot",
+   "src_item": "256Gb TLC",
+   "unit_zh": "美元/片当量",
+   "unit_en": "$ per 256Gb unit",
+   "values": [
+    1.19,
+    1.183,
+    1.187,
+    1.436,
+    1.494,
+    1.504,
+    1.502,
+    1.514,
+    1.558,
+    1.656,
+    2.488,
+    5.192,
+    6.04,
+    7.572,
+    8.748,
+    11.24,
+    10.476,
+    10.476,
+    10.18,
+    10.787,
+    15.923,
+    17.885,
+    18.365,
+    16.646
+   ]
+  },
+  "mlc_64g_spot": {
+   "group": "NAND",
+   "kind": "spot",
+   "zh": "MLC 64Gb 闪存现货",
+   "en": "MLC 64Gb flash spot",
+   "src_item": "MLC 64Gb 8GBx8",
+   "unit_zh": "美元/颗",
+   "unit_en": "$ per chip",
+   "values": [
+    4.325,
+    4.379,
+    4.421,
+    4.577,
+    4.752,
+    5.158,
+    5.85,
+    6.24,
+    6.233,
+    6.16,
+    6.553,
+    6.832,
+    6.95,
+    7.525,
+    8.875,
+    12.625,
+    17.75,
+    21.682,
+    29.068,
+    32.913,
+    36.587,
+    40.75,
+    43.413,
+    44.902
+   ]
+  },
+  "nand_64_contract": {
+   "group": "NAND",
+   "kind": "contract",
+   "zh": "NAND 64Gb MLC 合约",
+   "en": "NAND 64Gb MLC contract",
+   "src_item": "NAND 64Gb 8Gx8 MLC",
+   "unit_zh": "美元/颗",
+   "unit_en": "$ per chip",
+   "values": [
+    null,
+    1.435,
+    null,
+    1.688,
+    1.925,
+    2.028,
+    null,
+    2.408,
+    2.44,
+    2.825,
+    3.333,
+    4.02,
+    null,
+    7.023,
+    8.513,
+    12.713,
+    17.325,
+    19.165,
+    21.365,
+    23.11,
+    null,
+    23.528,
+    23.528,
+    null
+   ]
+  }
+ },
+ "midmonth": {
+  "2025-11": "13"
+ },
+ "_items_doc": "items: extra products for the ZX memory price index. Spot = last DRAMeXchange board print of the month (back-filled from Wayback Machine copies, then kept daily by update_memory_spot.py); contract = TrendForce public 2H table of the month. null = no public print found.",
+ "news": [
+  {
+   "date": "2026-12-22",
+   "kind": "hbm",
+   "zh": "HBM 三季度份额：SK 海力士 44%，三星 35%，美光 21%。一年前海力士领先三星 33 个百分点，现在只剩 9 个，三星靠 HBM4 出货追了上来。",
+   "en": "HBM share in the third quarter: SK hynix 44%, Samsung 35%, Micron 21%. SK hynix's lead over Samsung has shrunk from 33 points to 9 in a year as Samsung ships HBM4.",
+   "src": "EMSNow / Counterpoint",
+   "url": "https://www.emsnow.com/counterpoint-releases-global-dram-and-hbm-market-share-report/"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "spot",
+   "zh": "DDR5 16Gb 现货跌到 $50.83，低于 11 月合约价 $51。10 月底现货还比合约贵 23%，这段溢价不到两个月就没了，买家在合约谈判里的底气会变足。",
+   "en": "DDR5 16Gb spot fell to $50.83, below November's $51 contract price. At the end of October spot still cost 23% more; that premium went in under two months, which strengthens buyers in contract talks.",
+   "src": "Newspim",
+   "url": "https://www.newspim.com/news/view/20261221000541"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "forecast",
+   "zh": "TrendForce 下调 2027 年 DRAM 和 NAND 需求预测：云厂商和服务器采购放缓，手机和笔记本销量也会下滑。它预计 NAND 合约价从 2027 年上半年开始逐季下跌，DRAM 合约价一季度还能涨 3–8%，下半年走平。",
+   "en": "TrendForce cut its 2027 demand forecasts for DRAM and NAND as cloud and server buying slows and phone and notebook volumes fall. It sees NAND contract prices sliding from the first half of 2027, and DRAM contracts up 3–8% in Q1 before flattening in the second half.",
+   "src": "VLSI Korea",
+   "url": "https://www.vlsi.kr/en/trendforce-2027-memory-demand-cut-en/"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "earnings",
+   "tk": "MU",
+   "zh": "美光公布截至 11 月的季度业绩：营收 $636 亿，同比增长 366%，毛利率 87.0%。下季度指引营收 $680 亿上下，毛利率仍在 87% 左右。2027 年的 HBM 已经全部卖完，价格和数量都已谈定。",
+   "en": "Micron reported the quarter to November: revenue $63.6B, up 366% on the year, with gross margin at 87.0%. It guides to about $68B next quarter with margin still near 87%. Its 2027 HBM output is sold out, with prices and volumes settled.",
+   "src": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+  },
+  {
+   "date": "2026-12-15",
+   "zh": "DDR4 8Gb 现货报 $40.14，比 10 月底的 $46.86 低约 14%；DDR5 16Gb 现货 $53.33。消费电子需求偏弱，贸易商没有补货意愿，但合约价还在高位，现货仍比合约价高四成多。",
+   "en": "DDR4 8Gb spot was $40.14, about 14% below the $46.86 of late October; DDR5 16Gb spot was $53.33. Weak consumer demand leaves traders with no reason to restock, though spot is still more than 40% above the contract price.",
+   "src": "DRAMeXchange",
+   "url": "https://www.dramexchange.com/",
+   "kind": "spot"
+  },
+  {
+   "date": "2026-12-09",
+   "zh": "512Gb TLC 晶圆现货一周跌 20.46%，至 $10.069；前一周已跌 8.18%。TrendForce 认为是模组厂和贸易商集中抛售库存，比 8 月底的 $21.21 低了一半还多。",
+   "en": "512Gb TLC wafer spot fell 20.46% in a week to $10.069, after an 8.18% drop the week before. TrendForce puts it down to module makers and traders dumping inventory; spot is now less than half the $21.21 of late August.",
+   "src": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+   "kind": "spot"
+  },
+  {
+   "date": "2026-12-02",
+   "zh": "TrendForce 把第四季度 NAND 合约价涨幅预测从 15–20% 下调到 8–13%，并预计 2027 年第一季度持平到下跌 5%；DRAM 合约价涨幅预计逐季收窄，2027 年下半年可能走平。也有分析指出 2027 年 DRAM 位元产出增速约 20%，低于约 26% 的需求增速，供应仍偏紧。",
+   "en": "TrendForce cut its Q4 NAND contract forecast from +15–20% to +8–13% and sees flat to −5% in Q1 2027. DRAM contract gains are expected to narrow quarter by quarter and may flatten in the second half of 2027, though some analysts put 2027 DRAM bit output growth near 20%, short of roughly 26% demand growth.",
+   "src": "Global Economic (g-enews)",
+   "url": "https://www.g-enews.com/article/Industry/2026/12/202612021052241930139bf6e4b2_1",
+   "kind": "forecast"
+  },
+  {
+   "date": "2026-12-01",
+   "zh": "11 月合约价：NAND 128Gb MLC 跌 8% 至 $28.20，是 23 个月来首次下跌；PC 用 DDR4 8Gb 涨 1.8% 至 $28.00，连涨八个月并创新高，但涨幅明显放缓。",
+   "en": "November contracts: NAND 128Gb MLC fell 8% to $28.20, its first drop in 23 months; PC DDR4 8Gb rose 1.8% to a record $28.00, an eighth straight monthly gain but a much smaller one.",
+   "src": "Edaily",
+   "url": "https://en.edaily.co.kr/news/eda202612015613/",
+   "kind": "contract",
+   "contract": "2026-11"
+  },
+  {
+   "date": "2026-10 – 12",
+   "zh": "HBM 走的是另一条路：SK 海力士在三季度业绩会上表示 2027 年 HBM 供货谈判已经谈完，美光也已签下 2027 年大部分 HBM 产能；据报道三星为 2027 年 HBM4 开价每 Gb 4.5 美元以上，约为 HBM3E 的三倍。TrendForce 预计 2027 年 HBM 综合均价同比上涨约 121%。",
+   "en": "HBM is on a different path: SK hynix said on its Q3 call that 2027 HBM supply talks are done, Micron has signed most of its 2027 HBM output, and Samsung reportedly asked more than $4.50/Gb for 2027 HBM4, about three times HBM3E. TrendForce expects the blended HBM average price to rise about 121% in 2027.",
+   "src": "VLSI Korea",
+   "url": "https://www.vlsi.kr/en/samsung-hbm-asp-150-forecast-en/",
+   "kind": "hbm"
+  }
+ ],
+ "ddr5_contract": {
+  "2025-04": 4.6,
+  "2025-05": 4.7,
+  "2025-06": 5.1,
+  "2025-07": 5.3,
+  "2025-08": 5.3,
+  "2025-09": 6.1,
+  "2025-10": 8.7,
+  "2025-11": 19.5,
+  "2025-12": 20.8,
+  "2026-01": 28.5,
+  "2026-02": 30.0,
+  "2026-03": 31.0,
+  "2026-04": 35.0,
+  "2026-05": 37.5,
+  "2026-06": 40.0,
+  "2026-07": 45.0,
+  "2026-08": 46.5,
+  "2026-09": 48.0,
+  "2026-10": 50.0,
+  "2026-11": 51.0
+ },
+ "_ddr5_contract_doc": "DDR5 16Gb (2Gx8) PC contract, $ per chip, month: value, kept by hand; add the new month after the month-end release. Shown on the page, not part of the ZX index. 2025-04 to 2026-04 from Kiwoom Securities' monthly table (11 May 2026), 2026-05 to 08 from BuySellRam's compilation of Korean reports, 2026-09 to 11 from Newspim (21 Dec 2026); Oct and Nov 2025 also match Money Today.",
+ "share": {
+  "q": "2026Q3",
+  "doc": "Revenue share, %, Counterpoint Research, Q3 2026 against Q3 2025 (published 5 Nov to 22 Dec 2026). Update by hand each quarter.",
+  "DRAM": [
+   [
+    "samsung",
+    38,
+    33
+   ],
+   [
+    "skhynix",
+    29,
+    33
+   ],
+   [
+    "micron",
+    21,
+    26
+   ],
+   [
+    "cxmt",
+    9,
+    5
+   ],
+   [
+    "nanya",
+    2,
+    1
+   ]
+  ],
+  "NAND": [
+   [
+    "samsung",
+    28,
+    31
+   ],
+   [
+    "skhynix",
+    19,
+    18
+   ],
+   [
+    "kioxia",
+    15,
+    16
+   ],
+   [
+    "micron",
+    14,
+    12
+   ],
+   [
+    "ymtc",
+    13,
+    10
+   ],
+   [
+    "sandisk",
+    11,
+    12
+   ]
+  ],
+  "HBM": [
+   [
+    "skhynix",
+    44,
+    56
+   ],
+   [
+    "samsung",
+    35,
+    23
+   ],
+   [
+    "micron",
+    21,
+    21
+   ]
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+/* every coin on one page */
+.kq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px clamp(20px,3vw,44px);margin-top:30px}.kq>div{border-top:1px solid var(--rule);padding-top:10px}
+.kq dt{font-size:var(--s1);color:var(--dim)}.kq dd{font-size:var(--s5);font-weight:700;line-height:1.35}.kq dd small{display:block;font-size:var(--s1);font-weight:400;color:var(--mid)}
+.fm b small{font-weight:500;margin-left:12px}
+.tw{overflow-x:auto}#ct{border-collapse:collapse;width:100%;min-width:940px;font-size:var(--s3)}
+#ct th{font-weight:500;padding:0 0 9px 18px;text-align:right;white-space:nowrap;font-size:var(--s1);color:var(--dim)}#ct th button{font-size:var(--s1);color:var(--dim)}#ct th button:hover,#ct th[aria-sort] button{color:var(--tx)}
+#ct th[aria-sort] button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:var(--sky);border-bottom:0}#ct th[aria-sort=ascending] button::after{transform:rotate(180deg)}
+#ct td{border-top:1px solid var(--rule);height:60px;padding:0 0 0 18px;text-align:right;white-space:nowrap;font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--mid)}#ct td.up{color:var(--up)}#ct td.dn{color:var(--dn)}#ct td:nth-child(2){color:var(--tx);font-weight:600}
+#ct th:first-child,#ct td:first-child{text-align:left;padding-left:0}#ct td a{display:block;line-height:1.4;padding:8px 0}#ct td a b{display:block;color:var(--tx);font-weight:700;transition:color .2s}#ct td a small{font-size:var(--s1);color:var(--dim)}
+#ct tbody tr:hover{background:var(--ink2)}#ct tr:hover a b{color:var(--sky)}
+#ct svg{width:120px;height:34px;vertical-align:middle;overflow:visible}#ct polyline{fill:none;stroke-width:1.8;stroke-linejoin:round}#ct .u{stroke:var(--up)}#ct .d{stroke:var(--dn)}
+#ct u{display:inline-block;width:92px;height:5px;margin-right:12px;vertical-align:3px;border-radius:3px;background:var(--ink3);overflow:hidden}#ct u i{display:block;height:100%;background:var(--violet)}
+.lk{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px}
+@media(max-width:900px){.kq{grid-template-columns:repeat(2,minmax(0,1fr))}.kq dd{font-size:var(--s4)}.tw{margin-right:calc(-1*var(--pad))}#ct{min-width:820px;font-size:var(--s2)}
+ #ct th:first-child,#ct td:first-child{position:sticky;left:0;z-index:2;background:var(--ink);min-width:104px}}

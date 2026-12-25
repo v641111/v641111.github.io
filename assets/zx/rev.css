@@ -1,0 +1,30 @@
+/* Taiwan monthly revenue: columns by month, where the growth came from, every company as a heat map */
+.bc{display:flex;gap:8px;font-size:var(--s1);color:var(--dim)}.bc a{color:var(--mid)}.bc a:hover{color:var(--sky)}
+.fh{padding:92px var(--pad) 0}.fh h1{font-size:clamp(34px,4.4vw,60px)}.fh .sub{font-size:var(--s2);max-width:52em;margin-top:8px}
+.rv>section{padding:clamp(52px,7vw,96px) var(--pad)}.rv section h2{font-size:var(--s5)}
+.rv section.hr{padding-top:26px;padding-bottom:clamp(30px,4vw,56px)}.rv .hr h2{font-size:var(--s3);font-weight:500;color:var(--mid)}
+.bg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.bg b{font-size:var(--s7);line-height:1.1;font-weight:700;letter-spacing:-.02em}.bg span{font-size:var(--s4);font-weight:600}
+.cp{font-size:var(--s1);color:var(--mid)}
+.ct2{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center}
+.ct2 select{background:var(--ink3);color:var(--tx);border:0;border-radius:var(--r3);padding:9px 16px;font:500 var(--s2) var(--num);max-width:240px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:var(--s1);color:var(--mid);margin-top:16px;min-height:20px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+svg.c{display:block;width:100%;height:clamp(260px,calc(100svh - 470px),460px);margin-top:8px;overflow:visible;touch-action:pan-y}svg text{font:500 12px var(--num);fill:var(--dim)}
+.gr{margin-top:26px}.gr>div{display:grid;grid-template-columns:minmax(190px,280px) 1fr 110px 76px;gap:0 22px;align-items:center;border-top:1px solid #c9c4e6;padding:9px 0;min-height:56px}
+.gr .h{border:0;min-height:0;padding:0 0 4px;font-size:var(--s1);color:var(--ltm)}.gr .h b{font-weight:500}
+.gr span b{display:block;line-height:1.4}.gr span small{font-size:var(--s1);color:var(--ltm)}
+.gr i{height:16px}.gr u{display:block;height:100%;background:#5a3fb0;border-radius:0 3px 3px 0}
+.gr>div>b,.gr em{text-align:right;font-style:normal;white-space:nowrap}.gr em{font-weight:600}.gr .h em{font-weight:500}
+.tw{overflow-x:auto;margin-top:24px}
+.hm{border-collapse:separate;border-spacing:2px;width:100%;min-width:1120px;font-size:var(--s2)}
+.hm thead th{font-size:var(--s1);font-weight:500;color:var(--dim);text-align:center;vertical-align:bottom;padding:0 4px 6px}.hm thead small{display:block;color:var(--mid)}
+.hm th:first-child{text-align:left;white-space:nowrap;padding:4px 14px 4px 0;font-weight:500}.hm tbody th small{color:var(--dim);font-weight:400;font-size:var(--s1);margin-left:8px}
+.hm .g th{padding:16px 0 4px;font-size:var(--s1);color:var(--mid)}
+.hm td{text-align:right;padding:4px 8px;white-space:nowrap}.hm .q{text-align:center;padding:4px 2px;min-width:46px;border-radius:2px;color:#fff;font-size:13px}.hm .v{font-weight:700;padding-left:18px}.hm td:last-child{color:var(--amber);font-size:var(--s1);text-align:left}.hm thead th:nth-last-child(-n+4){text-align:right}
+.hm button{font-weight:700;text-align:left}.hm button:hover,.hm tr.on button{color:var(--sky)}
+.rv>.sy{padding-top:0}.sy dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,60px);margin-top:24px}.sy dl>div{border-top:1px solid var(--rule);padding-top:12px}
+.sy dt{font-weight:700;display:flex;justify-content:space-between}.sy dd{font-size:var(--s2);color:var(--mid);line-height:1.75;margin-top:2px}
+.rv>.qa{padding-top:0}.rv>.lk2{padding-top:0}.lk{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}.nt a{color:var(--mid);text-decoration:underline;text-underline-offset:3px}.lk2 .nt,.ht .nt{max-width:78em}
+@media(max-width:900px){.fh{padding-top:80px}.sy dl{grid-template-columns:minmax(0,1fr);gap:16px}
+ .gr>div{grid-template-columns:1fr auto 62px;gap:4px 12px}.gr i{grid-column:1/-1;grid-row:2;height:8px}.gr .h i{display:none}
+ .tw{margin-right:calc(-1*var(--pad))}.hm th:first-child{position:sticky;left:0;background:var(--ink);z-index:1}.hm tbody th small{display:block;margin:0;white-space:normal;max-width:88px;line-height:1.3}.hm .g th{position:static}
+ svg.c{height:280px}.qa{grid-template-columns:minmax(0,1fr)}}

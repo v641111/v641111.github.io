@@ -1,0 +1,29 @@
+/* One stock pick (gen_picks.stock_page), after picks.css: photo first screen edge to edge, section links that follow, open columns */
+.old .zt{position:relative}
+.old .zt>.bc{position:absolute;z-index:3;top:84px;left:var(--pad);padding:0!important;margin:0!important}
+.old .zt>.bc a{color:var(--tx)}.old .zt>.bc span{color:rgba(240,241,255,.7)!important}
+.old .phero.ph{margin:0 calc(-1*var(--pad));border:0;border-radius:0;background:var(--ink)}
+.old .phero .bgp{opacity:1}
+.old .phero .bgp:after{background:linear-gradient(180deg,rgba(12,13,32,.72) 0,rgba(12,13,32,.12) 26%,rgba(12,13,32,.5) 58%,var(--ink) 100%),linear-gradient(90deg,rgba(12,13,32,.62),rgba(12,13,32,0) 62%)}
+.old .phero.ph .in{min-height:clamp(440px,62vh,600px);align-items:flex-end;padding:150px var(--pad) 30px;gap:18px 24px;align-content:flex-end}
+.old .phero .lt{border-radius:var(--r2);margin:0 calc(100% - 80px) 0 0;box-shadow:none}
+.old .phero h1{font-size:var(--s7);font-weight:900;line-height:1.1}
+.old .phero h1 small{font-size:var(--s3);color:#d3d5f0;margin-top:8px}
+.old .phero .tg{font-size:var(--s4);line-height:1.6;color:var(--tx);margin:12px 0 10px;max-width:34em}
+.old .phero .chips2{gap:4px 20px}.old .phero .chips2 span{background:none;border:0;padding:0;font-size:var(--s2);color:#d3d5f0}
+.old .phero .px{padding-bottom:4px}.old .phero .px b{font-size:var(--s6);font-family:var(--num);line-height:1.15}.old .phero .px em{font-size:var(--s4);font-family:var(--num);font-weight:600}
+.old .phero .px small{font-size:var(--s1);color:#d3d5f0}.old .phero .cr{right:var(--pad);bottom:auto;top:84px;font-size:var(--s1);color:rgba(240,241,255,.7)}
+.old .toc{position:sticky;z-index:5;top:68px;margin:0 calc(-1*var(--pad));padding:0 calc(var(--pad) - 12px);background:var(--ink);border-bottom:1px solid var(--rule);gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.old .toc a{flex:none;background:none;border:0;border-radius:0;padding:14px 12px;font-size:var(--s2);color:var(--mid)}.old .toc a:hover{color:var(--tx)}
+.old .ph2{scroll-margin-top:136px}
+.old .ukp{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px}
+.old .ssn{background:none;border:0;border-radius:0;padding:0;margin:34px 0 0;font-size:var(--s4);line-height:1.75;color:#d3d5f0;max-width:46em}.old .ssn b{font-size:var(--s2);color:var(--amber);font-weight:500;margin-bottom:4px}.old .ssn a{color:var(--sky);border:0;font-size:var(--s2);white-space:nowrap}
+.old .pz p{font-size:var(--s4);line-height:1.8;color:#d3d5f0;max-width:44em}
+.old .fitb{margin-top:18px;gap:0 clamp(32px,5vw,80px)}.old .fitb div{background:none;border:0;border-top:3px solid;border-radius:0;padding:18px 0 0}
+.old .fitb .y{border-color:var(--sky)}.old .fitb .n{border-color:var(--amber)}.old .fitb b{font-size:var(--s4);font-weight:900;margin-bottom:6px}.old .fitb .y b{color:var(--sky)}.old .fitb .n b{color:var(--amber)}
+.old .fitb ul{list-style:none;margin:0;padding:0}.old .fitb li{border-top:1px solid var(--rule);padding:13px 0;font-size:var(--s3);line-height:1.7;color:var(--tx);font-family:'Noto Sans SC',sans-serif}.old .fitb li:first-child{border-top:0}html[lang=en] .old .fitb li{font-family:var(--num)}
+.old .tls{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:22px}.old .tls dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.old .pkt p{margin:8px 0 14px}
+.old .taxb{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;padding:18px 0 0;margin-top:34px}.old .taxb h3{font-size:var(--s3);font-weight:700;color:var(--tx)}.old .taxb p{font-size:var(--s2);line-height:1.8;color:var(--mid);max-width:58em}
+@media(max-width:1100px){.old .tls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.old .phero.ph .in{min-height:400px;padding:130px var(--pad) 22px}.old .phero .tx{flex-basis:100%;min-width:0}.old .phero .px{text-align:left;min-width:0}.old .phero .cr{top:auto;bottom:4px;font-size:11px}
+ .old .ukp{grid-template-columns:repeat(2,minmax(0,1fr))}.old .fitb{grid-template-columns:minmax(0,1fr);gap:30px}.old .pz p{font-size:var(--s3)}.old .phero .tg{font-size:var(--s3)}}

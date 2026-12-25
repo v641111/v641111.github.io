@@ -1,0 +1,562 @@
+{
+ "cities": [
+  {
+   "id": "los-angeles",
+   "zh": "洛杉矶",
+   "en": "Los Angeles",
+   "region_zh": "美国 · 加州",
+   "region_en": "California, US",
+   "lat": 34.05,
+   "lon": -118.24,
+   "numbeo": {
+    "col": 83.4,
+    "rent_idx": 61.6,
+    "groceries": 82.0,
+    "restaurant": 94.4,
+    "meal": 26.5,
+    "meal2": 120.0,
+    "pass": 105.0,
+    "gas": 1.63,
+    "util": 258.19,
+    "net": 71.31,
+    "single": 1406.6,
+    "family": 5090.9,
+    "hc": 62.0,
+    "safety": 46.0
+   },
+   "rent": {
+    "amount": 2895,
+    "cur": "USD",
+    "basis": "zumper"
+   },
+   "pm25": {
+    "v": 11.1,
+    "year": "2025",
+    "src": "epa"
+   },
+   "transit": {
+    "kind": "ws",
+    "score": 53
+   },
+   "tax": {
+    "rate": 0.8,
+    "zh": "加州把资本利得当普通收入征税；6 万美元按夫妻合报约交 460 美元州税。联邦长期资本利得在 0% 档内。",
+    "en": "California taxes capital gains as ordinary income: about $460 of state tax on $60k filed jointly. Federal long-term gains fall in the 0% bracket."
+   },
+   "take": {
+    "zh": "阳光和气候是十城之冠，一年 185 天体感舒适；代价是房租和餐饮都在最贵一档，还离不开车。",
+    "en": "The best weather of the ten, 185 comfortable days a year; the price is top-tier rent and food, and you need a car."
+   }
+  },
+  {
+   "id": "seattle",
+   "zh": "西雅图",
+   "en": "Seattle",
+   "region_zh": "美国 · 华盛顿州",
+   "region_en": "Washington, US",
+   "lat": 47.61,
+   "lon": -122.33,
+   "numbeo": {
+    "col": 83.3,
+    "rent_idx": 59.3,
+    "groceries": 91.6,
+    "restaurant": 84.5,
+    "meal": 22.5,
+    "meal2": 100.0,
+    "pass": 108.0,
+    "gas": 1.47,
+    "util": 294.1,
+    "net": 67.61,
+    "single": 1424.7,
+    "family": 5112.1,
+    "hc": 66.6,
+    "safety": 44.6
+   },
+   "rent": {
+    "amount": 2600,
+    "cur": "USD",
+    "basis": "zumper"
+   },
+   "pm25": {
+    "v": 6.3,
+    "year": "2025",
+    "src": "epa"
+   },
+   "transit": {
+    "kind": "ws",
+    "score": 60
+   },
+   "tax": {
+    "rate": 0,
+    "zh": "华盛顿州无个人所得税；7% 的资本利得税只对每年 27 万美元以上的部分征收。",
+    "en": "Washington has no income tax; its 7% capital gains tax starts above about $270k a year."
+   },
+   "take": {
+    "zh": "空气最干净的一档、无州所得税，适合靠美股资产生活的人；冬天阴雨长，房租仅次于泽西城和洛杉矶。",
+    "en": "Among the cleanest air and no state income tax, good if you live off US assets; long grey wet winters, and rent behind only Jersey City and LA."
+   }
+  },
+  {
+   "id": "portland",
+   "zh": "波特兰",
+   "en": "Portland",
+   "region_zh": "美国 · 俄勒冈州",
+   "region_en": "Oregon, US",
+   "lat": 45.52,
+   "lon": -122.68,
+   "numbeo": {
+    "col": 80.0,
+    "rent_idx": 41.5,
+    "groceries": 94.3,
+    "restaurant": 79.1,
+    "meal": 25.0,
+    "meal2": 87.5,
+    "pass": 100.0,
+    "gas": 1.3,
+    "util": 314.96,
+    "net": 61.29,
+    "single": 1395.3,
+    "family": 4974.9,
+    "hc": 65.6,
+    "safety": 42.0
+   },
+   "rent": {
+    "amount": 1745,
+    "cur": "USD",
+    "basis": "zumper"
+   },
+   "pm25": {
+    "v": 6.2,
+    "year": "2025",
+    "src": "epa"
+   },
+   "transit": {
+    "kind": "ws",
+    "score": 49
+   },
+   "tax": {
+    "rate": 6.1,
+    "zh": "俄勒冈州所得税最高 9.9%，6 万美元夫妻合报约 3,700 美元，是这 10 个城市里美国部分最重的。",
+    "en": "Oregon's income tax tops out at 9.9%; about $3,700 on $60k jointly, the heaviest of the US cities here."
+   },
+   "take": {
+    "zh": "房租比西雅图便宜三分之一，空气同样干净；但俄勒冈州所得税重，治安指数偏低。",
+    "en": "Rent a third below Seattle's and equally clean air; but Oregon's income tax is heavy and its safety score low."
+   }
+  },
+  {
+   "id": "houston",
+   "zh": "休斯敦",
+   "en": "Houston",
+   "region_zh": "美国 · 德克萨斯州",
+   "region_en": "Texas, US",
+   "lat": 29.76,
+   "lon": -95.37,
+   "numbeo": {
+    "col": 64.3,
+    "rent_idx": 36.7,
+    "groceries": 69.7,
+    "restaurant": 68.6,
+    "meal": 20.76,
+    "meal2": 75.0,
+    "pass": 75.0,
+    "gas": 0.99,
+    "util": 210.38,
+    "net": 65.85,
+    "single": 1101.8,
+    "family": 3956.9,
+    "hc": 69.5,
+    "safety": 37.3
+   },
+   "rent": {
+    "amount": 1443,
+    "cur": "USD",
+    "basis": "zumper"
+   },
+   "pm25": {
+    "v": 9.8,
+    "year": "2025",
+    "src": "epa"
+   },
+   "transit": {
+    "kind": "ws",
+    "score": 36
+   },
+   "tax": {
+    "rate": 0,
+    "zh": "德州无个人所得税（但房产税高，约 2%，买房时要算）。",
+    "en": "Texas has no income tax (property tax is high, around 2%, if you buy)."
+   },
+   "take": {
+    "zh": "美国部分生活成本最低、无州所得税，德州医学中心是全球最大医疗园区；夏天湿热、治安指数是十城最低。",
+    "en": "The cheapest of the US cities, no state income tax, and the world's largest medical complex; humid summers and the lowest safety score of the ten."
+   }
+  },
+  {
+   "id": "tampa",
+   "zh": "坦帕",
+   "en": "Tampa",
+   "region_zh": "美国 · 佛罗里达州",
+   "region_en": "Florida, US",
+   "lat": 27.95,
+   "lon": -82.46,
+   "numbeo": {
+    "col": 69.8,
+    "rent_idx": 44.9,
+    "groceries": 74.5,
+    "restaurant": 74.7,
+    "meal": 22.5,
+    "meal2": 75.0,
+    "pass": 65.0,
+    "gas": 1.06,
+    "util": 214.15,
+    "net": 66.88,
+    "single": 1160.9,
+    "family": 4182.3,
+    "hc": 64.4,
+    "safety": 54.5
+   },
+   "rent": {
+    "amount": 1750,
+    "cur": "USD",
+    "basis": "zumper"
+   },
+   "pm25": {
+    "v": 7.5,
+    "year": "2025",
+    "src": "epa"
+   },
+   "transit": {
+    "kind": "ws",
+    "score": 31
+   },
+   "tax": {
+    "rate": 0,
+    "zh": "佛州无个人所得税。",
+    "en": "Florida has no income tax."
+   },
+   "take": {
+    "zh": "无州所得税、冬天温暖，房租在美国部分属中等，治安在美国六城中最好；夏季湿热，飓风是长期风险。",
+    "en": "No state income tax, warm winters, mid-range rent for the US and the safest of the six US cities; muggy summers and hurricane risk."
+   }
+  },
+  {
+   "id": "jersey-city",
+   "zh": "泽西城",
+   "en": "Jersey City",
+   "region_zh": "美国 · 新泽西州",
+   "region_en": "New Jersey, US",
+   "lat": 40.72,
+   "lon": -74.08,
+   "numbeo": {
+    "col": 77.9,
+    "rent_idx": 66.6,
+    "groceries": 83.3,
+    "restaurant": 73.3,
+    "meal": 20.0,
+    "meal2": 90.0,
+    "pass": 89.0,
+    "gas": 1.12,
+    "util": 188.11,
+    "net": 56.07,
+    "single": 1316.8,
+    "family": 4850.9,
+    "hc": 62.9,
+    "safety": 60.11
+   },
+   "rent": {
+    "amount": 2935,
+    "cur": "USD",
+    "basis": "zumper"
+   },
+   "pm25": {
+    "v": 6.9,
+    "year": "2025",
+    "src": "epa"
+   },
+   "transit": {
+    "kind": "ws",
+    "score": 70
+   },
+   "tax": {
+    "rate": 1.7,
+    "zh": "新泽西州所得税累进，6 万美元夫妻合报约 1,000 美元。",
+    "en": "New Jersey's progressive income tax: about $1,000 on $60k jointly."
+   },
+   "take": {
+    "zh": "隔河就是曼哈顿，PATH 通勤，不用买车；房租是十城最高，冬季寒冷。",
+    "en": "Manhattan across the river by PATH train, no car needed; the highest rent of the ten and cold winters."
+   },
+   "notes": {
+    "hc": "泽西城在 Numbeo 只有 8 人评价医疗，样本太少；这里用隔河的纽约市数值（62.9）。",
+    "hc_en": "Only 8 people rated Jersey City's health care on Numbeo, so New York City's value across the river (62.9) is used.",
+    "safety": "安全指数来自泽西城本市页面（27 人评价，2024 年 11 月）。",
+    "safety_en": "Safety comes from Jersey City's own page (27 contributors, Nov 2024)."
+   }
+  },
+  {
+   "id": "shanghai",
+   "zh": "上海",
+   "en": "Shanghai",
+   "region_zh": "中国",
+   "region_en": "China",
+   "lat": 31.23,
+   "lon": 121.47,
+   "numbeo": {
+    "col": 40.4,
+    "rent_idx": 25.1,
+    "groceries": 44.9,
+    "restaurant": 25.6,
+    "meal": 4.49,
+    "meal2": 29.95,
+    "pass": 29.95,
+    "gas": 1.32,
+    "util": 62.22,
+    "net": 11.3,
+    "single": 599.2,
+    "family": 2236.7,
+    "hc": 68.0,
+    "safety": 73.9
+   },
+   "rent": {
+    "amount": 7424,
+    "cur": "CNY",
+    "basis": "cric",
+    "per_m2": 82.49
+   },
+   "pm25": {
+    "v": 26,
+    "year": "2025",
+    "src": "sh"
+   },
+   "transit": {
+    "kind": "metro",
+    "score": null,
+    "zh": "上海地铁运营里程约 900 公里，全球第一。",
+    "en": "Shanghai Metro runs about 900 km, the world's largest."
+   },
+   "tax": {
+    "rate": 0,
+    "zh": "税收居民持有 A 股：买卖差价免税，持股满 1 年的股息免税，存款利息免税。若靠境外资产生活，股息和资本利得按 20% 申报。",
+    "en": "A tax resident living on A-shares pays nothing on gains, on dividends held over a year or on deposit interest. Overseas investment income is taxed at 20%."
+   },
+   "take": {
+    "zh": "国际化程度和医疗资源都是国内顶尖，地铁覆盖全市；房租在国内最贵一档，空气 PM2.5 仍是美国城市的 2–4 倍。",
+    "en": "World-class hospitals and the most international city in China, metro everywhere; China's top-tier rent, and PM2.5 still 2–4× the US cities'."
+   }
+  },
+  {
+   "id": "hangzhou",
+   "zh": "杭州",
+   "en": "Hangzhou",
+   "region_zh": "中国 · 浙江",
+   "region_en": "Zhejiang, China",
+   "lat": 30.27,
+   "lon": 120.16,
+   "numbeo": {
+    "col": 36.1,
+    "rent_idx": 11.5,
+    "groceries": 42.8,
+    "restaurant": 23.0,
+    "meal": 3.74,
+    "meal2": 25.15,
+    "pass": 17.97,
+    "gas": 1.34,
+    "util": 54.13,
+    "net": 11.98,
+    "single": 565.2,
+    "family": 2111.5,
+    "hc": 69.92,
+    "safety": 85.34
+   },
+   "rent": {
+    "amount": 4346,
+    "cur": "CNY",
+    "basis": "cric",
+    "per_m2": 48.29
+   },
+   "pm25": {
+    "v": 30,
+    "year": "2024",
+    "src": "hz"
+   },
+   "transit": {
+    "kind": "metro",
+    "score": null,
+    "zh": "杭州地铁运营里程超过 500 公里。",
+    "en": "Hangzhou Metro runs over 500 km."
+   },
+   "tax": {
+    "rate": 0,
+    "zh": "同上海：境内 A 股与存款收益基本免税，境外投资收益按 20%。",
+    "en": "As Shanghai: domestic A-share and deposit income is essentially untaxed; overseas investment income 20%."
+   },
+   "take": {
+    "zh": "十城里花费最低：两居室约 4,300 元，安全指数最高；PM2.5 是十城最高，夏天闷热。",
+    "en": "The cheapest of the ten, about ¥4,300 for a two-bedroom, and the highest safety score; the worst PM2.5 here and hot, muggy summers."
+   },
+   "notes": {
+    "hc": "杭州医疗指数来自本市页面，15 人评价，最后更新 2024 年 10 月。",
+    "hc_en": "Hangzhou's health index is from its own page: 15 contributors, last updated Oct 2024.",
+    "safety": "安全指数来自本市页面（64 人评价，2026 年 10 月）。",
+    "safety_en": "Safety from Hangzhou's own page (64 contributors, Oct 2026)."
+   }
+  },
+  {
+   "id": "shenzhen",
+   "zh": "深圳",
+   "en": "Shenzhen",
+   "region_zh": "中国 · 广东",
+   "region_en": "Guangdong, China",
+   "lat": 22.54,
+   "lon": 114.06,
+   "numbeo": {
+    "col": 40.5,
+    "rent_idx": 16.7,
+    "groceries": 46.9,
+    "restaurant": 24.2,
+    "meal": 3.74,
+    "meal2": 29.95,
+    "pass": 17.97,
+    "gas": 1.33,
+    "util": 60.5,
+    "net": 13.17,
+    "single": 590.0,
+    "family": 2197.7,
+    "hc": 64.8,
+    "safety": 75.9
+   },
+   "rent": {
+    "amount": 7422,
+    "cur": "CNY",
+    "basis": "cric",
+    "per_m2": 82.47
+   },
+   "pm25": {
+    "v": 16.8,
+    "year": "2025",
+    "src": "sz"
+   },
+   "transit": {
+    "kind": "metro",
+    "score": null,
+    "zh": "深圳地铁运营里程约 600 公里。",
+    "en": "Shenzhen Metro runs about 600 km."
+   },
+   "tax": {
+    "rate": 0,
+    "zh": "同上海：境内 A 股与存款收益基本免税，境外投资收益按 20%。",
+    "en": "As Shanghai: domestic A-share and deposit income is essentially untaxed; overseas investment income 20%."
+   },
+   "take": {
+    "zh": "国内空气最好的大城市之一，冬天温暖无霜；房租与上海持平，医疗资源仍在追赶。",
+    "en": "One of China's cleanest big cities, frost-free winters; rent level with Shanghai, and hospitals still catching up."
+   }
+  },
+  {
+   "id": "tokyo",
+   "zh": "东京",
+   "en": "Tokyo",
+   "region_zh": "日本",
+   "region_en": "Japan",
+   "lat": 35.68,
+   "lon": 139.69,
+   "numbeo": {
+    "col": 53.9,
+    "rent_idx": 28.3,
+    "groceries": 68.0,
+    "restaurant": 33.4,
+    "meal": 7.44,
+    "meal2": 37.18,
+    "pass": 61.96,
+    "gas": 1.05,
+    "util": 158.03,
+    "net": 29.7,
+    "single": 902.2,
+    "family": 3281.8,
+    "hc": 78.7,
+    "safety": 75.5
+   },
+   "rent": {
+    "amount": 267284,
+    "cur": "JPY",
+    "basis": "athome"
+   },
+   "pm25": {
+    "v": 9.5,
+    "year": "FY2025",
+    "src": "tk"
+   },
+   "transit": {
+    "kind": "metro",
+    "score": null,
+    "zh": "东京都市圈轨道交通（JR、地铁、私铁）是全球最密的网络之一。",
+    "en": "Greater Tokyo's rail (JR, subway, private lines) is among the densest in the world."
+   },
+   "tax": {
+    "rate": 20.315,
+    "zh": "日本对股息和资本利得统一征 20.315%（含住民税）；新 NISA 账户终身 1,800 万日元额度内免税。",
+    "en": "Japan taxes dividends and capital gains at a flat 20.315% including local tax; the new NISA shelters up to ¥18m for life."
+   },
+   "take": {
+    "zh": "医疗指数十城第一，治安好、公共交通极发达，空气接近美国城市；日元贬值让美元收入很划算，但投资收益要交 20% 税，夏天湿热。",
+    "en": "The best health care of the ten, safe, superb transit and near-US air quality; the weak yen favours dollar income, but investment income is taxed at 20%, and summers are muggy."
+   }
+  }
+ ],
+ "fx": {
+  "USDCNY": 6.676,
+  "USDJPY": 161.56,
+  "date": "2026-12-11"
+ },
+ "sources": {
+  "zumper": [
+   "Zumper city rent research, two-bedroom median, Dec 2026",
+   "https://www.zumper.com/rent-research"
+  ],
+  "cric": [
+   "中指研究院 50 城住宅平均租金（2026 年 5 月），按 90㎡ 估算两居",
+   "https://www.sohu.com/a/1034440627_114986"
+  ],
+  "athome": [
+   "At Home 募集家賃動向 2026年10月，東京23区マンション 50〜70㎡",
+   "https://www.athome.co.jp/corporate/wp-content/themes/news/pdf/chintai-yachin-202610/chintai-yachin-202610.pdf"
+  ],
+  "numbeo": [
+   "Numbeo cost of living, health care and crime indexes (current, Dec 2026)",
+   "https://www.numbeo.com/cost-of-living/rankings_current.jsp"
+  ],
+  "epa": [
+   "US EPA AirData annual concentration by monitor, 2025 (PM2.5, complete monitors, county average)",
+   "https://aqs.epa.gov/aqsweb/airdata/download_files.html"
+  ],
+  "sh": [
+   "上海市生态环境状况公报 2025",
+   "https://sthj.sh.gov.cn/"
+  ],
+  "hz": [
+   "杭州市生态环境状况公报 2024（市区）",
+   "https://epb.hangzhou.gov.cn/"
+  ],
+  "sz": [
+   "深圳市生态环境状况公报 2025",
+   "https://www.sznews.com/news/content/2026-07/02/content_32109152.htm"
+  ],
+  "tk": [
+   "東京都 2025年度 大気汚染状況の測定結果（一般局平均）",
+   "https://www.metro.tokyo.lg.jp/information/press/2026/09/2026090310"
+  ],
+  "era5": [
+   "ERA5 reanalysis via Open-Meteo, daily 2016–2025",
+   "https://open-meteo.com/en/docs/historical-weather-api"
+  ],
+  "walkscore": [
+   "Walk Score city Transit Score",
+   "https://www.walkscore.com/cities-and-neighborhoods/"
+  ],
+  "wiki": [
+   "Photos: Wikimedia Commons (licences on each photo)",
+   "https://commons.wikimedia.org/"
+  ]
+ }
+}

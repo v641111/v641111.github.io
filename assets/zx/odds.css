@@ -1,0 +1,43 @@
+/* HK IPO allotment odds: forecasts for open books, error table, this year's results */
+.bc{display:flex;gap:8px;font-size:var(--s1);color:var(--dim)}.bc a{color:var(--mid)}.bc a:hover{color:var(--sky)}
+.fh{padding:92px var(--pad) 34px}.fh h1{margin-top:6px;font-size:clamp(36px,4.6vw,64px)}.fh .sub{font-size:var(--s2);max-width:46em;margin-top:8px}
+.now{padding-top:clamp(22px,2.4vw,34px);padding-bottom:clamp(40px,5vw,72px)}.now h2,.past h2,.how h2{font-size:var(--s5)}.hd .nt{margin:0}
+.now>.sub{font-size:var(--s2);max-width:none;margin-top:6px}
+.ft{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cd{background:var(--ink2);border-radius:var(--r2);padding:24px 26px 20px;display:flex;flex-direction:column}
+.cd header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.nm h3{font-size:24px;font-weight:900}.nm p{font-size:var(--s1);color:var(--mid)}.nm i{font-style:normal}.nm .n{color:var(--dim);margin-right:9px}
+.mg{text-align:right;min-width:120px}.mg b{display:block;font-size:24px;line-height:1.35;letter-spacing:-.01em}.mg span{font-size:var(--s1);color:var(--mid)}
+.ts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,34px);margin-top:20px}
+.ts span{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:var(--s1);color:var(--mid)}.ts span i{width:9px;height:9px;border-radius:50%;flex:none}
+.ts b{display:block;font-size:30px;line-height:1.25;letter-spacing:-.015em}.ts small{display:block;font-size:var(--s1);color:var(--dim)}
+.cd dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px 14px;margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)}.cd dt,.cd small{font-size:var(--s1);color:var(--dim)}.cd dd{font-size:var(--s2);line-height:1.5}
+.alt{font-size:var(--s1);color:var(--dim);margin-top:10px}.wt{color:var(--mid);font-size:var(--s2);margin-top:18px}
+.cd.end{background:none;box-shadow:inset 0 0 0 1px var(--rule)}.cd.end canvas{opacity:.4}.cd.end h3,.cd.end b,.cd.end dd{color:var(--dim)}
+.sc{margin-top:26px;background:var(--ink2);border-radius:var(--r2);padding:20px 22px 12px}.sch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px}
+#sc{height:440px;margin-top:10px}#sc svg{display:block;width:100%;height:100%;overflow:visible}#sc text{font:500 12px var(--num);fill:var(--dim)}#sc .ol{font-weight:700;font-size:13px;fill:var(--tx);paint-order:stroke;stroke:var(--ink2);stroke-width:4px;stroke-linejoin:round}#sc .gr{stroke:var(--rule);stroke-width:1}
+.lg .k0{background:var(--tc)}.lg .k1{box-shadow:inset 0 0 0 1.6px var(--tc)}.lg .k2{background:#fff;border-radius:1px;transform:rotate(45deg) scale(.86)}
+.ld{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--mid);border-top:1px solid var(--rule)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.ac{max-width:760px;margin-top:26px}.ac th,.ac td{padding:11px 0 11px 14px;vertical-align:bottom;text-align:right;border-top:1px solid #c5c0e4;font-weight:400}.ac th:first-child{text-align:left;padding-left:0}.ac thead th{border:0;font-size:var(--s1);color:var(--ltm)}.ac td{font-weight:700}
+.past #q{font:500 var(--s2)/1.4 inherit;width:210px;color:var(--tx);background:var(--ink3);border:0;border-radius:var(--r2);padding:11px 14px}.past #q::placeholder{color:var(--dim)}
+.pt{margin-top:22px;min-width:1040px;font-size:var(--s2)}
+.pt th,.pt td{padding:11px 0 11px 18px;text-align:right;vertical-align:top;border-top:1px solid var(--rule);color:var(--mid);font-weight:400;white-space:nowrap}
+.pt tbody th{text-align:left;padding-left:0;white-space:normal;min-width:150px}.pt b{display:block;font-weight:700;color:var(--tx)}.pt small{display:block;font-size:var(--s1);color:var(--dim)}.pt i{display:block;font-style:normal;font-size:var(--s1);color:var(--sky)}
+.pt thead th{border:0;padding-top:0}.pt thead th:first-child{text-align:left;padding-left:0}.pt thead button{font-size:var(--s1);color:var(--dim)}.pt thead button:hover{color:var(--tx)}
+.pt th[aria-sort] button{color:var(--tx)}.pt th[aria-sort] button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:var(--sky);border-bottom:0}.pt th[aria-sort=ascending] button::after{transform:rotate(180deg)}
+.pt.cut .x{display:none}
+.more{margin-top:22px;padding:10px 22px;border:1px solid var(--rule);border-radius:var(--r3);font-size:var(--s2);color:var(--mid)}.more:hover{color:var(--tx);border-color:var(--dim)}
+.past{padding-bottom:0}
+.how dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,110px);margin-top:24px}
+.how dl div{border-top:1px solid var(--rule);padding:20px 0 26px}.how dt{font-size:var(--s4);font-weight:700}.how dd{color:var(--mid);font-size:var(--s2);max-width:44em;margin-top:4px}
+.how .nt{max-width:60em;margin:0 0 22px}.gl{display:flex;flex-wrap:wrap;gap:12px 34px}
+@media(max-width:1000px){
+ .fh{padding-top:80px}.ft{grid-template-columns:1fr;gap:14px}.cd{padding:20px 18px 18px}.ts b{font-size:26px}
+ .sc{margin-inline:-4px;padding:16px 12px 8px}#sc{height:360px}
+ .ac{font-size:var(--s2)}.past #q{width:100%}
+ .pt{min-width:880px}.pt tbody th,.pt thead th:first-child{position:sticky;left:0;background:var(--ink);min-width:118px;max-width:118px;padding-right:8px;z-index:1}
+ .how dl{grid-template-columns:1fr}}
+@media(max-width:560px){.cd dl{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:normal}.nm h3,.mg b{font-size:21px}html[lang=en] .ts b{font-size:22px}.mg{min-width:96px}}
+/* phones: the share button sits on the breadcrumb's line, clear of the title, which already names the page */
+@media(max-width:1000px){.fh .bc{white-space:nowrap}.fh .bc>:nth-last-child(-n+2){display:none}.fh h1{margin-top:16px}}

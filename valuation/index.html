@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Stock Valuation Dashboard | ZX Capital</title><meta name="description" content="Live valuation screener for 138 US stocks across 9 sectors - PE, forward PE, PEG, PB, ROE, dividend yield and leverage, refreshed hourly.">
+<link rel="canonical" href="https://zxcapitalgroup.com/valuation/">
+<link rel="alternate" hreflang="en" href="https://zxcapitalgroup.com/valuation/">
+<link rel="alternate" hreflang="zh" href="https://zxcapitalgroup.com/zh/valuation/">
+<link rel="alternate" hreflang="x-default" href="https://zxcapitalgroup.com/valuation/">
+<meta property="og:title" content="US Stock Valuation Dashboard | ZX Capital"><meta property="og:description" content="Live valuation screener for 138 US stocks across 9 sectors - PE, forward PE, PEG, PB, ROE, dividend yield and leverage, refreshed hourly.">
+<meta property="og:url" content="https://zxcapitalgroup.com/valuation/"><meta property="og:type" content="website"><meta property="og:site_name" content="ZX Capital"><meta property="og:image" content="https://zxcapitalgroup.com/assets/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://zxcapitalgroup.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="US Stock Valuation Dashboard | ZX Capital"><meta name="twitter:description" content="Live valuation screener for 138 US stocks across 9 sectors - PE, forward PE, PEG, PB, ROE, dividend yield and leverage, refreshed hourly.">
+<meta name="theme-color" content="#0c0d20"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap"></noscript><link rel="stylesheet" href="/assets/zx/zx.css?v=ff745cca"><link rel="stylesheet" href="/assets/zx/old.css?v=7286562f"><!--zx-icon--><link rel="icon" href="https://zxcapitalgroup.com/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://zxcapitalgroup.com/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://zxcapitalgroup.com/apple-touch-icon.png"><!--/zx-icon--><!--zx-analytics--><script>(function(){var h=location.hostname,on=/(^|\.)zxcapitalgroup\.com$/.test(h),q=location.search,dbg=/[?&]zxa=1/.test(q),k='zx_noga',off=0;function note(t){var f=function(){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#15172f;color:#f0f1ff;border:1px solid #3d4178;border-radius:10px;padding:10px 16px;font:13px/1.5 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)};document.body?f():document.addEventListener('DOMContentLoaded',f)}try{var dm=on?';domain=.zxcapitalgroup.com':'';if(/[?&]zxa=off/.test(q)){localStorage.setItem(k,'1');document.cookie=k+'=1'+dm+';path=/;max-age=34560000;SameSite=Lax';note('已关闭本浏览器的统计 · Analytics off for this browser')}if(/[?&]zxa=on/.test(q)){localStorage.removeItem(k);document.cookie=k+'='+dm+';path=/;max-age=0';note('已恢复本浏览器的统计 · Analytics back on for this browser')}off=localStorage.getItem(k)||/(^|; )zx_noga=1/.test(document.cookie)}catch(e){}if(off&&!dbg)return;if(!on&&!dbg)return;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-PLLR9YHTZ0';document.head.appendChild(s);var c=document.createElement('script');c.defer=1;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon','{"token":"04122e264ccb4267a6467b62e536078f"}');document.head.appendChild(c);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var p=location.pathname.replace(/^\/zh(?=\/)/,''),g=/^\/(cards|banking|miles|hotels|start)(\/|$)/.test(p)?'信用卡':/^\/realestate\//.test(p)?'房地产':/^(lof|options)\./.test(h)||/^\/(a-share|cb)\//.test(p)?'A股':/^usoption\./.test(h)||/^\/(us|valuation|us-stock|etf|stock)\//.test(p)?'美股':/^\/hk\//.test(p)?'港股':/^\/gold\//.test(p)?'黄金':/^\/(btc|crypto|defi)\//.test(p)?'加密':/^\/industry\//.test(p)?'行业研究':/^\/calculator\//.test(p)?'工具':(p==='/'||p==='')?'首页':'其他';gtag('js',new Date());gtag('config','G-PLLR9YHTZ0',{content_group:g,page_lang:document.documentElement.lang||'',debug_mode:dbg||undefined});var ua=navigator.userAgent||'';if(navigator.webdriver||/HeadlessChrome|bot|spider|crawl|Lighthouse|PhantomJS|Python|curl/i.test(ua))gtag('event','bot_suspect',{content_group:g});var vt=0,rd={30:'read_30s',90:'read_90s',180:'read_3min'};setInterval(function(){if(document.visibilityState!=='visible')return;vt+=5;if(rd[vt])gtag('event',rd[vt],{content_group:g})},5000);var used=0;document.addEventListener('input',function(e){if(used||!e.target.closest||!e.target.closest('input,select,textarea'))return;used=1;gtag('event','tool_use',{content_group:g})},true);var cp=0;document.addEventListener('copy',function(){if(cp)return;cp=1;gtag('event','copy_text',{content_group:g})});function area(el){return el.closest('nav')?'nav':el.closest('footer')?'footer':el.closest('.snap,.mk,.mo,.trust,.bookband,.wxs')?'home':el.closest('.panel')?'hub':'content'}function txt(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)}document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var a=t.closest('a[href]');if(a){if(a.hasAttribute('data-wxa')){gtag('event','wechat_click',{article:a.getAttribute('data-wxa'),link_text:txt(a),area:area(a),content_group:g});return}if(a.hasAttribute('data-book')){gtag('event','book_click',{book:a.getAttribute('data-book'),area:area(a),content_group:g});return}if(a.classList.contains('lbtn')){gtag('event','lang_switch',{to:txt(a)});return}gtag('event','nav_click',{link_text:txt(a),link_url:a.href,area:area(a),content_group:g});return}var b=t.closest('button');if(b)gtag('event','ui_interact',{control:txt(b)||b.getAttribute('aria-label')||'',area:area(b),content_group:g})},true)})();</script><!--/zx-analytics--><style>
+/* ---- page shell ---------------------------------------------------- */
+.vp{max-width:1360px;margin:0 auto;padding:0 24px}
+.vp .bc{margin:22px 0 0}
+
+.vhero{padding:26px 0 30px;position:relative}
+.vhero::after{content:"";position:absolute;left:-120px;top:-40px;width:420px;height:220px;
+ background:radial-gradient(ellipse,rgba(166,132,230,.085),transparent 68%);pointer-events:none}
+.vstat{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;
+ background:rgba(166,132,230,.09);border:1px solid rgba(166,132,230,.2);color:var(--g);
+ border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;
+ font-family:var(--num);letter-spacing:.02em}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--g);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(166,132,230,.45)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(166,132,230,0)}}
+.vstat.stale{background:rgba(242,181,107,.09);border-color:rgba(242,181,107,.24);color:var(--amb)}
+.vstat.stale .dot{background:var(--amb);animation:none}
+.vhero h1{position:relative;z-index:1;font-size:clamp(30px,4.6vw,46px);font-weight:700;
+ letter-spacing:-.03em;line-height:1.1;margin:16px 0 12px}
+.vhero h1 em{font-style:normal;background:linear-gradient(135deg,#f0f1ff 20%,#b3b6da);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.vhero h1 b{font-weight:700;background:linear-gradient(135deg,var(--g),#8f6fd6);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.vhero .lede{position:relative;z-index:1;color:var(--tm);font-size:14.5px;max-width:700px;line-height:1.75}
+
+/* ---- stat bar -------------------------------------------------------- */
+.statbar{display:grid;grid-template-columns:repeat(8,1fr);background:var(--card);
+ border:1px solid var(--bdr);border-radius:14px;overflow:hidden;margin-bottom:22px}
+.st{padding:16px 18px;border-left:1px solid var(--bdr);transition:background .25s}
+.st:first-child{border-left:none}
+.st:hover{background:rgba(255,255,255,.018)}
+.st .l{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.07em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .v{font-size:21px;font-weight:700;font-family:var(--num);
+ margin-top:7px;color:var(--tb);letter-spacing:-.02em}
+
+/* ---- tabs ------------------------------------------------------------ */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:thin}
+.tabs::-webkit-scrollbar{height:4px}.tabs::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+.tab{flex-shrink:0;background:var(--card);border:1px solid var(--bdr);color:var(--tm);
+ border-radius:9px;padding:8px 15px;font-size:12.5px;font-weight:500;cursor:pointer;
+ white-space:nowrap;transition:all .2s;font-family:inherit}
+.tab:hover{border-color:rgba(166,132,230,.4);color:var(--t)}
+.tab.on{background:rgba(166,132,230,.1);border-color:rgba(166,132,230,.55);color:var(--g);font-weight:700}
+.tab i{font-style:normal;font-family:var(--num);font-size:10px;opacity:.6;margin-left:6px}
+
+/* ---- chart ----------------------------------------------------------- */
+.chart{background:var(--card);border:1px solid var(--bdr);border-radius:14px;
+ margin-bottom:22px;overflow:hidden}
+.chh{display:flex;align-items:baseline;gap:12px;padding:17px 22px 0;flex-wrap:wrap}
+.chh h2{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.chh .sub{font-size:12px;color:var(--td)}
+.chh .tg{margin-left:auto;background:none;border:1px solid var(--bdr);color:var(--td);
+ border-radius:7px;padding:5px 11px;font-size:11.5px;cursor:pointer;font-family:inherit;transition:all .2s}
+.chh .tg:hover{border-color:var(--g);color:var(--g)}
+.chbody{padding:6px 14px 0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.gridln{stroke:rgba(255,255,255,.05);stroke-width:1}
+.axln{stroke:rgba(255,255,255,.14);stroke-width:1}
+.medln{stroke:rgba(179,182,218,.4);stroke-width:1;stroke-dasharray:3 4}
+.tk{fill:#8487b3;font-size:10px;font-family:var(--num)}
+.axlbl{fill:#b3b6da;font-size:11px;font-family:'Archivo','Noto Sans SC',sans-serif;font-weight:500}
+.qlbl{fill:#8487b3;font-size:9.5px;font-family:'Archivo','Noto Sans SC',sans-serif;
+ letter-spacing:.07em;text-transform:uppercase}
+.pt{fill:rgba(166,132,230,.4);stroke:#a684e6;stroke-width:1.5;cursor:pointer;transition:fill .15s}
+.pt:hover{fill:rgba(166,132,230,.75)}
+.pt.pin{opacity:.4}
+.pt.wl{stroke:#f0f1ff;stroke-width:2}
+.ptl{fill:#d3d5f0;font-size:10px;font-family:var(--num);pointer-events:none}
+.ptl.wls{fill:#f0f1ff;font-weight:700}
+.chnote{padding:4px 22px 18px;color:var(--td);font-size:11px;line-height:1.7}
+.chtip{position:fixed;z-index:60;pointer-events:none;opacity:0;transition:opacity .12s;
+ background:#15172f;border:1px solid #3d4178;border-radius:9px;padding:9px 12px;
+ box-shadow:0 10px 32px rgba(0,0,0,.55);font-size:11.5px;line-height:1.65;max-width:240px}
+.chtip.on{opacity:1}
+.chtip b{color:var(--g);font-family:var(--num);font-size:12.5px}
+.chtip .nm{color:var(--tm);display:block;margin-bottom:5px}
+.chtip .rw{color:var(--td)}
+.chtip .rw span{color:var(--t);font-family:var(--num);float:right;margin-left:16px}
+
+/* ---- toolbar --------------------------------------------------------- */
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--bdr);border-radius:9px;overflow:hidden}
+.seg button{background:none;border:none;color:var(--tm);padding:8px 15px;font-size:12.5px;
+ cursor:pointer;font-family:inherit;transition:all .18s}
+.seg button+button{border-left:1px solid var(--bdr)}
+.seg button:hover{color:var(--t)}
+.seg button.on{background:var(--g);color:#0c0d20;font-weight:700}
+.vin{background:var(--card);border:1px solid var(--bdr);border-radius:9px;padding:8px 14px;
+ color:var(--t);font-size:12.5px;font-family:inherit;outline:none;width:240px;transition:border-color .2s}
+.vin:focus{border-color:var(--g)}
+.vin::placeholder{color:var(--td)}
+.chk{display:inline-flex;align-items:center;gap:6px;color:var(--tm);font-size:12.5px;cursor:pointer;user-select:none}
+.chk input{width:14px;height:14px;accent-color:var(--g);cursor:pointer}
+.gbtn{background:var(--card);border:1px solid var(--bdr);color:var(--tm);border-radius:9px;
+ padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:all .2s}
+.gbtn:hover{border-color:var(--g);color:var(--g)}
+.cnt{color:var(--td);font-size:12px;font-family:var(--num);margin-left:auto}
+
+/* ---- table ----------------------------------------------------------- */
+.vwrap{border:1px solid var(--bdr);border-radius:14px;background:var(--card);overflow:hidden}
+.vscroll{overflow:auto;max-height:min(74vh,920px)}
+.vscroll::-webkit-scrollbar{width:10px;height:10px}
+.vscroll::-webkit-scrollbar-track{background:#0c0d20}
+.vscroll::-webkit-scrollbar-thumb{background:#20234a;border-radius:5px;border:2px solid #0c0d20}
+.vscroll::-webkit-scrollbar-thumb:hover{background:#3d4178}
+table.vt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;
+ font-family:var(--num);font-variant-numeric:tabular-nums}
+table.vt thead th{position:sticky;top:0;z-index:3;background:rgba(12,13,32,.96);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--td);
+ font-family:'Archivo','Noto Sans SC',sans-serif;font-weight:600;font-size:10px;
+ text-transform:uppercase;letter-spacing:.06em;padding:12px 12px;text-align:right;
+ white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--bdr);transition:color .15s}
+table.vt thead th:hover{color:var(--t)}
+table.vt thead th.srt{color:var(--g)}
+table.vt thead th .ar{font-size:8px;margin-left:3px}
+table.vt td{padding:9px 12px;text-align:right;white-space:nowrap;
+ border-bottom:1px solid rgba(43,46,88,.55);color:var(--t)}
+table.vt tbody tr:last-child td{border-bottom:none}
+table.vt tbody tr:hover td{background:rgba(255,255,255,.025)}
+.vt th.c0,.vt td.c0{text-align:left;position:sticky;left:0;z-index:2;background:var(--card);
+ border-right:1px solid var(--bdr);font-weight:700;font-size:12.5px}
+.vt thead th.c0{z-index:4;background:rgba(12,13,32,.96)}
+.vt tbody tr:hover td.c0{background:#15172f}
+.vt th.c1,.vt td.c1{text-align:left;font-family:'Archivo','Noto Sans SC',sans-serif;
+ color:var(--tm);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.vt td.c0 a{color:var(--g)}
+.vt td.c0 a:hover{text-decoration:underline}
+.vt td.na{color:#3d4178}
+.vt tr.wl td.c0{box-shadow:inset 3px 0 0 var(--amb)}
+.vt td.c0 .st2{color:var(--amb);margin-right:4px;font-size:10px}
+.vt tr.sep td{background:#0c0d20;color:var(--g);font-weight:700;font-size:10.5px;
+ text-align:left;letter-spacing:.09em;text-transform:uppercase;padding:10px 12px;
+ font-family:'Archivo','Noto Sans SC',sans-serif;position:sticky;left:0;
+ border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+/* heat: the two ends are separated in lightness as well as hue, so they stay
+   distinguishable under red-green colour blindness (validated, dE 17 deutan) */
+.h2c{background:rgba(166,132,230,.16);color:#c3aef0}
+.h1c{background:rgba(166,132,230,.07)}
+.l1c{background:rgba(255,95,110,.07)}
+.l2c{background:rgba(255,95,110,.16);color:#ff5f6e}
+.pos{color:#c3aef0}.neg{color:#ff5f6e}
+
+.rng{display:inline-block;width:64px;height:5px;background:#20234a;border-radius:3px;
+ position:relative;vertical-align:middle}
+.rng i{position:absolute;top:-2.5px;width:3px;height:10px;border-radius:2px;background:var(--g);
+ transform:translateX(-50%)}
+.rng.lo i{background:#ff5f6e}
+
+.skel{height:14px;border-radius:4px;background:linear-gradient(90deg,#15172f,#20234a,#15172f);
+ background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.vmsg{padding:52px 20px;text-align:center;color:var(--td);font-size:13px}
+
+.notes{margin:26px 0 0;background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden}
+.notes summary{padding:17px 22px;cursor:pointer;font-weight:700;font-size:14px;color:var(--t);
+ list-style:none;display:flex;align-items:center;gap:10px;transition:color .2s}
+.notes summary:hover{color:var(--g)}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary::before{content:"+";font-family:var(--num);color:var(--g);font-size:15px}
+.notes[open] summary::before{content:"\2212"}
+.notes .nb{padding:0 22px 20px;border-top:1px solid var(--bdr);padding-top:16px}
+.notes p{font-size:12.5px;color:var(--tm);line-height:1.85;margin-bottom:11px}
+.notes p:last-child{margin-bottom:0}
+.notes b{color:var(--t)}.notes i{color:var(--g);font-style:normal}
+.vsrc{color:var(--td);font-size:11.5px;line-height:1.7;margin:16px 0 0}
+
+@media(max-width:1100px){.statbar{grid-template-columns:repeat(4,1fr)}
+ .st:nth-child(5){border-left:none}.st:nth-child(-n+4){border-bottom:1px solid var(--bdr)}}
+@media(max-width:768px){
+ .vp{padding:0 16px}
+ .statbar{grid-template-columns:repeat(2,1fr)}
+ .st{padding:13px 14px}.st .v{font-size:17px}
+ .st:nth-child(odd){border-left:none}
+ .st:nth-child(-n+6){border-bottom:1px solid var(--bdr)}
+ .vin{width:100%}.cnt{margin-left:0}
+ .vscroll{max-height:70vh}.vhero{padding:18px 0 22px}
+ .chh{padding:15px 16px 0}.chbody{padding:4px 6px 0}.chnote{padding:4px 16px 16px}
+}
+</style><link rel="stylesheet" href="/assets/zx/board.css?v=9ee661cc"></head><body><nav id="nav"><a href="/" class="logo" aria-label="ZX Capital home"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="99" height="40" style="display:block;height:40px;width:auto"></a><div class="mn"><div><a class="on" href="/us/">US Markets</a><div class="dd"><a href="/valuation/" aria-current=page>Valuation Dashboard</a><a href="/us/after-hours/">After Hours</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETF Picks</a><a href="/stock/">Stock Picks</a><a href="/stock/list/">All Stocks</a></div></div><div><a href="/realestate/">Real Estate</a><div class="dd"><a href="/realestate/">US House Prices</a><a href="/realestate/zx-index/">ZX Home-Buying Index</a><a href="/realestate/map/">For-Sale Price Map</a><a href="/realestate/metros/">Metro Ranking</a></div></div><div><a href="/gold/">Gold</a><div class="dd"><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></div></div><div><a href="/btc/">Bitcoin</a><div class="dd"><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/btc/exchanges.html">Exchange Ranking</a><a href="/btc/arbitrage.html">Funding Arbitrage</a><a href="/btc/arbitrage-cross.html">Cross-Exchange Arbitrage</a><a href="/btc/stablecoin.html">Stablecoin Yields</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></div></div><div><a href="/zh/a-share/">China Stocks</a><div class="dd"><a href="/zh/a-share/stock/">Stocks</a><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="/zh/a-share/new-funds/">New Fund Issuance</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></div></div><div><a href="/hk/">Hong Kong</a><div class="dd"><a href="/hk/">Market Overview</a><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/ipo-odds/">IPO Allotment Odds</a><a href="/hk/ipo-grey/">IPO Grey Market</a><a href="/calculator/hk-ipo/">IPO Fund Allocation</a><a href="/zh/hk/bank-cards/">Bank Cards (Chinese)</a></div></div><div><a href="/industry/">Industry Research</a><div class="dd"><a href="/industry/ai/">AI Compute</a><a href="/industry/memory/">Memory Chips</a><a href="/industry/taiwan-revenue/">Taiwan Revenue</a><a href="/industry/optical/">Optical Modules</a><a href="/industry/power/">Power</a><a href="/industry/llm/">LLM Development</a><a href="/industry/tesla/">Tesla</a><a href="/industry/cancer-vaccine/">Cancer Vaccines</a></div></div><div><a href="/calculator/">Tools</a><div class="dd"><a href="/returns/">Asset Returns</a><a href="/green-card/">Green Card Dates</a><a href="/calculator/freedom.html">Money Runway</a><a href="/calculator/fire-cities/">FIRE City Ranking</a><a href="/calculator/options/">Options Strategies</a><a href="/calculator/fire.html">FIRE Calculator</a><a href="/calculator/compound.html">Compound Interest</a><a href="/calculator/portfolio.html">Portfolio Backtest</a><a href="/calculator/cost-of-living.html">Cost of Living</a><a href="/cards/">Credit Cards</a><a href="/zh/wechat-cover/">WeChat Covers</a></div></div></div><a class="ct" href="/contact.html">Contact us</a><a class="lbtn" href="/zh/valuation/">中文</a><button class="mb" id="mbt" aria-expanded="false" aria-controls="sheet">Menu</button></nav><div class="sheet" id="sheet"><div><a href="/us/">US Markets</a><span><a href="/valuation/" aria-current=page>Valuation Dashboard</a><a href="/us/after-hours/">After Hours</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETF Picks</a><a href="/stock/">Stock Picks</a><a href="/stock/list/">All Stocks</a></span></div><div><a href="/realestate/">Real Estate</a><span><a href="/realestate/">US House Prices</a><a href="/realestate/zx-index/">ZX Home-Buying Index</a><a href="/realestate/map/">For-Sale Price Map</a><a href="/realestate/metros/">Metro Ranking</a></span></div><div><a href="/gold/">Gold</a><span><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></span></div><div><a href="/btc/">Bitcoin</a><span><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/btc/exchanges.html">Exchange Ranking</a><a href="/btc/arbitrage.html">Funding Arbitrage</a><a href="/btc/arbitrage-cross.html">Cross-Exchange Arbitrage</a><a href="/btc/stablecoin.html">Stablecoin Yields</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></span></div><div><a href="/zh/a-share/">China Stocks</a><span><a href="/zh/a-share/stock/">Stocks</a><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="/zh/a-share/new-funds/">New Fund Issuance</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></span></div><div><a href="/hk/">Hong Kong</a><span><a href="/hk/">Market Overview</a><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/ipo-odds/">IPO Allotment Odds</a><a href="/hk/ipo-grey/">IPO Grey Market</a><a href="/calculator/hk-ipo/">IPO Fund Allocation</a><a href="/zh/hk/bank-cards/">Bank Cards (Chinese)</a></span></div><div><a href="/industry/">Industry Research</a><span><a href="/industry/ai/">AI Compute</a><a href="/industry/memory/">Memory Chips</a><a href="/industry/taiwan-revenue/">Taiwan Revenue</a><a href="/industry/optical/">Optical Modules</a><a href="/industry/power/">Power</a><a href="/industry/llm/">LLM Development</a><a href="/industry/tesla/">Tesla</a><a href="/industry/cancer-vaccine/">Cancer Vaccines</a></span></div><div><a href="/calculator/">Tools</a><span><a href="/returns/">Asset Returns</a><a href="/green-card/">Green Card Dates</a><a href="/calculator/freedom.html">Money Runway</a><a href="/calculator/fire-cities/">FIRE City Ranking</a><a href="/calculator/options/">Options Strategies</a><a href="/calculator/fire.html">FIRE Calculator</a><a href="/calculator/compound.html">Compound Interest</a><a href="/calculator/portfolio.html">Portfolio Backtest</a><a href="/calculator/cost-of-living.html">Cost of Living</a><a href="/cards/">Credit Cards</a><a href="/zh/wechat-cover/">WeChat Covers</a></span></div><div><a href="/about.html">About</a><span><a href="/zh/blog/">Blog (Chinese)</a><a href="/contact.html">Contact us</a></span></div></div><main class="old"><div class="vp"><div class="bc"><a href="/">Home</a> <span>/</span> <span>Valuation</span></div><header class="vhero"><div class="vstat" id="stat"><span class="dot"></span><span>Loading market data...</span></div><div class="vtop"><h1>Valuation dashboard</h1><p class="lede">Forward PE against return on equity for 138 US large caps, grouped into nine sectors and refreshed through the trading day. The cheap-and-profitable corner is the top left.</p></div></header><div class="tabs" id="tabs"></div><section class="chart" id="chart" data-hidden="0"><div class="chh"><h2>Valuation vs profitability</h2><span class="sub" id="chsub"></span><button class="tg" id="chtog">Hide chart</button></div><div class="chbody" id="chbody"></div><p class="chnote" id="chnote">Dashed lines are the medians of whatever is plotted. Bubble area is market cap. Points past the axis edge are pinned there and drawn faded; hover for the real figure. Forward PE uses a log scale because the range spans two orders of magnitude.</p></section><div class="statbar" id="statbar"><div class="st"><div class="l">Names</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median PE</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median Fwd PE</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median PEG</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median PB</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median ROE</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median Yield</div><div class="v"><div class="skel"></div></div></div><div class="st"><div class="l">Median Liab/Asset</div><div class="v"><div class="skel"></div></div></div></div><div class="tools"><div class="seg" id="views"></div><input class="vin" id="q" placeholder="Search ticker, name, industry..."><label class="chk"><input type="checkbox" id="heat" checked>Heat map</label><label class="chk"><input type="checkbox" id="wlonly">Watchlist only</label><button class="gbtn" id="csv">Export CSV</button><span class="cnt" id="cnt"></span></div><div class="vwrap"><div class="vscroll"><table class="vt"><thead id="thead"></thead><tbody id="tbody"><tr><td><div class="vmsg">Loading market data...</div></td></tr></tbody></table></div></div><details class="notes"><summary>How to read this table</summary><div class="nb"><p><b>Heat map is relative, within a sector.</b> Green means the metric ranks well against the other names in that same sector, red means it ranks poorly. Only the top and bottom 20% get colour. On the <i>All</i> tab each name is still ranked inside its own sector, so colours never compare a bank to a chipmaker.</p><p><b>Two leverage columns.</b> <i>Liab/Asset</i> is total liabilities over total assets, computed from the balance sheet so banks and REITs have a value. <i>Debt/Eq</i> is Yahoo's debtToEquity, which is missing for most banks and for companies with negative equity. Banks naturally sit above 90% and REITs at 50-70%; do not compare these across sectors.</p><p><b>Negative values are not cheap.</b> A negative PE means losses; a negative PB means years of buybacks have pushed book value below zero (MCD, SBUX, MO, ABBV, LOW). Those cells are shown as reported but take no colour and sink to the bottom when you sort, so "lowest PB" never surfaces them as bargains.</p><p><b>PEG</b> uses Yahoo's trailing PEG where available, otherwise forward PE divided by expected earnings growth. Growth above 150% - a loss-to-profit swing or a low base - produces a meaningless PEG, so those are left blank.</p><p><b>Blanks (-)</b> mean the metric does not apply: no PE for loss-makers, no payout ratio without a dividend, no EV/EBITDA for banks. Yahoo's book value is wrong for a few ADRs, so any PB beyond 500x is dropped as bad data.</p></div></details><p class="vsrc">Data from Yahoo Finance, refreshed hourly during US market hours. Figures are delayed and provided for research, not for trading decisions.</p></div><div class="chtip" id="chtip"></div><div class="vp"><div class="disc"><h3>Investment Disclaimer</h3><p>All information on this page is for educational purposes only. It does not constitute financial advice or a solicitation to buy or sell securities.</p><p>Investing involves risk, including possible loss of principal. Past performance does not guarantee future results. Consult a qualified financial advisor.</p></div></div></main><footer class="zf"><div class="zf-in"><div class="zf-brand"><a href="/" class="logo"><img src="/assets/logo.svg" alt="珍興資本 ZX Capital" width="89" height="36" style="display:block;height:36px;width:auto"></a><p>Cross-asset arbitrage strategies across US stocks, gold, bitcoin, China and Hong Kong. Every page says when its data was taken.</p><a class="zf-book" data-book="30years" href="https://www.amazon.com/dp/B0GSJ5MQN1" target="_blank" rel="noopener"><img src="https://zxcapitalgroup.com/assets/book-30years.jpg" alt="" width="38" height="61" loading="lazy"><span><small>By the author</small><b>30 Years of US Stocks</b><em>Kindle edition on Amazon →</em></span></a></div><div class="zf-cols"><div><h4>US Markets</h4><a href="/valuation/">Valuation Dashboard</a><a href="/us/after-hours/">After Hours</a><a href="https://usoption.zxcapitalgroup.com/">Options Yield</a><a href="/us-stock/">Technical Screener</a><a href="/etf/">ETF Picks</a><a href="/stock/">Stock Picks</a><a href="/stock/list/">All Stocks</a></div><div><h4>Real Estate</h4><a href="/realestate/">US House Prices</a><a href="/realestate/zx-index/">ZX Home-Buying Index</a><a href="/realestate/map/">For-Sale Price Map</a><a href="/realestate/metros/">Metro Ranking</a></div><div><h4>Gold</h4><a href="/gold/">Gold Dashboard</a><a href="/gold/etf.html">Gold ETFs</a></div><div><h4>Bitcoin</h4><a href="/btc/">Bitcoin Dashboard</a><a href="/btc/etf.html">Bitcoin ETFs</a><a href="/btc/exchanges.html">Exchange Ranking</a><a href="/btc/arbitrage.html">Funding Arbitrage</a><a href="/btc/arbitrage-cross.html">Cross-Exchange Arbitrage</a><a href="/btc/stablecoin.html">Stablecoin Yields</a><a href="/crypto/">Crypto Prices</a><a href="/defi/">DeFi Yields</a></div><div><h4>China Stocks</h4><a href="/zh/a-share/stock/">Stocks</a><a href="/zh/a-share/unlock/">Lockup Expiries</a><a href="/zh/a-share/new-funds/">New Fund Issuance</a><a href="https://lof.zxcapitalgroup.com/">LOF Arbitrage</a><a href="https://options.zxcapitalgroup.com/">ETF Options</a><a href="/zh/cb/">Convertible Bonds</a></div><div><h4>Hong Kong</h4><a href="/hk/ipo/">IPO Subscriptions</a><a href="/hk/ipo-odds/">IPO Allotment Odds</a><a href="/hk/ipo-grey/">IPO Grey Market</a><a href="/calculator/hk-ipo/">IPO Fund Allocation</a><a href="/zh/hk/bank-cards/">Bank Cards (Chinese)</a></div><div><h4>Industry Research</h4><a href="/industry/ai/">AI Compute</a><a href="/industry/memory/">Memory Chips</a><a href="/industry/taiwan-revenue/">Taiwan Revenue</a><a href="/industry/optical/">Optical Modules</a><a href="/industry/power/">Power</a><a href="/industry/llm/">LLM Development</a><a href="/industry/tesla/">Tesla</a><a href="/industry/cancer-vaccine/">Cancer Vaccines</a></div><div><h4>Tools</h4><a href="/returns/">Asset Returns</a><a href="/green-card/">Green Card Dates</a><a href="/calculator/freedom.html">Money Runway</a><a href="/calculator/fire-cities/">FIRE City Ranking</a><a href="/calculator/options/">Options Strategies</a><a href="/calculator/fire.html">FIRE Calculator</a><a href="/calculator/compound.html">Compound Interest</a><a href="/calculator/portfolio.html">Portfolio Backtest</a><a href="/calculator/cost-of-living.html">Cost of Living</a><a href="/cards/">Credit Cards</a><a href="/zh/wechat-cover/">WeChat Covers</a></div><div><h4>More</h4><a href="/zh/blog/">Blog (Chinese)</a><a href="/about.html">About & sources</a></div></div></div><div class="zf-bot"><span>© 2026 ZX Capital · <a href="/license.html">Reuse and data licensing</a> · <a href="/contact.html">Contact us</a></span><span>For research only. Not investment advice.</span></div></footer><div class="tip n" id="tip"></div><script src="/assets/zx/zx.js?v=aa2c28b1"></script><script src="/assets/zx/pshare.js?v=2ab89859"></script><script>
+(function(){
+const L = {"title": "US Stock Valuation Dashboard | ZX Capital", "desc": "Live valuation screener for 138 US stocks across 9 sectors - PE, forward PE, PEG, PB, ROE, dividend yield and leverage, refreshed hourly.", "h1a": "Valuation", "h1b": "Dashboard", "lede": "Forward PE against return on equity for 138 US large caps, grouped into nine sectors and refreshed through the trading day. The cheap-and-profitable corner is the top left.", "nav": "Valuation", "home": "Home", "all": "All", "watch": "Watchlist", "view": "View", "search": "Search ticker, name, industry...", "heat": "Heat map", "wlonly": "Watchlist only", "names": "names", "updated": "Updated", "live": "Live", "loading": "Loading market data...", "failed": "Could not load the data file. Refresh the page to try again.", "empty": "Nothing matches that search.", "csv": "Export CSV", "sector": "Sector", "kpi": ["Names", "Median PE", "Median Fwd PE", "Median PEG", "Median PB", "Median ROE", "Median Yield", "Median Liab/Asset"], "cht": "Valuation vs profitability", "chsubM": "Sector medians - pick a sector tab to see its individual names", "chsubN": "%d names", "chx": "Forward PE (log scale)", "chy": "Return on equity %", "q_cheap_good": "Cheap · High ROE", "q_rich_good": "Expensive · High ROE", "q_cheap_bad": "Cheap · Low ROE", "q_rich_bad": "Expensive · Low ROE", "chnote": "Dashed lines are the medians of whatever is plotted. Bubble area is market cap. Points past the axis edge are pinned there and drawn faded; hover for the real figure. Forward PE uses a log scale because the range spans two orders of magnitude.", "chhide": "Hide chart", "chshow": "Show chart", "mtitle": "How to read this table", "notes": ["<b>Heat map is relative, within a sector.</b> Green means the metric ranks well against the other names in that same sector, red means it ranks poorly. Only the top and bottom 20% get colour. On the <i>All</i> tab each name is still ranked inside its own sector, so colours never compare a bank to a chipmaker.", "<b>Two leverage columns.</b> <i>Liab/Asset</i> is total liabilities over total assets, computed from the balance sheet so banks and REITs have a value. <i>Debt/Eq</i> is Yahoo's debtToEquity, which is missing for most banks and for companies with negative equity. Banks naturally sit above 90% and REITs at 50-70%; do not compare these across sectors.", "<b>Negative values are not cheap.</b> A negative PE means losses; a negative PB means years of buybacks have pushed book value below zero (MCD, SBUX, MO, ABBV, LOW). Those cells are shown as reported but take no colour and sink to the bottom when you sort, so \"lowest PB\" never surfaces them as bargains.", "<b>PEG</b> uses Yahoo's trailing PEG where available, otherwise forward PE divided by expected earnings growth. Growth above 150% - a loss-to-profit swing or a low base - produces a meaningless PEG, so those are left blank.", "<b>Blanks (-)</b> mean the metric does not apply: no PE for loss-makers, no payout ratio without a dividend, no EV/EBITDA for banks. Yahoo's book value is wrong for a few ADRs, so any PB beyond 500x is dropped as bad data."], "src": "Data from Yahoo Finance, refreshed hourly during US market hours. Figures are delayed and provided for research, not for trading decisions.", "disc_h": "Investment Disclaimer", "disc": ["All information on this page is for educational purposes only. It does not constitute financial advice or a solicitation to buy or sell securities.", "Investing involves risk, including possible loss of principal. Past performance does not guarantee future results. Consult a qualified financial advisor."]}, COLS = [{"k": "t", "t": "s", "cls": "c0", "h": "Ticker"}, {"k": "name", "t": "s", "cls": "c1", "h": "Name"}, {"k": "industry", "t": "s", "cls": "c1", "h": "Industry"}, {"k": "price", "t": "n", "d": 2, "h": "Price"}, {"k": "chg", "t": "chg", "d": 2, "h": "Chg%"}, {"k": "mcap", "t": "cap", "h": "Mkt Cap"}, {"k": "range", "t": "bar", "h": "52W Range"}, {"k": "pe", "t": "n", "d": 1, "dir": -1, "pos": 1, "h": "PE"}, {"k": "fpe", "t": "n", "d": 1, "dir": -1, "pos": 1, "h": "Fwd PE"}, {"k": "peg", "t": "n", "d": 2, "dir": -1, "pos": 1, "h": "PEG"}, {"k": "pb", "t": "n", "d": 2, "dir": -1, "pos": 1, "h": "PB"}, {"k": "ps", "t": "n", "d": 2, "dir": -1, "pos": 1, "h": "PS"}, {"k": "evebitda", "t": "n", "d": 1, "dir": -1, "pos": 1, "h": "EV/EBITDA"}, {"k": "roe", "t": "n", "d": 1, "dir": 1, "h": "ROE%"}, {"k": "roa", "t": "n", "d": 1, "dir": 1, "h": "ROA%"}, {"k": "gmargin", "t": "n", "d": 1, "dir": 1, "h": "Gross%"}, {"k": "margin", "t": "n", "d": 1, "dir": 1, "h": "Net%"}, {"k": "rev_g", "t": "n", "d": 1, "dir": 1, "h": "Rev Gr%"}, {"k": "eps_g", "t": "n", "d": 1, "dir": 1, "h": "EPS Gr%"}, {"k": "dy", "t": "n", "d": 2, "dir": 1, "h": "Yield%"}, {"k": "payout", "t": "n", "d": 0, "dir": 0, "h": "Payout%"}, {"k": "lev", "t": "n", "d": 1, "dir": -1, "pos": 1, "h": "Liab/Asset%"}, {"k": "de", "t": "n", "d": 0, "dir": -1, "pos": 1, "h": "Debt/Eq%"}, {"k": "nd", "t": "n", "d": 1, "dir": -1, "h": "NetDebt/EB"}, {"k": "cr", "t": "n", "d": 2, "dir": 1, "h": "Current"}, {"k": "beta", "t": "n", "d": 2, "dir": 0, "h": "Beta"}, {"k": "upside", "t": "n", "d": 1, "dir": 1, "h": "Target%"}], VIEWS = [{"k": "core", "h": "Core", "cols": ["t", "name", "price", "chg", "mcap", "pe", "fpe", "peg", "pb", "roe", "dy", "lev"]}, {"k": "value", "h": "Valuation", "cols": ["t", "name", "mcap", "pe", "fpe", "peg", "pb", "ps", "evebitda", "range", "upside"]}, {"k": "quality", "h": "Quality", "cols": ["t", "name", "roe", "roa", "gmargin", "margin", "rev_g", "eps_g", "cr"]}, {"k": "income", "h": "Income", "cols": ["t", "name", "mcap", "dy", "payout", "pe", "lev", "de", "nd", "cr", "beta"]}, {"k": "all", "h": "All", "cols": ["t", "name", "industry", "price", "chg", "mcap", "range", "pe", "fpe", "peg", "pb", "ps", "evebitda", "roe", "roa", "gmargin", "margin", "rev_g", "eps_g", "dy", "payout", "lev", "de", "nd", "cr", "beta", "upside"]}], HAS = {"AAPL": "AAPL", "MSFT": "MSFT", "GOOGL": "GOOGL", "AMZN": "AMZN", "META": "META", "NFLX": "NFLX", "ORCL": "ORCL", "CRM": "CRM", "ADBE": "ADBE", "NOW": "NOW", "INTU": "INTU", "PLTR": "PLTR", "SNOW": "SNOW", "DDOG": "DDOG", "PANW": "PANW", "CRWD": "CRWD", "SHOP": "SHOP", "UBER": "UBER", "ABNB": "ABNB", "APP": "APP", "WDAY": "WDAY", "NVDA": "NVDA", "AVGO": "AVGO", "AMD": "AMD", "ASML": "ASML", "QCOM": "QCOM", "TXN": "TXN", "MU": "MU", "ARM": "ARM", "INTC": "INTC", "AMAT": "AMAT", "LRCX": "LRCX", "KLAC": "KLAC", "ADI": "ADI", "MRVL": "MRVL", "NXPI": "NXPI", "ON": "ON", "SNDK": "SNDK", "DELL": "DELL", "SMCI": "SMCI", "BRK-B": "BRK.B", "JPM": "JPM", "BAC": "BAC", "WFC": "WFC", "GS": "GS", "MS": "MS", "C": "C", "SCHW": "SCHW", "BLK": "BLK", "V": "V", "MA": "MA", "AXP": "AXP", "PYPL": "PYPL", "COIN": "COIN", "LLY": "LLY", "JNJ": "JNJ", "UNH": "UNH", "ABBV": "ABBV", "MRK": "MRK", "PFE": "PFE", "TMO": "TMO", "ABT": "ABT", "AMGN": "AMGN", "DHR": "DHR", "ISRG": "ISRG", "VRTX": "VRTX", "GILD": "GILD", "REGN": "REGN", "WMT": "WMT", "COST": "COST", "PG": "PG", "KO": "KO", "PEP": "PEP", "MCD": "MCD", "NKE": "NKE", "SBUX": "SBUX", "HD": "HD", "LOW": "LOW", "TGT": "TGT", "TJX": "TJX", "MO": "MO", "MDLZ": "MDLZ", "CMG": "CMG", "LULU": "LULU", "XOM": "XOM", "CVX": "CVX", "COP": "COP", "SLB": "SLB", "EOG": "EOG", "PSX": "PSX", "OXY": "OXY", "KMI": "KMI", "NEE": "NEE", "DUK": "DUK", "SO": "SO", "D": "D", "VST": "VST", "BE": "BE", "CAT": "CAT", "DE": "DE", "HON": "HON", "GE": "GE", "BA": "BA", "LMT": "LMT", "RTX": "RTX", "UNP": "UNP", "UPS": "UPS", "MMM": "MMM", "ETN": "ETN", "EMR": "EMR", "LIN": "LIN", "FCX": "FCX", "DIS": "DIS", "CMCSA": "CMCSA", "T": "T", "VZ": "VZ", "TMUS": "TMUS", "LYV": "LYV", "FOXA": "FOXA", "OMC": "OMC", "PLD": "PLD", "AMT": "AMT", "EQIX": "EQIX", "SPG": "SPG", "O": "O", "WELL": "WELL", "DLR": "DLR", "PSA": "PSA", "CCI": "CCI", "VICI": "VICI"}, P = {"lang": "en", "pre": ""};
+const $ = s => document.querySelector(s);
+let DATA=null, TAB='ALL', VIEW='core', SORT={k:'mcap',asc:false};
+
+const colOf = k => COLS.find(c=>c.k===k);
+/* Names come from Yahoo and contain &, quotes and the odd angle bracket
+   ("Procter & Gamble"), so every string cell is escaped before it is written. */
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,
+  m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+/* pos columns (PE, PB, leverage...) only carry meaning above zero: a negative
+   PE is a loss and a negative PB is buyback-driven negative equity. Ranking
+   those as "lowest = best" would present them as the cheapest names. */
+const ok = (c,v) => v!=null && !(c.pos && v<=0);
+
+const fmtCap = v => v==null ? null :
+  v>=1e12 ? (v/1e12).toFixed(2)+'T' : v>=1e9 ? (v/1e9).toFixed(1)+'B' :
+  v>=1e6 ? (v/1e6).toFixed(0)+'M' : String(v);
+
+function med(a){const x=a.slice().sort((p,q)=>p-q);if(!x.length)return null;
+  const m=x.length>>1;return x.length%2?x[m]:(x[m-1]+x[m])/2;}
+
+function prep(d){
+  const wl = new Set(d.watchlist||[]);
+  d.sectors.forEach(s=>s.rows.forEach(r=>{
+    r._sec = P.lang==='zh' ? s.zh : s.en;
+    r._key = s.key;
+    r._wl = wl.has(r.t);
+    r.upside = (r.price&&r.target) ? +(((r.target-r.price)/r.price)*100).toFixed(2) : null;
+    r.range = (r.price&&r.w52h&&r.w52l&&r.w52h>r.w52l)
+      ? Math.max(0,Math.min(100,((r.price-r.w52l)/(r.w52h-r.w52l))*100)) : null;
+  }));
+  d.all = d.sectors.flatMap(s=>s.rows);
+  d.wl  = d.all.filter(r=>r._wl);
+  return d;
+}
+
+function rowsFor(){
+  let rows = TAB==='ALL' ? DATA.all : TAB==='WL' ? DATA.wl
+           : DATA.sectors.find(s=>s.key===TAB).rows;
+  if($('#wlonly').checked) rows = rows.filter(r=>r._wl);
+  const q = $('#q').value.trim().toLowerCase();
+  if(q) rows = rows.filter(r=>(r.t+' '+(r.name||'')+' '+(r.industry||'')+' '+r._sec).toLowerCase().includes(q));
+  const c = colOf(SORT.k)||COLS[0], dir = SORT.asc?1:-1;
+  return rows.slice().sort((a,b)=>{
+    let x=a[SORT.k], y=b[SORT.k];
+    if(c.t==='s'){return String(x||'').localeCompare(String(y||''))*dir;}
+    const vx=ok(c,x), vy=ok(c,y);
+    if(!vx&&!vy)return 0; if(!vx)return 1; if(!vy)return -1;
+    return (x-y)*dir;
+  });
+}
+
+/* Percentile heat, computed inside each sector so a bank is never ranked
+   against a chipmaker. Only the top and bottom fifth take colour. */
+function heatMap(rows){
+  const map=new Map(), bySec=new Map();
+  rows.forEach(r=>{if(!bySec.has(r._key))bySec.set(r._key,[]);bySec.get(r._key).push(r);});
+  COLS.filter(c=>c.dir).forEach(c=>{
+    const m=new Map();
+    bySec.forEach(grp=>{
+      const s=grp.map(r=>r[c.k]).filter(v=>ok(c,v)).sort((a,b)=>a-b);
+      if(s.length<4) return;
+      grp.forEach(r=>{
+        const v=r[c.k]; if(!ok(c,v)) return;
+        let p=s.filter(x=>x<v).length/(s.length-1);
+        if(c.dir===-1) p=1-p;
+        let cls='';
+        if(p>=.92)cls='h2c'; else if(p>=.80)cls='h1c';
+        else if(p<=.08)cls='l2c'; else if(p<=.20)cls='l1c';
+        if(cls) m.set(r.t,cls);
+      });
+    });
+    map.set(c.k,m);
+  });
+  return map;
+}
+
+/* ====================== chart =======================================
+   Forward PE against ROE. Both are available for nearly every name, and
+   together they answer the question the table is for: what is cheap that
+   is also actually profitable. Log x because PE spans 3x to 300x. */
+const CH = {ml:56, mr:26, mt:16, mb:44, h:0};
+
+function chartPoints(){
+  const q = $('#q').value.trim();
+  if(TAB==='ALL' && !q && !$('#wlonly').checked){
+    // 9 sector medians: labelling 138 individual points would be a hairball,
+    // and the sector is the level most people compare at first.
+    return {mode:'med', pts: DATA.sectors.map(s=>{
+      const f=med(s.rows.map(r=>r.fpe).filter(v=>v!=null&&v>0));
+      const e=med(s.rows.map(r=>r.roe).filter(v=>v!=null));
+      return (f==null||e==null) ? null : {
+        label: P.lang==='zh'?s.zh:s.en, x:f, y:e,
+        w: s.rows.reduce((a,r)=>a+(r.mcap||0),0), n:s.rows.length, key:s.key};
+    }).filter(Boolean)};
+  }
+  return {mode:'row', pts: rowsFor().map(r=>
+    (r.fpe!=null&&r.fpe>0&&r.roe!=null) ? {
+      label:r.t, name:r.name, x:r.fpe, y:r.roe, w:r.mcap||0,
+      wl:r._wl, sec:r._sec, pe:r.pe, pb:r.pb} : null).filter(Boolean)};
+}
+
+function niceTicks(lo,hi,n){
+  const raw=(hi-lo)/n, mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw)||10*mag;
+  const out=[]; for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(+v.toFixed(6));
+  return out;
+}
+
+/* pic: [width, height] of a picture to share; then the drawing is returned and the page left alone */
+function drawChart(pic){
+  const host=$('#chbody'); if(!pic && (!host || $('#chart').dataset.hidden==='1')) return;
+  const {mode,pts}=chartPoints();
+  if(pic && pts.length<2) return '';
+  if(!pic) $('#chsub').textContent = mode==='med' ? L.chsubM : L.chsubN.replace('%d',pts.length);
+  if(pts.length<2){ host.innerHTML='<div class="vmsg">'+L.empty+'</div>'; return; }
+
+  const W=pic?pic[0]:Math.max(320,host.clientWidth||900);
+  // the scatter is the first screen: as tall as the window allows
+  const mob=W<560, H=pic?pic[1]:mob?380:Math.max(400,Math.min(640,innerHeight-430));
+  const ml=mob?46:Math.max(CH.ml,W*.044+20), mb=mob?38:CH.mb;
+  const iw=W-ml-CH.mr, ih=H-CH.mt-mb;
+
+  // x: log forward PE, clamped to a sane window so one 300x outlier
+  // does not squash everything else into the left margin
+  const xs=pts.map(p=>p.x).sort((a,b)=>a-b);
+  const lo=Math.max(3, xs[Math.floor(xs.length*0.02)]*0.8);
+  const hi=Math.min(160, Math.max(xs[Math.floor(xs.length*0.96)]*1.25, lo*3));
+  const lx=Math.log10(lo), hx=Math.log10(hi);
+  const X=v=>ml+((Math.log10(Math.min(hi,Math.max(lo,v)))-lx)/(hx-lx))*iw;
+
+  const ys=pts.map(p=>p.y).sort((a,b)=>a-b);
+  let ylo=Math.min(0, ys[Math.floor(ys.length*0.03)]*1.1);
+  let yhi=Math.max(10, ys[Math.floor(ys.length*0.95)]*1.15);
+  if(yhi-ylo<20) yhi=ylo+20;
+  const Y=v=>CH.mt+ih-((Math.min(yhi,Math.max(ylo,v))-ylo)/(yhi-ylo))*ih;
+
+  const wmax=Math.max(...pts.map(p=>p.w))||1;
+  const R=w=>{const r=Math.sqrt((w||0)/wmax); return ((mode==='med'?11:4)+r*(mode==='med'?30:22))*(mob?.62:1);};
+
+  const COARSE=[3,5,8,12,18,25,35,50,75,110,160];
+  const FINE=[3,4,5,6,7,8,9,10,12,14,16,18,21,24,28,32,36,42,50,60,72,90,110,135,160];
+  let xticks=COARSE.filter(v=>v>=lo&&v<=hi);
+  // a narrow window (sector medians sit between ~10x and ~40x) leaves the
+  // coarse ladder with three ticks across a wide canvas
+  if(xticks.length<5) xticks=FINE.filter(v=>v>=lo&&v<=hi);
+  if(xticks.length>11) xticks=xticks.filter((v,i)=>i%2===0);
+  const yticks=niceTicks(ylo,yhi,mob?4:5);
+  const mx=med(pts.map(p=>p.x)), my=med(pts.map(p=>p.y));
+
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L.cht)}">`;
+  yticks.forEach(v=>{s+=`<line class="gridln" x1="${ml}" y1="${Y(v).toFixed(1)}" x2="${ml+iw}" y2="${Y(v).toFixed(1)}"/>`;});
+  xticks.forEach(v=>{s+=`<line class="gridln" x1="${X(v).toFixed(1)}" y1="${CH.mt}" x2="${X(v).toFixed(1)}" y2="${CH.mt+ih}"/>`;});
+
+  // median crosshair + quadrant labels
+  s+=`<line class="medln" x1="${X(mx).toFixed(1)}" y1="${CH.mt}" x2="${X(mx).toFixed(1)}" y2="${CH.mt+ih}"/>`;
+  s+=`<line class="medln" x1="${ml}" y1="${Y(my).toFixed(1)}" x2="${ml+iw}" y2="${Y(my).toFixed(1)}"/>`;
+  if(!mob){
+    s+=`<text class="qlbl" x="${ml+7}" y="${CH.mt+13}">${esc(L.q_cheap_good)}</text>`;
+    s+=`<text class="qlbl" x="${ml+iw-7}" y="${CH.mt+13}" text-anchor="end">${esc(L.q_rich_good)}</text>`;
+    s+=`<text class="qlbl" x="${ml+7}" y="${CH.mt+ih-7}">${esc(L.q_cheap_bad)}</text>`;
+    s+=`<text class="qlbl" x="${ml+iw-7}" y="${CH.mt+ih-7}" text-anchor="end">${esc(L.q_rich_bad)}</text>`;
+  }
+
+  s+=`<line class="axln" x1="${ml}" y1="${CH.mt+ih}" x2="${ml+iw}" y2="${CH.mt+ih}"/>`;
+  s+=`<line class="axln" x1="${ml}" y1="${CH.mt}" x2="${ml}" y2="${CH.mt+ih}"/>`;
+  xticks.forEach(v=>{s+=`<text class="tk" x="${X(v).toFixed(1)}" y="${CH.mt+ih+15}" text-anchor="middle">${v}</text>`;});
+  yticks.forEach(v=>{s+=`<text class="tk" x="${ml-8}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end">${v}</text>`;});
+  s+=`<text class="axlbl" x="${ml+iw/2}" y="${H-6}" text-anchor="middle">${esc(L.chx)}</text>`;
+  if(pic) s+=`<text class="axlbl" x="0" y="11">${esc(L.chy)}</text>`;
+  else s+=`<text class="axlbl" transform="translate(${mob?11:13},${CH.mt+ih/2}) rotate(-90)" text-anchor="middle">${esc(L.chy)}</text>`;
+
+  // biggest first so small bubbles stay clickable on top
+  const order=pts.map((p,i)=>i).sort((a,b)=>R(pts[b].w)-R(pts[a].w));
+  order.forEach(i=>{
+    const p=pts[i], pinned=p.x>hi||p.x<lo||p.y>yhi||p.y<ylo;
+    s+=`<circle class="pt${pinned?' pin':''}${p.wl?' wl':''}" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${R(p.w).toFixed(1)}" data-i="${i}"/>`;
+  });
+
+  // direct labels: every sector median, or the names worth calling out
+  let labelled;
+  if(mode==='med') labelled=pts.map((p,i)=>i);
+  else{
+    const big=pts.map((p,i)=>i).sort((a,b)=>pts[b].w-pts[a].w).slice(0,mob?4:9);
+    const wl=pts.map((p,i)=>i).filter(i=>pts[i].wl);
+    labelled=[...new Set([...big,...wl])].slice(0,mob?8:18);
+  }
+  /* Labels collide badly where bubbles cluster (the mid-PE, mid-ROE crowd).
+     Try a ring of candidate offsets around each bubble and take the first that
+     does not overlap an already-placed label or run off the plot. */
+  const placed=[];
+  const hit=(a,b)=>!(a.x2<b.x1||b.x2<a.x1||a.y2<b.y1||b.y2<a.y1);
+  labelled.sort((a,b)=>R(pts[b].w)-R(pts[a].w)).forEach(i=>{
+    const p=pts[i], x=X(p.x), y=Y(p.y), r=R(p.w);
+    const w=p.label.length*(/[一-龥]/.test(p.label)?13.5:8), h=14;
+    const cands=[
+      [x+r+6, y+3.5,'start'], [x-r-6, y+3.5,'end'],
+      [x, y-r-6,'middle'],    [x, y+r+15,'middle'],
+      [x+r+6, y-9,'start'],   [x-r-6, y-9,'end'],
+      [x+r+6, y+16,'start'],  [x-r-6, y+16,'end'],
+    ];
+    let best=null;
+    for(const [cx,cy,an] of cands){
+      const x1 = an==='start'?cx : an==='end'?cx-w : cx-w/2;
+      const box={x1, x2:x1+w, y1:cy-h, y2:cy+3};
+      if(box.x1<ml+2||box.x2>ml+iw-2||box.y1<CH.mt||box.y2>CH.mt+ih) continue;
+      if(placed.some(q=>hit(box,q))) continue;
+      best=[cx,cy,an,box]; break;
+    }
+    if(!best) return;                      // crowded out: the tooltip still has it
+    placed.push(best[3]);
+    s+=`<text class="ptl${p.wl?' wls':''}" x="${best[0].toFixed(1)}" y="${best[1].toFixed(1)}" text-anchor="${best[2]}">${esc(p.label)}</text>`;
+  });
+  if(pic) return s.slice(s.indexOf('>')+1);
+  s+='</svg>';
+  host.innerHTML=s;
+
+  // hover layer
+  const tip=$('#chtip');
+  host.querySelectorAll('.pt').forEach(c=>{
+    c.addEventListener('mouseenter',e=>{
+      const p=pts[+c.dataset.i];
+      const row = k => `<div class="rw">${k[0]}<span>${k[1]}</span></div>`;
+      tip.innerHTML = '<b>'+esc(p.label)+'</b>'+
+        (p.name?'<span class="nm">'+esc(p.name)+'</span>':
+          '<span class="nm">'+p.n+' '+L.names+'</span>')+
+        row([L.chx.replace(/ \(.*/,''), p.x.toFixed(1)])+
+        row([L.chy.replace(/ %$/,'').replace(/ ROE.*/,''), p.y.toFixed(1)+'%'])+
+        row([L.kpi[0]==='Names'?'Mkt Cap':'市值', fmtCap(p.w)])+
+        (p.sec?row([L.sector,esc(p.sec)]):'');
+      tip.classList.add('on');
+    });
+    c.addEventListener('mousemove',e=>{
+      const w=tip.offsetWidth||200, h=tip.offsetHeight||90;
+      tip.style.left=Math.min(window.innerWidth-w-10, e.clientX+14)+'px';
+      tip.style.top=Math.max(8, e.clientY-h-12)+'px';
+    });
+    c.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  });
+}
+
+/* ====================== table ====================== */
+function cellHtml(r,c){
+  const v=r[c.k];
+  if(c.t==='s') return {txt:esc(v||'')};
+  if(v==null) return {txt:null};
+  if(c.t==='cap') return {txt:fmtCap(v)};
+  if(c.t==='chg'){
+    return {txt:(v>=0?'+':'')+v.toFixed(2), extra:v>=0?'pos':'neg'};
+  }
+  if(c.t==='bar'){
+    return {txt:'<span class="rng'+(v<25?' lo':'')+'" title="'+v.toFixed(0)+
+      '% — '+(r.w52l||0).toFixed(2)+' / '+(r.w52h||0).toFixed(2)+
+      '"><i style="left:'+v.toFixed(1)+'%"></i></span>'};
+  }
+  return {txt:Number(v).toFixed(c.d)};
+}
+
+function render(){
+  if(!DATA) return;
+  const cols = COLS.filter(c=>VIEWS.find(v=>v.k===VIEW).cols.includes(c.k));
+  const rows = rowsFor();
+  const heat = $('#heat').checked ? heatMap(rows) : null;
+  const grouped = TAB==='ALL' && !$('#q').value.trim();
+
+  $('#thead').innerHTML='<tr>'+cols.map(c=>{
+    const on=SORT.k===c.k;
+    return '<th class="'+(c.cls||'')+(on?' srt':'')+'" data-k="'+c.k+'">'+c.h+
+      (on?'<span class="ar">'+(SORT.asc?'▲':'▼')+'</span>':'')+'</th>';
+  }).join('')+'</tr>';
+
+  const tr = r => '<tr class="'+(r._wl?'wl':'')+'">'+cols.map(c=>{
+    const o=cellHtml(r,c);
+    let cls=c.cls||'';
+    if(o.txt==null) cls+=' na';
+    else{
+      if(o.extra) cls+=' '+o.extra;
+      const h=heat&&heat.get(c.k); if(h&&h.get(r.t)) cls+=' '+h.get(r.t);
+    }
+    let body = o.txt==null ? '—' : o.txt;
+    if(c.k==='t'){
+      const href = HAS[r.t] ? P.pre+'/stock/'+HAS[r.t]+'.html'
+                            : 'https://finance.yahoo.com/quote/'+r.t;
+      const ext  = HAS[r.t] ? '' : ' target="_blank" rel="noopener"';
+      body=(r._wl?'<span class="st2">★</span>':'')+'<a href="'+href+'"'+ext+'>'+r.t+'</a>';
+    }
+    return '<td class="'+cls.trim()+'">'+body+'</td>';
+  }).join('')+'</tr>';
+
+  let html='';
+  if(grouped){
+    DATA.sectors.forEach(s=>{
+      const sub=rows.filter(r=>r._key===s.key);
+      if(!sub.length) return;
+      html+='<tr class="sep"><td colspan="'+cols.length+'">'+(P.lang==='zh'?s.zh:s.en)+
+            ' · '+sub.length+' '+L.names+'</td></tr>'+sub.map(tr).join('');
+    });
+  } else html = rows.map(tr).join('');
+
+  $('#tbody').innerHTML = html ||
+    '<tr><td colspan="'+cols.length+'"><div class="vmsg">'+L.empty+'</div></td></tr>';
+  $('#cnt').textContent = rows.length+' '+L.names;
+
+  const f=(v,d,s)=>v==null?'—':v.toFixed(d)+(s||'');
+  const col=k=>{const c=colOf(k);return rows.map(r=>r[k]).filter(v=>ok(c,v));};
+  const vals=[rows.length, f(med(col('pe')),1), f(med(col('fpe')),1), f(med(col('peg')),2),
+              f(med(col('pb')),2), f(med(col('roe')),1,'%'), f(med(col('dy')),2,'%'),
+              f(med(col('lev')),1,'%')];
+  $('#statbar').innerHTML = L.kpi.map((k,i)=>
+    '<div class="st"><div class="l">'+k+'</div><div class="v">'+vals[i]+'</div></div>').join('');
+
+  document.querySelectorAll('#thead th').forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k, c=colOf(k);
+    if(SORT.k===k) SORT.asc=!SORT.asc;
+    else SORT={k, asc: c.t==='s' ? true : c.dir===-1};
+    render();
+  });
+  drawChart();
+}
+
+function stamp(){
+  if(!DATA||!DATA.updated) return;
+  const t=new Date(DATA.updated), mins=Math.max(0,Math.round((Date.now()-t)/60000));
+  const el=$('#stat');
+  const zh=P.lang==='zh', h=Math.round(mins/60), d=Math.round(mins/1440);
+  const ago = mins<1 ? L.live : mins<60 ? mins+(zh?' 分钟前':' min ago') : mins<48*60 ? h+(zh?' 小时前':' h ago') : d+(zh?' 天前':' days ago');
+  el.querySelector('span:last-child').textContent=L.updated+' '+ago+(zh?'，':', ')+
+    t.toLocaleString(zh?'zh-CN':'en-US',{month:zh?'long':'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:!zh});
+  el.classList.toggle('stale', mins>24*60);
+}
+
+async function load(first){
+  try{
+    /* Absolute: the zh page lives at /zh/valuation/ but there is one data
+       file, written by the refresh action to /valuation/data.json. */
+    const r = await fetch('/valuation/data.json?t='+Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    DATA = prep(await r.json());
+    buildTabs();
+    render(); stamp();
+  }catch(e){
+    if(first){
+      $('#tbody').innerHTML='<tr><td><div class="vmsg">'+L.failed+'</div></td></tr>';
+      $('#chbody').innerHTML='';
+      const el=$('#stat');
+      el.classList.add('stale');
+      el.querySelector('span:last-child').textContent=L.failed;
+    }
+  }
+}
+
+/* for the share button (pshare.js) */
+window.VAL=()=>DATA&&{key:TAB,tab:$('#tabs .tab.on').firstChild.textContent.replace('★','').trim(),draw:(w,h)=>drawChart([w,h])};
+
+function buildTabs(){
+  if($('#tabs').dataset.built) return;
+  $('#tabs').dataset.built='1';
+  $('#tabs').innerHTML =
+    '<button class="tab on" data-tab="ALL">'+L.all+'<i>'+DATA.all.length+'</i></button>'+
+    '<button class="tab" data-tab="WL">★ '+L.watch+'<i>'+DATA.wl.length+'</i></button>'+
+    DATA.sectors.map(s=>'<button class="tab" data-tab="'+s.key+'">'+
+      (P.lang==='zh'?s.zh:s.en)+'<i>'+s.rows.length+'</i></button>').join('');
+  $('#tabs').onclick=e=>{const b=e.target.closest('.tab'); if(!b)return;
+    TAB=b.dataset.tab;
+    document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',x===b));
+    render();};
+}
+
+$('#views').innerHTML = VIEWS.map(v=>
+  '<button data-v="'+v.k+'"'+(v.k===VIEW?' class="on"':'')+'>'+v.h+'</button>').join('');
+$('#views').onclick=e=>{const b=e.target.closest('button'); if(!b)return;
+  VIEW=b.dataset.v;
+  document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));
+  render();};
+$('#q').oninput=render;
+$('#heat').onchange=$('#wlonly').onchange=render;
+
+$('#chtog').onclick=()=>{
+  const c=$('#chart'), hid=c.dataset.hidden==='1';
+  c.dataset.hidden=hid?'0':'1';
+  $('#chbody').style.display=hid?'':'none';
+  $('#chnote').style.display=hid?'':'none';
+  $('#chtog').textContent=hid?L.chhide:L.chshow;
+  if(hid) drawChart();
+};
+
+$('#csv').onclick=()=>{
+  const cols=COLS.filter(c=>VIEWS.find(v=>v.k===VIEW).cols.includes(c.k) && c.t!=='bar');
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const out=[[L.sector,...cols.map(c=>c.h)].map(q).join(',')];
+  rowsFor().forEach(r=>out.push([r._sec,...cols.map(c=>{
+    const v=r[c.k]; return c.t==='cap'?v:(v==null?'':v);})].map(q).join(',')));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['﻿'+out.join('\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='zxcapital-valuation-'+TAB+'-'+VIEW+'.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>drawChart(),180);});
+
+load(true);
+/* The JSON is rewritten by a GitHub Action through the trading day, so an open
+   tab keeps itself current instead of showing whatever was there on load. */
+setInterval(()=>load(false), 5*60*1000);
+setInterval(stamp, 30*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) load(false);});
+})();
+</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "US Stock Valuation Dashboard", "description": "Live valuation screener for 138 US stocks across 9 sectors - PE, forward PE, PEG, PB, ROE, dividend yield and leverage, refreshed hourly.", "url": "https://zxcapitalgroup.com/valuation/", "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": true, "license": "https://zxcapitalgroup.com/about.html"}</script></body></html>

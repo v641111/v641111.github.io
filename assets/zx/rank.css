@@ -1,0 +1,14 @@
+/* The row of bars that ranks assets, on the homepage and on /returns/ (rank.js). */
+.sky{position:relative;overflow:hidden}
+.sky::before{content:"";position:absolute;left:0;right:0;top:var(--z,50%);height:1px;background:var(--dim);transition:top .7s cubic-bezier(.3,.9,.3,1)}
+.sky a{position:absolute;top:0;bottom:0;left:0;transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .4s}
+.sky a>*{position:absolute;transition:top .7s cubic-bezier(.3,.9,.3,1),height .7s cubic-bezier(.3,.9,.3,1)}
+.sky i{left:12%;right:12%;background:var(--c);border-radius:3px 3px 0 0}
+.sky .neg i{border-radius:0 0 3px 3px;opacity:.62}
+.sky b{left:-20px;right:-20px;text-align:center;font:700 var(--f,13px)/16px var(--num);font-variant-numeric:tabular-nums}
+.sky span{left:50%;height:0;writing-mode:vertical-rl;font-size:13px;line-height:16px;margin-left:-8px;white-space:nowrap;color:var(--tx)}
+.sky .neg span{display:flex;justify-content:flex-end}
+.sky a:hover i,.sky a:focus-visible i{background:#fff;opacity:1}
+.kd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
+@media(max-width:700px){.sky span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.sky *,.sky::before{transition:none!important}}

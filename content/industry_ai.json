@@ -1,0 +1,50 @@
+{
+ "_doc": "Hand-kept facts for the AI pages of /industry/ (gen_industry_ai.py). Each block carries its source; numbers are as the source printed them. Live series are in data/industry_ai.json (update_industry_ai.py).",
+ "leopold": {
+  "url": "https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/",
+  "title": "Situational Awareness: The Decade Ahead, IIIa. Racing to the Trillion-Dollar Cluster",
+  "date": "2024-06",
+  "clusters": [
+   {"year": "2022", "h100e": 1e4, "h100e_t": "~10k", "cost_en": "~$500M", "cost_zh": "约 5 亿美元", "mw": 10, "power_t": "~10 MW", "ref_en": "~10,000 homes", "ref_zh": "约 1 万户家庭"},
+   {"year": "~2024", "h100e": 1e5, "h100e_t": "~100k", "cost_en": "$billions", "cost_zh": "数十亿美元", "mw": 100, "power_t": "~100 MW", "ref_en": "~100,000 homes", "ref_zh": "约 10 万户家庭"},
+   {"year": "~2026", "h100e": 1e6, "h100e_t": "~1M", "cost_en": "$10s of billions", "cost_zh": "数百亿美元", "mw": 1000, "power_t": "~1 GW", "ref_en": "the Hoover Dam, or a large nuclear reactor", "ref_zh": "一座胡佛水坝或一座大型核电机组"},
+   {"year": "~2028", "h100e": 1e7, "h100e_t": "~10M", "cost_en": "$100s of billions", "cost_zh": "数千亿美元", "mw": 10000, "power_t": "~10 GW", "ref_en": "a small/medium US state", "ref_zh": "美国一个中小州"},
+   {"year": "~2030", "h100e": 1e8, "h100e_t": "~100M", "cost_en": "$1T+", "cost_zh": "1 万亿美元以上", "mw": 100000, "power_t": "~100 GW", "ref_en": ">20% of US electricity production", "ref_zh": "超过美国发电量的 20%"}
+  ],
+  "invest": [
+   {"year": "2024", "usd_bn": 150, "invest_t": "~$150B", "ship_t": "~5–10M", "elec_t": "1–2%", "tsmc_t": "5–10%"},
+   {"year": "~2026", "usd_bn": 500, "invest_t": "~$500B", "ship_t": "~10s of millions", "elec_t": "5%", "tsmc_t": "~25%"},
+   {"year": "~2028", "usd_bn": 2000, "invest_t": "~$2T", "ship_t": "~100M", "elec_t": "20%", "tsmc_t": "~100%"},
+   {"year": "~2030", "usd_bn": 8000, "invest_t": "~$8T", "ship_t": "many 100s of millions", "elec_t": "100%", "tsmc_t": "4× current capacity"}
+  ]
+ },
+ "power": {
+  "lbnl": {"url": "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers", "date": "2024-12-20",
+           "points": [["2014", 58, null], ["2023", 176, 4.4]], "y2028_lo": 325, "y2028_hi": 580, "pct2028_lo": 6.7, "pct2028_hi": 12},
+  "iea": {"url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary", "date": "2026",
+          "y2024": 415, "y2025": 485, "y2030": 950, "growth2025": 17, "share2030": 3},
+  "eia_gen": {"url": "https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php", "date": "2026-12-08", "unit": "TWh",
+              "rows": [["2024", 4309, false], ["2025", 4425, false], ["2026", 4538, true], ["2027", 4608, true]]},
+  "eia_price": {"url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3", "date": "2026-11-24",
+                "rows": [["2020", 10.59, 13.15], ["2021", 11.10, 13.66], ["2022", 12.36, 15.04], ["2023", 12.68, 16.00], ["2024", 12.94, 16.48], ["2025", 13.56, 17.23], ["2026 1–9月", 14.40, 18.19]]},
+  "pjm": {"rows": [
+     ["2024/25", 28.92, null, "2023-07", "https://www.utilitydive.com/news/pjm-interconnection-capacity-auction-prices/753798/"],
+     ["2025/26", 269.92, null, "2024-07", "https://www.utilitydive.com/news/pjm-interconnection-capacity-auction-prices/753798/"],
+     ["2026/27", 329.17, "cap", "2025-07", "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-bra-report.pdf"],
+     ["2027/28", 333.44, "cap", "2025-12", "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf"],
+     ["2028/29", 325.00, "cap", "2026-07", "https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/"]],
+     "short_2728_mw": 6516.6, "irm_2728": 14.4, "irm_target": 20, "short_2829_mw": 6831, "uncapped_2829": 554.72, "cost_2829_bn": 16.4},
+  "gev": {"url": "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance", "date": "2026-10-28",
+          "gw_q2": 116, "gw_q3": 122, "gw_target_2026": 130, "rpo_bn": 197}
+ },
+ "optical": {
+  "lc_market": {"url": "https://www.lightcounting.com/newsletter/en/january-2026-optics-for-ai-clusters-366", "date": "2026-01",
+                "rows": [["2025", 16.5], ["2026", 26.0]]},
+  "lc_growth": {"url": "https://www.lightcounting.com/newsletter/en/april-2026-market-forecast-379", "y2024": 93, "y2025": 82, "y2026": 65},
+  "tf_units": {"url": "https://www.trendforce.com/presscenter/news/20260210-12919.html", "date": "2026-02-10",
+               "u2025": 24, "u2026": 63, "share2024": 19.5, "share2026": 60, "tpu_2026_m": 6},
+  "ranking_2025": {"url": "https://finance.ifeng.com/c/8y4X876192k", "date": "2026-05",
+                   "note_zh": "LightCounting 2025 年全球光模块供应商前十中有七家中国公司；新易盛升至第二，非中国厂商只剩 Coherent、Molex、Lumentum。",
+                   "note_en": "Seven of LightCounting's 2025 top-ten transceiver vendors are Chinese; Eoptolink rose to second, and Coherent, Molex and Lumentum are the only non-Chinese names."}
+ }
+}

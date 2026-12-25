@@ -1,0 +1,38 @@
+name: IndexNow on push
+
+# Pages pushed by hand (not by the bots, whose pushes do not start workflows)
+# are announced to Bing & co. The data and blog jobs ping on their own.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'llms.txt'
+      - 'sitemap.xml'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in sitemap.xml'
+        type: boolean
+        default: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Submit
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            python scripts/indexnow.py --all || true
+          elif [ "${{ github.event.before }}" != "" ] && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
+            python scripts/indexnow.py --range "${{ github.event.before }}..${{ github.sha }}" || true
+          else
+            python scripts/indexnow.py || true
+          fi

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.claude/
+
+# deploy.py 每次部署前写的 sitemap 备份，不入库
+sitemap.xml.bak
+
+# 私有仓库 v641111/zx-private 检出在这里：预测模型，绝不能入库
+private/

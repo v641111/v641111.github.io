@@ -1,0 +1,220 @@
+name: Refresh Market and Unlock Pages
+
+# Rebuilds the ETF / stock / crypto pages from live figures once a day.
+# These are daily-close and fundamental numbers, so once after the US close is
+# enough — unlike valuation.yml, which refreshes intraday and therefore needs a
+# self-continuing loop. GitHub cron fires late on this repo, sometimes by hours;
+# that only shifts when the run lands, and every rebuilt page prints the date
+# its data was actually taken, so a late or missed run shows on the page instead
+# of silently going stale the way the hardcoded numbers did.
+on:
+  schedule:
+    - cron: '35 22 * * 1-6'      # ~17:35 ET Mon-Sat, after the US close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-market
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # job level so the step's `if` can test it; a step's own env is not
+    # visible to its own `if` expression
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # 3.12+ required: generate_site.py uses PEP 701 f-strings
+          # (f"...{proto["slug"]}...", nested same-type quotes), which are a
+          # SyntaxError on 3.11 — the file will not even import.
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet yfinance pymupdf anthropic
+
+      # Fear and greed, bitcoin network, stablecoins, DeFi total and company
+      # holdings: used by the bitcoin and crypto pages built below. Each part
+      # keeps its previous figures when its source does not answer.
+      - name: Refresh bitcoin extras
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/btc_extra.py
+
+      - name: Refresh and rebuild market pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/refresh_market.py
+
+      # The curated ETF and stock pages (and the /etf/, /stock/ indexes):
+      # full price history, distributions, holdings and annual financials.
+      - name: Rebuild curated ETF and stock pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_picks.py || echo "::warning::curated etf/stock pages not refreshed"
+
+      # Every S&P 500 / Nasdaq-100 stock that has no page above: membership
+      # from Wikipedia and Nasdaq, Chinese names from Eastmoney, prices in bulk
+      # and fundamentals per ticker from Yahoo (about a minute), plus
+      # /stock/list/. A ticker whose fundamentals fail keeps yesterday's.
+      - name: Rebuild S&P 500 / Nasdaq-100 stock pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_us_stocks.py || echo "::warning::S&P 500 stock pages not refreshed"
+
+      # /us-stock/: three years of daily bars for ~105 large caps, every
+      # pattern backtested over the last 3 months and year, pages written
+      # with the numbers and charts already in them.
+      - name: Rebuild US technical screener and backtests
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_usstock.py || echo "::warning::us-stock pages not refreshed"
+
+      # Gold and bitcoin: daily closes from Yahoo, real yields from FRED.
+      - name: Rebuild gold and bitcoin pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_assets.py || echo "::warning::gold/btc pages not refreshed"
+
+      # Calculators: monthly asset returns, US CPI and World Bank PPP.
+      - name: Rebuild calculators
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_tools.py || echo "::warning::calculator pages not refreshed"
+
+      # Expiry dates are known months ahead, but the size is a market value,
+      # so it moves with prices and is worth rebuilding on the same cadence.
+      - name: Refresh A-share unlocks and HK IPOs
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python scripts/update_unlock.py
+          python scripts/update_hkipo.py
+
+      # New fund launches (天天基金). A failed fetch keeps yesterday's file and
+      # the page is rebuilt from it, so the date on the page stays honest.
+      - name: Refresh new fund issuance
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python scripts/update_newfunds.py || echo "::warning::new-fund data not refreshed"
+          python scripts/gen_newfunds.py
+
+      # Convertible bonds: Eastmoney's data centre answers from outside China
+      # (the push2 quote servers do not), and A-shares closed hours ago, so
+      # this is the previous session's close.
+      - name: Rebuild convertible-bond pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_cb.py || echo "::warning::convertible-bond pages not refreshed"
+
+      # US real estate: monthly sources (Case-Shiller, Realtor.com), weekly
+      # mortgage rate; the script exits without writing when nothing is new.
+      - name: Rebuild US real estate pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_realestate.py || echo "::warning::real estate pages not refreshed"
+      - name: Rebuild after-hours page
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_afterhours.py || echo "::warning::after-hours page not refreshed"
+
+      # One page per larger A-share (/zh/a-share/stock/<code>.html): whole-market
+      # valuation, results and lockups from Eastmoney in a few dozen requests,
+      # forward-adjusted prices from Tencent per stock (~1,500, a few minutes).
+      # Weekly PE/PB history is carried forward inside each page.
+      - name: Rebuild A-share stock pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          # 1,500 pages that only change once per A-share session: rebuild at most
+          # every 18 hours so the several daily runs don't each rewrite them all
+          if python -c "import json,datetime as d,sys; t=json.load(open('data/a_stocks.json',encoding='utf-8'))['fetched_utc']; age=d.datetime.utcnow()-d.datetime.strptime(t,'%Y-%m-%dT%H:%MZ'); sys.exit(0 if age.total_seconds()<18*3600 else 1)" 2>/dev/null; then
+            echo "A-share stock pages are fresh; skipping"
+          else
+            python scripts/gen_a_stocks.py || echo "::warning::A-share stock pages not refreshed"
+          fi
+          python scripts/gen_unlock_months.py || echo "::warning::monthly unlock pages not refreshed"
+
+      # One page per bond (/zh/cb/<code>/): terms and daily history from the
+      # same data centre, about 300 requests, half a minute with 6 threads.
+      # A bond whose history request fails keeps yesterday's chart.
+      - name: Rebuild per-bond pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/gen_cb_bonds.py || echo "::warning::per-bond pages not refreshed"
+
+      # Prospectus-only fields (cornerstone, greenshoe, public tranche,
+      # syndicate) are read out of the PDF by Claude — once per stock, then
+      # cached forever, because a prospectus is final the day it is published.
+      # Skipped entirely when no key is configured, so the rest of the refresh
+      # never depends on it.
+      - name: Read prospectus fields
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/extract_hkipo_facts.py --max-new 3
+
+      # Gold, bitcoin, oil, indexes and a few companies ranked over 1 to 10 years.
+      # The homepage shows a short version, so this runs before it.
+      - name: Rebuild asset ranking
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/returns_data.py && python scripts/gen_returns.py || echo "::warning::asset ranking not refreshed"
+
+      # Monthly Visa Bulletin: one small PDF, asked for until it is out.
+      - name: Rebuild green card dates
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/visa_data.py && python scripts/gen_visa.py || echo "::warning::green card dates not refreshed"
+
+      - name: Rebuild section pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python scripts/update_wechat.py || echo "::warning::wechat articles not refreshed"
+          python scripts/hk_grey.py || echo "::warning::HK grey market not refreshed"
+          python scripts/gen_ipo_pages.py || echo "::warning::HK IPO pages not refreshed"
+          python scripts/gen_hk_grey.py || echo "::warning::HK grey market page not rebuilt"
+          (python scripts/hk_market.py && python scripts/gen_hk.py) || echo "::warning::HK market page not refreshed"
+          python scripts/gen_sections.py
+          python scripts/strategies.py || echo "::warning::strategy cards not refreshed"
+          python scripts/gen_home.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # one path at a time: a single missing path (hkipo_facts.json does
+          # not exist until the first prospectus is read) fails a whole
+          # `git add` and nothing gets committed
+          for f in data/market.json data/strategies.json data/picks.json assets/picks data/wechat.json assets/wechat us-stock/data.json data/unlock.json data/newfunds.json data/us_stocks.json data/us_quarters.json data/afterhours.json data/afterhours_caps.json data/home_lines.json data/returns.json returns zh/returns data/visa.json data/btc_extra.json green-card zh/green-card assets/zx data/realestate.json data/re-county.json data/re-zip.json data/re-meta.json assets/re.css assets/re-chart.js realestate zh/realestate data/a_stocks.json data/a_screen.json data/unlock_months.json assets/a-stock.css data/hkipo.json data/hkipo_pages.json data/hk_grey.json data/hk_market.json data/hk_lines.json data/hkipo_facts.json data/cb.json cb zh/cb us-stock zh/us-stock                    etf stock crypto zh/etf zh/stock zh/crypto a-share hk us zh/a-share zh/hk zh/us                    index.html zh/index.html about.html zh/about.html license.html zh/license.html contact.html zh/contact.html sitemap.xml calculator zh/calculator gold zh/gold btc zh/btc; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
+          if git diff --quiet --staged; then
+            echo "No changes."
+          else
+            git commit -q -m "data: refresh market, unlock, HK IPO, convertible and home pages ($(date -u +%Y-%m-%d))"
+            # a file left changed but not added makes the rebase refuse to start, and the
+            # whole update used to be lost whenever another commit landed meanwhile
+            git status --short | grep -v '^??' | head -20 || true
+            git checkout -q -- .
+            ok=
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs || git rebase --abort || true
+              git push -q && ok=1 && break
+              sleep $((5 * i))
+            done
+            if [ -z "$ok" ]; then echo "::error::update not pushed"; exit 1; fi
+            # tell Bing & co. which pages changed (Google reads the sitemap)
+            python scripts/indexnow.py || true
+          fi

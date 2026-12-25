@@ -1,0 +1,21 @@
+/* hand-written ETF and stock pages (gen_picks.py), template ETF and crypto pages (generate_site.py) */
+.old>.sec{max-width:none;padding:84px var(--pad) 72px}
+.old .sec>.bc+p,.old .sec .sub+p{background:none!important;border:0!important;padding:0!important;margin:6px 0 0!important;font-size:var(--s1)!important;display:block!important}
+.old .dh{margin:26px 0 8px;align-items:flex-start}
+.old .dh .di{display:none}
+.old .dh h1{font-size:clamp(34px,4.6vw,60px)!important;font-weight:900!important;line-height:1.1}
+.old .dh h1+p{font-size:var(--s2)!important;margin-top:8px}
+.old .dh .dp .mono:first-child{font-size:var(--s6)!important}
+.old .sec .card{background:none;border:0;border-radius:0;padding:0;margin:0!important;box-shadow:none;transform:none}
+.old .sec .card h2{font-size:var(--s5)!important;margin:clamp(40px,4.5vw,64px) 0 14px!important}
+.old .sec .card>p{max-width:46em}
+.old .sec .g3{margin:32px 0 0!important;gap:26px 24px}
+.old .sec .met{background:none;border:0;border-radius:0;padding:0}
+.old .sec .met-l{font-size:var(--s1)}
+.old .sec>div[style*="grid"]{gap:0 56px!important}
+@media(max-width:700px){.old .dh{flex-wrap:wrap;gap:14px}.old .dh .dp{margin-left:0;text-align:left;width:100%}}
+/* fund pages: first screen without the box, eight figures in two rows of four */
+.old .phero:not(.ph){background:none;border:0;border-radius:0;overflow:visible;margin:22px 0 30px}.old .phero:not(.ph) .in{padding:0}.old .phero:not(.ph) h1{font-size:clamp(28px,3.4vw,46px);font-weight:900}
+.old .ukp{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.old .ukp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the menu bar is fixed: keep the breadcrumb below it */
+.old .zt>.bc{padding-top:62px}@media(max-width:900px){.old .zt>.bc{padding-top:56px}}

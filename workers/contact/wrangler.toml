@@ -1,0 +1,36 @@
+# Contact form. Deploy: npx wrangler deploy   (see README.md)
+name = "zx-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# Same origin as the page, so no CORS and no extra host name.
+routes = [{ pattern = "zxcapitalgroup.com/api/contact", zone_name = "zxcapitalgroup.com" }]
+
+[vars]
+ALLOWED_ORIGINS = "https://zxcapitalgroup.com"
+MAIL_FROM = "contact@zxcapitalgroup.com"
+PER_IP_PER_DAY = "5"
+DAILY_CAP = "60"        # whole site, per day (Beijing time)
+# CONTACT_TO, the mailbox that gets the messages, is a secret: this repository is public.
+
+[[send_email]]
+name = "EMAIL"
+
+# Burst limit per visitor IP
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "1702"
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
+# Messages and counters, in one Durable Object
+[[durable_objects.bindings]]
+name = "INBOX"
+class_name = "Inbox"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Inbox"]

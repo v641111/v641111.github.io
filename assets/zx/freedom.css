@@ -1,0 +1,33 @@
+/* /calculator/freedom.html: what you have, what you spend, how many years it lasts */
+.fw{padding:92px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:end}
+.fw h1{font-size:clamp(36px,4.4vw,62px)}
+.fi{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:26px}
+.fi label{display:block;font-size:var(--s2);color:var(--mid)}
+.fi .bx{display:flex;align-items:baseline;gap:8px;margin-top:6px;padding:8px 16px;background:var(--ink2);border:1px solid var(--rule);border-radius:var(--r2)}
+.fi .bx:focus-within{border-color:var(--sky)}
+.fi input[type=text]{flex:1;min-width:0;width:100%;background:none;border:0;outline:0;color:var(--tx);font:700 var(--s5)/1.4 var(--num);font-variant-numeric:tabular-nums}
+.fi output{float:right;color:var(--tx);font:700 var(--s3)/1.6 var(--num);font-variant-numeric:tabular-nums}
+.fi input[type=range]{display:block;width:100%;height:28px;margin-top:4px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.fi input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--rule)}
+.fi input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--rule)}
+.fi input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--violet)}
+.fi input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--violet)}
+.fa p{color:var(--mid)}
+.fa .big{display:block;font:900 clamp(60px,8vw,118px)/1.1 var(--num);letter-spacing:-.03em;color:var(--tx);font-variant-numeric:tabular-nums}
+.fa .big small{font-size:.36em;letter-spacing:0;margin-left:.15em}
+.nd{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.nd span{font-size:var(--s1);color:var(--dim)}.nd b{display:block;font:700 var(--s4)/1.4 var(--num);color:var(--tx)}
+.ft{padding-top:clamp(40px,4.6vw,64px)}
+.ft h2{font-size:var(--s5)}
+.ft table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;margin:18px -3px 0;font-family:var(--num);font-variant-numeric:tabular-nums}
+.ft th{font-size:var(--s2);font-weight:600;color:var(--mid);padding:6px 4px;text-align:center;white-space:nowrap}
+.ft thead th:first-child,.ft tbody th{text-align:left;width:112px}
+.ft th i{font-style:normal}.cap em{display:none;font-style:normal}.fw~.qa{padding-top:0}
+.ft th.me{color:var(--tx);font-weight:800}
+.ft td{padding:0;border-radius:var(--r1)}
+.ft td button{display:block;width:100%;height:42px;font-size:var(--s3);font-weight:600;border-radius:var(--r1);white-space:nowrap}
+.ft td button:hover{outline:2px solid var(--sky)}
+.ft td.me button{outline:3px solid #fff}
+.ft .cap{display:flex;justify-content:space-between;font-size:var(--s2);color:var(--mid);margin-top:10px;gap:12px}
+@media(max-width:900px){.fw{grid-template-columns:minmax(0,1fr);padding-top:82px}.fi{gap:16px 14px}.fi input[type=text]{font-size:22px}.fi .bx{padding:8px 12px}}
+@media(max-width:600px){.ft table{border-spacing:2px;margin-inline:-2px}.ft thead th:first-child,.ft tbody th{width:52px}.ft th{font-size:12px;padding:4px 0}.ft td button{height:36px;font-size:13px}.ft thead i{display:none}.cap em{display:inline}}

@@ -1,0 +1,51 @@
+/* after-hours: first screen = the night so far. Map on top, the night's line under it works as the time slider. */
+.top{padding:84px var(--pad) 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.top h1{font-size:clamp(38px,4.2vw,60px)}
+.st{font-size:var(--s2);color:var(--mid);margin-top:8px}
+.st b{color:var(--sky);font-weight:700}
+.kp{display:flex;gap:clamp(18px,2.6vw,40px)}
+.kp div{font-size:var(--s1);color:var(--dim);line-height:1.5}
+.kp b{display:block;font-size:var(--s5);font-weight:700;line-height:1.2}
+.scr{display:flex;flex-direction:column}
+.tm{position:relative;margin-top:18px;height:clamp(264px,calc(100svh - 372px),640px);overflow:hidden}
+.tm a,.tm i{position:absolute;overflow:hidden}
+.tm i{font-style:normal;font-size:var(--s1);font-weight:700;color:var(--mid);padding:0 8px;line-height:22px;white-space:nowrap}
+.tm a{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;color:#fff;border:1px solid var(--ink);transition:background-color .25s}
+.tm a:hover{outline:2px solid #fff;outline-offset:-2px;z-index:2}
+.tm a.v b,.tm a.v span{writing-mode:vertical-rl}.tm a.v b{margin-bottom:6px}
+.tm small{font-size:11px;opacity:.85;white-space:nowrap}
+.sl{position:relative;padding:14px var(--pad) 0;display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center}
+.pl{width:104px;height:40px;border-radius:var(--r3);background:var(--tx);color:var(--ink);font-size:var(--s2);font-weight:700}
+.pl:hover{background:var(--sky)}
+.pl.on{background:var(--ink3);color:var(--tx)}
+.now{font-size:var(--s1);color:var(--mid);text-align:center;margin-top:8px;line-height:1.5}
+.now b{display:block;font-size:var(--s4);color:var(--tx);line-height:1.25}
+#ln{display:block;width:100%;height:150px;cursor:ew-resize;touch-action:pan-y;overflow:visible}
+#ln:focus{outline:none}#ln:focus-visible{outline:2px solid var(--sky)}
+
+.lst{padding-top:clamp(52px,6vw,84px)}
+.tb{margin-top:26px}
+.rw{display:grid;grid-template-columns:minmax(150px,1.25fr) 84px 84px minmax(220px,2.6fr) 130px;gap:0 22px;align-items:center;height:46px;border-top:1px solid var(--rule);font-size:var(--s2)}
+a.rw:hover{background:var(--ink2)}
+.rw.h{height:34px;border:0;color:var(--dim);font-size:var(--s1)}
+.rw>*:nth-child(2),.rw>*:nth-child(3){text-align:right}
+.rw b{font-weight:700}.rw b+span{color:var(--dim);margin-left:9px;font-size:var(--s1)}
+.rw .o{color:var(--dim)}
+.br{position:relative;height:22px}
+.br::before{content:"";position:absolute;left:50%;top:-12px;bottom:-12px;width:1px;background:var(--rule)}
+.br i{position:absolute;top:4px;height:14px;border-radius:2px;transition:width .3s}
+.br i.up{left:50%;background:var(--up)}.br i.dn{right:50%;background:var(--dn)}
+.br span{position:absolute;top:0;line-height:22px;font-weight:600;padding:0 9px}
+.br span[data-s="1"]{left:var(--w)}.br span[data-s="0"]{right:var(--w)}
+.rw svg{display:block;width:100%;height:30px}
+@media(max-width:900px){
+ .top{padding-top:80px}.kp{width:100%;justify-content:space-between;gap:8px}.kp b{font-size:var(--s4)}
+ .tm{height:118vw;max-height:560px}
+ .sl{grid-template-columns:auto 1fr;gap:6px 16px}.now{text-align:left;margin:0}.now b{display:inline;margin-right:8px}
+ .sl #ln{grid-column:1/-1;grid-row:1;height:130px}
+ .rw{grid-template-columns:minmax(0,1.15fr) 66px minmax(0,1.35fr);gap:0 12px;height:50px}
+ .rw>*:nth-child(2),.rw>*:nth-child(5){display:none}
+ .rw b+span{display:block;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rw b{line-height:1.3;display:block}
+ .br span{font-size:var(--s1);padding:0 6px}
+ .br span[data-s="1"]{left:auto;right:50%}.br span[data-s="0"]{right:auto;left:50%}
+}

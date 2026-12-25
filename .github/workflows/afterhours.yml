@@ -1,0 +1,89 @@
+name: After-hours Page
+
+# /us/after-hours/ ("美股暗盘"): US stocks from the last regular-session close
+# to the latest Hyperliquid stock-perp price. Hourly, every day: while the
+# market is shut each run refreshes the page; during the session the first
+# run marks the window finished and later ones find nothing to do. The page
+# also refreshes prices in the reader's browser straight from Hyperliquid and
+# rolls to a new window by itself, so a late cron run only delays the
+# 30-minute chart and what crawlers see.
+on:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: afterhours-page
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild after-hours page
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python scripts/gen_afterhours.py
+          python scripts/zx_home.py lines || echo "::warning::overseas index lines not refreshed"
+      # Crypto exchange volumes from CoinGecko. The script does nothing while its
+      # numbers are under 2.5 hours old, so this is a refresh every three hours.
+      - name: Refresh exchange ranking
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/exchanges_data.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_btc.py
+      # Funding rates for the arbitrage page: Hyperliquid history, CoinGecko for the
+      # other exchanges. Skips itself in the same way.
+      - name: Refresh arbitrage backtest
+        timeout-minutes: 12
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -u scripts/crypto_arb.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_arb.py
+      # Bitcoin and ether across exchanges: three readings over six minutes, about hourly.
+      - name: Refresh cross-exchange gaps
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -u scripts/crypto_cross.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_cross.py
+      # What stablecoins earn, from DefiLlama. Under a minute; skips itself while under 100 minutes old.
+      - name: Refresh stablecoin yields
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -u scripts/stable_data.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_stable.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/afterhours.json data/home_lines.json us/after-hours zh/us/after-hours us/weekend zh/us/weekend data/exchanges.json data/exchanges_hist.json btc/exchanges.html zh/btc/exchanges.html data/crypto_arb.json btc/arbitrage.html zh/btc/arbitrage.html data/crypto_cross.json btc/arbitrage-cross.html zh/btc/arbitrage-cross.html data/stable.json btc/stablecoin.html zh/btc/stablecoin.html sitemap.xml; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
+          if git diff --quiet --staged; then
+            echo "No changes."
+          else
+            git commit -q -m "data: after-hours page ($(date -u +%Y-%m-%dT%H:%MZ))"
+            # a file left changed but not added makes the rebase refuse to start, and the
+            # whole update used to be lost whenever another commit landed meanwhile
+            git status --short | grep -v '^??' | head -20 || true
+            git checkout -q -- .
+            ok=
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs || git rebase --abort || true
+              git push -q && ok=1 && break
+              sleep $((5 * i))
+            done
+            if [ -z "$ok" ]; then echo "::error::update not pushed"; exit 1; fi
+          fi

@@ -1,0 +1,52 @@
+/* A-share stock list: search, every stock against its own five years, the screens, the table */
+.bc{display:flex;gap:8px;font-size:var(--s1);color:var(--dim);flex-wrap:wrap}.bc a{color:var(--mid)}.bc a:hover{color:var(--sky)}
+.fh{padding:92px var(--pad) 0}.fh h1{margin-top:6px;font-size:clamp(38px,4.8vw,68px)}.fh .sub{font-size:var(--s2);max-width:46em;margin-top:8px}
+.ht{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);align-items:end;gap:24px clamp(32px,6vw,110px)}
+.fd{position:relative}#q{width:100%;height:60px;padding:0 24px;border:0;border-radius:var(--r3);background:var(--tx);color:var(--ink);font:500 var(--s3)/1 inherit;font-family:inherit}#q::placeholder{color:#62658f}
+#sug{position:absolute;z-index:10;left:0;right:0;top:68px;background:var(--ink3);border-radius:var(--r2);padding:8px;box-shadow:0 18px 40px rgba(5,6,18,.6)}
+#sug a{display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-radius:var(--r1)}#sug a.on,#sug a:hover{background:var(--rule)}#sug b{font-weight:700}#sug span{font-size:var(--s2);color:var(--mid)}#sug p{padding:10px 16px;font-size:var(--s2);color:var(--mid)}
+.st{margin-top:32px;width:max-content}.st a{flex:none;padding:6px 15px;border-radius:var(--r3);font-size:var(--s2);font-weight:500;color:var(--mid);white-space:nowrap}
+.st a:hover{color:var(--tx)}.st a.on{background:var(--tx);color:var(--ink)}.st span{font-size:var(--s1);margin-left:6px;opacity:.7}
+.stk>section{padding:clamp(48px,6vw,84px) var(--pad)}.stk h2{font-size:var(--s5)}.stk section .sub{font-size:var(--s2);margin-top:6px;max-width:52em}
+
+.stk>.hs{padding-top:clamp(38px,4vw,56px)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--s2);color:var(--mid)}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.lo{background:#7cd6f0}.mi{background:#6d70b4}.hi{background:#f2b56b}.lgd .md{width:3px;height:14px;border-radius:1px;background:#fff;vertical-align:-2px}
+.ax,.sw{--l:88px;--r:56px}.ax{position:relative;display:flex;justify-content:space-between;margin:26px var(--r) 8px var(--l);font:500 var(--s1)/1.4 var(--num);color:var(--dim)}.ax em{position:absolute;right:calc(-1*var(--r));font-style:normal}
+.sw{position:relative}.sw canvas{position:absolute;z-index:1;left:var(--l);top:0;width:calc(100% - var(--l) - var(--r));height:100%}.sw.h canvas{cursor:pointer}
+.sw button{display:flex;justify-content:space-between;align-items:center;width:100%;height:29px;border-top:1px solid rgba(43,46,88,.55);font-size:var(--s2);text-align:left}.sw button:last-child{border-bottom:1px solid rgba(43,46,88,.55)}
+.sw span{color:var(--mid)}.sw b{font-weight:600}.sw button:hover{background:var(--ink2)}.sw button:hover span{color:var(--sky)}
+
+/* the screens: seven of them and the heading make a full grid of eight */
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px clamp(24px,3vw,48px)}
+.stg a{display:block;border-top:1px solid #bdb7e0;padding:14px 0 24px}.stg b{display:block;font:700 var(--s6)/1.15 var(--num)}.stg b small{font-size:var(--s2);font-weight:500;color:var(--ltm);margin-left:5px}
+.stg h3{font-size:var(--s3);margin:2px 0 6px;transition:color .2s}.stg a:hover h3{color:#5a3fb0}.stg div p{margin-top:10px}.stg p{font-size:var(--s1);line-height:1.7;color:var(--ltm)}.stg .ex{color:var(--ltx);margin-top:6px}
+
+.fl{display:flex;flex-wrap:wrap;gap:12px;max-width:100%;min-width:0}.fl .sg button{padding:6px 13px}
+#ind{height:41px;padding:0 14px;border:0;border-radius:var(--r3);background:var(--ink3);color:var(--tx);font:500 var(--s2)/1 inherit;font-family:inherit;cursor:pointer}#ind option{background:var(--ink2)}
+.lst .sub b{font-family:var(--num);color:var(--tx)}
+.tw{margin-top:20px;overflow-x:auto}table{border-collapse:collapse;width:100%}
+#ls{font-size:var(--s3);min-width:980px}#ls .x{display:none}
+#ls th{font-weight:500;padding:0 0 9px 18px;text-align:right;white-space:nowrap;font-size:var(--s1);color:var(--dim)}#ls th button{font-size:var(--s1);color:var(--dim)}#ls th button:hover,#ls th[aria-sort] button{color:var(--tx)}
+#ls th[aria-sort] button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:var(--sky);border-bottom:0}#ls th[aria-sort=ascending] button::after{transform:rotate(180deg)}
+#ls td{border-top:1px solid var(--rule);height:60px;padding:0 0 0 18px;text-align:right;white-space:nowrap;font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--mid)}#ls td.up{color:var(--up)}#ls td.dn{color:var(--dn)}
+#ls th:first-child,#ls td:first-child{text-align:left;padding-left:0}#ls td:nth-child(2){color:var(--tx);font-weight:600}
+#ls td a{display:block;line-height:1.4;padding:8px 0}#ls td a b{display:block;color:var(--tx);font-weight:700;transition:color .2s}#ls td a small{font-size:var(--s1);color:var(--dim)}
+#ls tbody tr:hover{background:var(--ink2)}#ls tr:hover a b{color:var(--sky)}
+#ls u{display:inline-block;position:relative;width:92px;height:4px;margin-right:12px;vertical-align:3px;border-radius:2px;background:linear-gradient(90deg,#7cd6f0,#4d5090 30%,#4d5090 70%,#f2b56b)}#ls u i{position:absolute;top:-4px;width:3px;height:12px;margin-left:-1px;border-radius:1px;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+#ls td:nth-child(7),#ls th:nth-child(7){min-width:176px}
+.more{margin-top:22px;padding:10px 22px;border:1px solid var(--rule);border-radius:var(--r3);font-size:var(--s2);color:var(--mid)}.more:hover{color:var(--tx);border-color:var(--dim)}
+.lst .nt{max-width:72em;line-height:1.8}.hs .nt{max-width:72em}.none{margin-top:24px;color:var(--mid)}
+
+@media(max-width:1000px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .fh{padding-top:80px}.ht{grid-template-columns:minmax(0,1fr)}#q{height:54px}
+ .st{width:auto;max-width:none;margin:22px calc(-1*var(--pad)) 0 0;border-radius:var(--r3) 0 0 var(--r3);padding-right:var(--pad)}
+ .ax,.sw{--l:66px;--r:42px}.sw button{height:27px;font-size:var(--s1)}
+ .lst .hd>*{min-width:0;max-width:100%}.fl .sg{max-width:none;width:calc(100% + var(--pad));margin-right:calc(-1*var(--pad));border-radius:var(--r3) 0 0 var(--r3)}.fl{max-width:none!important;width:100%}
+ .tw{margin-right:calc(-1*var(--pad))}#ls{min-width:860px;font-size:var(--s2)}
+ #ls th:first-child,#ls td:first-child{position:sticky;left:0;z-index:2;background:var(--ink);min-width:128px;max-width:128px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:560px){.stg{gap:0 20px}.stg b{font-size:28px}}
+/* US: eleven sectors with up to eighty stocks each, so taller lines */
+.us .ax,.us .sw{--l:172px}.us .sw button{height:50px}.us .sw button{scroll-margin-top:90px}
+@media(max-width:900px){.us .ax,.us .sw{--l:92px}.us .sw button{height:44px;line-height:1.3}.us .sw span{max-width:86px}}

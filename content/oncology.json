@@ -1,0 +1,1641 @@
+{
+ "_doc": "Hand-kept facts for /industry/cancer-vaccine/. Statistics: ACS Cancer statistics 2026 (Tables 1, 6, 7, 8), GLOBOCAN 2024 world fact sheet, China NCC 2022 (Tables 1, 2). Each program shows only its latest result. Trial status/phase/enrolment come daily from ClinicalTrials.gov via update_oncology.py (data/oncology.json); every nct listed under programs[].trials is fetched. 'status' on a trial overrides the registry when the company has announced something the registry has not caught up with.",
+ "updated": "2026-12-18",
+ "overall": {
+  "global_cases": 20636441,
+  "global_deaths": 9762507,
+  "us_cases": 2114850,
+  "us_deaths": 626140,
+  "us_surv": [
+   49,
+   63,
+   70
+  ],
+  "us_stage": [
+   92,
+   69,
+   35
+  ],
+  "us_decline": 34,
+  "us_averted": 4.8,
+  "cn_cases": 482.47,
+  "cn_deaths": 257.42
+ },
+ "status": {
+  "approved": [
+   "已获批",
+   "Approved"
+  ],
+  "prevent": [
+   "已获批·预防",
+   "Approved · prevention"
+  ],
+  "pos": [
+   "三期成功",
+   "Phase 3 success"
+  ],
+  "early": [
+   "早期信号",
+   "Early signal"
+  ],
+  "ongoing": [
+   "试验中",
+   "In trials"
+  ],
+  "neg": [
+   "失败",
+   "Failed"
+  ],
+  "stop": [
+   "已终止",
+   "Stopped"
+  ],
+  "none": [
+   "暂无后期疫苗",
+   "No late-stage vaccine"
+  ]
+ },
+ "cancers": [
+  {
+   "key": "pancreas",
+   "zh": "胰腺癌",
+   "en": "Pancreatic",
+   "global": [
+    531318,
+    490786
+   ],
+   "cn": [
+    11.87,
+    10.63
+   ],
+   "us": [
+    67530,
+    52740
+   ],
+   "surv": [
+    3,
+    4,
+    13
+   ],
+   "stage": null,
+   "aapc": 0.1,
+   "trend_zh": "五年生存率从 1970 年代的 2% 升到 14%，但 ACS 指出部分是统计假象：体检意外发现、预后好得多的神经内分泌瘤占比从 4% 升到 10%。美国年龄标化死亡率几十年几乎没变，近十年每年 −0.2%。",
+   "trend_en": "Five-year survival rose from 2% in the 1970s to 14%, but the ACS notes part of that is a statistical artefact: incidentally found neuroendocrine tumours, which do far better, grew from 4% to 10% of cases. The US age-standardised death rate has barely moved in decades, −0.2% a year over the last ten.",
+   "programs": [
+    {
+     "name": "daraxonrasib（Rasonque）",
+     "name_en": "daraxonrasib (Rasonque)",
+     "co": "Revolution Medicines",
+     "kind_zh": "口服 RAS 抑制剂（不是疫苗）",
+     "kind_en": "Oral RAS inhibitor (not a vaccine)",
+     "st": "approved",
+     "zh": "二线转移性胰腺癌三期 RASolute 302（500 人）：中位总生存 13.2 对 6.7 个月，死亡风险降低 60%（HR 0.40）；无进展生存 7.2 对 3.6 个月。2026 年 8 月 26 日获 FDA 批准，比审评期限早约半年。一线（RASolute 303，900 人）和术后（RASolute 304）三期在进行。",
+     "en": "Phase 3 RASolute 302 in second-line metastatic disease (500 patients): median overall survival 13.2 vs 6.7 months, risk of death down 60% (HR 0.40); progression-free survival 7.2 vs 3.6 months. FDA-approved on 26 August 2026, about six months ahead of its deadline. Phase 3s in first line (RASolute 303, 900 patients) and after surgery (RASolute 304) are under way.",
+     "src": "NEJM; FDA",
+     "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-class-targeted-therapy-metastatic-pancreatic-cancer",
+     "bars": true,
+     "trials": [
+      [
+       "NCT06625320",
+       "RASolute 302",
+       "RASolute 302",
+       "二线，对比化疗",
+       "Second line vs chemo"
+      ],
+      [
+       "NCT07491445",
+       "RASolute 303",
+       "RASolute 303",
+       "一线，单药或联合化疗",
+       "First line, alone or with chemo"
+      ],
+      [
+       "NCT07252232",
+       "RASolute 304",
+       "RASolute 304",
+       "术后辅助，对比观察",
+       "After surgery vs observation"
+      ],
+      [
+       "NCT07805954",
+       "RASolute 309",
+       "RASolute 309",
+       "一线 G12D，联合 zoldonrasib",
+       "First line G12D, with zoldonrasib"
+      ]
+     ]
+    },
+    {
+     "name": "autogene cevumeran",
+     "co": "BioNTech · 基因泰克",
+     "co_en": "BioNTech · Genentech",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "ongoing",
+     "zh": "随机二期 IMCODE003（260 人，术后联合化疗和 PD-L1 抑制剂）已停止招募，尚无结果。此前 16 人的一期中约一半产生 T 细胞反应，随访六年，有反应的患者复发明显更少。",
+     "en": "Randomised phase 2 IMCODE003 (260 patients, after surgery, with chemo and a PD-L1 drug) has finished enrolling; no results yet. In the earlier 16-patient phase 1, about half mounted a T-cell response, and after six years responders had relapsed far less.",
+     "src": "MSK, AACR 2026",
+     "url": "https://mskcc.org/news/can-mrna-vaccines-fight-pancreatic-cancer-msk-clinical-researchers-are-trying-find-out",
+     "trials": [
+      [
+       "NCT05968326",
+       "IMCODE003",
+       "IMCODE003",
+       "术后辅助",
+       "After surgery"
+      ]
+     ]
+    },
+    {
+     "name": "ELI-002 7P",
+     "co": "Elicio",
+     "kind_zh": "KRAS 多肽疫苗",
+     "kind_en": "KRAS peptide vaccine",
+     "st": "neg",
+     "zh": "术后辅助二期 AMPLIFY-7P 未达主要终点（无病生存 HR 0.85），公告当天股价跌 47%。公司的事后调整分析不是预设分析。",
+     "en": "Phase 2 AMPLIFY-7P after surgery missed its primary endpoint (disease-free survival HR 0.85); the shares fell 47% that day. The company's post-hoc adjusted analysis was not prespecified.",
+     "src": "Elicio, 2026-06",
+     "url": "https://www.biospace.com/press-releases/elicio-therapeutics-reports-results-from-phase-2-amplify-7p-study-and-outlines-refined-phase-3-development-strategy-for-eli-002-7p-in-adjuvant-pancreatic-cancer",
+     "trials": [
+      [
+       "NCT05726864",
+       "AMPLIFY-7P",
+       "AMPLIFY-7P",
+       "术后辅助",
+       "After surgery"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "liver",
+   "zh": "肝癌",
+   "en": "Liver",
+   "global": [
+    843045,
+    732489
+   ],
+   "cn": [
+    36.77,
+    31.65
+   ],
+   "us": [
+    42340,
+    30980
+   ],
+   "surv": [
+    3,
+    7,
+    22
+   ],
+   "stage": [
+    38,
+    13,
+    3
+   ],
+   "aapc": 0.0,
+   "trend_zh": "五年生存率从 4% 升到 22%，提升主要来自早中期患者（局部期现为 37%）；远处转移仍只有 4%。中国每年约 30 万人死于肝癌，占全球（73 万）的四成多。",
+   "trend_en": "Five-year survival rose from 4% to 22%, mostly among patients found early (37% when localised); once it has spread it is still 4%. About 300,000 people a year die of liver cancer in China, over 40% of the world's 730,000.",
+   "programs": [
+    {
+     "name": "乙肝疫苗",
+     "name_en": "Hepatitis B vaccine",
+     "co": "多家",
+     "co_en": "Several makers",
+     "kind_zh": "预防性疫苗",
+     "kind_en": "Preventive vaccine",
+     "st": "prevent",
+     "zh": "台湾 1984 年起全民新生儿接种。20 年随访：接种世代 3800 万人年里有 64 例肝癌，未接种世代 8000 万人年里有 444 例，按人年折算发病率低约七成。这是第一个被证明能预防癌症的疫苗。",
+     "en": "Taiwan began vaccinating all newborns in 1984. After 20 years, vaccinated cohorts had 64 liver cancers in 38 million person-years versus 444 in 80 million among the unvaccinated, roughly 70% lower per person-year. It was the first vaccine shown to prevent a cancer.",
+     "src": "JNCI 2009（台湾）",
+     "src_en": "JNCI 2009 (Taiwan)",
+     "url": "https://www.sciencedaily.com/releases/2009/09/090916173339.htm",
+     "trials": []
+    },
+    {
+     "name": "治疗性疫苗",
+     "name_en": "Therapeutic vaccines",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期治疗性疫苗试验。",
+     "en": "No late-stage therapeutic vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "esophagus",
+   "zh": "食管癌",
+   "en": "Esophageal",
+   "global": [
+    494320,
+    441994
+   ],
+   "cn": [
+    22.4,
+    18.75
+   ],
+   "us": [
+    22530,
+    16290
+   ],
+   "surv": [
+    5,
+    13,
+    22
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率从 5% 升到 22%，仍是最致命的癌症之一。中国每年新发约 20 万、死亡约 17 万，占全球的四成左右，以鳞癌为主，与欧美常见的腺癌不同。",
+   "trend_en": "Five-year survival rose from 5% to 22%, and it remains among the deadliest cancers. China has about 200,000 new cases and 170,000 deaths a year, roughly 40% of the world's, mostly squamous cell rather than the adenocarcinoma common in the West.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "lung",
+   "zh": "肺癌",
+   "en": "Lung",
+   "global": [
+    2637005,
+    1861839
+   ],
+   "cn": [
+    106.06,
+    73.33
+   ],
+   "us": [
+    229410,
+    124990
+   ],
+   "surv": [
+    12,
+    15,
+    28
+   ],
+   "stage": [
+    65,
+    37,
+    10
+   ],
+   "aapc": -4.1,
+   "trend_zh": "全球和中国的头号癌症杀手：全球每年 186 万人死亡，中国 74 万。美国肺癌死亡率近十年每年降 4.6%，是降得最快的癌症之一；ACS 统计男性比 1990 年峰值降了 62%，女性比 2002 年峰值降了 38%。控烟减少了发病，靶向药和免疫治疗延长了生存，远处转移的五年生存率已到 10%。",
+   "trend_en": "The leading cancer killer worldwide and in China: 1.86 million deaths a year, 740,000 of them in China. The US lung cancer death rate has fallen 4.6% a year over the last decade, among the fastest of any cancer; the ACS puts the fall at 62% since the 1990 peak in men and 38% since the 2002 peak in women. Less smoking cut incidence, and targeted drugs and immunotherapy lengthened survival; five-year survival after distant spread is now 10%.",
+   "programs": [
+    {
+     "name": "intismeran autogene",
+     "co": "Moderna · 默沙东",
+     "co_en": "Moderna · Merck",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "ongoing",
+     "zh": "三个三期（术后辅助、新辅助后未达完全缓解、完全切除后）共约 2400 人，还没有结果；黑色素瘤的成功不能直接外推到突变更少的肺癌。",
+     "en": "Three phase 3 trials (after surgery, after neoadjuvant therapy without complete response, after complete resection) with about 2,400 patients have not reported; the melanoma success cannot simply be carried over to lung tumours, which carry fewer mutations.",
+     "trials": [
+      [
+       "NCT06077760",
+       "INTerpath-002",
+       "INTerpath-002",
+       "术后辅助",
+       "After surgery"
+      ],
+      [
+       "NCT06623422",
+       "INTerpath-009",
+       "INTerpath-009",
+       "新辅助后未达完全缓解",
+       "No complete response after neoadjuvant"
+      ],
+      [
+       "NCT07513376",
+       "INTerpath-014",
+       "INTerpath-014",
+       "完全切除后",
+       "After complete resection"
+      ],
+      [
+       "NCT07221474",
+       "INTerpath-013",
+       "INTerpath-013",
+       "鳞癌转移性一线",
+       "Squamous, metastatic first line"
+      ]
+     ]
+    },
+    {
+     "name": "Tedopi（OSE2101）",
+     "name_en": "Tedopi (OSE2101)",
+     "co": "OSE Immunotherapeutics",
+     "kind_zh": "现成多肽疫苗（HLA-A2 阳性）",
+     "kind_en": "Off-the-shelf peptide vaccine (HLA-A2 positive)",
+     "st": "ongoing",
+     "zh": "免疫治疗耐药后的晚期非小细胞肺癌三期 ARTEMIA，对比多西他赛、以总生存为终点；独立数据监查委员会 2026 年 2 月第二次建议继续，总生存数据预计 2028 年。",
+     "en": "Phase 3 ARTEMIA in advanced NSCLC after immunotherapy, against docetaxel with overall survival as the endpoint; the independent monitoring committee again recommended continuing in February 2026, with survival data expected in 2028.",
+     "src": "OSE, 2026-02",
+     "url": "https://live.euronext.com/en/products/equities/company-news/2026-02-26-ose-immunotherapeutics-receives-second-positive-idmc",
+     "trials": [
+      [
+       "NCT06472245",
+       "ARTEMIA",
+       "ARTEMIA",
+       "免疫治疗后二线，对比化疗",
+       "Post-immunotherapy, vs chemo"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "brain",
+   "zh": "脑瘤（含胶质母细胞瘤）",
+   "en": "Brain (incl. glioblastoma)",
+   "global": [
+    324095,
+    248964
+   ],
+   "cn": [
+    8.75,
+    5.66
+   ],
+   "us": [
+    24740,
+    18350
+   ],
+   "surv": [
+    23,
+    32,
+    33
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率 1990 年代中期是 32%，现在 33%，近 30 年几乎没动。其中最常见的恶性脑瘤胶质母细胞瘤预后最差。",
+   "trend_en": "Five-year survival was 32% in the mid-1990s and is 33% now, barely moved in 30 years. Glioblastoma, the commonest malignant brain tumour, has the worst outlook.",
+   "programs": [
+    {
+     "name": "DCVax-L",
+     "co": "Northwest Bio",
+     "kind_zh": "个体化树突细胞疫苗",
+     "kind_en": "Personalised dendritic-cell vaccine",
+     "st": "ongoing",
+     "zh": "2023 年底向英国药监局申请上市，截至 2026 年年中仍无结论。支撑申请的三期试验后来改用外部历史对照，结论存在争议。",
+     "en": "Filed for approval with the UK regulator at the end of 2023, with no decision as of mid-2026. The supporting phase 3 switched to an external historical control, and its conclusions are disputed.",
+     "src": "STAT, 2026-07",
+     "url": "https://www.statnews.com/2026/07/09/northwest-biotherapeutics-brain-cancer-treatment/",
+     "trials": [
+      [
+       "NCT00045968",
+       "DCVax-L 三期",
+       "DCVax-L phase 3",
+       "新诊断胶质母细胞瘤",
+       "Newly diagnosed glioblastoma"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "stomach",
+   "zh": "胃癌",
+   "en": "Stomach",
+   "global": [
+    980286,
+    641554
+   ],
+   "cn": [
+    35.87,
+    26.04
+   ],
+   "us": [
+    31510,
+    10740
+   ],
+   "surv": [
+    15,
+    22,
+    38
+   ],
+   "stage": [
+    77,
+    37,
+    8
+   ],
+   "aapc": null,
+   "trend_zh": "美国五年生存率从 16% 升到 40%，早期发现是关键：局部期 78%，远处转移 8%。中国每年约 25 万人死于胃癌，接近全球（64 万）的四成。",
+   "trend_en": "US five-year survival rose from 16% to 40%, and early detection is the key: 78% when localised, 8% when distant. About 250,000 people a year die of stomach cancer in China, close to 40% of the world's 640,000.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "ovary",
+   "zh": "卵巢癌",
+   "en": "Ovarian",
+   "global": [
+    330731,
+    203850
+   ],
+   "cn": [
+    6.11,
+    3.26
+   ],
+   "us": [
+    21010,
+    12450
+   ],
+   "surv": [
+    36,
+    43,
+    52
+   ],
+   "stage": [
+    92,
+    71,
+    32
+   ],
+   "aapc": -2.7,
+   "trend_zh": "ACS 统计近一半（49%）病人确诊时已远处转移，十年前是 57%；远处转移的五年生存率 32%。美国死亡率近十年每年降 2.8%，晚期治疗有小幅进步，诊断也在提前。",
+   "trend_en": "The ACS reports that almost half of patients (49%) are diagnosed after distant spread, down from 57% a decade earlier; five-year survival at that stage is 32%. The US death rate has fallen 2.8% a year over the last decade, with modest gains in late-stage treatment and earlier diagnosis.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "colorectum",
+   "zh": "结直肠癌",
+   "en": "Colorectal",
+   "global": [
+    2041007,
+    917895
+   ],
+   "cn": [
+    51.71,
+    24.0
+   ],
+   "us": [
+    158850,
+    55230
+   ],
+   "surv": [
+    50,
+    61,
+    65
+   ],
+   "stage": [
+    91,
+    74,
+    15
+   ],
+   "aapc": -1.3,
+   "trend_zh": "全球第二大癌症杀手。ACS 统计美国结直肠癌死亡率男性比 1980 年降 55%、女性比 1969 年降 60%，主要靠肠镜筛查；但 55 岁以下人群死亡率每年上升约 1%。",
+   "trend_en": "The second-deadliest cancer worldwide. The ACS puts the fall in the US colorectal death rate at 55% since 1980 in men and 60% since 1969 in women, mostly thanks to colonoscopy screening; but the rate is rising about 1% a year in people under 55.",
+   "programs": [
+    {
+     "name": "autogene cevumeran",
+     "co": "BioNTech · 基因泰克",
+     "co_en": "BioNTech · Genentech",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "stop",
+     "zh": "术后 ctDNA 阳性患者的二期 2025 年 10 月越过无效性界值；2026 年 8 月数据监查委员会发现总生存不利的不平衡，BioNTech 终止试验。",
+     "en": "The phase 2 in ctDNA-positive patients after surgery crossed a futility boundary in October 2025; in August 2026 the monitoring committee flagged an unfavourable overall-survival imbalance and BioNTech stopped the trial.",
+     "src": "BioNTech, 2026-08",
+     "url": "https://www.pharmexec.com/view/biontech-terminates-phase-ii-clinical-trial-cevumeran",
+     "trials": [
+      [
+       "NCT04486378",
+       "BNT122-01",
+       "BNT122-01",
+       "术后 ctDNA 阳性",
+       "ctDNA-positive after surgery",
+       "TERMINATED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "leukemia",
+   "zh": "白血病",
+   "en": "Leukaemia",
+   "global": [
+    495113,
+    292234
+   ],
+   "cn": [
+    8.19,
+    5.01
+   ],
+   "us": [
+    67790,
+    23910
+   ],
+   "surv": [
+    34,
+    48,
+    68
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率从 34% 升到 69%，翻了一倍，是进步最大的癌症之一。急性髓系白血病（AML）仍是最难治的亚型。",
+   "trend_en": "Five-year survival doubled from 34% to 69%, one of the biggest gains of any cancer. Acute myeloid leukaemia (AML) remains the hardest subtype.",
+   "programs": [
+    {
+     "name": "galinpepimut-S（GPS）",
+     "name_en": "galinpepimut-S (GPS)",
+     "co": "SELLAS",
+     "kind_zh": "WT1 多肽疫苗",
+     "kind_en": "WT1 peptide vaccine",
+     "st": "pos",
+     "zh": "不适合移植、二次缓解后的 AML 维持治疗三期 REGAL（126 人）：中位总生存 24.0 对 14.7 个月，死亡风险降低 41%（HR 0.59）。公司计划 2027 年上半年申报上市。样本较小，完整数据待发表。",
+     "en": "Phase 3 REGAL in AML maintenance after second remission in patients unfit for transplant (126 patients): median overall survival 24.0 vs 14.7 months, risk of death down 41% (HR 0.59). The company plans to file in the first half of 2027. The trial is small and full data are still to be published.",
+     "src": "CancerNetwork, 2026-11",
+     "url": "https://www.cancernetwork.com/view/galinpepimut-s-improves-overall-survival-in-phase-3-aml-maintenance-trial",
+     "trials": [
+      [
+       "NCT04229979",
+       "REGAL",
+       "REGAL",
+       "AML 二次缓解后维持",
+       "AML maintenance after second remission"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cervix",
+   "zh": "宫颈癌",
+   "en": "Cervical",
+   "global": [
+    604196,
+    279583
+   ],
+   "cn": [
+    15.07,
+    5.57
+   ],
+   "us": [
+    13490,
+    4200
+   ],
+   "surv": [
+    69,
+    73,
+    68
+   ],
+   "stage": null,
+   "aapc": -0.7,
+   "trend_zh": "美国五年生存率 50 年来没有提高（1970 年代 71%，现在 69%），但这是最有希望被消灭的癌症：几乎都由 HPV 引起，而 HPV 疫苗可以预防。中国每年约 5 万人死于宫颈癌。",
+   "trend_en": "US five-year survival has not improved in 50 years (71% in the 1970s, 69% now), yet this is the cancer most likely to be eliminated: almost all cases are caused by HPV, which vaccines prevent. About 50,000 people a year die of it in China.",
+   "programs": [
+    {
+     "name": "HPV 疫苗",
+     "name_en": "HPV vaccine",
+     "co": "默沙东 · 葛兰素史克 · 万泰等",
+     "co_en": "Merck · GSK · Innovax and others",
+     "kind_zh": "预防性疫苗",
+     "kind_en": "Preventive vaccine",
+     "st": "prevent",
+     "zh": "苏格兰：12–13 岁接种的女性中至今没有发现一例浸润性宫颈癌（JNCI 2024）。瑞典：17 岁前接种的女性宫颈癌风险低 88%（NEJM 2020）。越早接种效果越好。",
+     "en": "Scotland: not one case of invasive cervical cancer among women vaccinated at 12–13 (JNCI 2024). Sweden: 88% lower risk in women vaccinated before 17 (NEJM 2020). The earlier the better.",
+     "src": "JNCI 2024; NEJM 2020",
+     "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2020/hpv-vaccine-prevents-cervical-cancer-sweden-study",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "bladder",
+   "zh": "膀胱癌",
+   "en": "Bladder",
+   "global": [
+    635264,
+    227626
+   ],
+   "cn": [
+    9.29,
+    4.14
+   ],
+   "us": [
+    84530,
+    17870
+   ],
+   "surv": [
+    72,
+    80,
+    79
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率近 30 年停在 80% 左右。非肌层浸润的早期膀胱癌几十年来的标准治疗是膀胱内灌注卡介苗（BCG），也是用免疫反应杀肿瘤。",
+   "trend_en": "Five-year survival has sat around 80% for 30 years. For decades the standard treatment for early, non-muscle-invasive bladder cancer has been BCG instilled into the bladder, which also works by provoking an immune response.",
+   "programs": [
+    {
+     "name": "intismeran autogene",
+     "co": "Moderna · 默沙东",
+     "co_en": "Moderna · Merck",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "early",
+     "zh": "肌层浸润膀胱癌术后的随机二期 INTerpath-005（210 人）2026 年 12 月 17 日中期分析达到扩大开发的门槛，这是黑色素瘤之外第一个随机试验信号；未公布风险比，最终分析预计 2027 年。",
+     "en": "The randomised phase 2 INTerpath-005 after surgery for muscle-invasive disease (210 patients) cleared its bar for expansion at an interim look on 17 December 2026, the first randomised signal outside melanoma; no hazard ratio was released and the final analysis is due in 2027.",
+     "src": "CNBC, 2026-12-17",
+     "url": "https://www.cnbc.com/2026/12/17/cancer-vaccine-moderna-merck-see-positive-signs-in-bladder-cancer.html",
+     "trials": [
+      [
+       "NCT06305767",
+       "INTerpath-005",
+       "INTerpath-005",
+       "肌层浸润，术后",
+       "Muscle-invasive, after surgery"
+      ],
+      [
+       "NCT06833073",
+       "INTerpath-011",
+       "INTerpath-011",
+       "非肌层浸润，联合 BCG",
+       "Non-muscle-invasive, with BCG"
+      ]
+     ]
+    },
+    {
+     "name": "autogene cevumeran",
+     "co": "BioNTech · 基因泰克",
+     "co_en": "BioNTech · Genentech",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "ongoing",
+     "zh": "肌层浸润膀胱癌术后二期 IMCODE004 已停止招募，尚无结果。",
+     "en": "Phase 2 IMCODE004 after surgery for muscle-invasive disease has finished enrolling; no results yet.",
+     "trials": [
+      [
+       "NCT06534983",
+       "IMCODE004",
+       "IMCODE004",
+       "肌层浸润，术后",
+       "Muscle-invasive, after surgery"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "kidney",
+   "zh": "肾癌",
+   "en": "Kidney",
+   "global": [
+    442570,
+    144871
+   ],
+   "cn": [
+    7.37,
+    2.4
+   ],
+   "us": [
+    80450,
+    15160
+   ],
+   "surv": [
+    50,
+    62,
+    79
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率从 1990 年代中期的 62% 升到 79%；ACS 统计三分之二病例在局部期被发现，多是体检时偶然查出。",
+   "trend_en": "Five-year survival rose from 62% in the mid-1990s to 79%; the ACS reports two-thirds of cases are found while localised, often incidentally on scans.",
+   "programs": [
+    {
+     "name": "intismeran autogene",
+     "co": "Moderna · 默沙东",
+     "co_en": "Moderna · Merck",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "ongoing",
+     "zh": "术后辅助随机二期 INTerpath-004（272 人）已停止招募，尚无结果。",
+     "en": "Randomised phase 2 INTerpath-004 after surgery (272 patients) has finished enrolling; no results yet.",
+     "trials": [
+      [
+       "NCT06307431",
+       "INTerpath-004",
+       "INTerpath-004",
+       "术后辅助",
+       "After surgery"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "breast",
+   "zh": "乳腺癌",
+   "en": "Breast",
+   "global": [
+    2434087,
+    693660
+   ],
+   "cn": [
+    35.72,
+    7.5
+   ],
+   "us": [
+    324580,
+    42670
+   ],
+   "surv": [
+    75,
+    87,
+    92
+   ],
+   "stage": [
+    99,
+    87,
+    33
+   ],
+   "aapc": -1.2,
+   "trend_zh": "全球新发病例第二多，但美国五年生存率已达 92%，局部期接近 100%。美国死亡率近十年每年降 1.8%；远处转移的五年生存率仍只有 34%。",
+   "trend_en": "The second most diagnosed cancer worldwide, but US five-year survival has reached 92% and is close to 100% when localised. The US death rate has fallen 1.8% a year over the last decade; after distant spread five-year survival is still only 34%.",
+   "programs": [
+    {
+     "name": "GLSI-100（GP2）",
+     "name_en": "GLSI-100 (GP2)",
+     "co": "Greenwich LifeSciences",
+     "kind_zh": "HER2 多肽疫苗",
+     "kind_en": "HER2 peptide vaccine",
+     "st": "ongoing",
+     "zh": "HER2 阳性术后高危患者的三期 FLAMINGO-01 在进行，2026 年 7 月调整了中期分析设计，尚无对照结果。公司公布的开放标签组数据没有对照组，不能算疗效证据。",
+     "en": "Phase 3 FLAMINGO-01 in high-risk HER2-positive patients after surgery is under way; its interim design was revised in July 2026 and there is no controlled result yet. The open-label arm figures the company has released have no control group and are not evidence of efficacy.",
+     "src": "Greenwich, 2026-07",
+     "url": "https://www.biospace.com/press-releases/greenwich-lifesciences-provides-clinical-updates-on-flamingo-01",
+     "trials": [
+      [
+       "NCT05232916",
+       "FLAMINGO-01",
+       "FLAMINGO-01",
+       "HER2 阳性术后",
+       "HER2-positive, after surgery"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "melanoma",
+   "zh": "黑色素瘤",
+   "en": "Melanoma",
+   "global": [
+    337969,
+    58398
+   ],
+   "cn": [
+    0.88,
+    0.54
+   ],
+   "us": [
+    112000,
+    8510
+   ],
+   "surv": [
+    82,
+    91,
+    95
+   ],
+   "stage": [
+    99,
+    76,
+    35
+   ],
+   "aapc": -2.8,
+   "trend_zh": "免疫治疗改变最大的癌症：ACS 统计美国死亡率在 2013–2017 年每年降近 6%，近十年平均每年降 3.3%；远处转移的五年生存率现为 34%。这也是癌症疫苗第一个在三期成功的地方。",
+   "trend_en": "The cancer most changed by immunotherapy: the ACS reports the US death rate fell almost 6% a year in 2013–17, and it has fallen 3.3% a year on average over the last decade; five-year survival after distant spread is now 34%. It is also where a cancer vaccine first succeeded in phase 3.",
+   "programs": [
+    {
+     "name": "intismeran autogene",
+     "co": "Moderna · 默沙东",
+     "co_en": "Moderna · Merck",
+     "kind_zh": "个体化 mRNA 疫苗",
+     "kind_en": "Personalised mRNA vaccine",
+     "st": "pos",
+     "zh": "IIB–IV 期术后三期 INTerpath-001：复发或死亡风险降低 42%（HR 0.58），2 年无复发生存 82.2% 对 70.0%，远处转移或死亡风险降低 38%；总生存尚不成熟（HR 0.77，不显著）。第一个在三期成功的 mRNA 癌症疗法，计划 2026 年底前向 FDA 申报。",
+     "en": "Phase 3 INTerpath-001 after surgery for stage IIB–IV: risk of recurrence or death down 42% (HR 0.58), two-year recurrence-free survival 82.2% vs 70.0%, distant metastasis or death down 38%; overall survival immature (HR 0.77, not significant). The first mRNA cancer therapy to succeed in phase 3; a US filing is planned by the end of 2026.",
+     "src": "NEJM; ESMO 2026",
+     "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609762",
+     "trials": [
+      [
+       "NCT05933577",
+       "INTerpath-001",
+       "INTerpath-001",
+       "IIB–IV 期术后",
+       "Stage IIB–IV, after surgery"
+      ],
+      [
+       "NCT06961006",
+       "INTerpath-012",
+       "INTerpath-012",
+       "晚期一线",
+       "Advanced, first line"
+      ]
+     ]
+    },
+    {
+     "name": "Cylembio（IO102-IO103）",
+     "name_en": "Cylembio (IO102-IO103)",
+     "co": "IO Biotech",
+     "kind_zh": "现成多肽疫苗",
+     "kind_en": "Off-the-shelf peptide vaccine",
+     "st": "neg",
+     "zh": "晚期一线三期无进展生存以微弱差距未达统计学显著，FDA 2025 年 9 月建议不要据此申报；公司 2026 年申请破产清算。",
+     "en": "The first-line phase 3 narrowly missed statistical significance on progression-free survival; in September 2025 the FDA advised against filing on it, and the company went into bankruptcy in 2026.",
+     "src": "Fierce Biotech, 2026",
+     "url": "https://www.fiercebiotech.com/biotech/after-reeling-fda-refusal-io-biotech-surrenders-bankruptcy",
+     "trials": [
+      [
+       "NCT05155254",
+       "IOB-013",
+       "IOB-013",
+       "晚期一线",
+       "Advanced, first line"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "prostate",
+   "zh": "前列腺癌",
+   "en": "Prostate",
+   "global": [
+    1546112,
+    419849
+   ],
+   "cn": [
+    13.42,
+    4.75
+   ],
+   "us": [
+    333830,
+    36320
+   ],
+   "surv": [
+    68,
+    97,
+    98
+   ],
+   "stage": [
+    99,
+    99,
+    38
+   ],
+   "aapc": -0.6,
+   "trend_zh": "美国五年生存率 98%；ACS 统计死亡率比 1993 年峰值低 53%，靠 PSA 筛查和新药，但近十年降幅放缓到每年 0.8%。远处转移的五年生存率 40%。",
+   "trend_en": "US five-year survival is 98%; the ACS puts the death rate 53% below its 1993 peak thanks to PSA screening and new drugs, but the decline has slowed to 0.8% a year over the last decade. Five-year survival after distant spread is 40%.",
+   "programs": [
+    {
+     "name": "Provenge（sipuleucel-T）",
+     "name_en": "Provenge (sipuleucel-T)",
+     "co": "Dendreon",
+     "kind_zh": "个体化细胞疫苗",
+     "kind_en": "Personalised cell vaccine",
+     "st": "approved",
+     "zh": "2010 年获批，第一个用于实体瘤治疗的癌症疫苗。三期 IMPACT（转移性去势抵抗）：中位总生存 25.8 对 21.7 个月，死亡风险降低 22%（HR 0.78）。",
+     "en": "Approved in 2010, the first therapeutic cancer vaccine for a solid tumour. Phase 3 IMPACT (metastatic castration-resistant): median overall survival 25.8 vs 21.7 months, risk of death down 22% (HR 0.78).",
+     "src": "NEJM 2010",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20818862/",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "nhl",
+   "zh": "非霍奇金淋巴瘤",
+   "en": "Non-Hodgkin lymphoma",
+   "global": [
+    562793,
+    234903
+   ],
+   "cn": null,
+   "us": [
+    79320,
+    19970
+   ],
+   "surv": [
+    47,
+    56,
+    74
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率从 47% 升到 74%，美国死亡率近十年每年降 2.7%。ACS 统计美国发病率过去十年每年下降约 1%。中国每年约 3.9 万人死于非霍奇金淋巴瘤。",
+   "trend_en": "Five-year survival rose from 47% to 74%, and the US death rate has fallen 2.7% a year over the last decade. The ACS reports US incidence falling about 1% a year. About 39,000 people a year die of it in China.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "hodgkin",
+   "zh": "霍奇金淋巴瘤",
+   "en": "Hodgkin lymphoma",
+   "global": [
+    84495,
+    19515
+   ],
+   "cn": null,
+   "us": [
+    8920,
+    1100
+   ],
+   "surv": [
+    72,
+    84,
+    89
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "五年生存率从 73% 升到 89%。ACS 指出它在青少年中比非霍奇金淋巴瘤常见得多，儿童中则相反。全球每年约 2 万人死亡，中国约 1,800 人。",
+   "trend_en": "Five-year survival rose from 73% to 89%. The ACS notes it is far more common than non-Hodgkin lymphoma in adolescents, the reverse of children. About 20,000 people a year die of it worldwide, about 1,800 in China.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "thyroid",
+   "zh": "甲状腺癌",
+   "en": "Thyroid",
+   "global": [
+    959281,
+    48070
+   ],
+   "cn": [
+    46.61,
+    1.16
+   ],
+   "us": [
+    45240,
+    2320
+   ],
+   "surv": [
+    92,
+    95,
+    98
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "致死率最低的癌种：美国五年生存率 98%，全球死亡/新发比只有 5%。中国每年新发 57 万、死亡 1.3 万，新发数是死亡数的 40 多倍。ACS 统计美国发病率 1998–2009 年每年涨 7.2%，2013 年以后每年降 1.4%，一般认为升降主要反映影像检查发现了多少小肿瘤。",
+   "trend_en": "The least deadly cancer here: US five-year survival is 98% and worldwide deaths are 5% of new cases. China has 570,000 new cases and 13,000 deaths a year, more than 40 diagnoses per death. The ACS reports US incidence rose 7.2% a year in 1998–2009 and has fallen 1.4% a year since 2013, swings generally thought to track how many small tumours imaging picks up.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "oral",
+   "zh": "口腔癌和咽癌",
+   "en": "Oral cavity & pharynx",
+   "global": [
+    651556,
+    295679
+   ],
+   "cn": [
+    6.51,
+    3.52
+   ],
+   "us": [
+    60480,
+    13150
+   ],
+   "surv": [
+    53,
+    58,
+    69
+   ],
+   "stage": null,
+   "aapc": 0.8,
+   "trend_zh": "五年生存率从 54% 升到 70%，ACS 认为部分原因是吸烟相关的病例减少、预后较好的 HPV 相关病例增多。但美国与 HPV 相关的舌、扁桃体和口咽癌发病每年增 1.9%，死亡率自 2009 年起每年升约 2%（ACS 2026）。全球和中国数字为唇和口腔、口咽、下咽三项相加，不含鼻咽；美国生存率和死亡率含鼻咽。",
+   "trend_en": "Five-year survival rose from 54% to 70%, partly, the ACS says, because smoking-related cases have fallen and HPV-related cases, which do better, have risen. But US incidence of HPV-linked tongue, tonsil and oropharynx cancers is rising 1.9% a year and their death rate about 2% a year since 2009 (ACS 2026). World and China figures add lip and oral cavity, oropharynx and hypopharynx, excluding nasopharynx; US survival and death rates include it.",
+   "programs": [
+    {
+     "name": "HPV 疫苗（Gardasil 9）",
+     "name_en": "HPV vaccine (Gardasil 9)",
+     "co": "默沙东",
+     "co_en": "Merck",
+     "kind_zh": "预防性疫苗",
+     "kind_en": "Preventive vaccine",
+     "st": "prevent",
+     "zh": "2020 年 FDA 加速批准 Gardasil 9 用于预防 HPV 引起的口咽癌和其他头颈癌，依据是预防 HPV 感染的数据；能否降低口咽癌发病，还没有直接的试验结果。ACS 指出，与 HPV 相关的舌、扁桃体和口咽癌在口腔癌中的占比已从 37% 升到 58%。",
+     "en": "In 2020 the FDA gave Gardasil 9 accelerated approval to prevent HPV-caused oropharyngeal and other head and neck cancers, on the strength of infection-prevention data; no trial has yet shown directly that it lowers oropharyngeal cancer rates. The ACS notes the HPV-linked share of oral cancers (tongue, tonsil, oropharynx) has risen from 37% to 58%.",
+     "src": "FDA",
+     "src_en": "FDA",
+     "url": "https://www.fda.gov/vaccines-blood-biologics/vaccines/gardasil-9",
+     "trials": []
+    },
+    {
+     "name": "PDS0101（Versamune HPV）",
+     "name_en": "PDS0101 (Versamune HPV)",
+     "co": "PDS Biotech",
+     "co_en": "PDS Biotech",
+     "kind_zh": "HPV16 治疗性多肽疫苗",
+     "kind_en": "Therapeutic HPV16 peptide vaccine",
+     "st": "stop",
+     "zh": "单臂二期 VERSATILE-002（无对照组）中，联合帕博利珠单抗一线治疗 HPV16 阳性复发或转移性头颈鳞癌，PD-L1 CPS≥1 的患者中位总生存 39.3 个月。但随机三期 VERSATILE-003 只入组 12 人，2026 年 8 月因公司资金不足终止，公司称与安全性和疗效无关，PDS0101 转为寻找合作方。",
+     "en": "In the single-arm phase 2 VERSATILE-002 (no control arm), first-line PDS0101 with pembrolizumab gave median overall survival of 39.3 months in HPV16-positive recurrent or metastatic head and neck cancer with PD-L1 CPS ≥1. But the randomised phase 3 VERSATILE-003 was stopped in August 2026 after 12 patients, for lack of money; the company said safety and efficacy were not the reason and is seeking a partner for PDS0101.",
+     "src": "OncLive",
+     "src_en": "OncLive",
+     "url": "https://www.onclive.com/view/phase-3-versatile-003-trial-of-pds0101-in-hnscc-is-discontinued",
+     "trials": [
+      [
+       "NCT06790966",
+       "VERSATILE-003",
+       "VERSATILE-003",
+       "一线 HPV16+ 复发/转移头颈癌",
+       "1L HPV16+ recurrent/metastatic head & neck",
+       "TERMINATED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "larynx",
+   "zh": "喉癌",
+   "en": "Larynx",
+   "global": [
+    193937,
+    96619
+   ],
+   "cn": [
+    2.95,
+    1.69
+   ],
+   "us": [
+    12290,
+    3960
+   ],
+   "surv": [
+    66,
+    66,
+    62
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "少数五年生存率不升反降的癌种：1970 年代 67%，现在 62%。全球死亡/新发比约 50%。主要危险因素是吸烟和饮酒。",
+   "trend_en": "One of the few cancers whose five-year survival has gone down: 67% in the 1970s, 62% now. Worldwide, deaths are about half of new cases. Smoking and drinking are the main risks.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "uterus",
+   "zh": "子宫内膜癌（子宫体）",
+   "en": "Uterine corpus (endometrial)",
+   "global": [
+    434620,
+    100680
+   ],
+   "cn": [
+    7.77,
+    1.35
+   ],
+   "us": [
+    68270,
+    14450
+   ],
+   "surv": [
+    87,
+    84,
+    81
+   ],
+   "stage": null,
+   "aapc": 1.6,
+   "trend_zh": "少数生存率和死亡率都在变差的癌种。五年生存率从 88% 降到 81%，ACS 指出原因是恶性程度更高的非子宫内膜样亚型占比从 9% 升到 21%；美国死亡率近十年每年升 1.1%（ACS 按美国标准人口算是 1.6%）。ACS 统计黑人女性五年生存率只有 63%，死亡率约为其他女性的两倍。",
+   "trend_en": "One of the few cancers getting worse on both counts. Five-year survival fell from 88% to 81%, which the ACS attributes to more aggressive non-endometrioid subtypes growing from 9% to 21% of cases; the US death rate has risen 1.1% a year over the last decade (1.6% on the ACS's US standard population). The ACS reports Black women's five-year survival at 63% and their death rate about twice that of other women.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "myeloma",
+   "zh": "多发性骨髓瘤",
+   "en": "Multiple myeloma",
+   "global": [
+    196157,
+    119029
+   ],
+   "cn": null,
+   "us": [
+    36000,
+    10850
+   ],
+   "surv": [
+    25,
+    32,
+    62
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "进步最大的血液肿瘤之一：五年生存率 1975–77 年 24%、1990 年代中期 33%，现在 64%，ACS 将其归功于靶向和免疫治疗药物；美国死亡率近十年每年降 3.0%。全球死亡/新发比仍有 61%。",
+   "trend_en": "One of the biggest gains in blood cancers: five-year survival was 24% in 1975–77 and 33% in the mid-1990s, and is 64% now, which the ACS credits to targeted immunotherapy drugs; the US death rate has fallen 3.0% a year over the last decade. Worldwide, deaths are still 61% of new cases.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "testis",
+   "zh": "睾丸癌",
+   "en": "Testicular",
+   "global": [
+    70714,
+    9240
+   ],
+   "cn": [
+    0.35,
+    0.08
+   ],
+   "us": [
+    9810,
+    630
+   ],
+   "surv": [
+    83,
+    96,
+    95
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "多见于年轻男性，五年生存率 95%，1990 年代已达到 96%。全球死亡/新发比 13%。美国死亡率基数很低（每 10 万人约 0.26），近十年的上升要谨慎看待。",
+   "trend_en": "Mostly a cancer of young men, with five-year survival of 95%, a level already reached in the 1990s (96%). Worldwide, deaths are 13% of new cases. The US death rate is tiny (about 0.26 per 100,000), so its recent rise should be read with caution.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "nasopharynx",
+   "zh": "鼻咽癌",
+   "en": "Nasopharyngeal",
+   "global": [
+    119750,
+    62060
+   ],
+   "cn": [
+    5.1,
+    2.84
+   ],
+   "us": null,
+   "surv": [
+    null,
+    null,
+    null
+   ],
+   "stage": [
+    86,
+    79,
+    40
+   ],
+   "aapc": null,
+   "trend_zh": "中国是鼻咽癌高发地：每年新发 4.9 万、死亡 2.6 万，占全球死亡（6.2 万）的四成多，以华南最集中，与 EB 病毒感染密切相关。SEER 不单列鼻咽癌的生存率；美国癌症协会按确诊时分期公布：局部期 86%，远处转移 40%。",
+   "trend_en": "China is the centre of this cancer: 49,000 new cases and 26,000 deaths a year, over 40% of the world's 62,000 deaths, concentrated in the south and closely tied to Epstein-Barr virus. SEER does not report its survival separately; the American Cancer Society gives 86% when localised and 40% when distant.",
+   "programs": [
+    {
+     "name": "特瑞普利单抗（Loqtorzi）",
+     "name_en": "Toripalimab (Loqtorzi)",
+     "co": "君实生物",
+     "co_en": "Junshi Biosciences",
+     "kind_zh": "PD-1 抗体（不是疫苗）",
+     "kind_en": "PD-1 antibody (not a vaccine)",
+     "st": "approved",
+     "zh": "三期 JUPITER-02（289 人，复发或转移性鼻咽癌一线）：联合吉西他滨和顺铂，死亡风险降低 37%（HR 0.63）；对照组中位总生存 33.7 个月，试验组未达到。2023 年 10 月获 FDA 批准，是美国首个鼻咽癌药物。EB 病毒疫苗（MVA-EBNA1/LMP2、mRNA、树突细胞疫苗）仍在一、二期，没有后期结果。",
+     "en": "Phase 3 JUPITER-02 (289 patients, first-line recurrent or metastatic disease): added to gemcitabine and cisplatin, it cut the risk of death by 37% (HR 0.63); median overall survival was 33.7 months with placebo and not reached with toripalimab. FDA-approved in October 2023, the first US drug for nasopharyngeal cancer. Epstein-Barr virus vaccines (MVA-EBNA1/LMP2, mRNA, dendritic cell) are still in phase 1–2 with no late-stage results.",
+     "src": "JAMA；FDA",
+     "src_en": "JAMA; FDA",
+     "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-toripalimab-tpzi-nasopharyngeal-carcinoma",
+     "trials": [
+      [
+       "NCT03581786",
+       "JUPITER-02",
+       "JUPITER-02",
+       "一线复发/转移鼻咽癌",
+       "1L recurrent/metastatic NPC"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gallbladder",
+   "zh": "胆囊癌和胆道癌",
+   "en": "Gallbladder & biliary",
+   "global": [
+    126384,
+    92029
+   ],
+   "cn": [
+    3.11,
+    2.45
+   ],
+   "us": [
+    12640,
+    4590
+   ],
+   "surv": [
+    null,
+    null,
+    null
+   ],
+   "stage": [
+    67,
+    29,
+    4
+   ],
+   "aapc": null,
+   "trend_zh": "最难治的癌种之一：全球死亡/新发比 73%。多数在晚期才发现，局部期五年生存率 66%，远处转移只有 4%。SEER 的胆囊癌生存率从 2000 年起算，当时 15%，现在 22%。美国死亡率趋势含其他胆道癌。",
+   "trend_en": "Among the hardest to treat: worldwide deaths are 73% of new cases. Most are found late; five-year survival is 66% when localised and only 4% when distant. SEER's gallbladder survival series starts in 2000, at 15%; it is 22% now. The US death-rate trend includes other biliary cancers.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ]
+  },
+  {
+   "key": "mesothelioma",
+   "zh": "间皮瘤",
+   "en": "Mesothelioma",
+   "global": [
+    27350,
+    22715
+   ],
+   "cn": null,
+   "us": null,
+   "surv": [
+    null,
+    null,
+    15
+   ],
+   "stage": [
+    23,
+    15,
+    11
+   ],
+   "aapc": null,
+   "trend_zh": "全球死亡/新发比 83%，是本页最高的。绝大多数与石棉接触有关，从接触到发病常隔几十年。美国五年生存率 16%，即使在局部期也只有 23%；SEER 数据从 2000 年起算。中国每年约 1,800 人死于间皮瘤。",
+   "trend_en": "Worldwide deaths are 83% of new cases, the highest on this page. Most cases trace back to asbestos, often decades earlier. US five-year survival is 16%, and only 23% even when localised; SEER's series starts in 2000. About 1,800 people a year die of it in China.",
+   "programs": [
+    {
+     "name": "MesoPher",
+     "name_en": "MesoPher",
+     "co": "Amphera",
+     "co_en": "Amphera",
+     "kind_zh": "树突细胞疫苗",
+     "kind_en": "Dendritic cell vaccine",
+     "st": "neg",
+     "zh": "二/三期 DENIM（176 人，一线化疗后未进展的胸膜间皮瘤）：中位总生存 16.8 个月，对照组（最佳支持治疗）18.3 个月，没有改善（Lancet Oncology，2024）。",
+     "en": "Phase 2/3 DENIM (176 patients with pleural mesothelioma not progressing after first-line chemotherapy): median overall survival 16.8 months against 18.3 months with best supportive care, no improvement (Lancet Oncology, 2024).",
+     "src": "ASCO Post",
+     "src_en": "ASCO Post",
+     "url": "https://ascopost.com/articles/2024/06-june/dendritic-cell-therapy-in-pleural-mesothelioma/",
+     "trials": [
+      [
+       "NCT03610360",
+       "DENIM",
+       "DENIM",
+       "化疗后维持治疗",
+       "Maintenance after chemotherapy"
+      ]
+     ]
+    }
+   ],
+   "surv_note_zh": "胸膜，2015–21",
+   "surv_note_en": "pleural, 2015–21"
+  },
+  {
+   "key": "bone",
+   "zh": "骨癌",
+   "en": "Bone & joint",
+   "global": null,
+   "cn": null,
+   "us": [
+    4110,
+    2210
+   ],
+   "surv": [
+    null,
+    null,
+    69
+   ],
+   "stage": null,
+   "aapc": null,
+   "trend_zh": "原发骨癌很少见，不在 GLOBOCAN 分类内，人数用美国癌症协会的 2026 年预计：美国新发 4,110 例、死亡 2,210 例。五年生存率从 1970 年代的 53% 升到 69%。其他癌症转移到骨头不算骨癌。",
+   "trend_en": "Primary bone cancer is rare and not a GLOBOCAN category, so the counts are the American Cancer Society's 2026 estimate: 4,110 new US cases and 2,210 deaths. Five-year survival rose from 53% in the 1970s to 69%. Other cancers that spread to bone do not count.",
+   "programs": [
+    {
+     "name": "—",
+     "co": "—",
+     "kind_zh": "",
+     "kind_en": "",
+     "st": "none",
+     "zh": "暂无已公布结果的后期疫苗试验。",
+     "en": "No late-stage vaccine trial has reported.",
+     "trials": []
+    }
+   ],
+   "surv_note_zh": "SEER 2016–22",
+   "surv_note_en": "SEER 2016–22"
+  }
+ ],
+ "stocks": [
+  [
+   "MRNA",
+   "Moderna",
+   "Moderna",
+   "intismeran（黑色素瘤三期成功）",
+   "intismeran (melanoma phase 3 success)"
+  ],
+  [
+   "MRK",
+   "默沙东",
+   "Merck",
+   "intismeran 合作方，Keytruda",
+   "intismeran partner, Keytruda"
+  ],
+  [
+   "RVMD",
+   "Revolution Medicines",
+   "Revolution Medicines",
+   "daraxonrasib（胰腺癌，已获批）",
+   "daraxonrasib (pancreatic, approved)"
+  ],
+  [
+   "BNTX",
+   "BioNTech",
+   "BioNTech",
+   "autogene cevumeran",
+   "autogene cevumeran"
+  ],
+  [
+   "SLS",
+   "SELLAS",
+   "SELLAS",
+   "GPS（白血病三期成功）",
+   "GPS (AML phase 3 success)"
+  ],
+  [
+   "GLSI",
+   "Greenwich LifeSciences",
+   "Greenwich LifeSciences",
+   "GLSI-100（乳腺癌三期）",
+   "GLSI-100 (breast phase 3)"
+  ],
+  [
+   "ELTX",
+   "Elicio",
+   "Elicio",
+   "ELI-002（胰腺癌二期失败）",
+   "ELI-002 (pancreatic phase 2 failed)"
+  ]
+ ],
+ "news": [
+  {
+   "date": "2026-12-17",
+   "zh": "Moderna/默沙东的个体化疫苗在膀胱癌随机二期中期分析出现信号，Moderna 股价大涨。",
+   "en": "Moderna/Merck's personalised vaccine showed a signal at an interim look in a randomised bladder cancer phase 2; Moderna shares jumped.",
+   "src": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/cancer-vaccine-moderna-merck-see-positive-signs-in-bladder-cancer.html"
+  },
+  {
+   "date": "2026-11-17",
+   "zh": "SELLAS 的 WT1 多肽疫苗 GPS 在 AML 三期达到总生存终点。",
+   "en": "SELLAS's WT1 peptide vaccine GPS met its overall-survival endpoint in an AML phase 3.",
+   "src": "CancerNetwork",
+   "url": "https://www.cancernetwork.com/view/galinpepimut-s-improves-overall-survival-in-phase-3-aml-maintenance-trial"
+  },
+  {
+   "date": "2026-10",
+   "zh": "INTerpath-001 完整数据在 ESMO 主席专场公布并发表于《新英格兰医学杂志》。",
+   "en": "Full INTerpath-001 data at the ESMO Presidential Symposium and in NEJM.",
+   "src": "NEJM",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609762"
+  },
+  {
+   "date": "2026-08-28",
+   "zh": "BioNTech 终止 autogene cevumeran 的结直肠癌二期。",
+   "en": "BioNTech stopped the colorectal phase 2 of autogene cevumeran.",
+   "src": "Pharmaceutical Executive",
+   "url": "https://www.pharmexec.com/view/biontech-terminates-phase-ii-clinical-trial-cevumeran"
+  },
+  {
+   "date": "2026-08-26",
+   "zh": "FDA 批准 Revolution Medicines 的 daraxonrasib 用于既往治疗过的转移性胰腺癌。",
+   "en": "The FDA approved Revolution Medicines' daraxonrasib for previously treated metastatic pancreatic cancer.",
+   "src": "FDA",
+   "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-class-targeted-therapy-metastatic-pancreatic-cancer"
+  },
+  {
+   "date": "2026-08-19",
+   "zh": "INTerpath-001 达到主要终点，第一个在三期成功的 mRNA 癌症疗法。",
+   "en": "INTerpath-001 met its primary endpoint, the first mRNA cancer therapy to succeed in phase 3.",
+   "src": "Business Wire",
+   "url": "https://www.businesswire.com/news/home/20260819675697/en/"
+  },
+  {
+   "date": "2026-06-15",
+   "zh": "Elicio 的 KRAS 疫苗 ELI-002 胰腺癌二期失败，股价跌 47%。",
+   "en": "Elicio's KRAS vaccine ELI-002 failed its pancreatic phase 2; the shares fell 47%.",
+   "src": "Pharmaceutical Executive",
+   "url": "https://www.pharmexec.com/view/elicio-therapeutics-shares-drop-phase-ii-trial-results"
+  },
+  {
+   "date": "2026-04-13",
+   "zh": "daraxonrasib 胰腺癌三期 RASolute 302 顶线：总生存几乎翻倍。",
+   "en": "RASolute 302 topline for daraxonrasib in pancreatic cancer: overall survival nearly doubled.",
+   "src": "Revolution Medicines",
+   "url": "https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-announces-asco-plenary-presentation"
+  }
+ ],
+ "sources": [
+  [
+   "IARC Global Cancer Observatory — Cancer Today (GLOBOCAN), data read through its public API",
+   "https://gco.iarc.who.int/today/"
+  ],
+  [
+   "IARC — Cancer Over Time (WHO Mortality Database), US mortality trends",
+   "https://gco.iarc.who.int/overtime/"
+  ],
+  [
+   "NCI SEER*Explorer — five-year relative survival by year of diagnosis and by stage",
+   "https://seer.cancer.gov/statistics-network/explorer/"
+  ],
+  [
+   "American Cancer Society — Cancer statistics, 2026 (CA Cancer J Clin): trend facts quoted in the text, bone cancer counts",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12798275/"
+  ],
+  [
+   "American Cancer Society — Survival rates for nasopharyngeal cancer",
+   "https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/survival-rates.html"
+  ],
+  [
+   "NEJM — Intismeran autogene plus pembrolizumab in resected melanoma (INTerpath-001)",
+   "https://www.nejm.org/doi/full/10.1056/NEJMoa2609762"
+  ],
+  [
+   "CNBC — INTerpath-005 bladder cancer interim (2026-12-17)",
+   "https://www.cnbc.com/2026/12/17/cancer-vaccine-moderna-merck-see-positive-signs-in-bladder-cancer.html"
+  ],
+  [
+   "FDA — approval of daraxonrasib for metastatic pancreatic cancer",
+   "https://www.fda.gov/news-events/press-announcements/fda-approves-first-class-targeted-therapy-metastatic-pancreatic-cancer"
+  ],
+  [
+   "NEJM — Daraxonrasib in previously treated metastatic pancreatic cancer (RASolute 302)",
+   "https://www.nejm.org/doi/full/10.1056/NEJMoa2605555"
+  ],
+  [
+   "CancerNetwork — Galinpepimut-S phase 3 REGAL in AML",
+   "https://www.cancernetwork.com/view/galinpepimut-s-improves-overall-survival-in-phase-3-aml-maintenance-trial"
+  ],
+  [
+   "NCI — HPV vaccine prevents cervical cancer, Swedish study (NEJM 2020)",
+   "https://www.cancer.gov/news-events/cancer-currents-blog/2020/hpv-vaccine-prevents-cervical-cancer-sweden-study"
+  ],
+  [
+   "Gavi — no invasive cervical cancer in Scottish women vaccinated at 12–13 (JNCI 2024)",
+   "https://www.gavi.org/vaccineswork/vaccine-extremely-effective-no-cases-invasive-cervical-cancer-found-scottish-women"
+  ],
+  [
+   "Taiwan hepatitis B vaccination and liver cancer, 20-year follow-up (JNCI 2009)",
+   "https://www.sciencedaily.com/releases/2009/09/090916173339.htm"
+  ],
+  [
+   "Kantoff et al., Sipuleucel-T in castration-resistant prostate cancer (NEJM 2010)",
+   "https://pubmed.ncbi.nlm.nih.gov/20818862/"
+  ],
+  [
+   "OSE Immunotherapeutics — second positive IDMC for ARTEMIA (2026-02)",
+   "https://live.euronext.com/en/products/equities/company-news/2026-02-26-ose-immunotherapeutics-receives-second-positive-idmc"
+  ],
+  [
+   "Greenwich LifeSciences — FLAMINGO-01 clinical update (2026-07)",
+   "https://www.biospace.com/press-releases/greenwich-lifesciences-provides-clinical-updates-on-flamingo-01"
+  ],
+  [
+   "STAT — Northwest Bio's DCVax-L still awaiting a UK decision (2026-07)",
+   "https://www.statnews.com/2026/07/09/northwest-biotherapeutics-brain-cancer-treatment/"
+  ],
+  [
+   "Fierce Biotech — IO Biotech bankruptcy after FDA refusal",
+   "https://www.fiercebiotech.com/biotech/after-reeling-fda-refusal-io-biotech-surrenders-bankruptcy"
+  ],
+  [
+   "Pharmaceutical Executive — BioNTech terminates colorectal phase 2",
+   "https://www.pharmexec.com/view/biontech-terminates-phase-ii-clinical-trial-cevumeran"
+  ],
+  [
+   "Elicio — AMPLIFY-7P phase 2 results",
+   "https://www.biospace.com/press-releases/elicio-therapeutics-reports-results-from-phase-2-amplify-7p-study-and-outlines-refined-phase-3-development-strategy-for-eli-002-7p-in-adjuvant-pancreatic-cancer"
+  ],
+  [
+   "MSK — pancreatic mRNA vaccine six-year follow-up",
+   "https://mskcc.org/news/can-mrna-vaccines-fight-pancreatic-cancer-msk-clinical-researchers-are-trying-find-out"
+  ],
+  [
+   "ClinicalTrials.gov — trial status, enrolment and dates",
+   "https://clinicaltrials.gov/"
+  ]
+ ]
+}
