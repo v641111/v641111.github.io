@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Quant strategy board: 28 fixed rules in four markets -> data/quant/*.json.
+"""Quant strategy board: 36 fixed rules in five markets -> data/quant/*.json.
 
     python scripts/quant_data.py            # new prices, new figures
     python scripts/quant_data.py --offline  # figures again from the prices in data/quant/raw (testing)
@@ -31,14 +31,14 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "quant")
-US = "SPY QQQ EFA IEF TLT VNQ DBC GLD XLK XLF XLV XLE XLI XLP XLY XLU XLB".split()
+US = "SPY QQQ EFA IEF TLT VNQ DBC GLD SLV XLK XLF XLV XLE XLI XLP XLY XLU XLB".split()
 SECT = "XLK XLF XLV XLE XLI XLP XLY XLU XLB".split()
 FACT = ["MTUM", "VLUE", "QUAL", "USMV"]
 CN = {"CSI": ("510300.SS", "sh510300"), "ZZ5": ("510500.SS", "sh510500"), "CYB": ("159915.SZ", "sz159915"),
       "CGB": ("511010.SS", "sh511010"), "GOLD": ("518880.SS", "sh518880"), "NDX": ("513100.SS", "sh513100")}
-START = {"us": "2006-12-29", "cn": "2013-12-31", "hk": "2013-12-31", "cr": "2015-06-01"}
-COST = {"us": .0005, "cn": .0005, "hk": .001, "cr": .001}
-YEAR = {"us": 252, "cn": 244, "hk": 246, "cr": 365}
+START = {"us": "2006-12-29", "cn": "2013-12-31", "hk": "2013-12-31", "cr": "2015-06-01", "au": "2006-12-29"}
+COST = {"us": .0005, "cn": .0005, "hk": .001, "cr": .001, "au": .0005}
+YEAR = {"us": 252, "cn": 244, "hk": 246, "cr": 365, "au": 252}
 CLOSE = {"us": ("America/New_York", 16, 20), "cn": ("Asia/Shanghai", 15, 10), "hk": ("Asia/Hong_Kong", 16, 20), "cr": ("UTC", 24, 0)}
 LAG, REDO = 2, 10
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -253,7 +253,8 @@ def past(p, k):
 
 def rules(P, rf, C, K, X):
     """id, market, what it is compared with, weights by date."""
-    s, q, b = P.SPY, P.QQQ, X.BTC
+    s, q, b, u = P.SPY, P.QQQ, X.BTC, P.GLD
+    quarter = pd.DataFrame(.25, u.dropna().index, ["SPY", "TLT", "GLD"])   # the fourth quarter is cash
     cash = (1 + rf).cumprod()
     d = pd.DataFrame({"s": past(s, 252), "e": past(P.EFA, 252), "c": past(cash, 252)})
     d = month_ends(d).dropna()
@@ -293,7 +294,15 @@ def rules(P, rf, C, K, X):
         ("turtle", "cr", "BTC", one("BTC", turtle(b))),
         ("vote", "cr", "BTC", one("BTC", sum((b > b.shift(k)) * 1. for k in (30, 60, 120, 200)) / 4)),
         ("bvol", "cr", "BTC", one("BTC", calm(b, 30, .4, 365))),
-        ("rot", "cr", "BTC", strongest(past(wk, 9)))]
+        ("rot", "cr", "BTC", strongest(past(wk, 9))),
+        ("g200", "au", "GLD", one("GLD", u > ma(u, 200))),
+        ("g10m", "au", "GLD", one("GLD", month_ends(u > ma(u, 210)))),
+        ("gtur", "au", "GLD", one("GLD", turtle(u))),
+        ("gsil", "au", "GLD", strongest(month_ends(past(P[["GLD", "SLV"]], 252)), "IEF")),
+        ("gspy", "au", "GLD", strongest(month_ends(past(P[["GLD", "SPY"]], 252)), "IEF")),
+        ("grsi", "au", "GLD", one("GLD", dip(u))),
+        ("gvol", "au", "GLD", one("GLD", calm(u, 20, .15, 252))),
+        ("gperm", "au", "GLD", quarter)]
 
 
 # ---- results
@@ -404,17 +413,17 @@ def read(name, empty):
 def main():
     offline = "--offline" in sys.argv
     P, rf, C, K, X, Q = load(offline)
-    PX, zero = {"us": P, "cn": C, "hk": K, "cr": X}, lambda x: pd.Series(0., x.index)
+    PX, zero = {"us": P, "cn": C, "hk": K, "cr": X, "au": P}, lambda x: pd.Series(0., x.index)
     old = read("page.json", {})
     live = read("live.json", {"start": {}, "log": {}})
     out = {"asof": {}, "start": live["start"], "s": {}, "b": {}}
     all_rules, curves = rules(P, rf, C, K, X), {}
     for mk, px in PX.items():
-        cash, year = rf if mk == "us" else zero(px), YEAR[mk]
+        cash, year = rf if mk in ("us", "au") else zero(px), YEAR[mk]
         R = px.pct_change(fill_method=None)
         idx = R.index[R.index > START[mk]]
         asof = str(idx[-1].date())
-        if old and asof < old["asof"][mk]:
+        if asof < old.get("asof", {}).get(mk, ""):
             raise SystemExit(f"::error::quant: {mk} prices end on {asof}, before what is published")
         out["asof"][mk] = asof
         live["start"].setdefault(mk, asof)
@@ -457,7 +466,7 @@ def main():
             d0 = W.index[ch][-1]
             i0 = W.index.get_loc(d0)
             show = lambda z: {k: round(float(x) * 100) for k, x in z.items() if x > 1e-6}  # noqa: E731
-            out["s"][sid] = dict(m=mk, b=bn, w=stats, y=years(r), now=show(W.iloc[-1]), prev=show(W.iloc[i0 - 1]), since=str(d0.date()))
+            out["s"][sid] = dict(m=mk, b=bn, w=stats, y=years(r), now=show(W.iloc[-1]), prev=show(W.iloc[i0 - 1]), since=str(d0.date()) if i0 and d0 > first else None)
             if set(out["b"][bn]["w"]) - set(stats) or first > idx[0]:      # the benchmark over this rule's own life
                 out["s"][sid]["bw"] = stat(R[bn][r.index].fillna(0), year)
             # the record since launch

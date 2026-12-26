@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""/quant/ and /zh/quant/: 28 well-known trading rules against simply holding, in four markets, and a factor mixer.
+"""/quant/ and /zh/quant/: 36 well-known trading rules against simply holding, in five markets, and a factor mixer.
 
     python scripts/quant_data.py    refreshes data/quant/ (rules, costs and price sources are described there)
     python scripts/gen_quant.py     writes the two pages (offline)
 
-data/quant/page.json is written into the page; the curves (us, cn, hk, cr, f .json) load when they are looked at.
+data/quant/page.json is written into the page; the curves (us, cn, hk, cr, au, f .json) load when they are looked at.
 """
 import json
 import os
@@ -77,6 +77,22 @@ RULES = {
              "Bitcoin volatility target", "The more it swung over the last 30 days, the less is held. Aims for 40% a year, never more than fully in. Checked daily."),
     "rot": ("rot", "比特币以太坊轮动", "每周日比较过去 9 周的涨幅，拿更强的那个；两个都在跌就空仓。2018 年起。",
             "Bitcoin or ether", "Every Sunday, hold the stronger of the two over nine weeks; cash if both fell. From 2018."),
+    "g200": ("trend", "黄金 200 日线", "黄金 ETF 收盘在 200 日均线上方就满仓，跌破就空仓。每天看一次。",
+             "Gold 200-day line", "Fully in when the gold ETF closes above its 200-day average, in cash when it closes below. Checked daily."),
+    "g10m": ("trend", "黄金 10 月线", "每月底看一次，黄金在 10 个月均线上方就满仓，跌破就空仓。比每天看少动很多次。",
+             "Gold 10-month line", "Checked only at month end: fully in above the 10-month average, in cash below. Far fewer trades than the daily rule."),
+    "gtur": ("trend", "黄金海龟突破", "创 20 日新高就买入，创 10 日新低就卖出。只做多，不加仓。",
+             "Gold Turtle breakout", "Buy at a 20-day high, sell at a 10-day low. Long only, no adding."),
+    "gsil": ("rot", "金银轮动", "每月底比较黄金和白银过去一年的涨幅，拿更强的；两个都在跌就换成中期国债。",
+             "Gold or silver", "At month end, hold the stronger of gold and silver over the past year; if both fell, intermediate Treasuries."),
+    "gspy": ("rot", "黄金美股轮动", "每月底比较黄金和标普 500 过去一年的涨幅，拿更强的；两个都在跌就换成中期国债。",
+             "Gold or stocks", "At month end, hold the stronger of gold and the S&P 500 over the past year; if both fell, intermediate Treasuries."),
+    "grsi": ("rev", "黄金超跌反弹", "黄金在 200 日均线上方，而且两日 RSI 跌到 10 以下时买入，站回 5 日均线就卖。",
+             "Gold buy the dip", "Buy when gold is above its 200-day average and its 2-day RSI is under 10; sell once it is back above the 5-day average."),
+    "gvol": ("risk", "黄金控波动", "最近 20 天波动越大，拿得越少，目标是一年 15% 的波动，最多满仓。每天看一次。",
+             "Gold volatility target", "The more it swung over the last 20 days, the less is held. Aims for 15% a year, never more than fully in. Checked daily."),
+    "gperm": ("mix", "永久组合", "标普 500、长期国债、黄金、现金各占 25%，一直这样拿着，不择时。",
+              "Permanent portfolio", "25% each in the S&P 500, long Treasuries, gold and cash, held all the time with no timing."),
 }
 SCHOOLS = {"trend": ("趋势跟踪", "涨起来就拿，跌破就走", "Trend following", "In while it rises, out when it breaks"),
            "rot": ("动量轮动", "谁最近强就拿谁", "Rotation", "Hold whatever has been strongest"),
@@ -84,10 +100,10 @@ SCHOOLS = {"trend": ("趋势跟踪", "涨起来就拿，跌破就走", "Trend fo
            "risk": ("风险控制", "波动大就少拿", "Risk control", "Hold less when it swings more"),
            "mix": ("资产配置", "股票、债券、黄金分散拿", "Allocation", "Stocks, bonds and gold together"),
            "cal": ("日历效应", "按月份买卖", "Calendar", "Trade by the month")}
-MARKETS = {"us": ("美股", "US stocks"), "cn": ("A股", "A-shares"), "hk": ("港股", "Hong Kong"), "cr": ("加密", "Crypto")}
+MARKETS = {"us": ("美股", "US stocks"), "cn": ("A股", "A-shares"), "hk": ("港股", "Hong Kong"), "cr": ("加密", "Crypto"), "au": ("黄金", "Gold")}
 NAMES = {"SPY": ("标普 500", "S&P 500"), "QQQ": ("纳指 100", "Nasdaq-100"), "BTC": ("比特币", "Bitcoin"), "ETH": ("以太坊", "Ether"),
          "EFA": ("海外股票", "Foreign stocks"), "IEF": ("中期国债", "Treasuries 7–10y"), "TLT": ("长期国债", "Treasuries 20y+"), "GLD": ("黄金", "Gold"),
-         "VNQ": ("房地产", "Real estate"), "DBC": ("大宗商品", "Commodities"), "XLK": ("科技", "Technology"), "XLF": ("金融", "Financials"),
+         "VNQ": ("房地产", "Real estate"), "DBC": ("大宗商品", "Commodities"), "SLV": ("白银", "Silver"), "XLK": ("科技", "Technology"), "XLF": ("金融", "Financials"),
          "XLV": ("医疗", "Health care"), "XLE": ("能源", "Energy"), "XLI": ("工业", "Industrials"), "XLP": ("必需消费", "Staples"),
          "XLY": ("可选消费", "Discretionary"), "XLU": ("公用事业", "Utilities"), "XLB": ("材料", "Materials"), "CSI": ("沪深 300", "CSI 300"),
          "ZZ5": ("中证 500", "CSI 500"), "CYB": ("创业板", "ChiNext"), "CGB": ("中国国债", "China gov. bonds"), "GOLD": ("黄金", "Gold"),
@@ -157,8 +173,8 @@ def body(d, zh):
         + '</div><div class="f2"><div class="fx n" id="fv"></div><div><div class="lg" id="fg"></div><div class="cv" id="fx"></div></div></div><p class="fr" id="fr"></p>'
         f'<div class="hd q3"><div><h3 id="qh"></h3><p class="sub">{t("每列是一年，从上到下按当年涨跌排。", "Each column is a year, best at the top.")}</p></div><span id="s4"></span></div><div class="fq" id="fq"></div></section>'
         f'<section class="lk"><details><summary>{t(f"{len(RULES)} 条规则的完整写法", f"All {len(RULES)} rules in words")}</summary>{full}</details><p>'
-        + t("规则都用最常见的参数，没有为了好看去调。收盘后出信号，下一个交易日收盘成交；每次交易美股和 A股扣 0.05%，港股和加密扣 0.1%。股票都用含分红的价格；美股空仓的钱按短期国债计息，其他市场不计息；没有算税和汇率。平均仓位不含国债。因子用 MTUM、VLUE、QUAL、USMV 四只 ETF，“最强”看过去半年涨幅，每月底调一次。每个策略只和它自己做的那个指数比。上线后的实测按当天公布的仓位逐日累计，只往后加，不回头改。过去的表现不代表以后，仅供参考，不构成投资建议。",
-            "Rules use their textbook settings, not tuned to look good. Signals come at the close and trade at the next session's close; each trade costs 0.05% for US and A-shares, 0.1% for Hong Kong and crypto. Stock prices include dividends; idle US cash earns the T-bill rate, elsewhere nothing; taxes and currency moves are left out. Average position excludes bonds. Factors are the ETFs MTUM, VLUE, QUAL and USMV; “strongest” means over the past half year, changed at month end. Each rule is compared only with the index it trades. The record since launch follows the positions published each day and is never revised. Past results do not predict future ones. For information only, not investment advice.")
+        + t("规则都用最常见的参数，没有为了好看去调。收盘后出信号，下一个交易日收盘成交；每次交易美股、A股和黄金扣 0.05%，港股和加密扣 0.1%。股票都用含分红的价格；美股和黄金空仓的钱按短期国债计息，其他市场不计息；没有算税和汇率。平均仓位不含国债。因子用 MTUM、VLUE、QUAL、USMV 四只 ETF，“最强”看过去半年涨幅，每月底调一次。每个策略只和它自己做的那个指数比。上线后的实测按当天公布的仓位逐日累计，只往后加，不回头改。过去的表现不代表以后，仅供参考，不构成投资建议。",
+            "Rules use their textbook settings, not tuned to look good. Signals come at the close and trade at the next session's close; each trade costs 0.05% for US stocks, A-shares and gold, 0.1% for Hong Kong and crypto. Stock prices include dividends; idle cash in the US and gold rules earns the T-bill rate, elsewhere nothing; taxes and currency moves are left out. Average position excludes bonds. Factors are the ETFs MTUM, VLUE, QUAL and USMV; “strongest” means over the past half year, changed at month end. Each rule is compared only with the index it trades. The record since launch follows the positions published each day and is never revised. Past results do not predict future ones. For information only, not investment advice.")
         + "</p></section>")
 
 
@@ -169,9 +185,9 @@ def build(d, lang):
     data = dict(d, t={k: [v[a], v[b], *([warn[k]] if k in warn else [])] for k, v in RULES.items()}, g={k: v[0] for k, v in RULES.items()},
                 sc={k: v[:2] if zh else v[2:] for k, v in SCHOOLS.items()}, order=list(RULES), mk={k: v[0 if zh else 1] for k, v in MARKETS.items()},
                 n={k: v[0 if zh else 1] for k, v in NAMES.items()}, v="".join(x[5:].replace("-", "") for x in d["asof"].values()))
-    title = "量化策略实测：美股、A股、港股、比特币，今天该持有什么 | 珍兴资本" if zh else "Quant Rules Tested: US, A-Share, Hong Kong and Bitcoin | ZX Capital"
-    desc = (f"{len(RULES)} 个经典量化规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股和比特币的回测，和一直持有比收益与最大回撤，每天更新今天的仓位，还能自己组合多因子。" if zh else
-            f"{len(RULES)} classic quant rules (moving averages, momentum rotation, Turtle breakout, volatility targeting, allocation) backtested on US, A-share, Hong Kong and bitcoin markets against simply holding, with today's positions and a factor mixer.")
+    title = "量化策略实测：美股、A股、港股、比特币、黄金，今天该持有什么 | 珍兴资本" if zh else "Quant Rules Tested: Stocks, Bitcoin and Gold | ZX Capital"
+    desc = (f"{len(RULES)} 个经典量化规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币和黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位，还能自己组合多因子。" if zh else
+            f"{len(RULES)} classic quant rules (moving averages, momentum rotation, Turtle breakout, volatility targeting, allocation) backtested on US, A-share and Hong Kong stocks, bitcoin and gold against simply holding, with today's positions and a factor mixer.")
     crumbs = [("首页" if zh else "Home", "/zh/" if zh else "/"), ("量化策略实测" if zh else "Quant Rules, Tested", path)]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
           "itemListElement": [{"@type": "ListItem", "position": n, "name": x, "item": DOMAIN + u} for n, (x, u) in enumerate(crumbs, 1)]}

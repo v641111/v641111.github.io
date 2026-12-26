@@ -21,6 +21,12 @@ English pages exist for most sections under the same paths without /zh (A-share 
 
 ## 黄金
 - [金价看板](https://zxcapitalgroup.com/zh/gold/): 国际金价与人民币克价、历次回撤、实际利率、金银比，和标普500、比特币对比
+- [央行买金](https://zxcapitalgroup.com/zh/gold/central-banks.html): 中国央行每月增持吨数，各国黄金储备排名与近 1 到 25 年的增减，黄金占外汇储备比例，美国黄金存放地
+- [黄金历史价格与通胀](https://zxcapitalgroup.com/zh/gold/history.html): 1913 年以来的金价与扣除通胀后的金价，1968 年以来历次牛熊，各年代、衰退和高通胀时的表现，标普500 与金价之比
+- [黄金期货持仓](https://zxcapitalgroup.com/zh/gold/positions.html): 投机资金净多单每周变化与历史位置，五类交易者多空，拥挤与冷清之后的金价
+- [金矿股与黄金产量](https://zxcapitalgroup.com/zh/gold/miners.html): 国际矿商、特许权公司、中国矿商和金店的涨跌、估值、跟随金价的倍数，各国产量与储量
+- [黄金技术信号](https://zxcapitalgroup.com/zh/gold/signals.html): 均线、动量、支撑阻力，以及信号的历史胜率
+- [金价换算](https://zxcapitalgroup.com/zh/gold/convert.html): 克、盎司、香港两互换，足金、22K、18K 算价，买实物黄金的回本涨幅
 - [黄金ETF](https://zxcapitalgroup.com/zh/gold/etf.html): 美股、港股、A股黄金 ETF 与金矿股 ETF 的费率、规模、收益
 
 ## 比特币
@@ -86,7 +92,7 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [信用卡](https://zxcapitalgroup.com/zh/cards/): 48 张美国信用卡按第一年价值排行，公式和点数估值公开；另有银行账户、里程、酒店和新手指南
 
 ## 量化
-- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 28 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合
+- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合
 
 ## 博客
 - [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法

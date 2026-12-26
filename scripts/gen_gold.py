@@ -7,7 +7,9 @@ import statistics
 import pandas as pd
 
 import assets_calc as ac
+import assets_data as ad
 import gen_btc as gb
+import gold_more
 import zx_ui
 from gen_btc import cls, day, faq, pct, tabs, tone, usd
 
@@ -82,6 +84,9 @@ def build(lang, G, d, hero):
     H += (f'<p class="vd">{T("金价今年", "Gold is ")}<b class="{cls(yt)}">{pct(yt)}</b>{T("，折成人民币是 ", " this year in dollars, and ")}<b class="{cls(yc)}">{pct(yc)}</b>{T(fx, " in yuan" + fx)}{T("。", ". ")}'
           + T(f'它比 {day(G["ath_d"], 1)}的历史高点 <b>${G["ath"]:,.0f}</b> 低 <b>{abs(G["from_ath"]):.1f}%</b>。近一年的年化波动率是 <b>{G["vol1y"]:.0f}%</b>，标普500 是 {ac.vol(spx, 252, 252):.0f}%，比特币是 {ac.vol(btc, 365, 365):.0f}%。',
               f'It is <b>{abs(G["from_ath"]):.1f}%</b> below the record of <b>${G["ath"]:,.0f}</b> set on {day(G["ath_d"], 0)}. Its volatility over the past year is <b>{G["vol1y"]:.0f}%</b>, against {ac.vol(spx, 252, 252):.0f}% for the S&P 500 and {ac.vol(btc, 365, 365):.0f}% for bitcoin.') + "</p>")
+
+    fees = [r["fee"] for r in (d.get("cn") or [])] if zh else [r["fee"] for r in ac.etf_rows(d, [e for e in ad.GOLD_ETFS if e[3] == "us"], {})]
+    H += gold_more.entries(lang, G, min((f for f in fees if f is not None), default=.15 if zh else .1))
 
     # ---- real yields
     E = eras(d)
@@ -194,7 +199,7 @@ def build(lang, G, d, hero):
     desc = T(f"国际金价 ${G['price']:,.0f}，约 ¥{G['cny']:,.0f} 一克，今年 {pct(yt)}，距历史高点 {pct(G['from_ath'])}。每月涨跌、持有多久不亏、每月定投结果、金银比、实际利率，以及股票里配多少黄金。",
              f"Gold is ${G['price']:,.0f} an ounce, {pct(yt)} this year and {pct(G['from_ath'])} from its record. Monthly returns, holding periods, monthly buying, the silver ratio, real yields and gold in a stock portfolio.")
     H = f"<script>var HD={zx_ui.dumps(hero[1])}</script>" + H
-    return gb.write(lang, f"{p}/gold/", title, desc, T("黄金", "Gold"), H, data, qas, G["asof"], js=("price-hero.js",))
+    return gb.write(lang, f"{p}/gold/", title, desc, T("黄金", "Gold"), H, data, qas, G["asof"], js=("price-hero.js",), css=("gold.css",))
 
 
 # ---------------------------------------------------------------- funds

@@ -291,6 +291,13 @@ LLMS_SUB = {"/industry/tesla/": [
     ("fsd.html", "特斯拉 FSD", "付费客户数、已开通的国家和地区、各地价格"),
     ("earnings.html", "特斯拉财报", "各业务收入与毛利、利润率、研发、现金流"),
     ("stock.html", "特斯拉股价与大事", "财报与交付公布后的涨跌、历年涨跌、历次大跌")],
+    "/gold/": [
+    ("central-banks.html", "央行买金", "中国央行每月增持吨数，各国黄金储备排名与近 1 到 25 年的增减，黄金占外汇储备比例，美国黄金存放地"),
+    ("history.html", "黄金历史价格与通胀", "1913 年以来的金价与扣除通胀后的金价，1968 年以来历次牛熊，各年代、衰退和高通胀时的表现，标普500 与金价之比"),
+    ("positions.html", "黄金期货持仓", "投机资金净多单每周变化与历史位置，五类交易者多空，拥挤与冷清之后的金价"),
+    ("miners.html", "金矿股与黄金产量", "国际矿商、特许权公司、中国矿商和金店的涨跌、估值、跟随金价的倍数，各国产量与储量"),
+    ("signals.html", "黄金技术信号", "均线、动量、支撑阻力，以及信号的历史胜率"),
+    ("convert.html", "金价换算", "克、盎司、香港两互换，足金、22K、18K 算价，买实物黄金的回本涨幅")],
     "/industry/memory/": [
     ("dram.html", "DRAM 内存价格", "DDR5、DDR4、GDDR6 每日现货价与合约价，两年每月涨跌，一条内存条的芯片成本，2027 年价格预测"),
     ("nand.html", "NAND 闪存价格", "晶圆现货价与合约价，1TB 固态硬盘的颗粒成本，两年每月涨跌，2027 年价格预测"),
@@ -317,7 +324,7 @@ def llms_sections():
 
 def llms(posts):
     t = LLMS_HEAD + llms_sections()
-    t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 28 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
+    t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
     t += "\n## 博客\n- [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法\n"
     t += "".join(f"- [{p['title']}](https://zxcapitalgroup.com/zh/blog/{p['slug']}.html) ({p['date']}): {p['summary']}\n" for p in posts[:40])
     t += "\n## 关于\n- [关于与数据来源](https://zxcapitalgroup.com/zh/about.html)\n- [站点地图](https://zxcapitalgroup.com/sitemap.xml)\n"

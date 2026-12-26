@@ -31,7 +31,8 @@ CSS = ("btabs.css", "shr.css")
 def tab_list(zh, sec="btc"):
     T = lambda a, b: a if zh else b  # noqa: E731
     if sec == "gold":
-        return [("/gold/", T("金价看板", "Dashboard")), ("/gold/signals.html", T("技术信号", "Signals")), ("/gold/etf.html", T("黄金 ETF", "ETFs"))]
+        return [("/gold/", T("金价看板", "Dashboard")), ("/gold/central-banks.html", T("央行买金", "Central banks")), ("/gold/history.html", T("历史与通胀", "History")), ("/gold/positions.html", T("期货持仓", "Positions")),
+                ("/gold/miners.html", T("金矿股", "Miners")), ("/gold/etf.html", T("黄金 ETF", "ETFs")), ("/gold/signals.html", T("技术信号", "Signals")), ("/gold/convert.html", T("金价换算", "Calculator"))]
     return [("/btc/", T("比特币看板", "Dashboard")), ("/btc/signals.html", T("技术信号", "Signals")), ("/btc/etf.html", T("比特币 ETF", "ETFs")),
             ("/btc/exchanges.html", T("交易所", "Exchanges")), ("/btc/arbitrage.html", T("套利", "Arbitrage")), ("/crypto/", T("加密行情", "Crypto prices")), ("/defi/", T("DeFi 收益", "DeFi yields"))]
 
@@ -99,7 +100,7 @@ def seg(i, opts, on=0):
     return f'<div class="sg" id="{i}">' + "".join(f'<button type="button" data-v="{v}"{" class=on" if n == on else ""}>{t}</button>' for n, (v, t) in enumerate(opts)) + "</div>"
 
 
-def write(lang, path, title, desc, name, body, data, qas, asof, js=()):
+def write(lang, path, title, desc, name, body, data, qas, asof, js=(), css=()):
     """The shell shared by the bitcoin and gold sections (the path says which)."""
     zh = lang == "zh"
     p = "/zh" if zh else ""
@@ -109,10 +110,10 @@ def write(lang, path, title, desc, name, body, data, qas, asof, js=()):
     trail = [("首页" if zh else "Home", p + "/"), (("黄金" if zh else "Gold") if gold else ("比特币" if zh else "Bitcoin"), p + top)] + ([(name, path)] if q != top else [])
     ld = seo.ld({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": DOMAIN + path, "isAccessibleForFree": True,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}}, trail, qas, asof)
-    menu = "/btc/arbitrage.html" if "arbitrage" in q or "stablecoin" in q else q
+    menu = "/btc/arbitrage.html" if "arbitrage" in q or "stablecoin" in q else "/gold/" if gold and q not in ("/gold/etf.html", "/gold/signals.html") else q
     if gold:
         data = dict(data, au=1)
-    zx_ui.page(lang, title, desc[:155], path, f'<main class="bt{" au" if gold else ""}">{body}</main>', "btc", data, menu, ld, extra_js=js, css=CSS)
+    zx_ui.page(lang, title, desc[:155], path, f'<main class="bt{" au" if gold else ""}">{body}</main>', "btc", data, menu, ld, extra_js=js, css=(*CSS, *css))
     return path
 
 
