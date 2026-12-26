@@ -8,6 +8,7 @@ the three kinds of chip; news and what comes next.
 Look: assets/zx/memory.css and memory.js. G is the gen_industry module.
 """
 import datetime
+import datetime as dt
 
 import zx_ui
 
@@ -20,6 +21,8 @@ KIND = {"spot": ("现货", "Spot"), "contract": ("合约", "Contract"), "earning
 PAIRS = [("DDR5 16Gb", "ddr5_16g_contract", "ddr5_16g_spot"), ("DDR4 8Gb", "ddr4_8g_contract", "ddr4_8g_spot"),
          ("DDR4 16Gb", "ddr4_16g_contract", "ddr4_16g_spot"), ("NAND 64Gb MLC", "nand_64_contract", "mlc_64g_spot")]
 SPOT = [("DDR5 16Gb (2Gx8) 4800/5600", "DDR5 16Gb"), ("DDR4 16Gb (2Gx8) 3200", "DDR4 16Gb"), ("DDR4 8Gb (1Gx8) 3200", "DDR4 8Gb"), ("DDR4 8Gb (1Gx8) eTT", "DDR4 8Gb eTT")]
+# products with dated prints between the month-ends (Page.prints)
+DATED = {"ddr5_16g_spot": "DDR5 16Gb (2Gx8) 4800/5600", "ddr4_16g_spot": "DDR4 16Gb (2Gx8) 3200", "ddr4_8g_spot": "DDR4 8Gb (1Gx8) 3200", "wafer_512_spot": "512Gb TLC", "wafer_256_spot": "256Gb TLC"}
 MEMBER = ["ddr5_16g_spot", "ddr5_16g_contract", "ddr5_8gb_sodimm_contract", "ddr4_16g_spot", "ddr4_16g_contract", "ddr4_8g_spot", "ddr4_8g_contract", "gddr6_8g_spot",
           "wafer_512_spot", "wafer_256_spot", "mlc_64g_spot", "nand_128_contract", "nand_64_contract"]
 
@@ -159,7 +162,11 @@ class Page:
         n = len(self.ms) + 1
         rows = []
         for k in self.ids:
-            v = self.series(k)
+            v = list(self.series(k))
+            if k in DATED:  # the high can fall inside a month: that month then shows it
+                hi, hd = max(((p, d) for d, p in self.prints(DATED[k]).items() if d[:7] in self.ms), default=(0, ""))
+                if hi > max(x for x in v if x is not None):
+                    v[self.ms.index(hd[:7])] = hi
             top = max(x for x in v if x is not None)
             i = v.index(top)
             cur = self.cur(k)
@@ -254,32 +261,55 @@ class Page:
                 f'<div class="ro n" id="vr"></div><svg id="vs" role="img" aria-label="{T("合约价与现货价", "Contract and spot price")}"></svg>'
                 "</section>")
 
+    def prints(self, nm):
+        """{date: price} of one product: archived boards, then the daily table."""
+        out = {}
+        for box in ("past", "days", "wafer"):
+            out.update({d: r[nm] for d, r in (self.HJ.get(box) or {}).items() if r.get(nm)})
+        return dict(sorted(out.items()))
+
     def latest(self, grp):
-        """The newest spot prints of one group, each with its recent path."""
+        """The newest spot prints of one group; the reader picks how far back to look (memory.js draws the other spans)."""
         T, N = self.T, self.M["spot_now"]
-        cells = ""
         if grp == "DRAM":
-            days = sorted(self.H)[-22:]
             got = {r[0]: r for r in N["rows"]}
-            rows = [(short, got[full][1], got[full][2], [self.H[d].get(full) for d in days]) for full, short in SPOT if full in got]
-            t = T(f"{self.day(N['date'])}，和前一交易日比。线是 {self.day(days[0])}以来的走势。", f"{self.day(N['date'])}, against the previous session. Lines run from {self.day(days[0])}.")
+            rows = [(short, full, got[full][1], got[full][2]) for full, short in SPOT if full in got]
+            end, last = N["date"], T("较前一交易日", "Last session")
             nt = T("eTT 是没有经过原厂完整测试的颗粒，所以便宜得多。", "eTT chips have not been fully tested by the maker, hence the low price.")
         else:
-            wd = sorted(self.HJ.get("wafer", {}))[-12:]
-            rows = [(f'{nm} {T("晶圆", "wafer")}', v, c, [self.HJ["wafer"][d].get(nm) for d in wd]) for nm, v, c in N["wafer"]]
-            t = T(f"{self.day(N['wafer_date'])}，和前一周比。", f"{self.day(N['wafer_date'])}, against the week before.")
-            nt = T("晶圆按每 512Gb、256Gb、128Gb 的容量计价。", "Wafers are priced per 512Gb, 256Gb or 128Gb of capacity.")
-        for nm, v, c, pts in rows:
-            cells += f'<div><span>{nm}</span><b class="n">{usd(v)}</b><em class="n {cls(c)}">{pct(c)}</em>{self.mini(pts)}</div>'
-        return (f'<section class="tp"><div class="hd"><h2>{T("最新现货价", "Latest spot prices")}</h2>{self.share("sq", T("最新现货", "latest spot prices"))}</div><p class="sub" id="sq-t">{t}</p><div class="sq k{len(rows)}">{cells}</div><p class="nt">{nt}</p></section>')
+            rows = [(f'{nm} {T("晶圆", "wafer")}', nm, v, c) for nm, v, c in N["wafer"]]
+            end, last = N["wafer_date"], T("较前一周", "Last week")
+            nt = T("晶圆按每 512Gb、256Gb、128Gb 的容量计价，每周报一次。", "Wafers are priced per 512Gb, 256Gb or 128Gb of capacity, once a week.")
+        S = [{**self.prints(full), end: v} for _nm, full, v, _c in rows]
+        far = (dt.date.fromisoformat(end) - dt.timedelta(days=385)).isoformat()
+        ds = sorted({d for s in S for d in s if far <= d <= end})
+        self.SQ = dict(d=ds, r=[[s.get(d) for d in ds] for s in S])
+        spans = [(7, T("一周", "1 week")), (30, T("一个月", "1 month")), (91, T("三个月", "3 months")), (365, T("一年", "1 year"))]
+        cells = ""
+        for (nm, _full, v, c), s in zip(rows, S):
+            pts = self.span(s, end, 30)
+            ch, vs = (v / pts[0][1] - 1) * 100, [x for _d, x in pts]
+            cells += (f'<div><span>{nm}</span><b class="n">{usd(v)}</b><em class="n {cls(ch)}">{pct(ch)}</em>{self.mini(pts)}'
+                      f'<small><i>{self.day(pts[0][0])}</i><i>{self.day(end)}</i></small><small class="lo">{T("区间", "Range")} <span class="n">{usd(min(vs))}–{usd(max(vs))}</span></small>'
+                      f'<small>{last} <span class="n {cls(c)}">{pct(c)}</span></small></div>')
+        t = T(f"截至 {self.day(end)}，涨跌和走势按所选时间算。", f"To {self.day(end)}. Changes and lines cover the span you pick.")
+        ctl = '<div class="ctl"><div class="sg" id="sqw">' + "".join(f'<button type="button" data-v="{n}"{" class=on" if n == 30 else ""}>{x}</button>' for n, x in spans) + "</div>" + self.share("sq", T("最新现货", "latest spot prices")) + "</div>"
+        return (f'<section class="tp"><div class="hd"><h2>{T("最新现货价", "Latest spot prices")}</h2>{ctl}</div><p class="sub" id="sq-t">{t}</p><div class="sq k{len(rows)}">{cells}</div><p class="nt">{nt}</p></section>')
 
-    def mini(self, v):
-        pts = [(i, x) for i, x in enumerate(v) if x]
+    @staticmethod
+    def span(s, end, n):
+        """[(date, price)] over the last n days, from the last print on or before the first of them."""
+        a = (dt.date.fromisoformat(end) - dt.timedelta(days=n)).isoformat()
+        before = [d for d in s if d <= a]
+        a = max(before) if before else min(s)
+        return [(d, v) for d, v in sorted(s.items()) if a <= d <= end]
+
+    def mini(self, pts):
         if len(pts) < 2:
             return "<svg></svg>"
         lo, hi = min(x for _, x in pts), max(x for _, x in pts)
-        n = len(v) - 1
-        d = "L".join(f"{i / n * 100:.1f} {27 - (x - lo) / ((hi - lo) or 1) * 24 if hi > lo else 15:.1f}" for i, x in pts)
+        o = [dt.date.fromisoformat(d).toordinal() for d, _ in pts]
+        d = "L".join(f"{(i - o[0]) / (o[-1] - o[0]) * 100:.1f} {27 - (x - lo) / ((hi - lo) or 1) * 24 if hi > lo else 15:.1f}" for i, (_, x) in zip(o, pts))
         return f'<svg viewBox="0 0 100 30" preserveAspectRatio="none" class="{cls((pts[-1][1] / pts[0][1] - 1) * 100) or "fl"}" aria-hidden="true"><path d="M{d}"/></svg>'
 
     # ------------------------------------------------------------ month by month

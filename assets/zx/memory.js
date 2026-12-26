@@ -128,16 +128,28 @@ function coS(W,wide){var C=wide?{r:300,y:370,g:400,gw:130,p:[[640,3],[704,5],[76
   h+=tt(C.r,mid+4,own(sp),wide?13:10,'t','end','font-weight:700');if(wide)h+=tt(C.y,mid+4,c[1].textContent,13,'t','end',hue(c[1]));
   if(gi){var L=parseFloat(gi.style.left)/100*C.gw,w=parseFloat(gi.style.width)/100*C.gw,a=parseFloat(c[2].querySelector('u').style.left)/100*C.gw,b=parseFloat(c[2].querySelector('b').style.left)/100*C.gw;h+=rc(C.g,mid-10,C.gw,8,'#23264f',4)+rc(C.g+L,mid-8,w,4,'#7cd6f0')+'<circle cx="'+(C.g+a)+'" cy="'+(mid-6)+'" r="4" style="fill:#8f92bd"/><circle cx="'+(C.g+b)+'" cy="'+(mid-6)+'" r="4.5" style="fill:#7cd6f0"/>'+tt(C.g,mid+14,c[2].querySelector('small').textContent,11,'m')}
   C.p.forEach(function(p){h+=tt(p[0],mid+4,c[p[1]].textContent,wide?13:14,'t','end',hue(c[p[1]]))});y+=rh});return {h:y+2,html:h}}
-function sqS(W,wide){var n=wide?4:2,g=wide?30:22,w=(W-g*(n-1))/n,H=wide?122:98,h='',C=Q('.sq>div');
+/* ---- latest spot prices over the span the reader picks */
+var SW=30,SN={7:T('近一周','past week'),30:T('近一个月','past month'),91:T('近三个月','past 3 months'),365:T('近一年','past year')};
+function ord(d){return Date.parse(d+'T00:00:00Z')/864e5}
+function spn(k){var s=D.sq,e=s.d.length-1,a=ord(s.d[e])-SW,r=[],i,o;for(i=0;i<=e;i++)if(s.r[k][i]!=null){o=ord(s.d[i]);if(o<=a)r=[];r.push([s.d[i],s.r[k][i],o])}return r}
+function sqD(){Q('.sq>div').forEach(function(c,k){var r=spn(k),n=r.length-1,v=r.map(function(x){return x[1]}),lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),g=(v[n]/v[0]-1)*100,m=Math.abs(g)<.05?'':g>0?'up':'dn',e=c.querySelector('em'),s=c.querySelector('svg'),t=Q('small i',c),R=r[n][2]-r[0][2]||1;
+ e.className='n '+m;e.textContent=Z.pc(g,1);t[0].textContent=SW>300?mo(r[0][0].slice(0,7),1):dy(r[0][0]);c.querySelector('.lo .n').textContent=usd(lo)+'–'+usd(hi);
+ s.setAttribute('class',m||'fl');s.innerHTML='<path d="M'+r.map(function(x){return ((x[2]-r[0][2])/R*100).toFixed(1)+' '+(hi>lo?27-(x[1]-lo)/(hi-lo)*24:15).toFixed(1)}).join('L')+'"/><path class="cu"/>';
+ s.onpointermove=function(ev){var b=s.getBoundingClientRect(),a=r[0][2]+(ev.clientX-b.left)/b.width*R,q=r.reduce(function(p,x){return Math.abs(x[2]-a)<Math.abs(p[2]-a)?x:p});
+  s.lastChild.setAttribute('d','M'+((q[2]-r[0][2])/R*100).toFixed(1)+' 0V30');Z.tip(ev,'<b>'+q[0].slice(0,4)+T('年',' · ')+dy(q[0])+'</b><br>'+usd(q[1])+(q===r[n]?'':T('，到现在 ',', to now ')+Z.pc((v[n]/q[1]-1)*100,1)))};
+ s.onpointerleave=function(){s.lastChild.setAttribute('d','');Z.tip(0,'')}})}
+if(D.sq){Z.seg($('sqw'),function(v){SW=+v;sqD()});sqD()}
+function sqS(W,wide){var n=wide?4:2,g=wide?30:22,w=(W-g*(n-1))/n,H=wide?140:116,h='',C=Q('.sq>div');
  C.forEach(function(d,i){var x=(i%n)*(w+g),y=Math.floor(i/n)*H,b=d.querySelector('b').textContent,e=d.querySelector('em'),p=d.querySelector('svg path'),s=d.querySelector('svg'),up=s.classList.contains('up'),z=wide?24:20;
   h+='<path class="gd" d="M'+x+' '+(y+2)+'h'+w+'"/>'+tt(x,y+22,d.querySelector('span').textContent,wide?13:12,'m')+tt(x,y+(wide?50:44),b,z,'t','','font-weight:700')+tt(x+w,y+(wide?50:44),e.textContent,wide?15:13,'t','end',hue(e));
-  if(p)h+='<path d="'+p.getAttribute('d').replace(/([ML])([\d.]+) ([\d.]+)/g,function(_,c,a,q){return c+(x+a/100*w).toFixed(1)+' '+(y+(wide?62:52)+q/30*(wide?40:32)).toFixed(1)})+'" style="fill:none;stroke-width:2;stroke-linejoin:round;stroke:'+(s.classList.contains('fl')?'#8f92bd':up?'var(--up)':'var(--dn)')+'"/>'});
+  if(p)h+='<path d="'+p.getAttribute('d').replace(/([ML])([\d.]+) ([\d.]+)/g,function(_,c,a,q){return c+(x+a/100*w).toFixed(1)+' '+(y+(wide?62:52)+q/30*(wide?40:32)).toFixed(1)})+'" style="fill:none;stroke-width:2;stroke-linejoin:round;stroke:'+(s.classList.contains('fl')?'#8f92bd':up?'var(--up)':'var(--dn)')+'"/>';
+  var l=Q('small i',d);h+=tt(x,y+(wide?116:97),l[0].textContent,wide?11:10,'m')+tt(x+w,y+(wide?116:97),l[1].textContent,wide?11:10,'m','end')});
  return {h:Math.ceil(C.length/n)*H,html:h}}
 var asof=T('截至 '+dy(D.now),'to '+dy(D.now)),P={
  ix:function(){var e=document.querySelector('.ix div span'),st=Q('.st>div').map(function(d){return low(d.children[0].textContent)+' '+d.children[1].textContent}).join(T('，',', '));return {file:T('价格指数','price-index'),title:T('存储芯片：','Memory chips: ')+low(one('.vd')),num:[one('.ix b'),e.textContent,getComputedStyle(e).color,one('.ix p')+T('，',', ')+one('.ix small').replace('the end of ','end-')],sub:st,plot:function(w,wide){return heroS(w,wide?330:330,!wide,0,wide?96:62)}}},
  rg:function(){return {file:T('谁先见顶','who-peaked-first'),title:one('#peak h2'),sub:T('每条线是价格占自身最高价的百分比，按见顶先后排，','Each price as a share of its own high, in order of when it peaked, ')+asof+T('。','.'),legend:[[one('.lgd span'),'#6a58b0'],[Q('.lgd span')[1].textContent,'#d98a3c']],plot:function(w,wide){var g=ridgeS(w,!wide,wide?34:46,wide?38:26);g.cls='pk';return g}}},
  vs:function(){var q=D.vs[cur],p=q.now||q.cl?prem(q,q.now?N:N-1):0,a=Math.abs(p).toFixed(1)+'%';return {file:T('现货与合约-','spot-contract-')+q.n.replace(/ /g,'-'),title:T(q.n+' 现货比合约'+(p<0?'便宜 ':'贵 ')+a,q.n+' spot is '+a+(p<0?' below':' above')+' contract'),sub:T('现货 $'+Z.fmt(q.sl[1],2)+'（'+(q.sl[0].length>7?dy(q.sl[0]):mo(q.sl[0]))+'），合约 $'+Z.fmt(q.cl[1],2)+'（'+mo(q.cl[0])+'）','Spot $'+Z.fmt(q.sl[1],2)+' ('+(q.sl[0].length>7?dy(q.sl[0]):mo(q.sl[0]))+'), contract $'+Z.fmt(q.cl[1],2)+' ('+mo(q.cl[0])+')'),plot:function(w,wide){return verS(w,wide?380:380,!wide)}}},
- sq:function(){return {file:T('最新现货价','spot-prices'),title:T('存储芯片最新现货价','Memory chips: latest spot prices'),sub:one('#sq-t'),plot:sqS}},
+ sq:function(){var g=/nand/.test(location.pathname)?'NAND':'DRAM';return {file:g+T('现货价','-spot-prices')+'-'+SW,title:g+T(' 现货价，'+SN[SW],' spot prices, '+SN[SW]),sub:T('美元，','Dollars, ')+T('截至 '+dy(D.sq.d[D.sq.d.length-1]),'to '+dy(D.sq.d[D.sq.d.length-1])),plot:sqS}},
  hm:function(){var p=$('hm').classList.contains('pr');return {file:T(p?'每月价格':'每月涨跌',p?'monthly-prices':'monthly-changes'),title:one('#monthly h2'),sub:p?T('每月底的价格，美元，','Month-end prices in dollars, ')+asof:T('比上个月涨跌多少，单位 %，','Change on the month before, in %, ')+asof,plot:heatS}},
  gb:function(){return {file:T('每GB价格','price-per-gb'),title:one('#gb h2'),sub:T('每 GB 价格，美元，','Dollars per GB, ')+asof,plot:gbS}},
  sh:function(){return {file:T('市场份额','market-share'),title:one('#makers h2'),sub:one('#makers .sub'),plot:shS}},

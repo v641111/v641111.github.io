@@ -85,9 +85,7 @@ class Section:
     def daily(self, key, name=None):
         """{date: price} of one spot product: the prints on file and the daily table."""
         out = {d: v[key] for d, v in (self.P.HJ.get("items") or {}).items() if v.get(key)}
-        for d, v in (self.P.H or {}).items():
-            if name and v.get(name):
-                out[d] = v[name]
+        out.update(self.P.prints(name) if name else {})
         return dict(sorted(out.items()))
 
     def weekly(self, S):
@@ -143,9 +141,9 @@ class Section:
         d5 = P.M.get("ddr5_contract") or {}
         yr = f"{int(F['d5cm'][:4]) - 1}{F['d5cm'][4:]}"
         F["d5y"] = d5.get(yr)
-        F["waf"], w = P.cur("wafer_512_spot"), P.series("wafer_512_spot")
-        top = max(v for v in w if v)
-        F["wtop"], F["wtopm"] = top, P.ms[w.index(top)] if w.index(top) < len(P.ms) else self.now[:7]
+        F["waf"] = P.cur("wafer_512_spot")
+        top, F["wtopm"] = max((v, d) for d, v in P.prints("512Gb TLC").items())
+        F["wtop"] = top
         F["wdd"] = (F["waf"] / top - 1) * 100
         hb = P.M["hbm"]
         F["h_now"] = [r for r in hb if r["gen"] == "HBM4" and r["kind"] == "report"][-1]
@@ -270,7 +268,7 @@ class Section:
         H += faq(qas, self.zh) + self.end([(BASE + "nand.html", T("NAND 价格", "NAND prices")), (BASE + "hbm.html", "HBM"), (BASE + "cycle.html", T("供需周期", "Cycle and supply"))])
         return self.write(BASE + "dram.html", T(f"DRAM 内存价格走势：DDR5、DDR4 每日现货价和合约价（{self.m(now)}） | 珍兴资本", f"DRAM prices: DDR5 and DDR4 spot and contract, {self.m(now)} | ZX Capital"),
                           T(f"DDR5 16Gb 现货 {F['d5s']:.2f} 美元，合约 {c1:.0f} 美元。DDR5、DDR4、GDDR6 每日现货价，两年每月涨跌，一条内存条的芯片成本，和 2027 年价格预测。更新到 {now}。", f"DDR5 16Gb is ${F['d5s']:.2f} spot and ${c1:.0f} on contract. Daily spot for DDR5 and DDR4, two years of monthly moves, what the chips in a module cost, and 2027 forecasts. Updated {now}."),
-                          H, qas, ch, js=dict(vs=P.Q))
+                          H, qas, ch, js=dict(vs=P.Q, sq=P.SQ))
 
     # ------------------------------------------------------------ NAND
     def nand(self):
@@ -279,16 +277,15 @@ class Section:
         dd = F["wdd"]
         H = head(T("NAND 价格", "NAND prices"), self.says()["nand"][2], f"${F['waf']:,.2f}", T(f"512Gb TLC 晶圆现货，{self.d(now)}", f"512Gb TLC wafer spot, {self.d(now)}"))
         H += P.latest("NAND")
-        end = [(dt.date(int(m[:4]) + (m[5:] == "12"), int(m[5:]) % 12 + 1, 1) - dt.timedelta(days=1)).isoformat() for m in P.ms]
-        W = [{**{d: v for d, v in zip(end, P.series(k)) if v}, **{d: v[n] for d, v in P.HJ["wafer"].items() if v.get(n)}} for k, n in (("wafer_512_spot", "512Gb TLC"), ("wafer_256_spot", "256Gb TLC"))]
+        W = [{d: v for d, v in P.prints(n).items() if d[:7] >= P.ms[0]} for n in ("512Gb TLC", "256Gb TLC")]
         x = sorted({*W[0], *W[1]})
         a, b = ([w.get(d) for d in x] for w in W)
         pk = max(v for v in a if v)
-        ch["waf"] = dict(t="line", x=x, s=[dict(n="256Gb TLC", c="a", y=b), dict(n="512Gb TLC", c="s", y=a, w=2.6)], f="d", num=[f"${a[-1]:,.2f}", "512Gb TLC", self.d(now)], lo=0, sub=T("晶圆现货价，美元，每月底一次，最近几周每周一次", "Wafer spot price in dollars, month-ends, then weekly"))
+        ch["waf"] = dict(t="line", x=x, s=[dict(n="256Gb TLC", c="a", y=b), dict(n="512Gb TLC", c="s", y=a, w=2.6)], f="d", num=[f"${a[-1]:,.2f}", "512Gb TLC", self.d(now)], lo=0, sub=T("晶圆现货价，美元，每周一次", "Wafer spot price in dollars, weekly"))
         odd = a[-1] < b[-1]
         H += sec(T(f"晶圆现货从高点掉了 {abs((a[-1] / pk - 1) * 100):.0f}%", f"Wafer spot is {abs((a[-1] / pk - 1) * 100):.0f}% off its high"),
-                 T(f"512Gb TLC 在 {self.m(x[a.index(pk)])}底到过 {pk:.2f} 美元，8 月还有 21 美元，之后模组厂和贸易商抛库存，现在 {a[-1]:.2f} 美元。" + (f"容量小一半的 256Gb 反而要 {b[-1]:.2f} 美元，因为原厂把产能都转去做大容量，小容量没人做了。" if odd else ""),
-                   f"The 512Gb wafer reached ${pk:.2f} at the end of {self.m(x[a.index(pk)])} and was still $21 in August, then module makers and traders unloaded stock; it is ${a[-1]:.2f} now." + (f" The 256Gb part, half the size, costs more at ${b[-1]:.2f}, because makers have moved capacity to larger chips." if odd else "")),
+                 T(f"512Gb TLC 在 {self.d(x[a.index(pk)], True)}到过 {pk:.2f} 美元，8 月还有 21 美元，之后模组厂和贸易商抛库存，现在 {a[-1]:.2f} 美元。" + (f"容量小一半的 256Gb 反而要 {b[-1]:.2f} 美元，因为原厂把产能都转去做大容量，小容量没人做了。" if odd else ""),
+                   f"The 512Gb wafer reached ${pk:.2f} on {self.d(x[a.index(pk)], True)} and was still $21 in August, then module makers and traders unloaded stock; it is ${a[-1]:.2f} now." + (f" The 256Gb part, half the size, costs more at ${b[-1]:.2f}, because makers have moved capacity to larger chips." if odd else "")),
                  ctl("waf", [("r999", T("两年", "2 years")), ("r365", T("近一年", "1 year")), ("r150", T("近五个月", "5 months"))]) + svg("waf", T("晶圆现货价", "Wafer spot price"), True, " tall"), "waf", True)
         H += P.versus("NAND")
         # what a terabyte of flash costs
@@ -327,7 +324,7 @@ class Section:
         Q = [q for q in P.pairs() if "NAND" in q["n"]]
         return self.write(BASE + "nand.html", T(f"NAND 闪存价格走势：晶圆现货价、合约价和固态硬盘成本（{self.m(now)}） | 珍兴资本", f"NAND flash prices: wafer spot, contracts and SSD cost, {self.m(now)} | ZX Capital"),
                           T(f"512Gb TLC 晶圆现货 {F['waf']:.2f} 美元，比高点低 {abs(dd):.0f}%。每周晶圆现货价、每月合约价、1TB 固态硬盘的颗粒成本和 2027 年价格预测。更新到 {now}。", f"The 512Gb TLC wafer is ${F['waf']:.2f}, {abs(dd):.0f}% below its high. Weekly wafer spot, monthly contracts, the flash cost of a 1TB SSD, and 2027 forecasts. Updated {now}."),
-                          H, qas, ch, js=dict(vs=Q))
+                          H, qas, ch, js=dict(vs=Q, sq=P.SQ))
 
     # ------------------------------------------------------------ HBM
     def hbm(self):
