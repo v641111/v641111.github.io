@@ -24,7 +24,7 @@ FIG = {
     "roe": [("3 年里最低的 ROE", lambda x, n: _f(min(x["roe"]) if x["roe"] and None not in x["roe"] else None, n, "%")),
             ("最新年化 ROE", lambda x, n: _f(x["roe_qa"], n, "%")), ("市盈率", lambda x, n: _f(x["pe"], 1 + n))],
     "mofa": [("行业", lambda x, n: x["ind"]), ("市盈率", lambda x, n: _f(x["pe"], 1 + n)), ("总市值", lambda x, n: _f((x["mc"] or 0) / 1e8, n, " 亿"))],
-    "graham": [("市盈率", lambda x, n: _f(x["pe"], 1 + n)), ("市净率", lambda x, n: _f(x["pb"], 1 + n)),
+    "graham": [("市盈率", lambda x, n: _f(x["pe"], 1 + n)), ("市净率", lambda x, n: _f(x["pb"], 2 + n)),
                ("近 3 年盈利", lambda x, n: f'{sum(x["np_pos"])} 年'), ("连续分红", lambda x, n: f'{x["paid"]} 年')],
     "peg": [("年报净利增速", lambda x, n: _f(x["g_y"], n, "%")), ("最新净利增速", lambda x, n: _f(x["g_q"], n, "%")), ("营收增速", lambda x, n: _f(x["rev_q"], n, "%")),
             ("市盈率", lambda x, n: _f(x["pe"], 1 + n)), ("PEG", lambda x, n: _f(x["pe"] / x["g_q"] if x["pe"] and x["g_q"] else None, 1 + n))],

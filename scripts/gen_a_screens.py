@@ -478,7 +478,7 @@ def tabs(cur, counts):
 
 def cards(d):
     """The strategies on the list page (stocks.css): count, name, conditions and the top three names."""
-    out = '<section class="light"><div class="stg"><div><h2>七个选股策略</h2><p>经典方法的简化版，每个交易日用最新数据重选一遍。</p></div>'
+    out = '<section class="light" id="strategies"><div class="stg"><div><h2>七个选股策略</h2><p>经典方法的简化版，每个交易日用最新数据重选一遍。</p></div>'
     for s in STRATS:
         top = d.get("top", {}).get(s[0], [])
         up, dn = d.get("chg", {}).get(s[0], (0, 0))
