@@ -153,6 +153,22 @@ def streak(cn):
     return n, K[-n] if n else None
 
 
+def cost(cn, bk):
+    """China's gold at cost: (months, tonnes, 100 million yuan) for the months both tables have."""
+    K = sorted(k for k in bk if k in cn)
+    return K, [cn[k] * 10 * T_OZ for k in K], [bk[k] for k in K]
+
+
+def paid(row, years, m):
+    """What a country's additions cost, dollars an ounce: each year's rise in tonnes at that year's average price.
+    Returns (tonnes added in the years it added, average price, net change). Years with sales are left out."""
+    a = {y: sum(m[f"{y}-{i:02d}"] for i in range(1, 13)) / 12 for y in years}
+    b = [(y, row[i] - row[i - 1]) for i, y in enumerate(years) if i and row[i] is not None and row[i - 1] is not None]
+    up = [(y, d) for y, d in b if d > .5]
+    t = sum(d for _y, d in up)
+    return t, sum(a[y] * d for y, d in up) / t if t else None, sum(d for _y, d in b)
+
+
 def change(row, years, span):
     """Tonnes now, and the change over `span` years to the newest year with a figure: (tonnes, change, year)."""
     i = max((i for i, v in enumerate(row) if v is not None), default=None)

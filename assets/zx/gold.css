@@ -15,6 +15,7 @@
 .gr i.dv::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:var(--dim);opacity:.5}.gr .dv u{position:absolute;top:0}.gr .dv u.p{left:50%}.gr .dv u.q{right:50%;border-radius:3px 0 0 3px}
 .gr [data-k]{cursor:pointer}.gr [data-k]:hover{background:#d8d3f0;box-shadow:-14px 0 #d8d3f0,14px 0 #d8d3f0}.gr [data-k].on span b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9a7414;margin-left:8px;vertical-align:2px}
 .gr.wh>div{grid-template-columns:minmax(180px,270px) minmax(0,1fr) 104px 96px 96px}.gr.wh>div>:nth-child(n+3){text-align:right}.gr.wh .h{min-height:28px;border:0;font-size:var(--s1);color:var(--ltm)}.gr.wh .h>:nth-child(2){text-align:center}.gr.wh em.up{color:#c4213a}.gr.wh em.dn{color:#067a50}html[lang=en] .gr.wh em.up{color:#067a50}html[lang=en] .gr.wh em.dn{color:#c4213a}
+.gr.ac>div{grid-template-columns:minmax(180px,270px) minmax(0,1fr) 104px 110px}.gr.ac>div>:nth-child(n+3){text-align:right}.gr.ac .h{min-height:28px;border:0;font-size:var(--s1);color:var(--ltm)}.gr.ac em.up{color:#c4213a}.gr.ac em.dn{color:#067a50}html[lang=en] .gr.ac em.up{color:#067a50}html[lang=en] .gr.ac em.dn{color:#c4213a}.gr.ac i.br{background:#d3ceee;border-radius:0 3px 3px 0}
 .gr.lv>div,.gr.geo>div{grid-template-columns:minmax(140px,230px) minmax(0,1fr) 100px}.gr.geo>div{min-height:40px}
 .more{margin-top:18px;padding:9px 20px;border-radius:var(--r3);background:#d3ceee;color:var(--ltx);font-size:var(--s2);font-weight:500}.more:hover{background:#c4bde6}
 .chs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}.chs button{padding:6px 13px;border-radius:var(--r3);background:var(--ink2);color:var(--mid);font-size:var(--s2)}.chs button[aria-pressed=true]{background:var(--ink3);color:var(--tx);font-weight:700}.chs i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
@@ -32,7 +33,7 @@
 @media(max-width:900px){
  .ent a{grid-template-columns:minmax(0,1fr) auto;gap:4px 20px}.ent p{grid-column:1/-1;grid-row:2;font-size:var(--s2)}.ent b{font-size:var(--s4)}
  .gr>div{grid-template-columns:22px minmax(0,1fr) auto;gap:5px 10px;padding:9px 0}.gr>div>i{grid-column:2/-1;grid-row:2;height:9px}.gr.lv>div,.gr.geo>div{grid-template-columns:minmax(0,1fr) auto}.gr.lv>div>i,.gr.geo>div>i{grid-column:1/-1}
- .gr.wh>div{grid-template-columns:minmax(0,1fr) 74px 68px}.gr.wh>div>i{grid-column:1/-1}.gr.wh>div>:nth-child(5),.gr.wh .h>:nth-child(2){display:none}
+ .gr.wh>div{grid-template-columns:minmax(0,1fr) 74px 68px}.gr.wh>div>i{grid-column:1/-1}.gr.wh>div>:nth-child(5),.gr.wh .h>:nth-child(2){display:none}.gr.ac>div{grid-template-columns:minmax(0,1fr) 78px 74px}.gr.ac>div>i{grid-column:1/-1}.gr.ac .h>i{display:none}
  .hl.w2{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:minmax(0,1fr)}.out{gap:10px 16px}.out b{font-size:var(--s4)}
  .be .bh{display:none}.be>div{grid-template-columns:1fr 1fr;gap:8px 12px;padding:16px 0}.be>div>b{grid-column:1/-1}.be strong::before,.be em::before{display:block;font:400 var(--s1) var(--num);color:var(--ltm)}.be>div>:nth-child(n+4){text-align:left}
  html[lang^=zh] .be strong::before{content:"金价要涨"}html[lang^=zh] .be em::before{content:"现在卖，每 1 万元亏"}html[lang=en] .be strong::before{content:"Gold must rise"}html[lang=en] .be em::before{content:"Lost per $10,000"}

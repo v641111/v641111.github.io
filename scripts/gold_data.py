@@ -9,6 +9,9 @@ Each part keeps its previous figures when its source does not answer. Sources:
           its value gives that price exactly and every other country's tonnes follow.
   cn      China's gold in 10,000 ounces, by month: the State Administration of Foreign Exchange's yearly spreadsheet; the
           finished years are in content/china_gold.json, read from its older tables
+  bk      what that gold cost, 100 million yuan by month: "Monetary Gold" on the People's Bank balance sheet. It is
+          booked at the price paid: it stood still from 2019-09 to 2022-10 while gold rose, and the sum added for each
+          purchase is within 3% of that month's price (median). Finished years: content/china_gold_book.json
   us      where the US Treasury's gold lies: fiscaldata.treasury.gov
   cot     futures positions by kind of trader, weekly from 2006: CFTC (public domain)
   px      gold by month since 1833: content/gold_monthly.csv (World Bank and older tables) to August 2000, then futures;
@@ -136,6 +139,38 @@ def cn(old):
     return o
 
 
+def bk(old):
+    """The People's Bank's gold at cost, 100 million yuan, by month."""
+    o = dict(old or {})
+    for y, v in json.load(open(os.path.join(ROOT, "content", "china_gold_book.json"), encoding="utf-8")).items():
+        o.update({f"{y}-{m}": x for m, x in v.items()})
+    last = max(o)
+    due = (NOW.date().replace(day=1) - dt.timedelta(1)).isoformat()[:7]
+    if last >= due or (NOW.day < 13 and last >= (dt.date.fromisoformat(due + "-01") - dt.timedelta(1)).isoformat()[:7]):
+        return o
+    base, link = "http://www.pbc.gov.cn", r"""href=["']([^"']+)["'][^>]*>\s*"""
+    idx = get(base + "/diaochatongjisi/116219/116319/index.html").decode("utf-8")
+    pages = {y: u for u, y in re.findall(link + r"(\d{4})年统计数据", idx)}
+    for y in sorted(pages):
+        if y < last[:4] or (y == last[:4] and last[5:] == "12"):
+            continue
+        m = re.search(link + "货币统计概览", get(base + pages[y]).decode("utf-8"))
+        s = get(base + m[1]).decode("utf-8") if m else ""
+        t = re.search(r"""href=["']([^"']+\.html?)["']""", s[s.find("货币当局资产负债表"):][:2500]) if "货币当局资产负债表" in s else None
+        if not t:
+            continue
+        rows = [[re.sub(r"<[^>]+>|&nbsp;|\s", "", c) for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+                for r in re.findall(r"<tr[^>]*>(.*?)</tr>", get(base + t[1]).decode("gb18030", "replace"), re.S)]
+        hd = next(r for r in rows if sum(bool(re.fullmatch(r"\d{4}\.\d\d", c)) for c in r) > 5)
+        go = next(r for r in rows if any("MonetaryGold" in c for c in r))
+        for k, v in zip([c for c in hd if re.fullmatch(r"\d{4}\.\d\d", c)], go[next(i for i, c in enumerate(go) if "MonetaryGold" in c) + 1:]):
+            if v:
+                assert k[:4] == y and o[last] * .8 < float(v) < o[last] * 2, (k, v)
+                o[k.replace(".", "-")] = float(v)
+        time.sleep(1)
+    return o
+
+
 def us(old):
     d = js("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/gold_reserve?sort=-record_date&page%5Bsize%5D=40")["data"]
     day = d[0]["record_date"]
@@ -244,7 +279,7 @@ def st(old):
 
 def main():
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
-    parts = dict(cb=cb, cn=cn, us=us, cot=cot, px=px, st=st)
+    parts = dict(cb=cb, cn=cn, bk=bk, us=us, cot=cot, px=px, st=st)
     out = dict(old)
     for k in sys.argv[1:] or parts:
         try:
