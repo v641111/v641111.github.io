@@ -317,6 +317,7 @@ def llms_sections():
 
 def llms(posts):
     t = LLMS_HEAD + llms_sections()
+    t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 28 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
     t += "\n## 博客\n- [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法\n"
     t += "".join(f"- [{p['title']}](https://zxcapitalgroup.com/zh/blog/{p['slug']}.html) ({p['date']}): {p['summary']}\n" for p in posts[:40])
     t += "\n## 关于\n- [关于与数据来源](https://zxcapitalgroup.com/zh/about.html)\n- [站点地图](https://zxcapitalgroup.com/sitemap.xml)\n"

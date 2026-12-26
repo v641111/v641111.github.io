@@ -85,6 +85,9 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [生活成本比较](https://zxcapitalgroup.com/zh/calculator/cost-of-living.html): 世界银行购买力平价，70 个国家和地区
 - [信用卡](https://zxcapitalgroup.com/zh/cards/): 48 张美国信用卡按第一年价值排行，公式和点数估值公开；另有银行账户、里程、酒店和新手指南
 
+## 量化
+- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 28 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合
+
 ## 博客
 - [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法
 - [纳指暴涨4%，美光交出636亿却在盘后下跌](https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html) (2026-12-17): 英伟达反弹近12%，标普录得年内第二大单日涨幅；美光一季度营收636亿美元、毛利率87%，指引全线超预期，盘后却跌约4%。

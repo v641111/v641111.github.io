@@ -15,7 +15,7 @@ DOMAIN = "https://zxcapitalgroup.com"
 FILE = os.path.join(ROOT, "sitemap.xml")
 # path, how often it changes, priority; each exists in English and under /zh/
 PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", "weekly", "0.8"),
-         ("/realestate/compare/", "weekly", "0.8"), ("/gold/signals.html", "daily", "0.8"),
+         ("/realestate/compare/", "weekly", "0.8"), ("/gold/signals.html", "daily", "0.8"), ("/quant/", "daily", "0.8"),
          *((f"/industry/tesla/{n}.html", "daily", "0.8") for n in ("robotaxi", "valuation", "musk-pay", "sales", "fsd", "earnings", "stock")),
          *((f"/industry/memory/{n}.html", "daily", "0.8") for n in ("dram", "nand", "hbm", "cycle", "makers", "stocks", "news")))
 UNLISTED = re.compile(r"^(zh/)?(404\.html|fortune/)")      # public but deliberately not announced

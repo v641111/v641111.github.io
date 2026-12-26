@@ -5735,9 +5735,6 @@
   <url><loc>https://zxcapitalgroup.com/zh/start/glossary.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/start/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/start/no-ssn-credit-cards.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/us/fear-index/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/us/fear-index/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/realestate/afford/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -5776,4 +5773,9 @@
   <url><loc>https://zxcapitalgroup.com/zh/industry/memory/stocks.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/industry/memory/news.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/industry/memory/news.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zxcapitalgroup.com/quant/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/quant/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
