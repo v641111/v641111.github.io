@@ -25,6 +25,7 @@ Hyperliquid's own candle at the close.
 import datetime as dt
 import json
 import os
+import statistics
 import sys
 import time
 import urllib.request
@@ -55,12 +56,15 @@ HOLIDAYS = {
 }
 EARLY = {"2026-11-27", "2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"}
 
-# (ticker, zh, en, group, hyperliquid market)
+# (ticker, zh, en, group, hyperliquid market). Names worth watching; which of them are shown is decided
+# by gate(): a contract has to exist and trade enough. A name without a contract yet (JPMorgan, Walmart)
+# comes in by itself once it is listed and passes.
 ROWS = [
     ("VOO", "标普500 ETF", "S&P 500 ETF", "idx", "SP500"),
     ("QQQ", "纳指100 ETF", "Nasdaq-100 ETF", "idx", "XYZ100"),
     ("SMH", "半导体 ETF", "Semiconductor ETF", "idx", "SMH"),
-    ("MAGS", "七姐妹 ETF", "Magnificent 7 ETF", "idx", "MAGS"),
+    ("DRAM", "存储芯片 ETF", "Memory ETF", "idx", "DRAM"),
+    ("SOXL", "半导体三倍做多", "Semis 3x bull ETF", "idx", "SOXL"),
     ("ANT", "Anthropic", "Anthropic", "ipo", "ANT"),
     ("SPCX", "SpaceX", "SpaceX", "ipo", "SPCX"),
     ("CBRS", "Cerebras", "Cerebras", "ipo", "CBRS"),
@@ -73,34 +77,43 @@ ROWS = [
     ("TSLA", "特斯拉", "Tesla", "m7", "TSLA"),
     ("MU", "美光", "Micron", "chip", "MU"),
     ("SNDK", "闪迪", "Sandisk", "chip", "SNDK"),
-    ("WDC", "西部数据", "Western Digital", "chip", "WDC"),
-    ("STX", "希捷", "Seagate", "chip", "STX"),
     ("SKHY", "SK 海力士", "SK hynix", "chip", "SKHY"),
-    ("DRAM", "存储芯片 ETF", "Memory ETF", "chip", "DRAM"),
-    ("SOXL", "半导体三倍做多", "Semis 3x bull ETF", "chip", "SOXL"),
     ("AMD", "AMD", "AMD", "chip", "AMD"),
     ("AVGO", "博通", "Broadcom", "chip", "AVGO"),
     ("TSM", "台积电", "TSMC", "chip", "TSM"),
     ("INTC", "英特尔", "Intel", "chip", "INTC"),
     ("ARM", "ARM", "Arm", "chip", "ARM"),
     ("MRVL", "迈威尔", "Marvell", "chip", "MRVL"),
-    ("PLTR", "Palantir", "Palantir", "hot", "PLTR"),
-    ("ORCL", "甲骨文", "Oracle", "hot", "ORCL"),
-    ("NFLX", "奈飞", "Netflix", "hot", "NFLX"),
-    ("COIN", "Coinbase", "Coinbase", "hot", "COIN"),
-    ("MSTR", "Strategy", "Strategy", "hot", "MSTR"),
-    ("HOOD", "Robinhood", "Robinhood", "hot", "HOOD"),
-    ("CRWV", "CoreWeave", "CoreWeave", "hot", "CRWV"),
-    ("NBIS", "Nebius", "Nebius", "hot", "NBIS"),
-    ("BE", "Bloom Energy", "Bloom Energy", "hot", "BE"),
-    ("RKLB", "Rocket Lab", "Rocket Lab", "hot", "RKLB"),
-    ("CRCL", "Circle", "Circle", "hot", "CRCL"),
-    ("SMCI", "超微电脑", "Supermicro", "hot", "SMCI"),
-    ("IREN", "IREN", "IREN", "hot", "IREN"),
-    ("MRNA", "Moderna", "Moderna", "hot", "MRNA"),
+    ("ASML", "阿斯麦", "ASML", "chip", "ASML"),
+    ("PLTR", "Palantir", "Palantir", "soft", "PLTR"),
+    ("ORCL", "甲骨文", "Oracle", "soft", "ORCL"),
+    ("NFLX", "奈飞", "Netflix", "soft", "NFLX"),
+    ("BABA", "阿里巴巴", "Alibaba", "soft", "BABA"),
+    ("PANW", "派拓网络", "Palo Alto Networks", "soft", "PANW"),
+    ("CRWV", "CoreWeave", "CoreWeave", "soft", "CRWV"),
+    ("NBIS", "Nebius", "Nebius", "soft", "NBIS"),
+    ("LLY", "礼来", "Eli Lilly", "con", "LLY"),
+    ("COST", "开市客", "Costco", "con", "COST"),
+    ("MRNA", "Moderna", "Moderna", "con", "MRNA"),
+    ("WMT", "沃尔玛", "Walmart", "con", "WMT"),
+    ("UNH", "联合健康", "UnitedHealth", "con", "UNH"),
+    ("JNJ", "强生", "Johnson & Johnson", "con", "JNJ"),
+    ("COIN", "Coinbase", "Coinbase", "fin", "COIN"),
+    ("HOOD", "Robinhood", "Robinhood", "fin", "HOOD"),
+    ("MSTR", "Strategy", "Strategy", "fin", "MSTR"),
+    ("CRCL", "Circle", "Circle", "fin", "CRCL"),
+    ("JPM", "摩根大通", "JPMorgan Chase", "fin", "JPM"),
+    ("V", "Visa", "Visa", "fin", "V"),
+    ("BRK.B", "伯克希尔", "Berkshire Hathaway", "fin", "BRKB"),
 ]
-GROUPS = [("idx", "大盘指数", "Indexes"), ("ipo", "新上市", "Recent IPOs"), ("m7", "七姐妹", "Magnificent 7"),
-          ("chip", "存储与芯片", "Memory and chips"), ("hot", "热门股", "Popular names")]
+# Large companies without a contract: the last trade of the shares themselves in extended hours
+EXT = [("JPM", "摩根大通", "JPMorgan Chase"), ("V", "Visa", "Visa"), ("BRK.B", "伯克希尔", "Berkshire Hathaway"), ("BAC", "美国银行", "Bank of America"),
+       ("WMT", "沃尔玛", "Walmart"), ("HD", "家得宝", "Home Depot"), ("KO", "可口可乐", "Coca-Cola"), ("XOM", "埃克森美孚", "ExxonMobil"),
+       ("UNH", "联合健康", "UnitedHealth"), ("JNJ", "强生", "Johnson & Johnson"), ("ABBV", "艾伯维", "AbbVie"), ("MRK", "默沙东", "Merck")]
+# Median daily turnover of the last 14 full days, in dollars: in at the first figure, out below the second,
+# so that a name near the line does not come and go.
+VOL_IN, VOL_OUT = 400e3, 300e3
+NOT_STOCKS = {"CL", "HO", "GOLD", "SILVER"}   # crude oil, not Colgate
 M7 = [r[0] for r in ROWS if r[3] == "m7"]
 
 
@@ -122,16 +135,18 @@ def post(body, tries=3):
 
 
 def yahoo_daily(t):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=1mo&interval=1d"
+    """{date: (open, close)}"""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?range=1mo&interval=1d"
     for i in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 res = json.load(r)["chart"]["result"][0]
             out = {}
-            for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+            q = res["indicators"]["quote"][0]
+            for ts, o, c in zip(res["timestamp"], q["open"], q["close"]):
                 if c is not None:
-                    out[dt.datetime.fromtimestamp(ts, NY).date().isoformat()] = float(c)
+                    out[dt.datetime.fromtimestamp(ts, NY).date().isoformat()] = (float(o or c), float(c))
             return out
         except Exception as e:  # noqa: BLE001
             log("yahoo retry", t, e)
@@ -182,19 +197,102 @@ def candles(coin, t0, t1):
     return [(k["t"] // 1000, float(k["c"])) for k in c]
 
 
+def gate(ctx):
+    """Which contracts trade enough, looked at once a day: {coin: median daily turnover} and the set let in.
+    Covers ROWS and every other contract named like a stock with a page here (those pages show its price)."""
+    f = os.path.join(ROOT, "data", "afterhours_vol.json")
+    old = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else dict(date="", vol={}, on=[])
+    today = dt.datetime.now(UTC).strftime("%Y-%m-%d")
+    px_ = {r["t"]: r["price"] for r in json.load(open(os.path.join(ROOT, "data", "us_stocks.json"), encoding="utf-8"))["rows"]}
+    mine = {r[4] for r in ROWS}
+    want = [c for c in ctx if c in mine or (c in px_ and c not in NOT_STOCKS and abs(float(ctx[c]["markPx"]) / px_[c] - 1) < .2)]
+    if old["date"] == today and all(c in old["vol"] for c in want if c in mine):
+        return old
+    vol = {}
+    for c in want:
+        try:
+            end = int(time.time() * 1000)
+            k = post({"type": "candleSnapshot", "req": {"coin": f"{DEX}:{c}", "interval": "1d", "startTime": end - 16 * 864 * 10 ** 5, "endTime": end}}, 5)
+            v = [float(x["v"]) * (float(x["o"]) + float(x["c"])) / 2 for x in k if x["T"] < end][-14:]
+            if len(v) >= 3:
+                vol[c] = round(statistics.median(v))
+        except Exception as e:  # noqa: BLE001
+            log("turnover kept from last time:", c, e)
+            if c in old["vol"]:
+                vol[c] = old["vol"][c]
+        time.sleep(1.1)   # the API counts requests by the minute
+    on = [c for c in vol if vol[c] >= (VOL_OUT if c in old["on"] else VOL_IN)]
+    new = dict(date=today, vol=vol, on=on)
+    json.dump(new, open(f, "w", encoding="utf-8", newline="\n"), separators=(",", ":"))
+    log("trading enough:", len(on), "of", len(vol), "| too thin:", {c: vol[c] for c in vol if c in mine and c not in on})
+    return new
+
+
+def extended(start, stop):
+    """Last extended-hours trade of the shares of EXT: the middle of the last three five-minute prices, since a
+    single odd print now and then sits several percent away."""
+    out = []
+    a, b = start.timestamp(), stop.timestamp()
+    for t, zh, en in EXT:
+        try:
+            req = urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?range=5d&interval=5m&includePrePost=true", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                res = json.load(r)["chart"]["result"][0]
+            q = [(ts, c) for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c and a <= ts < b]
+            close = yahoo_daily(t).get(start.date().isoformat())
+            if len(q) < 3 or not close:
+                continue
+            last = statistics.median(c for _, c in q[-3:])
+            out.append(dict(t=t, zh=zh, en=en, close=round(close[1], 2), last=round(last, 2), chg=round((last / close[1] - 1) * 100, 2), at=q[-1][0]))
+        except Exception as e:  # noqa: BLE001
+            log("extended hours skipped:", t, e)
+    return out
+
+
+HIST = os.path.join(ROOT, "data", "afterhours_hist.json")
+
+
+def remember(d):
+    """After a weekend or holiday: where the contracts stood at 18:00 New York time on the last evening, before
+    index futures reopen, next to where the shares then opened. True when a line was added."""
+    a, b = d["start_ny"][:10], d["end_ny"][:10]
+    h = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else []
+    e = dt.date.fromisoformat(b)
+    if d["live"] or (e - dt.date.fromisoformat(a)).days < 2 or any(x["open"] == b for x in h):
+        return False
+    eve = dt.datetime(e.year, e.month, e.day, 18, tzinfo=NY) - dt.timedelta(days=1)
+    k, rows = int(eve.timestamp()) - IV, {}
+    for r in d["rows"]:
+        # a quiet quarter of an hour has no candle: the last one before it still stands
+        v = [c for ts, c in zip(r["ts"], r["spark"]) if ts <= k]
+        if v and r.get("op"):
+            ref = r["close"] if r["direct"] else r["base"]
+            rows[r["t"]] = [round((ref * (1 + v[-1] / 100) / r["base"] - 1) * 100, 2), round((r["op"] / r["close"] - 1) * 100, 2)]
+    if len(rows) < 15:
+        return False
+    h = [*h, dict(close=a, open=b, rows=rows)][-60:]
+    json.dump(h, open(HIST, "w", encoding="utf-8", newline="\n"), separators=(",", ":"))
+    log("weekend recorded", a, "->", b, len(rows))
+    return True
+
+
 def collect(now=None):
     now = now or dt.datetime.now(UTC)
     start, end = window(now)
     live = now < end
     log("window", start.isoformat(), "->", end.isoformat(), "live" if live else "finished")
     m, ctx = post({"type": "metaAndAssetCtxs", "dex": DEX})
-    mark = {u["name"].split(":", 1)[1]: float(x["markPx"]) for u, x in zip(m["universe"], ctx)
-            if x.get("markPx") and not u.get("isDelisted")}
+    ctx = {u["name"].split(":", 1)[1]: x for u, x in zip(m["universe"], ctx) if x.get("markPx") and not u.get("isDelisted")}
+    mark = {c: float(x["markPx"]) for c, x in ctx.items()}
+    G = gate(ctx)
     stop = min(now, end)
     rows = []
     for t, zh, en, grp, coin in ROWS:
         if coin not in mark:
             log("no market", coin)
+            continue
+        if coin not in G["on"] and t not in ("VOO", "QQQ", "SMH"):   # those three are the figures on top
+            log("too thin", coin, G["vol"].get(coin))
             continue
         try:
             cs = candles(coin, start - dt.timedelta(hours=2), stop)
@@ -214,7 +312,7 @@ def collect(now=None):
             done = [c for ts, c in cs if ts + IV <= int(end.timestamp())]
             last = done[-1]
         ych = yahoo_daily(t)
-        close = ych.get(start.date().isoformat())
+        close = ych.get(start.date().isoformat(), (None, None))[1]
         direct = close is not None and abs(base / close - 1) < 0.015
         if close is None:
             close = base
@@ -224,11 +322,15 @@ def collect(now=None):
             spark.append(round(chg * 100, 3))
         rows.append(dict(t=t, zh=zh, en=en, g=grp, coin=coin, close=round(close, 4), base=base,
                          direct=direct, last=round(last if direct else close * (1 + chg), 4),
-                         chg=round(chg * 100, 3), spark=spark, ts=[ts for ts, _ in after]))
+                         chg=round(chg * 100, 3), spark=spark, ts=[ts for ts, _ in after], vol=round(float(ctx[coin]["dayNtlVlm"]))))
+        if not live and end.date().isoformat() in ych:
+            rows[-1]["op"] = round(ych[end.date().isoformat()][0], 4)
         log(f"{t:5} {coin:7} close {close:>10.2f} base {base:>10.2f} last {last:>10.2f} {'1:1' if direct else 'proxy'} {chg * 100:+.2f}%")
     return dict(start=start.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ"), end=end.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ"),
                 start_ny=start.strftime("%Y-%m-%d %H:%M"), end_ny=end.strftime("%Y-%m-%d %H:%M"),
-                live=live, updated=dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), dex=DEX, rows=rows)
+                live=live, updated=dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), dex=DEX, rows=rows,
+                ext=[r for r in extended(start, stop) if r["t"] not in {x["t"] for x in rows}],
+                perps={**{c: f"{DEX}:{c}" for c in G["on"] if c not in NOT_STOCKS and c not in {r[4] for r in ROWS}}, **{r["t"]: f'{DEX}:{r["coin"]}' for r in rows if r["direct"]}})
 
 
 # ---------- page ----------
@@ -254,7 +356,7 @@ def px(v):
     return f"{v:,.2f}" if v < 1000 else f"{v:,.1f}"
 
 
-FUNDS = {"VOO", "QQQ", "SMH", "MAGS", "DRAM", "SOXL"}   # no market value of their own: listed, not on the map
+FUNDS = {"VOO", "QQQ", "SMH", "DRAM", "SOXL"}   # no market value of their own: listed, not on the map
 
 
 def caps():
@@ -309,6 +411,24 @@ def spark_svg(s):
             f'<polyline fill="none" vector-effect="non-scaling-stroke" stroke="var(--{"up" if s and s[-1] >= 0 else "dn"})" stroke-width="1.6" points="{pts}"/></svg>')
 
 
+def money(v, zh):
+    """Turnover, as the page script writes it."""
+    if zh:
+        return f"{v / 1e8:.1f} 亿美元" if v >= 1e8 else f"{v / 1e4:,.0f} 万美元"
+    return f"${v / 1e6:.0f}M" if v >= 1e7 else f"${v / 1e6:.1f}M" if v >= 1e6 else f"${v / 1e3:.0f}K"
+
+
+def kept(zh):
+    """How weekends turned out: the bands by size of the weekend move, and the lines for the chart."""
+    h = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else []
+    pts = [v for w in h for t, v in w["rows"].items() if t not in FUNDS and v[0] * v[1]]
+    out = []
+    for lo, hi, a, b in ((0, .5, "不到 0.5%", "Under 0.5%"), (.5, 1, "0.5%–1%", "0.5%-1%"), (1, 2, "1%–2%", "1%-2%"), (2, 1e9, "2% 以上", "2% or more")):
+        k = [p * o > 0 for p, o in pts if lo <= abs(p) < hi]
+        out.append((a if zh else b, sum(k), len(k)))
+    return h, out
+
+
 def page(lang, d):
     zh = lang == "zh"
     p = "/zh" if zh else ""
@@ -323,8 +443,8 @@ def page(lang, d):
     upd = dt.datetime.strptime(d["updated"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     upd_s = (upd.astimezone(ZoneInfo("Asia/Shanghai")).strftime("%m-%d %H:%M") + " 北京时间") if zh else (upd.astimezone(NY).strftime("%b %d %H:%M") + " ET")
     title = T(zh, "美股暗盘", "US after-hours")
-    lede = T(zh, "美股收盘以后、周末和假期，Hyperliquid 上的美股永续合约照样 7×24 小时交易。这里看标普、纳指、Anthropic 和 SpaceX 等新股、七姐妹、存储芯片和热门股从上一个收盘到现在的涨跌：工作日晚上比当天收盘，周末比周五收盘。",
-             "After the close, over weekends and on holidays, stock perpetuals on Hyperliquid keep trading around the clock. Here is how the S&P 500, Nasdaq-100, new listings such as Anthropic and SpaceX, the Magnificent 7, memory and chip stocks and other popular names have moved since the last close: on weeknights against that day's close, at weekends against Friday's.")
+    lede = T(zh, "美股收盘以后、周末和假期，Hyperliquid 上的美股永续合约照样 7×24 小时交易。这里看标普、纳指、七姐妹、芯片、Anthropic 和 SpaceX 等新股，以及礼来、开市客、Coinbase 从上一个收盘到现在的涨跌：工作日晚上比当天收盘，周末比周五收盘。",
+             "After the close, over weekends and on holidays, stock perpetuals on Hyperliquid keep trading around the clock. Here is how the S&P 500, Nasdaq-100, the Magnificent 7, chip stocks, new listings such as Anthropic and SpaceX, and names such as Eli Lilly, Costco and Coinbase have moved since the last close: on weeknights against that day's close, at weekends against Friday's.")
     global _CAPS
     if _CAPS is None:
         _CAPS = caps()
@@ -344,14 +464,14 @@ def page(lang, d):
     top = max(abs(r["chg"]) for r in rows) or 1
     # the full ranking is in the HTML; the script redraws the same rows with live prices
     tb = (f'<div class="rw h"><span>{T(zh, "名称", "Name")}</span><span>{cl}</span><span>{T(zh, "最新", "Latest")}</span>'
-          f'<span style="text-align:center">{T(zh, "相对收盘的涨跌", "Move since the close")}</span><span>{T(zh, "收盘以来", "Path")}</span></div>')
+          f'<span style="text-align:center">{T(zh, "相对收盘的涨跌", "Move since the close")}</span><span>{T(zh, "收盘以来", "Path")}</span><span>{T(zh, "24 小时成交", "24h volume")}</span></div>')
     for r in order:
         u, n, c = stock_url(r["t"], p), name[r["t"]], r["chg"]
         w, tag = abs(c) / top * 36, "a" if u else "div"
-        tb += (f'<{tag} class="rw"{f""" href="{u}\"""" if u else ""}><span><b>{esc(n)}</b>{"" if n.upper() == r["t"] else f"""<span class="n">{r["t"]}</span>"""}</span>'
+        tb += (f'<{tag} class="rw"{f""" href="{u}\"""" if u else ""}><span><b>{esc(n)}</b><span class="n">{"" if n.upper() == r["t"] else r["t"] + "<em> · </em>"}<em>{money(r["vol"], zh)}</em></span></span>'
                f'<span class="n o">{px(r["close"])}</span><span class="n">{px(r["close"] * (1 + c / 100))}</span>'
                f'<span class="br n"><i class="{"up" if c >= 0 else "dn"}" style="width:{w:.1f}%"></i><span class="{cls(c)}" style="--w:{50 + w:.1f}%" data-s="{int(c >= 0)}">{sg(c)}</span></span>'
-               f'{spark_svg(r["spark"])}</{tag}>')
+               f'{spark_svg(r["spark"])}<span class="n o">{money(r["vol"], zh)}</span></{tag}>')
     qas = [(T(zh, "什么是美股暗盘？", "What is after-hours trading in US stocks here?"),
             T(zh, "美股正常交易时间是美东 9:30–16:00。收盘后、周末和假期正股不交易（盘前盘后时段成交也很少），但 Hyperliquid 上的美股永续合约 7×24 小时交易，它的价格反映了市场对下一次开盘的预期，所以常被称为美股暗盘。",
               "The regular US session runs 09:30-16:00 New York time. After the close, at weekends and on holidays the shares barely trade, but stock perpetuals on Hyperliquid trade around the clock; their prices show what traders expect for the next open.")),
@@ -361,9 +481,33 @@ def page(lang, d):
            (T(zh, f"现在七姐妹暗盘表现怎么样？", "How are the Magnificent 7 doing after hours?"),
             T(zh, f"截至{upd_s}，相对{cl}，七姐妹等权平均{pct(avg)}，" + "，".join(f"{by[t]['zh']}{pct(by[t]['chg'])}" for t in M7 if t in by) + "。",
               f"As of {upd_s}, against the {cl}, the equal-weight average is {pct(avg)}: " + ", ".join(f"{by[t]['en']} {pct(by[t]['chg'])}" for t in M7 if t in by) + "."))]
-    faq = "".join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p{" id=q7" if i == 2 else ""}>{esc(a)}</p></details>' for i, (q, a) in enumerate(qas))
+    qas.insert(2, (T(zh, "暗盘里为什么没有摩根大通、沃尔玛？", "Why are JPMorgan and Walmart not on the map?"),
+                   T(zh, "只有在 Hyperliquid 上有合约、而且近两周每天成交中位数达到 40 万美元的股票才会放进来，成交太少的价格不可靠。没有合约的大公司列在页面下方，用的是正股盘后价；哪天有了合约、成交也够，会自动加进来。",
+                     "A stock is shown when Hyperliquid lists a contract on it and its median daily volume over two weeks reaches $400,000; thinly traded prices are not reliable. Large companies without a contract are listed further down with the extended-hours price of the shares, and join the map once a contract exists and trades enough.")) if d.get("ext") else None)
+    qas = [q for q in qas if q]
+    faq = "".join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p{" id=q7" if i == len(qas) - 1 else ""}>{esc(a)}</p></details>' for i, (q, a) in enumerate(qas))
     tabs = [("", T(zh, "全部", "All")), ("idx", T(zh, "大盘", "Indexes")), ("ipo", T(zh, "新上市", "New listings")), ("m7", T(zh, "七姐妹", "Magnificent 7")),
-            ("chip", T(zh, "芯片", "Chips")), ("hot", T(zh, "热门股", "Popular"))]
+            ("chip", T(zh, "芯片", "Chips")), ("soft", T(zh, "软件与 AI 云", "Software and AI cloud")), ("con", T(zh, "医药消费", "Health and consumer")), ("fin", T(zh, "金融加密", "Finance and crypto"))]
+    tabs = [t for t in tabs if not t[0] or any(r["g"] == t[0] for r in rows)]
+    H, bands = kept(zh)
+    names = {**name, **{r[0]: r[1] if zh else r[2] for r in ROWS}}
+    pick = [t for t in dict.fromkeys(["VOO", "QQQ", *[r["t"] for r in rows]]) if sum(t in w["rows"] for w in H) >= 3]
+    sh = [a / c for _, a, c in bands if c >= 20]
+    grow = len(sh) > 2 and sh[-1] > sh[0] + .15 and sh[-1] == max(sh)
+    acc = "" if len(H) < 3 else (
+        f'<section class="acc"><div class="hd"><div><h2>{T(zh, "周末暗盘，开盘兑现了吗", "Did the weekend moves hold at the open?")}</h2><p class="sub">'
+        + T(zh, f'最近 {len(H)} 个周末和假期，开市前一晚的暗盘对比正股实际开盘。', f'The last {len(H)} weekends and holidays: the contracts on the final evening against where the shares opened.')
+        + f'</p></div><select id="hs" aria-label="{T(zh, "选择标的", "Choose a name")}"><option value="M7">{T(zh, "七姐妹平均", "Magnificent 7 average")}</option>'
+        + "".join(f'<option value="{t}">{esc(T(zh, {"VOO": "标普 500", "QQQ": "纳指 100"}, {"VOO": "S&P 500", "QQQ": "Nasdaq-100"}).get(t, names[t]))}</option>' for t in pick)
+        + f'</select></div><div class="ag"><div id="hc"></div><div class="ab"><h3>{T(zh, "暗盘动得越大，越可信", "The bigger the move, the more it held") if grow else T(zh, "暗盘和开盘方向一致吗", "Did the open go the same way?")}</h3><p>{T(zh, "个股暗盘涨跌幅，和开盘方向一致的次数", "How often a stock opened in the direction of its weekend move")}</p>'
+        + "".join(f'<div class="bd"><span>{n}</span><i><b style="width:{a / c * 100:.0f}%"></b></i><strong class="n">{a / c * 100:.0f}%</strong><small class="n">{a}/{c}</small></div>' for n, a, c in bands if c)
+        + f'<p class="nt">{T(zh, "暗盘取开市前一晚美东 18:00，美股期货恢复交易之前。同一个周末里个股常常同涨同跌，周末的次数还不多，比例会随记录增加而变化。", "Contracts are read at 18:00 New York time on the last evening, before index futures reopen. Stocks tend to move together within a weekend and there are few weekends so far, so these shares will shift as the record grows.")}</p></div></div></section>')
+    ext = "" if not d.get("ext") else (
+        f'<section class="ex"><h2>{T(zh, "还没有暗盘的大公司", "Large companies without a contract")}</h2><p class="sub">'
+        + T(zh, "Hyperliquid 上没有它们的合约，这里是正股盘后和盘前的最后成交价，周末不变。", "Hyperliquid lists no contract on these, so this is the last extended-hours trade in the shares. It stands still over the weekend.")
+        + '</p><div class="eg">' + "".join(
+            (f'<a href="{stock_url(r["t"], p)}">' if stock_url(r["t"], p) else "<a>") + f'<b>{esc(r["zh"] if zh else r["en"])}</b><strong class="n {cls(r["chg"])}">{sg(r["chg"])}</strong><small class="n">{px(r["last"])}</small></a>'
+            for r in sorted(d["ext"], key=lambda r: -abs(r["chg"]))) + '</div></section>')
     h = (f'<header class="scr"><div class="top"><div><h1>{title}</h1><p class="st" id="st">{status}</p></div><div class="kp n" id="kp">{kp}</div></div>'
          f'<div class="tm" id="tm"></div><div class="sl"><div><button class="pl" id="pl">{T(zh, "回放这一夜", "Replay")}</button><p class="now n" id="nw"></p></div>'
          f'<svg id="ln" tabindex="0" role="slider" aria-label="{T(zh, "拖动查看收盘后任意时刻的暗盘涨跌", "Drag to see the moves at any time since the close")}"></svg></div></header>'
@@ -372,16 +516,17 @@ def page(lang, d):
              f'<b class="up n">{ups}</b> of {len(rows)} are up and <b class="dn n">{downs}</b> are down. The biggest move is {esc(name[big["t"]])}, <b class="n {cls(big["chg"])}">{sg(big["chg"])}</b>.')
          + '</p></div><div class="sg" id="sg">' + "".join(f'<button data-v="{k}"{"" if k else " class=on"}>{n}</button>' for k, n in tabs)
          + f'</div></div><div class="tb" id="tb">{tb}</div><p class="nt">'
-         + T(zh, "色块面积随市值增大，差距做过压缩，小公司也看得见，ETF 不在色块图里。价格来自 Hyperliquid 上的永续合约，成交比正股少，开盘价可能与它不同。收盘价来自雅虎财经。仅供参考，不构成投资建议。",
-             "Tiles grow with market value, on a compressed scale so that small companies stay visible; ETFs are left off the map. Prices come from perpetual contracts on Hyperliquid, which trade less than the shares, so the open can differ. Closing prices are from Yahoo Finance. For reference only, not investment advice.")
-         + f'</p></section><section class="qa" style="padding-top:0"><h2>{T(zh, "常见问题", "Questions")}</h2><div>{faq}</div></section>')
+         + T(zh, "色块面积随市值增大，差距做过压缩，小公司也看得见，ETF 不在色块图里。近两周日成交中位数不到 40 万美元的合约不收。价格来自 Hyperliquid 上的永续合约，成交比正股少，开盘价可能与它不同。收盘价来自雅虎财经。仅供参考，不构成投资建议。",
+             "Tiles grow with market value, on a compressed scale so that small companies stay visible; ETFs are left off the map. Contracts with a median daily volume under $400,000 over two weeks are left out. Prices come from perpetual contracts on Hyperliquid, which trade less than the shares, so the open can differ. Closing prices are from Yahoo Finance. For reference only, not investment advice.")
+         + f'</p></section>{ext}{acc}<section class="qa" style="padding-top:0"><h2>{T(zh, "常见问题", "Questions")}</h2><div>{faq}</div></section>')
     crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美股", "US"), f"{p}/us/"), (title, path)]
     ld = seo.ld({"@type": "Dataset", "name": title, "description": lede, "url": "https://zxcapitalgroup.com" + path,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
                 crumbs, qas, d["updated"][:10])
     data = dict(start=d["start"], dex=d["dex"], hol=sorted(HOLIDAYS), early=sorted(EARLY),
                 rows=[dict(t=r["t"], n=name[r["t"]], g=r["g"], coin=r["coin"], close=r["close"], base=r["base"], direct=r["direct"],
-                           cap=_CAPS.get(r["t"], 0), u=stock_url(r["t"], p), sp=r["spark"], ts=r["ts"]) for r in rows])
+                           cap=_CAPS.get(r["t"], 0), u=stock_url(r["t"], p), sp=r["spark"], ts=r["ts"], vol=r["vol"]) for r in rows],
+                hist=[[w["close"], w["open"], {t: w["rows"][t] for t in dict.fromkeys([*pick, *M7]) if t in w["rows"]}] for w in H[-10:]])
     zx_ui.page(lang, T(zh, "美股暗盘：盘后与周末七姐妹、Anthropic、SpaceX、纳指、标普最新涨跌（Hyperliquid 24 小时行情）| 珍兴资本",
                          "US after-hours: Magnificent 7, Anthropic, SpaceX, Nasdaq and S&P moves since the close, nights and weekends | ZX Capital"), lede[:155], path, h, "after-hours", data, "/us/after-hours/", ld)
     return path
@@ -415,11 +560,12 @@ def main():
     out = os.path.join(ROOT, "data", "afterhours.json")
     old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else None
     d = collect()
-    if len(d["rows"]) < len(ROWS) // 2 and old:
+    if len(d["rows"]) < 20 and old:
         log("too few rows; keeping the previous page")
         return
+    added = remember(d)
     # during the session the finished window does not change: skip the rewrite
-    if old and not d["live"] and not old.get("live") and old.get("start") == d["start"] and "--force" not in sys.argv:
+    if not added and old and not d["live"] and not old.get("live") and old.get("start") == d["start"] and "--force" not in sys.argv:
         log("window already finished and written; nothing to do")
         return
     json.dump(d, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

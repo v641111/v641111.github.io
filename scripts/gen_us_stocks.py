@@ -369,7 +369,7 @@ def main():
         by_sec.setdefault(r["sec"], []).append(r)
     QTR = sec_quarters.get(U + EXTRA, INFO, SPLIT)
     try:                                   # tickers with a perpetual contract on the after-hours page
-        COIN = {r["t"]: r["coin"] if ":" in r["coin"] else "xyz:" + r["coin"] for r in json.load(open(os.path.join(ROOT, "data", "afterhours.json"), encoding="utf-8"))["rows"] if r.get("direct")}
+        COIN = json.load(open(os.path.join(ROOT, "data", "afterhours.json"), encoding="utf-8"))["perps"]
     except (OSError, KeyError, ValueError):
         COIN = {}
     sub = {u["t"]: u.get("sub") for u in U + EXTRA}
