@@ -106,10 +106,6 @@ ROWS = [
     ("V", "Visa", "Visa", "fin", "V"),
     ("BRK.B", "伯克希尔", "Berkshire Hathaway", "fin", "BRKB"),
 ]
-# Large companies without a contract: the last trade of the shares themselves in extended hours
-EXT = [("JPM", "摩根大通", "JPMorgan Chase"), ("V", "Visa", "Visa"), ("BRK.B", "伯克希尔", "Berkshire Hathaway"), ("BAC", "美国银行", "Bank of America"),
-       ("WMT", "沃尔玛", "Walmart"), ("HD", "家得宝", "Home Depot"), ("KO", "可口可乐", "Coca-Cola"), ("XOM", "埃克森美孚", "ExxonMobil"),
-       ("UNH", "联合健康", "UnitedHealth"), ("JNJ", "强生", "Johnson & Johnson"), ("ABBV", "艾伯维", "AbbVie"), ("MRK", "默沙东", "Merck")]
 # Median daily turnover of the last 14 full days, in dollars: in at the first figure, out below the second,
 # so that a name near the line does not come and go.
 VOL_IN, VOL_OUT = 400e3, 300e3
@@ -228,27 +224,6 @@ def gate(ctx):
     return new
 
 
-def extended(start, stop):
-    """Last extended-hours trade of the shares of EXT: the middle of the last three five-minute prices, since a
-    single odd print now and then sits several percent away."""
-    out = []
-    a, b = start.timestamp(), stop.timestamp()
-    for t, zh, en in EXT:
-        try:
-            req = urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?range=5d&interval=5m&includePrePost=true", headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                res = json.load(r)["chart"]["result"][0]
-            q = [(ts, c) for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c and a <= ts < b]
-            close = yahoo_daily(t).get(start.date().isoformat())
-            if len(q) < 3 or not close:
-                continue
-            last = statistics.median(c for _, c in q[-3:])
-            out.append(dict(t=t, zh=zh, en=en, close=round(close[1], 2), last=round(last, 2), chg=round((last / close[1] - 1) * 100, 2), at=q[-1][0]))
-        except Exception as e:  # noqa: BLE001
-            log("extended hours skipped:", t, e)
-    return out
-
-
 HIST = os.path.join(ROOT, "data", "afterhours_hist.json")
 
 
@@ -329,7 +304,6 @@ def collect(now=None):
     return dict(start=start.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ"), end=end.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ"),
                 start_ny=start.strftime("%Y-%m-%d %H:%M"), end_ny=end.strftime("%Y-%m-%d %H:%M"),
                 live=live, updated=dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), dex=DEX, rows=rows,
-                ext=[r for r in extended(start, stop) if r["t"] not in {x["t"] for x in rows}],
                 perps={**{c: f"{DEX}:{c}" for c in G["on"] if c not in NOT_STOCKS and c not in {r[4] for r in ROWS}}, **{r["t"]: f'{DEX}:{r["coin"]}' for r in rows if r["direct"]}})
 
 
@@ -482,8 +456,8 @@ def page(lang, d):
             T(zh, f"截至{upd_s}，相对{cl}，七姐妹等权平均{pct(avg)}，" + "，".join(f"{by[t]['zh']}{pct(by[t]['chg'])}" for t in M7 if t in by) + "。",
               f"As of {upd_s}, against the {cl}, the equal-weight average is {pct(avg)}: " + ", ".join(f"{by[t]['en']} {pct(by[t]['chg'])}" for t in M7 if t in by) + "."))]
     qas.insert(2, (T(zh, "暗盘里为什么没有摩根大通、沃尔玛？", "Why are JPMorgan and Walmart not on the map?"),
-                   T(zh, "只有在 Hyperliquid 上有合约、而且近两周每天成交中位数达到 40 万美元的股票才会放进来，成交太少的价格不可靠。没有合约的大公司列在页面下方，用的是正股盘后价；哪天有了合约、成交也够，会自动加进来。",
-                     "A stock is shown when Hyperliquid lists a contract on it and its median daily volume over two weeks reaches $400,000; thinly traded prices are not reliable. Large companies without a contract are listed further down with the extended-hours price of the shares, and join the map once a contract exists and trades enough.")) if d.get("ext") else None)
+                   T(zh, "只有在 Hyperliquid 上有合约、而且近两周每天成交中位数达到 40 万美元的股票才会放进来，成交太少的价格不可靠。摩根大通、沃尔玛目前在上面还没有合约，哪天有了、成交也够，会自动加进来。",
+                     "A stock is shown when Hyperliquid lists a contract on it and its median daily volume over two weeks reaches $400,000; thinly traded prices are not reliable. JPMorgan and Walmart have no contract there yet, and join by themselves once one exists and trades enough.")) if not {"JPM", "WMT"} & set(by) else None)
     qas = [q for q in qas if q]
     faq = "".join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p{" id=q7" if i == len(qas) - 1 else ""}>{esc(a)}</p></details>' for i, (q, a) in enumerate(qas))
     tabs = [("", T(zh, "全部", "All")), ("idx", T(zh, "大盘", "Indexes")), ("ipo", T(zh, "新上市", "New listings")), ("m7", T(zh, "七姐妹", "Magnificent 7")),
@@ -502,12 +476,6 @@ def page(lang, d):
         + f'</select></div><div class="ag"><div id="hc"></div><div class="ab"><h3>{T(zh, "暗盘动得越大，越可信", "The bigger the move, the more it held") if grow else T(zh, "暗盘和开盘方向一致吗", "Did the open go the same way?")}</h3><p>{T(zh, "个股暗盘涨跌幅，和开盘方向一致的次数", "How often a stock opened in the direction of its weekend move")}</p>'
         + "".join(f'<div class="bd"><span>{n}</span><i><b style="width:{a / c * 100:.0f}%"></b></i><strong class="n">{a / c * 100:.0f}%</strong><small class="n">{a}/{c}</small></div>' for n, a, c in bands if c)
         + f'<p class="nt">{T(zh, "暗盘取开市前一晚美东 18:00，美股期货恢复交易之前。同一个周末里个股常常同涨同跌，周末的次数还不多，比例会随记录增加而变化。", "Contracts are read at 18:00 New York time on the last evening, before index futures reopen. Stocks tend to move together within a weekend and there are few weekends so far, so these shares will shift as the record grows.")}</p></div></div></section>')
-    ext = "" if not d.get("ext") else (
-        f'<section class="ex"><h2>{T(zh, "还没有暗盘的大公司", "Large companies without a contract")}</h2><p class="sub">'
-        + T(zh, "Hyperliquid 上没有它们的合约，这里是正股盘后和盘前的最后成交价，周末不变。", "Hyperliquid lists no contract on these, so this is the last extended-hours trade in the shares. It stands still over the weekend.")
-        + '</p><div class="eg">' + "".join(
-            (f'<a href="{stock_url(r["t"], p)}">' if stock_url(r["t"], p) else "<a>") + f'<b>{esc(r["zh"] if zh else r["en"])}</b><strong class="n {cls(r["chg"])}">{sg(r["chg"])}</strong><small class="n">{px(r["last"])}</small></a>'
-            for r in sorted(d["ext"], key=lambda r: -abs(r["chg"]))) + '</div></section>')
     h = (f'<header class="scr"><div class="top"><div><h1>{title}</h1><p class="st" id="st">{status}</p></div><div class="kp n" id="kp">{kp}</div></div>'
          f'<div class="tm" id="tm"></div><div class="sl"><div><button class="pl" id="pl">{T(zh, "回放这一夜", "Replay")}</button><p class="now n" id="nw"></p></div>'
          f'<svg id="ln" tabindex="0" role="slider" aria-label="{T(zh, "拖动查看收盘后任意时刻的暗盘涨跌", "Drag to see the moves at any time since the close")}"></svg></div></header>'
@@ -518,7 +486,7 @@ def page(lang, d):
          + f'</div></div><div class="tb" id="tb">{tb}</div><p class="nt">'
          + T(zh, "色块面积随市值增大，差距做过压缩，小公司也看得见，ETF 不在色块图里。近两周日成交中位数不到 40 万美元的合约不收。价格来自 Hyperliquid 上的永续合约，成交比正股少，开盘价可能与它不同。收盘价来自雅虎财经。仅供参考，不构成投资建议。",
              "Tiles grow with market value, on a compressed scale so that small companies stay visible; ETFs are left off the map. Contracts with a median daily volume under $400,000 over two weeks are left out. Prices come from perpetual contracts on Hyperliquid, which trade less than the shares, so the open can differ. Closing prices are from Yahoo Finance. For reference only, not investment advice.")
-         + f'</p></section>{ext}{acc}<section class="qa" style="padding-top:0"><h2>{T(zh, "常见问题", "Questions")}</h2><div>{faq}</div></section>')
+         + f'</p></section>{acc}<section class="qa" style="padding-top:0"><h2>{T(zh, "常见问题", "Questions")}</h2><div>{faq}</div></section>')
     crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美股", "US"), f"{p}/us/"), (title, path)]
     ld = seo.ld({"@type": "Dataset", "name": title, "description": lede, "url": "https://zxcapitalgroup.com" + path,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
