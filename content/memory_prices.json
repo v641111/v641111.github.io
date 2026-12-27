@@ -1,6 +1,6 @@
 {
  "_doc": "Monthly memory prices for /industry/memory/. Contract prices are TrendForce / DRAMeXchange month-end averages as reported by Korean press (Yonhap, News1, Newsis, Edaily, Asia Economy, SBS Biz, Seoul Economic Daily, Hankyung, ZDNet Korea). Spot = DRAMeXchange session average near month end. Add one row per month after DRAMeXchange's month-end release (last business day), then run scripts/gen_industry.py. 'd' marks a value worked back from a reported month-on-month change rather than printed directly; null = not found.",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "months": [
   "2024-12",
   "2025-01",
@@ -135,17 +135,17 @@
     -1.03
    ]
   ],
-  "wafer_date": "2026-12-14",
+  "wafer_date": "2026-12-21",
   "wafer": [
    [
     "512Gb TLC",
-    9.375,
-    -6.89
+    9.236,
+    -1.48
    ],
    [
     "256Gb TLC",
-    11.571,
-    -8.86
+    10.893,
+    -5.86
    ],
    [
     "128Gb TLC",
