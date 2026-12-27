@@ -108,18 +108,21 @@ for(var i=0;i<=24;i+=innerWidth<700?6:3){var s=document.createElement('span');s.
 function pts(L){var k=L.k[L.a],a=D.line[k]||[];
  if(a.length&&a[0][0]<1e6){var sh=shift(L.m);return a.map(function(p){return [ax(p[0]+sh),p[1]]})}
  var cut=Date.now()/1e3-85800,off=wall(ATZ,Date.now()).m-wall('UTC',Date.now()).m;return a.filter(function(p){return L.m||p[0]>cut}).map(function(p){return [ax(Math.round(p[0]/60)%1440+off),p[1]]}).sort(function(x,y){return x[0]-y[0]})}
-function lane(i){var L=LN[i],el=rl.children[i],q=D.q[L.k[L.a]],sv=el.querySelector('svg'),w=sv.clientWidth,h=sv.clientHeight,P=L.P=pts(L),d=L.d===undefined?2:L.d,nw=ax(wall(ATZ,Date.now()).m);
+function lane(i){var L=LN[i],el=rl.children[i],q=D.q[L.k[L.a]],sv=el.querySelector('svg'),w=sv.clientWidth,h=sv.clientHeight,P=L.P=pts(L),d=L.d===undefined?2:L.d;
  var pe=el.querySelector('.p'),tx=fmt(q.p,d);if(pe.textContent&&pe.textContent!==tx){pe.classList.remove('fl');void pe.offsetWidth;pe.classList.add('fl')}pe.textContent=tx;
  var ce=el.querySelector('.c');ce.textContent=pc(q.pct);ce.className='c '+cl(q.pct);if(!P.length)return;
+ sv.setAttribute('viewBox','0 0 '+w+' '+h);sv.innerHTML=curve(L,w,h,0,0)}
+/* one market's day, w by h with its corner at X0, Y0 */
+function curve(L,w,h,X0,Y0){var q=D.q[L.k[L.a]],P=pts(L),nw=ax(wall(ATZ,Date.now()).m);if(!P.length)return '';
  var ys=P.map(function(p){return p[1]}).concat(q.prev),lo=Math.min.apply(0,ys),hi=Math.max.apply(0,ys),c=q.pct>=0?'var(--up)':'var(--dn)';
- function x(m){return m/1440*w}function y(v){return h-10-(v-lo)/((hi-lo)||1)*(h-20)}
- var o='';if(L.m){var sh=shift(L.m);MK[L.m].s.forEach(function(r){o+='<rect x="'+x(ax(r[0]+sh))+'" y="0" width="'+x(r[1]-r[0])+'" height="'+h+'" fill="#20234a" opacity=".55"/>'})}
+ function x(m){return X0+m/1440*w}function y(v){return Y0+h-10-(v-lo)/((hi-lo)||1)*(h-20)}
+ var o='';if(L.m){var sh=shift(L.m);MK[L.m].s.forEach(function(r){o+='<rect x="'+x(ax(r[0]+sh))+'" y="'+Y0+'" width="'+(r[1]-r[0])/1440*w+'" height="'+h+'" fill="#20234a" opacity=".55"/>'})}
  var b=y(q.prev),x0=x(P[0][0]),x1=x(P[P.length-1][0]);o+='<line x1="'+x0+'" x2="'+x1+'" y1="'+b+'" y2="'+b+'" stroke="#8487b3" stroke-dasharray="2 4"/>';
  [[P.filter(function(p){return p[0]<=nw}),1],[P.filter(function(p){return p[0]>nw}),.42]].forEach(function(s){var a=s[0];if(a.length<2)return;var g='',last=-99;
   a.forEach(function(p){g+=(p[0]-last>40?'M':'L')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1);last=p[0]});
   if(g.indexOf('M',1)<0)o+='<path d="'+g+'L'+x(a[a.length-1][0])+' '+b+'L'+x(a[0][0])+' '+b+'Z" fill="'+c+'" opacity="'+.16*s[1]+'"/>';
   o+='<path d="'+g+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round" opacity="'+s[1]+'"/>'});
- sv.setAttribute('viewBox','0 0 '+w+' '+h);sv.innerHTML=o}
+ return o}
 function relay(){LN.forEach(function(_,i){lane(i)});var m=wall(ATZ,Date.now()).m;now.style.left=ax(m)/1440*100+'%';now.firstChild.textContent=T('现在 ','Now ')+hm(m)}
 rl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.closest('.ln').dataset.i;LN[i].a=+b.dataset.n;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});rl.children[i].querySelector('.p').textContent='';lane(i)});
 rl.addEventListener('pointermove',function(e){var r=ov.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<0||f>1){xh.style.display='none';return}
@@ -156,12 +159,14 @@ if(Z.share)$('rc').appendChild(Z.share(T('大类资产排行','Asset returns, ra
  sub:T('截至 '+D.ret.asof+'，各按自己的货币计价。长短按倍数画。','To '+D.ret.asof+', each in its own currency. Bars follow the multiple.'),legend:ZRank.legend(I),side:innerWidth>700,plot:function(w,wide){return wide?ZRank.still(I,w):ZRank.draw(I,w)}}}));
 
 /* ---------- memory ---------- */
-function memory(){var M=D.mem,v=M.v.concat(M.now),s=$('mm'),w=s.clientWidth,h=s.clientHeight,mx=Math.max.apply(0,v)*1.08,pk=v.indexOf(Math.max.apply(0,M.v)),lb=M.m.concat(M.d.slice(0,7));
+function chips(w,h){var M=D.mem,v=M.v.concat(M.now),mx=Math.max.apply(0,v)*1.08,pk=v.indexOf(Math.max.apply(0,M.v)),lb=M.m.concat(M.d.slice(0,7));
  function x(i){return i/(v.length-1)*(w-26)}function y(a){return h-24-a/mx*(h-40)}
- $('mb').innerHTML=fmt(M.now,0)+'<small class="'+cl(M.now-v[pk])+'">'+T('比 '+(+lb[pk].slice(5))+' 月高点 '+pc((M.now/v[pk]-1)*100,1),pc((M.now/v[pk]-1)*100,1)+' from the '+lb[pk]+' high')+'</small>';
  var p=v.map(function(a,i){return (i?'L':'M')+x(i).toFixed(1)+' '+y(a).toFixed(1)}).join(''),o='<path d="'+p+'L'+x(v.length-1)+' '+h+'L0 '+h+'Z" fill="#a684e6" opacity=".22"/><path d="'+p+'" fill="none" stroke="#c3aef2" stroke-width="3" stroke-linejoin="round"/>';
  [0,12,v.length-1].forEach(function(i){o+='<text class="n" x="'+(x(i)+(i?0:14))+'" y="'+(h-8)+'" font-size="12" fill="#b3b6da" text-anchor="'+(i===0?'start':i===12?'middle':'end')+'">'+lb[i]+'</text>'});
- o+='<circle cx="'+x(v.length-1)+'" cy="'+y(M.now)+'" r="6" fill="#7cd6f0" stroke="#20234a" stroke-width="2"/><line id="mx" y1="0" y2="'+h+'" stroke="#b3b6da" visibility="hidden"/>';
+ return {v:v,lb:lb,pk:pk,x:x,html:o+'<circle cx="'+x(v.length-1)+'" cy="'+y(M.now)+'" r="6" fill="#7cd6f0" stroke="#20234a" stroke-width="2"/>'}}
+function memory(){var M=D.mem,s=$('mm'),w=s.clientWidth,h=s.clientHeight,c=chips(w,h),v=c.v,lb=c.lb,pk=c.pk,x=c.x,o=c.html;
+ $('mb').innerHTML=fmt(M.now,0)+'<small class="'+cl(M.now-v[pk])+'">'+T('比 '+(+lb[pk].slice(5))+' 月高点 '+pc((M.now/v[pk]-1)*100,1),pc((M.now/v[pk]-1)*100,1)+' from the '+lb[pk]+' high')+'</small>';
+ o+='<line id="mx" y1="0" y2="'+h+'" stroke="#b3b6da" visibility="hidden"/>';
  s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=o;
  s.onpointermove=function(e){var r=s.getBoundingClientRect(),i=Math.max(0,Math.min(v.length-1,Math.round((e.clientX-r.left)/(w-26)*(v.length-1)))),l=$('mx');l.setAttribute('x1',x(i));l.setAttribute('x2',x(i));l.setAttribute('visibility','visible');tip(e,(i===v.length-1?M.d:lb[i])+'<br><b>'+fmt(v[i],0)+'</b>')};
  s.onpointerleave=function(){tip();$('mx').setAttribute('visibility','hidden')}}
@@ -171,14 +176,15 @@ function ipo(){var hn=new Date(Date.now()+288e5).toISOString().slice(0,16).repla
  $('ipo').innerHTML=a.map(function(r){return '<li'+(end(r)?' class="end"':'')+' style="--w:'+r[2]/m*100+'%"><a href="'+P+'/hk/ipo/">'+T('',r[0]+' ')+r[1]+(end(r)?'<small>'+T('已截止','closed')+'</small>':'')+'</a><b class="n">'+fmt(r[2],r[2]<100?1:0)+T(' 倍','x')+'</b></li>'}).join('')||'<li>'+T('目前没有正在招股的新股','No offers are open right now')+'</li>'}
 
 /* ---------- convertible bonds ---------- */
-function bonds(){var s=$('cb'),w=s.clientWidth,h=s.clientHeight,x0=80,x1=260,y1=160,o='',L=44,B=30;
- $('cbp').textContent=T(D.cb.length+' 只在市转债。越靠左下，价格越低、跟正股越紧，亮点是双低值最小的 30 只，超出坐标的画在边上。',D.cb.length+' bonds trading. Across: price in yuan. Up: premium over the shares. Bright dots are the 30 cheapest on both; anything off the chart sits on its edge.');
+function scatter(w,h,live){var x0=80,x1=260,y1=160,o='',L=44,B=30;
  function x(v){return L+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*(w-L-18)}function y(v){return h-B-Math.max(0,Math.min(y1,v))/y1*(h-B-14)}
  [100,150,200,250].forEach(function(v){o+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="8" y2="'+(h-B)+'" stroke="#2b2e58"/><text class="n" x="'+x(v)+'" y="'+(h-11)+'" font-size="12" fill="#8487b3" text-anchor="middle">'+v+T(' 元','')+'</text>'});
  [0,50,100,150].forEach(function(v){o+='<text class="n" x="'+(L-8)+'" y="'+(y(v)+4)+'" font-size="12" fill="#8487b3" text-anchor="end">'+v+'%</text>'});
  var lowest=D.cb.slice().sort(function(a,b){return a[1]+a[2]-b[1]-b[2]}).slice(0,30);
- D.cb.slice().sort(function(a,b){return lowest.indexOf(a)-lowest.indexOf(b)}).forEach(function(b){var hot=lowest.indexOf(b)>=0;b.x=x(b[1]);b.y=y(b[2]);o+='<circle cx="'+b.x.toFixed(1)+'" cy="'+b.y.toFixed(1)+'" r="'+(hot?5:4)+'" fill="'+(hot?'#7cd6f0':'#a684e6')+'" opacity="'+(hot?1:.5)+'"/>'});
- s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=o;
+ D.cb.slice().sort(function(a,b){return lowest.indexOf(a)-lowest.indexOf(b)}).forEach(function(b){var hot=lowest.indexOf(b)>=0,X=x(b[1]),Y=y(b[2]);if(live){b.x=X;b.y=Y}o+='<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+(hot?5:4)+'" fill="'+(hot?'#7cd6f0':'#a684e6')+'" opacity="'+(hot?1:.5)+'"/>'});return o}
+function bonds(){var s=$('cb'),w=s.clientWidth,h=s.clientHeight;
+ $('cbp').textContent=T(D.cb.length+' 只在市转债。越靠左下，价格越低、跟正股越紧，亮点是双低值最小的 30 只，超出坐标的画在边上。',D.cb.length+' bonds trading. Across: price in yuan. Up: premium over the shares. Bright dots are the 30 cheapest on both; anything off the chart sits on its edge.');
+ s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=scatter(w,h,1);
  s.onpointermove=function(e){var r=s.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=null,d=400;D.cb.forEach(function(b){var q=(b.x-px)*(b.x-px)+(b.y-py)*(b.y-py);if(q<d){d=q;n=b}});s.n=n;s.style.cursor=n?'pointer':'';tip(e,n&&'<b>'+n[0]+'</b><br>'+T(n[1]+' 元，溢价率 '+n[2]+'%',n[1]+' yuan, premium '+n[2]+'%'))};
  s.onpointerleave=function(){tip()};s.onclick=function(){if(s.n)location.href='/zh/cb/'+s.n[3]+'/'}}
 
@@ -205,6 +211,46 @@ function homes(){var c=$('ho'),k=Math.min(2,devicePixelRatio||1),w=c.clientWidth
  var N={cbl:T('Coinbase USDC 借出','Coinbase USDC lending'),rh:'Robinhood USDG',ena:'Ethena sUSDe',kr:'Kraken',cb:T('Coinbase 持有','Coinbase holding')},st=S.stable,mx=st[st.best].apy;
  $('s3').innerHTML=card(T('黄金','Gold'),S.gold)+card(T('标普 500','S&P 500'),S.spx)+'<div><h3>'+T('稳定币：放在利率最高的一家','Stablecoins: wherever pays most')+'</h3><div class="rt n">'+st.order.map(function(k){return '<span>'+N[k]+'</span><i'+(k===st.best?' class="t"':'')+' style="width:'+st[k].apy/mx*100+'%"></i><b>'+st[k].apy.toFixed(2)+'%</b>'}).join('')+'</div></div>';
  $('sn').textContent=T('年化是历史回测里按月定投的内部收益率，含分红，未计税费，过去不代表未来。稳定币利率随时变动，借贷有合约风险，也没有存款保险。数据截至 '+S.asof+'。','Yearly figures are the backtested money-weighted return of monthly buying, dividends included, before tax and fees; the past does not predict the future. Stablecoin rates change at any time, lending carries contract risk and there is no deposit insurance. Data as of '+S.asof+'.')})();
+
+/* ---------- pictures to save or share ---------- */
+if(Z.share)(function(){var TX='#f0f1ff',MID='#b3b6da',DIM='#8f92bd',UPV='var(--up)',DNV='var(--dn)',U='zxcapitalgroup.com'+P;
+ function tint(v){return v>0?UPV:v<0?DNV:MID}
+ function stamp(){return new Date().toLocaleString(T('zh-CN','en-US'),{timeZone:ATZ,month:T('numeric','short'),day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}
+ function when(){return T('北京时间 '+stamp(),stamp()+', New York time')}
+ function put(e,label,spec){var b=Z.share(label,spec);b.classList.add('ps');e.appendChild(b)}
+ /* the world laid flat: land in dots, a disc on each market, and every index listed below */
+ put(document.querySelector('.hc'),T('全球主要股指','World stock indexes'),function(){return {file:T('全球股指','world-indexes'),title:T('全球主要股指','World stock indexes'),url:U,sub:when()+T('。圆越大，涨跌越大。','. The bigger the disc, the bigger the move.'),legend:[[T('涨','Up'),UPV],[T('跌','Down'),DNV]].map(function(k){return [k[0],getComputedStyle(document.documentElement).getPropertyValue(k[1].slice(4,-1)).trim()]}),
+  plot:function(w,wide){var X=ZShare.text,k=w/360,h=128*k,d='',r=Math.max(.8,k*.62),o='',used=[];function x(v){return (v+180)*k}function y(v){return (74-v)*k}
+   for(var i=0;i<HS.dots.length;i+=2)if(HS.dots[i+1]>-54&&HS.dots[i+1]<74)d+='M'+(x(HS.dots[i])-r).toFixed(1)+' '+y(HS.dots[i+1]).toFixed(1)+'a'+r.toFixed(1)+' '+r.toFixed(1)+' 0 1 0 '+(2*r).toFixed(1)+' 0a'+r.toFixed(1)+' '+r.toFixed(1)+' 0 1 0 '+(-2*r).toFixed(1)+' 0';
+   o='<path d="'+d+'" style="fill:#5b56a8;stroke:none"/>';
+   var M=ORD.map(function(c){return {m:MK[c],q:D.q[MK[c].k]}});M.forEach(function(a){a.x=x(a.m.ll[0]);a.y=y(a.m.ll[1]);a.r=(wide?5:3)+Math.min(3,Math.abs(a.q.pct))*(wide?3:1.6);used.push([a.x-a.r,a.y-a.r,a.x+a.r,a.y+a.r])});
+   M.forEach(function(a){o+='<circle cx="'+a.x.toFixed(1)+'" cy="'+a.y.toFixed(1)+'" r="'+a.r.toFixed(1)+'" style="fill:'+tint(a.q.pct)+';stroke:#0c0d20;stroke-width:1.5"/>'});
+   if(wide)M.forEach(function(a){var t=a.m.c+' '+pc(a.q.pct),W=a.m.c.length*(Z.zh?13:7.4)+48,p=[[a.x+a.r+5,a.y+5],[a.x-a.r-5-W,a.y+5],[a.x-W/2,a.y-a.r-6],[a.x-W/2,a.y+a.r+16],[a.x+a.r+4,a.y+18],[a.x+a.r+4,a.y-9]].filter(function(p){var b=[p[0],p[1]-12,p[0]+W,p[1]+3];return b[0]>0&&b[2]<w&&!used.some(function(u){return b[0]<u[2]&&u[0]<b[2]&&b[1]<u[3]&&u[1]<b[3]})})[0];if(p){used.push([p[0],p[1]-12,p[0]+W,p[1]+3]);o+=X(p[0],p[1],t,13,700,TX)}});
+   var n=wide?4:2,g=wide?26:20,cw=(w-g*(n-1))/n,rh=wide?46:43,rows=Math.ceil(M.length/n);
+   M.forEach(function(a,i){var X0=(i%n)*(cw+g),Y0=h+18+Math.floor(i/n)*rh;o+=ZShare.rect(X0,Y0,cw,1,'#2b2e58')+X(X0,Y0+19,a.m.n,wide?14:12.5,700,TX)+X(X0,Y0+35,a.m.c,11,400,DIM)+X(X0+cw,Y0+19,pc(a.q.pct),wide?15:13.5,700,tint(a.q.pct),'end')+X(X0+cw,Y0+35,fmt(a.q.p,0),11,500,MID,'end')});
+   return {h:h+18+rows*rh,html:o}}}});
+ /* the relay, all lanes one under the other */
+ var rh=document.querySelector('#relay h2');Z.row(rh,Z.share(rh.textContent,function(){return {file:T('24小时市场接力','market-relay'),title:rh.textContent,url:U,sub:T('从悉尼开盘到纽约收盘，横轴是北京时间，蓝线是现在。','From the open in Sydney to the close in New York, on New York time. The blue line is now.'),
+  plot:function(w,wide){var X=ZShare.text,R=ZShare.rect,l=wide?112:0,v=wide?170:0,H=wide?46:66,o='',gw=w-l-v,x=l+ax(wall(ATZ,Date.now()).m)/1440*gw;
+   LN.forEach(function(L,i){var y=i*H,q=D.q[L.k[L.a]],n=L.n+(L.l.length>1?T('·',', ')+L.l[L.a]:''),b=wide?y+28:y+16;o+=R(0,y,w,1,'#2b2e58')+curve(L,gw,wide?H:42,l,wide?y:y+22)+X(0,b,wide?L.n:n,wide?15:13.5,700,TX)+X(w,b,pc(q.pct),wide?15:13.5,700,tint(q.pct),'end')+X(w-(wide?72:66),b,fmt(q.p,L.d===undefined?2:L.d),wide?14:12.5,600,TX,'end')});
+   var h=LN.length*H;o+=R(x-1,0,2,h,'#7cd6f0');for(var i=0;i<=24;i+=wide?3:6)o+=X(l+i/24*gw,h+18,hm(A0+i*60),11,400,DIM,i===0?'start':i===24?'end':'middle');return {h:h+24,html:o}}}}));
+ var pn=function(id){return $(id).closest('.pn').querySelector('.tx')};
+ put(pn('mm'),T('存储芯片价格','Memory chip prices'),function(){var c=chips(400,200),M=D.mem,g=(M.now/c.v[c.pk]-1)*100;return {file:T('存储芯片价格','memory-prices'),title:T('存储芯片价格指数','Memory chip price index'),url:U+'/industry/memory',num:[fmt(M.now,0),pc(g,1),tint(g),T('比 '+(+c.lb[c.pk].slice(5))+' 月高点，'+M.d,'from the '+c.lb[c.pk]+' high, '+M.d)],sub:T('2024 年 12 月为 100','December 2024 = 100'),plot:function(w,wide){var h=wide?330:250;return {h:h,html:chips(w,h).html}}}});
+ put($('ipo').closest('.pn').querySelector('.tx'),T('港股打新','Hong Kong IPOs'),function(){var a=D.ipo.filter(function(r){return r[2]}).sort(function(x,y){return y[2]-x[2]}).slice(0,12);if(!a.length)return T('目前没有正在招股的新股，有了再来分享。','No offers are open right now.');
+  return {file:T('港股孖展倍数','hk-ipo-margin'),title:T('港股新股孖展认购倍数','Hong Kong IPOs, margin cover'),url:U+'/hk/ipo',sub:when(),plot:function(w,wide){return ZShare.rows(w,a.map(function(r){return {n:T(r[1],r[0]+' '+r[1]),v:Math.max(.004,r[2]/a[0][2]),t:fmt(r[2],r[2]<100?1:0)+T(' 倍','x')}}),wide)}}});
+ put(pn('cb'),T('可转债','Convertible bonds'),function(){return {file:T('可转债双低','convertible-bonds'),title:T('可转债：价格和转股溢价率','Chinese convertible bonds: price and premium'),url:'zxcapitalgroup.com/zh/cb',sub:$('cbp').textContent,plot:function(w,wide){var h=wide?430:400;return {h:h,html:scatter(w,h)}}}});
+ put(pn('ho'),T('美国房价','US home prices'),function(){return {file:T('美国房价','us-home-prices'),title:T('美国各地房子卖多少钱','What homes cost across the United States'),url:U+'/realestate/map',sub:$('hop').textContent,legend:[['$200k','#3a3a78'],['$450k','#a77ce0'],['$1M+','#ffffff']],
+  plot:function(w,wide){var A=.6029,C=1.3488,r0=Math.sqrt(C-2*A*Math.sin(37.5*rad))/A,sc=wide?Math.min(w/.84,470/.53):w/.84,h=sc*.53,B={};
+   HS.home.forEach(function(p){var r=Math.sqrt(C-2*A*Math.sin(p[0]*.3*rad))/A,t=A*(p[1]*.3+96)*rad,u=Math.round(Math.max(0,Math.min(1,Math.log(p[2]/200)/Math.log(5)))*24),d=sc*.0019*(1+u/48);
+    (B[u]=B[u]||[]).push('M'+(w/2+r*Math.sin(t)*sc-d).toFixed(1)+' '+(h/2-(r0-r*Math.cos(t))*sc+5).toFixed(1)+'a'+d.toFixed(2)+' '+d.toFixed(2)+' 0 1 0 '+(2*d).toFixed(2)+' 0a'+d.toFixed(2)+' '+d.toFixed(2)+' 0 1 0 '+(-2*d).toFixed(2)+' 0')});
+   return {h:h,html:Object.keys(B).sort(function(a,b){return a-b}).map(function(u){var t=u/8,i=Math.min(2,Math.floor(t)),f=t-i;return '<path d="'+B[u].join('')+'" style="stroke:none;fill:rgb('+[0,1,2].map(function(j){return Math.round(mix(hs[i][j],hs[i+1][j],f))}).join(',')+')"/>'}).join('')}}}});
+ var sh=document.querySelector('#st h2');Z.row(sh,Z.share(sh.textContent,function(){var S=D.st;return {file:T('加码定投','buy-more-when-cheap'),title:sh.textContent,url:U,sub:T('价格低于 250 日均线就多投，高出太多就减半。数据截至 '+S.asof+'，回测不代表未来。','Buy more the further the price is below its 250-day average, half when far above. As of '+S.asof+'; a backtest, not a promise.'),
+  plot:function(w,wide){var X=ZShare.text,R=ZShare.rect,lo=-25,hi=25,o='',Y=wide?64:60,z=[[-25,-10,T('3 倍','3x'),'#8f74de'],[-10,-5,T('2 倍','2x'),'#a994e6'],[-5,0,T('1.5 倍','1.5x'),'#c0b0ee'],[0,10,T('1 倍','1x'),'#d2c8f3'],[10,25,T('一半','half'),'#f4f2fc']],x=function(v){return (Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*w},A=[[T('黄金','Gold'),S.gold],[T('标普 500','S&P 500'),S.spx]];
+   z.forEach(function(a){o+=R(x(a[0]),Y,x(a[1])-x(a[0])-1,44,a[3],2)+X((x(a[0])+x(a[1]))/2,Y+27,a[2],wide?14:11.5,700,'#15162f','middle')});
+   [-10,-5,0,10].forEach(function(v){o+=X(x(v),Y+61,v?pc(v,0):T('年线','average'),11,500,MID,'middle')});
+   A.forEach(function(a,i){var p=x(a[1].dev),e=p>w*.6,t=a[0]+' '+pc(a[1].dev,1),y=i?16:38;o+=R(p-1,y-10,2,Y-y+18,i?'#7cd6f0':'#f2b56b')+X(e?p-8:p+8,y,t,wide?15:13,700,i?'#7cd6f0':'#f2b56b',e?'end':'start')});
+   var y0=Y+92,n=wide?2:1,cw=(w-(n-1)*36)/n;A.forEach(function(a,i){var x0=(i%n)*(cw+36),y=y0+Math.floor(i/n)*96;o+=R(x0,y,cw,1,'#2b2e58')+X(x0,y+24,a[0]+T('：本月投 '+a[1].this_mult+' 倍',': '+a[1].this_mult+'x this month'),wide?16:14.5,700,TX)+X(x0,y+58,a[1].irr+'%',26,800,TX)+X(x0,y+76,T('按规则定投，年化','a year, by the rule'),11.5,400,MID)+X(x0+cw/2,y+58,a[1].irr_plain+'%',26,800,MID)+X(x0+cw/2,y+76,T('普通定投，年化','a year, plain monthly'),11.5,400,MID)});
+   return {h:y0+(wide?88:184),html:o}}}}))})();
 
 /* ---------- live refresh ---------- */
 var IX=[['spx','usINX','us.INX','us'],['ndx','usIXIC','us.IXIC','us'],['dji','usDJI','us.DJI','us'],['sh','sh000001','sh000001','cn'],['sz','sz399001','sz399001','cn'],['cy','sz399006','sz399006','cn'],['hs300','sh000300','sh000300','cn'],['hsi','hkHSI','hkHSI','hk']],MN={us:'UsMinute',cn:'minute',hk:'hkMinute'},GZ=[['syd','gzS51'],['tyo','gzN225'],['sel','gzKS11'],['tpe','gzTWII'],['sin','gzFTSTI'],['bom','gzENSEX'],['lon','gzFTSE'],['fra','gzGDAXI'],['par','gzFCHI'],['sao','gzIBOV']];head();

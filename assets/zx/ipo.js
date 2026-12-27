@@ -35,9 +35,11 @@ Object.keys(IN).forEach(function(id){var e=Z.$(id),h=e&&e.parentNode.querySelect
  var nt=h.querySelector('.nt');if(nt)nt.style.marginRight='auto';
  h.appendChild(Z.share(t,function(){var p=h.querySelector('.nt');return {file:D.n+'-'+D.c+(id==='px'?T('-股价','-price'):T('-孖展','-margin')),title:D.n+T('：',': ')+t,num:IN[id](900).num,sub:p&&/[。.]$/.test(p.textContent)?p.textContent:'',
   plot:function(w,wide){var H=wide?400:300;return {h:H,html:line(id,IN[id](w),[w,H])}}}}))});
-ZShare(Z.$('shr'),function(){var s=D.sh;if(!s)return T('还没有读到孖展数据，有了预测再来分享。','There is no margin reading yet. Come back once there is a forecast.');
+function dealt(){var s=D.sh;if(!s)return T('还没有读到孖展数据，有了预测再来分享。','There is no margin reading yet. Come back once there is a forecast.');
  var col=['#3fa9cc','#c98a35','#9a78e0'],nm=T(['一手','甲尾','乙头'],['One lot','Top of pool A','First of pool B']),st=document.querySelector('[data-close]');
  return {file:D.n+'-'+D.c,title:D.n+(D.got?T(' 配发结果',': how it was dealt'):T(' 中签率预测',': allotment odds')),stamp:s.stamp,legend:nm.map(function(n,i){return [n,col[i]]}),
   cards:[{name:D.n,right:s.right,rsub:s.rsub,sub:D.c+(st?T('，',', ')+st.textContent:''),tiers:s.t,foot:s.foot}],
-  note:D.got?T('100 个点代表 100 个申购人，亮的分到了股份；平均一手以上写人均手数。数据来自港交所配发结果公告。','100 dots are 100 applicants and the lit ones got shares; from one lot up the average is shown. From the results filed with HKEX.'):T('100 个点代表 100 个申购人，亮的能中签；平均一手以上写人均手数，小字是误差范围。按多数新股照顾小额申购估算。','100 dots are 100 applicants and the lit ones get shares; from one lot up the average is shown, with the error range below.')}});
+  note:D.got?T('100 个点代表 100 个申购人，亮的分到了股份；平均一手以上写人均手数。数据来自港交所配发结果公告。','100 dots are 100 applicants and the lit ones got shares; from one lot up the average is shown. From the results filed with HKEX.'):T('100 个点代表 100 个申购人，亮的能中签；平均一手以上写人均手数，小字是误差范围。按多数新股照顾小额申购估算。','100 dots are 100 applicants and the lit ones get shares; from one lot up the average is shown, with the error range below.')}}
+ZShare(Z.$('shr'),dealt);
+if(od&&D.sh){var oh=od.querySelector('h2');Z.row(oh,Z.share(oh.textContent,dealt))}
 })();

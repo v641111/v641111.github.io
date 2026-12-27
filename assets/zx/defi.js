@@ -38,15 +38,26 @@ document.querySelector('thead').onclick=function(e){var k=e.target.dataset.sort;
 $('df-search').oninput=function(){F.q=this.value.trim();go()};$('df-stable').onchange=function(){F.st=this.checked;go()};$('df-reliable').onchange=function(){F.ok=this.checked;go()};
 /* ---------- drawing ---------- */
 var cv=$('sc'),g=cv.getContext('2d'),pt=[],hot=null;
-function draw(){var w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,devicePixelRatio||1),sm=w<700,L=sm?46:Math.max(56,w*.044+34),R=sm?14:Math.max(18,w*.044),B=30,A=14;cv.width=w*k;cv.height=h*k;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);pt=[];if(!V.length)return;
- var mx=V.reduce(function(a,p){return Math.max(a,p.tvlUsd)},0)*1.5,mn=Math.max(1e4,V.reduce(function(a,p){return Math.min(a,p.tvlUsd)},1e15)*.8),ys=V.map(function(p){return p.apy}).sort(function(a,b){return a-b}),y0=Math.max(.05,ys[Math.floor(ys.length*.02)]*.7),y1=Math.max(y0*20,Math.min(1000,ys[ys.length-1]*1.5));
- function X(v){return L+Math.log(v/mn)/Math.log(mx/mn)*(w-L-R)}function Y(v){return h-B-Math.log(Math.max(y0,Math.min(y1,v))/y0)/Math.log(y1/y0)*(h-B-A)}
+function scale(w,h,L,R,B,A){ var mx=V.reduce(function(a,p){return Math.max(a,p.tvlUsd)},0)*1.5,mn=Math.max(1e4,V.reduce(function(a,p){return Math.min(a,p.tvlUsd)},1e15)*.8),ys=V.map(function(p){return p.apy}).sort(function(a,b){return a-b}),y0=Math.max(.05,ys[Math.floor(ys.length*.02)]*.7),y1=Math.max(y0*20,Math.min(1000,ys[ys.length-1]*1.5));
+ return {mx:mx,mn:mn,y0:y0,y1:y1,X:function(v){return L+Math.log(v/mn)/Math.log(mx/mn)*(w-L-R)},Y:function(v){return h-B-Math.log(Math.max(y0,Math.min(y1,v))/y0)/Math.log(y1/y0)*(h-B-A)}}}
+function cash(v){return Z.zh?({1e4:'1 万',1e5:'10 万',1e6:'100 万',1e7:'1000 万',1e8:'1 亿',1e9:'10 亿',1e10:'100 亿'})[v]:usd(v).replace('.0','')}
+function draw(){var w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,devicePixelRatio||1),sm=w<700,L=sm?46:Math.max(56,w*.044+34),R=sm?14:Math.max(18,w*.044),B=30;cv.width=w*k;cv.height=h*k;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);pt=[];if(!V.length)return;
+ var q=scale(w,h,L,R,B,14),mx=q.mx,mn=q.mn,y0=q.y0,y1=q.y1,X=q.X,Y=q.Y;
  g.font='12px Archivo,sans-serif';g.lineWidth=1;
  [.1,1,10,100,1000].forEach(function(v){if(v<y0||v>y1)return;g.strokeStyle='rgba(179,182,218,.12)';g.beginPath();g.moveTo(0,Y(v));g.lineTo(w,Y(v));g.stroke();g.fillStyle='#8487b3';g.textAlign='left';g.fillText(v+'%',sm?10:w*.044>18?Math.min(72,w*.044):18,Y(v)-5)});
- [1e4,1e5,1e6,1e7,1e8,1e9,1e10].forEach(function(v){if(v<mn||v>mx)return;g.fillStyle='#8487b3';g.textAlign='center';g.fillText(Z.zh?({1e4:'1 万',1e5:'10 万',1e6:'100 万',1e7:'1000 万',1e8:'1 亿',1e9:'10 亿',1e10:'100 亿'})[v]:usd(v).replace('.0',''),X(v),h-8)});
+ [1e4,1e5,1e6,1e7,1e8,1e9,1e10].forEach(function(v){if(v<mn||v>mx)return;g.fillStyle='#8487b3';g.textAlign='center';g.fillText(cash(v),X(v),h-8)});
  V.slice().sort(function(a,b){return b.tvlUsd-a.tvlUsd}).slice(0,2500).forEach(function(p){var r=Math.max(2.5,Math.min(sm?20:34,Math.pow(p.tvlUsd/mx*1.5,.45)*(sm?20:34)));pt.push({p:p,x:X(p.tvlUsd),y:Y(p.apy),r:r})});
  pt.forEach(function(o){g.beginPath();g.arc(o.x,o.y,o.r,0,7);g.fillStyle=o.p.stablecoin?'rgba(124,214,240,.5)':'rgba(166,132,230,.48)';g.fill();if(o===hot||hot&&o.p===hot.p){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}});
  var used=[];g.textAlign='center';pt.slice(0,sm?6:26).forEach(function(o){var t=o.p.symbol.slice(0,14),tw=g.measureText(t).width/2+5,by=o.y-o.r-6,bx=Math.max(tw+L-20,Math.min(w-R-tw,o.x));if(used.some(function(u){return Math.abs(u[0]-bx)<u[2]+tw&&Math.abs(u[1]-by)<15}))return;used.push([bx,by,tw]);g.fillStyle='#d3d5f0';g.fillText(t,bx,by)})}
+if(Z.share){var sb=Z.share(T('DeFi 资金池：规模和收益','DeFi pools: size against yield'),function(){if(!V.length)return T('现在没有符合筛选条件的资金池。','No pool matches the filters right now.');
+ return {file:'zx-defi-pools',title:T('DeFi 资金池：规模和收益','DeFi pools: size against yield'),num:[Z.fmt(V.length,0),'','#b3b6da',T('个池，合计锁仓 ','pools holding ')+usd(V.reduce(function(a,p){return a+p.tvlUsd},0))+T('美元','')],sub:T('横轴是锁仓规模（美元），纵轴是年化收益。','Across: value locked in dollars. Up: yield a year.'),legend:[[T('稳定币池','Stablecoins'),'#7cd6f0'],[T('其他资金池','Other pools'),'#a684e6']],
+  plot:function(w,wide){var h=wide?450:420,q=scale(w,h,wide?48:40,10,26,18),o='',S=ZShare.text,m=wide?30:18,U=[];
+   [.1,1,10,100,1000].forEach(function(v){if(v<q.y0||v>q.y1)return;o+=ZShare.rect(0,q.Y(v),w,1,'#20234a')+S(0,q.Y(v)-5,v+'%',11.5,400,'#8f92bd')});
+   [1e4,1e5,1e6,1e7,1e8,1e9,1e10].forEach(function(v){if(v>=q.mn&&v<=q.mx&&(wide||q.X(v)<w-24))o+=S(q.X(v),h-4,cash(v),11.5,400,'#8f92bd','middle')});
+   var a=V.slice().sort(function(a,b){return b.tvlUsd-a.tvlUsd}).slice(0,1500).map(function(p){return {p:p,x:q.X(p.tvlUsd),y:q.Y(p.apy),r:Math.max(2,Math.min(m,Math.pow(p.tvlUsd/q.mx*1.5,.45)*m))}});
+   a.forEach(function(d){o+='<circle cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+d.r.toFixed(1)+'" style="stroke:none;fill-opacity:.5;fill:'+(d.p.stablecoin?'#7cd6f0':'#a684e6')+'"/>'});
+   a.slice(0,wide?24:9).forEach(function(d){var t=d.p.symbol.slice(0,14),tw=t.length*3.9+4,y=d.y-d.r-5,x=Math.max(tw+30,Math.min(w-tw,d.x));if(U.some(function(u){return Math.abs(u[0]-x)<u[2]+tw&&Math.abs(u[1]-y)<14}))return;U.push([x,y,tw]);o+=S(x,y,t,11.5,600,'#f0f1ff','middle')});return {h:h,html:o}}}});
+ document.querySelector('#df-app+.lgd').appendChild(sb)}
 function near(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,b=null,bd=16;pt.forEach(function(o){var d=Math.hypot(o.x-x,o.y-y)-o.r*.6;if(d<bd){bd=d;b=o}});return b}
 cv.onpointermove=function(e){var o=near(e);if((o&&o.p)!==(hot&&hot.p)){hot=o;draw()}Z.tip(e,o&&'<b>'+E(o.p.symbol)+'</b> '+E(o.p.project)+T('，',', ')+E(o.p.chain)+'<br>APY '+pc(o.p.apy)+T('，锁仓 ',', TVL ')+usd(o.p.tvlUsd)+(Z.zh?'美元':''))};
 cv.onpointerleave=function(){if(hot){hot=null;draw()}Z.tip()};cv.onclick=function(e){var o=near(e);if(o){Z.tip();open(o.p)}};

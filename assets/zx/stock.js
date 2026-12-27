@@ -102,5 +102,17 @@ all(1);
  add('yr',270,340,function(s,h2,h){return {fn:yr,h:h,sub:txt(h.closest('.two>div').querySelector('p'))}});
  [].forEach.call(document.querySelectorAll('.mix'),function(m,i){var s=sec(m),h2=s.querySelector('h2'),h3=m.parentNode.querySelector('h3'),h=h3||h2,first=s.querySelector('.mix')===m;
   Z.row(h,Z.share(txt(h),function(){return {file:file+'-mix'+(i+1),title:WHO+T('：',': ')+txt(first?h2:h3),sub:h3?first?txt(h3):'':lead(s),plot:function(w,wide){return ZShare.rows(w,[].map.call(m.children,function(r){return {n:txt(r.querySelector('span')),v:parseFloat(r.querySelector('i').style.width)/100||0,t:txt(r.querySelector('b'))}}),wide)}}}))})})();
+/* the table of peers: bars from one of its columns, and the past year where it has one */
+(function(){if(!Z.share)return;
+ var n1=document.querySelector('.top h1').firstChild.textContent.trim(),fn=n1.replace(/[^\w.\u4e00-\u9fff-]/g,''),x=function(e){return e?e.textContent.replace(/\s+/g,' ').trim():''};
+ [].forEach.call(document.querySelectorAll('.pt table'),function(t,no){var s=t.closest('section'),h=s&&s.querySelector('h2');if(!h||h.parentNode.className==='shrow')return;
+ var H=[].map.call(t.rows[0].cells,x),at=function(r){for(var i=1;i<H.length;i++)if(r.test(H[i]))return i;return 0},c=at(/规模|assets|AUM|size/i)||1,y=at(/近 ?[1一] ?年|1 year|past year|1y/i),R=[].slice.call(t.rows,1);
+ if(!R.length||!R[0].cells[c]||!R[0].cells[c].querySelector('i'))return;
+ Z.row(h,Z.share(x(h),function(){return {file:fn+T('-对比','-table')+(no+1),title:n1+T('：',': ')+x(h),sub:T('条形是','Bars: ')+H[c].replace(/（.*）/,'')+(y?T('，右边是',', then ')+H[y]:'')+T('。','.'),
+  plot:function(w,wide){return ZShare.rows(w,R.map(function(r){var a=r.cells[0].querySelector('a'),q=r.cells[0].querySelector('span'),u=y&&r.cells[y];return {n:x(a||r.cells[0])+(a&&q&&x(q)!==x(a)?' '+x(q):''),v:parseFloat(r.cells[c].querySelector('i').style.width)/100||0,t:x(r.cells[c]),u:u?x(u):'',uc:u?getComputedStyle(u.querySelector('b')||u).color:'',c:r.classList.contains('me')?'#7cd6f0':'#a684e6'}}),wide,{lab:300,val:y?220:130})}}}))});
+ /* where the price change came from: multiple and earnings */
+ var e=document.querySelector('.src'),h=e&&e.closest('section').querySelector('h2');if(!h)return;
+ Z.row(h,Z.share(x(h),function(){return {file:fn+T('-涨跌来源','-drivers'),title:n1+T('：',': ')+x(h),sub:x(e.closest('section').querySelector('.nt')),
+  plot:function(w,wide){return ZShare.rows(w,[].map.call(e.children,function(r){var m=r.querySelector('em'),b=r.querySelector('b'),n=x(r.querySelector('span')).replace(x(m),'').trim();return {n:wide?n:n+T('，',', ')+x(m),s:wide?x(m):'',v:Math.min(1,parseFloat(r.querySelector('i').style.width)/50)||0,t:x(b),c:getComputedStyle(b).color}}),wide,{lab:220,val:110})}}}))})();
 var rz,rw=innerWidth;addEventListener('resize',function(){if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rz);rz=setTimeout(function(){all(0)},150)});
 })(Z);

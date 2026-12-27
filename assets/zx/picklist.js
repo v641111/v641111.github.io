@@ -5,8 +5,8 @@ var T=Z.T,$=Z.$,yr=1,pin='',M=D.m,tick=M!=='SPY',e=$('cx'),tb=$('tb'),NS=Object.
 function start(){var a=D.d[end],y=(+a.slice(0,4)-yr)+a.slice(4),i=0;while(D.d[i+1]<=y)i++;return i}
 function usd(v){return '$'+Z.fmt(Math.round(v),0)}
 function day(s){return Z.zh?s.slice(0,4)+' 年 '+(+s.slice(5,7))+' 月 '+(+s.slice(8))+' 日':s}
-function draw(){
- var W=e.clientWidth,H=e.clientHeight,ph=W<700,R=ph?64:176,B=H-26,i0=start(),n=end-i0,spy=D.s[M][end]/D.b[M][yr],L=[],miss=[];
+function draw(pic){
+ var W=pic?pic[0]:e.clientWidth,H=pic?pic[1]:e.clientHeight,ph=W<700,R=ph?64:176,B=H-26,i0=start(),n=end-i0,spy=D.s[M][end]/D.b[M][yr],L=[],miss=[];
  NS.forEach(function(t){var b=D.b[t][yr];if(!b){miss.push(nm[t]);return}
   var v=[1];for(var i=i0+1;i<=end;i++)v.push(D.s[t][i]/b);L.push({t:t,v:v,x:v[n],c:t===M?'m':v[n]>spy?'w':'l'})});
  var hi=1,lo=1;L.forEach(function(q){q.v.forEach(function(x){if(x>hi)hi=x;if(x<lo)lo=x})});
@@ -20,6 +20,7 @@ function draw(){
  var top=L[0].y-10,bot=L[L.length-1].y-(B-2);if(top<0)L.forEach(function(q){q.y-=top});else if(bot>0)L.forEach(function(q){q.y-=bot});
  L.slice().sort(function(p,q){return (p.c==='m')-(q.c==='m')}).forEach(function(q){var p='M'+q.v.map(function(x,k){return X(k).toFixed(1)+' '+Y(x).toFixed(1)}).join('L');
   h+='<g class="g" data-t="'+q.t+'"><path class="hit" d="'+p+'"/><path d="'+p+'" stroke="'+C[q.c]+'"'+(q.c==='m'?' style="stroke-width:3"':' opacity=".85"')+'/><path d="M'+(W-R)+' '+Y(q.x)+'L'+(W-R+12)+' '+q.y+'" stroke="'+C[q.c]+'" opacity=".5" style="stroke-width:1"/><text x="'+(W-R+16)+'" y="'+(q.y+4)+'" style="fill:'+C[q.c]+'">'+(ph||tick?q.t:(Z.zh?nm[q.t].replace(/（.*/,'').replace('·哈撒韦 B 股',''):q.t)+'  '+Z.pc((q.x-1)*100,0))+'</text></g>'});
+ if(pic)return '<g id="cx">'+h+ax+'</g>';
  e.setAttribute('viewBox','0 0 '+W+' '+H);e.innerHTML=h+ax+'<path id="vl" stroke="#8487b3" d=""/>';e.L=L;e.i0=i0;e.k=(W-R)/n;e.B=B;e.n=n;
  var win=L.filter(function(q){return q.c==='w'}).length,all=L.length-1;
  $('ct').textContent=T('近 '+yr+' 年，'+all+' 只里有 '+win+' 只跑赢标普 500',win+' of '+all+' beat the S&P 500 over '+(yr>1?yr+' years':'a year'));
@@ -41,4 +42,6 @@ tb.onclick=function(ev){var b=ev.target.closest('.nmb'),h=ev.target.closest('th 
   [].slice.call(bd.rows).sort(function(p,q){var a=val(p),b=val(q);return isNaN(a)?1:isNaN(b)?-1:dn?b-a:a-b}).forEach(function(r){bd.appendChild(r)})}};
 var fq=$('fq');if(fq)fq.oninput=function(){var q=fq.value.trim().toLowerCase();[].forEach.call($('ft').tBodies[0].rows,function(r){r.hidden=!!q&&r.textContent.toLowerCase().indexOf(q)<0})};
 Z.seg($('yr'),function(v){yr=+v;draw()});draw();
-var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;draw()}});if(document.fonts)document.fonts.ready.then(draw)})();
+if(Z.share){var ct=$('ct'),su=ct.parentNode.querySelector('.sub');Z.row(ct,Z.share(T('和标普 500 比','Against the S&P 500'),function(){return {file:(tick?'etf':'stocks')+'-vs-sp500-'+yr+'y',title:ct.textContent,sub:su?su.textContent.trim():'',legend:[[T('跑赢标普 500','Beat the S&P 500'),C.w],[T('跑输','Behind it'),C.l],[T('标普 500','S&P 500'),C.m]],
+ plot:function(w,wide){var h=wide?460:440;return {h:h,html:draw([w,h])}}}}))}
+var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;draw()}});if(document.fonts)document.fonts.ready.then(function(){draw()})})();

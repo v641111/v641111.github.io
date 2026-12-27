@@ -182,7 +182,7 @@
 /* ---------- US housing ---------- */
 .rfst{min-height:clamp(560px,calc(100svh - 40px),820px)}
 .rfst canvas{position:absolute;inset:68px 0 0;width:100%;height:calc(100% - 68px)}
-.rfst .bar0,.rtx{position:relative;pointer-events:none}.rfst .bar0 a{pointer-events:auto}
+.rfst .bar0,.rtx{position:relative;pointer-events:none}.rfst .bar0 a,.rtx .shr{pointer-events:auto}
 .rtx{padding:clamp(20px,7svh,90px) var(--pad) 40px;width:min(520px,36vw);box-sizing:content-box}
 .rtx h1{font-size:var(--s5);margin:0;letter-spacing:0}
 .rtx .fah{max-width:30em}

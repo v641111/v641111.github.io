@@ -70,7 +70,7 @@ section{padding:clamp(56px,8vw,112px) var(--pad)}
 .pn p{color:var(--mid);font-size:var(--s2);margin-top:8px;max-width:38em}
 .pn .big{font-size:var(--s6);font-weight:700;line-height:1.1;margin-top:18px}
 .pn .big small{font-size:var(--s2);font-weight:500;margin-left:10px}
-.pn .go{position:absolute;right:28px;top:34px}
+.pn .go{position:absolute;right:28px;top:34px}.pn .shr.ps{margin-top:18px;align-self:flex-start;position:relative;top:0;right:0;z-index:2}.p1 .shr.ps{background:var(--rule)}.pn .shr svg{width:15px;height:15px;min-height:0;margin:0;flex:none}
 .pn canvas,.pn svg{display:block;width:100%}
 .p1{grid-column:span 8;background:var(--ink3)}
 .p2{grid-column:span 4}.p3{grid-column:span 5}.p4{grid-column:span 7;background:#0a0b1a}

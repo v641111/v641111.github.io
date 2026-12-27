@@ -17,8 +17,10 @@ function keys(e){var a=Q(':scope>span',e).map(function(s){var i=one('i',s);if(!i
 /* page and chart in one title, with a single colon */
 function both(a,b){return a+(b.indexOf(COL.trim())>0?T('，',', '):COL)+b}
 /* the button beside a heading, or at the end of an existing row of controls */
-function beside(h,label,spec){if(h)Z.row(h,Z.share(label,spec))}
-function into(e,label,spec){if(e)e.appendChild(Z.share(label,spec))}
+/* some pages stretch every svg of a section: keep them off the button's icon */
+function button(label,spec){var b=Z.share(label,spec);one('svg',b).style.cssText='width:15px;height:15px;min-width:0';return b}
+function beside(h,label,spec){if(h)Z.row(h,button(label,spec))}
+function into(e,label,spec){if(e)e.appendChild(button(label,spec))}
 
 /* a drawing with fixed measures, stretched to w by h: shapes move, letters keep their size z */
 function stretch(svg,w,h,z){var V=svg.viewBox.baseVal,kx=w/V.width,ky=h/V.height,s=svg.cloneNode(true),n=function(e,k){return +e.getAttribute(k)||0};
@@ -133,8 +135,12 @@ function valuation(){var b=one('#chart .chh');if(!b)return;into(b,say(one('h1'))
  return {file:'zx-valuation-'+p.key.toLowerCase(),title:T('美股估值：','US stock valuations: ')+p.tab,sub:T('越靠左，预期市盈率越低；越靠上，净资产收益率越高。左上角又便宜又赚钱。气泡越大，市值越大；虚线是中位数。','Further left means a lower forward P/E, higher up a better return on equity, so the top left is cheap and profitable. Bigger bubbles are bigger companies; dashed lines are medians.'),
   plot:function(w,wide){var h=wide?470:430;return {h:h,html:'<g id="chart">'+p.draw(w,h)+'</g>',box:'chbody'}}}})}
 
+/* ---------- Hong Kong IPOs: the charts written into the page ---------- */
+function hkipo(){Q('.hkp .svgwrap svg').forEach(function(s,i){var c=s.closest('section'),h=one('h2',c);if(!h)return;beside(h,say(h),function(){
+ return {file:name('hk-ipo-'+(i+1)),title:say(h),sub:brief(say(one('.sub',c))),plot:function(w,wide){var r=stretch(s,w,wide?380:320,wide?12:10.5);r.html=r.html.replace(/ font-family="[^"]*"/g,'');return r}}})})}
+
 /* headings here carry large margins, so the button sits on their last line */
 function go(){var st=document.createElement('style');st.textContent='.old .shrow{align-items:flex-end}.old .shrow>:first-child{flex:1 1 170px}.old .shrow .shr{margin:0 0 8px}.old .shrow+.tcap{clear:both}.light .shrow,.dlt .shrow{color:inherit}.old .dlt .shr{background:#d3ceee;color:#15162f}.old .dlt .shr svg{stroke:#4a35a0}@media(max-width:560px){.old .shr.in{height:32px;padding:0 12px}}';document.head.appendChild(st);
- [data,edge,patterns,homes,country,tables,buymap,tools,valuation].forEach(function(f){try{f()}catch(e){if(window.console)console.warn('share: '+f.name,e)}})}
+ [data,edge,patterns,homes,country,tables,buymap,tools,valuation,hkipo].forEach(function(f){try{f()}catch(e){if(window.console)console.warn('share: '+f.name,e)}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();

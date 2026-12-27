@@ -138,4 +138,21 @@ all('[data-calc]').forEach(function(w){
   out.innerHTML='<b class="n '+(r[3]?'ok':'bad')+'">'+r[0]+'</b><p>'+r[1]+'</p>'+(r[2]?'<p>'+r[2]+'</p>':'')}
  w.addEventListener('input',draw);w.addEventListener('change',draw);draw();
 });
+
+/* the ranking and the bar lists as pictures to save or share */
+if(Z.share)(function(){function x(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
+ function own(e){return e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent.trim():x(e)}
+ function pct(e,k){return (parseFloat(e.style.getPropertyValue(k))||0)/100}
+ var BO='#a684e6',CR='#7cd6f0',FE='#f2b56b';
+ all('ol.rk').forEach(function(l){if(!l.querySelector('.vb'))return;var live=l.id==='rk',h=live?document.querySelector('h1'):l.previousElementSibling;while(h&&!/^H[1-4]$/.test(h.tagName))h=h.previousElementSibling;if(!h)return;
+  var b=Z.share(x(h),function(){var R=all('li',l).filter(function(r){return !r.hidden&&r.offsetParent}).slice(0,12);if(!R.length)return T('现在没有符合条件的卡。','No card matches right now.');
+   return {file:T('信用卡净价值','card-value'),title:x(h),sub:T('第一年净价值：开卡奖励加报销，减去年费。','First-year value: bonus plus credits, minus the annual fee.')+(live?T('每月能刷 ',' Monthly spending: ')+x(Z.$('spendv'))+T('。','.'):''),legend:[[T('开卡奖励','Bonus'),BO],[T('报销','Credits'),CR],[T('年费','Annual fee'),FE]],
+    plot:function(w,wide){var S=ZShare.text,B=ZShare.rect,L=wide?270:0,V=wide?90:0,W=w-L-V,H=wide?42:52,o='';R.forEach(function(r,i){var y=i*H,v=r.querySelector('.vb'),bw=pct(v,'--b')*W,cw=pct(v,'--c')*W,fw=pct(v,'--f')*W,by=wide?y+8:y+24;
+     o+=S(0,wide?y+23:y+15,(i+1)+'  '+x(r.querySelector('b')),wide?15:13.5,700,'#f0f1ff')+S(w,wide?y+23:y+15,x(r.querySelector('.v b')),wide?17:14.5,800,'#f0f1ff','end')+B(L,by,cw,14,CR,2)+B(L+cw,by,bw,14,BO,2)+B(L,by+16,fw,4,FE,1)});return {h:R.length*H-(wide?6:4),html:o}}}});
+  if(live){var c=Z.$('cnt');Z.row(c,b)}else Z.row(h,b)});
+ all('ol.sc').forEach(function(l){if(!l.querySelector('.br i'))return;var h=l.previousElementSibling;while(h&&!/^H[1-4]$/.test(h.tagName))h=h.previousElementSibling;if(!h)return;var mark=!!l.querySelector('.br u');
+  var d=document.createElement('div');d.style.marginTop='18px';l.before(d);
+  d.appendChild(Z.share(x(h),function(){var R=all('li',l),lg=l.parentNode.querySelector('.lg');return {file:T('点数价值','point-values'),title:x(h),sub:T('单位是美分。',' In US cents.').trim()+(mark?T('竖线是只换现金时的价值。',' The line is the value as plain cash.'):''),
+   plot:function(w,wide){var m=ZShare.rows(w,R.map(function(r){var b=r.querySelector('b');return {n:own(b),v:parseFloat(r.querySelector('.br i').style.width)/100||0,t:x(r.querySelector('.n'))}}),wide,{lab:270,val:80});
+    if(mark)R.forEach(function(r,i){var u=r.querySelector('.br u');if(!u)return;var q=parseFloat(u.style.left)/100;m.html+=wide?ZShare.rect(270+(w-350)*q-1,i*36+2,2,24,CR):ZShare.rect(w*q-1,i*48+18,2,18,CR)});return m}}}))})})();
 })();
