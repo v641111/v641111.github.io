@@ -1,6 +1,6 @@
 """The four calculators under /calculator/ and /zh/calculator/.
 
-    python scripts/gen_tools.py                       # fetch data, write 10 pages
+    python scripts/gen_tools.py                       # fetch data, write 12 pages
     TOOLS_CACHE=tools.pkl python scripts/gen_tools.py # reuse / save a local download
 
 Data (tools_data.py): real monthly total returns for eight assets, US CPI,
@@ -17,6 +17,7 @@ _argv, sys.argv = sys.argv, ["gen_tools"]
 import tools_data as td  # noqa: E402
 import zx_ui  # noqa: E402
 import calc_pages  # noqa: E402
+import cashflow_page  # noqa: E402
 import tools_hub  # noqa: E402
 import portfolio_page  # noqa: E402
 sys.argv = _argv
@@ -34,7 +35,7 @@ PRESETS = [
 QUICK = ["CHN", "HKG", "MAC", "USA", "JPN", "KOR", "SGP", "MYS", "THA", "GBR", "DEU", "FRA", "CHE", "AUS", "NZL", "CAN", "ARE"]
 
 TOOLS = [("compound.html", "复利计算器", "Compound interest"), ("portfolio.html", "投资组合回测", "Portfolio backtest"),
-         ("fire.html", "FIRE 计算器", "FIRE calculator"), ("cost-of-living.html", "生活成本比较", "Cost of living")]
+         ("fire.html", "FIRE 计算器", "FIRE calculator"), ("fire-cashflow.html", "FIRE 现金流", "FIRE cash flow"), ("cost-of-living.html", "生活成本比较", "Cost of living")]
 
 
 def ym(p):
@@ -52,6 +53,8 @@ def tool_page(lang, d, R, f):
         return calc_pages.compound(lang)
     if f == "fire.html":
         return calc_pages.fire(lang, R)
+    if f == "fire-cashflow.html":
+        return cashflow_page.page(lang)
     if f == "cost-of-living.html":
         return calc_pages.living(lang, d["countries"], QUICK)
     return portfolio_page.page(lang, R, td.ASSETS, PRESETS)

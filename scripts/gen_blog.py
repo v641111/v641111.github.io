@@ -276,6 +276,7 @@ LLMS_DESC = {
     "/calculator/fire-cities/": "全球 FIRE 城市榜：房租、生活成本、税、气候、空气、医疗、安全等 9 项打分",
     "/calculator/options/": "18 种期权策略的盈亏图、最大盈亏、盈亏平衡与希腊字母",
     "/calculator/freedom.html": "有多少钱、每年花多少、可以用多少年的对照表，收益率和花费涨幅可调",
+    "/calculator/fire-cashflow.html": "像打牌一样规划每一年：上班、低薪轻松工作、不上班各几年，看每年收入、开支、税和净资产，算出最早几岁能停",
     "/calculator/fire.html": "财务自由目标与基于真实历史的退休成功率",
     "/calculator/compound.html": "终值、所需年限、月供、收益率四种反推",
     "/calculator/portfolio.html": "8 类资产真实月度总回报回测，含回撤与滚动收益",

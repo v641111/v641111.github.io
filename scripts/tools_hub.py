@@ -103,6 +103,12 @@ def pic_odds(listed):
     return _bars([math.sqrt(x) for x in v], lambda i: SKY if v[i] >= 50 else VIO, 4)
 
 
+def pic_cashflow():
+    """Thirty years of money coming in, by what was being done at the time."""
+    v = [40, 41, 42, 43, 44, 46, 47, 48, 50, 51] + [30] * 9 + [34] * 11
+    return _bars(v, lambda i: BLU if i < 10 else AMB if i < 19 else VIO, 2)
+
+
 def pic_cities(sc):
     lo = min(sc) - 12
     return _bars([x - lo for x in sc], lambda i: SKY if i == 0 else VIO, 5)
@@ -192,6 +198,9 @@ def more(k, countries):
     def odds():
         add("/hk/ipo-odds/", T("新股中签率预测", "HK IPO odds"), T("一手、甲尾、乙头各有多大机会", "Your chance of getting shares"), pic_odds(_load("hkipo.json")["listed"]))
 
+    def cashflow():
+        add("/calculator/fire-cashflow.html", T("FIRE 现金流", "FIRE cash flow"), T("像打牌一样排好每一年", "Lay out each year like a hand of cards"), pic_cashflow())
+
     def cities():
         import gen_fire_cities as fc
         with open(os.path.join(ROOT, "content", "fire_cities.json"), encoding="utf-8") as f:
@@ -225,7 +234,7 @@ def more(k, countries):
     def cover():
         add("/zh/wechat-cover/", "公众号封面", "填标题、选配图，直接下载", pic_cover())
 
-    for fn in (returns, options, funds, odds, cities, homes, visa, cards) + ((banks, cover) if zh else ()):
+    for fn in (returns, cashflow, options, funds, odds, cities, homes, visa, cards) + ((banks, cover) if zh else ()):
         safe(fn)
     return out
 
@@ -255,7 +264,7 @@ def page(lang, d, R):
             f'<p class="nt">{T("只用于学习和参考，不构成投资建议。", "For learning only, not investment advice.")}</p></section>')
     desc = T("填存款、每月存的钱和一年的花费，同时看复利、FIRE、组合回测、能用几年和生活成本的结果。另有大类资产排行、期权教学、港股打新、买房和绿卡排期工具，全部免费。",
              "Enter savings, monthly saving and spending to see compounding, FIRE, a backtest, how long money lasts and living costs together. More tools inside, all free.")
-    list_ = [("compound.html", "复利计算器", "Compound interest calculator"), ("fire.html", "FIRE 计算器", "FIRE calculator"), ("portfolio.html", "投资组合回测", "Portfolio backtest"),
+    list_ = [("compound.html", "复利计算器", "Compound interest calculator"), ("fire.html", "FIRE 计算器", "FIRE calculator"), ("fire-cashflow.html", "FIRE 现金流", "FIRE cash flow planner"), ("portfolio.html", "投资组合回测", "Portfolio backtest"),
              ("freedom.html", "财富自由计算器", "Money runway"), ("cost-of-living.html", "生活成本比较", "Cost of living comparison"), ("fire-cities/", "FIRE 城市榜", "FIRE city ranking"), ("options/", "期权教学", "Options strategies")]
     ld = seo.ld({"@type": "CollectionPage", "name": title, "description": desc, "url": calc_kit.DOMAIN + k.path,
                  "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": T(a, b), "url": f"{calc_kit.DOMAIN}{k.p}/calculator/{f}"} for i, (f, a, b) in enumerate(list_)]}},

@@ -6,7 +6,7 @@ import zx_ui
 
 DOMAIN = "https://zxcapitalgroup.com"
 esc = zx_ui.esc
-TOOLS = [("compound.html", "复利计算器", "Compound interest"), ("portfolio.html", "投资组合回测", "Portfolio backtest"), ("fire.html", "FIRE 计算器", "FIRE calculator"),
+TOOLS = [("compound.html", "复利计算器", "Compound interest"), ("portfolio.html", "投资组合回测", "Portfolio backtest"), ("fire.html", "FIRE 计算器", "FIRE calculator"), ("fire-cashflow.html", "FIRE 现金流", "FIRE cash flow"),
          ("freedom.html", "财富自由计算器", "Money runway"), ("cost-of-living.html", "生活成本比较", "Cost of living"), ("", "全部工具", "All tools")]
 
 
