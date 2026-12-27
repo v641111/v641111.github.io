@@ -231,6 +231,9 @@ jobs:
             # whole update used to be lost whenever another commit landed meanwhile
             git status --short | grep -v '^??' | head -20 || true
             git checkout -q -- .
+            # compare each page with its own last version: thousands are called index.html, and
+            # without this most were stored whole (a trading day: 7.5 MB, now 4.4)
+            git config pack.usePathWalk true
             ok=
             for i in 1 2 3; do
               git pull -q --rebase -X theirs || git rebase --abort || true
