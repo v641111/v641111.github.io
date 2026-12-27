@@ -1,7 +1,9 @@
 name: Refresh industry research
 
 # /industry/memory/: DRAMeXchange posts DRAM spot prices around 18:10 Taipei
-# on trading days. /industry/ai/, /optical/, /power/: update_industry_ai.py
+# on trading days. /industry/power/: update_power.py reads FRED, Ember, Epoch AI
+# and yfinance (state prices, forecasts and events are hand-kept in
+# content/power.json). /industry/ai/, /optical/: update_industry_ai.py
 # pulls Epoch AI data centres, SEC capex and revenue, East Money filings, FRED
 # power prices and yfinance baskets. /industry/tesla/: update_tesla.py reads
 # robotaxilog.com, CnEVPost (CPCA) and ACEA's monthly PDFs.

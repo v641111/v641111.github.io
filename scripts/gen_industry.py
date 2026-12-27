@@ -468,12 +468,15 @@ def hub_page(lang, M, HI):
                       T(zh, f"中际旭创 {qs[-1]} 单季营收", f"Innolight revenue, {qs[-1]}")),
                       T(zh, "光模块", "Optical modules"),
                       T(zh, "800G 到 1.6T 的换代、A 股与美股龙头逐季收入、产业链与股价。", "The 800G-to-1.6T upgrade, leaders' quarterly revenue in China and the US, the supply chain and share prices.")))
-        F = json.load(open(os.path.join(ROOT, "content", "industry_ai.json"), encoding="utf-8"))
-        pj = F["power"]["pjm"]["rows"]
-        cards.append((f"{p}/industry/power/", fig([r[1] for r in pj], "#f0a050", f"${pj[-1][1]:.0f}",
-                      T(zh, f"PJM 容量电价 {pj[-1][0]}（美元/兆瓦·天）", f"PJM capacity price {pj[-1][0]} ($/MW-day)"), bars=True),
+    pp = os.path.join(ROOT, "data", "power.json")
+    if os.path.exists(pp):
+        us = json.load(open(pp, encoding="utf-8"))["fred"]["us"]
+        m = list(us)[-1]
+        v = [x * 100 for x in us.values()][-120:]
+        cards.append((f"{p}/industry/power/", fig(v[::3] + [v[-1]], "#f0a050", f"{v[-1]:.1f}¢",
+                      T(zh, f"美国居民一度电，{int(m[5:])} 月", f"a kWh for US homes, {m}")),
                       T(zh, "电力", "Power"),
-                      T(zh, "数据中心用电、电网容量电价、电价和燃气轮机订单：Leopold 说的终极瓶颈走到了哪一步。", "Data-centre demand, grid capacity prices, power prices and turbine orders: how far Leopold's ultimate bottleneck has come.")))
+                      T(zh, "美国电厂和 AI 数据中心地图，各州电价、发电结构、数据中心用电、新增供给和电力股，七个板块。", "A map of US power plants and AI data centres, plus prices by state, the energy mix, demand, new supply and power stocks.")))
     tp = os.path.join(ROOT, "data", "tesla.json")
     TR = (json.load(open(tp, encoding="utf-8")).get("robotaxi") or {}) if os.path.exists(tp) else {}
     ta = [v for v in (TR.get("series") or {}).get("active", []) if v]

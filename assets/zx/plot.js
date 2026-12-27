@@ -1,6 +1,6 @@
 /* Charts a page describes as data (first used by the Tesla section). D.ch = {id: spec}; every <svg id> named there is drawn,
    its heading (data-s = the id) gets a save/share button, and <div class="sg" data-for="id"> switches it.
-   Lines {t:'line', x:[dates], s:[{n,c,y,fill,dash,w}], f, log, lo, hi, marks, rg (days shown at first), flat (extend each value to the next date)}
+   Lines {t:'line', x:[dates], s:[{n,c,y,fill,dash,w}], f, log, lo, hi, marks, rg (days shown at first), flat (extend each value to the next date), yr (a value a year, dated 1 January)}
    Bars  {t:'cols', l:[labels], s:[{n,c,y}], stack, f, neg (colour by sign), hot (labels drawn lighter from this index on), notes:[...]}
    Rows  {t:'rows', r:[{n,s,v,t,c}]}: drawn only in the picture, the page has its own markup
    f names a number format below; sub, num, disc go to the picture. Colours: a amber, v violet, s sky, p pink, g grey. */
@@ -13,7 +13,9 @@ var F={n:function(v){return mn(v,Z.fmt(Math.abs(v),0))},
  /* millions of dollars */
  m:function(v){var a=Math.abs(v);return mn(v,Z.zh?Z.fmt(a/100,a<1000?1:0)+' 亿':'$'+(a>=1000?(a/1000).toFixed(1)+'B':Z.fmt(a,0)+'M'))},
  d:function(v){var a=Math.abs(v);return mn(v,'$'+Z.fmt(a,a<100?2:0))},d0:function(v){return '$'+(v<10?+v.toFixed(1):Z.fmt(v,0))},
- p:function(v){return mn(v,+Math.abs(v).toFixed(1)+'%')},pc:function(v){return Z.pc(v,1)},x:function(v){return Z.fmt(v,v<20?1:0)+T(' 倍','x')},g:function(v){return +v.toFixed(1)+' GWh'},w:function(v){return +(v/100).toFixed(2)+T(' 百万','M')}};
+ p:function(v){return mn(v,+Math.abs(v).toFixed(1)+'%')},pc:function(v){return Z.pc(v,1)},x:function(v){return Z.fmt(v,v<20?1:0)+T(' 倍','x')},g:function(v){return +v.toFixed(1)+' GWh'},w:function(v){return +(v/100).toFixed(2)+T(' 百万','M')},
+ /* power: cents a kWh, TWh, GW, euros a MWh */
+ c:function(v){return v.toFixed(1)+'¢'},tw:function(v){var a=Math.abs(v);if(!a)return '0';return mn(v,Z.zh?a>=1000?+(a/1000).toFixed(2)+' 万亿度':Z.fmt(a*10,0)+' 亿度':Z.fmt(a,0)+' TWh')},gw:function(v){return +v.toFixed(v<10?1:0)+' GW'},eu:function(v){return '€'+Z.fmt(v,0)}};
 /* One time or number axis, any number of lines. o: {x:[numbers], num (x is not a date), xt(v), s:[{n,c,y,fill,w,dash}], bars, log, f(v), lo, hi, marks:[[y,label]], tip(i), end, dy (moves the whole plot down)} */
 function plot(o,w,h,lt){var big=w>700,ML=o.end===false?big?48:36:0,MR=o.end===false?8:big?74:56,P=[];o.s.forEach(function(s){s.y.forEach(function(v){if(v!=null)P.push(v)})});
  var lo=o.lo!=null?o.lo:Math.min.apply(0,P),hi=o.hi!=null?o.hi:Math.max.apply(0,P),L=o.log?Math.log:function(v){return v},pad=o.lo!=null?0:(L(hi)-L(lo))*.05,l=L(lo)-pad,u=L(hi)+(o.hi!=null?0:(L(hi)-L(lo))*.06),
@@ -60,7 +62,7 @@ function make(c,lt){var P=lt?LT:DK,s,x;c.F=F[c.f]||F.n;
  x=c.x.map(ts);var a=0;if(c.rg)while(a<x.length-2&&x[a]<x[x.length-1]-c.rg*DAY)a++;
  s=c.s.map(function(q){return Object.assign({},q,{c:P[q.c]||q.c,y:q.y.slice(a)})});x=x.slice(a);
  if(c.log)s.forEach(function(q){q.y=q.y.map(function(v){return v>0?v:null})});
- return {x:x,s:s,f:c.F,log:c.log,lo:c.log?null:c.lo,hi:c.hi,marks:c.marks,tip:function(i){return tips(c,s,day(x[i]),i)}}}
+ return {x:x,s:s,f:c.F,log:c.log,lo:c.log?null:c.lo,hi:c.hi,marks:c.marks,tip:function(i){return tips(c,s,c.yr?new Date(x[i]).getUTCFullYear()+T(' 年',''):day(x[i]),i)}}}
 var SH={},DR={};
 Object.keys(D.ch||{}).forEach(function(id){var c=D.ch[id],el=$(id),bar=c.t==='cols';
  if(el&&c.t!=='rows'){var lt=!!el.closest('.light');DR[id]=(bar?liveC:live)(el,function(){return make(c,lt)});

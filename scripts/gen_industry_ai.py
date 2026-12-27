@@ -1,4 +1,4 @@
-"""AI pages of the industry section: /industry/ai/, /industry/optical/, /industry/power/ (+ /zh/).
+"""AI pages of the industry section: /industry/ai/, /industry/optical/ (+ /zh/; the power section is gen_industry_power.py).
 
     python scripts/gen_industry_ai.py
 
@@ -149,7 +149,7 @@ def header(zh, p, title, lede, meta):
 
 
 # first screen of each report: which chart opens it, which figure leads, which chapters sit on the light ground
-FIRST = {"ai": dict(chart="ai-largest", light=(3,)), "optical": dict(chart="op-cn", kpi=2, light=(0,)), "power": dict(chart="pw-pjm", light=(3,))}
+FIRST = {"ai": dict(chart="ai-largest", light=(3,)), "optical": dict(chart="op-cn", kpi=2, light=(0,))}
 
 
 def finish(h, lang, path, title, lede, data):
@@ -282,7 +282,7 @@ def ai_page(lang, D, F):
     # verdict
     h += h2(T(zh, "两年半后看 Leopold", "Leopold, two and a half years on"))
     V = [("ok", T(zh, "电力是瓶颈", "Power is the bottleneck"), T(zh, "应验", "Held"),
-          T(zh, "美国 PJM 电网容量电价三年涨了 11 倍，连续三次触及上限；燃气轮机排单到数年之后。详见电力页。", "PJM capacity prices rose elevenfold in three years and hit the cap three times running; gas turbines are booked years out. See the power page.")),
+          T(zh, "美国 PJM 电网容量电价三年涨到 11 倍，连续三次触及上限；燃气轮机排单到数年之后。详见电力页。", "PJM capacity prices rose elevenfold in three years and hit the cap three times running; gas turbines are booked years out. See the power page.")),
          ("ok", T(zh, "单体规模", "Single-site scale"), T(zh, "2026 年达标", "On track for 2026"),
           T(zh, "2026 年的 1 GW、百万张 H100 级集群已经出现，而且不止一个；但 2028 年 10 GW 单体在 Epoch 的清单里还看不到。", "The 1 GW, million-H100 cluster he expected for 2026 exists, more than once; a 10 GW single site for 2028 is not yet in Epoch's pipeline.")),
          ("ok", T(zh, "投资规模", "Investment"), T(zh, "超出预期", "Ahead"),
@@ -441,108 +441,13 @@ def optical_page(lang, D, F):
     return finish(h, lang, path, title, lede, data)
 
 
-# ------------------------------------------------------------------ /industry/power/
-def power_page(lang, D, F):
-    zh = lang == "zh"
-    p = "/zh" if zh else ""
-    path = f"{p}/industry/power/"
-    W = F["power"]
-    title = T(zh, "电力", "Power")
-    lede = T(zh, "Leopold 认为 AI 最终卡在电上。美国数据中心用电、电网容量电价、电价和燃气轮机订单，看看这条判断走到了哪一步。",
-             "Leopold argued AI would end up limited by power. US data-centre demand, grid capacity prices, electricity prices and gas-turbine orders show how far that has come true.")
-    meta = T(zh, f"<b>数据截至 {D['updated']}</b> · LBNL · IEA · EIA · PJM · FRED · Epoch AI · 每周一至五自动更新",
-             f"<b>Data to {D['updated']}</b> · LBNL · IEA · EIA · PJM · FRED · Epoch AI · refreshed every weekday")
-    h = shell(lang, title, lede, path) + header(zh, p, title, lede, meta) + chain(zh, p, "power")
-    pj, lb, ie, gv = W["pjm"], W["lbnl"], W["iea"], W["gev"]
-    h += kpis([
-        (T(zh, "PJM 容量电价", "PJM capacity price"), f"${pj['rows'][-1][1]:.0f}", T(zh, f"{pj['rows'][-1][0]} · {pj['rows'][0][0]} 为 ${pj['rows'][0][1]:.0f}（美元/兆瓦·天）", f"{pj['rows'][-1][0]} · ${pj['rows'][0][1]:.0f} in {pj['rows'][0][0]} ($/MW-day)"), "g"),
-        (T(zh, "美国数据中心用电占比", "US data centres' share of power"), f"{lb['points'][-1][2]}%", T(zh, f"2023 年 · 2028 年预计 {lb['pct2028_lo']}–{lb['pct2028_hi']}%（LBNL）", f"2023 · {lb['pct2028_lo']}–{lb['pct2028_hi']}% by 2028 (LBNL)"), ""),
-        (T(zh, "全球数据中心用电", "World data-centre use"), f"{ie['y2025']} TWh", T(zh, f"2025 年 +{ie['growth2025']}% · 2030 年约 {ie['y2030']} TWh（IEA）", f"2025, +{ie['growth2025']}% · ~{ie['y2030']} TWh by 2030 (IEA)"), ""),
-        (T(zh, "GE Vernova 燃机积压+预留", "GE Vernova gas backlog + slots"), f"{gv['gw_q3']} GW", T(zh, f"2026 年三季度末 · 年底目标 {gv['gw_target_2026']} GW 以上", f"end Q3 2026 · aiming for {gv['gw_target_2026']}+ GW by year end"), ""),
-    ])
-    h += leo_quote(zh, F)
-
-    eg = W["eia_gen"]["rows"]
-    g26 = next(v for y, v, _ in eg if y == "2026")
-    h += h2(T(zh, "100 GW 有多大", "How big 100 GW is"),
-            T(zh, f"一座 1 GW 的数据中心满负荷运行一年用电 8.76 TWh。EIA 预计美国 2026 年发电量 {g26:,} TWh，平均负荷约 {g26 / 8.76:,.0f} GW。",
-              f"A 1 GW data centre running flat out for a year uses 8.76 TWh. The EIA expects US generation of {g26:,} TWh in 2026, an average load of about {g26 / 8.76:,.0f} GW."))
-    h += ('<div class="ut ai-tb"><table><thead><tr><th style="text-align:left">' + T(zh, "Leopold 的集群", "Leopold's cluster") + "</th><th>" + T(zh, "全年用电", "Energy a year")
-          + "</th><th>" + T(zh, "占美国 2026 年发电量", "Share of US 2026 generation") + "</th></tr></thead><tbody>")
-    for r in F["leopold"]["clusters"][2:]:
-        twh = r["mw"] * 8.76 / 1000
-        h += f'<tr><td class="nm">{r["year"]} · {r["power_t"]}</td><td>{twh:,.0f} TWh</td><td>{twh / g26 * 100:.1f}%</td></tr>'
-    h += "</tbody></table></div>"
-
-    E, today = D["epoch"], datetime.date.today().isoformat()
-    ds = [d for d, _ in E["total"]]
-    tv = [v / 1000 for _, v in E["total"]]
-    act = [round(v, 2) if d <= today else None for d, v in zip(ds, tv)]
-    li = max(i for i, v in enumerate(act) if v is not None)
-    proj = [round(v, 2) if i >= li else None for i, v in enumerate(tv)]
-    # Leopold's invest table: share of US electricity -> average GW (2024 1.5%, 2026 5%, 2028 20%)
-    pts = [(2024.5, 0.015 * g26 / 8.76), (2026.5, 0.05 * g26 / 8.76), (2028.5, 0.20 * g26 / 8.76)]
-    leo = [round(v, 1) if yfrac(d) >= 2024.4 else None for d, v in zip(ds, interp_log(pts, [yfrac(d) for d in ds]))]
-    h += chart(T(zh, "Epoch 跟踪的 AI 数据中心总功率（GW）", "Total power of AI data centres Epoch tracks (GW)"), "pw-gw",
-               T(zh, f"{E['n_sites']} 个前沿站点合计已到约 {act[li]:.0f} GW。粉线是 Leopold 投资表里“占美国发电量 1.5% → 5% → 20%”换算成的平均功率（全球 AI，不只这些站点）。现实大致贴着他的 2026 年数字，但 Epoch 的在建清单显示增速在 2027 年后放缓。",
-                 f"The {E['n_sites']} frontier sites add up to about {act[li]:.0f} GW. The pink line turns Leopold's '1.5% → 5% → 20% of US electricity' into average power (all AI worldwide, not just these sites). Reality is close to his 2026 figure, but Epoch's pipeline slows after 2027."),
-               lg([("c1", T(zh, "已建成", "Built")), ("c1", T(zh, "Epoch 预估（虚线）", "Epoch estimate (dashed)")), ("c4", T(zh, "Leopold 路径", "Leopold path"))]))
-
-    lbp = lb["points"]
-    h += h2(T(zh, "美国数据中心用电", "US data-centre electricity"),
-            T(zh, f"劳伦斯伯克利国家实验室（LBNL）为美国能源部做的报告：美国数据中心用电从 {lbp[0][0]} 年的 {lbp[0][1]} TWh 增加到 {lbp[1][0]} 年的 {lbp[1][1]} TWh，占全国 {lbp[1][2]}%；预计 2028 年达到 {lb['y2028_lo']}–{lb['y2028_hi']} TWh，占 {lb['pct2028_lo']}–{lb['pct2028_hi']}%。"
-                  f"国际能源署（IEA）估计全球数据中心 2024 年用电 {ie['y2024']} TWh，2025 年增长 {ie['growth2025']}% 到 {ie['y2025']} TWh，2030 年约 {ie['y2030']} TWh，约占全球用电 {ie['share2030']}%。",
-              f"Lawrence Berkeley National Laboratory's report for the DOE: US data centres used {lbp[0][1]} TWh in {lbp[0][0]} and {lbp[1][1]} TWh in {lbp[1][0]}, {lbp[1][2]}% of the total, and could reach {lb['y2028_lo']}–{lb['y2028_hi']} TWh ({lb['pct2028_lo']}–{lb['pct2028_hi']}%) by 2028. "
-              f"The IEA puts world data-centre use at {ie['y2024']} TWh in 2024, up {ie['growth2025']}% to {ie['y2025']} TWh in 2025 and about {ie['y2030']} TWh by 2030, some {ie['share2030']}% of world demand."))
-
-    yrs = [r[0] for r in pj["rows"]]
-    h += h2(T(zh, "电网先感到压力：PJM 容量拍卖", "The grid feels it first: PJM's capacity auction"),
-            T(zh, "PJM 覆盖美国东部 13 个州和华盛顿特区，包括全球数据中心最密集的北弗吉尼亚。容量拍卖决定发电厂为三年后“随时可用”获得多少钱，最终摊进居民电费。",
-              "PJM runs the grid for 13 eastern states and Washington DC, including northern Virginia, the densest data-centre cluster on earth. Its capacity auction sets what plants are paid to be available three years out, and the cost lands on household bills."))
-    h += chart(T(zh, "PJM 基本剩余拍卖出清价（美元/兆瓦·天，按交付年度）", "PJM base residual auction price ($/MW-day, by delivery year)"), "pw-pjm",
-               T(zh, f"三年涨了 {pj['rows'][-1][1] / pj['rows'][0][1]:.0f} 倍，最近三次都顶在监管设定的价格上限（红色）。2027/28 年度采购量比可靠性要求少 {pj['short_2728_mw']:,.0f} MW，备用率 {pj['irm_2728']}%，目标 {pj['irm_target']}%；"
-                     f"2028/29 年度又少 {pj['short_2829_mw']:,} MW，PJM 测算若无上限将出清在 ${pj['uncapped_2829']:.0f}，总成本约 {pj['cost_2829_bn'] * 10:.0f} 亿美元。PJM 明确把数据中心负荷列为需求预测上调的主因。",
-                 f"Up {pj['rows'][-1][1] / pj['rows'][0][1]:.0f}× in three years, and the last three auctions all hit the regulated cap (red). The 2027/28 auction came up {pj['short_2728_mw']:,.0f} MW short of the reliability requirement, a {pj['irm_2728']}% reserve margin against a {pj['irm_target']}% target; "
-                 f"2028/29 was {pj['short_2829_mw']:,} MW short, and PJM estimates it would have cleared at ${pj['uncapped_2829']:.0f} without the cap, for a bill of ${pj['cost_2829_bn']}B. PJM names data-centre load as the main driver of the higher forecast."))
-
-    ep = D["elec_price"]
-    er = W["eia_price"]["rows"]
-    h += h2(T(zh, "电价", "Electricity prices"))
-    h += chart(T(zh, "美国城市居民平均电价（美元/千瓦时，月度）", "US city average residential electricity price ($/kWh, monthly)"), "pw-price",
-               T(zh, f"美国劳工统计局数据（FRED：{ep['series']}），最新 {ep['m'][-1][0]} 为 {ep['m'][-1][1] * 100:.1f} 美分。EIA 口径的全行业平均电价从 2020 年的 {er[0][1]} 美分涨到 2025 年的 {er[5][1]} 美分，居民电价从 {er[0][2]} 涨到 {er[5][2]} 美分；2026 年前 9 个月居民 {er[6][2]} 美分。" + stale(zh, ep),
-                 f"BLS data (FRED {ep['series']}); {ep['m'][-1][0]}: {ep['m'][-1][1] * 100:.1f}¢. On EIA figures the all-sector average went from {er[0][1]}¢ in 2020 to {er[5][1]}¢ in 2025 and residential from {er[0][2]}¢ to {er[5][2]}¢; {er[6][2]}¢ in the first nine months of 2026." + stale(zh, ep)))
-
-    h += h2(T(zh, "燃气轮机：Leopold 押注的答案", "Gas turbines: the answer Leopold bet on"),
-            T(zh, f"Leopold 认为只有美国页岩气能在几年内撑起 100 GW：约 1,200 口新井，40 台钻机不到一年就能打完。现实中燃机成了新的瓶颈：GE Vernova 燃机订单积压加预留在 2026 年三季度从 {gv['gw_q2']} GW 增至 {gv['gw_q3']} GW，公司全部在手订单约 {gv['rpo_bn'] * 10:,.0f} 亿美元，交付排到数年之后。",
-              f"Leopold reckoned only US shale gas could back 100 GW within a few years: about 1,200 new wells, drilled by 40 rigs in under a year. In practice the turbines became the new bottleneck: GE Vernova's gas backlog plus slot reservations rose from {gv['gw_q2']} GW to {gv['gw_q3']} GW in Q3 2026, against a total order book of ${gv['rpo_bn']}B, with deliveries years out."))
-
-    if D.get("prices"):
-        h += h2(T(zh, "电力股表现", "Power stocks"))
-        h += chart(T(zh, f"电力与电气设备七家等权组合（{D['prices']['power']['dates'][0][:7]} = 100）", f"Seven power and equipment names, equal weight ({D['prices']['power']['dates'][0][:7]} = 100)"), "pw-px",
-                   T(zh, "GE Vernova 做燃机和电网设备；Vistra、Constellation、Talen、NRG 拥有发电厂（Constellation 以核电为主）；Vertiv 和伊顿做数据中心供电与散热设备。", "GE Vernova makes turbines and grid gear; Vistra, Constellation, Talen and NRG own power plants (Constellation mostly nuclear); Vertiv and Eaton supply data-centre power and cooling equipment."),
-                   seg("pw-px-s", [("lin", T(zh, "线性", "Linear")), ("log", T(zh, "对数", "Log"))], "lin")
-                   + lg([("c1", T(zh, "等权组合", "Basket")), ("c5", T(zh, "公用事业 ETF", "XLU")), ("cpx", T(zh, "标普500", "S&P 500"))]))
-        h += ret_table(zh, D["prices"]["power"])
-    h += h2(T(zh, "数据来源", "Sources"))
-    h += src_list([("DOE / LBNL, 2024 US Data Center Energy Usage Report", lb["url"]), ("IEA, Key Questions on Energy and AI", ie["url"]),
-                   ("EIA, Short-Term Energy Outlook (2026-12-08)", W["eia_gen"]["url"]), ("EIA, Electric Power Monthly Table 5.3", W["eia_price"]["url"])]
-                  + [(f"PJM {r[0]} BRA", r[4]) for r in pj["rows"]]
-                  + [("GE Vernova Q3 2026 results", gv["url"]), ("FRED APU000072610", "https://fred.stlouisfed.org/series/APU000072610"), ("Epoch AI, Frontier Data Centers Hub (CC BY 4.0)", E["url"])])
-    h += '<p class="tdisc">' + T(zh, "仅供研究参考，不构成投资建议。", "For research only, not investment advice.") + "</p>"
-    data = {"pjm": {"y": yrs, "v": [r[1] for r in pj["rows"]], "cap": [bool(r[2]) for r in pj["rows"]]},
-            "ep": {"m": [m for m, _ in ep["m"]], "v": [v for _, v in ep["m"]]}, "gw": {"d": ds, "act": act, "proj": proj, "leo": leo}}
-    if D.get("prices"):
-        data["pp"] = basket(D["prices"], "power", zh, "XLU")
-    return finish(h, lang, path, title, lede, data)
-
-
 def main():
     g.OUT = ROOT
     D = json.load(open(os.path.join(ROOT, "data", "industry_ai.json"), encoding="utf-8"))
     F = json.load(open(os.path.join(ROOT, "content", "industry_ai.json"), encoding="utf-8"))
     out = []
     for lang in ("en", "zh"):
-        out += [ai_page(lang, D, F), optical_page(lang, D, F), power_page(lang, D, F)]
+        out += [ai_page(lang, D, F), optical_page(lang, D, F)]
     print("wrote", *out)
 
 

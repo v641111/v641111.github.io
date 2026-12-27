@@ -15,7 +15,7 @@ Timetable (Asia/Taipei, every day):
   23:40  catch-up, in case the board was late or the first fetch failed
 
 Each refresh runs update_memory_spot.py, update_memory_stocks.py, update_industry_ai.py, update_tesla.py
-(robotaxi fleet, China/Europe monthly sales, TSLA), update_tw_revenue.py (Taiwan monthly revenue), update_oncology.py and update_cancer_stats.py (ClinicalTrials.gov
+(robotaxi fleet, China/Europe monthly sales, TSLA), update_power.py (power prices, generation, data centres, stocks), update_tw_revenue.py (Taiwan monthly revenue), update_oncology.py and update_cancer_stats.py (ClinicalTrials.gov
 trial status and biotech share prices) and the page generators, and commits only when something changed, so a quiet slot costs
 no Pages build.
 """
@@ -32,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "data/power.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -67,11 +67,12 @@ def refresh_and_push():
     if subprocess.run([py, "scripts/update_industry_ai.py"]).returncode != 0:
         print("industry_ai update failed; keeping last data", flush=True)
     subprocess.run([py, "scripts/update_tesla.py"])
+    subprocess.run([py, "scripts/update_power.py"])          # BLS prices via FRED, Ember generation, Epoch AI sites, power stocks
     subprocess.run([py, "scripts/update_oncology.py"])
     subprocess.run([py, "scripts/update_llm_dev.py"])        # Epoch AI models/chips/benchmarks, OpenRouter prices; once a day
     subprocess.run([py, "scripts/update_cancer_stats.py"])   # GLOBOCAN/SEER/WHO mortality; refetches only when a week old
     subprocess.run([py, "scripts/update_tw_revenue.py"])     # TWSE monthly revenue; new companies appear until the 10th
-    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py", "scripts/gen_industry_onco.py", "scripts/gen_industry_llm.py", "scripts/gen_tw_revenue.py"):
+    for gen in ("scripts/gen_industry.py", "scripts/gen_industry_ai.py", "scripts/gen_industry_tesla.py", "scripts/gen_industry_power.py", "scripts/gen_industry_onco.py", "scripts/gen_industry_llm.py", "scripts/gen_tw_revenue.py"):
         if subprocess.run([py, gen]).returncode != 0:
             print(f"{gen} failed, skipping commit", flush=True)
             subprocess.run(["git", "checkout", "--", *PATHS])

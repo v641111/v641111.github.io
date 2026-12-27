@@ -67,7 +67,13 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [存储行业动态](https://zxcapitalgroup.com/zh/industry/memory/news.html): 近期消息、财报与合约价日历、这一轮行情时间线、术语解释
 - [台湾月营收](https://zxcapitalgroup.com/zh/industry/taiwan-revenue/): 台积电、鸿海、广达等 32 家台湾芯片和 AI 服务器公司的逐月营收（2015 年起），每月 10 日前更新，分七组看同比
 - [光模块](https://zxcapitalgroup.com/zh/industry/optical/): 需求、价格与 A股光模块公司
-- [电力](https://zxcapitalgroup.com/zh/industry/power/): AI 用电需求、美国电价、电网负荷与发电设备
+- [电力](https://zxcapitalgroup.com/zh/industry/power/): 美国 2,300 多座电厂和约 100 座大型 AI 数据中心的分布地图（可按时间播放），和电价、发电结构、数据中心、用电影响、供给与设备、电力股六个板块各一句结论，每日更新
+- [美国电价](https://zxcapitalgroup.com/zh/industry/power/prices.html): 居民电价分四大区走势，50 个州的居民、商业、工业电价与涨幅，PJM 容量拍卖价格，欧洲 12 国批发电价，天然气价格
+- [发电结构](https://zxcapitalgroup.com/zh/industry/power/mix.html): 美国各州和 15 个国家地区的天然气、煤、核电、水电、风电、光伏占比，各类电源的利用率
+- [AI 数据中心分布](https://zxcapitalgroup.com/zh/industry/power/datacenters.html): 约 100 座大型站点的位置、现在与 2028 年底功率，按州和按公司排名
+- [数据中心用电影响](https://zxcapitalgroup.com/zh/industry/power/demand.html): 占全国和各州用电的比例，与居民电价涨幅的相关性，得州与 PJM 的需求预测，中国数据中心用电，用电计算器
+- [新增电力供给](https://zxcapitalgroup.com/zh/industry/power/supply.html): 美国 2026 年计划新增装机，燃气轮机三大厂排单，核电重启与签约，变压器价格
+- [电力股](https://zxcapitalgroup.com/zh/industry/power/stocks.html): 近 30 只发电商、设备、电力公司、核电与储能、A股电力股的涨跌、估值和市值
 - [大模型开发](https://zxcapitalgroup.com/zh/industry/llm/): 全流程：算力、数据、训练步骤、评估、训练成本与推理价格（Epoch AI、OpenRouter 数据）
 - [特斯拉](https://zxcapitalgroup.com/zh/industry/tesla/): 特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新
 - [特斯拉 Robotaxi](https://zxcapitalgroup.com/zh/industry/tesla/robotaxi.html): 每天在运营的车辆数、每周新增、各城市数量、登记量、车费与 UberX 对比、上报的事故
