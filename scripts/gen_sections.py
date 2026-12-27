@@ -1179,7 +1179,7 @@ def gen_hkipo(lang):
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
     }, lang), ensure_ascii=False) + '</script></body></html>')
-    h = zui.reskin(h, lang, path, '/hk/ipo/')
+    h = zui.reskin(h, lang, path, '/hk/ipo/', js=("pshare.js",))
     g.page(path.strip('/') + '/index.html', h)
     return path
 
