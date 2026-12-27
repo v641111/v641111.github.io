@@ -75,7 +75,7 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [新增电力供给](https://zxcapitalgroup.com/zh/industry/power/supply.html): 美国 2026 年计划新增装机，燃气轮机三大厂排单，核电重启与签约，变压器价格
 - [电力股](https://zxcapitalgroup.com/zh/industry/power/stocks.html): 近 30 只发电商、设备、电力公司、核电与储能、A股电力股的涨跌、估值和市值
 - [大模型开发](https://zxcapitalgroup.com/zh/industry/llm/): 近 300 个大模型的综合能力分数按发布日期排开，和排名、更新速度、旗舰模型、开源模型、预训练、后训练、数据、推理、多模态、安全、前沿技术十一个板块各一句结论，每日更新
-- [大模型排名](https://zxcapitalgroup.com/zh/industry/llm/ranking.html): 前 25 名的综合分和误差范围，十项测试分开比较，九个用户投票榜，文字榜第一换过几次手
+- [大模型排名](https://zxcapitalgroup.com/zh/industry/llm/ranking.html): 前 25 名的综合分和误差范围，十项测试分开比较，十个用户投票榜，文字榜第一换过几次手
 - [大模型更新速度](https://zxcapitalgroup.com/zh/industry/llm/pace.html): 过去一年各家发布和刷新自己纪录的日期，最高分每年涨多少，模型能独立完成多长时间的工作
 - [旗舰模型价格](https://zxcapitalgroup.com/zh/industry/llm/flagship.html): 17 家公司最强模型的综合分、每百万 token 价格和上下文，同样能力的最低价，按自己用量算账单
 - [开源模型](https://zxcapitalgroup.com/zh/industry/llm/open.html): 开源比闭源晚几个月，24 个最强可下载模型的参数、显存要求和协议，各家下载量
