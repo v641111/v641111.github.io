@@ -114,7 +114,7 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合
 
 ## 创新药
-- [创新药版图](https://zxcapitalgroup.com/zh/industry/biotech/): 全球药企约 1.2 万项在研新药试验，按 14 类疾病和 11 类技术画成一张版图，和重磅药、减肥药、技术路线、中国创新药、新药审批、并购与授权、CRO/CDMO、创新药股票各一句结论，每日更新
+- [创新药总览](https://zxcapitalgroup.com/zh/industry/biotech/): 全球药企约 1.2 万项在研新药试验，按 14 类疾病和 11 类技术画成一张版图，和重磅药、减肥药、技术路线、中国创新药、新药审批、并购与授权、CRO/CDMO、创新药股票各一句结论，每日更新
 - [全球重磅药](https://zxcapitalgroup.com/zh/industry/biotech/drugs.html): 全球最畅销的 30 种药：2025 年销售额、2026 年前三季度增速、美国专利到期时间，2028 年专利悬崖
 - [减肥药](https://zxcapitalgroup.com/zh/industry/biotech/glp1.html): 替尔泊肽、司美格鲁肽季度销售额，七种减肥药的减重幅度、用法、价格和进度
 - [新药技术路线](https://zxcapitalgroup.com/zh/industry/biotech/tech.html): ADC、双抗、细胞治疗、基因编辑、小核酸、核药、蛋白降解等 11 类技术的在研试验、阶段、代表药和领先公司，新药成功率
@@ -123,6 +123,27 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [医药并购与授权](https://zxcapitalgroup.com/zh/industry/biotech/deals.html): 2026 年最大的收购和中国公司对外授权，首付与总额
 - [CRO / CDMO（CXO）](https://zxcapitalgroup.com/zh/industry/biotech/cxo.html): 药明康德、药明生物、康龙化成、昭衍新药等 55 家医药外包公司：各做哪一步、订单与收入增速、境外收入占比、《生物安全法案》进展、实验猴价格
 - [创新药股票](https://zxcapitalgroup.com/zh/industry/biotech/stocks.html): 89 只大药企、生物科技、港股、A 股创新药和外包公司的涨跌、估值和市值
+
+## 大宗商品
+- [大宗商品总览](https://zxcapitalgroup.com/zh/industry/commodities/): 23 种大宗商品（能源、贵金属、工业金属、粮食、软商品和牲畜）从一周到十年的涨跌、历年排行、扣除通胀后的历史位置，和白银、石油、天然气、铜、其他金属、粮食、咖啡等软商品七个板块各一句结论，每日更新
+- [白银](https://zxcapitalgroup.com/zh/industry/commodities/silver.html): 现货与历史价格、金银比、供需和产地、银币与克价换算、银矿股和白银 ETF
+- [石油](https://zxcapitalgroup.com/zh/industry/commodities/oil.html): WTI 与布伦特价格、历次油价危机、各国产量份额、美国库存、汽油价格、石油股和基金
+- [天然气](https://zxcapitalgroup.com/zh/industry/commodities/gas.html): 美国、欧洲、日本价格对比，美国每周库存，UNG 的长期损耗
+- [铜](https://zxcapitalgroup.com/zh/industry/commodities/copper.html): 每磅与每吨价格、矿产与精炼份额、用途、铜矿股
+- [其他金属](https://zxcapitalgroup.com/zh/industry/commodities/metals.html): 铝、钢、铂、钯、镍、锂、钴、稀土的价格与主要产地占比
+- [粮食](https://zxcapitalgroup.com/zh/industry/commodities/grains.html): 小麦、玉米、大豆、大米价格，全球产量、库存消费比和主要出口国，中国进口
+- [咖啡等软商品](https://zxcapitalgroup.com/zh/industry/commodities/softs.html): 咖啡、可可、糖、棉花、橙汁、活牛价格与全球库存，一杯咖啡里的豆子值多少钱
+
+## SpaceX
+- [SpaceX总览](https://zxcapitalgroup.com/zh/industry/spacex/): SpaceX（SPCX）股价与各业务收入，和火箭发射、星舰、星链、AI 算力、财报、估值拆解、解禁和马斯克、太空概念股八个板块各一句结论，每日更新
+- [SpaceX 火箭发射](https://zxcapitalgroup.com/zh/industry/spacex/launches.html): 今年发射次数与全球占比、每季度用途、助推器复用次数、最近和接下来的发射
+- [星舰试飞记录](https://zxcapitalgroup.com/zh/industry/spacex/starship.html): 每次试飞助推器和飞船的结果、还没过的难关、运力对比、每公斤发射成本计算器
+- [星链](https://zxcapitalgroup.com/zh/industry/spacex/starlink.html): 用户数、每户每月收入、收入与利润率、在轨卫星数量、手机直连
+- [SpaceX 的 AI 算力](https://zxcapitalgroup.com/zh/industry/spacex/ai.html): 在用算力与 2027 年目标、收入与投入、主要客户和合同、Colossus 数据中心
+- [SpaceX 财报](https://zxcapitalgroup.com/zh/industry/spacex/earnings.html): 三块业务每季度收入、营业利润、EBITDA、资本开支，现金流、分析师预期、下次财报时间
+- [SpaceX 估值拆解](https://zxcapitalgroup.com/zh/industry/spacex/valuation.html): 按业务设定用户、算力、利润率和市盈率，算出占现在市值的比例
+- [SpaceX 解禁时间表](https://zxcapitalgroup.com/zh/industry/spacex/unlock.html): 每次解禁的日期、股数和之后股价变化，马斯克持股与奖励，纳入纳斯达克 100 和标普 500 的时间
+- [太空概念股](https://zxcapitalgroup.com/zh/industry/spacex/peers.html): 17 只火箭、卫星和太空服务股票的涨跌、估值和市值，谁持有 SpaceX
 
 ## FIRE
 - [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): 像打牌一样规划每一年：上班、低薪轻松工作、不上班各几年，看每年收入、开支、税和净资产，算出最早几岁能停

@@ -377,8 +377,9 @@ def llms_sections():
 def llms(posts):
     t = LLMS_HEAD + llms_sections()
     t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
-    h = "/industry/biotech/"                               # a section the menu inside the pages does not have
-    t += f"\n## 创新药\n- [创新药版图](https://zxcapitalgroup.com/zh{h}): {LLMS_DESC[h]}\n" + "".join(f"- [{a}](https://zxcapitalgroup.com/zh{h}{n}): {x}\n" for n, a, x in LLMS_SUB[h])
+    # sections the menu inside the pages does not have
+    for h, a in (("/industry/biotech/", "创新药"), ("/industry/commodities/", "大宗商品"), ("/industry/spacex/", "SpaceX")):
+        t += f"\n## {a}\n- [{a}总览](https://zxcapitalgroup.com/zh{h}): {LLMS_DESC[h]}\n" + "".join(f"- [{b}](https://zxcapitalgroup.com/zh{h}{n}): {x}\n" for n, b, x in LLMS_SUB[h])
     t += f"\n## FIRE\n- [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): {LLMS_DESC['/calculator/fire-cashflow.html']}\n"
     t += "\n## 美股板块龙头\n- [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n"
     t += "\n## A股和港股板块龙头\n- [A股板块龙头](https://zxcapitalgroup.com/zh/a-share/leaders/): A股 13 个板块、约 100 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n- [港股板块龙头](https://zxcapitalgroup.com/zh/hk/leaders/): 港股 10 个板块、约 70 个子板块的龙一、龙二、龙三，同样的排法，中英文\n"

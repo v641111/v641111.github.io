@@ -418,8 +418,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. A Tesla page follows robotaxi and FSD as they roll out, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。特斯拉和 SpaceX 各有一组专页，“大宗商品”板块跟踪白银、石油、铜和粮食；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. Tesla and SpaceX each have a set of pages, the commodities section follows silver, oil, copper and grains, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -485,6 +485,18 @@ def hub_page(lang, M, HI):
                       T(zh, f"Robotaxi 在运营车队 · {TR['day']}", f"Robotaxis in service · {TR['day']}"), log=True),
                       T(zh, "特斯拉", "Tesla"),
                       T(zh, "Robotaxi 车队逐日规模、FSD 付费客户和各市场开通情况、全球与中欧美销量。", "The robotaxi fleet day by day, paying FSD customers by market, and sales worldwide, in China, Europe and the US.")))
+    sp = os.path.join(ROOT, "data", "spacex.json")
+    if os.path.exists(sp):
+        SX = json.load(open(sp, encoding="utf-8"))["px"]
+        v = SX["y"]
+        cards.append((f"{p}/industry/spacex/", fig(v[::max(1, len(v) // 40)] + [v[-1]], "#a684e6", f"${v[-1]:,.2f}", T(zh, f"SPCX 收盘价 · {SX['day']}", f"SPCX close · {SX['day']}")),
+                      "SpaceX", T(zh, "火箭发射、星舰、星链、AI 算力、财报、估值拆解、解禁时间表和太空概念股。", "Launches, Starship, Starlink, AI computing, results, valuation, the unlock calendar and space stocks.")))
+    cp = os.path.join(ROOT, "data", "commodities.json")
+    if os.path.exists(cp):
+        CM = json.load(open(cp, encoding="utf-8"))["px"]
+        v = [x for x in CM["d"]["silver"] if x]
+        cards.append((f"{p}/industry/commodities/", fig(v[::max(1, len(v) // 40)] + [v[-1]], "#7cd6f0", f"${CM['rows']['silver']['last']:,.2f}", T(zh, "白银，每盎司", "Silver, an ounce")),
+                      T(zh, "大宗商品", "Commodities"), T(zh, "白银、石油、天然气、铜、其他金属、粮食、咖啡等软商品，23 种商品的涨跌、历史位置和供需。", "Silver, oil, natural gas, copper, other metals, grains and softs: price moves, history and supply for 23 commodities.")))
     h += '<div class="ind-grid g2">'
     for href, f, t, d in cards:
         h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'
