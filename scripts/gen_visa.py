@@ -26,7 +26,7 @@ AREA = {"CN": ("中国大陆", "China"), "IN": ("印度", "India"), "MX": ("墨�
 def tabs(cur, zh):
     """The three pages under this heading (gen_visa_work.py writes the other two)."""
     p, T = "/zh" if zh else "", lambda a, b: a if zh else b
-    L = [(URL, T("绿卡排期", "Green card dates")), (URL + "perm.html", T("PERM 申请", "PERM")), (URL + "h1b.html", T("H-1B 工签", "H-1B"))]
+    L = [(URL, T("绿卡排期", "Green card dates")), (URL + "h1b.html", T("H-1B 工签", "H-1B")), (URL + "perm.html", T("PERM 申请", "PERM"))]
     home, name = T("首页", "Home"), dict(L)[cur]
     return (f'<div class="bar1"><div class="cr"><a href="{p}/">{home}</a><span>/</span>{name}</div><nav class="btb" aria-label="{T("绿卡工签", "Green card and visa")}">'
             + "".join(f'<a href="{p}{u}"{" aria-current=page" if u == cur else ""}>{n}</a>' for u, n in L) + "</nav></div>")
