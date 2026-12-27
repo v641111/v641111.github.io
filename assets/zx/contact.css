@@ -23,3 +23,4 @@
 aside h2{font-size:var(--s4)}aside dl{margin-top:18px}aside dl div{padding:16px 0;border-top:1px solid var(--rule)}aside dt{font-weight:700}aside dd{font-size:var(--s2);color:var(--mid);margin-top:4px}aside a{color:var(--sky)}aside a:hover{text-decoration:underline}
 @media(max-width:900px){.cg{grid-template-columns:1fr}.ch{padding-top:92px}}
 @media(max-width:560px){.two{grid-template-columns:1fr}#sb{width:100%}}
+#cf .nt a{color:var(--sky)}

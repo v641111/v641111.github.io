@@ -902,14 +902,16 @@ def gen_about(lang):
     h += ''.join(f'<p>{x}</p>' for x in (
         ["本站所有内容仅供研究与学习参考，不构成任何投资建议，也不是买卖任何证券的要约或招揽。",
          "数据来自第三方，可能存在延迟、遗漏或错误；港股招股书字段由大模型从招股章程中读取，页面上会注明来源页码，使用前请以原文为准。",
-         "投资有风险，可能损失本金。过往表现不代表未来结果。"] if zh else
+         "投资有风险，可能损失本金。过往表现不代表未来结果。",
+         "网站会收集哪些信息、怎么关闭访问统计，见<a href=\"/zh/privacy.html\">隐私说明</a>。"] if zh else
         ["Everything on this site is for research and education. It is not investment advice, "
          "and not an offer or solicitation to buy or sell any security.",
          "Data comes from third parties and may be delayed, incomplete or wrong. Hong Kong "
          "prospectus fields are read from the filing by a language model; the page cites the "
          "source pages, and the filing itself is authoritative.",
          "Investing involves risk, including loss of principal. Past performance does not "
-         "predict future results."]))
+         "predict future results.",
+         "What the site collects and how to turn statistics off: see the <a href=\"/privacy.html\">privacy policy</a>."]))
     h += '</div><div style="height:50px"></div></div>'
     h = close(h, lang, {"@context": "https://schema.org", "@type": "AboutPage",
                         "name": title, "url": "https://zxcapitalgroup.com" + path})
@@ -974,6 +976,7 @@ def main():
     # Hong Kong date: the daily run lands around 06:30 HKT, and IPO close
     # dates are HK dates
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+    import gen_privacy
     made = []
     for lang in ("en", "zh"):
         made.append(gen_home(lang, today))
@@ -981,6 +984,7 @@ def main():
             made.append(gen_hub(lang, key, today))
         made.append(gen_about(lang))
         made.append(gen_license(lang))
+        made.append(gen_privacy.build(lang))
     g.gen_sitemap()
     import gen_fear
     gen_fear.sitemap()      # added here: generate_site.py is part of every stock page's fingerprint

@@ -45,7 +45,7 @@ def build(lang):
          # people never see this field; form-filling scripts do
          f'<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'
          f'<div class="sd"><button type="submit" id="sb">{T("发送留言", "Send message")}</button><p id="st" role="status" aria-live="polite"></p></div>'
-         f'<p class="nt">{T("填写的内容只用来回复你，不会公开，也不会转给别人。请不要填写密码、银行卡或证件号码。", "What you enter is used only to reply to you. It is not published or passed on. Please do not include passwords, card numbers or ID numbers.")}</p></form>'
+         f'<p class="nt">{T("填写的内容只用来回复你，不会公开，也不会转给别人。请不要填写密码、银行卡或证件号码。详见<a href=\"/zh/privacy.html\">隐私说明</a>。", "What you enter is used only to reply to you. It is not published or passed on. Please do not include passwords, card numbers or ID numbers. See the <a href=\"/privacy.html\">privacy policy</a>.")}</p></form>'
          f'<div class="ok" id="ok" hidden tabindex="-1"><h2>{T("留言收到了", "Message received")}</h2><p class="sub">{T("我们会按你留的联系方式回复。", "We will reply using the contact details you left.")}</p><button type="button" id="again">{T("再写一条", "Write another")}</button></div>'
          f'<aside><h2>{T("写清楚这些，回复更快", "What helps us reply faster")}</h2><dl>' + "".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in aside) + "</dl></aside></div>")
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": title, "url": "https://zxcapitalgroup.com" + path}

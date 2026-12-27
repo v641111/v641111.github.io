@@ -71,6 +71,9 @@ function share(label,spec){var b=document.createElement('button');b.type='button
   lib.then(function(){ZShare(b,function(){var s=spec();if(typeof s!=='string'&&!s.url)s.url='zxcapitalgroup.com'+location.pathname.replace(/(index)?\.html$/,'').replace(/\/$/,'');return s});b.click()},function(){})};return b}
 function row(h,b){var d=document.createElement('div');d.className='shrow';h.parentNode.insertBefore(d,h);d.appendChild(h);d.appendChild(b)}
 return {share:share,row:row,zh:zh,T:T,usd:usd,$:$,fmt:fmt,pc:pc,cl:cl,mix:mix,tone:tone,tip:tip,squares:squares,seg:seg,still:matchMedia('(prefers-reduced-motion:reduce)').matches}})();
+/* The privacy page sits beside the licence link in every footer. */
+(function(){var a=document.querySelector('.zf-bot a[href$="license.html"]'),b;if(!a||document.querySelector('.zf-bot a[href$="privacy.html"]'))return;
+ b=a.cloneNode();b.href=a.href.replace('license.html','privacy.html');b.textContent=Z.T('隐私说明','Privacy');a.after(' · ',b)})();
 /* A long passage or a table copied from the page carries its source along; short bits and form fields copy untouched. */
 document.addEventListener('copy',function(e){try{
  if(e.defaultPrevented||!e.clipboardData)return;

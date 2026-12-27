@@ -17,6 +17,7 @@ FILE = os.path.join(ROOT, "sitemap.xml")
 PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", "weekly", "0.8"),
          ("/realestate/compare/", "weekly", "0.8"), ("/gold/signals.html", "daily", "0.8"), ("/quant/", "daily", "0.8"),
          *((f"/gold/{n}.html", "daily", "0.8") for n in ("central-banks", "history", "positions", "miners", "convert")),
+         ("/privacy.html", "yearly", "0.3"),
          *((f"/us/leaders/{n}", "daily", "0.8") for n in ("", "chips.html", "infra.html", "software.html", "internet.html", "consumer.html", "auto.html", "health.html", "finance.html", "energy.html", "industry.html", "materials.html")),
          *((f"/industry/tesla/{n}.html", "daily", "0.8") for n in ("robotaxi", "valuation", "musk-pay", "sales", "fsd", "earnings", "stock")),
          *((f"/industry/memory/{n}.html", "daily", "0.8") for n in ("dram", "nand", "hbm", "cycle", "makers", "stocks", "news")),
