@@ -3,19 +3,37 @@
 number, so that returning visitors do not keep the old menu from their browser's cache for up to four hours. Stock
 pages and the like are left alone; they pick the number up when they are next built.
 
+Two pushes, not one: GitHub goes on serving the old zx.js for up to ten minutes after a push, whatever the number behind
+the "?". A reader who opens a new page in that time stores the OLD menu under the NEW number for four hours (seen on
+2026-12-26). So push zx.js alone, wait, then run this; it stops if the site does not serve the new file yet.
+
     python scripts/menu_stamp.py
 """
 import hashlib
 import os
 import re
+import sys
+import time
+import urllib.request
+from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def live():
+    """Hash of the zx.js the site serves, and how many minutes ago it was deployed."""
+    q = urllib.request.Request(f"https://zxcapitalgroup.com/assets/zx/zx.js?check={time.time():.0f}", headers={"User-Agent": "static-site-build/1.0 (python-urllib)"})
+    with urllib.request.urlopen(q, timeout=30) as r:
+        return hashlib.md5(r.read()).hexdigest()[:8], (time.time() - parsedate_to_datetime(r.headers["Last-Modified"]).timestamp()) / 60
 
 
 def main():
     with open(os.path.join(ROOT, "assets", "zx", "zx.js"), "rb") as f:
         js = f.read().replace(b"\r\n", b"\n")
     v = hashlib.md5(js).hexdigest()[:8].encode()
+    on, age = live()
+    if on != v.decode() or age < 11:
+        sys.exit(f"not yet: the site serves {on}, deployed {age:.0f} minutes ago; push zx.js ({v.decode()}) alone and run this again 11 minutes after it is live")
     paths = {"/"} | set(re.findall(r"""['"](/[a-z0-9][\w\-/.]*?(?:/|\.html))(?:#[\w-]*)?['"]""", js.decode("utf-8")))
     n = seen = 0
     for p in sorted(paths):
