@@ -1,0 +1,3274 @@
+{
+ "_doc": "Kept by hand. After each quarter's results (late Jan, Apr, Jul, Oct): drugs (n9 = sales this year so far, g = growth), glp, sema, china.lic. Monthly: deals, licences, calendar, events. January: fda_years (last year from the FDA compilation), china.app, nrdl. Everything else on the pages refreshes by itself (scripts/update_biotech.py). New code names of drugs go to scripts/biotech_sort.py.",
+ "owners": [
+  [
+   "AstraZeneca",
+   "astrazeneca|alexion|medimmune|gracell"
+  ],
+  [
+   "Novartis",
+   "novartis|advanced accelerator|avidity"
+  ],
+  [
+   "Merck",
+   "merck sharp|^MSD|prometheus bio|harpoon"
+  ],
+  [
+   "Lilly",
+   "eli lilly|loxo|verve thera|morphic|adverum"
+  ],
+  [
+   "AbbVie",
+   "abbvie|allergan|capstan|cerevel|immunogen|abbott lab"
+  ],
+  [
+   "Pfizer",
+   "pfizer|seagen|metsera|arena pharm|biohaven pharm"
+  ],
+  [
+   "Roche",
+   "roche|genentech|chugai|spark thera|carmot|89bio"
+  ],
+  [
+   "J&J",
+   "janssen|johnson & johnson|intra-cellular|actelion"
+  ],
+  [
+   "GSK",
+   "glaxo|\\bGSK\\b|viiv|nuvalent|tesaro"
+  ],
+  [
+   "Bristol Myers",
+   "bristol|celgene|juno|karuna|mirati|rayzebio|turning point|2seventy"
+  ],
+  [
+   "Novo Nordisk",
+   "novo nordisk|akero"
+  ],
+  [
+   "Sanofi",
+   "sanofi|genzyme|vigil neuro|blueprint med|bioverativ"
+  ],
+  [
+   "Regeneron",
+   "regeneron"
+  ],
+  [
+   "Amgen",
+   "amgen|horizon thera|chemocentryx"
+  ],
+  [
+   "Boehringer",
+   "boehringer"
+  ],
+  [
+   "Gilead",
+   "gilead|kite|arcellx|immunomedics|cymabay|interius|tubulis"
+  ],
+  [
+   "Takeda",
+   "takeda|millennium"
+  ],
+  [
+   "Bayer",
+   "\\bbayer|bluerock|askbio|asklepios"
+  ],
+  [
+   "Vertex",
+   "vertex|alpine immune|crinetics"
+  ],
+  [
+   "Biogen",
+   "biogen|apellis|reata|human immuno|hi-bio"
+  ],
+  [
+   "Daiichi Sankyo",
+   "daiichi"
+  ],
+  [
+   "Astellas",
+   "astellas"
+  ],
+  [
+   "Moderna",
+   "moderna"
+  ],
+  [
+   "BioNTech",
+   "biontech|curevac|biotheus"
+  ],
+  [
+   "BeOne",
+   "beigene|beone"
+  ],
+  [
+   "Hengrui",
+   "hengrui|suncadia|shengdi|reistone|shandong suncadia"
+  ],
+  [
+   "Akeso",
+   "akeso|kangfang"
+  ],
+  [
+   "Hansoh",
+   "hansoh"
+  ],
+  [
+   "Innovent",
+   "innovent"
+  ],
+  [
+   "Sichuan Baili",
+   "baili|systimmune"
+  ],
+  [
+   "Kelun-Biotech",
+   "kelun"
+  ],
+  [
+   "CSPC",
+   "cspc|conjupro"
+  ],
+  [
+   "Sino Biopharm",
+   "chia tai|tianqing|invox|lixin pharma|laNova"
+  ],
+  [
+   "Henlius",
+   "henlius"
+  ],
+  [
+   "Qilu",
+   "qilu"
+  ],
+  [
+   "Zai Lab",
+   "zai lab"
+  ],
+  [
+   "Junshi",
+   "junshi|topalliance"
+  ],
+  [
+   "RemeGen",
+   "remegen"
+  ],
+  [
+   "Duality",
+   "duality"
+  ],
+  [
+   "Haisco",
+   "haisco"
+  ],
+  [
+   "InnoCare",
+   "innocare"
+  ],
+  [
+   "Keymed",
+   "keymed"
+  ],
+  [
+   "Huadong",
+   "huadong|zhongmei"
+  ],
+  [
+   "Fosun",
+   "fosun"
+  ],
+  [
+   "Hutchmed",
+   "hutchm|hutchison"
+  ],
+  [
+   "3SBio",
+   "3s ?bio|sunshine guojian|shenyang sunshine"
+  ],
+  [
+   "UCB",
+   "^UCB"
+  ],
+  [
+   "Incyte",
+   "incyte"
+  ],
+  [
+   "BioMarin",
+   "biomarin|amicus|inozyme"
+  ],
+  [
+   "Alnylam",
+   "alnylam"
+  ],
+  [
+   "Ionis",
+   "ionis"
+  ],
+  [
+   "argenx",
+   "argenx"
+  ],
+  [
+   "Insmed",
+   "insmed"
+  ],
+  [
+   "Otsuka",
+   "otsuka|taiho|visterra"
+  ],
+  [
+   "Eisai",
+   "eisai"
+  ],
+  [
+   "CSL",
+   "\\bcsl\\b|vifor"
+  ],
+  [
+   "Merck KGaA",
+   "merck kgaa|emd serono|springworks|merck healthcare"
+  ],
+  [
+   "Teva",
+   "teva"
+  ],
+  [
+   "Ipsen",
+   "ipsen"
+  ],
+  [
+   "Lundbeck",
+   "lundbeck"
+  ],
+  [
+   "Jazz",
+   "jazz pharm|chimerix"
+  ],
+  [
+   "Exelixis",
+   "exelixis"
+  ],
+  [
+   "Summit",
+   "summit thera"
+  ],
+  [
+   "Revolution Medicines",
+   "revolution med"
+  ],
+  [
+   "Viking",
+   "viking thera"
+  ],
+  [
+   "Structure",
+   "structure thera|gasherbrum"
+  ],
+  [
+   "Roivant",
+   "roivant|immunovant|priovant"
+  ],
+  [
+   "Zealand",
+   "zealand"
+  ],
+  [
+   "CARsgen",
+   "carsgen"
+  ]
+ ],
+ "big": [
+  "AstraZeneca",
+  "Novartis",
+  "Merck",
+  "Lilly",
+  "AbbVie",
+  "Pfizer",
+  "Roche",
+  "J&J",
+  "GSK",
+  "Bristol Myers",
+  "Novo Nordisk",
+  "Sanofi",
+  "Regeneron",
+  "Amgen",
+  "Boehringer",
+  "Gilead",
+  "Takeda",
+  "Bayer",
+  "Vertex",
+  "Biogen",
+  "Daiichi Sankyo",
+  "Moderna",
+  "BioNTech",
+  "BeOne",
+  "Hengrui",
+  "Akeso",
+  "Hansoh",
+  "Innovent",
+  "CSPC",
+  "Kelun-Biotech",
+  "Sino Biopharm",
+  "Summit",
+  "Revolution Medicines",
+  "Viking",
+  "Structure",
+  "argenx",
+  "Insmed",
+  "Alnylam",
+  "Zealand",
+  "Sichuan Baili"
+ ],
+ "zh": {
+  "AstraZeneca": "阿斯利康",
+  "Novartis": "诺华",
+  "Merck": "默沙东",
+  "Lilly": "礼来",
+  "AbbVie": "艾伯维",
+  "Pfizer": "辉瑞",
+  "Roche": "罗氏",
+  "J&J": "强生",
+  "GSK": "葛兰素史克",
+  "Bristol Myers": "百时美施贵宝",
+  "Novo Nordisk": "诺和诺德",
+  "Sanofi": "赛诺菲",
+  "Regeneron": "再生元",
+  "Amgen": "安进",
+  "Boehringer": "勃林格殷格翰",
+  "Gilead": "吉利德",
+  "Takeda": "武田",
+  "Bayer": "拜耳",
+  "Vertex": "福泰制药",
+  "Biogen": "渤健",
+  "Daiichi Sankyo": "第一三共",
+  "Astellas": "安斯泰来",
+  "Moderna": "Moderna",
+  "BeOne": "百济神州",
+  "Hengrui": "恒瑞医药",
+  "Akeso": "康方生物",
+  "Hansoh": "翰森制药",
+  "Innovent": "信达生物",
+  "Sichuan Baili": "百利天恒",
+  "Kelun-Biotech": "科伦博泰",
+  "CSPC": "石药集团",
+  "Sino Biopharm": "中国生物制药",
+  "Henlius": "复宏汉霖",
+  "Qilu": "齐鲁制药",
+  "Zai Lab": "再鼎医药",
+  "Junshi": "君实生物",
+  "RemeGen": "荣昌生物",
+  "Duality": "映恩生物",
+  "Haisco": "海思科",
+  "InnoCare": "诺诚健华",
+  "Keymed": "康诺亚",
+  "Huadong": "华东医药",
+  "Fosun": "复星医药",
+  "Hutchmed": "和黄医药",
+  "3SBio": "三生制药",
+  "UCB": "优时比",
+  "Eisai": "卫材",
+  "Otsuka": "大冢制药",
+  "Merck KGaA": "德国默克",
+  "Teva": "梯瓦",
+  "Ipsen": "益普生",
+  "Lundbeck": "灵北",
+  "CARsgen": "科济药业",
+  "argenx": "argenx",
+  "Chongqing Precision Biotech": "精准生物",
+  "Shanghai Juncell Therapeutics": "君赛生物",
+  "GeneCradle": "锦篮基因",
+  "Juventas Cell Therapy": "合源生物",
+  "Nanjing Bioheng Biotech": "北恒生物",
+  "Shanghai IASO Biotechnology": "驯鹿生物",
+  "Sinovac Biotech": "科兴",
+  "Sinovac Life Sciences": "科兴",
+  "CanSino Biologics": "康希诺",
+  "Sinotau Pharmaceutical Group": "先通医药",
+  "Brii Biosciences": "腾盛博药",
+  "Shenzhen Salubris Pharmaceuticals": "信立泰",
+  "Changchun GeneScience Pharmaceutical": "金赛药业",
+  "Changchun BCHT Biotechnology": "百克生物",
+  "Beijing Tide Pharmaceutical": "泰德制药",
+  "Sinocelltech": "神州细胞",
+  "Guangdong Raynovent Biotech": "众生睿创",
+  "China National Biotec Group Company": "中国生物",
+  "Suzhou Abogen Biosciences": "艾博生物",
+  "Shanghai JMT-Bio": "津曼特生物",
+  "Ocumension Therapeutics": "欧康维视",
+  "Zhaoke Ophthalmology Pharmaceutical": "兆科眼科",
+  "BioRay Pharmaceutical": "博锐生物",
+  "Shanghai Huaota Biopharmaceutical": "华奥泰",
+  "Wuhan Neurophth Biotechnology Company": "纽福斯",
+  "XellSmart Bio-Pharmaceutical": "士泽生物",
+  "XellSmart Therapeutics": "士泽生物",
+  "Suzhou Immunofoco Biotechnology": "易慕峰"
+ },
+ "stocks": [
+  {
+   "k": "big",
+   "zh": "全球大药企",
+   "en": "Big pharma",
+   "zd": "有成熟药的现金流，靠买新药补专利到期的缺口",
+   "ed": "Cash from established drugs, spent on replacing those losing patents",
+   "c": "a",
+   "rows": [
+    [
+     "LLY",
+     "礼来",
+     "Eli Lilly",
+     "减肥药、糖尿病",
+     "Obesity, diabetes"
+    ],
+    [
+     "JNJ",
+     "强生",
+     "Johnson & Johnson",
+     "骨髓瘤、免疫、器械",
+     "Myeloma, immunology, devices"
+    ],
+    [
+     "ABBV",
+     "艾伯维",
+     "AbbVie",
+     "免疫、神经",
+     "Immunology, neurology"
+    ],
+    [
+     "RHHBY",
+     "罗氏",
+     "Roche",
+     "肿瘤、眼科、诊断",
+     "Cancer, eye, diagnostics"
+    ],
+    [
+     "NVS",
+     "诺华",
+     "Novartis",
+     "心肾、乳腺癌、核药",
+     "Heart, breast cancer, radioligands"
+    ],
+    [
+     "AZN",
+     "阿斯利康",
+     "AstraZeneca",
+     "肿瘤、罕见病",
+     "Cancer, rare disease"
+    ],
+    [
+     "MRK",
+     "默沙东",
+     "Merck",
+     "Keytruda、疫苗",
+     "Keytruda, vaccines"
+    ],
+    [
+     "NVO",
+     "诺和诺德",
+     "Novo Nordisk",
+     "减肥药、糖尿病",
+     "Obesity, diabetes"
+    ],
+    [
+     "AMGN",
+     "安进",
+     "Amgen",
+     "骨质疏松、炎症、减肥药",
+     "Bone, inflammation, obesity"
+    ],
+    [
+     "GILD",
+     "吉利德",
+     "Gilead",
+     "艾滋病、肿瘤",
+     "HIV, cancer"
+    ],
+    [
+     "PFE",
+     "辉瑞",
+     "Pfizer",
+     "肿瘤、疫苗、减肥药",
+     "Cancer, vaccines, obesity"
+    ],
+    [
+     "SNY",
+     "赛诺菲",
+     "Sanofi",
+     "Dupixent、疫苗",
+     "Dupixent, vaccines"
+    ],
+    [
+     "BMY",
+     "百时美施贵宝",
+     "Bristol Myers Squibb",
+     "抗凝、肿瘤、精神",
+     "Blood thinner, cancer, psychiatry"
+    ],
+    [
+     "GSK",
+     "葛兰素史克",
+     "GSK",
+     "疫苗、艾滋病、肿瘤",
+     "Vaccines, HIV, cancer"
+    ]
+   ]
+  },
+  {
+   "k": "us",
+   "zh": "欧美生物科技",
+   "en": "Western biotech",
+   "zd": "靠一两种药成长，收购的主要对象",
+   "ed": "Built on one or two drugs, and the usual takeover targets",
+   "c": "v",
+   "rows": [
+    [
+     "VRTX",
+     "福泰制药",
+     "Vertex",
+     "囊性纤维化、止痛、肾病",
+     "Cystic fibrosis, pain, kidney"
+    ],
+    [
+     "REGN",
+     "再生元",
+     "Regeneron",
+     "Dupixent、眼科",
+     "Dupixent, eye"
+    ],
+    [
+     "ARGX",
+     "argenx",
+     "argenx",
+     "重症肌无力等自身免疫病",
+     "Myasthenia gravis, autoimmune"
+    ],
+    [
+     "ALNY",
+     "Alnylam",
+     "Alnylam",
+     "小核酸",
+     "siRNA drugs"
+    ],
+    [
+     "INSM",
+     "Insmed",
+     "Insmed",
+     "肺病，赛诺菲正在收购",
+     "Lung disease; Sanofi is buying it"
+    ],
+    [
+     "BIIB",
+     "渤健",
+     "Biogen",
+     "神经、罕见病",
+     "Neurology, rare disease"
+    ],
+    [
+     "RVMD",
+     "Revolution Medicines",
+     "Revolution Medicines",
+     "RAS 抑制剂，胰腺癌",
+     "RAS inhibitors, pancreatic cancer"
+    ],
+    [
+     "INCY",
+     "因塞特",
+     "Incyte",
+     "血液病、皮肤",
+     "Blood, skin"
+    ],
+    [
+     "UTHR",
+     "United Therapeutics",
+     "United Therapeutics",
+     "肺动脉高压",
+     "Pulmonary hypertension"
+    ],
+    [
+     "NBIX",
+     "Neurocrine",
+     "Neurocrine",
+     "神经精神",
+     "Neuropsychiatry"
+    ],
+    [
+     "IONS",
+     "Ionis",
+     "Ionis",
+     "反义核酸",
+     "Antisense drugs"
+    ],
+    [
+     "MRNA",
+     "Moderna",
+     "Moderna",
+     "mRNA 疫苗、癌症疫苗",
+     "mRNA and cancer vaccines"
+    ],
+    [
+     "BNTX",
+     "BioNTech",
+     "BioNTech",
+     "双抗、mRNA",
+     "Bispecifics, mRNA"
+    ],
+    [
+     "EXEL",
+     "Exelixis",
+     "Exelixis",
+     "肾癌、肠癌",
+     "Kidney and bowel cancer"
+    ],
+    [
+     "MDGL",
+     "Madrigal",
+     "Madrigal",
+     "脂肪肝炎",
+     "Fatty liver (MASH)"
+    ],
+    [
+     "SMMT",
+     "Summit",
+     "Summit",
+     "依沃西单抗海外权益",
+     "Ivonescimab outside China"
+    ],
+    [
+     "VKTX",
+     "Viking",
+     "Viking",
+     "减肥药",
+     "Obesity"
+    ],
+    [
+     "CRSP",
+     "CRISPR Therapeutics",
+     "CRISPR Therapeutics",
+     "基因编辑",
+     "Gene editing"
+    ],
+    [
+     "NTLA",
+     "Intellia",
+     "Intellia",
+     "体内基因编辑",
+     "In-body gene editing"
+    ]
+   ]
+  },
+  {
+   "k": "hk",
+   "zh": "港股创新药",
+   "en": "Hong Kong listed",
+   "zd": "对外授权的主力，现在开始有药卖、有利润",
+   "ed": "The main sellers of licences, now with products and profits",
+   "c": "p",
+   "rows": [
+    [
+     "6160.HK",
+     "百济神州",
+     "BeOne Medicines",
+     "泽布替尼，美股 ONC",
+     "Brukinsa; ONC in New York"
+    ],
+    [
+     "1276.HK",
+     "恒瑞医药",
+     "Hengrui",
+     "中国最大的创新药管线",
+     "China's largest pipeline"
+    ],
+    [
+     "3692.HK",
+     "翰森制药",
+     "Hansoh",
+     "肺癌、ADC",
+     "Lung cancer, ADCs"
+    ],
+    [
+     "1801.HK",
+     "信达生物",
+     "Innovent",
+     "肿瘤、减肥药玛仕度肽",
+     "Cancer, mazdutide for obesity"
+    ],
+    [
+     "9926.HK",
+     "康方生物",
+     "Akeso",
+     "双抗依沃西",
+     "Bispecifics: ivonescimab"
+    ],
+    [
+     "1177.HK",
+     "中国生物制药",
+     "Sino Biopharm",
+     "肿瘤、肝病",
+     "Cancer, liver"
+    ],
+    [
+     "1093.HK",
+     "石药集团",
+     "CSPC",
+     "减肥药、ADC 授权",
+     "Obesity and ADC licences"
+    ],
+    [
+     "6990.HK",
+     "科伦博泰",
+     "Kelun-Biotech",
+     "TROP2 ADC",
+     "TROP2 ADC"
+    ],
+    [
+     "9995.HK",
+     "荣昌生物",
+     "RemeGen",
+     "ADC、自身免疫",
+     "ADCs, autoimmune"
+    ],
+    [
+     "1530.HK",
+     "三生制药",
+     "3SBio",
+     "双抗授权辉瑞",
+     "Bispecific licensed to Pfizer"
+    ],
+    [
+     "9606.HK",
+     "映恩生物",
+     "Duality Biologics",
+     "ADC",
+     "ADCs"
+    ],
+    [
+     "2696.HK",
+     "复宏汉霖",
+     "Henlius",
+     "生物类似药、ADC",
+     "Biosimilars, ADCs"
+    ],
+    [
+     "2162.HK",
+     "康诺亚",
+     "Keymed",
+     "皮炎单抗",
+     "Antibody for eczema"
+    ],
+    [
+     "9969.HK",
+     "诺诚健华",
+     "InnoCare",
+     "血液肿瘤、自身免疫",
+     "Blood cancer, autoimmune"
+    ],
+    [
+     "9688.HK",
+     "再鼎医药",
+     "Zai Lab",
+     "引进与自研",
+     "Licensed-in and own drugs"
+    ],
+    [
+     "0013.HK",
+     "和黄医药",
+     "Hutchmed",
+     "呋喹替尼",
+     "Fruquintinib"
+    ],
+    [
+     "1952.HK",
+     "云顶新耀",
+     "Everest Medicines",
+     "肾病",
+     "Kidney disease"
+    ],
+    [
+     "2171.HK",
+     "科济药业",
+     "CARsgen",
+     "实体瘤 CAR-T",
+     "CAR-T for solid tumours"
+    ]
+   ]
+  },
+  {
+   "k": "cn",
+   "zh": "A 股创新药",
+   "en": "Mainland listed",
+   "zd": "国内医保放量加上海外授权",
+   "ed": "Sales through China's public insurance, plus licences abroad",
+   "c": "g",
+   "rows": [
+    [
+     "600276.SS",
+     "恒瑞医药",
+     "Hengrui (A shares)",
+     "肿瘤、代谢、自免",
+     "Cancer, metabolism, immunology"
+    ],
+    [
+     "688235.SS",
+     "百济神州",
+     "BeOne (A shares)",
+     "血液肿瘤",
+     "Blood cancer"
+    ],
+    [
+     "688506.SS",
+     "百利天恒",
+     "Sichuan Biokin",
+     "双抗 ADC",
+     "Bispecific ADC"
+    ],
+    [
+     "002294.SZ",
+     "信立泰",
+     "Salubris",
+     "高血压、心衰",
+     "Blood pressure, heart failure"
+    ],
+    [
+     "002653.SZ",
+     "海思科",
+     "Haisco",
+     "镇痛、呼吸",
+     "Pain, respiratory"
+    ],
+    [
+     "600196.SS",
+     "复星医药",
+     "Fosun Pharma",
+     "综合药企",
+     "Diversified"
+    ],
+    [
+     "000963.SZ",
+     "华东医药",
+     "Huadong Medicine",
+     "GLP-1、医美",
+     "GLP-1, aesthetics"
+    ],
+    [
+     "688578.SS",
+     "艾力斯",
+     "Allist",
+     "肺癌伏美替尼",
+     "Lung cancer"
+    ],
+    [
+     "300558.SZ",
+     "贝达药业",
+     "Betta",
+     "肺癌",
+     "Lung cancer"
+    ],
+    [
+     "688266.SS",
+     "泽璟制药",
+     "Zelgen",
+     "三抗 ZG006",
+     "Trispecific ZG006"
+    ],
+    [
+     "688180.SS",
+     "君实生物",
+     "Junshi",
+     "特瑞普利单抗",
+     "Toripalimab"
+    ],
+    [
+     "688331.SS",
+     "荣昌生物",
+     "RemeGen (A shares)",
+     "ADC、自身免疫",
+     "ADCs, autoimmune"
+    ],
+    [
+     "688192.SS",
+     "迪哲医药",
+     "Dizal",
+     "肺癌舒沃替尼",
+     "Lung cancer"
+    ]
+   ]
+  },
+  {
+   "k": "cxo",
+   "zh": "卖铲子的",
+   "en": "Tools & contract makers",
+   "zd": "替药企做研发、生产和仪器，不赌单个药",
+   "ed": "Research, production and instruments for all of them, without betting on one drug",
+   "c": "s",
+   "rows": [
+    [
+     "TMO",
+     "赛默飞",
+     "Thermo Fisher",
+     "仪器、试剂、代工",
+     "Instruments, supplies, contract work"
+    ],
+    [
+     "DHR",
+     "丹纳赫",
+     "Danaher",
+     "生物工艺设备",
+     "Bioprocessing equipment"
+    ],
+    [
+     "603259.SS",
+     "药明康德",
+     "WuXi AppTec",
+     "化学药、多肽代工",
+     "Chemistry and peptide contracts"
+    ],
+    [
+     "2269.HK",
+     "药明生物",
+     "WuXi Biologics",
+     "抗体代工",
+     "Antibody manufacturing"
+    ],
+    [
+     "2268.HK",
+     "药明合联",
+     "WuXi XDC",
+     "ADC 代工",
+     "ADC manufacturing"
+    ],
+    [
+     "207940.KS",
+     "三星生物",
+     "Samsung Biologics",
+     "抗体代工",
+     "Antibody manufacturing"
+    ],
+    [
+     "LONN.SW",
+     "龙沙",
+     "Lonza",
+     "抗体、细胞治疗代工",
+     "Antibody and cell-therapy contracts"
+    ],
+    [
+     "IQV",
+     "艾昆纬",
+     "IQVIA",
+     "临床试验外包",
+     "Clinical trial services"
+    ],
+    [
+     "MEDP",
+     "Medpace",
+     "Medpace",
+     "临床试验外包",
+     "Clinical trial services"
+    ],
+    [
+     "300759.SZ",
+     "康龙化成",
+     "Pharmaron",
+     "研发外包",
+     "Research services"
+    ],
+    [
+     "002821.SZ",
+     "凯莱英",
+     "Asymchem",
+     "化学药、多肽代工",
+     "Chemistry and peptide contracts"
+    ],
+    [
+     "300347.SZ",
+     "泰格医药",
+     "Tigermed",
+     "临床试验外包",
+     "Clinical trial services"
+    ]
+   ]
+  }
+ ],
+ "fda_years": {
+  "1985": [
+   31,
+   0,
+   18,
+   3,
+   32.2
+  ],
+  "1986": [
+   20,
+   3,
+   14,
+   3,
+   31.7
+  ],
+  "1987": [
+   21,
+   1,
+   9,
+   4,
+   28.3
+  ],
+  "1988": [
+   20,
+   0,
+   10,
+   4,
+   34.1
+  ],
+  "1989": [
+   23,
+   4,
+   10,
+   5,
+   29.8
+  ],
+  "1990": [
+   22,
+   2,
+   13,
+   6,
+   25.3
+  ],
+  "1991": [
+   29,
+   3,
+   16,
+   8,
+   22.4
+  ],
+  "1992": [
+   27,
+   2,
+   11,
+   7,
+   26.0
+  ],
+  "1993": [
+   24,
+   3,
+   15,
+   7,
+   23.0
+  ],
+  "1994": [
+   20,
+   3,
+   13,
+   3,
+   19.0
+  ],
+  "1995": [
+   29,
+   1,
+   11,
+   5,
+   17.5
+  ],
+  "1996": [
+   51,
+   8,
+   21,
+   8,
+   16.1
+  ],
+  "1997": [
+   38,
+   5,
+   11,
+   7,
+   13.4
+  ],
+  "1998": [
+   28,
+   8,
+   21,
+   10,
+   11.9
+  ],
+  "1999": [
+   34,
+   3,
+   19,
+   8,
+   12.0
+  ],
+  "2000": [
+   25,
+   4,
+   9,
+   3,
+   15.7
+  ],
+  "2001": [
+   24,
+   5,
+   9,
+   4,
+   16.5
+  ],
+  "2002": [
+   17,
+   6,
+   8,
+   7,
+   16.3
+  ],
+  "2003": [
+   20,
+   7,
+   12,
+   7,
+   10.0
+  ],
+  "2004": [
+   28,
+   8,
+   20,
+   9,
+   11.5
+  ],
+  "2005": [
+   13,
+   7,
+   14,
+   7,
+   8.5
+  ],
+  "2006": [
+   18,
+   4,
+   10,
+   5,
+   9.9
+  ],
+  "2007": [
+   16,
+   2,
+   8,
+   6,
+   10.0
+  ],
+  "2008": [
+   22,
+   3,
+   9,
+   8,
+   12.1
+  ],
+  "2009": [
+   20,
+   6,
+   8,
+   7,
+   13.0
+  ],
+  "2010": [
+   13,
+   8,
+   10,
+   6,
+   10.0
+  ],
+  "2011": [
+   24,
+   6,
+   15,
+   11,
+   10.0
+  ],
+  "2012": [
+   32,
+   7,
+   16,
+   13,
+   10.0
+  ],
+  "2013": [
+   25,
+   2,
+   10,
+   9,
+   10.0
+  ],
+  "2014": [
+   30,
+   11,
+   24,
+   17,
+   11.0
+  ],
+  "2015": [
+   32,
+   13,
+   24,
+   20,
+   11.0
+  ],
+  "2016": [
+   14,
+   8,
+   15,
+   9,
+   11.0
+  ],
+  "2017": [
+   34,
+   12,
+   28,
+   18,
+   8.0
+  ],
+  "2018": [
+   42,
+   17,
+   41,
+   34,
+   8.0
+  ],
+  "2019": [
+   38,
+   10,
+   28,
+   20,
+   8.0
+  ],
+  "2020": [
+   40,
+   13,
+   30,
+   31,
+   8.1
+  ],
+  "2021": [
+   36,
+   14,
+   33,
+   26,
+   8.1
+  ],
+  "2022": [
+   22,
+   15,
+   21,
+   20,
+   11.0
+  ],
+  "2023": [
+   38,
+   17,
+   31,
+   28,
+   11.0
+  ],
+  "2024": [
+   34,
+   16,
+   28,
+   25,
+   11.9
+  ],
+  "2025": [
+   34,
+   12,
+   21,
+   23,
+   11.7
+  ]
+ },
+ "drugs": {
+  "year": 2025,
+  "to": "2026-09",
+  "rows": [
+   {
+    "n": "Keytruda",
+    "zh": "默沙东",
+    "en": "Merck",
+    "k": "mab",
+    "a": "solid",
+    "uz": "多种癌症",
+    "ue": "Many cancers",
+    "s": 31.68,
+    "n9": "$25.0B",
+    "g": 7.0,
+    "y": 2028,
+    "yz": "2028 年 12 月",
+    "ye": "Dec 2028"
+   },
+   {
+    "n": "Mounjaro",
+    "zh": "礼来",
+    "en": "Lilly",
+    "k": "glp",
+    "a": "meta",
+    "uz": "2 型糖尿病",
+    "ue": "Type 2 diabetes",
+    "s": 22.97,
+    "n9": "$29.3B",
+    "g": 89.0,
+    "y": 2036,
+    "yz": "2036",
+    "ye": "2036"
+   },
+   {
+    "n": "Eliquis",
+    "zh": "百时美、辉瑞",
+    "en": "BMS, Pfizer",
+    "k": "small",
+    "a": "cardio",
+    "uz": "抗凝、防中风",
+    "ue": "Blood thinner",
+    "s": 22.4,
+    "n9": "$13.3B*",
+    "g": 21.0,
+    "y": 2028,
+    "yz": "2028 年 4 月",
+    "ye": "Apr 2028"
+   },
+   {
+    "n": "Ozempic",
+    "zh": "诺和诺德",
+    "en": "Novo Nordisk",
+    "k": "glp",
+    "a": "meta",
+    "uz": "2 型糖尿病",
+    "ue": "Type 2 diabetes",
+    "s": 19.21,
+    "n9": "DKK 88.9B",
+    "g": -3.0,
+    "y": 2032,
+    "yz": "2032",
+    "ye": "2032"
+   },
+   {
+    "n": "Dupixent",
+    "zh": "赛诺菲、再生元",
+    "en": "Sanofi, Regeneron",
+    "k": "mab",
+    "a": "immune",
+    "uz": "湿疹、哮喘、慢阻肺",
+    "ue": "Eczema, asthma, COPD",
+    "s": 17.74,
+    "n9": "€15.0B",
+    "g": 34.0,
+    "y": 2031,
+    "yz": "2031",
+    "ye": "2031"
+   },
+   {
+    "n": "Skyrizi",
+    "zh": "艾伯维",
+    "en": "AbbVie",
+    "k": "mab",
+    "a": "immune",
+    "uz": "银屑病、肠炎",
+    "ue": "Psoriasis, bowel disease",
+    "s": 17.56,
+    "n9": "$15.8B",
+    "g": 26.0,
+    "y": 2033,
+    "yz": "2033",
+    "ye": "2033"
+   },
+   {
+    "n": "Darzalex",
+    "zh": "强生",
+    "en": "J&J",
+    "k": "mab",
+    "a": "blood",
+    "uz": "骨髓瘤",
+    "ue": "Myeloma",
+    "s": 14.35,
+    "n9": "$12.4B",
+    "g": 19.0,
+    "y": 2029,
+    "yz": "2029",
+    "ye": "2029"
+   },
+   {
+    "n": "Biktarvy",
+    "zh": "吉利德",
+    "en": "Gilead",
+    "k": "small",
+    "a": "infect",
+    "uz": "艾滋病",
+    "ue": "HIV",
+    "s": 14.33,
+    "n9": "$11.2B",
+    "g": 8.0,
+    "y": 2036,
+    "yz": "2036",
+    "ye": "2036"
+   },
+   {
+    "n": "Jardiance",
+    "zh": "勃林格、礼来",
+    "en": "Boehringer, Lilly",
+    "k": "small",
+    "a": "meta",
+    "uz": "糖尿病、心衰",
+    "ue": "Diabetes, heart failure",
+    "s": 13.56,
+    "n9": "",
+    "g": null,
+    "y": 2029,
+    "yz": "2029",
+    "ye": "2029"
+   },
+   {
+    "n": "Zepbound",
+    "zh": "礼来",
+    "en": "Lilly",
+    "k": "glp",
+    "a": "meta",
+    "uz": "减肥",
+    "ue": "Weight loss",
+    "s": 13.54,
+    "n9": "$14.4B",
+    "g": 56.0,
+    "y": 2036,
+    "yz": "2036",
+    "ye": "2036"
+   },
+   {
+    "n": "Wegovy",
+    "zh": "诺和诺德",
+    "en": "Novo Nordisk",
+    "k": "glp",
+    "a": "meta",
+    "uz": "减肥",
+    "ue": "Weight loss",
+    "s": 11.96,
+    "n9": "DKK 69.0B",
+    "g": 21.0,
+    "y": 2032,
+    "yz": "2032",
+    "ye": "2032"
+   },
+   {
+    "n": "Trikafta",
+    "zh": "福泰制药",
+    "en": "Vertex",
+    "k": "small",
+    "a": "rare",
+    "uz": "囊性纤维化",
+    "ue": "Cystic fibrosis",
+    "s": 10.31,
+    "n9": "$7.3B",
+    "g": -6.0,
+    "y": 2037,
+    "yz": "2037",
+    "ye": "2037"
+   },
+   {
+    "n": "Opdivo",
+    "zh": "百时美",
+    "en": "BMS",
+    "k": "mab",
+    "a": "solid",
+    "uz": "多种癌症",
+    "ue": "Many cancers",
+    "s": 10.05,
+    "n9": "$7.0B",
+    "g": -5.0,
+    "y": 2028,
+    "yz": "2028",
+    "ye": "2028"
+   },
+   {
+    "n": "Farxiga",
+    "zh": "阿斯利康",
+    "en": "AstraZeneca",
+    "k": "small",
+    "a": "meta",
+    "uz": "糖尿病、心衰",
+    "ue": "Diabetes, heart failure",
+    "s": 8.49,
+    "n9": "$5.6B",
+    "g": -12.0,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Ocrevus",
+    "zh": "罗氏",
+    "en": "Roche",
+    "k": "mab",
+    "a": "immune",
+    "uz": "多发性硬化",
+    "ue": "Multiple sclerosis",
+    "s": 8.44,
+    "n9": "CHF 5.3B",
+    "g": null,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Rinvoq",
+    "zh": "艾伯维",
+    "en": "AbbVie",
+    "k": "small",
+    "a": "immune",
+    "uz": "关节炎、肠炎、湿疹",
+    "ue": "Arthritis, bowel disease",
+    "s": 8.3,
+    "n9": "$7.4B",
+    "g": 24.0,
+    "y": 2037,
+    "yz": "2037 年 4 月",
+    "ye": "Apr 2037"
+   },
+   {
+    "n": "Entresto",
+    "zh": "诺华",
+    "en": "Novartis",
+    "k": "small",
+    "a": "cardio",
+    "uz": "心衰",
+    "ue": "Heart failure",
+    "s": 7.75,
+    "n9": "$3.7B",
+    "g": -44.0,
+    "y": 2025,
+    "yz": "2025 年 7 月，已有仿制药",
+    "ye": "Generics since Jul 2025"
+   },
+   {
+    "n": "Tagrisso",
+    "zh": "阿斯利康",
+    "en": "AstraZeneca",
+    "k": "small",
+    "a": "solid",
+    "uz": "肺癌",
+    "ue": "Lung cancer",
+    "s": 7.25,
+    "n9": "$5.9B",
+    "g": 10.0,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Cosentyx",
+    "zh": "诺华",
+    "en": "Novartis",
+    "k": "mab",
+    "a": "immune",
+    "uz": "银屑病、脊柱炎",
+    "ue": "Psoriasis, spondylitis",
+    "s": 6.67,
+    "n9": "$5.2B",
+    "g": 8.0,
+    "y": 2029,
+    "yz": "2029",
+    "ye": "2029"
+   },
+   {
+    "n": "Prevnar",
+    "zh": "辉瑞",
+    "en": "Pfizer",
+    "k": "vac",
+    "a": "infect",
+    "uz": "肺炎疫苗",
+    "ue": "Pneumococcal vaccine",
+    "s": 6.49,
+    "n9": "",
+    "g": null,
+    "y": 2035,
+    "yz": "2035",
+    "ye": "2035"
+   },
+   {
+    "n": "Vyndaqel",
+    "zh": "辉瑞",
+    "en": "Pfizer",
+    "k": "small",
+    "a": "rare",
+    "uz": "转甲状腺素心肌病",
+    "ue": "Heart amyloidosis",
+    "s": 6.38,
+    "n9": "",
+    "g": null,
+    "y": 2026,
+    "yz": "2026，申请延到 2028",
+    "ye": "2026, extension to 2028 sought"
+   },
+   {
+    "n": "Xtandi",
+    "zh": "安斯泰来、辉瑞",
+    "en": "Astellas, Pfizer",
+    "k": "small",
+    "a": "solid",
+    "uz": "前列腺癌",
+    "ue": "Prostate cancer",
+    "s": 6.28,
+    "n9": "",
+    "g": null,
+    "y": 2027,
+    "yz": "2027",
+    "ye": "2027"
+   },
+   {
+    "n": "Stelara",
+    "zh": "强生",
+    "en": "J&J",
+    "k": "mab",
+    "a": "immune",
+    "uz": "银屑病、肠炎",
+    "ue": "Psoriasis, bowel disease",
+    "s": 6.08,
+    "n9": "$2.1B",
+    "g": -56.0,
+    "y": 2025,
+    "yz": "2025 年起已有类似药",
+    "ye": "Biosimilars since 2025"
+   },
+   {
+    "n": "Imfinzi",
+    "zh": "阿斯利康",
+    "en": "AstraZeneca",
+    "k": "mab",
+    "a": "solid",
+    "uz": "肺癌、胆道癌",
+    "ue": "Lung, bile duct cancer",
+    "s": 6.06,
+    "n9": "$5.5B",
+    "g": 28.0,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Verzenio",
+    "zh": "礼来",
+    "en": "Lilly",
+    "k": "small",
+    "a": "solid",
+    "uz": "乳腺癌",
+    "ue": "Breast cancer",
+    "s": 5.72,
+    "n9": "",
+    "g": null,
+    "y": 2031,
+    "yz": "2031",
+    "ye": "2031"
+   },
+   {
+    "n": "Hemlibra",
+    "zh": "罗氏",
+    "en": "Roche",
+    "k": "bi",
+    "a": "rare",
+    "uz": "血友病",
+    "ue": "Haemophilia",
+    "s": 5.7,
+    "n9": "CHF 3.8B",
+    "g": null,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Gardasil",
+    "zh": "默沙东",
+    "en": "Merck",
+    "k": "vac",
+    "a": "infect",
+    "uz": "宫颈癌疫苗",
+    "ue": "HPV vaccine",
+    "s": 5.23,
+    "n9": "",
+    "g": null,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Tremfya",
+    "zh": "强生",
+    "en": "J&J",
+    "k": "mab",
+    "a": "immune",
+    "uz": "银屑病、肠炎",
+    "ue": "Psoriasis, bowel disease",
+    "s": 5.16,
+    "n9": "$6.1B",
+    "g": 70.0,
+    "y": 2031,
+    "yz": "2031",
+    "ye": "2031"
+   },
+   {
+    "n": "Kisqali",
+    "zh": "诺华",
+    "en": "Novartis",
+    "k": "small",
+    "a": "solid",
+    "uz": "乳腺癌",
+    "ue": "Breast cancer",
+    "s": 4.78,
+    "n9": "$5.0B",
+    "g": 45.0,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   },
+   {
+    "n": "Enhertu",
+    "zh": "第一三共、阿斯利康",
+    "en": "Daiichi, AstraZeneca",
+    "k": "adc",
+    "a": "solid",
+    "uz": "乳腺癌、胃癌",
+    "ue": "Breast, stomach cancer",
+    "s": 4.37,
+    "n9": "$4.7B",
+    "g": 31.0,
+    "y": null,
+    "yz": "",
+    "ye": ""
+   }
+  ]
+ },
+ "cliff": {
+  "risk": [
+   [
+    2027,
+    44
+   ],
+   [
+    2028,
+    99
+   ],
+   [
+    2031,
+    158
+   ]
+  ],
+  "by2030": 300,
+  "fall": [
+   [
+    "Stelara",
+    2.88,
+    0.66
+   ],
+   [
+    "Humira",
+    2.81,
+    0.69
+   ],
+   [
+    "Entresto",
+    1.9,
+    1.31
+   ],
+   [
+    "Eylea",
+    1.23,
+    0.47
+   ]
+  ]
+ },
+ "glp": {
+  "q": [
+   "2024-Q1",
+   "2024-Q2",
+   "2024-Q3",
+   "2024-Q4",
+   "2025-Q1",
+   "2025-Q2",
+   "2025-Q3",
+   "2025-Q4",
+   "2026-Q1",
+   "2026-Q2",
+   "2026-Q3"
+  ],
+  "mounjaro": [
+   1807,
+   3091,
+   3113,
+   3530,
+   3842,
+   5199,
+   6515,
+   7409,
+   8662,
+   9943,
+   10723
+  ],
+  "zepbound": [
+   517,
+   1243,
+   1258,
+   1907,
+   2312,
+   3381,
+   3588,
+   4261,
+   4160,
+   4928,
+   5352
+  ],
+  "foundayo": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   98,
+   184
+  ],
+  "wegovy": [
+   9377,
+   11659,
+   17304,
+   19866,
+   17360,
+   19528,
+   20354,
+   21864,
+   20491,
+   22702,
+   25801
+  ],
+  "pill": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2256,
+   3218,
+   5394
+  ]
+ },
+ "sema": {
+  "fx": {
+   "2024": 6.89,
+   "2025": 6.62,
+   "2026": 6.4
+  },
+  "dkk": {
+   "2024": [
+    120342,
+    23301,
+    58206
+   ],
+   "2025": [
+    127089,
+    22093,
+    79106
+   ],
+   "2026": [
+    88906,
+    14738,
+    68994
+   ]
+  },
+  "tirz": {
+   "2024": 16466,
+   "2025": 36507,
+   "2026": 43768
+  }
+ },
+ "obesity": [
+  [
+   "Retatrutide",
+   "礼来",
+   "Lilly",
+   "GLP-1/GIP/胰高血糖素三靶点",
+   "GLP-1, GIP and glucagon",
+   "每周一针",
+   "Weekly shot",
+   28.3,
+   80,
+   "TRIUMPH-1",
+   "2027 年一季度申报",
+   "Filing planned for Q1 2027",
+   "p3"
+  ],
+  [
+   "Glemway (CagriSema)",
+   "诺和诺德",
+   "Novo Nordisk",
+   "GLP-1 + 胰淀素",
+   "GLP-1 + amylin",
+   "每周一针",
+   "Weekly shot",
+   22.7,
+   68,
+   "REDEFINE 1",
+   "2026-12-17 获批，2027 年初上市",
+   "Approved 17 Dec 2026, launch early 2027",
+   "ok"
+  ],
+  [
+   "Zepbound",
+   "礼来",
+   "Lilly",
+   "GLP-1/GIP 双靶点",
+   "GLP-1 and GIP",
+   "每周一针",
+   "Weekly shot",
+   22.5,
+   72,
+   "SURMOUNT-1",
+   "2023 年上市",
+   "On sale since 2023",
+   "ok"
+  ],
+  [
+   "Wegovy 7.2 mg",
+   "诺和诺德",
+   "Novo Nordisk",
+   "GLP-1",
+   "GLP-1",
+   "每周一针",
+   "Weekly shot",
+   20.7,
+   72,
+   "STEP UP",
+   "已上市",
+   "On sale",
+   "ok"
+  ],
+  [
+   "Wegovy 2.4 mg",
+   "诺和诺德",
+   "Novo Nordisk",
+   "GLP-1",
+   "GLP-1",
+   "每周一针",
+   "Weekly shot",
+   16.9,
+   68,
+   "STEP 1",
+   "2021 年上市",
+   "On sale since 2021",
+   "ok"
+  ],
+  [
+   "Wegovy pill",
+   "诺和诺德",
+   "Novo Nordisk",
+   "GLP-1",
+   "GLP-1",
+   "每天一片",
+   "Daily pill",
+   16.6,
+   64,
+   "OASIS 4",
+   "2026 年 1 月上市",
+   "On sale since January 2026",
+   "ok"
+  ],
+  [
+   "Foundayo",
+   "礼来",
+   "Lilly",
+   "GLP-1 小分子",
+   "GLP-1, small molecule",
+   "每天一片",
+   "Daily pill",
+   12.4,
+   72,
+   "ATTAIN-1",
+   "2026-04-01 获批",
+   "Approved 1 Apr 2026",
+   "ok"
+  ]
+ ],
+ "china": {
+  "lic": [
+   [
+    "2024",
+    51.9,
+    null,
+    94
+   ],
+   [
+    "2025",
+    135.7,
+    7.0,
+    157
+   ],
+   [
+    "2026",
+    180,
+    10.3,
+    244
+   ]
+  ],
+  "lic_to": "2026-11-23",
+  "share": [
+   [
+    "2020",
+    5
+   ],
+   [
+    "2025",
+    50
+   ],
+   [
+    "2026H1",
+    58
+   ]
+  ],
+  "app": [
+   [
+    "2023",
+    40
+   ],
+   [
+    "2024",
+    48
+   ],
+   [
+    "2025",
+    76
+   ],
+   [
+    "2026",
+    74
+   ]
+  ],
+  "app_to": "2026-11-30",
+  "app_split": [
+   38,
+   29,
+   7
+  ],
+  "trial": [
+   [
+    "2018",
+    8.3
+   ],
+   [
+    "2025",
+    22.5
+   ]
+  ],
+  "hq": [
+   32,
+   35
+  ],
+  "nrdl": {
+   "day": "2026-11-14",
+   "add": 107,
+   "new": 51,
+   "out": 34,
+   "total": 3331,
+   "ok": 60,
+   "ok25": 79,
+   "start": "2027-01-01",
+   "com": 28
+  },
+  "ipo": {
+   "n": 12,
+   "below": 9,
+   "day": "2026-12-01"
+  }
+ },
+ "licences": [
+  [
+   "石药集团",
+   "CSPC",
+   "阿斯利康",
+   "AstraZeneca",
+   "减肥等长效多肽",
+   "Long-acting obesity peptides",
+   1.2,
+   18.5,
+   "2026-01-30"
+  ],
+  [
+   "翰森制药",
+   "Hansoh",
+   "罗氏",
+   "Roche",
+   "两个临床前 ADC 加多个新靶点",
+   "Two preclinical ADCs and more on new targets",
+   0.4,
+   15.5,
+   "2026-10-19"
+  ],
+  [
+   "恒瑞医药",
+   "Hengrui",
+   "百时美施贵宝",
+   "Bristol Myers",
+   "肿瘤、免疫等一组项目",
+   "A set of cancer and immune projects",
+   0.6,
+   15.2,
+   "2026-05-12"
+  ],
+  [
+   "恒瑞医药",
+   "Hengrui",
+   "葛兰素史克",
+   "GSK",
+   "慢阻肺药加 11 个项目",
+   "A COPD drug and 11 more projects",
+   0.5,
+   12.0,
+   "2025-07"
+  ],
+  [
+   "信达生物",
+   "Innovent",
+   "武田",
+   "Takeda",
+   "双抗和 ADC",
+   "Bispecific and ADCs",
+   1.2,
+   11.4,
+   "2025-10"
+  ],
+  [
+   "信达生物",
+   "Innovent",
+   "辉瑞",
+   "Pfizer",
+   "肿瘤",
+   "Cancer",
+   0.65,
+   10.5,
+   "2026-05-29"
+  ],
+  [
+   "信达生物",
+   "Innovent",
+   "礼来",
+   "Lilly",
+   "肿瘤和免疫",
+   "Cancer and immunology",
+   0.35,
+   8.85,
+   "2026-02"
+  ],
+  [
+   "三生制药",
+   "3SBio",
+   "辉瑞",
+   "Pfizer",
+   "PD-1/VEGF 双抗",
+   "PD-1/VEGF bispecific",
+   1.25,
+   6.05,
+   "2025-05"
+  ],
+  [
+   "荣昌生物",
+   "RemeGen",
+   "艾伯维",
+   "AbbVie",
+   "PD-1/VEGF 双抗 RC148",
+   "PD-1/VEGF bispecific RC148",
+   0.65,
+   5.6,
+   "2026-01-12"
+  ],
+  [
+   "瑞博生物",
+   "Ribo",
+   "Madrigal",
+   "Madrigal",
+   "小核酸，脂肪肝炎",
+   "siRNA for fatty liver",
+   0.06,
+   4.4,
+   "2026-02-12"
+  ],
+  [
+   "翰森制药",
+   "Hansoh",
+   "拜耳",
+   "Bayer",
+   "ADC HS-20122",
+   "ADC HS-20122",
+   0.15,
+   3.25,
+   "2026-11-25"
+  ]
+ ],
+ "deals": [
+  [
+   "赛诺菲",
+   "Sanofi",
+   "Insmed",
+   "肺病 Brinsupri",
+   "Lung disease: Brinsupri",
+   41.0,
+   "2026-11-24",
+   "p"
+  ],
+  [
+   "CVC、GBL",
+   "CVC, GBL",
+   "Recordati",
+   "罕见病，私有化",
+   "Rare disease; taken private",
+   12.4,
+   "2026-05-22",
+   "d"
+  ],
+  [
+   "太阳药业",
+   "Sun Pharma",
+   "Organon",
+   "女性健康、仿制药",
+   "Women's health, older brands",
+   11.75,
+   "2026-04-26",
+   "d"
+  ],
+  [
+   "艾伯维",
+   "AbbVie",
+   "Apogee",
+   "长效皮炎抗体",
+   "Long-acting eczema antibody",
+   10.9,
+   "2026-06-22",
+   "d"
+  ],
+  [
+   "葛兰素史克",
+   "GSK",
+   "Nuvalent",
+   "肺癌靶向药",
+   "Lung cancer pills",
+   10.6,
+   "2026-06-09",
+   "d"
+  ],
+  [
+   "阿斯利康",
+   "AstraZeneca",
+   "Rhythm",
+   "罕见肥胖症",
+   "Rare obesity",
+   10.1,
+   "2026-12-15",
+   "p"
+  ],
+  [
+   "福泰制药",
+   "Vertex",
+   "Crinetics",
+   "内分泌",
+   "Hormone disorders",
+   10.0,
+   "2026-07-06",
+   "d"
+  ],
+  [
+   "Curium",
+   "Curium",
+   "Lantheus",
+   "核药和显像剂",
+   "Radiopharmaceuticals",
+   8.0,
+   "2026-08-03",
+   "p"
+  ],
+  [
+   "吉利德",
+   "Gilead",
+   "Arcellx",
+   "骨髓瘤 CAR-T",
+   "CAR-T for myeloma",
+   7.8,
+   "2026-02-23",
+   "d"
+  ],
+  [
+   "礼来",
+   "Lilly",
+   "Centessa",
+   "嗜睡症",
+   "Narcolepsy",
+   7.8,
+   "2026-03-31",
+   "d"
+  ],
+  [
+   "礼来",
+   "Lilly",
+   "Kelonia",
+   "体内 CAR-T",
+   "In-body CAR-T",
+   7.0,
+   "2026-04-20",
+   "d"
+  ],
+  [
+   "默沙东",
+   "Merck",
+   "Terns",
+   "白血病、代谢",
+   "Leukaemia, metabolism",
+   6.7,
+   "2026-03-25",
+   "d"
+  ],
+  [
+   "渤健",
+   "Biogen",
+   "Apellis",
+   "眼科、肾病",
+   "Eye and kidney",
+   5.6,
+   "2026-03-31",
+   "d"
+  ],
+  [
+   "吉利德",
+   "Gilead",
+   "Tubulis",
+   "ADC",
+   "ADCs",
+   5.0,
+   "2026-04-07",
+   "d"
+  ],
+  [
+   "Angelini",
+   "Angelini",
+   "Catalyst",
+   "罕见神经病",
+   "Rare neurology",
+   4.1,
+   "2026",
+   "d"
+  ]
+ ],
+ "ma": {
+  "q3": 138.9,
+  "n": 113,
+  "y25": 122.1,
+  "big": 56,
+  "lly": [
+   15,
+   29.7
+  ]
+ },
+ "calendar": [
+  [
+   "2027-01-21",
+   "Dyne",
+   "z-rostudirsen",
+   "杜氏肌营养不良",
+   "Duchenne muscular dystrophy"
+  ],
+  [
+   "2027-01-29",
+   "Praxis",
+   "ulixacaltamide",
+   "特发性震颤",
+   "Essential tremor"
+  ],
+  [
+   "2027-02-01",
+   "Agios",
+   "mitapivat",
+   "镰刀型贫血",
+   "Sickle cell disease"
+  ],
+  [
+   "2027-02-04",
+   "BridgeBio",
+   "infigratinib",
+   "软骨发育不全",
+   "Achondroplasia"
+  ],
+  [
+   "2027-02-27",
+   "Cullinan",
+   "zipalertinib",
+   "肺癌 EGFR 20 外显子",
+   "Lung cancer, EGFR exon 20"
+  ],
+  [
+   "2027-02-28",
+   "Apnimed",
+   "AD109",
+   "睡眠呼吸暂停口服药",
+   "Pill for sleep apnoea"
+  ],
+  [
+   "2027-02-28",
+   "Vertex",
+   "povetacicept",
+   "IgA 肾病",
+   "IgA nephropathy"
+  ],
+  [
+   "2027-03-03",
+   "Exelixis",
+   "zanzalintinib",
+   "肠癌",
+   "Bowel cancer"
+  ],
+  [
+   "2027-03-10",
+   "Intellia",
+   "lonvo-z",
+   "遗传性血管水肿，体内基因编辑",
+   "Hereditary angioedema, in-body gene editing"
+  ],
+  [
+   "2027-03-31",
+   "Atara",
+   "tab-cel",
+   "移植后淋巴瘤，细胞治疗",
+   "Post-transplant lymphoma, cell therapy"
+  ],
+  [
+   "2027-04-23",
+   "Pharvaris",
+   "deucrictibant",
+   "遗传性血管水肿口服药",
+   "Pill for hereditary angioedema"
+  ],
+  [
+   "2027-05-01",
+   "Axsome",
+   "AXS-12",
+   "嗜睡症",
+   "Narcolepsy"
+  ],
+  [
+   "2027-05-12",
+   "Belite Bio",
+   "tinlarebant",
+   "遗传性黄斑病变",
+   "Stargardt eye disease"
+  ],
+  [
+   "2027-05-13",
+   "Bristol Myers",
+   "mezigdomide",
+   "骨髓瘤，蛋白降解",
+   "Myeloma, protein degrader"
+  ],
+  [
+   "2027-05-30",
+   "Ideaya",
+   "darovasertib",
+   "眼黑色素瘤",
+   "Eye melanoma"
+  ],
+  [
+   "2027-06-15",
+   "Kyverna",
+   "KYV-101",
+   "僵人综合征，自身免疫 CAR-T",
+   "Stiff person syndrome, CAR-T"
+  ],
+  [
+   "2027-06-15",
+   "Merck",
+   "sac-TMT",
+   "子宫内膜癌，科伦博泰的 ADC",
+   "Endometrial cancer, an ADC from Kelun"
+  ]
+ ],
+ "events": [
+  [
+   "2026-12-17",
+   "FDA 批准诺和诺德的 Glemway（CagriSema），第一个 GLP-1 加胰淀素的减肥针，标价每月 299 美元。",
+   "The FDA approved Novo Nordisk's Glemway (CagriSema), the first weight-loss shot pairing GLP-1 with amylin. List price: $299 a month.",
+   "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026"
+  ],
+  [
+   "2026-12-15",
+   "阿斯利康同意以约 101 亿美元收购 Rhythm，买下罕见肥胖症药。",
+   "AstraZeneca agreed to buy Rhythm, a maker of drugs for rare obesity, for about $10.1 billion.",
+   "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+  ],
+  [
+   "2026-11-24",
+   "赛诺菲宣布 410 亿美元收购 Insmed，今年最大的一笔。",
+   "Sanofi announced the $41 billion purchase of Insmed, the year's largest.",
+   "https://intellectia.ai/blog/biotech-stocks-2027-outlook-sanofi-insmed-deal-ma-xbi-investor-guide"
+  ],
+  [
+   "2026-11-14",
+   "FDA 拒绝批准康方的依沃西单抗：延缓了病情，但没有证明能延长生命。",
+   "The FDA declined to approve Akeso's ivonescimab: it slowed the disease but was not shown to extend life.",
+   "https://www.statnews.com/2026/11/15/fda-rejects-ivonescimab-lung-cancer-treatment-summit-therapeutics/"
+  ],
+  [
+   "2026-11-14",
+   "中国公布新版医保目录，新增 107 种药，其中 51 种是一类新药，CAR-T 首次进入。",
+   "China's new insurance list added 107 drugs, 51 of them class-1 innovative drugs, and its first CAR-T.",
+   "https://www.nhsa.gov.cn/"
+  ],
+  [
+   "2026-10-19",
+   "翰森制药把一批 ADC 授权给罗氏，首付 4 亿美元，里程碑付款最多 150 亿美元以上。",
+   "Hansoh licensed a set of ADCs to Roche for $400 million upfront and up to $15 billion or more in milestones.",
+   "https://www.hspharm.com/news/news-detail-513518.htm"
+  ]
+ ],
+ "next": [
+  [
+   "2027-01-01",
+   "美国医保谈判价生效：司美格鲁肽每月 274 美元，比原标价低 71%。中国新版医保目录同日执行。",
+   "Medicare's negotiated prices start: semaglutide at $274 a month, 71% below list. China's new insurance list starts too."
+  ],
+  [
+   "2027-01-11",
+   "摩根大通医疗健康大会，药企在这周公布全年目标和收购。",
+   "The J.P. Morgan Healthcare Conference, when companies set out goals and announce deals."
+  ],
+  [
+   "2027-03",
+   "礼来计划在一季度申报 retatrutide。",
+   "Lilly plans to file retatrutide in the first quarter."
+  ],
+  [
+   "2027-03-10",
+   "FDA 对第一个体内 CRISPR 药物的审批期限。",
+   "The FDA's deadline on the first CRISPR drug given inside the body."
+  ],
+  [
+   "2028-04",
+   "Eliquis 美国仿制药可以上市；同年 12 月 Keytruda 主要专利到期。",
+   "US generics of Eliquis may launch; Keytruda's main patent ends that December."
+  ]
+ ],
+ "fda_names": {
+  "Lohypto": [
+   "Mineralys",
+   "Mineralys",
+   "难治性高血压",
+   "High blood pressure",
+   "cardio",
+   "small",
+   ""
+  ],
+  "Glemway": [
+   "诺和诺德",
+   "Novo Nordisk",
+   "减肥",
+   "Weight loss",
+   "meta",
+   "glp",
+   ""
+  ],
+  "Khondaya": [
+   "诺华",
+   "Novartis",
+   "干燥综合征",
+   "Sjögren's disease",
+   "immune",
+   "mab",
+   ""
+  ],
+  "Velexbru": [
+   "小野制药",
+   "Ono (Deciphera)",
+   "脑淋巴瘤",
+   "Brain lymphoma",
+   "blood",
+   "small",
+   ""
+  ],
+  "Ekitna": [
+   "Cogent",
+   "Cogent",
+   "胃肠间质瘤",
+   "Stomach tumour (GIST)",
+   "solid",
+   "small",
+   ""
+  ],
+  "Welgemda": [
+   "BridgeBio",
+   "BridgeBio",
+   "肢带型肌营养不良",
+   "Limb-girdle muscular dystrophy",
+   "rare",
+   "small",
+   ""
+  ],
+  "Livsayis": [
+   "再生元",
+   "Regeneron",
+   "重症肌无力",
+   "Myasthenia gravis",
+   "immune",
+   "rna",
+   ""
+  ],
+  "Infilbray": [
+   "赛诺菲",
+   "Sanofi",
+   "戈谢病 3 型",
+   "Gaucher disease type 3",
+   "rare",
+   "small",
+   ""
+  ],
+  "Lembaz": [
+   "Mandos",
+   "Mandos",
+   "尼曼匹克病",
+   "Niemann-Pick type C",
+   "rare",
+   "small",
+   ""
+  ],
+  "Nelkarmi": [
+   "葛兰素史克（Nuvalent）",
+   "GSK (Nuvalent)",
+   "ALK 肺癌",
+   "ALK lung cancer",
+   "solid",
+   "small",
+   ""
+  ],
+  "Wilserdly": [
+   "罗氏",
+   "Roche",
+   "乳腺癌，口服",
+   "Breast cancer, oral",
+   "solid",
+   "small",
+   ""
+  ],
+  "Klygefa": [
+   "阿斯利康",
+   "AstraZeneca",
+   "重症肌无力",
+   "Myasthenia gravis",
+   "immune",
+   "bi",
+   ""
+  ],
+  "Pimjetmi": [
+   "德国默克，和誉研发",
+   "Merck KGaA, from Abbisko",
+   "腱鞘巨细胞瘤",
+   "Tenosynovial giant cell tumour",
+   "solid",
+   "small",
+   "1"
+  ],
+  "Sunharbo": [
+   "拜耳",
+   "Bayer",
+   "预防中风复发",
+   "Preventing another stroke",
+   "cardio",
+   "small",
+   ""
+  ],
+  "Hibsago": [
+   "葛兰素史克",
+   "GSK",
+   "慢性乙肝",
+   "Chronic hepatitis B",
+   "infect",
+   "rna",
+   ""
+  ],
+  "Hovilpri": [
+   "AiCuris",
+   "AiCuris",
+   "免疫低下者的疱疹",
+   "Herpes in weak immune systems",
+   "infect",
+   "small",
+   ""
+  ],
+  "Emcitate": [
+   "Egetis",
+   "Egetis",
+   "甲状腺激素转运缺陷",
+   "MCT8 deficiency",
+   "rare",
+   "small",
+   ""
+  ],
+  "Atebrioz": [
+   "Mirum",
+   "Mirum",
+   "进行性骨化",
+   "Fibrodysplasia ossificans",
+   "rare",
+   "small",
+   ""
+  ],
+  "Juvmo": [
+   "艾伯维",
+   "AbbVie",
+   "帕金森病",
+   "Parkinson's disease",
+   "neuro",
+   "small",
+   ""
+  ],
+  "Lyrfigtu": [
+   "Elevar",
+   "Elevar",
+   "胆管癌",
+   "Bile duct cancer",
+   "solid",
+   "small",
+   ""
+  ],
+  "Onswik": [
+   "礼来",
+   "Lilly",
+   "每周一次胰岛素",
+   "Weekly insulin",
+   "meta",
+   "small",
+   ""
+  ],
+  "Pixclara": [
+   "Telix",
+   "Telix",
+   "脑瘤显像",
+   "Brain tumour imaging",
+   "solid",
+   "radio",
+   ""
+  ],
+  "Isembyld": [
+   "Scholar Rock",
+   "Scholar Rock",
+   "脊髓性肌萎缩",
+   "Spinal muscular atrophy",
+   "rare",
+   "mab",
+   ""
+  ],
+  "Etcamah": [
+   "阿斯利康",
+   "AstraZeneca",
+   "乳腺癌，口服",
+   "Breast cancer, oral",
+   "solid",
+   "small",
+   ""
+  ],
+  "Zanvastro": [
+   "Ionis",
+   "Ionis",
+   "亚历山大病",
+   "Alexander disease",
+   "rare",
+   "rna",
+   ""
+  ],
+  "Mimrylo": [
+   "武田",
+   "Takeda",
+   "红细胞增多症",
+   "Polycythaemia vera",
+   "blood",
+   "small",
+   ""
+  ],
+  "Lisraya": [
+   "Roivant",
+   "Roivant",
+   "皮肌炎",
+   "Dermatomyositis",
+   "immune",
+   "small",
+   ""
+  ],
+  "Rasonque": [
+   "Revolution Medicines",
+   "Revolution Medicines",
+   "胰腺癌",
+   "Pancreatic cancer",
+   "solid",
+   "small",
+   ""
+  ],
+  "Pasatru": [
+   "再生元",
+   "Regeneron",
+   "进行性骨化",
+   "Fibrodysplasia ossificans",
+   "rare",
+   "mab",
+   ""
+  ],
+  "Zenbexus": [
+   "百时美施贵宝",
+   "Bristol Myers",
+   "骨髓瘤",
+   "Myeloma",
+   "blood",
+   "deg",
+   ""
+  ],
+  "Tauklarify": [
+   "Lantheus",
+   "Lantheus",
+   "阿尔茨海默病显像",
+   "Alzheimer's imaging",
+   "neuro",
+   "radio",
+   ""
+  ],
+  "Orzeyful": [
+   "武田",
+   "Takeda",
+   "嗜睡症",
+   "Narcolepsy",
+   "neuro",
+   "small",
+   ""
+  ],
+  "Simtriyo": [
+   "大冢制药",
+   "Otsuka",
+   "多动症",
+   "ADHD",
+   "psych",
+   "small",
+   ""
+  ],
+  "Lytenava": [
+   "Outlook",
+   "Outlook",
+   "老年黄斑变性",
+   "Macular degeneration",
+   "eye",
+   "mab",
+   ""
+  ],
+  "Jideytro": [
+   "葛兰素史克（Nuvalent）",
+   "GSK (Nuvalent)",
+   "ROS1 肺癌",
+   "ROS1 lung cancer",
+   "solid",
+   "small",
+   ""
+  ],
+  "Lipfendra": [
+   "默沙东",
+   "Merck",
+   "口服 PCSK9 降脂",
+   "Oral PCSK9 for cholesterol",
+   "cardio",
+   "small",
+   ""
+  ],
+  "Revtorpyk": [
+   "Celcuity",
+   "Celcuity",
+   "乳腺癌",
+   "Breast cancer",
+   "solid",
+   "small",
+   ""
+  ],
+  "Trutakna": [
+   "Vera",
+   "Vera",
+   "IgA 肾病",
+   "IgA nephropathy",
+   "cardio",
+   "mab",
+   ""
+  ],
+  "Lumvoa": [
+   "Viridian",
+   "Viridian",
+   "甲状腺眼病",
+   "Thyroid eye disease",
+   "immune",
+   "mab",
+   ""
+  ],
+  "Utebzi": [
+   "葛兰素史克",
+   "GSK",
+   "尿路感染，口服",
+   "Urinary infection, oral",
+   "infect",
+   "small",
+   ""
+  ],
+  "Ambelvist": [
+   "拜耳",
+   "Bayer",
+   "核磁造影剂",
+   "MRI contrast agent",
+   "other",
+   "small",
+   ""
+  ],
+  "Cypsedo": [
+   "海思科",
+   "Haisco",
+   "手术麻醉",
+   "Anaesthesia",
+   "pain",
+   "small",
+   "1"
+  ],
+  "Xocova": [
+   "盐野义",
+   "Shionogi",
+   "新冠接触后预防",
+   "Preventing COVID-19",
+   "infect",
+   "small",
+   ""
+  ],
+  "Zaynich": [
+   "Wockhardt",
+   "Wockhardt",
+   "耐药菌尿路感染",
+   "Resistant urinary infection",
+   "infect",
+   "small",
+   ""
+  ],
+  "Decnupaz": [
+   "艾伯维",
+   "AbbVie",
+   "罕见血液肿瘤",
+   "Rare blood cancer (BPDCN)",
+   "blood",
+   "adc",
+   ""
+  ],
+  "Hepcludex": [
+   "吉利德",
+   "Gilead",
+   "丁肝",
+   "Hepatitis D",
+   "infect",
+   "small",
+   ""
+  ],
+  "Baxfendy": [
+   "阿斯利康",
+   "AstraZeneca",
+   "难治性高血压",
+   "High blood pressure",
+   "cardio",
+   "small",
+   ""
+  ],
+  "Beqalzi": [
+   "百济神州",
+   "BeOne",
+   "套细胞淋巴瘤",
+   "Mantle cell lymphoma",
+   "blood",
+   "small",
+   "1"
+  ],
+  "Veppanu": [
+   "Arvinas、辉瑞（Rigel 销售）",
+   "Arvinas, Pfizer (sold by Rigel)",
+   "乳腺癌，口服",
+   "Breast cancer, oral",
+   "solid",
+   "deg",
+   ""
+  ],
+  "Idvynso": [
+   "默沙东",
+   "Merck",
+   "艾滋病",
+   "HIV",
+   "infect",
+   "small",
+   ""
+  ],
+  "Foundayo": [
+   "礼来",
+   "Lilly",
+   "减肥，口服",
+   "Weight loss, oral",
+   "meta",
+   "glp",
+   ""
+  ],
+  "Awiqli": [
+   "诺和诺德",
+   "Novo Nordisk",
+   "每周一次胰岛素",
+   "Weekly insulin",
+   "meta",
+   "small",
+   ""
+  ],
+  "Lifyorli": [
+   "Corcept",
+   "Corcept",
+   "卵巢癌",
+   "Ovarian cancer",
+   "solid",
+   "small",
+   ""
+  ],
+  "Avlayah": [
+   "Denali",
+   "Denali",
+   "亨特综合征",
+   "Hunter syndrome",
+   "rare",
+   "small",
+   ""
+  ],
+  "Icotyde": [
+   "强生",
+   "J&J",
+   "银屑病，口服",
+   "Psoriasis, oral",
+   "immune",
+   "small",
+   ""
+  ],
+  "Lynavoy": [
+   "Alfasigma，GSK 研发",
+   "Alfasigma, from GSK",
+   "胆汁淤积瘙痒",
+   "Itch from bile disease",
+   "liver",
+   "small",
+   ""
+  ],
+  "Yuviwel": [
+   "Ascendis",
+   "Ascendis",
+   "软骨发育不全",
+   "Achondroplasia",
+   "rare",
+   "small",
+   ""
+  ],
+  "Loargys": [
+   "Immedica",
+   "Immedica",
+   "精氨酸酶缺乏",
+   "Arginase deficiency",
+   "rare",
+   "small",
+   ""
+  ],
+  "Bysanti": [
+   "Vanda",
+   "Vanda",
+   "精神分裂、双相障碍",
+   "Schizophrenia, bipolar",
+   "psych",
+   "small",
+   ""
+  ],
+  "Adquey": [
+   "Acrotech",
+   "Acrotech",
+   "特应性皮炎",
+   "Atopic dermatitis",
+   "immune",
+   "small",
+   ""
+  ],
+  "Zycubo": [
+   "Sentynl",
+   "Sentynl",
+   "门克斯病",
+   "Menkes disease",
+   "rare",
+   "small",
+   ""
+  ]
+ },
+ "kinds": {
+  "small": [
+   "能口服，生产便宜，进得了细胞；但靠得住的靶点大多做过了，专利到期后仿制药来得最快。",
+   "Pills that are cheap to make and reach inside cells. The easy targets are taken, and generics arrive quickly once patents end.",
+   "Eliquis, Biktarvy, Rinvoq"
+  ],
+  "mab": [
+   "只认一个靶点，副作用少，今天销售额最大的一类。一般要打针，对手是生物类似药。",
+   "One target, few side effects, and today's biggest sellers. Mostly injected; biosimilars follow after patents end.",
+   "Keytruda, Dupixent, Skyrizi"
+  ],
+  "bi": [
+   "一个抗体抓两个靶点，可以把免疫细胞拉到癌细胞旁边。PD-1/VEGF 是最热的组合，中国公司领先，但还没证明能明显延长生命。",
+   "One antibody grips two targets, for instance pulling an immune cell onto a cancer cell. PD-1/VEGF is the busiest pairing and Chinese firms lead it, but a clear survival gain is still unproven.",
+   "Hemlibra, Vabysmo, Tecvayli"
+  ],
+  "adc": [
+   "抗体带着化疗药找到癌细胞再放毒。中国公司的试验最多，也是对外授权的主力。血液毒性和肺毒性是主要难点。",
+   "An antibody carries chemotherapy to the cancer cell. Chinese firms run the most trials and sell the most licences. Blood and lung toxicity are the main limits.",
+   "Enhertu, Padcev, Trodelvy"
+  ],
+  "glp": [
+   "模仿肠道激素，降糖、减肥，也在试心衰、脂肪肝和睡眠呼吸暂停。竞争正从减多少转向口服、少打针和价格。",
+   "Copies gut hormones to lower sugar and weight, and is being tested in heart failure, fatty liver and sleep apnoea. The contest is moving from pounds lost to pills, fewer shots and price.",
+   "Mounjaro, Ozempic, Wegovy"
+  ],
+  "cell": [
+   "把病人的免疫细胞改造后打回去，有的血癌一次治疗能管好几年。一人一批，贵而慢；正在转向自身免疫病和在体内直接改造。",
+   "A patient's immune cells are re-engineered and returned; in some blood cancers one dose lasts for years. Made one patient at a time, so slow and costly. Work is moving to autoimmune disease and to doing it inside the body.",
+   "Carvykti, Yescarta, Breyanzi"
+  ],
+  "gene": [
+   "补上或改写出错的基因，希望一次管很多年。安全性和定价难，几家大公司已经退出。",
+   "Adds or rewrites a faulty gene, aiming for one treatment that lasts. Safety and pricing are hard, and several large firms have left.",
+   "Zolgensma, Casgevy, Elevidys"
+  ],
+  "rna": [
+   "在蛋白质造出来之前把它关掉，有的半年打一针。从罕见病走向高血脂、高血压这样的大病。",
+   "Switches a protein off before it is made; some need two shots a year. Moving from rare disease to cholesterol and blood pressure.",
+   "Leqvio, Amvuttra, Tryngolza"
+  ],
+  "vac": [
+   "传染病疫苗在美国受政策拖累；个体化癌症疫苗是新方向。",
+   "Vaccines against infections face a hostile policy climate in the US; personalised cancer vaccines are the new direction.",
+   "Prevnar, Gardasil, Shingrix"
+  ],
+  "radio": [
+   "把放射性元素送到肿瘤上，同一个分子换一种元素就能拍片。原料供应和半衰期限制了产能。",
+   "Delivers radiation to the tumour; swap the isotope and the same molecule takes the scan. Isotope supply and short half-lives limit output.",
+   "Pluvicto, Lutathera, Pylarify"
+  ],
+  "deg": [
+   "把致病蛋白送去细胞的垃圾站，能对付过去无药可用的靶点。2026 年第一个专门设计的降解剂获批。",
+   "Sends a harmful protein to the cell's waste system, reaching targets older drugs could not. The first purpose-built degrader was approved in 2026.",
+   "Revlimid, Veppanu, Zenbexus"
+  ]
+ },
+ "odds": {
+  "phase": [
+   52,
+   29,
+   58,
+   91
+  ],
+  "all": 7.9,
+  "car": 17.3,
+  "rnai": 13.5
+ },
+ "watch": {
+  "NCT05757869": [
+   "Milvexian",
+   "口服抗凝，房颤防中风",
+   "blood thinner for atrial fibrillation"
+  ],
+  "NCT06468228": [
+   "Lutikizumab",
+   "化脓性汗腺炎",
+   "hidradenitis suppurativa"
+  ],
+  "NCT06531824": [
+   "Vicadrostat",
+   "慢性肾病和心衰",
+   "kidney disease and heart failure"
+  ],
+  "NCT07000136": [
+   "AZD0780",
+   "口服 PCSK9 降脂",
+   "PCSK9 pill for cholesterol"
+  ],
+  "NCT06858839": [
+   "MariTide",
+   "每月一针减肥",
+   "monthly weight-loss shot"
+  ],
+  "NCT06118281": [
+   "Ziltivekimab",
+   "炎症型心血管病",
+   "inflammation in heart disease"
+  ],
+  "NCT06589986": [
+   "Afimkibart",
+   "溃疡性结肠炎",
+   "ulcerative colitis"
+  ],
+  "NCT05519085": [
+   "Mezigdomide",
+   "骨髓瘤",
+   "myeloma"
+  ],
+  "NCT06417814": [
+   "Datroway",
+   "EGFR 肺癌",
+   "EGFR lung cancer"
+  ],
+  "NCT06951503": [
+   "Ivonescimab",
+   "肺癌",
+   "lung cancer"
+  ],
+  "NCT06500026": [
+   "Iza-bren",
+   "双抗 ADC，肺癌",
+   "bispecific ADC in lung cancer"
+  ],
+  "NCT07285902": [
+   "HRS9531",
+   "减肥",
+   "weight loss"
+  ],
+  "NCT07015905": [
+   "REGN7508",
+   "防血栓，凝血因子 XI",
+   "factor XI for blood clots"
+  ],
+  "NCT06307652": [
+   "Balcinrenone",
+   "心衰合并肾病",
+   "heart failure with kidney disease"
+  ],
+  "NCT05774951": [
+   "Camizestrant",
+   "早期乳腺癌",
+   "early breast cancer"
+  ],
+  "NCT06141473": [
+   "Frexalimab",
+   "多发性硬化",
+   "multiple sclerosis"
+  ],
+  "NCT05030428": [
+   "Leqvio",
+   "降脂能否减少心梗",
+   "whether lowering cholesterol prevents heart attacks"
+  ],
+  "NCT06430801": [
+   "Tulisokibart",
+   "克罗恩病",
+   "Crohn's disease"
+  ],
+  "NCT07104500": [
+   "VK2735",
+   "减肥",
+   "weight loss"
+  ],
+  "NCT07044297": [
+   "MK-8527",
+   "每月一片预防艾滋",
+   "monthly HIV-prevention pill"
+  ]
+ }
+}

@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _argv, sys.argv = sys.argv, ["gen_industry_onco"]
 import gen_industry as gi  # noqa: E402
+import gen_industry_biotech  # noqa: E402
 import zx_read  # noqa: E402
 import zx_ui  # noqa: E402
 import seo  # noqa: E402
@@ -459,7 +460,10 @@ def page(lang, C, D):
     h = gh.close(h, lang, {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
                            "url": "https://zxcapitalgroup.com" + path, "dateModified": datetime.date.today().isoformat(),
                            "author": {"@type": "Organization", "name": "ZX Capital"}})
-    g.page(path.lstrip("/") + "index.html", zx_ui.reskin(zx_read.report(h.replace("</body>", f"<script>{JS}</script></body>"), lang, kpis="oc-kpi", kpi=2, light=(3,)), lang, path, path.replace("/zh/", "/"), css=zx_read.CSS, js=zx_read.JS))
+    h = zx_ui.reskin(zx_read.report(h.replace("</body>", f"<script>{JS}</script></body>"), lang, kpis="oc-kpi", kpi=2, light=(3,)), lang, path, path.replace("/zh/", "/"), css=(*zx_read.CSS, "btabs.css"), js=zx_read.JS)
+    # the page belongs to the new-drug section: its menu bar goes above, in place of the page's own breadcrumb
+    h = h.replace('<main class="old">', '<main class="old">' + gen_industry_biotech.tabs(lang, VAX) + "<style>.old .bar1~.hx .hub-h{padding-top:22px}.old .bar1~.hx .hub-h>.bc{display:none}</style>", 1)
+    g.page(path.lstrip("/") + "index.html", h)
     return path
 
 

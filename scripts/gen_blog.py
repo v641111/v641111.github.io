@@ -269,6 +269,7 @@ LLMS_DESC = {
     "/industry/power/": "美国 2,300 多座电厂和约 100 座大型 AI 数据中心的分布地图（可按时间播放），和电价、发电结构、数据中心、用电影响、供给与设备、电力股六个板块各一句结论，每日更新",
     "/industry/llm/": "全流程：算力、数据、训练步骤、评估、训练成本与推理价格（Epoch AI、OpenRouter 数据）",
     "/industry/tesla/": "特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新",
+    "/industry/biotech/": "全球药企约 1.2 万项在研新药试验，按 14 类疾病和 11 类技术画成一张版图，和重磅药、减肥药、技术路线、中国创新药、新药审批、并购与授权、创新药股票各一句结论，每日更新",
     "/industry/cancer-vaccine/": "27 个癌种的五年生存率与各疫苗项目最新临床结果（不构成医疗建议）",
     "/cards/": "48 张美国信用卡按第一年价值排行，公式和点数估值公开；另有银行账户、里程、酒店和新手指南",
     "/calculator/hk-ipo/": "填入对每只在招新股的预测涨幅，比较从一手到顶格的所有申购档位，算出每只该打多少手、总预期收益最高",
@@ -283,7 +284,15 @@ LLMS_DESC = {
 
 
 # Pages one level below an entry of the menu
-LLMS_SUB = {"/industry/power/": [
+LLMS_SUB = {"/industry/biotech/": [
+    ("drugs.html", "全球重磅药", "全球最畅销的 30 种药：2025 年销售额、2026 年前三季度增速、美国专利到期时间，2028 年专利悬崖"),
+    ("glp1.html", "减肥药", "替尔泊肽、司美格鲁肽季度销售额，七种减肥药的减重幅度、用法、价格和进度"),
+    ("tech.html", "新药技术路线", "ADC、双抗、细胞治疗、基因编辑、小核酸、核药、蛋白降解等 11 类技术的在研试验、阶段、代表药和领先公司，新药成功率"),
+    ("china.html", "中国创新药", "对外授权金额与最大交易，中国占全球新药试验的比例，一类新药审批、医保谈判、FDA 审批"),
+    ("approvals.html", "FDA 新药审批", "今年获批新药全名单，1985 年以来每年数量，FDA 审批日历，快出结果的三期试验"),
+    ("deals.html", "医药并购与授权", "2026 年最大的收购和中国公司对外授权，首付与总额"),
+    ("stocks.html", "创新药股票", "76 只大药企、生物科技、港股、A 股创新药和外包公司的涨跌、估值和市值")],
+    "/industry/power/": [
     ("prices.html", "美国电价", "居民电价分四大区走势，50 个州的居民、商业、工业电价与涨幅，PJM 容量拍卖价格，欧洲 12 国批发电价，天然气价格"),
     ("mix.html", "发电结构", "美国各州和 15 个国家地区的天然气、煤、核电、水电、风电、光伏占比，各类电源的利用率"),
     ("datacenters.html", "AI 数据中心分布", "约 100 座大型站点的位置、现在与 2028 年底功率，按州和按公司排名"),
@@ -332,6 +341,8 @@ def llms_sections():
 def llms(posts):
     t = LLMS_HEAD + llms_sections()
     t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
+    h = "/industry/biotech/"                               # a section the menu inside the pages does not have
+    t += f"\n## 创新药\n- [创新药版图](https://zxcapitalgroup.com/zh{h}): {LLMS_DESC[h]}\n" + "".join(f"- [{a}](https://zxcapitalgroup.com/zh{h}{n}): {x}\n" for n, a, x in LLMS_SUB[h])
     t += "\n## 美股板块龙头\n- [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n"
     t += "\n## 博客\n- [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法\n"
     t += "".join(f"- [{p['title']}](https://zxcapitalgroup.com/zh/blog/{p['slug']}.html) ({p['date']}): {p['summary']}\n" for p in posts[:40])

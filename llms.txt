@@ -100,6 +100,16 @@ English pages exist for most sections under the same paths without /zh (A-share 
 ## 量化
 - [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合
 
+## 创新药
+- [创新药版图](https://zxcapitalgroup.com/zh/industry/biotech/): 全球药企约 1.2 万项在研新药试验，按 14 类疾病和 11 类技术画成一张版图，和重磅药、减肥药、技术路线、中国创新药、新药审批、并购与授权、创新药股票各一句结论，每日更新
+- [全球重磅药](https://zxcapitalgroup.com/zh/industry/biotech/drugs.html): 全球最畅销的 30 种药：2025 年销售额、2026 年前三季度增速、美国专利到期时间，2028 年专利悬崖
+- [减肥药](https://zxcapitalgroup.com/zh/industry/biotech/glp1.html): 替尔泊肽、司美格鲁肽季度销售额，七种减肥药的减重幅度、用法、价格和进度
+- [新药技术路线](https://zxcapitalgroup.com/zh/industry/biotech/tech.html): ADC、双抗、细胞治疗、基因编辑、小核酸、核药、蛋白降解等 11 类技术的在研试验、阶段、代表药和领先公司，新药成功率
+- [中国创新药](https://zxcapitalgroup.com/zh/industry/biotech/china.html): 对外授权金额与最大交易，中国占全球新药试验的比例，一类新药审批、医保谈判、FDA 审批
+- [FDA 新药审批](https://zxcapitalgroup.com/zh/industry/biotech/approvals.html): 今年获批新药全名单，1985 年以来每年数量，FDA 审批日历，快出结果的三期试验
+- [医药并购与授权](https://zxcapitalgroup.com/zh/industry/biotech/deals.html): 2026 年最大的收购和中国公司对外授权，首付与总额
+- [创新药股票](https://zxcapitalgroup.com/zh/industry/biotech/stocks.html): 76 只大药企、生物科技、港股、A 股创新药和外包公司的涨跌、估值和市值
+
 ## 美股板块龙头
 - [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险
 

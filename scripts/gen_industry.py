@@ -418,8 +418,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型开发”页讲模型本身怎样训练出来、花多少钱。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“癌症疫苗”页跟踪主要癌症的致死率趋势和疫苗、新药的临床试验。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. A Tesla page follows robotaxi and FSD as they roll out, and a cancer page tracks how deadly the major cancers are and how vaccines and new drugs fare in trials.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型开发”页讲模型本身怎样训练出来、花多少钱。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. A Tesla page follows robotaxi and FSD as they roll out, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -499,9 +499,18 @@ def hub_page(lang, M, HI):
         sv = sorted(c["surv"][2] for c in OC["cancers"] if c["surv"][2] is not None)
         nc = len(OC["cancers"])
         us = OC["overall"]["us_surv"]
-        h += h2(T(zh, "肿瘤", "Oncology"), T(zh, "主要癌症的致死率与趋势，以及各癌种疫苗和新药的最新试验结果。不是医疗建议。",
-                                              "How deadly the major cancers are and how that is changing, with the latest vaccine and drug trial results. Not medical advice."))
-        h += '<div class="ind-grid g2 one">'
+        h += h2(T(zh, "创新药", "New drugs"), T(zh, "全球在研新药版图，和癌症疫苗的最新试验结果。不是医疗建议。",
+                                              "The world's new drugs on one map, and the latest cancer vaccine results. Not medical advice."))
+        bp = os.path.join(ROOT, "data", "biotech.json")
+        h += f'<div class="ind-grid g2{"" if os.path.exists(bp) else " one"}">'
+        if os.path.exists(bp):
+            B = json.load(open(bp, encoding="utf-8"))
+            Y = B["starts"]["years"]
+            h += (f'<a class="ind-card" href="{p}/industry/biotech/">'
+                  + fig([Y[y]["k"]["adc"] for y in sorted(Y)], "#a684e6", f"{B['trials']['n']:,}", T(zh, "项在研新药试验 · 下方为每年新开的 ADC 试验", "drug trials under way · bars: new ADC trials a year"), bars=True)
+                  + "<div><b>" + T(zh, "创新药版图", "The new-drug map") + "</b><span>"
+                  + T(zh, "疾病和技术一张图，重磅药、减肥药、技术路线、中国创新药、FDA 审批、并购与授权和创新药股票。",
+                      "Diseases by technology on one map, plus best sellers, weight-loss drugs, China, FDA approvals, deals and drug stocks.") + "</span></div></a>")
         h += (f'<a class="ind-card" href="{p}/industry/cancer-vaccine/">'
               + fig(sv, "#22d3ee", f"{us[0]}% → {us[2]}%", T(zh, f"美国癌症五年生存率，1975–77 → {OC['overall'].get('s_per', '2016–22')} · 下方为 {len(sv)} 个癌种", f"US five-year cancer survival, 1975–77 → {OC['overall'].get('s_per', '2016–22')} · bars: {len(sv)} cancers"), bars=True)
               + "<div><b>" + T(zh, "癌症疫苗", "Cancer vaccines") + "</b><span>"

@@ -7,6 +7,9 @@ name: Refresh industry research
 # pulls Epoch AI data centres, SEC capex and revenue, East Money filings, FRED
 # power prices and yfinance baskets. /industry/tesla/: update_tesla.py reads
 # robotaxilog.com, CnEVPost (CPCA) and ACEA's monthly PDFs.
+# /industry/biotech/: update_biotech.py reads ClinicalTrials.gov, the FDA's
+# approval list and yfinance (sales, deals and calendar are hand-kept in
+# content/biotech.json).
 # /industry/cancer-vaccine/: update_oncology.py reads
 # trial status from the ClinicalTrials.gov API and quotes from yfinance, and
 # /industry/taiwan-revenue/: update_tw_revenue.py reads TWSE open data and FinMind;
