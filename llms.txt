@@ -135,7 +135,7 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - A second 'lazy' valuation set prices points at their cash-out rate, for readers who will never learn transfer partners.
 - Each card page also gives a year-two value: recurring benefits minus the fee.
 - Phone numbers are published only for issuers whose numbers we have verified ourselves.
-- Rankings are generated from the data, not curated. Cards that pay us no commission rank alongside those that do.
+- Rankings are generated from the data, not curated. No issuer pays us.
 
 ### Structured data
 
