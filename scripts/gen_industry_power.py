@@ -217,7 +217,7 @@ class Section:
              f'<div class="ply"><button type="button" id="pl" aria-label="{T("播放", "Play")}"></button><input type="range" class="rg" id="yr" min="0" max="{len(self.q) - 1}" step="1" aria-label="{T("时间", "Time")}"></div>'
              f'<p class="hint">{T("点播放，看 2022 到 2029 年数据中心怎样长出来。以后的部分按已公布的工程进度。", "Press play to watch them appear from 2022 to 2029. Later years follow announced building plans.")}</p></div>'
              f'<div class="mp"><h2 class="sh" data-s="map">{T("美国电厂和 AI 数据中心", "US power plants and AI data centres")}</h2><canvas id="mv" role="img" aria-label="{T("美国电厂和 AI 数据中心分布图", "Map of US power plants and AI data centres")}"></canvas>'
-             f'<div class="fc" id="fc"><button type="button" class="on dc" data-f="d"><i></i>{T("AI 数据中心", "AI data centres")}</button>{chips}</div></div></header>')
+             f'<div class="fc" id="fc"><button type="button" class="on dc" data-f="d"><i></i>{T("AI 数据中心", "AI data centres")}</button>{chips}<button type="button" class="all" data-f="a">{T("全部关闭", "Hide all")}</button></div></div></header>')
         ent = ""
         for u, e, c in PAGES[1:]:
             n, s, t = W[u.split("/")[-1][:-5]]

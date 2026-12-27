@@ -47,8 +47,8 @@ if($('mv'))(function(){var cv=$('mv'),c=cv.getContext('2d'),back=document.create
  function play(){run=1;$('pl').classList.add('on');$('pl').setAttribute('aria-label',T('暂停','Pause'));if(Z.still){last=0;requestAnimationFrame(tick)}}
  $('pl').onclick=function(){if(run)return stop();if(v>=D.q.length-1)v=0;play()};
  $('yr').oninput=function(){stop();v=+this.value;say();paint(performance.now())};
- $('fc').onclick=function(e){var b=e.target.closest('button'),f,n;if(!b)return;f=b.dataset.f;if(f==='d')dc=dc?0:1;else{f=+f;n=on.reduce(function(a,x){return a+x},0);if(n===7)on=on.map(function(_,i){return i===f?1:0});else if(n===1&&on[f])on=on.map(function(){return 1});else on[f]=on[f]?0:1}
-  [].forEach.call(this.children,function(x){x.classList.toggle('on',!!(x.dataset.f==='d'?dc:on[+x.dataset.f]))});base()};
+ $('fc').onclick=function(e){var b=e.target.closest('button'),f,n;if(!b)return;f=b.dataset.f;if(f==='d')dc=dc?0:1;else if(f==='a'){n=on.some(function(x){return x})?0:1;on=on.map(function(){return n})}else on[+f]=on[+f]?0:1;
+  [].forEach.call(this.children,function(x){var k=x.dataset.f;if(k==='a')x.textContent=on.some(function(v){return v})?T('全部关闭','Hide all'):T('全部打开','Show all');else{k=!!(k==='d'?dc:on[+k]);x.classList.toggle('on',k);x.setAttribute('aria-pressed',k)}});base()};
  cv.onpointermove=function(e){var b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,h=null,z=1e9;
   if(dc)US.forEach(function(d){var m=mw(d,v),g=Math.hypot(d[0]*k-x,d[1]*k-y);if(m>=1&&g<Math.max(7,R(m))&&g<z){z=g;h='<b>'+d[4]+'</b><br>'+d[5]+(d[6]?T('，使用方 ',', used by ')+d[6]:'')+'<br><b>'+gw(m)+'</b>'+(v>D.i?T(' 计划',' planned'):'')}});
   if(!h){z=9;PL.forEach(function(p){if(!on[p[3]])return;var g=Math.hypot(p[0]*k-x,p[1]*k-y);if(g<z){z=g;h='<b>'+p[4]+'</b><br>'+nm(p[5])+T('，',', ')+D.fuel[p[3]][0]+'<br><b>'+gw(p[2])+'</b>'}})}
