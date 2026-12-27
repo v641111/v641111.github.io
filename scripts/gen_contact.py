@@ -15,6 +15,7 @@ import gen_home as gh  # noqa: E402
 import zx_ui  # noqa: E402
 sys.argv = _argv
 g = gh.g
+MAIL = "contact@zxcapitalgroup.com"  # public mailbox; the one the form mails to is a Worker secret and stays out of here
 
 
 def build(lang):
@@ -24,8 +25,8 @@ def build(lang):
     path = f"{p}/contact.html"
     name = T("联系我们", "Contact us")
     title = T("联系我们：商务合作与数据授权 | 珍兴资本", "Contact us: partnerships and data licensing | ZX Capital")
-    lede = T("商务合作、数据授权，或者发现数据有误，都可以在这里留言。请留下能找到你的方式。",
-             "For partnerships, data licensing or a figure that looks wrong, leave a message here with a way to reach you.")
+    lede = T("商务合作、数据授权，或者发现数据有误，都可以在这里留言，或者直接发邮件。",
+             "For partnerships, data licensing or a figure that looks wrong, leave a message here or send an email.")
     topics = [("business", T("商务合作", "Partnership")), ("license", T("数据授权", "Data licensing")),
               ("bug", T("数据有误或页面问题", "Wrong data or page problem")), ("other", T("其他", "Something else"))]
     radios = "".join(f'<label><input type="radio" name="topic" value="{k}"{" checked" if i == 0 else ""}><span>{v}</span></label>' for i, (k, v) in enumerate(topics))
@@ -47,8 +48,9 @@ def build(lang):
          f'<div class="sd"><button type="submit" id="sb">{T("发送留言", "Send message")}</button><p id="st" role="status" aria-live="polite"></p></div>'
          f'<p class="nt">{T("填写的内容只用来回复你，不会公开，也不会转给别人。请不要填写密码、银行卡或证件号码。详见<a href=\"/zh/privacy.html\">隐私说明</a>。", "What you enter is used only to reply to you. It is not published or passed on. Please do not include passwords, card numbers or ID numbers. See the <a href=\"/privacy.html\">privacy policy</a>.")}</p></form>'
          f'<div class="ok" id="ok" hidden tabindex="-1"><h2>{T("留言收到了", "Message received")}</h2><p class="sub">{T("我们会按你留的联系方式回复。", "We will reply using the contact details you left.")}</p><button type="button" id="again">{T("再写一条", "Write another")}</button></div>'
-         f'<aside><h2>{T("写清楚这些，回复更快", "What helps us reply faster")}</h2><dl>' + "".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in aside) + "</dl></aside></div>")
-    ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": title, "url": "https://zxcapitalgroup.com" + path}
+         f'<aside><section class="em"><h2>{T("直接发邮件", "Email us")}</h2><p><a id="ml" href="mailto:{MAIL}">{MAIL}</a></p><button type="button" id="mc" data-m="{MAIL}">{T("复制邮箱", "Copy address")}</button></section><h2>{T("写清楚这些，回复更快", "What helps us reply faster")}</h2><dl>' + "".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in aside) + "</dl></aside></div>")
+    ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": title, "url": "https://zxcapitalgroup.com" + path,
+          "mainEntity": {"@type": "Organization", "name": "ZX Capital", "url": "https://zxcapitalgroup.com/", "email": MAIL}}
     zx_ui.page(lang, title, lede, path, b, "contact", {}, ld=ld)
     return path
 
