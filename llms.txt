@@ -117,6 +117,10 @@ English pages exist for most sections under the same paths without /zh (A-share 
 ## 美股板块龙头
 - [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险
 
+## A股和港股板块龙头
+- [A股板块龙头](https://zxcapitalgroup.com/zh/a-share/leaders/): A股 13 个板块、约 100 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险
+- [港股板块龙头](https://zxcapitalgroup.com/zh/hk/leaders/): 港股 10 个板块、约 70 个子板块的龙一、龙二、龙三，同样的排法，中英文
+
 ## 博客
 - [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法
 - [纳指暴涨4%，美光交出636亿却在盘后下跌](https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html) (2026-12-17): 英伟达反弹近12%，标普录得年内第二大单日涨幅；美光一季度营收636亿美元、毛利率87%，指引全线超预期，盘后却跌约4%。

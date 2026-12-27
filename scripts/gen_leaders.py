@@ -110,8 +110,15 @@ def _kit(lang, names, st):
     return zh, (lambda a, b: a if zh else b), "/zh" if zh else "", lambda t: not zh and SHORT.get(t) or strip(names[t][0 if zh else 1]), lambda t: show.get(t, t)
 
 
+def markets(on, zh):
+    """The switch between the three markets; the other two are written by leaders_cn.py."""
+    p = "/zh" if zh else ""
+    sw = (("us", "美股" if zh else "US", f"{p}/us/leaders/"), ("a", "A股" if zh else "A-shares (Chinese)", "/zh/a-share/leaders/"), ("hk", "港股" if zh else "Hong Kong", f"{p}/hk/leaders/"))
+    return f'<nav class="mks" aria-label="{"市场" if zh else "Markets"}">' + "".join(f'<a href="{u}"{" aria-current=page" if k == on else ""}>{n}</a>' for k, n, u in sw) + "</nav>"
+
+
 def chips(L, p, k, on=None):
-    return ('<nav class="sc" aria-label="' + ("板块" if k == 0 else "Sectors") + '">'
+    return (markets("us", k == 0) + '<nav class="sc" aria-label="' + ("板块" if k == 0 else "Sectors") + '">'
             + "".join(f'<a href="{p}/us/leaders/{x["id"]}.html"{" aria-current=page" if x["id"] == on else ""}>{esc(x["n"][k])}</a>' for x in L) + "</nav>")
 
 
