@@ -110,6 +110,9 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [医药并购与授权](https://zxcapitalgroup.com/zh/industry/biotech/deals.html): 2026 年最大的收购和中国公司对外授权，首付与总额
 - [创新药股票](https://zxcapitalgroup.com/zh/industry/biotech/stocks.html): 76 只大药企、生物科技、港股、A 股创新药和外包公司的涨跌、估值和市值
 
+## FIRE
+- [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): 像打牌一样规划每一年：上班、低薪轻松工作、不上班各几年，看每年收入、开支、税和净资产，算出最早几岁能停
+
 ## 美股板块龙头
 - [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险
 
