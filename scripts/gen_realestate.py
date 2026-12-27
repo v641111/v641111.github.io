@@ -630,6 +630,7 @@ def page_metros(lang, d):
         h += metro_row(m, zh)
     h += "</tbody></table></div>"
     h += f'<p class="tcap">{T(zh, "规模排名按家庭户数。点城市名进入该城市页面。每平方英尺价格乘以 10.76 约等于每平方米价格。月租金与租售比来自 Zillow（租售比 = 典型房屋价值 ÷ 一年租金）。", "Size rank is by number of households. Click a metro for its page. Rent and price-to-rent from Zillow (typical home value ÷ a year of rent).")}</p>'
+    h += by_state(ms, zh, p)
     qas = [(T(zh, "美国哪个城市房价最贵？", "Which US metro has the highest house prices?"),
             T(zh, f"按 {mon} 在售房源挂牌中位价，百大都市区里最贵的是{nm(dear)}，{usd(dear[4])}；最便宜的是{nm(cheap)}，{usd(cheap[4])}。",
               f"By median listing price in {mon}, the dearest of the 100 largest metros is {dear[1]} at {usd(dear[4])}; the cheapest is {cheap[1]} at {usd(cheap[4])}.")),
@@ -644,6 +645,29 @@ def page_metros(lang, d):
                  "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
                 crumbs, qas, d["updated"][:10])
     return finish(h, lang, path, ld, METROS_JS, dict(zh=zh, rows=ms))
+
+
+STATE = {k: v.split("|") for k, v in (x.split(":") for x in (
+    "AL:Alabama|阿拉巴马;AK:Alaska|阿拉斯加;AZ:Arizona|亚利桑那;AR:Arkansas|阿肯色;CA:California|加利福尼亚;CO:Colorado|科罗拉多;CT:Connecticut|康涅狄格;DE:Delaware|特拉华;"
+    "DC:Washington, DC|华盛顿特区;FL:Florida|佛罗里达;GA:Georgia|佐治亚;HI:Hawaii|夏威夷;ID:Idaho|爱达荷;IL:Illinois|伊利诺伊;IN:Indiana|印第安纳;IA:Iowa|艾奥瓦;KS:Kansas|堪萨斯;"
+    "KY:Kentucky|肯塔基;LA:Louisiana|路易斯安那;ME:Maine|缅因;MD:Maryland|马里兰;MA:Massachusetts|马萨诸塞;MI:Michigan|密歇根;MN:Minnesota|明尼苏达;MS:Mississippi|密西西比;MO:Missouri|密苏里;"
+    "MT:Montana|蒙大拿;NE:Nebraska|内布拉斯加;NV:Nevada|内华达;NH:New Hampshire|新罕布什尔;NJ:New Jersey|新泽西;NM:New Mexico|新墨西哥;NY:New York|纽约州;NC:North Carolina|北卡罗来纳;"
+    "ND:North Dakota|北达科他;OH:Ohio|俄亥俄;OK:Oklahoma|俄克拉何马;OR:Oregon|俄勒冈;PA:Pennsylvania|宾夕法尼亚;RI:Rhode Island|罗得岛;SC:South Carolina|南卡罗来纳;SD:South Dakota|南达科他;"
+    "TN:Tennessee|田纳西;TX:Texas|得克萨斯;UT:Utah|犹他;VT:Vermont|佛蒙特;VA:Virginia|弗吉尼亚;WA:Washington|华盛顿州;WV:West Virginia|西弗吉尼亚;WI:Wisconsin|威斯康星;WY:Wyoming|怀俄明;"
+    "PR:Puerto Rico|波多黎各").split(";"))}
+
+
+def by_state(ms, zh, p):
+    """Every metro as a plain link: the table is filled in by script past the largest 100, so without this the small ones have no way in."""
+    by = {}
+    for m in ms:
+        city, st = principal(m[1])
+        by.setdefault(st, []).append((city, m))
+    rows = "".join(f'<div><b>{STATE[st][zh]}</b><span>' + "".join(f'<a href="{p}/realestate/metros/{m[12]}/">{esc(m[2] or c if zh else c)}</a>' for c, m in sorted(v, key=lambda x: x[0]))
+                   + "</span></div>" for st, v in sorted(by.items(), key=lambda x: STATE[x[0]][0]))
+    return (f'<details class="m-st"><summary>{T(zh, f"按州找城市，全部 {len(ms)} 个", f"All {len(ms)} metros, by state")}</summary>{rows}</details>'
+            "<style>.m-st{margin:18px 0 8px}.m-st summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--sky)}.m-st div{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}"
+            ".m-st span{display:flex;flex-wrap:wrap;gap:4px 18px}.m-st a{color:var(--mid);padding:3px 0}.m-st a:hover{color:var(--tx)}@media(max-width:700px){.m-st div{grid-template-columns:1fr}}</style>")
 
 
 def metro_row(m, zh):

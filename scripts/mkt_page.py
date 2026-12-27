@@ -41,6 +41,10 @@ def sectors(zh, note, more=""):
     return f'<section class="light"><h2 id="sh">{_t(zh)("板块涨跌", "Sectors")}</h2><p class="sub" id="ss"></p><div class="tbw"><table class="n st" id="st"></table></div><p class="nt">{note}</p>{more}</section>'
 
 
+def leaders(zh, url):
+    return f'<a class="go" style="margin-right:28px" href="{url}">{_t(zh)("看各板块的龙头股", "See the leaders of each sector")}</a> '
+
+
 def shares(zh, sets, groups):
     """sets: [names of the ready-made comparisons]; groups: [(sector, [(code, name)])] for the picker."""
     T = _t(zh)

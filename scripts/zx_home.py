@@ -158,14 +158,16 @@ def page_data():
 
 
 def body(zh, g, esc):
+    import site_menu
     T = lambda a, b: a if zh else b  # noqa: E731
     p = "/zh" if zh else ""
     bk = g.BOOK["zh" if zh else "en"]
     tag, title = T("meigu30", "30years"), T(f"《{bk['title']}》", bk["title"])
     dirs = ""
-    for key, en, zhn, items in g.SECTIONS:
-        links = "".join(f'<a href="{g.loc(h, p)}">{b if zh else a}</a>' for h, a, b in items)
-        dirs += f'<div><a href="{g.loc(g.SECTION_HOME[key], p)}">{T(zhn, en)}</a><span>{links}</span></div>'
+    names = {g.SECTION_HOME[key]: (zhn, en) for key, en, zhn, _ in g.SECTIONS} | {"/quant/": ("量化", "Quant")}
+    for sec in site_menu.menu():
+        links = "".join(f'<a href="{u}">{esc(t)}</a>' for u, t in site_menu.links(sec, zh))
+        dirs += f'<div><a href="{g.loc(sec, p)}">{T(*names[sec])}</a><span>{links}</span></div>'
     wx = ""
     if zh:
         try:

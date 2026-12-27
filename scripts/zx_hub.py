@@ -144,7 +144,7 @@ def us_page(gh, zh, p, name, u, us, T):
     b += mp.indexes(zh, T(f"今年到现在，标普 500 {y('spx')}，纳斯达克 {y('ixic')}，科技七姐妹合起来 {y('mag7')}。涨得最多的是{ix[best]['n']}，{y(best)}。",
                           f"This year the S&amp;P 500 is {y('spx')}, the Nasdaq {y('ixic')} and the Magnificent 7 together {y('mag7')}. The best of these is {ix[best]['n']}, {y(best)}."))
     b += mp.sectors(zh, T("十一个标准行业，按市值加权。市盈率是行业内盈利公司远期市盈率的中位数。点表头排序。", "The eleven standard sectors, weighted by market value. P/E is the median forward P/E of the profitable companies. Click a heading to sort."),
-                    f'<a class="go" href="{p}/valuation/">{T("打开估值看板", "Open the valuation dashboard")}</a>')
+                    mp.leaders(zh, f"{p}/us/leaders/") + f'<a class="go" href="{p}/valuation/">{T("打开估值看板", "Open the valuation dashboard")}</a>')
     b += mp.shares(zh, sets, groups)
     b += f'<section class="dirs"><h2>{T("美股工具", "US tools")}</h2><div class="hdir">{tools(gh, "us", p, zh, u, us)}</div></section>'
     src = T("行情来自腾讯，历史收盘价来自雅虎财经。涨跌不含分红，七姐妹按市值加权。仅供参考，不构成投资建议。", "Quotes from Tencent, closing prices from Yahoo Finance. Moves exclude dividends; the Magnificent 7 are weighted by market value. For information only, not investment advice.")
@@ -160,7 +160,7 @@ def a_page(gh, zh, p, name, u, us, T):
     b = head("a", zh, p, name, D, T(f"市值最大的 {n} 只 A股，按申万一级行业分组，面积是市值，颜色是涨跌。点方块看个股。", f"The {n} largest A-shares by industry. Area is market value, colour is the move. Tiles open the stock page (in Chinese)."))
     b += mp.indexes(zh, T(f"今年到现在，上证指数 {y('sse')}，沪深 300 {y('hs300')}。八个指数里最好的是{ix[best]['n']}，{y(best)}，最差的是{ix[worst]['n']}，{y(worst)}。",
                           f"This year the SSE Composite is {y('sse')} and the CSI 300 {y('hs300')}. Of the eight, the best is {ix[best]['n']}, {y(best)}, and the worst {ix[worst]['n']}, {y(worst)}."))
-    b += mp.sectors(zh, T(f"申万一级行业，按市值加权，只算市值最大的 {n} 只；不足 3 只的行业不列。市盈率是盈利公司的中位数，过半亏损的不列。点表头排序。", f"Shenwan level-one industries, weighted by market value, from the {n} largest stocks; those with fewer than three are left out. P/E is the median of the profitable ones. Click a heading to sort."))
+    b += mp.sectors(zh, T(f"申万一级行业，按市值加权，只算市值最大的 {n} 只；不足 3 只的行业不列。市盈率是盈利公司的中位数，过半亏损的不列。点表头排序。", f"Shenwan level-one industries, weighted by market value, from the {n} largest stocks; those with fewer than three are left out. P/E is the median of the profitable ones. Click a heading to sort."), mp.leaders(zh, "/zh/a-share/leaders/"))
     b += mp.shares(zh, sets, groups)
     b += f'<section class="dirs"><h2>{T("A股工具", "China tools")}</h2><div class="hdir">{tools(gh, "ashare", p, zh, u, us)}</div></section>'
     if u:

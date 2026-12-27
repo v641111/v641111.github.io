@@ -61,7 +61,7 @@ def build(lang, d, hk):
     say = T(f"今年到现在，恒生指数 {pc(y('hsi'))}，恒生科技 {pc(y('hstech'))}，比一年高点低 {abs(ix['hstech']['hi']):.0f}%。四个分类指数里最好的是{INDEX[best][0][2:]}，{pc(y(best))}。",
             f"This year the Hang Seng is {pc(y('hsi'))} and the tech index {pc(y('hstech'))}, {abs(ix['hstech']['hi']):.0f}% off its one-year high. The best of the four sub-indexes is {INDEX[best][1][3:]}, {pc(y(best))}.") if "hstech" in ix else ""
     H.append(mp.indexes(zh, say))
-    H.append(mp.sectors(zh, T("板块由本站按主营业务划分，每组 5 到 17 只，按港股市值加权。市盈率是组内盈利公司的中位数，过半亏损的不列。点表头排序。", "Sectors are our own grouping by main business, 5 to 17 shares each, weighted by value listed in Hong Kong. P/E is the median of the profitable ones, left out where most lose money. Click a heading to sort.")))
+    H.append(mp.sectors(zh, T("板块由本站按主营业务划分，每组 5 到 17 只，按港股市值加权。市盈率是组内盈利公司的中位数，过半亏损的不列。点表头排序。", "Sectors are our own grouping by main business, 5 to 17 shares each, weighted by value listed in Hong Kong. P/E is the median of the profitable ones, left out where most lose money. Click a heading to sort."), mp.leaders(zh, f"{p}/hk/leaders/")))
     H.append(mp.shares(zh, [all(c in st for c in x[2]) and x[i] for x in SETS], [(SEC[k][i], [(c, nm(c)) for c in m if c in st]) for k, m in hm.SEC.items()]))
 
     # ---- mainland money

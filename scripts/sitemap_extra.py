@@ -1,18 +1,27 @@
 """Sitemap entries generate_site.gen_sitemap() does not know about, and a check for gaps.
 
-    python scripts/sitemap_extra.py     # add what is missing, then list anything left out
+    python scripts/sitemap_extra.py     # add what is missing, date every page, then list anything left out
 
 gen_home.py calls add() after rebuilding sitemap.xml, so pages listed here
 survive the daily rebuild. generate_site.py is part of every stock page's
 fingerprint: editing it rewrites them all, so new pages go here instead.
+
+<lastmod> is the day a page's own words or figures last changed, kept with a hash of them
+in data/sitemap_dates.json. A new menu, footer or file version leaves the date alone:
+search engines stop trusting dates that move for nothing.
 """
+import datetime
+import hashlib
+import json
 import os
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://zxcapitalgroup.com"
 FILE = os.path.join(ROOT, "sitemap.xml")
+DATES = os.path.join(ROOT, "data", "sitemap_dates.json")      # {path: [hash, day]}
 # path, how often it changes, priority; each exists in English and under /zh/
 PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", "weekly", "0.8"),
          ("/realestate/compare/", "weekly", "0.8"), ("/gold/signals.html", "daily", "0.8"), ("/quant/", "daily", "0.8"),
@@ -30,12 +39,68 @@ PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", 
 UNLISTED = re.compile(r"^(zh/)?(404\.html|fortune/)")      # public but deliberately not announced
 
 
+def mark(h):
+    """Hash of what a reader gets from a page: title, description, body text and the data its charts draw."""
+    head = "".join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>', h[:20000], re.S))
+    data = "".join(re.findall(r"<script>\s*(?:var|const|let|window\.)\s*\w+\s*=\s*[\[{].*?</script>", h, re.S))
+    a = h.find("<main")
+    a, z = (a if a >= 0 else max(h.find("</nav>"), 0)), h.rfind('<footer class="zf')
+    body = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", h[a:z if z > a else None], flags=re.S))
+    t = re.sub(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d[\d:.]*Z?|[?&]v=\w+", "", head + body + data)   # when it was fetched, file versions
+    return hashlib.sha1(re.sub(r"\s+", " ", t).encode()).hexdigest()[:10]
+
+
+def dates():
+    try:
+        with open(DATES, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def stamp(s, d):
+    """Write the known dates into the sitemap text; blog posts carry their own."""
+    def one(m):
+        x = d.get(m[1])
+        return f"<loc>{DOMAIN}{m[1]}</loc><lastmod>{x[1]}</lastmod>" if x and x[1] and not m[1].startswith("/zh/blog/") else m[0]
+    return re.sub(rf"<loc>{DOMAIN}([^<]*)</loc>(?:<lastmod>[^<]*</lastmod>)?", one, s)
+
+
+def page_mark(u):
+    try:
+        with open(os.path.join(ROOT, *u.strip("/").split("/"), *([] if u.endswith(".html") else ["index.html"])), encoding="utf-8", errors="replace") as f:
+            return mark(f.read())
+    except OSError:
+        return None
+
+
+def redate():
+    """Compare every listed page with its hash from last time; today's date where it differs."""
+    s = old = open(FILE, encoding="utf-8").read()
+    d, new, today = dates(), {}, datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    urls = re.findall(rf"<loc>{DOMAIN}([^<]*)</loc>", s)
+    with ThreadPoolExecutor(16) as ex:                       # nearly all of the time is opening the files
+        for u, k in zip(urls, ex.map(page_mark, urls)):
+            if k:
+                new[u] = d[u] if u in d and d[u][0] == k else [k, today]
+    n = sum(new[u] != d.get(u) for u in new)
+    if new != d:
+        with open(DATES, "w", encoding="utf-8", newline="\n") as f:
+            f.write("{\n" + ",\n".join(f"{json.dumps(u)}:{json.dumps(new[u], separators=(',', ':'))}" for u in sorted(new)) + "\n}\n")
+    s = stamp(s, new)
+    if s != old:
+        with open(FILE, "w", encoding="utf-8", newline="\n") as f:
+            f.write(s)
+    return n
+
+
 def add():
     s = old = open(FILE, encoding="utf-8").read()
     for path, freq, pri in PAGES:
         for u in (path, "/zh" + path):
             if f"<loc>{DOMAIN}{u}</loc>" not in s and os.path.exists(os.path.join(ROOT, u.strip("/"), "" if u.endswith(".html") else "index.html").rstrip("\\/")):
                 s = s.replace("</urlset>", f"  <url><loc>{DOMAIN}{u}</loc><changefreq>{freq}</changefreq><priority>{pri}</priority></url>\n</urlset>")
+    s = stamp(s, dates())
     if s != old:
         open(FILE, "w", encoding="utf-8", newline="\n").write(s)
 
@@ -57,6 +122,7 @@ def missing():
 
 if __name__ == "__main__":
     add()
+    print(f"{redate()} pages with new content since last time")
     left = missing()
     for u in left[:20]:
         print(f"::warning::not in the sitemap: {u}")
