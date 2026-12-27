@@ -725,12 +725,12 @@ def gen_home(lang, today):
 # ---------------------------------------------------------------- new
 NEW = {
     "zh": [("/zh/calculator/options/", "期权教学", "18 种期权策略的盈亏图，适合什么行情、什么阶段的投资者，优点和缺点。"),
-           ("/zh/industry/llm/", "大模型开发", "大模型怎么开发：算力、数据、代码，预训练到对齐各步骤，评估方法，训练成本和 API 价格。"),
+           ("/zh/industry/llm/", "大模型", "模型排名、更新速度、旗舰和开源模型，训练、微调、数据、推理、多模态、安全与隐私，最新技术。"),
            ("/zh/a-share/stock/", "A股选股策略", "高股息、三年高 ROE、神奇公式、格雷厄姆等 7 个经典策略，按最新财报每日重算。"),
            ("/zh/industry/cancer-vaccine/", "癌症疫苗", "主要癌症按致死程度排序，生存率趋势，以及各癌种疫苗和新药的最新试验结果。"),
 ],
     "en": [("/calculator/options/", "Options strategies", "Payoff charts for 18 option strategies, the market view and investor level each suits, pros and cons."),
-           ("/industry/llm/", "Building LLMs", "How large language models are built: compute, data and code, each step from pre-training to alignment, evaluation, training cost and API prices."),
+           ("/industry/llm/", "Large Models", "Rankings, release pace, flagship and open models; training, fine-tuning, data, inference, multimodal, safety and privacy; new techniques."),
            ("/industry/cancer-vaccine/", "Cancer vaccines", "The major cancers ranked by how deadly they are, survival trends, and the latest vaccine and drug trial results for each."),
            ("/industry/tesla/", "Tesla", "Robotaxis, valuation, Musk's pay, sales, FSD, results and shares, each with its own page."),
 ],

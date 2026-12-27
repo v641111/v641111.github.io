@@ -1,0 +1,802 @@
+{
+ "_doc": "Hand-kept part of the large-model section (gen_industry_llm.py). alias: names on Epoch's index that differ from OpenRouter's. active: billions of parameters used per token. tech/adopt: techniques and which open models state they use them (only what a model card says). Update after big releases; laws when a date passes; privacy every quarter from each company's own page; deals and cases monthly.",
+ "checked": "2026-12-26",
+ "alias": {
+  "Tencent Hy4": "Hy4",
+  "Mistral 5 Flash Preview": "Mistral 5 Flash",
+  "Mistral 5 Nano Preview": "Mistral 5 Nano",
+  "Beam 1.0": "Beam 1.0 501B A23B",
+  "Gemma 4 31B IT": "Gemma 4 31B"
+ },
+ "active": {
+  "moonshotai/Kimi-K3.1-Pro": 104,
+  "moonshotai/Kimi-K3": 104,
+  "deepseek-ai/DeepSeek-V4.1-Flash": 16,
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": 16,
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": 16,
+  "deepseek-ai/DeepSeek-V4-Pro-0813": 49,
+  "deepseek-ai/DeepSeek-V4-Flash-0731": 13,
+  "tencent/Hy4": 49,
+  "tencent/Hy4.1-flash": 12,
+  "thinkingmachines/Inkling-2-Mini": 3.4,
+  "Qwen/Qwen4-35B-A3B": 3,
+  "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": 15,
+  "PrimeIntellect/INTELLECT-4": 13,
+  "Amazon-FMR/Ergo": 55,
+  "meta-models/Muse-Spark-Open-816B-A42B": 42,
+  "meta-models/Muse-Glimmer-1.5-30B": 30,
+  "mistralai/Mistral-Large-4-1T-A52B": 52,
+  "mistralai/NemoChonk-Flash-422B-A24B-Preview": 24,
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview": 7,
+  "reflection/Beam-1.0-501B-A23B": 23,
+  "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": 55,
+  "google/gemma-4-31B-it": 31,
+  "google/gemma-4-26B-A4B-it": 4,
+  "Qwen/Qwen3.8-27B": 27,
+  "Qwen/Qwen3.6-27B": 27,
+  "Qwen/Qwen3.8-2.4T-A95B": 95
+ },
+ "total": {
+  "mistralai/Mistral-Large-4-1T-A52B": 1000,
+  "mistralai/NemoChonk-Flash-422B-A24B-Preview": 422,
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview": 95
+ },
+ "tech": [
+  {
+   "k": "sparse",
+   "s": "live",
+   "zh": "稀疏注意力",
+   "en": "Sparse attention",
+   "zb": "读长文时，每个字只回看最相关的一小部分，不再和前面每个字都比一遍。DeepSeek V4 Pro 读一百万字的长文，计算量只有 V3.2 的 27%，缓存只有 10%。",
+   "eb": "In a long text each token looks back only at the most relevant parts instead of at everything. With a million tokens of context DeepSeek V4 Pro needs 27% of V3.2's computation and 10% of its cache.",
+   "u": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+  },
+  {
+   "k": "linear",
+   "s": "live",
+   "zh": "线性注意力",
+   "en": "Linear attention",
+   "zb": "把读过的内容压成一份固定大小的笔记，文章再长，笔记也不变大。Kimi K3.1 Pro 的 93 层里有 69 层这样做，Qwen4 是每 4 层里有 3 层，剩下的层负责精确查原文。",
+   "eb": "What has been read is squeezed into notes of a fixed size, however long the text. 69 of Kimi K3.1 Pro's 93 layers work this way, and three in four of Qwen4's; the rest look up exact passages.",
+   "u": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+  },
+  {
+   "k": "loop",
+   "s": "new",
+   "zh": "循环结构",
+   "en": "Looped transformer",
+   "zb": "让中间几层重复跑，不加参数也能多算几遍。Inkling 2 Mini 的中间 12 层跑三遍，GLM-5.4 的中间 28 层跑两遍。同样的显存换来更强的推理，代价是每个字算得更久。",
+   "eb": "The middle layers run more than once, which adds thinking without adding weights. Inkling 2 Mini runs its middle 12 layers three times, GLM-5.4 its middle 28 twice. The same memory reasons better, but each token takes longer.",
+   "u": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+  },
+  {
+   "k": "memory",
+   "s": "new",
+   "zh": "查表记忆",
+   "en": "Lookup memory",
+   "zb": "把常见词组和事实存进一张大表，用到再查，不占用计算。DeepSeek V4.1 Flash 的表有 1,960 亿个参数，Qwen4 35B 的有 200 亿，都可以放在比显存便宜的地方。",
+   "eb": "Common phrases and facts sit in a large table that is looked up when needed, at almost no computing cost. The table holds 196 billion parameters in DeepSeek V4.1 Flash and 20 billion in Qwen4 35B.",
+   "u": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  {
+   "k": "resid",
+   "s": "live",
+   "zh": "新的层间连接",
+   "en": "New residual links",
+   "zb": "十年来每一层都只把结果加到上一层上。现在的模型让后面的层自己挑选看前面哪几层，训练更稳，层数也能更深。DeepSeek 叫 mHC，Kimi 叫注意力残差，腾讯叫 iHC。",
+   "eb": "For ten years each layer simply added its result to the one before. Now later layers choose which earlier ones to read, so training is steadier and models can go deeper. DeepSeek calls it mHC, Kimi attention residuals, Tencent iHC.",
+   "u": "https://huggingface.co/moonshotai/Kimi-K3"
+  },
+  {
+   "k": "ced",
+   "s": "new",
+   "zh": "读和写分开",
+   "en": "Separate reading and writing",
+   "zb": "读问题只用前一半网络，写回答才用整个网络。DeepSeek V4.1 Flash 读一个字用 80 亿参数，写一个字用 160 亿。智能体大部分时间在读，所以省得最多。",
+   "eb": "Only the first half of the network reads; the whole network writes. DeepSeek V4.1 Flash uses 8 billion parameters per token read and 16 billion per token written. Agents mostly read, so they save the most.",
+   "u": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  {
+   "k": "low",
+   "s": "live",
+   "zh": "4 位精度",
+   "en": "4-bit weights",
+   "zb": "每个参数只用 4 位存，体积是过去的四分之一。以前是训练完再压缩，会损失一点能力；现在训练时就按 4 位来，Kimi K3 和英伟达 Nemotron 3 都是这样。",
+   "eb": "Each parameter is stored in 4 bits, a quarter of the old size. Models used to be squeezed after training and lost a little; Kimi K3 and Nvidia's Nemotron 3 are trained with 4 bits in mind.",
+   "u": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+  },
+  {
+   "k": "draft",
+   "s": "live",
+   "zh": "自带草稿的生成",
+   "en": "Built-in drafting",
+   "zb": "用一个很小的附属网络先猜后面几个字，大模型一次检查完，猜对就直接用。答案不变，速度更快。小米 MiMo 一次猜 7 个字，腾讯混元 4 自带 5 层的草稿网络。",
+   "eb": "A tiny attached network guesses the next few tokens and the large model checks them in one go. The answer is the same, only faster. Xiaomi's MiMo guesses seven at a time; Tencent's Hy4 carries a five-layer drafter.",
+   "u": "https://huggingface.co/tencent/Hy4"
+  },
+  {
+   "k": "opd",
+   "s": "live",
+   "zh": "跟着老师边做边学",
+   "en": "On-policy distillation",
+   "zb": "学生模型自己答题，更强的老师逐字打分。比起让学生抄老师的答案，它学到的是怎么改自己的错。2026 年的开源旗舰大多用几位专科老师带一个学生。",
+   "eb": "The student answers and a stronger teacher grades every token. Unlike copying the teacher's answers, it learns to fix its own mistakes. Most open flagships of 2026 put several specialist teachers over one student.",
+   "u": "https://thinkingmachines.ai/blog/on-policy-distillation/"
+  },
+  {
+   "k": "rlm",
+   "s": "new",
+   "zh": "会自己管理上下文的智能体",
+   "en": "Agents that manage their own context",
+   "zb": "模型写程序来调用工具，窗口快满时自己压缩笔记，还能把小任务派给分身。INTELLECT-4 是按这种方式专门训练的开源模型。",
+   "eb": "The model writes code to call its tools, compresses its own notes when the window fills, and hands small jobs to copies of itself. INTELLECT-4 is an open model trained to work this way.",
+   "u": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+  },
+  {
+   "k": "diff",
+   "s": "new",
+   "zh": "扩散语言模型",
+   "en": "Diffusion language models",
+   "zb": "不再一个字一个字往外写，而是先铺一整段草稿，再反复修改，几十个字一起定稿。Mercury 2 的厂商测得每秒 1,009 个 token，是同档模型的数倍，能力还赶不上旗舰。",
+   "eb": "Instead of writing one token after another, it lays down a rough block and refines it, settling dozens of tokens together. Mercury 2's maker measures 1,009 tokens a second, several times its peers, but it is not yet as able as the flagships.",
+   "u": "https://www.inceptionlabs.ai/blog/introducing-mercury-2"
+  },
+  {
+   "k": "world",
+   "s": "new",
+   "zh": "世界模型",
+   "en": "World models",
+   "zb": "生成的不是一段视频，而是一个能走进去、会对操作有反应的场景，用来训练机器人和做游戏。谷歌 Genie 4 能带声音实时生成，一次大约一分钟，还没有全面开放。",
+   "eb": "What it generates is not a clip but a place that reacts to you, useful for training robots and making games. Google's Genie 4 runs live with sound for about a minute at a time and is not yet widely available.",
+   "u": "https://deepmind.google/models/genie/"
+  },
+  {
+   "k": "auto",
+   "s": "new",
+   "zh": "AI 参与研发 AI",
+   "en": "AI that helps build AI",
+   "zb": "评测机构 METR 估计，Anthropic 的模型在目标明确的任务上，进步速度大约是之前的两倍，其中八成来自 AI 帮忙做研究。选题和判断仍然靠人。",
+   "eb": "METR estimates that Anthropic's models now improve at about twice the earlier rate on well-specified tasks, and that AI's own help with research explains some 80% of the speed-up. People still choose the questions.",
+   "u": "https://forecastingresearch.org/research/recursive-self-improvement-v1"
+  },
+  {
+   "k": "ttt",
+   "s": "lab",
+   "zh": "边用边学",
+   "en": "Learning while in use",
+   "zb": "现在的模型出厂后就不再变，记住你只是靠翻笔记。测试时训练让模型在使用中更新自己的一小部分参数。论文效果不错，还没有找到正式上线的产品。",
+   "eb": "Today's models are fixed once shipped and remember you only by rereading notes. Test-time training lets a model update a small part of itself while working. Papers look good; no launched product was found.",
+   "u": "https://arxiv.org/abs/2512.23675"
+  }
+ ],
+ "adopt": {
+  "cols": [
+   [
+    "sparse",
+    "稀疏注意力",
+    "Sparse attn"
+   ],
+   [
+    "linear",
+    "线性注意力",
+    "Linear attn"
+   ],
+   [
+    "loop",
+    "循环结构",
+    "Looped"
+   ],
+   [
+    "memory",
+    "查表记忆",
+    "Lookup"
+   ],
+   [
+    "resid",
+    "新层间连接",
+    "Residuals"
+   ],
+   [
+    "draft",
+    "自带草稿",
+    "Drafting"
+   ],
+   [
+    "low",
+    "4 位精度",
+    "4-bit"
+   ],
+   [
+    "opd",
+    "同步蒸馏",
+    "Distilled"
+   ],
+   [
+    "m1",
+    "百万上下文",
+    "1M context"
+   ]
+  ],
+  "rows": [
+   [
+    "DeepSeek V4.1 Flash",
+    "sparse memory resid draft opd m1",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+   ],
+   [
+    "Kimi K3.1 Pro",
+    "sparse linear resid low m1",
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+   ],
+   [
+    "Qwen4 35B",
+    "sparse linear memory resid draft m1",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+   ],
+   [
+    "GLM-5.4",
+    "sparse loop m1",
+    "https://huggingface.co/zai-org/GLM-5.4"
+   ],
+   [
+    "Tencent Hy4",
+    "sparse resid draft m1",
+    "https://huggingface.co/tencent/Hy4"
+   ],
+   [
+    "Inkling 2 Mini",
+    "loop resid low opd m1",
+    "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+   ],
+   [
+    "MiMo V2.6 Flash",
+    "draft opd m1",
+    "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+   ],
+   [
+    "Nemotron 3 Ultra",
+    "linear draft low opd m1",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+   ]
+  ]
+ },
+ "eras": [
+  [
+   "2022–23",
+   "人来打分",
+   "People score",
+   "RLHF",
+   "请人比较两个回答哪个好，训练一个打分模型，再让大模型去拿高分。ChatGPT 就是这样来的。",
+   "People compare two answers, a scoring model learns their taste, and the large model chases its score. ChatGPT came from this."
+  ],
+  [
+   "2024",
+   "省掉打分模型",
+   "No scoring model",
+   "DPO",
+   "直接用“好答案、坏答案”成对训练，便宜又稳定，开源社区普遍采用。",
+   "Train directly on pairs of good and bad answers. Cheap and stable, it spread through open projects."
+  ],
+  [
+   "2025",
+   "机器来判对错",
+   "Machines check",
+   "RLVR / GRPO",
+   "数学题和代码能自动判对错，模型自己反复做题就会推理。DeepSeek R1 证明了这条路。",
+   "Maths and code can be checked automatically, so a model learns to reason by practising. DeepSeek R1 proved it."
+  ],
+  [
+   "2026",
+   "专科老师合并",
+   "Specialists merged",
+   "OPD",
+   "先练出几个各有专长的模型，再让它们一起教一个学生。DeepSeek V4、Nemotron 3、GLM-5 都这样做。",
+   "Train several specialists, then have them teach one student together. DeepSeek V4, Nemotron 3 and GLM-5 did this."
+  ]
+ ],
+ "methods": [
+  [
+   "监督微调",
+   "Supervised fine-tuning",
+   "SFT",
+   "写好的问答",
+   "Written question and answer pairs",
+   "格式、语气、调用工具",
+   "Format, tone, tool calls",
+   "几百到几十万条",
+   "Hundreds to hundreds of thousands"
+  ],
+  [
+   "低秩微调",
+   "Low-rank adapters",
+   "LoRA",
+   "同上，只训练一小块附加参数",
+   "The same, training only a small add-on",
+   "一张显卡就能做；一台服务器可以同时挂很多份",
+   "Runs on one GPU; one server can hold many",
+   "同上",
+   "The same"
+  ],
+  [
+   "直接偏好优化",
+   "Direct preference optimisation",
+   "DPO",
+   "好坏成对的回答",
+   "Pairs of better and worse answers",
+   "更合口味、更安全",
+   "Taste and safety",
+   "几千对起",
+   "Thousands of pairs"
+  ],
+  [
+   "可验证奖励强化学习",
+   "RL with verifiable rewards",
+   "RLVR",
+   "能自动判对错的题",
+   "Problems with checkable answers",
+   "推理、写代码、当智能体",
+   "Reasoning, code, agent work",
+   "几万道题（Tülu 3 用了 29,946 道）",
+   "Tens of thousands (Tülu 3 used 29,946)"
+  ],
+  [
+   "同步蒸馏",
+   "On-policy distillation",
+   "OPD",
+   "一个更强的老师",
+   "A stronger teacher",
+   "把大模型的本事教给小模型",
+   "Passing a large model's skill to a small one",
+   "训练步数比强化学习少 7 到 10 倍",
+   "7 to 10 times fewer steps than RL"
+  ]
+ ],
+ "ladder": [
+  [
+   "写好提示词，接上资料库",
+   "Better prompts and retrieval",
+   "不用显卡",
+   "No GPUs",
+   "先做这步。多数需求到这里就够了。",
+   "Start here. Most needs stop here."
+  ],
+  [
+   "低秩微调",
+   "LoRA fine-tuning",
+   "1 张显卡",
+   "1 GPU",
+   "有几百条以上的好样例，提示词已经改不动了。",
+   "You have hundreds of good examples and prompts no longer help."
+  ],
+  [
+   "托管的训练服务",
+   "Hosted training service",
+   "不用自己的显卡",
+   "None of your own",
+   "想用几千亿参数的底座，又不想管机器。",
+   "You want a very large base model without running machines."
+  ],
+  [
+   "单机强化学习",
+   "RL on one machine",
+   "8 张显卡",
+   "8 GPUs",
+   "答案能自动判对错，模型在 40 亿到 140 亿参数之间。",
+   "Answers can be checked automatically; models of 4 to 14 billion parameters."
+  ],
+  [
+   "多机异步强化学习",
+   "Asynchronous RL on many machines",
+   "几十张起",
+   "Dozens and up",
+   "出题的机器喂不饱训练的机器时才需要。",
+   "Only once generating answers holds up training."
+  ],
+  [
+   "前沿规模",
+   "Frontier scale",
+   "几百到几千张",
+   "Hundreds to thousands",
+   "全球只有少数实验室在做，其他人直接用它们开放的模型更划算。",
+   "A handful of labs. Everyone else is better off using their open weights."
+  ]
+ ],
+ "post_src": [
+  [
+   "https://georgianailab.substack.com/p/the-state-of-post-training-systems",
+   "后训练系统现状，2026 年 12 月",
+   "The state of post-training systems, December 2026"
+  ],
+  [
+   "https://thinkingmachines.ai/blog/lora/",
+   "LoRA 与完整微调的对比实验",
+   "LoRA against full fine-tuning"
+  ],
+  [
+   "https://huggingface.co/blog/async-rl-training-landscape",
+   "16 个开源强化学习库的比较",
+   "Sixteen open RL libraries compared"
+  ],
+  [
+   "https://thinkingmachines.ai/blog/on-policy-distillation/",
+   "同步蒸馏",
+   "On-policy distillation"
+  ]
+ ],
+ "idle": [
+  [
+   "GLM-5",
+   "GLM-5",
+   74
+  ],
+  [
+   "Qwen3 235B",
+   "Qwen3 235B",
+   30
+  ]
+ ],
+ "deals": [
+  [
+   "Anthropic → 作者群体",
+   "Anthropic → authors",
+   "15 亿美元",
+   "$1.5B",
+   "版权和解，约 50 万本书，每本约 3,000 美元。2026 年 7 月 20 日法院最终批准。",
+   "Copyright settlement over about 500,000 books, some $3,000 each. Final approval on 20 July 2026.",
+   1500
+  ],
+  [
+   "OpenAI → 新闻集团",
+   "OpenAI → News Corp",
+   "超过 2.5 亿美元",
+   "over $250M",
+   "五年的内容授权。",
+   "Content licence for five years.",
+   250
+  ],
+  [
+   "Reddit 对外授权合计",
+   "Reddit, all licences",
+   "约 2.03 亿美元",
+   "about $203M",
+   "上市文件里披露的合同总额。",
+   "Total contract value in its listing papers.",
+   203
+  ],
+  [
+   "谷歌 → Reddit",
+   "Google → Reddit",
+   "每年约 6,000 万美元",
+   "about $60M a year",
+   "用帖子训练模型。",
+   "Posts for training.",
+   60
+  ]
+ ],
+ "cases": [
+  [
+   "2026-09-29",
+   "汤森路透诉 Ross",
+   "Thomson Reuters v. Ross",
+   "联邦第三巡回上诉法院判定，用 2,243 条 Westlaw 摘要训练竞争产品不算合理使用。这是第一个上诉法院判决。",
+   "The Third Circuit held that training a rival product on 2,243 Westlaw headnotes was not fair use, the first appeals ruling.",
+   "n"
+  ],
+  [
+   "2026-07-20",
+   "作者诉 Anthropic",
+   "Bartz v. Anthropic",
+   "因为下载盗版书，和解赔 15 亿美元。训练本身是否侵权没有定论。",
+   "$1.5 billion settlement over pirated books. Whether training itself infringes was left open.",
+   "n"
+  ],
+  [
+   "2025-11-04",
+   "盖蒂图片诉 Stability AI（英国）",
+   "Getty Images v. Stability AI (UK)",
+   "法院认为模型里没有存图片副本。盖蒂中途撤回了关于训练的主张。",
+   "The court found the model does not store copies. Getty had withdrawn its training claim.",
+   "y"
+  ],
+  [
+   "2025-06-25",
+   "作者诉 Meta",
+   "Kadrey v. Meta",
+   "就这一案的证据，法院认为训练属于合理使用。相关案件 2027 年 5 月开庭。",
+   "On that record the court found training to be fair use. Related suits go to trial in May 2027.",
+   "y"
+  ],
+  [
+   "",
+   "纽约时报诉 OpenAI",
+   "New York Times v. OpenAI",
+   "双方都已申请法院直接判决，还没有结果。",
+   "Both sides have asked for summary judgment; no ruling yet.",
+   "w"
+  ],
+  [
+   "",
+   "迪士尼诉 Midjourney",
+   "Disney v. Midjourney",
+   "还在取证。",
+   "In discovery.",
+   "w"
+  ]
+ ],
+ "env": [
+  [
+   "复制一个办公聊天软件",
+   "A replica of an office chat app",
+   "约 30 万美元",
+   "about $300,000"
+  ],
+  [
+   "复制一个网站",
+   "A replica of one website",
+   "约 2 万美元",
+   "about $20,000"
+  ],
+  [
+   "实验室按季度签的合同",
+   "A lab's contract, per quarter",
+   "六到七位数美元",
+   "six to seven figures"
+  ],
+  [
+   "企业卖出自己的历史数据",
+   "A company's own records",
+   "10 万到 400 万美元",
+   "$100,000 to $4 million"
+  ]
+ ],
+ "data_src": [
+  [
+   "https://datapacts.com",
+   "AI 训练数据诉讼跟踪",
+   "Training data case tracker"
+  ],
+  [
+   "https://origindatapartners.com/guides/rl-environment-companies",
+   "强化学习环境的价格",
+   "Prices of RL environments"
+  ],
+  [
+   "https://commoncrawl.org/blog",
+   "Common Crawl",
+   "Common Crawl"
+  ]
+ ],
+ "risk": [
+  [
+   "网络攻击",
+   "Cyber attacks",
+   "Critical",
+   "严重",
+   "在没有人帮忙的情况下，能对防护很好的真实系统造出可用的零日漏洞。",
+   "Can build working zero-day exploits against hardened real systems without human help."
+  ],
+  [
+   "生物和化学",
+   "Biology and chemistry",
+   "High",
+   "高",
+   "能帮新手走通已知的危险路径，还帮不了专家造出新东西。",
+   "Can help a novice along a known dangerous path, not an expert toward a new one."
+  ],
+  [
+   "AI 自我改进",
+   "AI self-improvement",
+   "High",
+   "高",
+   "能明显加快 AI 研究，还不能独立承担。",
+   "Speeds up AI research noticeably but cannot carry it alone."
+  ]
+ ],
+ "inject": [
+  [
+   "外部红队测试，试 1 次",
+   "Outside red team, 1 try",
+   0.51
+  ],
+  [
+   "外部红队测试，试 15 次",
+   "Outside red team, 15 tries",
+   4.09
+  ],
+  [
+   "浏览网页遇到新攻击，不加防护",
+   "New attacks while browsing, no safeguards",
+   1.9
+  ],
+  [
+   "浏览网页遇到新攻击，加上防护",
+   "New attacks while browsing, safeguards on",
+   0.3
+  ]
+ ],
+ "inject_prev": 10.5,
+ "steal": [
+  [
+   "阿里相关",
+   "Alibaba-linked",
+   151
+  ],
+  [
+   "月之暗面",
+   "Moonshot",
+   23
+  ],
+  [
+   "深度求索",
+   "DeepSeek",
+   12.1
+  ],
+  [
+   "智谱",
+   "Zhipu",
+   3.4
+  ]
+ ],
+ "laws": [
+  [
+   "2025-08-02",
+   "欧盟",
+   "EU",
+   "通用大模型要公开训练内容摘要、写技术文档。2026 年 8 月起，欧盟可以调查和处罚。",
+   "General-purpose models must publish a summary of training content and keep technical files. The EU has been able to investigate and fine since August 2026.",
+   1
+  ],
+  [
+   "2025-09-01",
+   "中国",
+   "China",
+   "AI 生成的文字、图片、声音和视频必须加标识。面向公众的服务还要先备案。",
+   "AI-made text, images, sound and video must be labelled. Public services also need to be registered first.",
+   1
+  ],
+  [
+   "2026-01-01",
+   "加州",
+   "California",
+   "年收入超过 5 亿美元的前沿开发商要公开安全框架，重大安全事故 15 天内上报（SB 53）。",
+   "Frontier developers with over $500 million of revenue must publish a safety framework and report serious incidents within 15 days (SB 53).",
+   1
+  ],
+  [
+   "2027-01-01",
+   "纽约",
+   "New York",
+   "RAISE 法案，要求和加州基本一致。",
+   "The RAISE Act, largely in line with California.",
+   0
+  ],
+  [
+   "2027-01-01",
+   "伊利诺伊",
+   "Illinois",
+   "SB 315，从 2028 年起还要接受审计。",
+   "SB 315, with audits from 2028.",
+   0
+  ],
+  [
+   "2027-12-02",
+   "欧盟",
+   "EU",
+   "招聘、信贷、教育等高风险用途的规则生效，比原计划晚了一年多。",
+   "Rules for high-risk uses such as hiring, credit and education, more than a year later than planned.",
+   0
+  ]
+ ],
+ "privacy": [
+  [
+   "ChatGPT",
+   "y",
+   "免费版、Plus、Pro 默认用于训练",
+   "Free, Plus and Pro train by default",
+   "设置 → 数据管理 → 关闭“为所有人改进模型”",
+   "Settings → Data controls → turn off Improve the model for everyone",
+   "删除后 30 天内清除",
+   "Removed within 30 days of deletion",
+   "https://help.openai.com/en/articles/7730893-data-controls-faq"
+  ],
+  [
+   "Claude",
+   "a",
+   "注册时由你选择，之后可以改",
+   "You choose at sign-up and can change it",
+   "设置 → 隐私 → 模型改进",
+   "Settings → Privacy → model improvement",
+   "删除后 30 天内清除；同意训练的最长去标识保存 5 年",
+   "Within 30 days of deletion; up to 5 years de-identified if you allow training",
+   "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+  ],
+  [
+   "Gemini",
+   "y",
+   "打开对话记录时会用于训练",
+   "Trains when chat history allows it",
+   "Gemini 历史记录 → 关闭用于训练，或用临时聊天",
+   "Gemini History → turn off training, or use temporary chats",
+   "默认 18 个月自动删除；人工看过的最长留 3 年",
+   "Auto-deletes after 18 months; chats seen by reviewers kept up to 3 years",
+   "https://support.google.com/gemini/answer/13594961"
+  ],
+  [
+   "Grok",
+   "y",
+   "默认可能用于训练",
+   "May be used by default",
+   "设置 → 数据 → 关闭“改进模型”，或用私密聊天",
+   "Settings → Data → turn off Improve the model, or use Private Chat",
+   "私密聊天 30 天内删除",
+   "Private chats deleted within 30 days",
+   "https://x.ai/legal/faq"
+  ],
+  [
+   "DeepSeek",
+   "y",
+   "隐私政策写明会用于训练，可以选择退出",
+   "The policy says it trains; you may opt out",
+   "设置 → 数据管理 → 关闭“用于改进模型”",
+   "Settings → Data controls → turn off model improvement",
+   "存在中国的服务器上，按需要保留",
+   "Kept on servers in China for as long as needed",
+   "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+  ],
+  [
+   "Mistral Vibe",
+   "y",
+   "默认用于训练，企业版除外",
+   "Trains by default, except Enterprise",
+   "设置里关闭“允许用我的对话训练”",
+   "Turn off training on your interactions in settings",
+   "数据默认存在欧盟，删除对话后清除",
+   "Kept in the EU by default until you delete it",
+   "https://help.mistral.ai"
+  ]
+ ],
+ "safe_src": [
+  [
+   "https://deploymentsafety.openai.com/gpt-ada",
+   "OpenAI GPT-Ada 系统说明",
+   "OpenAI GPT-Ada system card"
+  ],
+  [
+   "https://www.anthropic.com/claude-opus-5-6-system-card",
+   "Claude Opus 5.6 系统说明",
+   "Claude Opus 5.6 system card"
+  ],
+  [
+   "https://thehackernews.com/2026/09/anthropic-says-seven-china-based-ai.html",
+   "蒸馏攻击报道",
+   "Report on distillation attacks"
+  ],
+  [
+   "https://www.regulation-ai.eu/en/omnibus/",
+   "欧盟 AI 法案时间表",
+   "EU AI Act timetable"
+  ],
+  [
+   "https://www.aei.org/research-products/report/regulating-the-frontier-how-california-new-york-and-illinois-are-governing-the-most-powerful-ai-models/",
+   "美国三个州的前沿模型法律",
+   "Three US state laws"
+  ]
+ ],
+ "infra_src": [
+  [
+   "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+   "英伟达 2027 财年三季报",
+   "Nvidia results, Q3 fiscal 2027"
+  ],
+  [
+   "https://openrouter.ai/models",
+   "OpenRouter 价格",
+   "OpenRouter prices"
+  ],
+  [
+   "https://epoch.ai/data/machine-learning-hardware",
+   "Epoch AI 芯片数据",
+   "Epoch AI chip data"
+  ]
+ ]
+}

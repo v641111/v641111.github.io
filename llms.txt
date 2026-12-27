@@ -74,7 +74,18 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [数据中心用电影响](https://zxcapitalgroup.com/zh/industry/power/demand.html): 占全国和各州用电的比例，与居民电价涨幅的相关性，得州与 PJM 的需求预测，中国数据中心用电，用电计算器
 - [新增电力供给](https://zxcapitalgroup.com/zh/industry/power/supply.html): 美国 2026 年计划新增装机，燃气轮机三大厂排单，核电重启与签约，变压器价格
 - [电力股](https://zxcapitalgroup.com/zh/industry/power/stocks.html): 近 30 只发电商、设备、电力公司、核电与储能、A股电力股的涨跌、估值和市值
-- [大模型开发](https://zxcapitalgroup.com/zh/industry/llm/): 全流程：算力、数据、训练步骤、评估、训练成本与推理价格（Epoch AI、OpenRouter 数据）
+- [大模型开发](https://zxcapitalgroup.com/zh/industry/llm/): 近 300 个大模型的综合能力分数按发布日期排开，和排名、更新速度、旗舰模型、开源模型、预训练、后训练、数据、推理、多模态、安全、前沿技术十一个板块各一句结论，每日更新
+- [大模型排名](https://zxcapitalgroup.com/zh/industry/llm/ranking.html): 前 25 名的综合分和误差范围，十项测试分开比较，九个用户投票榜，文字榜第一换过几次手
+- [大模型更新速度](https://zxcapitalgroup.com/zh/industry/llm/pace.html): 过去一年各家发布和刷新自己纪录的日期，最高分每年涨多少，模型能独立完成多长时间的工作
+- [旗舰模型价格](https://zxcapitalgroup.com/zh/industry/llm/flagship.html): 17 家公司最强模型的综合分、每百万 token 价格和上下文，同样能力的最低价，按自己用量算账单
+- [开源模型](https://zxcapitalgroup.com/zh/industry/llm/open.html): 开源比闭源晚几个月，24 个最强可下载模型的参数、显存要求和协议，各家下载量
+- [预训练和训练成本](https://zxcapitalgroup.com/zh/industry/llm/training.html): 历年训练计算量，七个步骤，最贵的十次训练，用了多少芯片和天数
+- [微调与后训练](https://zxcapitalgroup.com/zh/industry/llm/posttrain.html): RLHF、DPO、GRPO、同步蒸馏四代方法，SFT 和 LoRA 怎么选，什么时候值得自己训练
+- [训练数据](https://zxcapitalgroup.com/zh/industry/llm/data.html): 各模型用了多少 token，授权和版权和解金额，相关诉讼结果，强化学习环境的价格
+- [推理与基建](https://zxcapitalgroup.com/zh/industry/llm/infra.html): 缓存折扣、专家混合、量化、投机解码，主要 AI 芯片的算力、显存、带宽对比
+- [多模态](https://zxcapitalgroup.com/zh/industry/llm/multimodal.html): 各家模型能看图、看视频、听声音、画图、说话的对照表，图片和视频投票榜
+- [大模型安全与隐私](https://zxcapitalgroup.com/zh/industry/llm/safety.html): ChatGPT、Claude、Gemini、Grok、DeepSeek、Mistral 是否用对话训练和怎么关掉，提示词注入成功率，各国法律
+- [大模型前沿技术](https://zxcapitalgroup.com/zh/industry/llm/frontier.html): 稀疏注意力、循环结构、查表记忆、扩散语言模型、世界模型等 14 项新技术，哪些模型在用
 - [特斯拉](https://zxcapitalgroup.com/zh/industry/tesla/): 特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新
 - [特斯拉 Robotaxi](https://zxcapitalgroup.com/zh/industry/tesla/robotaxi.html): 每天在运营的车辆数、每周新增、各城市数量、登记量、车费与 UberX 对比、上报的事故
 - [特斯拉估值拆解](https://zxcapitalgroup.com/zh/industry/tesla/valuation.html): 按业务设定销量、利润率和市盈率，算出占现在市值的比例；历史市销率，与六家车企的市值对比

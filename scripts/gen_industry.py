@@ -418,7 +418,7 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型开发”页讲模型本身怎样训练出来、花多少钱。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗。",
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。另设特斯拉专页，跟踪 Robotaxi 和 FSD 的落地进度；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗。",
              "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. A Tesla page follows robotaxi and FSD as they roll out, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
@@ -448,9 +448,9 @@ def hub_page(lang, M, HI):
         e = int(math.floor(math.log10(tm["flop"])))
         cards.append((f"{p}/industry/llm/", fig([ym_[k] for k in sorted(ym_)], "#22d3ee", f"{tm['flop'] / 10 ** e:.1f}e{e} FLOP",
                       T(zh, f"已知最大训练算力 · {tm['name']}", f"Largest known training run · {tm['name']}"), bars=True, log=True),
-                      T(zh, "大模型开发", "Building LLMs"),
-                      T(zh, "算力、数据和代码，预训练、后训练和对齐各步骤，评估方法，训练成本与推理价格。",
-                        "Compute, data and code; pre-training, post-training and alignment; evaluation; training cost and serving prices.")))
+                      T(zh, "大模型", "Large Models"),
+                      T(zh, "模型排名、更新速度、旗舰和开源模型，训练、微调、数据、推理、多模态、安全与隐私，最新技术。",
+                        "Rankings, release pace, flagship and open models; training, fine-tuning, data, inference, multimodal, safety and privacy; new techniques.")))
     cards.append((f"{p}/industry/memory/", fig(X["all"], "#00dc82", f"{xv:,.0f}", T(zh, f"珍兴资本存储价格指数 · {ym(M['months'][0], zh)} = 100", f"ZX Memory Price Index · {M['months'][0]} = 100"), log=True),
                   T(zh, "存储芯片", "Memory chips"),
                   T(zh, f"DRAM、NAND、HBM 三类产品，{len(P)} 个品项近两年逐月价格。", f"DRAM, NAND and HBM, with two years of monthly prices for {len(P)} products.")))
