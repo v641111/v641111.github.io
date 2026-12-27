@@ -5,7 +5,9 @@ name: Refresh industry research
 # and yfinance (state prices, forecasts and events are hand-kept in
 # content/power.json). /industry/ai/: update_compute.py reads SEC filings, Epoch AI,
 # Azure and Oracle price lists, East Money and yfinance (contracts, guidance, rental
-# averages and news are hand-kept in content/compute.json). /optical/: update_industry_ai.py
+# averages and news are hand-kept in content/compute.json). /industry/macro/: update_macro.py
+# reads FRED, East Money, the World Bank, BIS, ECB, BoJ, the US Treasury and yfinance (the Fed's
+# projections and the release calendar are hand-kept in content/macro.json). /optical/: update_industry_ai.py
 # pulls Epoch AI data centres, SEC capex and revenue, East Money filings, FRED
 # power prices and yfinance baskets. /industry/tesla/: update_tesla.py reads
 # robotaxilog.com, CnEVPost (CPCA) and ACEA's monthly PDFs.

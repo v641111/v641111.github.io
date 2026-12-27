@@ -271,6 +271,7 @@ LLMS_DESC = {
     "/industry/tesla/": "特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新",
     "/industry/commodities/": "23 种大宗商品（能源、贵金属、工业金属、粮食、软商品和牲畜）从一周到十年的涨跌、历年排行、扣除通胀后的历史位置，和白银、石油、天然气、铜、其他金属、粮食、咖啡等软商品七个板块各一句结论，每日更新",
     "/industry/spacex/": "SpaceX（SPCX）股价与各业务收入，和火箭发射、星舰、星链、AI 算力、财报、估值拆解、解禁和马斯克、太空概念股八个板块各一句结论，每日更新",
+    "/industry/macro/": "美国经济现在处在增长和物价的哪一格（1948 年以来每个季度），和 M2、印钱与 GDP、利率周期、各国央行、通胀、GDP、政府债务、就业与衰退、资产表现、中国宏观十个板块各一句结论，附经济数据公布日历，每日更新",
     "/industry/biotech/": "全球药企约 1.2 万项在研新药试验，按 14 类疾病和 11 类技术画成一张版图，和重磅药、减肥药、技术路线、中国创新药、新药审批、并购与授权、CRO/CDMO、创新药股票各一句结论，每日更新",
     "/industry/cancer-vaccine/": "27 个癌种的五年生存率与各疫苗项目最新临床结果（不构成医疗建议）",
     "/cards/": "48 张美国信用卡按第一年价值排行，公式和点数估值公开；另有银行账户、里程、酒店和新手指南",
@@ -345,6 +346,17 @@ LLMS_SUB = {"/green-card/": [
     ("valuation.html", "SpaceX 估值拆解", "按业务设定用户、算力、利润率和市盈率，算出占现在市值的比例"),
     ("unlock.html", "SpaceX 解禁时间表", "每次解禁的日期、股数和之后股价变化，马斯克持股与奖励，纳入纳斯达克 100 和标普 500 的时间"),
     ("peers.html", "太空概念股", "17 只火箭、卫星和太空服务股票的涨跌、估值和市值，谁持有 SpaceX")],
+    "/industry/macro/": [
+    ("money.html", "M2 和印钱", "美国 M2 总量和增速（1959 年起），疫情后钱去了哪里，美联储资产负债表，中美欧日 M2 对比"),
+    ("money-gdp.html", "印钱和 GDP 的关系", "每个年代多印的钱变成了增长还是通胀，货币流通速度，M2 领先物价多久，114 个国家的对比"),
+    ("rates.html", "美联储利率周期", "1983 年以来每一轮加息和降息的时间、幅度，之后标普 500 的走势，收益率曲线，房贷利率，美联储预测"),
+    ("central-banks.html", "各国央行利率", "20 家央行的利率、近一年变化和最近一次变动，美日利差，实际有效汇率"),
+    ("inflation.html", "通胀", "1914 年以来的美国物价，CPI、核心 CPI 和核心 PCE，各类商品涨幅，以前的钱现在值多少的计算器"),
+    ("gdp.html", "GDP 和增长", "1960 年以来 GDP 前十名的变化，中国和日本相当于美国的比例，前二十大经济体的增长和人均"),
+    ("debt.html", "政府债务", "美国国债总额、利息占收入、赤字、谁持有美债，各国政府、企业和居民债务，债务比例计算器"),
+    ("jobs.html", "就业和衰退", "六个衰退信号的读数，失业率、新增就业、工资，1948 年以来 12 次衰退的长度和股市跌幅"),
+    ("assets.html", "宏观和资产", "增长和物价四种组合下股票、国债、黄金、现金的年化涨幅，加息和降息期间的表现，股市市值占 GDP"),
+    ("china.html", "中国宏观", "出口、零售、CPI、PPI、M1、M2、LPR、存款准备金率、GDP 和 PMI")],
     "/industry/tesla/": [
     ("robotaxi.html", "特斯拉 Robotaxi", "每天在运营的车辆数、每周新增、各城市数量、登记量、车费与 UberX 对比、上报的事故"),
     ("valuation.html", "特斯拉估值拆解", "按业务设定销量、利润率和市盈率，算出占现在市值的比例；历史市销率，与六家车企的市值对比"),
@@ -388,7 +400,7 @@ def llms(posts):
     t = LLMS_HEAD + llms_sections()
     t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
     # sections the menu inside the pages does not have
-    for h, a in (("/industry/biotech/", "创新药"), ("/industry/commodities/", "大宗商品"), ("/industry/spacex/", "SpaceX")):
+    for h, a in (("/industry/biotech/", "创新药"), ("/industry/commodities/", "大宗商品"), ("/industry/spacex/", "SpaceX"), ("/industry/macro/", "宏观经济")):
         t += f"\n## {a}\n- [{a}总览](https://zxcapitalgroup.com/zh{h}): {LLMS_DESC[h]}\n" + "".join(f"- [{b}](https://zxcapitalgroup.com/zh{h}{n}): {x}\n" for n, b, x in LLMS_SUB[h])
     t += f"\n## FIRE\n- [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): {LLMS_DESC['/calculator/fire-cashflow.html']}\n"
     t += "\n## 美股板块龙头\n- [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n"

@@ -418,8 +418,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。特斯拉和 SpaceX 各有一组专页，“大宗商品”板块跟踪白银、石油、铜和粮食；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. Tesla and SpaceX each have a set of pages, the commodities section follows silver, oil, copper and grains, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。特斯拉和 SpaceX 各有一组专页，“大宗商品”板块跟踪白银、石油、铜和粮食；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗；“宏观经济”板块讲印钱、利率、通胀、国债和衰退。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. Tesla and SpaceX each have a set of pages, the commodities section follows silver, oil, copper and grains, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines. The macro section covers money, rates, inflation, debt and recessions.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -493,6 +493,15 @@ def hub_page(lang, M, HI):
         v = SX["y"]
         cards.append((f"{p}/industry/spacex/", fig(v[::max(1, len(v) // 40)] + [v[-1]], "#a684e6", f"${v[-1]:,.2f}", T(zh, f"SPCX 收盘价 · {SX['day']}", f"SPCX close · {SX['day']}")),
                       "SpaceX", T(zh, "火箭发射、星舰、星链、AI 算力、财报、估值拆解、解禁时间表和太空概念股。", "Launches, Starship, Starlink, AI computing, results, valuation, the unlock calendar and space stocks.")))
+    mp = os.path.join(ROOT, "data", "macro.json")
+    if os.path.exists(mp):
+        MA = json.load(open(mp, encoding="utf-8"))["fred"]["M2SL"]
+        v = [x for x in MA["v"][-240:] if x]
+        m_ = int(MA["s"][:4]) * 12 + int(MA["s"][5:7]) - 1 + len(MA["v"]) - 1
+        cards.append((f"{p}/industry/macro/", fig(v[::6] + [v[-1]], "#f2b56b", T(zh, f"{v[-1] / 1000:.1f} 万亿美元", f"${v[-1] / 1000:.1f}T"), T(zh, f"美国 M2 · {m_ // 12} 年 {m_ % 12 + 1} 月", f"US money supply (M2) · {m_ // 12}-{m_ % 12 + 1:02d}")),
+                      T(zh, "宏观经济", "Macro economy"),
+                      T(zh, "M2 和印钱、利率周期、各国央行、通胀、GDP、政府债务、衰退信号、资产表现和中国宏观。十一个页面，每日更新。",
+                        "Money supply, rate cycles, central banks, inflation, GDP, debt, recession signals, how assets did, and China. Eleven pages, updated daily.")))
     cp = os.path.join(ROOT, "data", "commodities.json")
     if os.path.exists(cp):
         CM = json.load(open(cp, encoding="utf-8"))["px"]

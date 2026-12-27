@@ -154,6 +154,19 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [SpaceX 解禁时间表](https://zxcapitalgroup.com/zh/industry/spacex/unlock.html): 每次解禁的日期、股数和之后股价变化，马斯克持股与奖励，纳入纳斯达克 100 和标普 500 的时间
 - [太空概念股](https://zxcapitalgroup.com/zh/industry/spacex/peers.html): 17 只火箭、卫星和太空服务股票的涨跌、估值和市值，谁持有 SpaceX
 
+## 宏观经济
+- [宏观经济总览](https://zxcapitalgroup.com/zh/industry/macro/): 美国经济现在处在增长和物价的哪一格（1948 年以来每个季度），和 M2、印钱与 GDP、利率周期、各国央行、通胀、GDP、政府债务、就业与衰退、资产表现、中国宏观十个板块各一句结论，附经济数据公布日历，每日更新
+- [M2 和印钱](https://zxcapitalgroup.com/zh/industry/macro/money.html): 美国 M2 总量和增速（1959 年起），疫情后钱去了哪里，美联储资产负债表，中美欧日 M2 对比
+- [印钱和 GDP 的关系](https://zxcapitalgroup.com/zh/industry/macro/money-gdp.html): 每个年代多印的钱变成了增长还是通胀，货币流通速度，M2 领先物价多久，114 个国家的对比
+- [美联储利率周期](https://zxcapitalgroup.com/zh/industry/macro/rates.html): 1983 年以来每一轮加息和降息的时间、幅度，之后标普 500 的走势，收益率曲线，房贷利率，美联储预测
+- [各国央行利率](https://zxcapitalgroup.com/zh/industry/macro/central-banks.html): 20 家央行的利率、近一年变化和最近一次变动，美日利差，实际有效汇率
+- [通胀](https://zxcapitalgroup.com/zh/industry/macro/inflation.html): 1914 年以来的美国物价，CPI、核心 CPI 和核心 PCE，各类商品涨幅，以前的钱现在值多少的计算器
+- [GDP 和增长](https://zxcapitalgroup.com/zh/industry/macro/gdp.html): 1960 年以来 GDP 前十名的变化，中国和日本相当于美国的比例，前二十大经济体的增长和人均
+- [政府债务](https://zxcapitalgroup.com/zh/industry/macro/debt.html): 美国国债总额、利息占收入、赤字、谁持有美债，各国政府、企业和居民债务，债务比例计算器
+- [就业和衰退](https://zxcapitalgroup.com/zh/industry/macro/jobs.html): 六个衰退信号的读数，失业率、新增就业、工资，1948 年以来 12 次衰退的长度和股市跌幅
+- [宏观和资产](https://zxcapitalgroup.com/zh/industry/macro/assets.html): 增长和物价四种组合下股票、国债、黄金、现金的年化涨幅，加息和降息期间的表现，股市市值占 GDP
+- [中国宏观](https://zxcapitalgroup.com/zh/industry/macro/china.html): 出口、零售、CPI、PPI、M1、M2、LPR、存款准备金率、GDP 和 PMI
+
 ## FIRE
 - [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): 像打牌一样规划每一年：上班、低薪轻松工作、不上班各几年，看每年收入、开支、税和净资产，算出最早几岁能停
 
