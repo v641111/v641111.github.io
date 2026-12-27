@@ -12,19 +12,22 @@ the "?". A reader who opens a new page in that time stores the OLD menu under th
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
-from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def live():
-    """Hash of the zx.js the site serves, and how many minutes ago it was deployed."""
+    """Hash of the zx.js the site serves, and how many minutes ago the file was last committed. The deploy time in the
+    response headers is no use here: every data push renews it."""
     q = urllib.request.Request(f"https://zxcapitalgroup.com/assets/zx/zx.js?check={time.time():.0f}", headers={"User-Agent": "static-site-build/1.0 (python-urllib)"})
     with urllib.request.urlopen(q, timeout=30) as r:
-        return hashlib.md5(r.read()).hexdigest()[:8], (time.time() - parsedate_to_datetime(r.headers["Last-Modified"]).timestamp()) / 60
+        on = hashlib.md5(r.read()).hexdigest()[:8]
+    t = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%ct", "--", "assets/zx/zx.js"], capture_output=True, text=True, check=True).stdout
+    return on, (time.time() - int(t)) / 60
 
 
 def main():
@@ -32,8 +35,8 @@ def main():
         js = f.read().replace(b"\r\n", b"\n")
     v = hashlib.md5(js).hexdigest()[:8].encode()
     on, age = live()
-    if on != v.decode() or age < 11:
-        sys.exit(f"not yet: the site serves {on}, deployed {age:.0f} minutes ago; push zx.js ({v.decode()}) alone and run this again 11 minutes after it is live")
+    if on != v.decode() or age < 20:  # a few minutes to deploy, then ten of GitHub's cache
+        sys.exit(f"not yet: the site serves {on}, committed {age:.0f} minutes ago; push zx.js ({v.decode()}) alone and run this again 20 minutes later")
     paths = {"/"} | set(re.findall(r"""['"](/[a-z0-9][\w\-/.]*?(?:/|\.html))(?:#[\w-]*)?['"]""", js.decode("utf-8")))
     n = seen = 0
     for p in sorted(paths):

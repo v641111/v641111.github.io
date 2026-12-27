@@ -20,5 +20,11 @@ f.addEventListener('submit',function(e){e.preventDefault();st.textContent='';
   /* what was typed stays in the form */
   st.textContent=x.s===429?T('留言太频繁了，请过一会儿再试。内容还在，没有丢。','Too many messages just now. Please try again later; your text is still here.')
    :T('没有发出去，请检查网络后再试一次。内容还在，没有丢。','It was not sent. Please check your connection and try again; your text is still here.')})});
+/* copy the address; where the clipboard is refused, select it so it can be copied by hand */
+var mc=$('mc'),ml=$('ml'),hit=function(k){if(window.gtag)gtag('event',k,{area:'content'})};
+mc.onclick=function(){var done=function(){mc.textContent=T('已复制','Copied');setTimeout(function(){mc.textContent=T('复制邮箱','Copy address')},2000)},
+ pick=function(){var r=document.createRange(),s=getSelection();r.selectNodeContents(ml);s.removeAllRanges();s.addRange(r)};
+ hit('contact_email_copy');if(navigator.clipboard)navigator.clipboard.writeText(mc.dataset.m).then(done,pick);else pick()};
+ml.addEventListener('click',function(){hit('contact_email_open')});
 $('again').onclick=function(){f.message.value='';t0=Date.now();$('ok').hidden=true;f.hidden=false;f.message.focus()};
 })();
