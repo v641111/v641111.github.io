@@ -11,8 +11,6 @@ import math
 import os
 import sys
 
-import openpyxl
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = 960
 FUEL = {"GAS": 0, "COAL": 1, "NUCLEAR": 2, "HYDRO": 3, "WIND": 4, "SOLAR": 5}  # everything else is 6
@@ -93,6 +91,7 @@ def states(fips):
 
 
 def main():
+    import openpyxl      # here, not above: the build machine imports this file for xy() and has no openpyxl
     wb = openpyxl.load_workbook(sys.argv[1], read_only=True)
     num = lambda v: float(v) if isinstance(v, (int, float)) else 0.0  # noqa: E731
     it = wb["ST23"].iter_rows(values_only=True)

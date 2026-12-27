@@ -58,7 +58,7 @@ class Sect:
         data = dict(js or {}, ch=ch or {}, file="zx-" + self.name)
         if alt:
             data["alt"] = alt
-        te.zx_ui.page(self.lang, title, desc if self.zh else desc[:300], path, f'<main class="tl {self.name}">{self.tabs(cur)}{body}</main>', self.name, data, cur if cur == self.base else "industry", ld,
+        te.zx_ui.page(self.lang, title, desc if self.zh else desc[:300], path, f'<main class="tl {self.name}">{self.tabs(cur)}{body}</main>', self.name, data, "industry", ld,
                       extra_js=("plot.js",), css=("btabs.css", "shr.css", "tesla.css", "sect.css"))
         return path
 

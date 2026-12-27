@@ -175,7 +175,7 @@ class Section:
         data = dict(js or {}, ch=ch or {}, file="zx-drugs", pc=PH, pn=[T("一期", "Phase 1"), T("二期", "Phase 2"), T("三期", "Phase 3")])
         if alt:
             data["alt"] = alt
-        zx_ui.page(self.lang, title, desc, path, f'<main class="bx tl">{tabs(self.lang, cur)}{body}</main>', "biotech", data, cur if cur == BASE else "industry", ld, extra_js=("plot.js",), css=("btabs.css", "shr.css", "tesla.css"), share=True)
+        zx_ui.page(self.lang, title, desc, path, f'<main class="bx tl">{tabs(self.lang, cur)}{body}</main>', "biotech", data, "industry", ld, extra_js=("plot.js",), css=("btabs.css", "shr.css", "tesla.css"), share=True)
         return path
 
     def end(self, links):
