@@ -1,0 +1,72 @@
+# US-listed stocks followed though in neither the S&P 500 nor the Nasdaq-100: ticker|name|GICS sector|GICS sub-industry
+TSM|TSMC|Information Technology|Semiconductors
+UMC|United Microelectronics|Information Technology|Semiconductors
+GFS|GlobalFoundries|Information Technology|Semiconductors
+SKHY|SK hynix|Information Technology|Semiconductors
+ASX|ASE Technology|Information Technology|Semiconductors
+NVT|nVent Electric|Industrials|Electrical Components & Equipment
+IREN|IREN|Information Technology|Internet Services & Infrastructure
+SAP|SAP|Information Technology|Application Software
+ZS|Zscaler|Information Technology|Systems Software
+MDB|MongoDB|Information Technology|Internet Services & Infrastructure
+FIG|Figma|Information Technology|Application Software
+ANT|Anthropic|Information Technology|Application Software
+IONQ|IonQ|Information Technology|Technology Hardware, Storage & Peripherals
+RGTI|Rigetti Computing|Information Technology|Technology Hardware, Storage & Peripherals
+QBTS|D-Wave Quantum|Information Technology|Technology Hardware, Storage & Peripherals
+NXT|Nextpower|Industrials|Electrical Components & Equipment
+SONY|Sony|Consumer Discretionary|Consumer Electronics
+BABA|Alibaba|Consumer Discretionary|Broadline Retail
+JD|JD.com|Consumer Discretionary|Broadline Retail
+CPNG|Coupang|Consumer Discretionary|Broadline Retail
+SE|Sea|Consumer Discretionary|Broadline Retail
+TCOM|Trip.com|Consumer Discretionary|Hotels, Resorts & Cruise Lines
+ONON|On Holding|Consumer Discretionary|Footwear
+RIVN|Rivian|Consumer Discretionary|Automobile Manufacturers
+LCID|Lucid|Consumer Discretionary|Automobile Manufacturers
+TM|Toyota|Consumer Discretionary|Automobile Manufacturers
+HMC|Honda|Consumer Discretionary|Automobile Manufacturers
+STLA|Stellantis|Consumer Discretionary|Automobile Manufacturers
+NIO|NIO|Consumer Discretionary|Automobile Manufacturers
+XPEV|XPeng|Consumer Discretionary|Automobile Manufacturers
+LI|Li Auto|Consumer Discretionary|Automobile Manufacturers
+SPOT|Spotify|Communication Services|Movies & Entertainment
+PINS|Pinterest|Communication Services|Interactive Media & Services
+SNAP|Snap|Communication Services|Interactive Media & Services
+BIDU|Baidu|Communication Services|Interactive Media & Services
+BILI|Bilibili|Communication Services|Interactive Media & Services
+TME|Tencent Music|Communication Services|Interactive Media & Services
+NTES|NetEase|Communication Services|Interactive Home Entertainment
+LYFT|Lyft|Industrials|Passenger Ground Transportation
+GRAB|Grab|Industrials|Passenger Ground Transportation
+UL|Unilever|Consumer Staples|Personal Care Products
+BTI|British American Tobacco|Consumer Staples|Tobacco
+NVO|Novo Nordisk|Health Care|Pharmaceuticals
+AZN|AstraZeneca|Health Care|Pharmaceuticals
+NVS|Novartis|Health Care|Pharmaceuticals
+TEM|Tempus AI|Health Care|Health Care Technology
+FUTU|Futu|Financials|Investment Banking & Brokerage
+CRCL|Circle|Financials|Transaction & Payment Processing Services
+HSBC|HSBC|Financials|Diversified Banks
+NU|Nu Holdings|Financials|Diversified Banks
+SOFI|SoFi|Financials|Consumer Finance
+KLAR|Klarna|Financials|Transaction & Payment Processing Services
+SHEL|Shell|Energy|Integrated Oil & Gas
+TTE|TotalEnergies|Energy|Integrated Oil & Gas
+CCJ|Cameco|Energy|Coal & Consumable Fuels
+UUUU|Energy Fuels|Energy|Coal & Consumable Fuels
+OKLO|Oklo|Utilities|Electric Utilities
+ASTS|AST SpaceMobile|Communication Services|Wireless Telecommunication Services
+AEM|Agnico Eagle|Materials|Gold
+BHP|BHP|Materials|Diversified Metals & Mining
+RIO|Rio Tinto|Materials|Diversified Metals & Mining
+VALE|Vale|Materials|Diversified Metals & Mining
+SCCO|Southern Copper|Materials|Copper
+SQM|SQM|Materials|Specialty Chemicals
+MP|MP Materials|Materials|Diversified Metals & Mining
+USAR|USA Rare Earth|Materials|Diversified Metals & Mining
+BEKE|KE Holdings|Real Estate|Real Estate Services
+RBLX|Roblox|Communication Services|Interactive Home Entertainment
+# left the S&P 500, page kept up to date
+ARE|Alexandria Real Estate|Real Estate|Office REITs
+MOS|Mosaic|Materials|Fertilizers & Agricultural Chemicals

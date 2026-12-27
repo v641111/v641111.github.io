@@ -1,0 +1,51 @@
+/* Sector leaders (scripts/gen_leaders.py): the overview and one page per sector. First, second and third are violet, sky and amber. */
+.lh{padding:104px var(--pad) 0}.bc{font-size:var(--s1);color:var(--dim)}.bc a:hover{color:var(--tx)}
+.lh h1{margin-top:10px}
+.ldr>section{padding:clamp(36px,4.5vw,64px) var(--pad)}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.sc a{padding:6px 16px;border:1px solid var(--rule);border-radius:var(--r3);font-size:var(--s2);color:var(--mid);white-space:nowrap}.sc a:hover{border-color:var(--dim);color:var(--tx)}
+.sc a[aria-current]{background:var(--tx);border-color:var(--tx);color:var(--ink);font-weight:500}
+.k0{--k:var(--violet)}.k1{--k:var(--sky)}.k2{--k:var(--amber)}.k3{--k:#4a4d86}
+
+/* overview: every industry with its three leaders */
+.map .sub{max-width:56em}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 28px;margin-top:26px;scroll-margin-top:84px}
+.sr h3 a:hover{color:var(--sky)}.sr h3 .shr{margin-top:8px;font-family:inherit}
+.lt{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(3,minmax(0,1fr));gap:3px}
+.lt a{min-height:44px;display:flex;align-items:center;padding:4px 12px;font-size:var(--s2);line-height:1.3}
+.lt .s{color:var(--mid);padding-left:0}.lt .s:hover{color:var(--sky)}
+.lt .c{justify-content:space-between;gap:8px;background:#323560;color:#fff;border-radius:var(--r1)}.lt .c:hover{outline:2px solid var(--tx);outline-offset:-2px}
+.lt .c b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lt .c span{white-space:nowrap}
+.mu ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 40px;margin-top:28px}
+.mu li{display:grid;grid-template-columns:1fr auto;border-top:2px solid var(--ltx);padding-top:12px;align-items:baseline}
+.mu b{font-size:var(--s4)}.mu span{margin-left:8px;font-size:var(--s2);color:var(--ltm)}.mu i{font-style:normal;font-size:var(--s2);font-weight:700;color:#5a3fb0}.mu p{grid-column:1/3;color:var(--ltm);font-size:var(--s2)}
+
+/* one sector */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px;margin-top:30px}
+.toc a{border-top:1px solid var(--rule);padding:10px 0 14px;line-height:1.45}.toc span{display:block;font-size:var(--s2);color:var(--mid)}.toc b{font-size:var(--s3)}.toc a:hover b{color:var(--sky)}
+.ldr>.sb{padding-bottom:clamp(16px,2vw,28px);scroll-margin-top:52px}.sb .hd{align-items:center}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(32px,5vw,80px);margin-top:12px;color:var(--mid)}
+.in b{color:var(--tx);margin-right:10px}
+.pd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pd article{display:flex;flex-direction:column;background:var(--ink2);border-radius:var(--r2);padding:18px 22px 16px;box-shadow:inset 0 3px var(--k);overflow:hidden}
+.rk{font-size:var(--s2);font-weight:700;color:var(--k)}
+.pd h3{font-size:var(--s5);line-height:1.25;margin-top:2px}.pd h3 a:hover{color:var(--sky)}.pd h3 span{font-size:var(--s2);font-weight:500;color:var(--dim);margin-left:10px}
+.pd .wt{margin-top:6px;font-size:var(--s2);line-height:1.6;color:var(--mid)}
+.bg{margin:16px 0 14px;padding:14px 0;border:solid var(--rule);border-width:1px 0}.bg b{font-size:var(--s5);line-height:1.2;margin-right:10px}.bg small{font-size:var(--s2);color:var(--mid)}
+.bg p{display:flex;flex-wrap:wrap;gap:0 18px;font-size:var(--s2);color:var(--mid);margin-top:4px}
+.pd dl{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:var(--s2);line-height:1.6;margin-bottom:16px}.pd dt{color:var(--dim)}
+.ft{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font-size:var(--s2);font-weight:600}.ft small{display:block;font:400 var(--s1) 'Noto Sans SC',sans-serif;color:var(--dim)}.ft i{font-style:normal}
+.cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,5vw,80px);margin-top:28px}
+.cp h4{font-size:var(--s3)}.ll{font-size:var(--s2);color:var(--mid);min-height:24px}.lgs{display:flex;flex-wrap:wrap;gap:2px 18px}.lgs i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--k);margin-right:7px;vertical-align:middle}
+.br{margin-top:14px;font-size:var(--s2)}.br>div{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr minmax(92px,auto);gap:12px;align-items:center;min-height:32px}
+.br em{display:inline-block;width:20px;font:500 var(--s2) var(--num);color:var(--dim)}.br a:hover{color:var(--sky)}.br u{height:12px}.br u i{display:block;height:100%;border-radius:2px;background:var(--k)}.br b{text-align:right;font-weight:600;white-space:nowrap}
+.ln{display:block;width:100%;height:210px;margin-top:8px;touch-action:pan-y}.ln text{font-family:var(--num);font-size:12px;fill:var(--dim)}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px);align-items:center}
+.nx a{border-top:2px solid var(--violet);padding-top:14px}.nx a small{display:block;color:var(--mid);font-size:var(--s2)}.nx a b{display:block;font-size:var(--s5);font-weight:900;line-height:1.3}.nx a span{font-size:var(--s2);color:var(--mid)}.nx a:hover b{color:var(--sky)}
+
+@media(min-width:1101px){.pd article{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+@media(max-width:1100px){.pd{grid-template-columns:minmax(0,1fr)}.pd dl{margin-bottom:12px}}
+@media(max-width:860px){.lh{padding-top:88px}.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--pad));padding-right:var(--pad)}
+ .sr{grid-template-columns:minmax(0,1fr);margin-top:30px}.sr h3{margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+ .lt{grid-template-columns:repeat(3,minmax(0,1fr))}.lt .s{grid-column:1/-1;min-height:32px;padding-top:10px}.lt .c{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:5px 9px;min-height:52px}.lt .c b{max-width:100%}
+ .in,.cp,.nx{grid-template-columns:minmax(0,1fr)}.toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.pd article{padding:16px 18px 14px}}

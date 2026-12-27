@@ -1,0 +1,2600 @@
+[
+ {
+  "id": "chips",
+  "n": [
+   "半导体",
+   "Chips"
+  ],
+  "d": [
+   "从设计、制造到设备，每个环节都被两三家公司控制。",
+   "From design to manufacturing to tools, two or three companies control each step."
+  ],
+  "subs": [
+   {
+    "id": "gpu",
+    "n": [
+     "AI 芯片",
+     "AI chips"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "NVDA",
+      [
+       "数据中心"
+      ]
+     ],
+     [
+      "AVGO",
+      [
+       "半导体解决方案"
+      ]
+     ],
+     [
+      "AMD",
+      [
+       "数据中心细分市场"
+      ]
+     ],
+     [
+      "MRVL",
+      [
+       "数据中心"
+      ]
+     ]
+    ],
+    "d": [
+     "训练大模型要成千上万颗芯片同时工作，赢家靠的是芯片、网络和软件整套方案。",
+     "Training a large model takes thousands of chips working together, so winners sell chips, networking and software as one system."
+    ],
+    "w": [
+     "云大厂每季公布的资本开支，和自研芯片的进度。",
+     "Cloud companies' quarterly capital spending and their progress on in-house chips."
+    ]
+   },
+   {
+    "id": "foundry",
+    "n": [
+     "晶圆代工",
+     "Foundries"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "TSM",
+      null
+     ],
+     [
+      "UMC",
+      null
+     ],
+     [
+      "GFS",
+      null
+     ]
+    ],
+    "d": [
+     "替别人生产芯片。先进制程投入太大，能跟上的只剩一两家。",
+     "Making chips for others. Leading-edge plants cost so much that only one or two companies keep up."
+    ],
+    "w": [
+     "先进制程的产能利用率和涨价消息。",
+     "Utilisation at the leading edge, and price rises."
+    ]
+   },
+   {
+    "id": "memory",
+    "n": [
+     "存储芯片",
+     "Memory"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "SKHY",
+      null
+     ],
+     [
+      "MU",
+      null
+     ],
+     [
+      "SNDK",
+      null
+     ]
+    ],
+    "d": [
+     "内存和闪存，像大宗商品一样看供需定价，AI 让高带宽内存供不应求。三星规模也很大，但不在美股上市。",
+     "DRAM and flash are priced like commodities; AI has made high-bandwidth memory scarce. Samsung is as large but not listed in the US."
+    ],
+    "w": [
+     "DRAM 和闪存的合约价，见本站存储板块。",
+     "DRAM and flash contract prices, tracked in our memory section."
+    ]
+   },
+   {
+    "id": "equipment",
+    "n": [
+     "芯片设备",
+     "Chip equipment"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "ASML",
+      null
+     ],
+     [
+      "AMAT",
+      null
+     ],
+     [
+      "LRCX",
+      null
+     ],
+     [
+      "KLAC",
+      null
+     ]
+    ],
+    "d": [
+     "造芯片的机器。每个环节都有独门技术，芯片厂扩产就要先下单。",
+     "The machines that make chips. Each step has its specialist, and chipmakers must order before they expand."
+    ],
+    "w": [
+     "芯片厂的扩产计划和对中国的出口规则。",
+     "Chipmakers' expansion plans and export rules on China."
+    ]
+   },
+   {
+    "id": "analog",
+    "n": [
+     "模拟与汽车芯片",
+     "Analog and automotive"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "TXN",
+      null
+     ],
+     [
+      "ADI",
+      null
+     ],
+     [
+      "NXPI",
+      null
+     ],
+     [
+      "MCHP",
+      null
+     ]
+    ],
+    "d": [
+     "管电源、传感和控制，单价低、寿命长，生意细水长流。",
+     "They handle power, sensing and control: cheap, long-lived parts and steady business."
+    ],
+    "w": [
+     "工业和汽车客户的库存高低。",
+     "Inventories at industrial and automotive customers."
+    ]
+   },
+   {
+    "id": "eda",
+    "n": [
+     "设计软件与架构",
+     "Design software and architecture"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "ARM",
+      null
+     ],
+     [
+      "SNPS",
+      null
+     ],
+     [
+      "CDNS",
+      null
+     ]
+    ],
+    "d": [
+     "设计芯片离不开的工具和架构，客户换一次代价极高。",
+     "The tools and architecture every chip design needs, and very costly to switch."
+    ],
+    "w": [
+     "芯片设计项目数量和授权费率。",
+     "The number of chip designs under way, and royalty rates."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "infra",
+  "n": [
+   "AI 基建",
+   "AI infrastructure"
+  ],
+  "d": [
+   "芯片之外，AI 数据中心还要服务器、网络、供电、散热和土地。",
+   "Beyond chips, AI data centres need servers, networks, power, cooling and land."
+  ],
+  "subs": [
+   {
+    "id": "servers",
+    "n": [
+     "AI 服务器",
+     "AI servers"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "DELL",
+      null
+     ],
+     [
+      "HPE",
+      null
+     ],
+     [
+      "SMCI",
+      null
+     ]
+    ],
+    "d": [
+     "把芯片装成整柜服务器交付。订单巨大，但利润很薄。",
+     "They turn chips into finished racks. Orders are huge but margins thin."
+    ],
+    "w": [
+     "毛利率能不能守住，比收入增长更重要。",
+     "Whether margins hold matters more than sales growth."
+    ]
+   },
+   {
+    "id": "network",
+    "n": [
+     "网络设备",
+     "Networking"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "CSCO",
+      [
+       "网络"
+      ]
+     ],
+     [
+      "ANET",
+      null
+     ],
+     [
+      "CIEN",
+      null
+     ],
+     [
+      "HPE",
+      [
+       "校园与分校",
+       "路由",
+       "数据中心网络",
+       "安全/安防"
+      ]
+     ]
+    ],
+    "d": [
+     "上万颗 GPU 要靠交换机连成一台机器，网络越快，芯片越不浪费。英伟达也卖网络设备，规模很大，但和 GPU 成套卖，已算在 AI 芯片里。",
+     "Switches join thousands of GPUs into one machine; a faster network wastes fewer chips. Nvidia is also a large network seller, but it sells the gear with its chips, so it is counted under AI chips."
+    ],
+    "w": [
+     "以太网在 AI 集群里替代专用网络的速度。",
+     "How fast Ethernet replaces proprietary networks in AI clusters."
+    ]
+   },
+   {
+    "id": "optics",
+    "n": [
+     "光通信",
+     "Optics"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "GLW",
+      [
+       "光通信产品"
+      ]
+     ],
+     [
+      "COHR",
+      [
+       "数据中心和通信"
+      ]
+     ],
+     [
+      "LITE",
+      null
+     ]
+    ],
+    "d": [
+     "数据量太大，铜线不够用，机柜之间改用光纤和激光。",
+     "Copper cannot carry the traffic, so racks are linked with fibre and lasers."
+    ],
+    "w": [
+     "高速激光芯片的产能，见本站光模块板块。",
+     "Capacity for high-speed laser chips; see our optical page."
+    ]
+   },
+   {
+    "id": "power",
+    "n": [
+     "供电与散热",
+     "Power and cooling"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "VRT",
+      null
+     ],
+     [
+      "ETN",
+      null
+     ],
+     [
+      "NVT",
+      null
+     ]
+    ],
+    "d": [
+     "一个 GPU 机柜的耗电是普通机柜的十倍以上，供电和液冷成了瓶颈。",
+     "A GPU rack uses more than ten times the power of an ordinary one, making power and liquid cooling the bottleneck."
+    ],
+    "w": [
+     "在手订单和交货周期。",
+     "Order backlogs and delivery times."
+    ]
+   },
+   {
+    "id": "neocloud",
+    "n": [
+     "算力租赁",
+     "AI cloud rental"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "CRWV",
+      null
+     ],
+     [
+      "NBIS",
+      null
+     ],
+     [
+      "IREN",
+      [
+       "AI云服务收入",
+       "AI云租赁收入"
+      ]
+     ]
+    ],
+    "d": [
+     "借钱买 GPU 再租出去。合同长、增长快，但债务压力大。",
+     "They borrow to buy GPUs and rent them out: long contracts and fast growth, but heavy debt."
+    ],
+    "w": [
+     "大客户合同的履约进度和利息支出。",
+     "Delivery on large contracts, and interest costs."
+    ]
+   },
+   {
+    "id": "datacenter",
+    "n": [
+     "数据中心地产",
+     "Data-centre property"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "EQIX",
+      null
+     ],
+     [
+      "DLR",
+      null
+     ],
+     [
+      "IRM",
+      null
+     ]
+    ],
+    "d": [
+     "出租机房空间和电力，本质是房东，按年涨租。",
+     "Landlords of server space and power, raising rents each year."
+    ],
+    "w": [
+     "续租涨幅和新签约的电力容量。",
+     "Rent increases on renewal and newly leased power."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "software",
+  "n": [
+   "软件与 AI",
+   "Software and AI"
+  ],
+  "d": [
+   "云、企业软件和大模型。卖得越多，每多一个客户的成本越低。",
+   "Cloud, business software and AI models, where each extra customer costs little."
+  ],
+  "subs": [
+   {
+    "id": "cloud",
+    "n": [
+     "云计算",
+     "Cloud"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "AMZN",
+      [
+       "AWS"
+      ]
+     ],
+     [
+      "MSFT",
+      null
+     ],
+     [
+      "GOOGL",
+      [
+       "谷歌云"
+      ]
+     ],
+     [
+      "ORCL",
+      [
+       "云业务"
+      ]
+     ]
+    ],
+    "d": [
+     "把算力和存储租给全世界的公司。三大云占了市场约六成。",
+     "They rent computing and storage to the world's companies; the big three hold about 60% of the market."
+    ],
+    "w": [
+     "各家云业务增速和 AI 资本开支。",
+     "Growth at each cloud and its AI spending."
+    ],
+    "fixed": {
+     "MSFT": [
+      137800000000.0,
+      "2026 财年智能云部门收入",
+      "Intelligent Cloud, fiscal 2026"
+     ]
+    }
+   },
+   {
+    "id": "models",
+    "n": [
+     "AI 大模型",
+     "AI models"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "GOOGL",
+      null
+     ],
+     [
+      "ANT",
+      null
+     ],
+     [
+      "META",
+      null
+     ]
+    ],
+    "d": [
+     "训练最强的大模型，再通过 API、订阅或自家产品赚钱。这里只列上市公司，按公司整体市值排。",
+     "They train leading models and earn through APIs, subscriptions or their own products. Only listed companies, ranked by total market value."
+    ],
+    "w": [
+     "模型能力排名变化和算力开支。",
+     "Changes in model rankings, and computing bills."
+    ]
+   },
+   {
+    "id": "enterprise",
+    "n": [
+     "企业管理软件",
+     "Business software"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "SAP",
+      null
+     ],
+     [
+      "CRM",
+      null
+     ],
+     [
+      "NOW",
+      null
+     ],
+     [
+      "WDAY",
+      null
+     ]
+    ],
+    "d": [
+     "管财务、客户、人事和流程的系统，装上以后很难换。",
+     "Systems for finance, customers, staff and workflows, hard to replace once installed."
+    ],
+    "w": [
+     "AI 会减少软件席位，还是带来新收费。",
+     "Whether AI cuts seats or adds new charges."
+    ]
+   },
+   {
+    "id": "security",
+    "n": [
+     "网络安全",
+     "Cybersecurity"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "PANW",
+      null
+     ],
+     [
+      "CRWD",
+      null
+     ],
+     [
+      "FTNT",
+      null
+     ],
+     [
+      "ZS",
+      null
+     ]
+    ],
+    "d": [
+     "攻击越多，预算越难砍。客户想少用几家供应商，大平台受益。",
+     "More attacks make budgets hard to cut, and customers want fewer vendors, which favours big platforms."
+    ],
+    "w": [
+     "平台化客户数量和续约率。",
+     "Customers adopting whole platforms, and renewal rates."
+    ]
+   },
+   {
+    "id": "data",
+    "n": [
+     "数据与 AI 应用",
+     "Data and applied AI"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "PLTR",
+      null
+     ],
+     [
+      "SNOW",
+      null
+     ],
+     [
+      "DDOG",
+      null
+     ],
+     [
+      "MDB",
+      null
+     ]
+    ],
+    "d": [
+     "企业要用好 AI，先得把数据理顺，再接进业务流程。",
+     "To use AI well, companies first need their data in order and wired into operations."
+    ],
+    "w": [
+     "老客户每年多花多少钱。",
+     "How much more existing customers spend each year."
+    ]
+   },
+   {
+    "id": "creative",
+    "n": [
+     "设计与财税软件",
+     "Design and tax software"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "ADBE",
+      null
+     ],
+     [
+      "INTU",
+      null
+     ],
+     [
+      "ADSK",
+      null
+     ],
+     [
+      "FIG",
+      null
+     ]
+    ],
+    "d": [
+     "各自行业的标准工具，用户从入行就学它。",
+     "The standard tools of their trades, learned from day one."
+    ],
+    "w": [
+     "AI 工具会不会让新手绕开它们。",
+     "Whether AI tools let newcomers bypass them."
+    ]
+   },
+   {
+    "id": "quantum",
+    "n": [
+     "量子计算",
+     "Quantum computing"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "IONQ",
+      null
+     ],
+     [
+      "RGTI",
+      null
+     ],
+     [
+      "QBTS",
+      null
+     ]
+    ],
+    "d": [
+     "还在研发阶段，收入很小，股价主要看技术进展和融资。",
+     "Still in development with tiny revenue; prices follow technical news and fundraising."
+    ],
+    "w": [
+     "量子比特的错误率和账上现金。",
+     "Qubit error rates and cash in the bank."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "internet",
+  "n": [
+   "互联网",
+   "Internet"
+  ],
+  "d": [
+   "广告、电商、内容和出行。用户越多越好用，所以龙头很难被追上。",
+   "Ads, shopping, content and travel. More users make each service better, so leaders are hard to catch."
+  ],
+  "subs": [
+   {
+    "id": "ads",
+    "n": [
+     "数字广告",
+     "Digital ads"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "GOOGL",
+      [
+       "谷歌搜索及其他",
+       "YouTube广告",
+       "谷歌网络"
+      ]
+     ],
+     [
+      "META",
+      [
+       "广告"
+      ]
+     ],
+     [
+      "AMZN",
+      [
+       "广告服务"
+      ]
+     ]
+    ],
+    "d": [
+     "谁知道你想买什么，谁就能把广告卖得最贵。",
+     "Whoever knows what you want to buy can charge the most for ads."
+    ],
+    "w": [
+     "广告单价和点击量的变化。",
+     "Changes in ad prices and clicks."
+    ]
+   },
+   {
+    "id": "us-shop",
+    "n": [
+     "美国电商",
+     "US e-commerce"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "AMZN",
+      null
+     ],
+     [
+      "SHOP",
+      null
+     ],
+     [
+      "EBAY",
+      null
+     ]
+    ],
+    "d": [
+     "亚马逊自己做平台和物流，Shopify 帮别人开店，eBay 做二手和收藏。",
+     "Amazon runs the marketplace and logistics, Shopify equips other shops, eBay sells used goods and collectibles."
+    ],
+    "w": [
+     "美国线上销售增速和关税。",
+     "US online sales growth and tariffs."
+    ]
+   },
+   {
+    "id": "cn-shop",
+    "n": [
+     "中国电商",
+     "Chinese e-commerce"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "BABA",
+      null
+     ],
+     [
+      "PDD",
+      null
+     ],
+     [
+      "JD",
+      null
+     ]
+    ],
+    "d": [
+     "用户增长见顶，竞争转到低价、外卖闪购和出海。",
+     "User growth has peaked, so rivals fight over low prices, instant delivery and overseas markets."
+    ],
+    "w": [
+     "即时零售的补贴何时收窄。",
+     "When instant-delivery subsidies shrink."
+    ]
+   },
+   {
+    "id": "em-shop",
+    "n": [
+     "新兴市场电商",
+     "Emerging-market e-commerce"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "MELI",
+      null
+     ],
+     [
+      "SE",
+      null
+     ],
+     [
+      "CPNG",
+      null
+     ]
+    ],
+    "d": [
+     "在拉美、东南亚和韩国重走亚马逊的路：先建物流，再做支付和贷款。",
+     "They follow Amazon's path in Latin America, South-East Asia and Korea: logistics first, then payments and loans."
+    ],
+    "w": [
+     "消费贷的坏账率。",
+     "Bad-loan rates on consumer credit."
+    ]
+   },
+   {
+    "id": "cn-net",
+    "n": [
+     "中国内容与搜索",
+     "Chinese content and search"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "BIDU",
+      null
+     ],
+     [
+      "TME",
+      null
+     ],
+     [
+      "BILI",
+      null
+     ]
+    ],
+    "d": [
+     "靠内容吸引用户，再用会员和广告赚钱，最大的对手是短视频。",
+     "They draw users with content and earn from memberships and ads; short video is the main rival."
+    ],
+    "w": [
+     "付费会员数量和广告增速。",
+     "Paying members and ad growth."
+    ]
+   },
+   {
+    "id": "social",
+    "n": [
+     "社交媒体",
+     "Social media"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "META",
+      null
+     ],
+     [
+      "RDDT",
+      null
+     ],
+     [
+      "PINS",
+      null
+     ],
+     [
+      "SNAP",
+      null
+     ]
+    ],
+    "d": [
+     "用户免费用，时间卖给广告主。规模差距决定利润差距。",
+     "Free for users, whose time is sold to advertisers; scale decides profit."
+    ],
+    "w": [
+     "每天使用的人数和每个用户带来的收入。",
+     "Daily users and revenue per user."
+    ]
+   },
+   {
+    "id": "streaming",
+    "n": [
+     "流媒体与影视",
+     "Streaming and film"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "NFLX",
+      null
+     ],
+     [
+      "DIS",
+      null
+     ],
+     [
+      "SPOT",
+      null
+     ],
+     [
+      "SKYD",
+      null
+     ]
+    ],
+    "d": [
+     "内容成本固定，订阅用户越多越赚钱，中小平台只能合并。",
+     "Content costs are fixed, so more subscribers means more profit and small services merge."
+    ],
+    "w": [
+     "涨价之后用户流失多少。",
+     "How many users leave after price rises."
+    ]
+   },
+   {
+    "id": "rides",
+    "n": [
+     "出行与外卖",
+     "Rides and delivery"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "UBER",
+      null
+     ],
+     [
+      "DASH",
+      null
+     ],
+     [
+      "GRAB",
+      null
+     ],
+     [
+      "LYFT",
+      null
+     ]
+    ],
+    "d": [
+     "撮合乘客、骑手和商家，密度越高等待越短，本地第一名优势很大。",
+     "They match riders, couriers and shops; density shortens waits and rewards the local leader."
+    ],
+    "w": [
+     "无人出租车是合作伙伴还是对手。",
+     "Whether robotaxis become partners or rivals."
+    ]
+   },
+   {
+    "id": "travel",
+    "n": [
+     "在线旅游",
+     "Online travel"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "BKNG",
+      null
+     ],
+     [
+      "ABNB",
+      null
+     ],
+     [
+      "EXPE",
+      null
+     ],
+     [
+      "TCOM",
+      null
+     ]
+    ],
+    "d": [
+     "从每笔预订里抽佣金，最大开支是买流量。",
+     "They take a cut of each booking, and buying traffic is their largest cost."
+    ],
+    "w": [
+     "间夜量增速，和用户直接打开 App 的比例。",
+     "Growth in nights booked, and the share of direct visits."
+    ]
+   },
+   {
+    "id": "games",
+    "n": [
+     "游戏",
+     "Games"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "SONY",
+      [
+       "游戏及网络服务"
+      ]
+     ],
+     [
+      "NTES",
+      [
+       "游戏及相关增值服务"
+      ]
+     ],
+     [
+      "TTWO",
+      null
+     ],
+     [
+      "RBLX",
+      null
+     ]
+    ],
+    "d": [
+     "老游戏带来稳定现金流，新作决定增长。微软的游戏业务也很大，但不单独公布；腾讯不在美股主板上市。",
+     "Old titles bring steady cash and new ones drive growth. Microsoft's games arm is also large but not reported separately, and Tencent is not listed on a major US exchange."
+    ],
+    "w": [
+     "重磅新作的上线日期。",
+     "Release dates of major titles."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "consumer",
+  "n": [
+   "消费",
+   "Consumer"
+  ],
+  "d": [
+   "衣食住和日常开销。增长不快，但品牌和渠道能守住几十年。",
+   "Food, clothing and household basics: slow growth, but brands and shelf space last for decades."
+  ],
+  "subs": [
+   {
+    "id": "retail",
+    "n": [
+     "超市与会员店",
+     "Supermarkets and clubs"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "WMT",
+      null
+     ],
+     [
+      "COST",
+      null
+     ],
+     [
+      "TGT",
+      null
+     ],
+     [
+      "KR",
+      null
+     ]
+    ],
+    "d": [
+     "薄利多销，规模越大进货越便宜。广告和会员费正在变成主要利润来源。",
+     "High volume, thin margins and cheaper buying with scale; ads and memberships now drive profit."
+    ],
+    "w": [
+     "同店销售增速和会员续费率。",
+     "Same-store sales and membership renewals."
+    ]
+   },
+   {
+    "id": "home",
+    "n": [
+     "家装建材",
+     "Home improvement"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "HD",
+      null
+     ],
+     [
+      "LOW",
+      null
+     ],
+     [
+      "SHW",
+      null
+     ]
+    ],
+    "d": [
+     "美国房子越来越老，维修是刚需，大件装修看房贷利率。",
+     "American homes are ageing so repairs continue, while big projects depend on mortgage rates."
+    ],
+    "w": [
+     "二手房成交量和房贷利率。",
+     "Existing-home sales and mortgage rates."
+    ]
+   },
+   {
+    "id": "restaurants",
+    "n": [
+     "连锁餐饮",
+     "Restaurants"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "MCD",
+      null
+     ],
+     [
+      "SBUX",
+      null
+     ],
+     [
+      "YUM",
+      null
+     ],
+     [
+      "CMG",
+      null
+     ]
+    ],
+    "d": [
+     "加盟模式收租金和特许费，直营模式赚得多但成本也自己扛。",
+     "Franchisors collect rent and fees; companies that own restaurants earn more but carry the costs."
+    ],
+    "w": [
+     "同店客流，而不只是涨价带来的增长。",
+     "Same-store traffic, not just growth from price rises."
+    ]
+   },
+   {
+    "id": "drinks",
+    "n": [
+     "饮料",
+     "Drinks"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "KO",
+      null
+     ],
+     [
+      "PEP",
+      null
+     ],
+     [
+      "MNST",
+      null
+     ],
+     [
+      "KDP",
+      null
+     ]
+    ],
+    "d": [
+     "卖的是品牌和货架位置，成本很低，涨价能力强。",
+     "They sell brands and shelf space at low cost with strong pricing."
+    ],
+    "w": [
+     "销量增长，和只靠涨价的增长分开看。",
+     "Volume growth, separate from price rises."
+    ]
+   },
+   {
+    "id": "household",
+    "n": [
+     "日化用品",
+     "Household goods"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "PG",
+      null
+     ],
+     [
+      "UL",
+      null
+     ],
+     [
+      "CL",
+      null
+     ]
+    ],
+    "d": [
+     "牙膏、洗衣液这类东西经济再差也要买，股息稳定。",
+     "People buy toothpaste and detergent in any economy, so dividends are steady."
+    ],
+    "w": [
+     "自有品牌有没有抢走份额。",
+     "Whether store brands are taking share."
+    ]
+   },
+   {
+    "id": "sports",
+    "n": [
+     "运动服饰",
+     "Sportswear"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "NKE",
+      null
+     ],
+     [
+      "LULU",
+      null
+     ],
+     [
+      "DECK",
+      null
+     ],
+     [
+      "ONON",
+      null
+     ]
+    ],
+    "d": [
+     "品牌热度几年一轮回，新品牌靠一个爆款就能崛起。",
+     "Brand heat runs in cycles, and one hit can launch a newcomer."
+    ],
+    "w": [
+     "库存增速和打折力度。",
+     "Inventory growth and discounting."
+    ]
+   },
+   {
+    "id": "tobacco",
+    "n": [
+     "烟草",
+     "Tobacco"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "PM",
+      null
+     ],
+     [
+      "BTI",
+      null
+     ],
+     [
+      "MO",
+      null
+     ]
+    ],
+    "d": [
+     "卷烟销量年年下降，靠涨价和无烟产品维持利润，股息率高。",
+     "Cigarette volumes fall every year; price rises and smoke-free products sustain profit and high dividends."
+    ],
+    "w": [
+     "无烟产品收入占比。",
+     "The share of sales that is smoke-free."
+    ]
+   },
+   {
+    "id": "gadgets",
+    "n": [
+     "消费电子",
+     "Consumer electronics"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "AAPL",
+      null
+     ],
+     [
+      "SONY",
+      null
+     ],
+     [
+      "GRMN",
+      null
+     ]
+    ],
+    "d": [
+     "硬件一次卖掉，真正的利润来自配套服务和换机。",
+     "Hardware sells once; lasting profit comes from services and upgrades."
+    ],
+    "w": [
+     "换机周期和服务收入增速。",
+     "Upgrade cycles and services growth."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto",
+  "n": [
+   "汽车",
+   "Autos"
+  ],
+  "d": [
+   "电动化和自动驾驶改写排名，价格战让多数车企利润很薄。",
+   "Electric cars and self-driving are redrawing the rankings, and price wars keep most margins thin."
+  ],
+  "subs": [
+   {
+    "id": "ev",
+    "n": [
+     "美国电动车",
+     "US electric cars"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "TSLA",
+      null
+     ],
+     [
+      "RIVN",
+      null
+     ],
+     [
+      "LCID",
+      null
+     ]
+    ],
+    "d": [
+     "规模决定生死：没有几十万辆的年销量，很难赚钱。",
+     "Scale decides survival; few profit without selling hundreds of thousands a year."
+    ],
+    "w": [
+     "交付量、毛利率和无人车的进展。",
+     "Deliveries, gross margin and self-driving progress."
+    ]
+   },
+   {
+    "id": "makers",
+    "n": [
+     "传统车企",
+     "Established carmakers"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "TM",
+      null
+     ],
+     [
+      "GM",
+      null
+     ],
+     [
+      "F",
+      null
+     ],
+     [
+      "HMC",
+      null
+     ],
+     [
+      "STLA",
+      null
+     ]
+    ],
+    "d": [
+     "靠皮卡、SUV 和混动车赚钱，同时控制电动车的亏损。",
+     "They earn from pickups, SUVs and hybrids while containing losses on electric cars."
+    ],
+    "w": [
+     "关税、每辆车的利润和混动车占比。",
+     "Tariffs, profit per car and hybrid share."
+    ]
+   },
+   {
+    "id": "cn-ev",
+    "n": [
+     "中国造车新势力",
+     "Chinese EV start-ups"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "NIO",
+      null
+     ],
+     [
+      "XPEV",
+      null
+     ],
+     [
+      "LI",
+      null
+     ]
+    ],
+    "d": [
+     "新车型一年几款，价格战激烈，比的是谁先稳定盈利。比亚迪规模大得多，但不在美股主板上市。",
+     "Several new models a year amid a fierce price war; the race is to steady profit. BYD is far larger but not listed on a major US exchange."
+    ],
+    "w": [
+     "月度交付量和单车毛利率。",
+     "Monthly deliveries and gross margin per car."
+    ]
+   },
+   {
+    "id": "parts",
+    "n": [
+     "汽配零售",
+     "Auto parts"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "ORLY",
+      null
+     ],
+     [
+      "AZO",
+      null
+     ],
+     [
+      "GPC",
+      null
+     ]
+    ],
+    "d": [
+     "美国车平均车龄超过十二年，车越老越要换零件。",
+     "US cars average over 12 years old, and older cars need more parts."
+    ],
+    "w": [
+     "卖给修车厂的业务增速。",
+     "Growth in sales to garages."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "health",
+  "n": [
+   "医疗健康",
+   "Health care"
+  ],
+  "d": [
+   "药品看专利，器械看装机量，保险看成本控制。",
+   "Drugs depend on patents, devices on installed base, insurers on cost control."
+  ],
+  "subs": [
+   {
+    "id": "glp1",
+    "n": [
+     "减肥药",
+     "Weight-loss drugs"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "LLY",
+      [
+       "蒙扎罗",
+       "泽邦"
+      ]
+     ],
+     [
+      "NVO",
+      [
+       "注射型GLP-1糖尿病-Ozempic",
+       "Wegovy注射剂",
+       "韦戈韦药丸",
+       "奥赞匹克丸/雷贝索斯",
+       "注射型GLP-1糖尿病-Victoza",
+       "萨克森达"
+      ]
+     ],
+     [
+      "PFE",
+      [
+       "-"
+      ]
+     ]
+    ],
+    "d": [
+     "GLP-1 类药既降糖又减重，是医药史上放量最快的品类，目前两家公司几乎包揽。",
+     "GLP-1 drugs treat diabetes and obesity, the fastest-growing class in pharma history, and two companies hold nearly all of it."
+    ],
+    "w": [
+     "口服药销量、降价幅度和医保覆盖。",
+     "Pill sales, price cuts and insurance coverage."
+    ]
+   },
+   {
+    "id": "pharma",
+    "n": [
+     "大型药企",
+     "Big pharma"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "LLY",
+      null
+     ],
+     [
+      "JNJ",
+      null
+     ],
+     [
+      "ABBV",
+      null
+     ],
+     [
+      "AZN",
+      null
+     ],
+     [
+      "NVS",
+      null
+     ],
+     [
+      "MRK",
+      null
+     ],
+     [
+      "PFE",
+      null
+     ]
+    ],
+    "d": [
+     "靠专利药赚钱，专利一到期收入就可能腰斩，所以要不断有新药接班。",
+     "Patented drugs earn the money, and sales can halve when patents end, so successors matter."
+    ],
+    "w": [
+     "主力药的专利到期年份和三期临床结果。",
+     "Patent expiry years for key drugs, and late-stage trials."
+    ]
+   },
+   {
+    "id": "biotech",
+    "n": [
+     "生物科技",
+     "Biotech"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "AMGN",
+      null
+     ],
+     [
+      "GILD",
+      null
+     ],
+     [
+      "VRTX",
+      null
+     ],
+     [
+      "REGN",
+      null
+     ]
+    ],
+    "d": [
+     "少数几款重磅药撑起公司，研发成败影响很大。",
+     "A few big drugs carry each company, and research results matter a lot."
+    ],
+    "w": [
+     "新药审批和临床数据公布日。",
+     "Approvals and trial-data dates."
+    ]
+   },
+   {
+    "id": "devices",
+    "n": [
+     "医疗器械",
+     "Medical devices"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "ISRG",
+      null
+     ],
+     [
+      "ABT",
+      null
+     ],
+     [
+      "SYK",
+      null
+     ],
+     [
+      "MDT",
+      null
+     ],
+     [
+      "BSX",
+      null
+     ]
+    ],
+    "d": [
+     "先把设备装进医院，再持续卖耗材，医生用惯了很少换。",
+     "Get the equipment into hospitals, then sell supplies; doctors rarely switch."
+    ],
+    "w": [
+     "手术量增长和新产品份额。",
+     "Growth in procedures and share of new products."
+    ]
+   },
+   {
+    "id": "insurers",
+    "n": [
+     "医保与药房",
+     "Insurers and pharmacies"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "UNH",
+      null
+     ],
+     [
+      "CVS",
+      null
+     ],
+     [
+      "ELV",
+      null
+     ],
+     [
+      "CI",
+      null
+     ]
+    ],
+    "d": [
+     "收保费、付医药费，赚的是中间很薄的差价。",
+     "They collect premiums and pay medical bills, keeping a thin difference."
+    ],
+    "w": [
+     "赔付率：每收 100 美元保费要赔多少。",
+     "The medical-loss ratio: how much of each $100 in premiums is paid out."
+    ]
+   },
+   {
+    "id": "tools",
+    "n": [
+     "生命科学工具",
+     "Life-science tools"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "TMO",
+      null
+     ],
+     [
+      "DHR",
+      null
+     ],
+     [
+      "A",
+      null
+     ]
+    ],
+    "d": [
+     "给药厂和实验室卖仪器与耗材，不管哪种药成功都能赚钱。",
+     "They sell instruments and supplies to drugmakers and labs, whichever drug wins."
+    ],
+    "w": [
+     "药厂研发预算和生物药产量。",
+     "Drugmakers' research budgets and biologics output."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "finance",
+  "n": [
+   "金融",
+   "Finance"
+  ],
+  "d": [
+   "银行、支付、资管和加密。利率、行情和监管决定好坏年份。",
+   "Banks, payments, asset managers and crypto, driven by rates, markets and rules."
+  ],
+  "subs": [
+   {
+    "id": "banks",
+    "n": [
+     "大型银行",
+     "Big banks"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "JPM",
+      null
+     ],
+     [
+      "BAC",
+      null
+     ],
+     [
+      "WFC",
+      null
+     ],
+     [
+      "C",
+      null
+     ],
+     [
+      "HSBC",
+      null
+     ]
+    ],
+    "d": [
+     "低息吸收存款、高息放贷，规模越大资金越便宜。",
+     "They take cheap deposits and lend at higher rates; size makes funding cheaper."
+    ],
+    "w": [
+     "净利息收入和贷款坏账。",
+     "Net interest income and bad loans."
+    ]
+   },
+   {
+    "id": "ibanks",
+    "n": [
+     "投资银行",
+     "Investment banking"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "GS",
+      [
+       "投资银行"
+      ]
+     ],
+     [
+      "JPM",
+      [
+       "投资银行费用"
+      ]
+     ],
+     [
+      "MS",
+      [
+       "投资银行"
+      ]
+     ]
+    ],
+    "d": [
+     "帮企业上市、并购和发债，收入跟着市场冷热走。这里按投行业务收入排，不看整家公司。",
+     "They run listings, mergers and bond sales, so income follows the market mood. Ranked by investment-banking revenue only."
+    ],
+    "w": [
+     "并购和 IPO 的数量。",
+     "The number of mergers and listings."
+    ]
+   },
+   {
+    "id": "brokers",
+    "n": [
+     "券商",
+     "Brokers"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "SCHW",
+      null
+     ],
+     [
+      "IBKR",
+      null
+     ],
+     [
+      "HOOD",
+      null
+     ],
+     [
+      "FUTU",
+      null
+     ]
+    ],
+    "d": [
+     "佣金几乎归零，主要靠客户闲钱的利息和期权交易赚钱。",
+     "Commissions are close to zero; they earn on idle client cash and options trading."
+    ],
+    "w": [
+     "新开账户数和客户资产净流入。",
+     "New accounts and net client inflows."
+    ]
+   },
+   {
+    "id": "payments",
+    "n": [
+     "支付",
+     "Payments"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "V",
+      null
+     ],
+     [
+      "MA",
+      null
+     ],
+     [
+      "AXP",
+      null
+     ],
+     [
+      "PYPL",
+      null
+     ]
+    ],
+    "d": [
+     "每刷一次卡收一点过路费，不承担坏账，是利润率最高的生意之一。",
+     "A small toll on each payment without taking credit risk: one of the best margins in business."
+    ],
+    "w": [
+     "跨境消费增速和手续费立法。",
+     "Cross-border spending and fee legislation."
+    ]
+   },
+   {
+    "id": "insurance",
+    "n": [
+     "保险",
+     "Insurance"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "BRK.B",
+      null
+     ],
+     [
+      "PGR",
+      null
+     ],
+     [
+      "CB",
+      null
+     ]
+    ],
+    "d": [
+     "先收保费后赔钱，中间这笔钱可以拿去投资。",
+     "Premiums come in before claims go out, and the money can be invested meanwhile."
+    ],
+    "w": [
+     "综合成本率：低于 100% 才算承保赚钱。",
+     "The combined ratio: below 100% means underwriting makes money."
+    ]
+   },
+   {
+    "id": "asset",
+    "n": [
+     "资产管理",
+     "Asset management"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "BLK",
+      null
+     ],
+     [
+      "BX",
+      null
+     ],
+     [
+      "KKR",
+      null
+     ]
+    ],
+    "d": [
+     "按管理规模收费，ETF 靠规模，私募靠高费率和业绩分成。",
+     "They charge on assets managed: ETFs win on scale, private funds on high fees and profit shares."
+    ],
+    "w": [
+     "资金净流入，和私募信贷的赎回。",
+     "Net inflows, and redemptions from private credit."
+    ]
+   },
+   {
+    "id": "ratings",
+    "n": [
+     "评级、指数与交易所",
+     "Ratings, indices and exchanges"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "SPGI",
+      null
+     ],
+     [
+      "CME",
+      null
+     ],
+     [
+      "ICE",
+      null
+     ],
+     [
+      "MCO",
+      null
+     ]
+    ],
+    "d": [
+     "金融市场的收费站，牌照和标准别人很难复制。",
+     "The toll booths of finance, with licences and standards that are hard to copy."
+    ],
+    "w": [
+     "发债规模和期货成交量。",
+     "Bond issuance and futures volume."
+    ]
+   },
+   {
+    "id": "fintech",
+    "n": [
+     "金融科技",
+     "Fintech"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "NU",
+      null
+     ],
+     [
+      "SOFI",
+      null
+     ],
+     [
+      "KLAR",
+      null
+     ],
+     [
+      "XYZ",
+      null
+     ]
+    ],
+    "d": [
+     "没有网点，用 App 做存款、贷款和分期，靠低成本抢传统银行客户。",
+     "No branches: deposits, loans and instalments in an app, taking customers from banks at lower cost."
+    ],
+    "w": [
+     "坏账率和每个客户带来的收入。",
+     "Bad-loan rates and revenue per customer."
+    ]
+   },
+   {
+    "id": "crypto",
+    "n": [
+     "加密货币",
+     "Crypto"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "COIN",
+      null
+     ],
+     [
+      "CRCL",
+      null
+     ],
+     [
+      "MSTR",
+      null
+     ]
+    ],
+    "d": [
+     "一家做交易所，一家发稳定币，一家囤比特币，都跟着币价和政策走。",
+     "An exchange, a stablecoin issuer and a bitcoin hoarder, all tied to crypto prices and policy."
+    ],
+    "w": [
+     "币价、稳定币规模和美国立法。",
+     "Crypto prices, stablecoin supply and US law."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "energy",
+  "n": [
+   "能源电力",
+   "Energy and power"
+  ],
+  "d": [
+   "油气看价格，电力看需求。AI 数据中心让用电重新快速增长。",
+   "Oil and gas follow prices, power follows demand, and AI data centres have revived growth."
+  ],
+  "subs": [
+   {
+    "id": "majors",
+    "n": [
+     "石油巨头",
+     "Oil majors"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "XOM",
+      null
+     ],
+     [
+      "CVX",
+      null
+     ],
+     [
+      "SHEL",
+      null
+     ],
+     [
+      "TTE",
+      null
+     ]
+    ],
+    "d": [
+     "从开采、运输到炼油、加油站都做，油价跌时炼油能缓冲一些。",
+     "They span wells, transport, refining and filling stations, so refining softens a fall in oil."
+    ],
+    "w": [
+     "油价和每年的回购规模。",
+     "Oil prices and annual buybacks."
+    ]
+   },
+   {
+    "id": "shale",
+    "n": [
+     "页岩油气",
+     "Shale producers"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "COP",
+      null
+     ],
+     [
+      "EOG",
+      null
+     ],
+     [
+      "FANG",
+      null
+     ],
+     [
+      "OXY",
+      null
+     ]
+    ],
+    "d": [
+     "只做开采，油价每桶变动几美元，利润就差很多。",
+     "Pure producers, where a few dollars on the oil price changes profit a lot."
+    ],
+    "w": [
+     "保本油价和剩余优质井位。",
+     "Break-even prices and remaining good sites."
+    ]
+   },
+   {
+    "id": "services",
+    "n": [
+     "油田服务",
+     "Oil services"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "SLB",
+      null
+     ],
+     [
+      "BKR",
+      null
+     ],
+     [
+      "HAL",
+      null
+     ]
+    ],
+    "d": [
+     "帮石油公司打井和增产，订单跟着石油公司的开支走。",
+     "They drill and boost wells, so orders follow oil companies' budgets."
+    ],
+    "w": [
+     "全球钻机数量。",
+     "The global rig count."
+    ]
+   },
+   {
+    "id": "nuclear",
+    "n": [
+     "核电与铀",
+     "Nuclear and uranium"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "CEG",
+      null
+     ],
+     [
+      "VST",
+      null
+     ],
+     [
+      "CCJ",
+      null
+     ],
+     [
+      "OKLO",
+      null
+     ]
+    ],
+    "d": [
+     "数据中心要全天候、低碳的电，老核电站突然变得抢手。",
+     "Data centres want round-the-clock low-carbon power, so old reactors are suddenly prized."
+    ],
+    "w": [
+     "和科技公司签的长期购电价格。",
+     "Prices in long-term deals with tech firms."
+    ]
+   },
+   {
+    "id": "grid",
+    "n": [
+     "电网与发电设备",
+     "Grid and power equipment"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "GEV",
+      null
+     ],
+     [
+      "ETN",
+      null
+     ],
+     [
+      "PWR",
+      null
+     ],
+     [
+      "HUBB",
+      null
+     ]
+    ],
+    "d": [
+     "燃气轮机和变压器排队几年才能交货，卖方说了算。",
+     "Gas turbines and transformers take years to deliver, so sellers set the terms."
+    ],
+    "w": [
+     "在手订单和新订单价格。",
+     "Backlog and the pricing of new orders."
+    ]
+   },
+   {
+    "id": "utilities",
+    "n": [
+     "公用事业",
+     "Utilities"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "NEE",
+      null
+     ],
+     [
+      "SO",
+      null
+     ],
+     [
+      "DUK",
+      null
+     ]
+    ],
+    "d": [
+     "地方独家供电，利润率由州政府定，靠投资电网稳步增长。",
+     "Local monopolies whose returns are set by states, growing by investing in the grid."
+    ],
+    "w": [
+     "州监管批准的回报率和利率走势。",
+     "Allowed returns and interest rates."
+    ]
+   },
+   {
+    "id": "clean",
+    "n": [
+     "光伏与燃料电池",
+     "Solar and fuel cells"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "FSLR",
+      null
+     ],
+     [
+      "NXT",
+      null
+     ],
+     [
+      "BE",
+      null
+     ]
+    ],
+    "d": [
+     "受政策影响大。燃料电池因为能绕开电网排队，成了 AI 概念。",
+     "Policy matters greatly; fuel cells have become an AI play because they skip the grid queue."
+    ],
+    "w": [
+     "美国税收抵免和关税。",
+     "US tax credits and tariffs."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "industry",
+  "n": [
+   "工业与航天",
+   "Industry and space"
+  ],
+  "d": [
+   "飞机、武器、火箭和工程机械。订单周期长，新对手很难进来。",
+   "Aircraft, arms, rockets and heavy machinery, with long orders and few newcomers."
+  ],
+  "subs": [
+   {
+    "id": "defense",
+    "n": [
+     "军工",
+     "Defence"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "RTX",
+      null
+     ],
+     [
+      "LMT",
+      null
+     ],
+     [
+      "GD",
+      null
+     ],
+     [
+      "NOC",
+      null
+     ]
+    ],
+    "d": [
+     "客户主要是美国政府，一个项目能做几十年。",
+     "The US government is the main customer, and one programme can last decades."
+    ],
+    "w": [
+     "美国国防预算和在手订单。",
+     "The US defence budget and backlogs."
+    ]
+   },
+   {
+    "id": "aero",
+    "n": [
+     "飞机与发动机",
+     "Aircraft and engines"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "GE",
+      null
+     ],
+     [
+      "BA",
+      null
+     ],
+     [
+      "HWM",
+      null
+     ]
+    ],
+    "d": [
+     "发动机低价卖出，靠几十年的维修赚钱。",
+     "Engines are sold cheaply and earn from decades of servicing."
+    ],
+    "w": [
+     "飞机交付量和航班飞行小时。",
+     "Aircraft deliveries and hours flown."
+    ]
+   },
+   {
+    "id": "space",
+    "n": [
+     "商业航天",
+     "Commercial space"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "SPCX",
+      null
+     ],
+     [
+      "RKLB",
+      null
+     ],
+     [
+      "ASTS",
+      null
+     ]
+    ],
+    "d": [
+     "火箭回收让发射变便宜，真正的收入来自卫星通信。",
+     "Reusable rockets make launches cheap; the real revenue is satellite communications."
+    ],
+    "w": [
+     "发射次数和卫星用户数。",
+     "Launch counts and satellite subscribers."
+    ]
+   },
+   {
+    "id": "airlines",
+    "n": [
+     "航空公司",
+     "Airlines"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "DAL",
+      null
+     ],
+     [
+      "UAL",
+      null
+     ],
+     [
+      "LUV",
+      null
+     ]
+    ],
+    "d": [
+     "油价、人工和座位数决定盈亏，高端舱和联名信用卡最赚钱。",
+     "Fuel, wages and seat supply decide results; premium cabins and credit cards earn most."
+    ],
+    "w": [
+     "单位座位收入和油价。",
+     "Revenue per seat-mile and fuel prices."
+    ]
+   },
+   {
+    "id": "machinery",
+    "n": [
+     "工程与农业机械",
+     "Machinery"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "CAT",
+      null
+     ],
+     [
+      "DE",
+      null
+     ],
+     [
+      "CMI",
+      null
+     ],
+     [
+      "PCAR",
+      null
+     ]
+    ],
+    "d": [
+     "经销网络和零件服务是护城河，销量随建筑、农业和货运周期起伏。",
+     "Dealers and parts are the moat, while sales follow building, farming and freight cycles."
+    ],
+    "w": [
+     "经销商库存和数据中心发电机订单。",
+     "Dealer stock and data-centre generator orders."
+    ]
+   },
+   {
+    "id": "logistics",
+    "n": [
+     "铁路与快递",
+     "Rail and parcels"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "UNP",
+      null
+     ],
+     [
+      "UPS",
+      null
+     ],
+     [
+      "FDX",
+      null
+     ]
+    ],
+    "d": [
+     "铁路和派送网络重建一张几乎不可能，但货量看经济。",
+     "Nobody can rebuild these networks, but volumes follow the economy."
+    ],
+    "w": [
+     "货运量和每件包裹的收入。",
+     "Volumes and revenue per parcel."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "n": [
+   "矿业资源",
+   "Mining and resources"
+  ],
+  "d": [
+   "黄金、铜、锂和稀土。价格由全球供需决定，成本低的公司活得最久。",
+   "Gold, copper, lithium and rare earths: world prices rule, and low-cost producers last longest."
+  ],
+  "subs": [
+   {
+    "id": "gold",
+    "n": [
+     "黄金",
+     "Gold"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "NEM",
+      null
+     ],
+     [
+      "AEM",
+      null
+     ],
+     [
+      "GOLD",
+      null
+     ]
+    ],
+    "d": [
+     "金价涨一成，矿企利润往往涨两三成，反过来也一样。",
+     "A 10% move in gold often moves miners' profit by two or three times that, both ways."
+    ],
+    "w": [
+     "每盎司的综合成本，见本站黄金板块。",
+     "All-in cost per ounce; see our gold section."
+    ]
+   },
+   {
+    "id": "copper",
+    "n": [
+     "铜",
+     "Copper"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "SCCO",
+      [
+       "铜"
+      ]
+     ],
+     [
+      "FCX",
+      null
+     ],
+     [
+      "BHP",
+      [
+       "铜"
+      ]
+     ]
+    ],
+    "d": [
+     "电网、电动车和数据中心都要用铜，新矿从发现到投产要十几年。",
+     "Grids, electric cars and data centres need copper, and a new mine takes more than a decade."
+    ],
+    "w": [
+     "铜价和大矿的停产事故。",
+     "Copper prices and mine outages."
+    ]
+   },
+   {
+    "id": "miners",
+    "n": [
+     "综合矿业",
+     "Diversified miners"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "BHP",
+      null
+     ],
+     [
+      "RIO",
+      null
+     ],
+     [
+      "VALE",
+      null
+     ]
+    ],
+    "d": [
+     "铁矿石是现金牛，都在加码铜。",
+     "Iron ore brings the cash, and all are adding copper."
+    ],
+    "w": [
+     "中国钢铁产量和铁矿石价格。",
+     "Chinese steel output and iron-ore prices."
+    ]
+   },
+   {
+    "id": "lithium",
+    "n": [
+     "锂",
+     "Lithium"
+    ],
+    "by": "rev",
+    "pool": [
+     [
+      "ALB",
+      [
+       "储能"
+      ]
+     ],
+     [
+      "SQM",
+      [
+       "锂及其衍生产品"
+      ]
+     ],
+     [
+      "RIO",
+      [
+       "锂"
+      ]
+     ]
+    ],
+    "d": [
+     "电池的核心材料，价格几年内能涨十倍再跌回来。",
+     "The key battery material, whose price can rise tenfold and fall back within years."
+    ],
+    "w": [
+     "电池级碳酸锂价格和储能需求。",
+     "Lithium carbonate prices and storage demand."
+    ]
+   },
+   {
+    "id": "rare",
+    "n": [
+     "稀土",
+     "Rare earths"
+    ],
+    "by": "cap",
+    "pool": [
+     [
+      "MP",
+      null
+     ],
+     [
+      "USAR",
+      null
+     ],
+     [
+      "UUUU",
+      null
+     ]
+    ],
+    "d": [
+     "电机和武器用的磁铁离不开稀土，中国控制大部分加工，美国在扶持本土企业。",
+     "Motors and weapons need rare-earth magnets; China controls most processing and the US is backing its own firms."
+    ],
+    "w": [
+     "中美贸易谈判和政府订单。",
+     "US-China trade talks and government orders."
+    ]
+   }
+  ]
+ }
+]

@@ -25,7 +25,7 @@ def write(lang, rows, asof, us):
     zh = lang == "zh"
     T = lambda a, b: a if zh else b  # noqa: E731
     p = "/zh" if zh else ""
-    path, n = f"{p}/stock/list/", len(rows)
+    path, n, more = f"{p}/stock/list/", len(rows), sum(not r["idx"] for r in rows)
     lab = lambda s: us.SEC_ZH.get(s, "其他") if zh else (s or "Other")  # noqa: E731
     rows = sorted(rows, key=lambda r: -(r.get("mcap") or 0))
     by = {}
@@ -35,9 +35,9 @@ def write(lang, rows, asof, us):
     L = sorted(((s, len(v), statistics.median(v)) for s, v in by.items() if len(v) >= 5), key=lambda t: (t[2], t[0]))
     ps = [r["pep"] for r in rows if r.get("pep") is not None]
     low, high = sum(v <= LOW for v in ps), sum(v >= HIGH for v in ps)
-    title = T(f"美股个股大全：标普 500 与纳斯达克 100 全部 {n} 只成分股 | 珍兴资本", f"All {n} S&P 500 and Nasdaq-100 stocks: price, P/E, yield, returns | ZX Capital")
-    lede = T(f"标普 500 和纳斯达克 100 的全部 {n} 只成分股，每只都有单独页面：股价和 10 年走势、市盈率历史、季度营收和利润、分析师目标价、同行对比。",
-             f"Every one of the {n} S&P 500 and Nasdaq-100 stocks, each with its own page: ten years of price, its P/E history, quarterly results, analyst targets and peers.")
+    title = T(f"美股个股大全：标普 500、纳斯达克 100 和热门公司共 {n} 只 | 珍兴资本", f"{n} US stocks, all of the S&P 500 and Nasdaq-100: price, P/E, yield, returns | ZX Capital")
+    lede = T(f"标普 500 和纳斯达克 100 的全部成分股，加上台积电、阿里巴巴等 {more} 只热门公司，共 {n} 只。每只都有单独页面：靠什么赚钱、10 年走势、市盈率历史、季度业绩、同行对比。",
+             f"Every S&P 500 and Nasdaq-100 stock plus {more} others people follow, such as TSMC and Alibaba: {n} in all, each with its own page on what it earns from, ten years of price, its P/E history, results and peers.")
     say = lambda xs: T("、", ", ").join(T(f"{lab(s)}（{m:.0f}%）", f"{lab(s)} ({m:.0f}%)") for s, _c, m in xs)  # noqa: E731
 
     b = (f'<main class="stk us"><header class="fh"><div class="bc"><a href="{p}/">{T("首页", "Home")}</a> <span>/</span> <a href="{p}/us/">{T("美股", "US")}</a> <span>/</span> <span>{T("全部个股", "All stocks")}</span></div>'
@@ -54,11 +54,11 @@ def write(lang, rows, asof, us):
     out = ""
     for i, r in enumerate(rows):
         nm = r["zh"] if zh else r["en"]
-        more = r["t"] + (f"　{r['en']}" if zh and r["en"] != nm else "")
+        tag = (r.get("show") or r["t"]) + (f"　{r['en']}" if zh and r["en"] != nm else "")
         pep = r.get("pep")
         cl = lambda v: f" class={us.cls(v)}" if us.cls(v) else ""  # noqa: E731
         ruler = "—" if pep is None else f'<u><i style="left:{pep:.0f}%"></i></u>{pep:.0f}%'
-        out += (f'<tr{" class=x" if i >= 50 else ""} data-i="{esc(lab(r["sec"]))}"><td><a href="{p}/stock/{r["t"]}.html"><b>{esc(nm)}</b><small>{esc(more)}</small></a>'
+        out += (f'<tr{" class=x" if i >= 50 else ""} data-i="{esc(lab(r["sec"]))}"><td><a href="{p}/stock/{r["t"]}.html"><b>{esc(nm)}</b><small>{esc(tag)}</small></a>'
                 f'<td data-v="{round((r.get("mcap") or 0) / 1e6)}">{us.money(r.get("mcap"), zh)}<td>${r["price"]:,.2f}<td{cl(r["chg"])}>{r["chg"]:+.2f}%<td{cl(r.get("r1y"))}>{us.pc(r.get("r1y"))}'
                 f'<td>{us.x_(r.get("pe"))}<td>{ruler}<td>{us.x_(r.get("fpe"))}<td>{f"{r["dy"]:.2f}%" if r.get("dy") else "—"}')
     cols = T(["市值", "股价", "涨跌", "近 1 年", "市盈率", "历史估值分位", "预期市盈率", "股息率"], ["Market cap", "Price", "Day", "1 year", "P/E", "Against its past", "Forward P/E", "Yield"])
@@ -68,8 +68,8 @@ def write(lang, rows, asof, us):
           f'<div class="sg" id="fs"><button type="button" class="on" data-v="">{T("全部", "All")}</button><button type="button" data-v="low">{T("估值在最低两成", "P/E in its lowest fifth")}</button><button type="button" data-v="dy">{T("股息率 4% 以上", "Yield 4% or more")}</button><button type="button" data-v="up">{T("近 1 年上涨", "Up over a year")}</button></div></div></div>'
           f'<div class="tw"><table id="ls"><thead><tr><th>{T("公司", "Company")}</th>' + "".join(f'<th><button type="button">{c}</button></th>' for c in cols) + f"</tr></thead><tbody>{out}</tbody></table></div>"
           f'<p class="none" id="none" hidden>{T("没有符合条件的股票，换个条件试试。", "No stock matches. Try another filter.")}</p><button type="button" class="more" id="more" hidden></button><p class="nt">'
-          + T(f"{asof} 收盘数据，美股收盘后每日更新。行情和市盈率来自雅虎财经，历史分位用公司提交给 SEC 的财报计算，收益率含分红。成分股名单：标普 500 来自维基百科，纳斯达克 100 来自纳斯达克官网。仅供研究参考，不构成投资建议。",
-              f"As of the {asof} close, updated after each US close. Prices and P/E from Yahoo Finance; the comparison with the past uses earnings filed with the SEC; returns include dividends. Membership: S&P 500 from Wikipedia, Nasdaq-100 from Nasdaq. For research, not investment advice.")
+          + T(f"{asof} 收盘数据，美股收盘后每日更新。行情和市盈率来自雅虎财经，历史分位用公司财报计算，收益率含分红。成分股名单：标普 500 来自维基百科，纳斯达克 100 来自纳斯达克官网。仅供研究参考，不构成投资建议。",
+              f"As of the {asof} close, updated after each US close. Prices and P/E from Yahoo Finance; the comparison with the past uses reported earnings; returns include dividends. Membership: S&P 500 from Wikipedia, Nasdaq-100 from Nasdaq. For research, not investment advice.")
           + "</p></section></main>")
     ld = seo.ld({"@type": "CollectionPage", "name": title, "description": lede, "url": DOMAIN + path}, [(T("首页", "Home"), f"{p}/"), (T("美股", "US"), f"{p}/us/"), (T("全部个股", "All stocks"), path)], (), asof)
     zx_ui.page(lang, title, lede, path, b, "stocks", {"us": 1}, current="/stock/list/", ld=ld)

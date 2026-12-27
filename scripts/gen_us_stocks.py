@@ -46,6 +46,8 @@ import fresh  # noqa: E402
 import sec_quarters  # noqa: E402
 import stock_page  # noqa: E402
 import us_list_page  # noqa: E402
+import us_segments  # noqa: E402
+import gen_leaders  # noqa: E402
 sys.argv = _argv
 g, esc = gh.g, gh.esc
 
@@ -67,6 +69,8 @@ SEC_ZH = {"Information Technology": "信息技术", "Health Care": "医疗保健
 YAHOO_SEC = {"Technology": "Information Technology", "Healthcare": "Health Care",
              "Financial Services": "Financials", "Consumer Cyclical": "Consumer Discretionary",
              "Consumer Defensive": "Consumer Staples", "Basic Materials": "Materials"}
+CUR_ZH = {"TWD": "新台币", "CNY": "人民币", "EUR": "欧元", "JPY": "日元", "KRW": "韩元", "DKK": "丹麦克朗", "GBP": "英镑", "HKD": "港元", "CHF": "瑞士法郎",
+          "CAD": "加元", "BRL": "巴西雷亚尔", "AUD": "澳元"}
 REC_ZH = {"strong_buy": "强烈买入", "buy": "买入", "hold": "持有", "underperform": "跑输大盘",
           "sell": "卖出", "none": "—"}
 REC_EN = {"strong_buy": "strong buy", "buy": "buy", "hold": "hold", "underperform": "underperform",
@@ -76,7 +80,7 @@ INFO_KEYS = ["longName", "shortName", "marketCap", "trailingPE", "forwardPE", "p
              "grossMargins", "operatingMargins", "profitMargins", "returnOnEquity", "trailingEps", "forwardEps",
              "targetMeanPrice", "targetHighPrice", "targetLowPrice", "numberOfAnalystOpinions",
              "recommendationKey", "fullTimeEmployees", "city", "state", "country", "sector", "industry",
-             "exchange", "freeCashflow", "debtToEquity"]
+             "exchange", "freeCashflow", "debtToEquity", "financialCurrency"]
 
 
 def T(zh, a, b):
@@ -195,7 +199,7 @@ def fetch_prices(tickers):
                 sub = df[s][["Close", "Adj Close", "Stock Splits"]].dropna(subset=["Close", "Adj Close"])
             except Exception:  # noqa: BLE001
                 continue
-            if len(sub) > 30:
+            if len(sub) >= 15:
                 out[s.replace("-", ".") if s != "SPY" else "SPY"] = sub
     return out
 
@@ -229,7 +233,15 @@ def cls(v):
 
 
 # ---------------------------------------------------------------- pages
+NAME_ZH = json.load(open(os.path.join(ROOT, "content", "us_names_zh.json"), encoding="utf-8"))     # where Eastmoney's name is English, odd or marked
+
+
 def name_of(u, z, zh):
+    """Without a Chinese name the English one is used, less "Inc." and the like."""
+    if zh and u["t"] in NAME_ZH:
+        return NAME_ZH[u["t"]]
+    if zh and not (z and re.search("[\u4e00-\u9fff]", z.get("n") or "")):
+        return re.sub(r",? (Inc\.?|Corp\.?|Corporation|plc|N\.V\.|Holdings|Group)$", "", re.sub(r",? (Inc\.?|Corp\.?|Corporation|plc|N\.V\.)$", "", u["n"]))
     if zh and z and z.get("n"):
         return re.sub(r"-[A-C]$", "", z["n"]) if u["t"] not in ("GOOGL", "GOOG", "FOX", "FOXA", "NWS", "NWSA", "BRK.B") else z["n"]
     return u["n"]
@@ -240,18 +252,42 @@ EXTRA = [dict(t="SNOW", n="Snowflake", sec="Information Technology", sub="Applic
          dict(t="NET", n="Cloudflare", sec="Information Technology", sub="Internet Services & Infrastructure", hq="San Francisco, California", added=None, founded="2009", idx=[], cik=1477333),
          # Barrick moved from GOLD to B in May 2025; GOLD now belongs to another company
          dict(t="GOLD", y="B", show="B", was="GOLD", n="Barrick Mining", sec="Materials", sub="Gold", hq="Toronto, Canada", added=None, founded="1983", idx=[])]
+for _l in open(os.path.join(ROOT, "content", "us_extra.txt"), encoding="utf-8"):
+    if _l.strip() and _l[0] != "#":
+        _t, _n, _s, _b = _l.strip().split("|")
+        EXTRA.append(dict(t=_t, n=_n, sec=_s, sub=_b, hq=None, added=None, founded=None, idx=[]))
 # SEC numbers of the Nasdaq-100 names outside the S&P 500 table that file quarterly reports
 CIK = {"ALAB": 1736297, "ALNY": 1178670, "CRWV": 1769628, "MSTR": 1050446, "RKLB": 1819994, "MELI": 1099590, "SPCX": 1181412, "SHOP": 1594805}
 
 
-def peers_of(u, R, by_sec, sub):
-    """Up to nine tickers, this one included: its sub-industry first, then its sector's companies nearest in size."""
+# the Nasdaq-100 table names no sub-industry
+SUB = {"ALAB": "Semiconductors", "ARM": "Semiconductors", "ASML": "Semiconductor Materials & Equipment", "ALNY": "Biotechnology", "CCEP": "Soft Drinks & Non-alcoholic Beverages",
+       "CRWV": "Internet Services & Infrastructure", "NBIS": "Internet Services & Infrastructure", "FER": "Construction & Engineering", "MELI": "Broadline Retail", "PDD": "Broadline Retail",
+       "MSTR": "Application Software", "SHOP": "Internet Services & Infrastructure", "RKLB": "Aerospace & Defense", "SPCX": "Aerospace & Defense", "TRI": "Research & Consulting Services"}
+
+
+def mates():
+    """{ticker: its rivals on the sector-leaders pages}, nearest business first."""
+    out = {}
+    for sec in json.load(open(os.path.join(ROOT, "content", "us_leaders.json"), encoding="utf-8")):
+        for s in sec["subs"]:
+            P = [t for t, _ in s["pool"]]
+            for t in P:
+                out[t] = out.get(t, []) + [x for x in P if x != t and x not in out.get(t, [])]
+    return out
+
+
+def peers_of(u, R, by_sec, sub, mate=()):
+    """Up to nine tickers, this one included: rivals named on the leaders pages, its sub-industry, then its sector's
+    companies nearest in size."""
     t = u["t"]
     mc = lambda x: R[x].get("mcap") or 0  # noqa: E731
     me = mc(t) if t in R else 0
     alias = {"GOOG", "FOX", "NWS"} - {t}                # second share classes of a company already listed
     pool = [r["t"] for r in by_sec.get(u["sec"], []) if r["t"] not in alias]
-    same = sorted((x for x in pool if x != t and sub.get(x) and sub[x] == u.get("sub")), key=lambda x: -mc(x))[:8]
+    mate = [x for x in mate if x in R][:8]
+    same = sorted((x for x in pool if x != t and x not in mate and sub.get(x) and sub[x] == u.get("sub")), key=lambda x: -mc(x))
+    same = (mate + same)[:8]
     rest = sorted((x for x in pool if x != t and x not in same and mc(x)), key=lambda x: abs(math.log(mc(x) / me)) if me else -mc(x))
     return [t] + (same + rest[:max(0, 8 - len(same))] if len(same) < 5 else same)
 
@@ -275,6 +311,10 @@ def sitemap(tickers):
     open(pth, "w", encoding="utf-8").write(s)
 
 
+def slim(r):
+    return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if k != "show"}
+
+
 def reached(PX):
     """The newest trading day in the download, and how many tickers have it."""
     ends = [df.index[-1].strftime("%Y-%m-%d") for df in PX.values() if len(df)]
@@ -289,14 +329,14 @@ def main():
     prof = {x["t"]: x for x in g.STOCKS}
     only = set(filter(None, os.environ.get("US_ONLY", "").split(",")))   # a few tickers, for trying out a change
     cache = os.environ.get("US_CACHE")
-    mark = fresh.look("gen_us_stocks.py", "stock_page.py", "us_list_page.py", "sec_quarters.py")
+    mark = fresh.look("gen_us_stocks.py", "stock_page.py", "us_list_page.py", "sec_quarters.py", "us_segments.py", "gen_leaders.py")
     if cache and os.path.exists(cache):
         U, Z, INFO, PX = pickle.load(open(cache, "rb"))
     else:
         U = universe(old)
         if len(U) < 450:
             sys.exit(f"universe has {len(U)} names; keeping the old pages")
-        tick = [u["t"] for u in U] + [x["t"] for x in EXTRA]
+        tick = [u["t"] for u in U] + [x.get("y") or x["t"] for x in EXTRA]
         Z = zh_profiles(tick) or old.get("zh", {})
         PX = fetch_prices(tick)
         if "SPY" in PX and len(PX) >= 400 and not only:
@@ -344,8 +384,15 @@ def main():
             SPLIT[t] = [(i.strftime("%Y-%m-%d"), float(v)) for i, v in PX[src]["Stock Splits"].items() if v and v == v]
             if src != t and src in INFO:
                 INFO[t] = INFO[src]
+    try:
+        FX = us_segments.rates(i.get("financialCurrency") for i in INFO.values())
+    except Exception as e:  # noqa: BLE001
+        print(f"  exchange rates failed ({str(e)[:60]})")
+        FX = us_segments.load()["fx"]
+    for i in INFO.values():
+        us_segments.dollars(i, FX)
     # Yahoo's sector for the Nasdaq-100 names that are not in the S&P 500
-    for u in U:
+    for u in U + EXTRA:
         if not u["sec"] and INFO.get(u["t"], {}).get("sector"):
             u["sec"] = YAHOO_SEC.get(INFO[u["t"]]["sector"], INFO[u["t"]]["sector"])
         if not u.get("hq") and INFO.get(u["t"]):
@@ -356,11 +403,11 @@ def main():
     Z["GOLD"] = {"n": "巴里克矿业", "ind": "黄金"}
     names = {u["t"]: (name_of(u, Z.get(u["t"]), True), u["n"]) for u in U + EXTRA}
     rows = []
-    for u in U:
+    for u in U + EXTRA:
         st, inf = ST.get(u["t"]), INFO.get(u["t"], {})
         if not st:
             continue
-        rows.append(dict(t=u["t"], zh=names[u["t"]][0], en=u["n"], sec=u["sec"], idx=u["idx"], price=st["price"],
+        rows.append(dict(t=u["t"], show=u.get("show"), zh=names[u["t"]][0], en=u["n"], sec=u["sec"], idx=u["idx"], price=st["price"],
                          chg=st["chg"], r1y=st["r1y"], ytd=st["rytd"], mcap=inf.get("marketCap"),
                          pe=inf.get("trailingPE"), fpe=inf.get("forwardPE"),
                          dy=inf["dividendRate"] / st["price"] * 100 if inf.get("dividendRate") else None))
@@ -368,11 +415,26 @@ def main():
     for r in rows:
         by_sec.setdefault(r["sec"], []).append(r)
     QTR = sec_quarters.get(U + EXTRA, INFO, SPLIT)
+    # companies that file no 10-Q (or whose filings gave nothing usable): figures tabulated from their own reports
+    left = [u["t"] for u in U + EXTRA if u["t"] in ST and u["t"] != "GOLD" and not {"q", "e"} <= set(QTR.get(u["t"], {}))]
+    try:
+        for t, x in us_segments.results(left, INFO, SPLIT, FX).items():
+            if "q" not in QTR.get(t, {}):
+                QTR[t] = {**x, **{k: v for k, v in QTR.get(t, {}).items() if k == "e"}}
+        SEG = us_segments.segments([u.get("y") or u["t"] for u in U + EXTRA if u["t"] in ST])
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::company reports not refreshed ({str(e)[:80]})")
+        SEG = us_segments.load()["seg"]
+    SEG = {u["t"]: SEG[u.get("y") or u["t"]] for u in U + EXTRA if (u.get("y") or u["t"]) in SEG}
+    WHAT = json.load(open(os.path.join(ROOT, "content", "us_companies.json"), encoding="utf-8"))
+    LEAD = gen_leaders.rank(INFO, SEG, ST)
     try:                                   # tickers with a perpetual contract on the after-hours page
         COIN = json.load(open(os.path.join(ROOT, "data", "afterhours.json"), encoding="utf-8"))["perps"]
     except (OSError, KeyError, ValueError):
         COIN = {}
-    sub = {u["t"]: u.get("sub") for u in U + EXTRA}
+    for u in U:
+        u["sub"] = u.get("sub") or SUB.get(u["t"])
+    sub, near = {u["t"]: u.get("sub") for u in U + EXTRA}, mates()
     R = {r["t"]: r for r in rows}
     PEH = {t: stock_page.pe_history(ST[t], QTR.get(t), SPLIT[t], INFO.get(t, {}).get("trailingPE")) for t in ST}
     for r in rows:
@@ -383,19 +445,21 @@ def main():
         if t in picks or t not in ST or not INFO.get(t) or only and t not in only:
             continue
         inf, st = INFO[t], ST[t]
-        group = peers_of(u, R, by_sec, sub)
+        group = peers_of(u, R, by_sec, sub, near.get(t, ()))
         peers = [peer_row(x, INFO.get(x, {}), R.get(x)) for x in group]
         pe = PEH.get(t)
         by_pe = sorted(r["pe"] for r in by_sec.get(u["sec"], []) if r.get("pe") and r["pe"] > 0)
         for lang in ("en", "zh"):
-            stock_page.write(lang, u, Z.get(t), inf, st, peers, d, names, pe, QTR.get(t), COIN.get(t), prof.get(t, {}), sys.modules[__name__], by_pe)
+            stock_page.write(lang, u, Z.get(t), inf, st, peers, d, names, pe, QTR.get(t), COIN.get(t), prof.get(t, {}), sys.modules[__name__], by_pe, SEG.get(t), WHAT.get(t), gen_leaders.places(LEAD, t))
         made += 1
     for lang in ("en", "zh"):
         us_list_page.write(lang, rows, asof, sys.modules[__name__])
+    gen_leaders.write(LEAD, INFO, SEG, ST, names, WHAT, asof, sys.modules[__name__])
     sitemap([u["t"] for u in U + EXTRA if u["t"] in ST])
     json.dump(dict(fetched_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), asof=asof,
                    look=mark, at=reached(PX)[1], universe=U, zh=Z, info=INFO,
-                   rows=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]),
+                   # "rows" stays the two indices: the home page's map and the market board count on that
+                   rows=[slim(r) for r in rows if r["idx"]], more=[slim(r) for r in rows if not r["idx"]]),
               open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(U)} constituents, {len(ST)} with prices, {sum(1 for t in INFO if INFO[t].get('_d') == d['today'])} fresh "
           f"fundamentals, {len(Z)} Chinese names; wrote {made * 2} stock pages + 2 list pages")

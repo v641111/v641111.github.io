@@ -13,6 +13,7 @@ import statistics
 
 import zx_ui as ui
 import seo
+import us_segments
 
 g, esc = ui.g, ui.esc
 DOMAIN = "https://zxcapitalgroup.com"
@@ -110,7 +111,7 @@ def history(df, spy, per=252):
     st["w"] = ser(keep)
     st["d"] = ser(list(range(i1, n)))
     st["ix"] = {"3y": keep.index(at["3y"]) if at["3y"] is not None else None, "5y": keep.index(at["5y"]) if at["5y"] is not None else None}
-    st["_"] = (D, c)
+    st["_"], st["_a"] = (D, c), a
     return st
 
 
@@ -219,7 +220,71 @@ def risk(st, nm, T, cls, pcm, bn=None, proxy=("标普 500 用 SPY 代表。", " 
     return out
 
 
-def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe):
+def period(a, b, zh):
+    """"2026 年 1–9 月": fiscal periods start and end near a month's edge, so days round to the nearer month."""
+    a, b = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+    a += dt.timedelta(days=16 if a.day > 15 else 0)
+    b -= dt.timedelta(days=10 if b.day < 10 else 0)
+    if zh:
+        return f"{a.year} 年 {a.month}–{b.month} 月" if a.year == b.year and a.month != b.month else f"{b.year} 年 {b.month} 月" if a.year == b.year else f"{a.year} 年 {a.month} 月到 {b.year} 年 {b.month} 月"
+    return f"{a:%b}–{b:%b %Y}" if a.year == b.year and a.month != b.month else f"{b:%b %Y}" if a.year == b.year else f"{a:%b %Y}–{b:%b %Y}"
+
+
+def growth(v, zh):
+    """A change in words short enough for a table cell; beyond +300% as a multiple."""
+    return "—" if v is None else (f"{v / 100 + 1:.0f} 倍" if zh else f"{v / 100 + 1:.0f}×") if v > 300 else f"{v:+.0f}%".replace("-", "−")
+
+
+def business(seg, what, spot, t, T, zh, us, p):
+    """Where the revenue comes from, and for followed companies the case for and against. -> (html, sentence)"""
+    R = us_segments.rows(seg, zh, t) if seg else []
+    R = R if len(R) > 1 else []
+    say, left = "", ""
+    if R:
+        top = next(x for x in R if x[0] not in ("其他", "Other"))
+        fx = us_segments.load()["fx"]
+        rate = 1 if seg["cur"] == "USD" else fx[seg["cur"]][-1][1] if seg["cur"] in fx else None
+        up = (seg["tot"] / seg["ptot"] - 1) * 100 if seg.get("ptot") and seg["ptot"] > 0 else None
+        fast = max((x for x in R if x[2] is not None and x[1] >= 5 and x[0] not in ("其他", "Other")), key=lambda x: x[2], default=None)
+        h2 = (T(f"{top[1]:.0f}% 的收入来自{top[0]}", f"{top[1]:.0f}% of revenue comes from {top[0]}") if top[1] >= 50 else
+              T(f"最大的收入来源是{top[0]}，占 {top[1]:.0f}%", f"The largest source of revenue is {top[0]}, at {top[1]:.0f}%"))
+        if not zh:           # "comes from online marketing services", but "from iPhone" and "from Google Search"
+            w = top[0].split()
+            if len(w) > 1 and w[0][1:].islower() and all(x.islower() or not x[0].isalpha() for x in w[1:]):
+                h2 = h2.replace(top[0], top[0][0].lower() + top[0][1:])
+        pe = period(seg["start"], seg["end"], zh)
+        sub = T(f"{pe}", f"{pe}: ") + (T(f"收入 {us.money(seg['tot'] / rate, True)}", f"revenue of {us.money(seg['tot'] / rate, False)}") if rate else T("收入", "revenue"))
+        if up is not None and abs(up) < 300:
+            sub += T(f"，比一年前{'多' if up >= 0 else '少'} {abs(up):.0f}%", f", {'up' if up >= 0 else 'down'} {abs(up):.0f}% on a year earlier")
+        sub += T("。", ".")
+        if sum(x[2] is not None for x in R) > 1 and fast and fast[2] > 5 and (up is None or fast[2] > up + 5):
+            sub += T(f"长得最快的是{fast[0]}，" + (f"是一年前的 {fast[2] / 100 + 1:.0f} 倍。" if fast[2] > 300 else f"多了 {fast[2]:.0f}%。"),
+                     f" The fastest growth is in {fast[0]}, " + (f"{fast[2] / 100 + 1:.0f} times a year ago." if fast[2] > 300 else f"up {fast[2]:.0f}%."))
+        say = h2 + T("。", ". ") + sub
+        mx = max(x[1] for x in R)
+        left = (f'<div><h2>{esc(h2)}</h2><p class="sub">{esc(sub)}</p><div class="mo n"><div class="h"><span>{T("业务", "Business")}</span><u></u><b>{T("占收入", "Share")}</b><em>{T("比一年前", "YoY")}</em></div>'
+                + "".join(f'<div><span>{esc(a)}</span><u><i style="width:{max(1, v / mx * 100):.0f}%"></i></u><b>{v:.0f}%</b><em class="{us.cls(c) if c is not None and abs(c) >= .5 else ""}">{growth(c, zh)}</em></div>' for a, v, c, _ in R)
+                + "</div>")
+        nt = [T("来自公司最新一期财报。", "From the company's latest report.")]
+        if sum(x[1] for x in R) > 102.5:
+            nt.append(T("各项加起来超过 100%，因为没有扣掉部门之间的内部交易或返利。", " Shares pass 100% because sales between divisions, or rebates, are not taken off."))
+        if seg["cur"] != "USD" and rate:
+            nt.append(T(f"原始货币是{us.CUR_ZH.get(seg['cur'], seg['cur'])}，按最新汇率折成美元。", f" Reported in {seg['cur']}, converted at the latest rate."))
+        left += f'<p class="nt">{"".join(nt)}</p></div>'
+    right = ""
+    if what and len(what) == 6:
+        k = 0 if zh else 1
+        chips = "".join(f'<a href="{p}/us/leaders/{a}.html#{b}">{esc(n)}<b>{T("龙" + "一二三"[i], f"No. {i + 1}")}</b></a>' for a, b, n, i in ((a, b, n[k], i) for a, b, n, i in spot))
+        right = (f'<div class="er"><h3>{T("优势", "Strengths")}</h3><p>{esc(what[2 + k])}</p><h3>{T("风险", "Risks")}</h3><p>{esc(what[4 + k])}</p>'
+                 + (f'<h3>{T("所在龙头榜", "Where it ranks")}</h3><div class="ch">{chips}</div>' if chips else "") + "</div>")
+    if not left and not right:
+        return "", ""
+    if not left:
+        left = f'<div><h2>{T("优势和风险", "Strengths and risks")}</h2></div>'
+    return f'<section class="biz{"" if right else " one"}" id="biz">{left}{right}</section>', say
+
+
+def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe, seg=None, what=None, spot=()):
     """us is gen_us_stocks (its formatters and labels); by_pe the sector's price-earnings ratios, sorted."""
     zh = lang == "zh"
     T = lambda a, b: a if zh else b  # noqa: E731
@@ -286,12 +351,14 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
         if dy:
             s += f"On the last year's dividends it yields about {dy:.2f}%."
     story = s.strip()
+    one = what[0 if zh else 1] if what else ""
+    biz, earns = business(seg, what, spot, t, T, zh, us, p)
     title = T(f"{nm}（{show}）美股股价、市盈率、股息率与分析师目标价 | 珍兴资本", f"{nm} ({show}) Stock Price, P/E Ratio, Dividend Yield & Analyst Targets | ZX Capital")
 
     # ---- first screen
     H = [f'<header><div class="bcr"><a href="{p}/">{T("首页", "Home")}</a><span>/</span><a href="{p}/us/">{T("美股", "US")}</a><span>/</span><a href="{p}/stock/list/">{T("全部个股", "All stocks")}</a></div>']
     R, btn, r0 = ranges(st, T)
-    H.append(f'<div class="top"><div><h1>{esc(nm)}<span>{show}</span></h1><div class="pr n"><b>${price:,.2f}</b><span class="{cls(st["chg"])}">{pcm(st["chg"], 2)}</span></div>'
+    H.append(f'<div class="top"><div><h1>{esc(nm)}<span>{show}</span></h1>' + (f'<p class="wt">{esc(one)}</p>' if one else "") + f'<div class="pr n"><b>${price:,.2f}</b><span class="{cls(st["chg"])}">{pcm(st["chg"], 2)}</span></div>'
              f'<p class="ah" id="ah">{T(f"{asof.month} 月 {asof.day} 日收盘价", f"Close of {asof:%b} {asof.day}, {asof.year}")}</p></div>'
              f'<div class="cx"><div class="lg n" id="lg"></div><div class="sg n" id="sg">' + "".join(f'<button data-v="{k}"{" class=on" if k == r0 else ""}>{x}</button>' for k, x in btn) + "</div></div></div>"
              f'<svg class="c" id="pc" role="img" aria-label="{esc(T(f"{nm}股价走势，与标普 500 对比", f"{nm} share price against the S&P 500"))}"></svg><div class="rl">')
@@ -320,7 +387,7 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
         H.append(_bar(T(f"{nan} 位分析师的目标价", f"Targets of {nan} analyst{'s' if nan > 1 else ''}"),
                       T(f"平均 {tgt:,.0f} 美元，比现价{'高' if up >= 0 else '低'} {abs(up):.0f}%", f"Average ${tgt:,.0f}, {abs(up):.0f}% {'above' if up >= 0 else 'below'} the price"),
                       (price - a) / w * 100, (tgt - a) / w * 100, [T("最低 ", "Low ") + f"{tl:,.0f}", "", T("最高 ", "High ") + f"{th:,.0f}"]))
-    H.append("</div></header>")
+    H.append("</div></header>" + biz)
 
     # ---- price-earnings history
     if pe:
@@ -346,8 +413,10 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
         if pe["loss"] > 1:
             sub += T(f"图上断开的地方是亏损期，占 {pe['loss']:.0f}% 的日子。", f" Gaps are loss-making periods, {pe['loss']:.0f}% of days.")
         H.append(f'<section class="light"><h2>{h2}</h2><p class="sub">{sub}</p><div class="fig"><svg class="c" id="pe" role="img" aria-label="{T(f"{nm}过去{sp}的市盈率", f"{esc(nm)} P/E over {sp}")}"></svg></div><p class="nt">'
-                 + T("市盈率 = 收盘价 ÷ 最近四个季度的摊薄每股收益。利润取自公司提交给 SEC 的财报，从提交当天起才计入，拆股已调整。纵轴每格翻倍。",
-                     "P/E = close ÷ diluted earnings per share over the latest four quarters, counted from the day each report was filed with the SEC and adjusted for splits. Each gridline is double the one below.") + "</p></section>")
+                 + (T("市盈率 = 收盘价 ÷ 最近四个季度的每股收益。利润取自公司财报，按季度结束后 45 天计入，按当时汇率折成美元，拆股已调整。纵轴每格翻倍。",
+                      "P/E = close ÷ earnings per share over the latest four quarters, from company reports, counted 45 days after each quarter, converted at the rate of the time and adjusted for splits. Each gridline is double the one below.") if (qtr or {}).get("src") == "em" else
+                    T("市盈率 = 收盘价 ÷ 最近四个季度的摊薄每股收益。利润取自公司提交给 SEC 的财报，从提交当天起才计入，拆股已调整。纵轴每格翻倍。",
+                      "P/E = close ÷ diluted earnings per share over the latest four quarters, counted from the day each report was filed with the SEC and adjusted for splits. Each gridline is double the one below.")) + "</p></section>")
 
     # ---- peers
     if len(peers) >= 4:
@@ -404,14 +473,17 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
         else:
             sub += (T(f"每收入 100 美元，净赚 {mg:.0f} 美元。", f"Of every $100 taken in, ${mg:.0f} was profit.") if mg >= .5 else
                     T(f"每收入 100 美元，亏 {-mg:.0f} 美元。", f"It lost ${-mg:.0f} for every $100 taken in.") if mg <= -.5 else T("这一季基本不赚不亏。", "It roughly broke even."))
+        em, cur = qtr.get("src") == "em", qtr.get("cur", "USD")
+        src = (T("来源：公司提交给 SEC 的财报。", " Source: company filings with the SEC.") if not em else T("来源：公司财报。", " Source: company reports.") if cur == "USD" else
+               T(f"原始财报用{us.CUR_ZH.get(cur, cur)}，这里全部按最新汇率（1 美元兑 {qtr['rate']:,.4g}）折算，涨跌不受汇率影响。", f" Reported in {cur}; every quarter is converted at the latest rate ({qtr['rate']:,.4g} per dollar), so growth is free of currency moves."))
         H.append(f'<section style="padding-top:0"><div class="hd"><div><h2>{h2}</h2><p class="sub">{sub}</p></div><div class="lg n"><span><i style="background:var(--violet);height:10px;vertical-align:-1px"></i>{T("营收", "Revenue")}</span>'
                  f'<span><i style="background:var(--sky);height:10px;vertical-align:-1px"></i>{T("其中净利润", "Of which net income")}</span></div></div><div class="fig"><svg class="c" id="rv" role="img" aria-label="{T("季度营收与净利润", "Quarterly revenue and net income")}"></svg></div>'
-                 f'<p class="nt">{T("单位：亿美元。横轴是季度结束的月份。来源：公司提交给 SEC 的财报。", "Billions of US dollars, by the month each quarter ended. Source: company filings with the SEC.")}</p></section>')
+                 f'<p class="nt">{T("单位：亿美元。横轴是季度结束的月份。", "Billions of US dollars, by the month each quarter ended.")}{src}</p></section>')
 
     H.append(risk(st, nm, T, cls, pcm))
 
     # ---- company
-    prof = extra.get("desc_zh" if zh else "desc") or ""
+    prof = "" if one else extra.get("desc_zh" if zh else "desc") or ""
     if "leading company in" in prof or "领域的领先企业" in prof:
         prof = ""
     if prof and extra.get("ceo"):
@@ -440,6 +512,8 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
 
     # ---- questions
     qas = []
+    if one:
+        qas.append((T(f"{nm}（{show}）是做什么的？", f"What does {nm} ({show}) do?"), one + (T("", " ") + earns if earns else "")))
     if tpe or fpe:
         zp = ([f"市盈率（TTM）为 {us.x_(tpe)} 倍"] if tpe else []) + ([f"按分析师预期盈利计算的预期市盈率为 {us.x_(fpe)} 倍"] if fpe and fpe > 0 else [])
         ep = ([f"{us.x_(tpe)} times trailing earnings"] if tpe else []) + ([f"{us.x_(fpe)} times forward earnings"] if fpe and fpe > 0 else [])
@@ -461,8 +535,8 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
     H.append(f'<section class="qa"><h2>{T("常见问题", "Questions")}</h2><div>' + "".join(f"<details{'' if i else ' open'}><summary>{esc(a)}</summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(qas)) + "</div></section>")
     H.append(f'<section class="cl"><div class="lk"><a class="go" href="{p}/stock/list/">{T("全部个股", "All stocks")}</a><a class="go" href="{p}/valuation/">{T("美股估值看板", "Valuation dashboard")}</a><a class="go" href="{p}/us-stock/">{T("技术面筛选", "Technical screener")}</a>'
              f'<a class="go" href="https://finance.yahoo.com/quote/{us.yahoo(u.get("y") or t)}" target="_blank" rel="noopener nofollow">Yahoo Finance</a></div><p class="nt">'
-             + T(f"数据截至 {when}，每个交易日收盘后更新。股价、估值和目标价来自雅虎财经，季度财报来自 SEC，标普 500 成分和总部来自维基百科，纳斯达克 100 成分来自纳斯达克官网，中文名来自东方财富" + ("，暗盘价格来自 Hyperliquid" if coin else "") + "。仅供研究参考，不构成投资建议。",
-                 f"Data to {when}, updated after each US close. Prices, valuation and targets from Yahoo Finance; quarterly results from SEC filings; S&P 500 membership and headquarters from Wikipedia; Nasdaq-100 membership from Nasdaq" + ("; off-hours price from Hyperliquid" if coin else "") + ". For research, not investment advice.") + "</p></section>")
+             + T(f"数据截至 {when}，每个交易日收盘后更新。股价、估值和目标价来自雅虎财经，财报来自公司公告和 SEC，标普 500 成分和总部来自维基百科，纳斯达克 100 成分来自纳斯达克官网，中文名来自东方财富" + ("，暗盘价格来自 Hyperliquid" if coin else "") + "。仅供研究参考，不构成投资建议。",
+                 f"Data to {when}, updated after each US close. Prices, valuation and targets from Yahoo Finance; results from company reports and SEC filings; S&P 500 membership and headquarters from Wikipedia; Nasdaq-100 membership from Nasdaq" + ("; off-hours price from Hyperliquid" if coin else "") + ". For research, not investment advice.") + "</p></section>")
 
     D = dict(nm=nm if zh else show, cur="$", bn=T("标普 500", "S&P 500"), asof=when, price=round(price, 4), rg=R, r0=r0, w=st["w"], d=st["d"], mdd=round(st["mdd"], 1), yr=st["years"])
     if coin:
@@ -472,6 +546,6 @@ def write(lang, u, z, inf, st, peers, d, names, pe, qtr, coin, extra, us, by_pe)
     if q:
         D["q"] = q
     crumbs = [(T("首页", "Home"), f"{p}/"), (T("美股", "US"), f"{p}/us/"), (T("全部个股", "All stocks"), f"{p}/stock/list/"), (nm, path)]
-    ld = seo.ld({"@type": "Corporation", "name": inf.get("longName") or u["n"], "tickerSymbol": show, "url": DOMAIN + path, "description": story[:300]}, crumbs, qas, when)
-    ui.page(lang, title, story[:155], path, "".join(H), "stock", D, "/stock/list/", ld)
+    ld = seo.ld({"@type": "Corporation", "name": inf.get("longName") or u["n"], "tickerSymbol": show, "url": DOMAIN + path, "description": (one + T("", " ") + story).strip()[:300]}, crumbs, qas, when)
+    ui.page(lang, title, (one + T("", " ") + story).strip()[:155], path, "".join(H), "stock", D, "/stock/list/", ld)
     return path

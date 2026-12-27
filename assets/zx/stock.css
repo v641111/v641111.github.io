@@ -86,3 +86,18 @@ svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
  .tb{margin-right:calc(-1*var(--pad))}
  .pt td:first-child,.pt th:first-child,.tb td:first-child,.tb th:first-child{position:sticky;left:0;background:var(--ink);z-index:1}
 }
+/* what the company does, where its revenue comes from, the case for and against */
+.top .wt{max-width:40em;font-size:var(--s3);line-height:1.65;color:var(--mid);margin:2px 0 8px}
+.biz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px clamp(32px,5vw,88px);padding-top:0;align-items:start}
+.biz.one{grid-template-columns:minmax(0,980px)}
+.mo{margin-top:24px;font-size:var(--s2)}
+.mo>div{display:grid;grid-template-columns:minmax(120px,2fr) 3fr 52px 74px;gap:14px;align-items:center;min-height:38px;border-top:1px solid var(--rule);line-height:1.4}
+.mo .h{border:0;min-height:26px;font-size:var(--s1);color:var(--dim)}.mo .h b,.mo .h em{font-weight:400}
+.mo u{height:12px}.mo u i{display:block;height:100%;border-radius:2px;background:var(--violet)}
+.mo b,.mo em{text-align:right;font-style:normal;white-space:nowrap}
+.er h3{font-size:var(--s2);font-weight:500;color:var(--mid);border-top:2px solid var(--violet);padding-top:12px;margin-top:26px}
+.er h3:first-child{margin-top:6px}.er p{margin-top:4px;line-height:1.7}
+.er .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.er .ch a{font-size:var(--s2);padding:5px 12px;border:1px solid var(--rule);border-radius:var(--r3);color:var(--sky)}.er .ch a:hover{border-color:var(--dim)}
+.er .ch b{margin-left:8px;color:var(--tx)}
+@media(max-width:860px){.biz{grid-template-columns:minmax(0,1fr)}.mo>div{grid-template-columns:minmax(0,1fr) 22% 42px 58px;gap:10px;padding:7px 0}}
