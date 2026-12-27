@@ -52,7 +52,10 @@ def px(old):
     st.pop("week", None)
     st.pop("x", None)
     cal = (t.calendar or {}).get("Earnings Date") or []
-    return dict(x=x, y=[round(float(v), 2) for v in s], qqq=[round(float(b[d]), 2) if d in b.index else None for d in x], day=x[-1], sh=i.get("impliedSharesOutstanding"), fpe=round(i.get("forwardPE") or 0, 1), tgt=[i.get("targetLowPrice"), i.get("targetMeanPrice"), i.get("targetHighPrice"), i.get("numberOfAnalystOpinions")], short=round((i.get("shortPercentOfFloat") or 0) * 100, 1), earn=str(cal[0]) if cal else None, est=est, stocks=st)
+    e = t.earnings_estimate.loc["+1y"]                     # Yahoo's own forwardPE jumps between requests, so work it out from the average estimate
+    ny = (cal[0].year - (cal[0].month < 4) if cal else dt.date.today().year) + 1      # the fiscal year after the one now running
+    eps = [ny, round(float(e["avg"]), 2), round(float(e["low"]), 2), round(float(e["high"]), 2), int(e["numberOfAnalysts"])]
+    return dict(x=x, y=[round(float(v), 2) for v in s], qqq=[round(float(b[d]), 2) if d in b.index else None for d in x], day=x[-1], sh=i.get("impliedSharesOutstanding"), eps=eps, tgt=[i.get("targetLowPrice"), i.get("targetMeanPrice"), i.get("targetHighPrice"), i.get("numberOfAnalystOpinions")], short=round((i.get("shortPercentOfFloat") or 0) * 100, 1), earn=str(cal[0]) if cal else None, est=est, stocks=st)
 
 
 def launch(old):

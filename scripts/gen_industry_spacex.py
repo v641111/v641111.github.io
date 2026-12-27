@@ -381,18 +381,19 @@ class Sx(Sect):
         H += sec(T("只靠 AI 算力，要多少才撑得起现在的市值", "How much computing would fill the gap alone"), "", '<p class="ask" id="ask"></p><div class="nw n3" id="ask3"></div>', None, True)
         e = P.get("est") or {}
         an = self.tot["rev"][-1] * 4
+        ny, fpe = P["eps"][0], P["y"][-1] / P["eps"][1]
         r = [(T("三季度收入乘以四", "Third quarter times four"), self.usd(an), self.cap / an, "v")]
         if len(e) == 4:
-            r += [(T("今年预计收入", "This year’s expected revenue"), self.usd(e["0y"][0]), self.cap / e["0y"][0], "g"), (T("明年预计收入", "Next year’s expected revenue"), self.usd(e["+1y"][0]), self.cap / e["+1y"][0], "a")]
+            r += [(T(f"{ny - 1} 年预计收入", f"Expected revenue, {ny - 1}"), self.usd(e["0y"][0]), self.cap / e["0y"][0], "g"), (T(f"{ny} 年预计收入", f"Expected revenue, {ny}"), self.usd(e["+1y"][0]), self.cap / e["+1y"][0], "a")]
         mx = max(x[2] for x in r)
         rw = [(a, b, v / mx, T(f"{v:.0f} 倍", f"{v:.0f}x"), c) for a, b, v, c in r]
         ch["ps"] = dict(t="rows", r=[dict(n=a, s=b, v=v, t=x, c=c) for a, b, v, x, c in rw], sub=T("市值除以收入", "Market value over revenue"), o=dict(val=90, lab=230))
-        H += sec(T(f"按三季度的速度，市值是年收入的 {self.cap / an:.0f} 倍", f"The value is {self.cap / an:.0f} times revenue at the third quarter’s pace"), T(f"按分析师对未来一年利润的预期，市盈率约 {P['fpe']:.0f} 倍。", f"On the profit analysts expect over the next year, the multiple is about {P['fpe']:.0f}."), bars(rw), "ps")
+        H += sec(T(f"按三季度的速度，市值是年收入的 {self.cap / an:.0f} 倍", f"The value is {self.cap / an:.0f} times revenue at the third quarter’s pace"), T(f"分析师平均预计 {P['eps'][0]} 年每股赚 {P['eps'][1]:.2f} 美元，按这个算市盈率约 {fpe:.0f} 倍。各家分歧很大，最低 {P['eps'][2]:.2f}、最高 {P['eps'][3]:.2f} 美元。", f"Analysts expect ${P['eps'][1]:.2f} a share in {P['eps'][0]} on average, a multiple of about {fpe:.0f}. They are far apart: from ${P['eps'][2]:.2f} to ${P['eps'][3]:.2f}."), bars(rw), "ps")
         lo, me, hi, n = P["tgt"]
         if me:
             H += sec(T(f"{n} 位分析师的目标价，最高是最低的 {hi / lo:.0f} 倍", f"{n} analysts, and the highest target is {hi / lo:.0f} times the lowest"), T("差得这么远，是因为大家对算力和星舰的假设不一样。平均值不代表更准。这里只转述，不是我们的建议。", "They differ so much because they assume different things about computing and Starship. The average is no more reliable. We only report these figures and do not endorse them."), tiles([(T("最低", "Lowest"), f"${lo:,.0f}", T(f"比现价 {pct((lo / self.pr - 1) * 100, 0)}", f"{pct((lo / self.pr - 1) * 100, 0)} from now"), ""), (T("平均", "Average"), f"${me:,.0f}", T(f"比现价 {pct((me / self.pr - 1) * 100, 0)}", f"{pct((me / self.pr - 1) * 100, 0)} from now"), ""), (T("最高", "Highest"), f"${hi:,.0f}", T(f"比现价 {pct((hi / self.pr - 1) * 100, 0)}", f"{pct((hi / self.pr - 1) * 100, 0)} from now"), "")]).replace('class="nw"', 'class="nw n3"'), None, True)
         qas = [(T("SpaceX 市值多少？", "What is SpaceX worth?"), T(f"{self.usd(self.cap)}，按 {self.day(P['day'], 1)} 收盘价 {self.pr:,.2f} 美元和 {self.sh / 1e8:.1f} 亿股（A 类加 B 类）算。", f"{self.usd(self.cap)}, at the {self.day(P['day'], 1)} close of ${self.pr:,.2f} and {self.sh / 1e9:.2f} billion Class A and B shares.")),
-               (T("SpaceX 的市盈率是多少？", "What is SpaceX’s P/E ratio?"), T(f"过去四个季度合计亏损，算不出市盈率。按分析师对未来一年的预期，大约 {P['fpe']:.0f} 倍。", f"The last four quarters add up to a loss, so there is none on past profit. On expected profit it is about {P['fpe']:.0f}.")),
+               (T("SpaceX 的市盈率是多少？", "What is SpaceX’s P/E ratio?"), T(f"过去四个季度合计亏损，算不出市盈率。按分析师对 {P['eps'][0]} 年每股盈利的平均预测，大约 {fpe:.0f} 倍。", f"The last four quarters add up to a loss, so there is none on past profit. On average forecasts for {P['eps'][0]} it is about {fpe:.0f}.")),
                (T("这个计算器给目标价吗？", "Does this calculator give a price target?"), T("不给。它只把你的假设换成数字，方便看清楚现在的股价要求什么。", "No. It turns your assumptions into numbers, so you can see what the present price requires."))]
         H += faq(qas, self.zh)
         H += foot(T(f"股价、股数和分析师预期来自雅虎财经，截至 {self.day(P['day'], 1)}；收入和利润来自 SpaceX 财报。", f"Price, share count and forecasts from Yahoo Finance to {self.day(P['day'], 1)}; revenue and profit from SpaceX’s filings."), [(BASE + "ai.html", T("AI 算力", "AI computing")), ("/industry/tesla/valuation.html", T("特斯拉估值拆解", "Tesla valuation"))], self.zh)
