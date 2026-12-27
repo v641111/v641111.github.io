@@ -6015,9 +6015,6 @@
   <url><loc>https://zxcapitalgroup.com/zh/hk/leaders/materials.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/hk/leaders/industry.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/hk/leaders/industry.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/industry/llm/ranking.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/industry/llm/ranking.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/industry/llm/pace.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -6040,4 +6037,7 @@
   <url><loc>https://zxcapitalgroup.com/zh/industry/llm/safety.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/industry/llm/frontier.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/industry/llm/frontier.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
