@@ -1,5 +1,6 @@
 /* /green-card/: every category on one time line, then one's own date against it. */
 .gc{padding:88px var(--pad) 40px}
+.bar1+.gc{padding-top:22px}
 .gc h1{font-size:clamp(38px,4.2vw,60px)}
 .st{color:var(--mid);margin-top:8px;max-width:none}
 .cb{display:flex;gap:12px 14px;flex-wrap:wrap;align-items:center;margin-top:20px}

@@ -23,6 +23,15 @@ DOMAIN, URL = "https://zxcapitalgroup.com", "/green-card/"
 AREA = {"CN": ("中国大陆", "China"), "IN": ("印度", "India"), "MX": ("墨西哥", "Mexico"), "PH": ("菲律宾", "Philippines"), "ROW": ("其他地区", "Elsewhere")}
 
 
+def tabs(cur, zh):
+    """The three pages under this heading (gen_visa_work.py writes the other two)."""
+    p, T = "/zh" if zh else "", lambda a, b: a if zh else b
+    L = [(URL, T("绿卡排期", "Green card dates")), (URL + "perm.html", T("PERM 申请", "PERM")), (URL + "h1b.html", T("H-1B 工签", "H-1B"))]
+    home, name = T("首页", "Home"), dict(L)[cur]
+    return (f'<div class="bar1"><div class="cr"><a href="{p}/">{home}</a><span>/</span>{name}</div><nav class="btb" aria-label="{T("绿卡工签", "Green card and visa")}">'
+            + "".join(f'<a href="{p}{u}"{" aria-current=page" if u == cur else ""}>{n}</a>' for u, n in L) + "</nav></div>")
+
+
 def build(lang, d):
     zh = lang == "zh"
     T = lambda a, b: a if zh else b  # noqa: E731
@@ -83,7 +92,7 @@ def build(lang, d):
     seg = lambda i, o: f'<div class="sg" id="{i}">' + "".join(f'<button data-v="{v}"{"" if k else " class=on"}>{t}</button>' for k, (v, t) in enumerate(o)) + "</div>"  # noqa: E731
     order = ["CN", "IN", "MX", "PH", "ROW"] if zh else ["IN", "CN", "MX", "PH", "ROW"]
     field = lambda i: f'<label class="pd">{T("优先日", "Priority date")}<input type="date" id="{i}" min="1985-01-01"></label>'  # noqa: E731
-    h = (f'<header class="gc"><h1>{title}</h1><p class="st">{lead}{T("", " ")}{rule}</p>'
+    h = (tabs(URL, zh) + f'<header class="gc"><h1>{title}</h1><p class="st">{lead}{T("", " ")}{rule}</p>'
          f'<div class="cb" id="cb">{seg("ar", [(a, AREA[a][0 if zh else 1]) for a in order])}{seg("kd", [("E", T("职业类", "Employment")), ("F", T("亲属类", "Family"))])}{field("pd")}</div>'
          f'<div class="ln" id="ln"></div><p class="nt">{T("按出生地选。点一行，下面就看这个类别。", "Choose by place of birth. Click a row to see that category below.")}{warn}</p></header>'
          f'<section class="me" id="me"><div class="hd" id="mh"><h2>{T("什么时候轮到我", "When is it my turn")}</h2></div><p class="sub" id="mt"></p>'
@@ -99,7 +108,7 @@ def build(lang, d):
                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
                 [(T("首页", "Home"), p + "/"), (title, path)], qas, d["updated"][:10])
     zx_ui.page(lang, T(f"绿卡排期 {mon}：表 A、表 B 和排期预估 | 珍兴资本", f"Green card priority dates, {mon}: charts A and B, wait estimate | ZX Capital"),
-               desc[:155], path, h, "green-card", data, URL, ld)
+               desc[:155], path, h, "green-card", data, URL, ld, css=("btabs.css",))
 
 
 def sitemap():

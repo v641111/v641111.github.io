@@ -843,7 +843,7 @@ SOURCES = [
     ("/us/after-hours/", ("Hyperliquid (trade.xyz stock perpetuals); Yahoo Finance for closing prices", "Hyperliquid（trade.xyz 美股永续合约）；收盘价来自 Yahoo Finance"), ("Hourly while the market is shut, live in the browser", "休市期间每小时，网页内实时刷新")),
     ("/us/fear-index/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/returns/", ("Yahoo Finance; Tencent Finance for mainland indexes and the Hang Seng Tech", "Yahoo Finance；A 股指数和恒生科技来自腾讯财经"), ("Daily after the US close", "美股收盘后每日")),
-    ("/green-card/", ("US State Department Visa Bulletin; USCIS for which chart applies", "美国国务院签证公告；当月适用哪张表来自美国移民局"), ("Monthly", "每月")),
+    ("/green-card/", ("US State Department Visa Bulletin; USCIS for which chart applies; Labor Department disclosure files for PERM and H-1B (quarterly)", "美国国务院签证公告；当月适用哪张表来自美国移民局；PERM 和 H-1B 数量来自美国劳工部公开文件（每季）"), ("Monthly", "每月")),
     ("/us-stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/etf/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),
     ("/stock/", ("Yahoo Finance", "Yahoo Finance"), ("Daily after the US close", "美股收盘后每日")),

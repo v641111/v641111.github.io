@@ -99,6 +99,8 @@ English pages exist for most sections under the same paths without /zh (A-share 
 ## 工具
 - [大类资产排行](https://zxcapitalgroup.com/zh/returns/): 黄金、比特币、石油、全球股指、A 股指数、贵州茅台、LV 等 44 种资产按今年、近一年、三年、五年、十年涨跌排名，附 2017 年以来每年的名次
 - [绿卡排期](https://zxcapitalgroup.com/zh/green-card/): 美国绿卡排期：职业类 EB-1 到 EB-5 和亲属类 F1 到 F4 最新的表 A、表 B 日期，按出生地分；填优先日可估算等待时间，附 2015 年以来历史
+- [PERM 申请趋势](https://zxcapitalgroup.com/zh/green-card/perm.html): 美国职业绿卡第一步 PERM 每月获批和递交数量、从递交到获批的天数，按职业、行业、国籍、身份、地点、年薪看构成，3,100 多家公司的排名、职位和年薪
+- [H-1B 工作趋势](https://zxcapitalgroup.com/zh/green-card/h1b.html): H-1B 换雇主和新签每月数量，区分抽签和免抽签雇主，按职业、行业、地点、年薪看构成，3,200 多家公司的排名
 - [财富自由计算器](https://zxcapitalgroup.com/zh/calculator/freedom.html): 有多少钱、每年花多少、可以用多少年的对照表，收益率和花费涨幅可调
 - [FIRE 城市榜](https://zxcapitalgroup.com/zh/calculator/fire-cities/): 全球 FIRE 城市榜：房租、生活成本、税、气候、空气、医疗、安全等 9 项打分
 - [期权教学](https://zxcapitalgroup.com/zh/calculator/options/): 18 种期权策略的盈亏图、最大盈亏、盈亏平衡与希腊字母

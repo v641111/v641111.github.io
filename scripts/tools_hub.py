@@ -155,6 +155,12 @@ def pic_visa(h):
     return _svg(f'<polygon points="0,{H} {" ".join(f"{x:.1f},{y:.1f}" for x, y in q)} {W},{H}" fill="{VIO}" fill-opacity=".25"/>' + _l(q, VIO, 2.5))
 
 
+def pic_months(v, w):
+    """The last months, the newest one lit."""
+    v = v[-w:]
+    return _bars(v, lambda i: SKY if i == len(v) - 1 else VIO, 5)
+
+
 def pic_cards():
     return _svg("".join(_r(x, y, w, 16, c, 2) for x, y, w, c in ((0, 4, 34, SKY), (36, 4, 142, VIO), (180, 4, 60, AMB), (0, 28, 14, SKY), (16, 28, 100, VIO), (118, 28, 30, AMB), (0, 52, 84, VIO), (86, 52, 14, AMB))))
 
@@ -223,6 +229,13 @@ def more(k, countries):
         when = T(f"{int(d[:4])} 年 {int(d[5:7])} 月", f"{'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(d[5:7]) - 1]} {d[:4]}") if d[:1].isdigit() else ""
         add("/green-card/", T("绿卡排期", "Green card dates"), T(f"中国大陆 EB-2 排到 {when}", f"China EB-2 is at {when}") if when else T("每月排期和等待时间预估", "Monthly dates and waiting times"), pic_visa(h))
 
+    def work():
+        """The two pages beside the green card dates (gen_visa_work.py)."""
+        D, H = _load("perm.json"), _load("h1b.json")
+        w = D["r"]["a"]["wait"][-1][1]
+        add("/green-card/perm.html", T("PERM 申请", "PERM trends"), T(f"每月获批、公司排名，中间等 {w} 天", f"Approvals and companies, {w} days to wait"), pic_months([sum(x) for x in D["t"]["dec"]["a"]["occ"]], 18))
+        add("/green-card/h1b.html", T("H-1B 工签", "H-1B trends"), T("每月换雇主、新签和公司排名", "Transfers, new hires and companies"), pic_months([sum(a) + sum(b) for a, b in zip(H["t"]["chg"]["r"]["occ"], H["t"]["chg"]["e"]["occ"])], 18))
+
     def cards():
         n = _count("cards/index.html", r"(\d+) U\.S\. cards")
         add("/cards/", T("美国信用卡", "US credit cards"), T(f"{n + ' 张卡' if n else ''}按第一年净赚排名", f"{n + ' cards ranked' if n else 'Ranked'} by first-year value"), pic_cards())
@@ -234,7 +247,7 @@ def more(k, countries):
     def cover():
         add("/zh/wechat-cover/", "公众号封面", "填标题、选配图，直接下载", pic_cover())
 
-    for fn in (returns, cashflow, options, funds, odds, cities, homes, visa, cards) + ((banks, cover) if zh else ()):
+    for fn in (returns, cashflow, options, funds, odds, cities, homes, visa, work, cards) + ((banks, cover) if zh else ()):
         safe(fn)
     return out
 
