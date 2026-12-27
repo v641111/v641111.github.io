@@ -159,6 +159,17 @@ def cost(cn, bk):
     return K, [cn[k] * 10 * T_OZ for k in K], [bk[k] for k in K]
 
 
+def cost_year(K, t, v, least=5):
+    """What the last twelve months' purchases cost, yuan a gram, for each month: the rise in book value over the rise
+    in tonnes. None where fewer than `least` tonnes were added."""
+    ix, out = {k: i for i, k in enumerate(K)}, []
+    for i, k in enumerate(K):
+        j = ix.get(ym(k, -12))
+        q = 0 if j is None else t[i] - t[j]
+        out.append((v[i] - v[j]) * 100 / q if q >= least else None)
+    return out
+
+
 def paid(row, years, m):
     """What a country's additions cost, dollars an ounce: each year's rise in tonnes at that year's average price.
     Returns (tonnes added in the years it added, average price, net change). Years with sales are left out."""

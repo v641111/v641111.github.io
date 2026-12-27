@@ -98,32 +98,41 @@ def banks(lang, X, G):
     avg = cv[-1] * 100 / ct[-1]
     oz = lambda v: v * KG_OZ / G["fx"]  # noqa: E731
     since = lambda k: ((cv[-1] - cv[CK.index(k)]) * 100 / (ct[-1] - ct[CK.index(k)]), ct[-1] - ct[CK.index(k)])  # noqa: E731
-    spans = [(T("全部黄金", "All of it"), avg, ct[-1]), (T("2022 年 11 月以来", "Since Nov 2022"), *since("2022-10"))]
-    if n > 1 and gc.ym(a, -1) in CK and a <= CK[-1]:
+    # the newest purchases first: holdings bought decades ago pull the overall average far below what is paid today
+    yr = gc.cost_year(CK, ct, cv)
+    y12 = yr[-1]
+    a12 = gc.ym(CK[-1], -11)
+    spans = [(T("近一年买的", "Bought in the past year"), y12, ct[-1] - ct[CK.index(gc.ym(CK[-1], -12))])] if y12 else []
+    if n > 1 and gc.ym(a, -1) in CK and a < a12:
         spans.append((T(f"这一轮，{mon(a, 1)}以来", f"This run, since {mon(a, 0)}"), *since(gc.ym(a, -1))))
-    y0 = f"{int(CK[-1][:4]) - 1}-12"
-    if y0 in CK and ct[-1] - ct[CK.index(y0)] > 1:
-        spans.append((T(f"{CK[-1][:4]} 年", f"In {CK[-1][:4]}"), *since(y0)))
+    s22 = since("2022-10")
+    spans += [(T("2022 年 11 月以来", "Since Nov 2022"), *s22), (T("全部黄金", "All of it"), avg, ct[-1])]
     side = lambda v: T(f"现价比它{'高' if spot >= v else '低'} {abs(spot / v - 1) * 100:.0f}%", f"gold is {abs(spot / v - 1) * 100:.0f}% {'above' if spot >= v else 'below'} it")  # noqa: E731
-    lo = spans[2] if len(spans) > 2 and a <= CK[-1] and n > 1 else None
-    H += (f'<section class="cst"><h2 data-s="cost">{T(f"中国央行的黄金，平均成本每克 {avg:,.0f} 元", f"China's gold cost ¥{avg:,.0f} a gram on average")}</h2>'
-          f'<p class="sub">{T(f"按央行账面金额除以持有量算，到 {mon(CK[-1], 1)}底，现在的金价是每克 {spot:,.0f} 元。账面只在买入时变动，不跟着金价重估，所以看得出买入价。", f"The central bank's book value divided by its tonnes, at the end of {mon(CK[-1], 0)}; gold is ¥{spot:,.0f} a gram now. The book value moves only when it buys, never with the market, so it shows the price paid.")}'
-          + ((T(f"早年买得便宜，所以总成本低；最近这一轮每克 {lo[1]:,.0f} 元，{'现在是亏的' if spot < lo[1] else '现在也是赚的'}。", f" The early purchases were cheap; the current run cost ¥{lo[1]:,.0f} a gram and is {'under water' if spot < lo[1] else 'also in profit'}.")) if lo else "") + "</p>"
+    gap = lambda v, z: f"{'高' if spot >= v else '低'} {abs(spot / v - 1) * 100:.0f}%" if z else f"{abs(spot / v - 1) * 100:.0f}% {'above' if spot >= v else 'below'}"  # noqa: E731
+    H += ('<section class="cst"><h2 data-s="cost">' + (T(f"中国央行近一年买的黄金，平均每克 {y12:,.0f} 元，现价比它{gap(y12, 1)}", f"China paid ¥{y12:,.0f} a gram over the past year; gold is now {gap(y12, 0)} that") if y12 else
+                                                       T(f"中国央行的黄金，平均成本每克 {avg:,.0f} 元", f"China's gold cost ¥{avg:,.0f} a gram on average")) + "</h2>"
+          f'<p class="sub">{T(f"现在的金价是每克 {spot:,.0f} 元。", f"Gold is ¥{spot:,.0f} a gram now. ")}'
+          + (T(f"近一年指 {mon(a12, 1)}到 {mon(CK[-1], 1)}。全部黄金的平均成本只有 {avg:,.0f} 元，因为大部分是很多年前低价买的，看不出现在的买入价。", f"The past year runs from {mon(a12, 0)} to {mon(CK[-1], 0)}. The average for all of it is only ¥{avg:,.0f}, because most was bought cheaply many years ago. ") if y12 else "")
+          + T("成本按央行账面金额除以吨数算，账面只在买入时变动，不跟着金价重估。", "Costs are the central bank's book value over tonnes; the book moves only when it buys, never with the market.") + "</p>"
           + tiles([(z, T(f"{v:,.0f} 元", f"¥{v:,.0f}"), T(f"每克，约 {oz(v):,.0f} 美元一盎司<br>{q:,.0f} 吨，{side(v)}", f"a gram, about ${oz(v):,.0f} an ounce<br>{q:,.0f} t, {side(v)}")) for z, v, q in spans])
           + f'<div class="cts" style="margin:26px 0 6px"><h3 class="ct" style="margin:0">{T("每克多少元", "Yuan a gram")}</h3><div class="lg" id="ccl"></div></div><svg class="ch" id="ccs" style="height:300px" role="img" aria-label="{T("中国央行黄金平均成本和金价", "China average gold cost and the gold price")}"></svg></section>')
-    PD = []
+    PD, last5 = [], c["y"][-6:]
     for k, r in c["t"].items():
         q = gc.paid(r, c["y"], m)
         if k not in ("CHN", "SAU") and q[2] >= 100:          # Saudi Arabia's one jump, in 2008, was a restatement
-            PD.append([ZH[k] if zh else EN.get(k, c["n"][k]), round(q[1]), round(q[0])])
-    PD.append([T("中国（账面，全部持有）", "China (book, all holdings)"), round(oz(avg)), round(ct[-1])])
+            f = gc.paid(r[-6:], last5, m)
+            PD.append([ZH[k] if zh else EN.get(k, c["n"][k]), round(q[1]), round(q[0]), round(f[1]) if f[0] >= 5 else None])
+    PD.append([T("中国，全部", "China, all of it"), round(oz(avg)), round(ct[-1]), None])
     PD.sort(key=lambda r: -r[1])
-    win, top = sum(G["price"] > r[1] for r in PD), max(G["price"], PD[0][1])
-    paid = (f'<section class="light"><h2 data-s="paid">{T(f"{len(PD)} 个买金大户，{'全都赚钱' if win == len(PD) else f'{win} 个赚钱'}：{PD[0][0]}买得最贵", f"{len(PD)} big buyers, {'all' if win == len(PD) else win} in profit; {PD[0][0]} paid the most")}</h2>'
-            f'<p class="sub">{T(f"估算：2000 到 {c['y'][-1]} 年，每年增持的吨数乘当年平均金价。只算买入的部分，2000 年以前的老库存不在内。色条满格是现在的金价 {G['price']:,.0f} 美元一盎司。", f"Estimates: tonnes added each year from 2000 to {c['y'][-1]} at that year's average price. Older holdings are left out. A full bar is today's ${G['price']:,.0f} an ounce.")}</p>'
+    nb, win, first = len(PD), sum(G["price"] > r[1] for r in PD), PD[0][0]
+    if y12:
+        PD = sorted(PD + [[T("中国，近一年", "China, past year"), round(oz(y12)), round(spans[0][2]), None]], key=lambda r: -r[1])
+    top = max(G["price"], PD[0][1])
+    paid = (f'<section class="light"><h2 data-s="paid">{T(f"{nb} 个买金大户，{'全都赚钱' if win == nb else f'{win} 个赚钱'}；但中国近一年买的{'亏着' if y12 and spot < y12 else '也赚'}" if y12 else f"{nb} 个买金大户，{'全都赚钱' if win == nb else f'{win} 个赚钱'}：{first}买得最贵", f"{nb} big buyers, {'all' if win == nb else win} in profit" + (f"; China's past year is {'under water' if spot < y12 else 'too'}" if y12 else f"; {first} paid the most"))}</h2>'
+            f'<p class="sub">{T(f"估算：2000 到 {c['y'][-1]} 年，每年增持的吨数乘当年平均金价。只算买入的部分，2000 年以前的老库存不在内。小字是近五年买入部分的均价。现在的金价是 {G['price']:,.0f} 美元一盎司。", f"Estimates: tonnes added each year from 2000 to {c['y'][-1]} at that year's average price. Older holdings are left out. The small print is the average for the last five years' purchases. Gold is ${G['price']:,.0f} an ounce now.")}</p>'
             f'<div class="gr ac"><div class="h"><span></span><i></i><em>{T("买入均价", "Average paid")}</em><em>{T("现价高出", "Gold is above by")}</em></div>'
-            + "".join(f'<div><span><b>{x}</b><small>{T(f"{q:,.0f} 吨", f"{q:,.0f} t")}</small></span><i class="br"><u class="p" style="width:{v / top * 100:.1f}%"></u></i><b>${v:,.0f}</b><em class="{cls(G["price"] - v)}">{pct((G["price"] / v - 1) * 100, 0)}</em></div>' for x, v, q in PD)
-            + f'</div><p class="nt">{T("俄罗斯、哈萨克斯坦和乌兹别克斯坦主要收购本国金矿的产量，土耳其的数字含商业银行存放的黄金。中国按现在的汇率折成美元。", "Russia, Kazakhstan and Uzbekistan mostly buy from their own mines. Turkey includes gold that commercial banks keep there. China is converted at today's exchange rate.")}</p></section>')
+            + "".join(f'<div><span><b>{x}</b><small>{T(f"{q:,.0f} 吨", f"{q:,.0f} t")}{T(f"，近五年 ${f:,.0f}", f", last 5 years ${f:,.0f}") if f else ""}</small></span><i class="br"><u class="{"p" if v <= G["price"] else "q"}" style="width:{v / top * 100:.1f}%"></u></i><b>${v:,.0f}</b><em class="{cls(G["price"] - v)}">{pct((G["price"] / v - 1) * 100, 0)}</em></div>' for x, v, q, f in PD)
+            + f'</div><p class="nt">{T("俄罗斯、哈萨克斯坦和乌兹别克斯坦主要收购本国金矿的产量，土耳其的数字含商业银行存放的黄金。中国用央行账面，按现在的汇率折成美元。", "Russia, Kazakhstan and Uzbekistan mostly buy from their own mines. Turkey includes gold that commercial banks keep there. China is from its central bank's books, at today's exchange rate.")}</p></section>')
     rows = []
     for k, r in c["t"].items():
         q = {s: gc.change(r, c["y"], s) for s in (1, 5, 10, 0)}
@@ -158,18 +167,18 @@ def banks(lang, X, G):
     pl = next(r for r in rows if r[0] == "POL")
     qas = [(T("哪个国家的黄金储备最多？", "Which country holds the most gold?"), T(f"美国，{rows[0][2]:,.0f} 吨，之后是{rows[1][1]} {rows[1][2]:,.0f} 吨、{rows[2][1]} {rows[2][2]:,.0f} 吨。这是 {Y} 年底的数字。", f"The United States with {rows[0][2]:,.0f} tonnes, then {rows[1][1]} with {rows[1][2]:,.0f} and {rows[2][1]} with {rows[2][2]:,.0f}, at the end of {Y}.")),
            (T("中国现在有多少吨黄金储备？", "How much gold does China hold?"), T(f"{mon(now, 1)}底是 {X['cn'][now]:,.0f} 万盎司，折合 {t[-1]:,.0f} 吨。中国外汇管理局每月 7 日左右公布上个月的数字。", f"{X['cn'][now] / 100:,.2f} million ounces at the end of {mon(now, 0)}, or {t[-1]:,.0f} tonnes. The figure for each month comes out around the 7th of the next.")),
-           (T("中国央行买黄金的平均成本是多少？", "What did China's central bank pay for its gold?"), T(f"到 {mon(CK[-1], 1)}底，账面是 {cv[-1]:,.0f} 亿元，除以 {ct[-1]:,.0f} 吨，平均每克 {avg:,.0f} 元，约合 {oz(avg):,.0f} 美元一盎司。2022 年 11 月以来买的部分平均每克 {spans[1][1]:,.0f} 元。", f"Its books show ¥{cv[-1] / 10:,.0f} billion for {ct[-1]:,.0f} tonnes at the end of {mon(CK[-1], 0)}: ¥{avg:,.0f} a gram, or about ${oz(avg):,.0f} an ounce. What it has bought since November 2022 cost ¥{spans[1][1]:,.0f} a gram.")),
+           (T("中国央行买黄金的平均成本是多少？", "What did China's central bank pay for its gold?"), T(f"到 {mon(CK[-1], 1)}底，账面是 {cv[-1]:,.0f} 亿元，除以 {ct[-1]:,.0f} 吨，平均每克 {avg:,.0f} 元，约合 {oz(avg):,.0f} 美元一盎司。2022 年 11 月以来买的部分平均每克 {s22[0]:,.0f} 元。" + (f"最近十二个月买的平均每克 {y12:,.0f} 元。" if y12 else ""), f"Its books show ¥{cv[-1] / 10:,.0f} billion for {ct[-1]:,.0f} tonnes at the end of {mon(CK[-1], 0)}: ¥{avg:,.0f} a gram, or about ${oz(avg):,.0f} an ounce. What it has bought since November 2022 cost ¥{s22[0]:,.0f} a gram." + (f" The last twelve months' purchases cost ¥{y12:,.0f}." if y12 else ""))),
            (T("央行为什么要买黄金？", "Why do central banks buy gold?"), T(f"黄金不是任何国家的负债，不会被冻结，也不用担心对方违约。2022 年俄罗斯的外汇储备被冻结以后，不少国家加快了买入，波兰近五年就买了 {pl[6]:,.0f} 吨。", f"Gold is nobody's debt, so it cannot be defaulted on or frozen when held at home. Several countries bought faster after Russia's reserves were frozen in 2022; Poland alone added {pl[6]:,.0f} tonnes in five years.")),
            (T("央行买金，金价就会涨吗？", "Does central bank buying push the price up?"), T("它是长期的支撑，但管不了短期。2026 年各国央行还在买，金价照样从高点跌了三成左右。" if G["from_ath"] < -25 else "它是长期的支撑，但管不了短期，金价还受利率、美元和投资资金影响。", "It supports the price over years, not months. Rates, the dollar and investors' money matter more in the short run."))]
     H += faq(T("常见问题", "Questions"), qas)
     H += tail(zh, f"数据：世界银行（CC BY 4.0，按年底金价折算成吨）、国家外汇管理局、中国人民银行、美国财政部。", "Data: World Bank (CC BY 4.0, converted to tonnes at year-end prices), China's State Administration of Foreign Exchange and People's Bank, US Treasury.",
               (("/gold/history.html", "历史与通胀", "History and inflation"), ("/gold/positions.html", "期货持仓", "Futures positions")))
-    data = dict(cc=dict(m=CK, a=[round(v * 100 / q, 1) for v, q in zip(cv, ct)], g=[round(m[k] / KG_OZ * X["px"]["cny"][k], 1) for k in CK], now=round(spot), sp=[[z, round(v), round(q)] for z, v, q in spans]),
+    data = dict(cc=dict(m=CK, a=[round(v * 100 / q, 1) for v, q in zip(cv, ct)], y=[None if v is None else round(v, 1) for v in yr], g=[round(m[k] / KG_OZ * X["px"]["cny"][k], 1) for k in CK], now=round(spot), sp=[[z, round(v), round(q)] for z, v, q in spans]),
                 pd=PD, usd=round(G["price"]), cn=dict(m=K, t=[round(v, 1) for v in t]), cb=rows, cy=c["y"], cs={r[0]: [None if v is None else round(v) for v in c["t"][r[0]]] for r in rows}, on=["CHN", "RUS", "IND", "TUR", "POL"],
                 shr=[[r[1], r[3]] for r in big], us=[[T(*nm[k]), v] for k, v in U.items()])
     return write(lang, "central-banks", T(f"央行买金：中国连续 {n} 个月增持，平均成本和各国排名 | 珍兴资本", "Central Bank Gold: China's Purchases, Average Cost, Reserves by Country | ZX Capital"),
-                 T(f"中国央行黄金储备 {t[-1]:,.0f} 吨，{mon(now, 1)}增持 {add[-1]:.0f} 吨。平均成本每克 {avg:,.0f} 元。各国买入均价估算、黄金储备排名、近 1 年到 25 年谁在买谁在卖、黄金占外汇储备的比例、美国黄金放在哪里。",
-                   f"China holds {t[-1]:,.0f} tonnes of gold and added {add[-1]:.0f} in {mon(now, 0)}, at an average cost of ¥{avg:,.0f} a gram. What each country paid, gold reserves by country, who bought and sold over 1 to 25 years, and gold as a share of reserves."),
+                 T(f"中国央行黄金储备 {t[-1]:,.0f} 吨，{mon(now, 1)}增持 {add[-1]:.0f} 吨。" + (f"近一年买入成本每克 {y12:,.0f} 元，" if y12 else "") + f"全部平均每克 {avg:,.0f} 元。各国买入均价估算、黄金储备排名、近 1 年到 25 年谁在买谁在卖、黄金占外汇储备的比例、美国黄金放在哪里。",
+                   f"China holds {t[-1]:,.0f} tonnes of gold and added {add[-1]:.0f} in {mon(now, 0)}, at an average cost of ¥{avg:,.0f} a gram" + (f" (¥{y12:,.0f} over the past year)" if y12 else "") + ". What each country paid, gold reserves by country, who bought and sold over 1 to 25 years, and gold as a share of reserves."),
                  T("央行买金", "Central banks"), H, data, qas, X["on"][:10])
 
 
@@ -431,7 +440,7 @@ def entries(lang, G, fee):
     my = st.median(r["m"]["y"] for r in X["st"]["rows"] if N[r["t"]][1] == "m")
     p80 = next(v for k, _n, v in gc.real(m, P["cpi"]) if k == "1980-01")
     ma = (P["g"][-1] / (sum(P["g"][-200:]) / 200) - 1) * 100
-    L = [("central-banks", T("央行买金", "Central banks"), T("中国每个月买多少、平均成本多少，各国谁在买、买在什么价。", "What China buys each month and what it paid, who else is buying, and at what price."), f"{t[-1]:,.0f} {T('吨', 't')}", T(f"中国的储备，连续 {n} 个月增持" if n > 1 else "中国的储备", f"held by China, up {n} months running" if n > 1 else "held by China")),
+    L = [("central-banks", T("央行买金", "Central banks"), T("中国每个月买多少、近一年买在什么价，各国谁在买。", "What China buys each month, what it paid over the past year, and who else is buying."), f"{t[-1]:,.0f} {T('吨', 't')}", T(f"中国的储备，连续 {n} 个月增持" if n > 1 else "中国的储备", f"held by China, up {n} months running" if n > 1 else "held by China")),
          ("history", T("历史与通胀", "History"), T("1913 年以来的金价，扣掉通胀还剩多少，历次牛熊、衰退和高通胀里的表现。", "The price since 1913, what is left after inflation, and gold in past bull markets and recessions."), f"${p80:,.0f}", T("1980 年高点折成今天的美元", "the 1980 peak in today's dollars")),
          ("positions", T("期货持仓", "Futures positions"), T("对冲基金在加仓还是减仓，拥挤之后金价怎么走，每周更新。", "Whether hedge funds are adding or leaving, and what followed crowded markets. Weekly."), f"{rk:.0f}%", T("投机仓位的历史位置", "how crowded speculators are")),
          ("miners", T("金矿股与产量", "Miners and supply"), T("22 家矿商和金店的涨跌、估值，金价每动 1% 它们动多少，各国产量。", "Returns and valuation of 22 companies, how much they move with gold, and output by country."), f'<i class="{cls(my)}">{pct(my, 0)}</i>', T("国际矿商今年中位数", "median global miner this year")),
