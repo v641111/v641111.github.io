@@ -427,16 +427,18 @@ def hub_page(lang, M, HI):
     ap = os.path.join(ROOT, "data", "industry_ai.json")
     D = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else None
     cards = []
-    if D:
-        today = datetime.date.today().isoformat()
-        E = D["epoch"]
-        lg_ = [r for r in E["largest"] if r[0] <= today and r[2] > 0]
-        top = E["sites"][0]
-        cards.append((f"{p}/industry/ai/", fig([r[2] for r in lg_][::3] + [lg_[-1][2]], "#a78bfa", f"{top['now_mw'] / 1000:.2f} GW",
-                      T(zh, f"最大单体 · {top['name']}", f"Largest site · {top['name']}"), log=True),
-                      T(zh, "AI 算力集群", "AI compute"),
-                      T(zh, "以 Leopold Aschenbrenner《Situational Awareness》的预测为尺，对照真实数据中心规模和五大云厂商资本开支。",
-                        "Leopold Aschenbrenner's Situational Awareness forecasts set against real data-centre sizes and the big five's capital spending.")))
+    kp = os.path.join(ROOT, "data", "compute.json")
+    if os.path.exists(kp):
+        KE = json.load(open(kp, encoding="utf-8"))["epoch"]
+        # the newest quarters hold only the makers that have already reported; stop where the total still grows
+        ck = [(q, sum(v[0] for v in m.values())) for q, m in sorted(KE["cum"].items())]
+        while len(ck) > 2 and ck[-1][1] < ck[-2][1]:
+            ck.pop()
+        n_ = ck[-1][1] * 1000
+        cards.append((f"{p}/industry/ai/", fig([v for _, v in ck], "#a78bfa", T(zh, f"{n_ / 1e4:,.0f} 万", f"{n_ / 1e6:.1f}M"), T(zh, f"累计售出，折算成 H100 块数 · 到 {ck[-1][0][:4]} 年 {int(ck[-1][0][5]) * 3} 月", f"H100 equivalents sold so far · {ck[-1][0][4:]} {ck[-1][0][:4]}")),
+                      T(zh, "AI 算力", "AI compute"),
+                      T(zh, "谁拥有最多算力、云厂商花了多少钱、芯片卖了多少、GPU 租金、大合同、供应链和中国算力。十个页面，每日更新。",
+                        "Who owns the most computing, what the clouds spend, chips sold, GPU rents, big contracts, the supply chain and China. Ten pages, updated daily.")))
     lp = os.path.join(ROOT, "data", "llm_dev.json")
     if os.path.exists(lp):
         LM = json.load(open(lp, encoding="utf-8"))["models"]

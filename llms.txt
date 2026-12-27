@@ -56,7 +56,16 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [香港银行卡](https://zxcapitalgroup.com/zh/hk/bank-cards/): 15 家香港银行对比：内地身份证开户条件、月费与免月费条件、在内地取现和消费的收费
 
 ## 行业研究
-- [AI 算力](https://zxcapitalgroup.com/zh/industry/ai/): AI 算力集群规模、数据中心功率与科技巨头资本开支，以《Situational Awareness》的预测作参照
+- [AI 算力](https://zxcapitalgroup.com/zh/industry/ai/): 各公司历年持有的 AI 算力排名（可播放），和资本开支、芯片出货、芯片公司、算力归谁、租赁价格、算力大合同、供应链、中国算力、算力股九个板块各一句结论，每日更新
+- [云厂商资本开支](https://zxcapitalgroup.com/zh/industry/ai/capex.html): 亚马逊、谷歌、微软、Meta、甲骨文每季度资本开支，占经营现金流的比例，折旧、云收入增速、手里的订单，2026 和 2027 年指引
+- [AI 芯片出货](https://zxcapitalgroup.com/zh/industry/ai/chips.html): 英伟达、谷歌 TPU、亚马逊、AMD、华为每季度出货的算力、块数、耗电和金额，各型号价格与性价比，未来两年的新芯片
+- [AI 芯片公司](https://zxcapitalgroup.com/zh/industry/ai/makers.html): 英伟达、博通、AMD 的 AI 收入、毛利率、库存和指引，按算力计算的市场份额
+- [算力归谁](https://zxcapitalgroup.com/zh/industry/ai/owners.html): 谷歌、微软、亚马逊、Meta 等各持有多少算力、用谁的芯片，OpenAI 和 Anthropic 实际能用多少，芯片运去了哪些国家
+- [GPU 租赁价格](https://zxcapitalgroup.com/zh/industry/ai/rent.html): H100、H200、B200、B300 每小时租金，Azure 和甲骨文标价，买卡出租多久回本的计算器，CoreWeave 的账
+- [算力大合同](https://zxcapitalgroup.com/zh/industry/ai/deals.html): OpenAI、Anthropic、微软、Meta、谷歌二十多份算力合同的金额、规模、期限和状态，附原始来源
+- [AI 芯片供应链](https://zxcapitalgroup.com/zh/industry/ai/supply.html): 一块 B300 的成本拆解，HBM、CoWoS 封装和电力哪里最紧，台积电
+- [中国 AI 算力](https://zxcapitalgroup.com/zh/industry/ai/china.html): 中国每季度新增算力，华为昇腾路线图，寒武纪、海光、摩尔线程、沐曦的收入，美国出口管制的变化
+- [AI 算力股](https://zxcapitalgroup.com/zh/industry/ai/stocks.html): 芯片、云、算力租赁、服务器和中国 AI 芯片五组股票的涨跌、估值和市值
 - [存储](https://zxcapitalgroup.com/zh/industry/memory/): 珍兴存储价格指数，和 DRAM、NAND、HBM、供需周期、厂商财报、存储股、动态七个板块各一句结论，每日更新
 - [DRAM 内存价格](https://zxcapitalgroup.com/zh/industry/memory/dram.html): DDR5、DDR4、GDDR6 每日现货价与合约价，两年每月涨跌，一条内存条的芯片成本，2027 年价格预测
 - [NAND 闪存价格](https://zxcapitalgroup.com/zh/industry/memory/nand.html): 晶圆现货价与合约价，1TB 固态硬盘的颗粒成本，两年每月涨跌，2027 年价格预测

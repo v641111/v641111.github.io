@@ -1,11 +1,9 @@
-"""AI pages of the industry section: /industry/ai/, /industry/optical/ (+ /zh/; the power section is gen_industry_power.py).
+"""The optical-module page of the industry section: /industry/optical/ (+ /zh/). AI compute is gen_industry_compute.py, power gen_industry_power.py.
 
     python scripts/gen_industry_ai.py
 
 Reads data/industry_ai.json (update_industry_ai.py) and content/industry_ai.json
-(hand-kept facts with sources). The frame is Leopold Aschenbrenner's June 2024
-essay "Situational Awareness": his forecasts are set against what has actually
-been built, spent and priced since.
+(hand-kept facts with sources).
 """
 import datetime
 import json
@@ -113,31 +111,6 @@ def chain(zh, p, on):
     return h + "</nav>"
 
 
-def leo_quote(zh, F):
-    L = F["leopold"]
-    return ('<div class="ai-q">' + T(zh,
-            "Leopold Aschenbrenner 在 2024 年 6 月的长文《Situational Awareness》里做了一张粗算表：最大的训练集群每两年放大约 10 倍，从 2022 年的约 1 万张 H100、10 兆瓦，到 2026 年约 100 万张、1 吉瓦，再到 2030 年约 1 亿张、100 吉瓦、超过美国发电量的五分之一。他认为卡脖子的不是芯片，而是电。",
-            "In his June 2024 essay Situational Awareness, Leopold Aschenbrenner sketched a back-of-the-envelope table: the largest training cluster grows about 10× every two years, from ~10k H100s and 10 MW in 2022 to ~1M and 1 GW in 2026, and ~100M and 100 GW by 2030, more than a fifth of US electricity output. The binding constraint, he argued, is power, not chips.")
-            + f'<small><a href="{L["url"]}" target="_blank" rel="noopener" style="color:#a78bfa">Situational Awareness · Racing to the Trillion-Dollar Cluster</a>'
-            + T(zh, "（本站转述，非原文）", " (paraphrased)") + "</small></div>")
-
-
-def interp_log(points, xs):
-    """Log-linear interpolation (and extrapolation from the end segments) of (x, y) points at xs."""
-    out = []
-    for x in xs:
-        a, b = (points[0], points[1]) if x <= points[0][0] else (points[-2], points[-1]) if x >= points[-1][0] else \
-            next((points[i], points[i + 1]) for i in range(len(points) - 1) if points[i][0] <= x <= points[i + 1][0])
-        t = (x - a[0]) / (b[0] - a[0])
-        out.append(math.exp(math.log(a[1]) + t * (math.log(b[1]) - math.log(a[1]))))
-    return out
-
-
-def yfrac(d):
-    d = datetime.date.fromisoformat(d)
-    return d.year + (d.timetuple().tm_yday - 1) / 365.25
-
-
 def shell(lang, title, desc, path):
     h = gh.shell(lang, f"{title} | ZX Capital", desc[:155], path, "industry")
     return h.replace("</head>", f"<style>{ui.CSS}{gi.CSS}{CSS}</style></head>") + '<div class="hx zt">' + GRAD
@@ -171,144 +144,6 @@ def stale(zh, blk):
 
 
 # ------------------------------------------------------------------ /industry/ai/
-def capex_series(D, F):
-    cx = D["capex"]
-    qs = sorted({k for v in cx.values() for k in v["q"]})
-    # keep quarters where every company has reported
-    qs = [k for k in qs if k >= "2022Q1" and all(k in v["q"] for v in cx.values())]
-    tot = [round(sum(v["q"][k] for v in cx.values()), 2) for k in qs]
-    pts = [(int(r["year"].strip("~")) + 0.5, r["usd_bn"] / 4) for r in F["leopold"]["invest"]]
-    xs = [int(k[:4]) + (int(k[5]) - 0.5) / 4 for k in qs]
-    leo = [round(v, 1) if x >= 2024.4 else None for x, v in zip(xs, interp_log(pts, xs))]
-    cos = [{"n": v["zh"], "en": v["en"], "v": [v["q"].get(k) for k in qs]} for v in cx.values()]
-    return {"q": qs, "total": tot, "leo": leo, "cos": cos}
-
-
-def ai_page(lang, D, F):
-    zh = lang == "zh"
-    p = "/zh" if zh else ""
-    path = f"{p}/industry/ai/"
-    title = T(zh, "AI 算力集群", "AI compute build-out")
-    lede = T(zh, "用 Leopold Aschenbrenner《Situational Awareness》的预测做尺子，对照 Epoch AI 跟踪的真实数据中心和五大云厂商的资本开支：AI 算力到底建到了哪一步。",
-             "Leopold Aschenbrenner's Situational Awareness forecasts held up against the data centres Epoch AI tracks and the five largest cloud spenders' capital spending: how far the AI build-out has actually got.")
-    E, today = D["epoch"], datetime.date.today().isoformat()
-    meta = T(zh, f"<b>数据截至 {D['updated']}</b> · Epoch AI 前沿数据中心库（CC BY）· SEC 财报 · 每周一至五自动更新",
-             f"<b>Data to {D['updated']}</b> · Epoch AI Frontier Data Centers (CC BY) · SEC filings · refreshed every weekday")
-    h = shell(lang, title, lede, path) + header(zh, p, title, lede, meta) + chain(zh, p, "ai") + leo_quote(zh, F)
-
-    top = E["sites"][0]
-    tot_now = next((v for d, v in reversed(E["total"]) if d <= today), 0)
-    cx = capex_series(D, F)
-    last4 = sum(cx["total"][-4:])
-    prev4 = sum(cx["total"][-8:-4])
-    h += kpis([
-        (T(zh, "最大单体 AI 数据中心", "Largest AI data centre"), f"{top['now_mw'] / 1000:.2f} GW",
-         T(zh, f"{top['name']} · 约 {top['now_h100e'] / 1e6:.2f} 百万张 H100 当量 · 设施总功率", f"{top['name']} · ~{top['now_h100e'] / 1e6:.2f}M H100-equivalents · facility power"), "g"),
-        (T(zh, "Leopold 对 2026 年的预测", "Leopold's 2026 call"), "~1 GW", T(zh, "约 100 万张 H100 · 数百亿美元", "~1M H100s · $10s of billions"), ""),
-        (T(zh, "Epoch 跟踪的 AI 数据中心合计", "Tracked AI data centres, total"), f"{tot_now / 1000:.1f} GW",
-         T(zh, f"{E['n_sites']} 个前沿站点 · 当前在运容量", f"{E['n_sites']} frontier sites · capacity running now"), ""),
-        (T(zh, "五大云厂商近 4 季资本开支", "Big-5 capex, last 4 quarters"), f"${last4:,.0f}B",
-         T(zh, f"同比 {last4 / prev4 * 100 - 100:+.0f}% · 截至 {cx['q'][-1]}", f"{last4 / prev4 * 100 - 100:+.0f}% y/y · to {cx['q'][-1]}"), ""),
-    ])
-
-    # largest site vs Leopold
-    lgst = E["largest"]
-    ds = [r[0] for r in lgst]
-    leo_pts = [(int(r["year"].strip("~")) + 0.5, r["mw"]) for r in F["leopold"]["clusters"]]
-    leo = [round(v, 1) for v in interp_log(leo_pts, [yfrac(d) for d in ds])]
-    act = [r[2] if r[0] <= today and r[2] > 0 else None for r in lgst]
-    last_act = max(i for i, v in enumerate(act) if v is not None)
-    proj = [r[2] if (i >= last_act and r[2] > 0) else None for i, r in enumerate(lgst)]
-    names = [r[1] for r in lgst]
-    h += h2(T(zh, "最大单体数据中心：预测与现实", "The largest single site: forecast and reality"),
-            T(zh, "紫色实线是 Epoch AI 认定的、当时在运的最大 AI 数据中心（总用电容量）；紫色虚线是 Epoch 根据施工进度、许可和设备订单估算的未来规模；粉色虚线是 Leopold 表格的对数插值。",
-              "Solid violet: the largest AI data centre running at the time, by total power capacity, per Epoch AI. Dashed violet: Epoch's estimate of future size from construction, permits and equipment orders. Dashed pink: Leopold's table, interpolated on a log scale."))
-    i26 = next(i for i, d in enumerate(ds) if d >= "2026-06-30")
-    ahead = act[last_act] / leo[last_act]
-    rel = (T(zh, f"是 Leopold 路径同期值的 {ahead:.1f} 倍", f"{ahead:.1f}× Leopold's path for the date") if ahead >= 1.1 else
-           T(zh, "与 Leopold 路径同期值基本持平", "about level with Leopold's path for the date") if ahead > 0.9 else
-           T(zh, f"只有 Leopold 路径同期值的 {ahead:.0%}", f"only {ahead:.0%} of Leopold's path for the date"))
-    h += chart(T(zh, "最大单体 AI 数据中心设施总功率（对数坐标）", "Largest AI data centre by facility power (log scale)"), "ai-largest",
-               T(zh, f"截至 {ds[last_act][:7]}，最大的 {names[last_act]} 约 {act[last_act] / 1000:.2f} GW，{rel}。"
-                     f"Epoch 统计的是整个园区，Leopold 说的是单个训练集群，所以现实曲线一直略高于他的表，两者增速大体一致：约每两年 10 倍。但 Epoch 的在建清单里，2028 年最大单体约 {max(v for v in proj if v) / 1000:.1f} GW，远低于他说的 10 GW：单体扩张开始让位于多园区联网。",
-                 f"At {ds[last_act][:7]} the largest site, {names[last_act]}, runs about {act[last_act] / 1000:.2f} GW, {rel}. "
-                 f"Epoch counts whole campuses while Leopold meant one training cluster, so the real line sits a little above his table, but the pace matches: about 10× every two years. Epoch's pipeline, though, tops out near {max(v for v in proj if v) / 1000:.1f} GW for a single site by 2028, far below his 10 GW: growth is shifting from one giant site to linked campuses."),
-               lg([("c1", T(zh, "已建成最大", "Largest built")), ("c1", T(zh, "Epoch 预估（虚线）", "Epoch estimate (dashed)")), ("c4", T(zh, "Leopold 路径（虚线）", "Leopold path (dashed)"))]))
-    _ = i26
-
-    # Leopold table vs reality
-    def at_year(y):
-        rows = [r for r in lgst if r[0][:4] == y and (y != today[:4] or r[0] <= today)]
-        return rows[-1] if rows else None
-    h += h2(T(zh, "Leopold 的集群表，逐行对照", "Leopold's cluster table, row by row"))
-    h += ('<div class="ut ai-tb"><table><thead><tr><th style="text-align:left">' + T(zh, "年份", "Year") + "</th><th>" + T(zh, "预测：H100 当量", "Forecast: H100e")
-          + "</th><th>" + T(zh, "预测：成本", "Forecast: cost") + "</th><th>" + T(zh, "预测：功率", "Forecast: power") + '</th><th style="text-align:left">'
-          + T(zh, "现实（Epoch AI）", "Reality (Epoch AI)") + "</th></tr></thead><tbody>")
-    for r in F["leopold"]["clusters"]:
-        y = r["year"].strip("~")
-        a = at_year(y)
-        if a and a[2]:
-            fut = a[0] > today
-            real = (T(zh, "规划中：" if fut else "", "Planned: " if fut else "") + f"{esc(a[1])} · {a[2]:,} MW · " + T(zh, f"约 {a[3] / 1e4:,.0f} 万张 H100 当量", f"~{a[3]:,} H100e")
-                    + (f" · ${a[4]:.0f}B" if a[4] else "") + (T(zh, f"（截至 {a[0][:7]}）", f" (at {a[0][:7]})") if a[0][:4] == today[:4] else T(zh, f"（{a[0][:4]} 年末）", f" (end {a[0][:4]})")))
-        else:
-            real = T(zh, "超出 Epoch 的跟踪范围", "Beyond Epoch's horizon")
-        h += (f'<tr><td class="nm">{r["year"]}<small>{esc(r["ref_zh"] if zh else r["ref_en"])}</small></td><td>{r["h100e_t"]}</td>'
-              f'<td>{esc(r["cost_zh"] if zh else r["cost_en"])}</td><td>{r["power_t"]}</td><td class="tx">{real}</td></tr>')
-    h += "</tbody></table></div>"
-
-    # capex
-    lq = cx["q"][-1]
-    h += h2(T(zh, "谁在买单：五大云厂商的资本开支", "Who pays: the five biggest cloud spenders"),
-            T(zh, "微软、谷歌、亚马逊、Meta、甲骨文现金流量表里“购置物业和设备”的支出，按季度，单位十亿美元（不含融资租赁）。各家财年不同，按财季截止月归入日历季度。粉色虚线是 Leopold 对全球 AI 年投资的路径（2024 年 1,500 亿、2026 年 5,000 亿、2028 年 2 万亿美元）除以 4。",
-              "Cash paid for property and equipment by Microsoft, Alphabet, Amazon, Meta and Oracle, by quarter, in billions of dollars (finance leases excluded). Fiscal quarters are placed in the calendar quarter they mostly cover. Dashed pink: Leopold's path for total world AI investment ($150B in 2024, $500B in 2026, $2T in 2028), divided by four."))
-    h += chart(T(zh, "季度资本开支（十亿美元）", "Quarterly capital spending ($ billions)"), "ai-capex",
-               T(zh, f"{lq} 五家合计 ${cx['total'][-1]:.0f}B，年化约 ${cx['total'][-1] * 4:,.0f}B，已经高于 Leopold 给 2026 年全球 AI 投资的 5,000 亿美元。这还只是五家公司的全部资本开支，其中一部分不是 AI。",
-                 f"In {lq} the five spent ${cx['total'][-1]:.0f}B, about ${cx['total'][-1] * 4:,.0f}B a year, already above the $500B Leopold put on all world AI investment for 2026. This is the five companies' total capex, not all of it AI."),
-               lg([("c1", T(zh, "五家合计", "Five combined"))] + [(f"c{c}", co["n"] if zh else co["en"]) for c, co in zip([2, 3, 4, 6, 5], cx["cos"])] + [("c4", "Leopold")]))
-
-    # top sites
-    h += h2(T(zh, "最大的 AI 数据中心", "The largest AI data centres"),
-            T(zh, f"Epoch AI 跟踪的 {E['n_sites']} 个前沿站点中当前用电容量最大的 15 个。“规划”是 Epoch 根据公开信息估算的满建规模与时间。", f"The 15 biggest of the {E['n_sites']} frontier sites Epoch AI tracks, by power running now. “Planned” is Epoch's estimate of full build-out and when."))
-    h += ('<div class="ut ai-tb"><table><thead><tr><th style="text-align:left">' + T(zh, "数据中心", "Site") + '</th><th style="text-align:left">' + T(zh, "所有者", "Owner")
-          + "</th><th>" + T(zh, "当前功率", "Power now") + "</th><th>" + T(zh, "H100 当量", "H100e") + "</th><th>" + T(zh, "总投资", "Capital cost")
-          + "</th><th>" + T(zh, "规划功率", "Planned") + "</th></tr></thead><tbody>")
-    for s in E["sites"][:15]:
-        h += (f'<tr><td class="nm">{esc(s["name"])}<small>{esc(s["country"])} · {esc(s["chips"].replace(",", ", "))}</small></td><td class="tx">{esc(s["owner"] or "—")}</td>'
-              f'<td>{s["now_mw"]:,.0f} MW</td><td>{s["now_h100e"] / 1e3:,.0f}k</td><td>${s["now_cost"]:.0f}B</td>'
-              f'<td>{s["plan_mw"]:,} MW<small style="display:block;color:#64748b;font-size:11px">{s["plan_date"][:7]}</small></td></tr>')
-    h += "</tbody></table></div>"
-
-    # verdict
-    h += h2(T(zh, "两年半后看 Leopold", "Leopold, two and a half years on"))
-    V = [("ok", T(zh, "电力是瓶颈", "Power is the bottleneck"), T(zh, "应验", "Held"),
-          T(zh, "美国 PJM 电网容量电价三年涨到 11 倍，连续三次触及上限；燃气轮机排单到数年之后。详见电力页。", "PJM capacity prices rose elevenfold in three years and hit the cap three times running; gas turbines are booked years out. See the power page.")),
-         ("ok", T(zh, "单体规模", "Single-site scale"), T(zh, "2026 年达标", "On track for 2026"),
-          T(zh, "2026 年的 1 GW、百万张 H100 级集群已经出现，而且不止一个；但 2028 年 10 GW 单体在 Epoch 的清单里还看不到。", "The 1 GW, million-H100 cluster he expected for 2026 exists, more than once; a 10 GW single site for 2028 is not yet in Epoch's pipeline.")),
-         ("ok", T(zh, "投资规模", "Investment"), T(zh, "超出预期", "Ahead"),
-          T(zh, "仅五家云厂商的资本开支年化就超过他给全球 AI 投资的 2026 年数字。", "The five largest cloud spenders alone are running above his 2026 figure for all world AI investment.")),
-         ("mid", T(zh, "芯片不是主要约束", "Chips are not the main constraint"), T(zh, "部分应验", "Partly"),
-          T(zh, "台积电先进封装和 HBM 扩产跟上了，但 HBM 和普通 DRAM 一起涨价，见存储页；光模块的激光芯片也一度紧缺。", "TSMC packaging and HBM scaled, but HBM pulled ordinary DRAM prices up with it (see the memory page), and optical laser chips ran short.")),
-         ("mid", T(zh, "AI 收入", "AI revenue"), T(zh, "最弱的一环", "Weakest call"),
-          T(zh, "第三方回顾认为收入翻倍的速度慢于他假设的半年一倍。", "Retrospectives find revenue doubling more slowly than the six months he assumed.")),
-         ("no", T(zh, "政治与国家项目", "Politics and a national project"), T(zh, "未应验", "Missed"),
-          T(zh, "没有出现国家主导的“曼哈顿计划”，对华出口管制反而有所放松，中东也拿到了大批芯片。", "No state-led Manhattan Project; export controls on China loosened rather than tightened, and the Gulf got large chip allocations."))]
-    h += '<div class="ai-verdict">' + "".join(f'<div><b>{t}<em class="{c}">{tag}</em></b>{d}</div>' for c, t, tag, d in V) + "</div>"
-    h += '<p class="tcap">' + T(zh, "判断综合了下列两篇第三方回顾和本页数据，是本站观点。", "Our judgement, drawing on the two retrospectives below and the data on this page.") + "</p>"
-
-    h += h2(T(zh, "数据来源", "Sources"))
-    h += src_list([("Leopold Aschenbrenner, Situational Awareness (2024-06)", F["leopold"]["url"]),
-                   ("Epoch AI, Frontier Data Centers Hub (CC BY 4.0)" + stale(zh, E), E["url"]),
-                   ("SEC EDGAR company facts (capital expenditures)", "https://www.sec.gov/edgar/sec-api-documentation"),
-                   ("Situational Awareness: a one-year retrospective (LessWrong, 2025-06)", "https://www.lesswrong.com/posts/EGGruXRxGQx6RQt8x/situational-awareness-a-one-year-retrospective"),
-                   ("Aschenbrenner's Receipts (2026-05)", "https://philippdubach.com/posts/aschenbrenners-receipts/")])
-    h += '<p class="tdisc">' + T(zh, "数据中心数据由 Epoch AI 依据卫星图像、许可文件和公开报道整理并按 CC BY 4.0 授权发布，功率是含冷却等在内的总设施容量，未来值为其估算。仅供研究参考，不构成投资建议。",
-                                  "Data-centre figures are compiled by Epoch AI from satellite imagery, permits and public reports and published under CC BY 4.0; power is total facility capacity including cooling, and future values are its estimates. For research only, not investment advice.") + "</p>"
-    data = {"lg": {"d": ds, "leo": leo, "act": act, "proj": proj, "n": names}, "cx": {**cx, "cos": [{"n": c["n"] if zh else c["en"], "v": c["v"]} for c in cx["cos"]]}}
-    return finish(h, lang, path, title, lede, data)
-
-
-# ------------------------------------------------------------------ prices helper
 def basket(P, grp, zh, bench_t):
     blk = P[grp]
     d = blk["dates"]
@@ -447,7 +282,7 @@ def main():
     F = json.load(open(os.path.join(ROOT, "content", "industry_ai.json"), encoding="utf-8"))
     out = []
     for lang in ("en", "zh"):
-        out += [ai_page(lang, D, F), optical_page(lang, D, F)]
+        out.append(optical_page(lang, D, F))
     print("wrote", *out)
 
 

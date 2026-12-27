@@ -138,7 +138,7 @@ def stocks(old):
     T = [s[0] for g in C["stocks"] for s in g["rows"]]
     FX = {"EUR": "EURUSD=X", "JPY": "JPY=X", "CNY": "CNY=X"}
     px = yf.download([*T, "^GSPC", "XLU", *FX.values()], start=(TODAY - dt.timedelta(days=1105)).isoformat(), auto_adjust=True, progress=False, threads=4)["Close"]
-    fx = {"USD": 1, "EUR": float(px["EURUSD=X"].dropna().iloc[-1]), "JPY": 1 / float(px["JPY=X"].dropna().iloc[-1]), "CNY": 1 / float(px["CNY=X"].dropna().iloc[-1])}
+    fx = {"USD": 1, "EUR": float(px["EURUSD=X"].dropna().iloc[-1]), "JPY": 1 / float(px["JPY=X"].dropna().iloc[-1]), "CNY": 1 / float(px["CNY=X"].dropna().iloc[-1]), "HKD": 1 / 7.8}   # the Hong Kong dollar is pegged
 
     def info(t):
         try:
@@ -155,7 +155,7 @@ def stocks(old):
     x = [min(d.date(), TODAY).isoformat() for d in wk.index]
     for t in [*T, "^GSPC", "XLU"]:
         s = px[t].dropna()
-        if len(s) < 30:
+        if len(s) < 15:                                                  # newly listed: a month of prices is enough
             if t in was:
                 rows[t] = was[t]
             continue

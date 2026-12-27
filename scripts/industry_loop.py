@@ -15,7 +15,7 @@ Timetable (Asia/Taipei, every day):
   23:40  catch-up, in case the board was late or the first fetch failed
 
 Each refresh runs update_memory_spot.py, update_memory_stocks.py, update_industry_ai.py, update_tesla.py
-(robotaxi fleet, China/Europe monthly sales, TSLA), update_power.py (power prices, generation, data centres, stocks), update_biotech.py (drug trials, FDA approvals, stocks), update_commodities.py (futures, inventories, crops) and update_spacex.py (SPCX, launches, satellites), update_tw_revenue.py (Taiwan monthly revenue), update_oncology.py and update_cancer_stats.py (ClinicalTrials.gov
+(robotaxi fleet, China/Europe monthly sales, TSLA), update_power.py (power prices, generation, data centres, stocks), update_biotech.py (drug trials, FDA approvals, stocks), update_commodities.py (futures, inventories, crops) and update_spacex.py (SPCX, launches, satellites), update_compute.py (AI chips, capex, GPU rents), update_tw_revenue.py (Taiwan monthly revenue), update_oncology.py and update_cancer_stats.py (ClinicalTrials.gov
 trial status and biotech share prices) and the page generators, and commits only when something changed, so a quiet slot costs
 no Pages build.
 """
@@ -32,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "data/power.json", "data/biotech.json", "data/commodities.json", "content/ngas_storage.json", "data/spacex.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "data/power.json", "data/biotech.json", "data/commodities.json", "content/ngas_storage.json", "data/spacex.json", "data/compute.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -71,6 +71,7 @@ def refresh_and_push():
     subprocess.run([py, "scripts/update_biotech.py"])        # ClinicalTrials.gov, FDA approvals, drug stocks
     subprocess.run([py, "scripts/update_commodities.py"])    # futures, World Bank history, FRED, CFTC, gas storage, USDA crops
     subprocess.run([py, "scripts/update_spacex.py"])         # SPCX, launch log, Starlink count, upcoming launches
+    subprocess.run([py, "scripts/update_compute.py"])        # SEC filings, Epoch AI chips, Azure/Oracle GPU prices, Chinese chip makers, stocks
     subprocess.run([py, "scripts/update_oncology.py"])
     subprocess.run([py, "scripts/update_llm_dev.py"])        # Epoch AI models/chips/benchmarks, OpenRouter prices; once a day
     subprocess.run([py, "scripts/update_cancer_stats.py"])   # GLOBOCAN/SEER/WHO mortality; refetches only when a week old
@@ -80,10 +81,10 @@ def refresh_and_push():
             print(f"{gen} failed, skipping commit", flush=True)
             subprocess.run(["git", "checkout", "--", *PATHS])
             return
-    for gen in ("scripts/gen_industry_commodities.py", "scripts/gen_industry_spacex.py"):      # a failure here keeps their old pages and holds up nothing else
+    for gen in ("scripts/gen_industry_commodities.py", "scripts/gen_industry_spacex.py", "scripts/gen_industry_compute.py"):      # a failure here keeps their old pages and holds up nothing else
         if subprocess.run([py, gen]).returncode != 0:
             print(f"{gen} failed, its pages stay as they were", flush=True)
-            d = "industry/" + gen.rsplit("_", 1)[1][:-3]
+            d = "industry/" + gen.rsplit("_", 1)[1][:-3].replace("compute", "ai")
             subprocess.run(["git", "checkout", "--", d, "zh/" + d])
     sh("git", "add", "--", *PATHS)
     if subprocess.run(["git", "diff", "--quiet", "--staged"]).returncode == 0:
