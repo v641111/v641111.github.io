@@ -5,6 +5,7 @@
 .sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .sc a{padding:6px 16px;border:1px solid var(--rule);border-radius:var(--r3);font-size:var(--s2);color:var(--mid);white-space:nowrap}.sc a:hover{border-color:var(--dim);color:var(--tx)}
 .sc a[aria-current]{background:var(--tx);border-color:var(--tx);color:var(--ink);font-weight:500}
+.mks{display:inline-flex;margin-top:22px;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden}.mks a{padding:7px 20px;font-size:var(--s2);color:var(--mid);white-space:nowrap}.mks a+a{border-left:1px solid var(--rule)}.mks a:hover{color:var(--tx)}.mks a[aria-current]{background:var(--violet);color:var(--ink);font-weight:700}.mks+.sc{margin-top:14px}
 .k0{--k:var(--violet)}.k1{--k:var(--sky)}.k2{--k:var(--amber)}.k3{--k:#4a4d86}
 
 /* overview: every industry with its three leaders */
@@ -30,6 +31,7 @@
 .pd article{display:flex;flex-direction:column;background:var(--ink2);border-radius:var(--r2);padding:18px 22px 16px;box-shadow:inset 0 3px var(--k);overflow:hidden}
 .rk{font-size:var(--s2);font-weight:700;color:var(--k)}
 .pd h3{font-size:var(--s5);line-height:1.25;margin-top:2px}.pd h3 a:hover{color:var(--sky)}.pd h3 span{font-size:var(--s2);font-weight:500;color:var(--dim);margin-left:10px}
+.pd h3 .al{margin-left:12px;font:500 var(--s2) var(--num);color:var(--sky);white-space:nowrap}.pd h3 .al:hover{text-decoration:underline}
 .pd .wt{margin-top:6px;font-size:var(--s2);line-height:1.6;color:var(--mid)}
 .bg{margin:16px 0 14px;padding:14px 0;border:solid var(--rule);border-width:1px 0}.bg b{font-size:var(--s5);line-height:1.2;margin-right:10px}.bg small{font-size:var(--s2);color:var(--mid)}
 .bg p{display:flex;flex-wrap:wrap;gap:0 18px;font-size:var(--s2);color:var(--mid);margin-top:4px}
