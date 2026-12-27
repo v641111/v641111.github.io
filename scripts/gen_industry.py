@@ -509,7 +509,7 @@ def hub_page(lang, M, HI):
             h += (f'<a class="ind-card" href="{p}/industry/biotech/">'
                   + fig([Y[y]["k"]["adc"] for y in sorted(Y)], "#a684e6", f"{B['trials']['n']:,}", T(zh, "项在研新药试验 · 下方为每年新开的 ADC 试验", "drug trials under way · bars: new ADC trials a year"), bars=True)
                   + "<div><b>" + T(zh, "创新药版图", "The new-drug map") + "</b><span>"
-                  + T(zh, "疾病和技术一张图，重磅药、减肥药、技术路线、中国创新药、FDA 审批、并购与授权和创新药股票。",
+                  + T(zh, "疾病和技术一张图，重磅药、减肥药、技术路线、中国创新药、FDA 审批、并购与授权、CRO/CDMO 和创新药股票。",
                       "Diseases by technology on one map, plus best sellers, weight-loss drugs, China, FDA approvals, deals and drug stocks.") + "</span></div></a>")
         h += (f'<a class="ind-card" href="{p}/industry/cancer-vaccine/">'
               + fig(sv, "#22d3ee", f"{us[0]}% → {us[2]}%", T(zh, f"美国癌症五年生存率，1975–77 → {OC['overall'].get('s_per', '2016–22')} · 下方为 {len(sv)} 个癌种", f"US five-year cancer survival, 1975–77 → {OC['overall'].get('s_per', '2016–22')} · bars: {len(sv)} cancers"), bars=True)

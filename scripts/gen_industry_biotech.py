@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The new-drug section: /industry/biotech/ (overview) and its seven pages, + /zh/. The cancer vaccine page keeps its own
+"""The new-drug section: /industry/biotech/ (overview) and its eight pages, + /zh/. The cancer vaccine page keeps its own
 address and generator (gen_industry_onco.py) and only borrows the section's menu bar from here.
 
     python scripts/gen_industry_biotech.py
@@ -25,7 +25,7 @@ VAX = "/industry/cancer-vaccine/"
 DOMAIN = "https://zxcapitalgroup.com"
 # (path, English, Chinese); the menu's third level has the same list (MENU in assets/zx/zx.js)
 PAGES = [(BASE, "Overview", "总览"), (BASE + "drugs.html", "Best Sellers", "重磅药"), (BASE + "glp1.html", "Weight Loss", "减肥药"), (BASE + "tech.html", "Technologies", "技术路线"), (BASE + "china.html", "China", "中国创新药"),
-         (BASE + "approvals.html", "Approvals", "新药审批"), (BASE + "deals.html", "Deals", "并购与授权"), (BASE + "stocks.html", "Stocks", "创新药股票"), (VAX, "Cancer Vaccines", "癌症疫苗")]
+         (BASE + "approvals.html", "Approvals", "新药审批"), (BASE + "deals.html", "Deals", "并购与授权"), (BASE + "cxo.html", "CRO / CDMO", "CRO / CXO"), (BASE + "stocks.html", "Stocks", "创新药股票"), (VAX, "Cancer Vaccines", "癌症疫苗")]
 sec, svg, ctl, tiles, bars, table, head, faq, foot, pct, cls = te.sec, te.svg, te.ctl, te.tiles, te.bars, te.table, te.head, te.faq, te.foot, te.pct, te.cls
 AN = {k: (z, e) for k, z, e in AREAS}
 KN = {k: (z, e) for k, z, e in KINDS}
@@ -33,6 +33,10 @@ SHORT_A = {"solid": ("实体瘤", "Solid tumours"), "blood": ("血癌", "Blood c
            "infect": ("感染", "Infections"), "resp": ("呼吸", "Respiratory"), "liver": ("消化肝病", "Gut, liver"), "eye": ("眼科", "Eye"), "rare": ("罕见病", "Rare genetic"), "pain": ("疼痛麻醉", "Pain"), "other": ("其他", "Other")}
 SHORT_K = {"small": ("小分子", "Small mol."), "mab": ("单抗", "Antibody"), "bi": ("双抗", "Bispecific"), "adc": ("ADC", "ADC"), "glp": ("GLP-1", "GLP-1"), "cell": ("细胞", "Cell"), "gene": ("基因", "Gene"), "rna": ("小核酸", "RNA"), "vac": ("疫苗", "Vaccine"), "radio": ("核药", "Radio"), "deg": ("降解", "Degrader")}
 PHONE = dict(solid="Solid", blood="Blood", meta="Obesity", cardio="Heart", immune="Immune", neuro="Neuro", psych="Psych", infect="Infection", resp="Lung", liver="Gut, liver", eye="Eye", rare="Rare", pain="Pain", other="Other")   # row names on a phone
+# steps of the CRO / CDMO page: key, names, what is done there
+STEPS = [("d", "药物发现", "Discovery", "找到能起作用的分子", "Finding a molecule that works"), ("p", "临床前", "Preclinical", "在动物身上测安全性", "Safety tests in animals"), ("c", "临床试验", "Clinical trials", "找医院、招病人、管数据", "Hospitals, patients, data"),
+         ("m", "化学药和多肽生产", "Chemistry & peptides", "合成原料，做成药", "Making small molecules"), ("b", "抗体和 ADC 生产", "Antibodies & ADCs", "用细胞生产大分子", "Growing large molecules"), ("g", "细胞和基因治疗", "Cell & gene", "做载体，改造细胞", "Vectors and modified cells"),
+         ("t", "试剂、小鼠和仪器", "Supplies & tools", "卖给所有实验室", "Sold to every laboratory")]
 PH = ("#5f8ff0", "#a684e6", "#f2b56b")   # phase 1, 2, 3
 
 
@@ -79,6 +83,10 @@ class Section:
             return f"{s[:4]} 年 {int(s[5:])} 月" if self.zh else f"{dt.date(int(s[:4]), int(s[5:]), 1):%b %Y}"
         return s
 
+    def qt(self, e):
+        y, k = e[:4], int(e[5:7]) // 3
+        return f"{y} 年{'一二三四'[k - 1]}季度" if self.zh else f"Q{k} {y}"
+
     def co(self, o):
         return self.C["zh"].get(o, o) if self.zh else o
 
@@ -115,6 +123,10 @@ class Section:
         R = D["stocks"]["rows"]
         F["grp"] = {g["k"]: statistics.median(R[s[0]]["ytd"] for s in g["rows"] if s[0] in R) for g in C["stocks"]}   # median: one Moderna moves an average by 40 points
         F["lic"] = C["china"]["lic"]
+        X = D["cxo"]
+        F["cq"] = X["q"][-1]                                   # last quarter: date, median growth, how many grew, of how many
+        F["cl"] = min(X["q"], key=lambda r: r[1])
+        F["cx"] = {r[0]: r for r in C["cxo"]["rows"]}
 
     def says(self):
         """key: figure, what it is, the page in one or two sentences. The overview and the pages share it."""
@@ -143,8 +155,11 @@ class Section:
             "deals": (u(m["q3"]), T("前三季度并购首付金额", "upfront takeover value, nine months"),
                       T(f"前三季度的收购已经超过去年全年的 {u(m['y25'])}。大药企在专利到期前抢买快上市的药，最大一笔是赛诺菲以 {u(41.0)}收购 Insmed。",
                         f"Nine months of takeovers already beat all of last year ({u(m['y25'])}). Large companies are buying nearly finished drugs before patents end; the largest is Sanofi's {u(41.0, 0)} purchase of Insmed.")),
-            "stocks": (pct(F["grp"][best], 0), T(f"{G[best]}今年涨跌的中位数", f"{G[best]}, median this year"),
-                       T(f"按中位数看，今年{G[best]}{pct(F['grp'][best], 0)}最好，{G[worst]}{pct(F['grp'][worst], 0)}最差。" + ("对外授权创了纪录，中国公司的股价却没跟上。" if F["grp"]["hk"] < 0 and F["grp"]["cn"] < 0 else ""),
+            "cxo": (pct(F["cq"][1], 0), T(f"{F['cq'][3]} 家 A 股外包公司单季收入增速的中位数，{self.qt(F['cq'][0])}", f"median revenue growth of {F['cq'][3]} mainland contractors, {self.qt(F['cq'][0])}"),
+                    T(f"替药企做研发、试验和生产的公司，收入增速从 {self.qt(F['cl'][0])}的 {pct(F['cl'][1], 0)} 恢复到 {pct(F['cq'][1], 0)}。新订单涨得比收入还快，最大的变数是美国会不会限制药明系。",
+                      f"Growth at the companies that research, test and make drugs for others has recovered from {pct(F['cl'][1], 0)} in {self.qt(F['cl'][0])} to {pct(F['cq'][1], 0)}. New orders are rising faster still. The open question is whether Washington restricts the WuXi companies.")),
+            "stocks": (pct(F["grp"][best], 0), T(f"{G[best]}，今年涨跌的中位数", f"{G[best]}, median this year"),
+                       T(f"按中位数看，今年最好的一组是 {G[best]}（{pct(F['grp'][best], 0)}），最差的是 {G[worst]}（{pct(F['grp'][worst], 0)}）。" + ("对外授权创了纪录，中国公司的股价却没跟上。" if F["grp"]["hk"] < 0 and F["grp"]["cn"] < 0 else ""),
                          f"By the median stock, {G[best].lower()} did best this year ({pct(F['grp'][best], 0)}) and {G[worst].lower()} worst ({pct(F['grp'][worst], 0)}). " + ("Record licensing has not lifted Chinese shares." if F["grp"]["hk"] < 0 and F["grp"]["cn"] < 0 else ""))),
             "vax": (T("27 种", "27"), T("癌症的疫苗和新药进展", "cancers followed"), T("个体化 mRNA 疫苗在黑色素瘤的三期试验里成功了，这是第一次。胰腺癌也有了第一个 RAS 靶向药。", "A personalised mRNA vaccine succeeded in a phase 3 melanoma trial, a first. Pancreatic cancer has its first RAS drug.")),
         }
@@ -465,6 +480,152 @@ class Section:
         return self.write(BASE + "deals.html", T("2026 年医药并购和授权：最大收购、首付金额和买家", "Pharma deals of 2026: the largest takeovers and licences"),
                           T(f"2026 年前三季度生物医药并购首付 {u(m['q3'])}，已超过 2025 年全年。{len(L)} 笔最大收购和 {len(A)} 笔中国对外授权的金额、首付和进度。", f"Upfront takeover value reached {u(m['q3'])} in nine months, more than all of 2025. The {len(L)} largest takeovers and {len(A)} licences from China, with upfront cash and status."), H, qas, ch)
 
+    # ------------------------------------------------------------ contract research and manufacturing
+    def link(self, t):
+        """A company's own page on this site, if there is one."""
+        if os.path.exists(os.path.join(ROOT, "stock", t + ".html")):
+            return f"{self.p}/stock/{t}.html"
+        return f"/zh/a-share/stock/{t[:6]}.html" if self.zh and t[-3:] in (".SS", ".SZ") and os.path.exists(os.path.join(ROOT, "zh", "a-share", "stock", t[:6] + ".html")) else None
+
+    def cxo(self):
+        T, F, C, D = self.T, self.F, self.C, self.D
+        X, CO, Q, R, N = C["cxo"], D["cxo"]["co"], D["cxo"]["q"], D["stocks"]["rows"], F["cx"]
+        i = 1 if self.zh else 2
+        nm = lambda t: N[t][i]  # noqa: E731
+        r0 = lambda v: int(abs(v) + .5) * (1 if v > 0 else -1)  # noqa: E731  whole per cent, halves away from zero
+        gr = lambda v: "" if v is None else pct(r0(v), 0)  # noqa: E731
+        gc = lambda v: "" if v is None else cls(r0(v))  # noqa: E731
+        ch = {}
+        n, sm, x = self.says()["cxo"]
+        H = head(T("医药外包 CRO / CDMO", "Drug contractors: CRO and CDMO"), x, n, sm)
+        hand = {t: dict(yoy=v[4]) for t, v in X["fin"].items()}
+        fin = lambda t: CO.get(t) or hand.get(t) or {}  # noqa: E731
+        cap = lambda t: R.get(t, {}).get("cap") or 0  # noqa: E731
+
+        # the chain: every company under each step it works in
+        cols, pic = "", []
+        for k, zn, en, zd, ed in STEPS:
+            L = sorted((r for r in X["rows"] if k in r[5]), key=lambda r: (r[5][0] != k, -cap(r[0])))
+            cols += f'<div><h3>{T(zn, en)}</h3><p>{T(zd, ed)}</p><ul>'
+            for r in L:
+                y = fin(r[0]).get("yoy")
+                cols += f'<li><button type="button" data-c="{r[0]}"{"" if r[5][0] == k else " class=o"}><span>{esc(r[i])}</span><b class="{gc(y)}">{gr(y)}</b></button></li>'
+            cols += "</ul></div>"
+            pic.append([T(zn, en), [[r[i], int(r[5][0] == k), gr(fin(r[0]).get("yoy")), gc(fin(r[0]).get("yoy"))] for r in L]])
+        info = {r[0]: [r[i], r[3 if self.zh else 4], len(r[5])] for r in X["rows"]}
+        H += sec(T(f"从实验室到药厂：{len(X['rows'])} 家公司各做哪一步", f"From laboratory to factory: what {len(X['rows'])} companies do"),
+                 T(f"亮的是主业，暗的是也在做。数字是最近一期财报的收入增速。康龙化成做其中五步，药明康德在 2025 年卖掉了临床业务。",
+                   "Bright names are main businesses, dim ones are sidelines. Figures are revenue growth in the latest report. Pharmaron works at five steps; WuXi AppTec sold its clinical business in 2025."),
+                 f'<p class="cnm" id="cnm" aria-live="polite">&nbsp;</p><div class="cn7" id="cn7">{cols}</div>', "cn7")
+
+        # orders against revenue
+        O = sorted(X["orders"], key=lambda r: -r[1])
+        mx = max(r[1] for r in O)
+        over = sum(r[1] > r[2] for r in O)
+        ch["ord"] = dict(t="rows", r=[dict(n=nm(r[0]), v=r[1] / mx, t=gr(r[1]), u=T(f"收入 {gr(r[2])}", f"rev. {gr(r[2])}"), uc="#a684e6", c="a") for r in O], sub=T("订单同比增速，最右边是同期收入增速", "Growth in orders; far right: revenue growth"),
+                         num=[f"{over} / {len(O)}", T("家公司订单比收入涨得快", "companies where orders outgrew revenue"), ""], o=dict(val=190, lab=200))
+        dl = f'<div class="lg"><span><i style="background:var(--ca)"></i>{T("订单", "Orders")}</span><span><i style="background:var(--cv)"></i>{T("收入", "Revenue")}</span></div><div class="od">'
+        for r in O:
+            dl += (f'<div><span>{nm(r[0])}<small>{r[3 if self.zh else 4]}</small></span><i><u class="a" style="width:{r[1] / mx * 100:.1f}%"></u><u class="v" style="width:{max(r[2], .5) / mx * 100:.1f}%"></u></i><b><em>{gr(r[1])}</em><em>{gr(r[2])}</em></b></div>')
+        dl += "</div>"
+        bt = T("、", ", ").join(f"{nm(t)} {v:.2f}" for t, v in X["btb"])
+        H += sec(T("订单涨得比收入快，明后年的收入有了底", "Orders are growing faster than revenue"),
+                 T(f"外包公司先签单，几个月到两年后才算收入。公布了订单的 {len(O)} 家里，{over} 家订单涨得更快，做动物安全试验的三家翻了一倍以上。海外几家每确认 1 元收入新签的订单：{bt}，都超过 1。",
+                   f"Contractors sign first and book the revenue months or years later. Of the {len(O)} that publish orders, {over} grew them faster than revenue, and three Chinese safety-testing companies more than doubled them. New orders per dollar of revenue abroad: {bt}, all above 1."),
+                 dl, "ord")
+        # eight quarters say recovery, the whole cycle says how deep it was
+        cq = lambda e: f"{e[2:4]}Q{int(e[5:7]) // 3}"  # noqa: E731
+        ch["cyc"] = dict(t="cols", f="p", lab=42, l=[cq(r[0]) for r in Q], s=[dict(n=T("收入增速中位数", "Median revenue growth"), c="a", y=[r[1] for r in Q])], sub=T(f"A 股 {Q[-1][3]} 家外包公司，单季收入同比的中位数", f"Median year-on-year growth of quarterly revenue, {Q[-1][3]} mainland contractors"),
+                         notes=[T(f"{r[2]} / {r[3]} 家增长", f"{r[2]} of {r[3]} grew") for r in Q], num=[pct(Q[-1][1], 1), self.qt(Q[-1][0]), ""])
+        hi = max(Q, key=lambda r: r[1])
+        H += sec(T(f"这一轮低谷在 {self.qt(F['cl'][0])}，现在还没回到 2022 年的水平", f"The low was {self.qt(F['cl'][0])}, and 2022 growth is not back yet"),
+                 T(f"单季收入增速的中位数从 {self.qt(hi[0])}的 {pct(hi[1], 0)} 降到 {pct(F['cl'][1], 0)}，{self.qt(Q[-1][0])}是 {pct(Q[-1][1], 0)}，{Q[-1][3]} 家里 {Q[-1][2]} 家在增长。",
+                   f"The median company went from {pct(hi[1], 0)} in {self.qt(hi[0])} to {pct(F['cl'][1], 0)}. In {self.qt(Q[-1][0])} it was {pct(Q[-1][1], 0)}, with {Q[-1][2]} of {Q[-1][3]} growing."),
+                 svg("cyc", T("外包公司收入增速", "Revenue growth of contractors"), False, " tall"), "cyc", True)
+
+        # who depends on whom, and the law
+        ab = sorted((r for r in X["rows"] if r[6] and r[6] >= 25), key=lambda r: -r[6])
+        rr = [(nm(r[0]), "", r[6] / 100, f"{r[6]:.0f}%", "a" if r[0][:4] in ("6032", "2269", "3007", "0028") else "v") for r in ab]
+        ch["abr"] = dict(t="rows", sub=T("2025 年来自境外客户的收入占比", "Share of 2025 revenue from clients abroad"), r=[dict(n=a, s="", v=v, t=t, c="a" if v >= .7 else "v") for a, _, v, t, _ in rr], o=dict(val=60, lab=190))
+        H += sec(T("大公司的收入多半来自海外", "The large ones live on foreign clients"),
+                 T("2025 年境外客户占收入的比例。做生产和化学合成的多在七成以上，做动物试验和临床的主要靠国内。药明生物是 2026 上半年的数字。", "Clients abroad as a share of 2025 revenue. Manufacturing and chemistry are mostly above 70%; animal testing and clinical work depend on clients at home. WuXi Biologics is the first half of 2026."),
+                 '<div class="ab2">' + bars([(a, b, v, t, "a" if v >= .7 else "v") for a, b, v, t, _ in rr]) + "</div>", "abr")
+        us = tiles([(nm(t), f"{v:.0f}%", (z if self.zh else e), "") for t, v, z, e in X["us"]])
+        H += sec(T("最大的风险是美国的《生物安全法案》", "The largest risk is the American BIOSECURE Act"),
+                 T("法案已经生效，但限制哪些公司的名单还没有公布。", "The law is in force, but the list of companies it restricts has not been published."),
+                 us + f'<div class="lw"><div><h3>{T("事情到了哪一步", "Where it stands")}</h3>{self.news(X["law"])}</div><div><h3>{T("法案管什么", "What the law does")}</h3><p>'
+                 + T("美国政府机构不能采购名单上公司的生物技术设备和服务，也不能把合同、贷款和拨款给在项目里用这些公司的企业。它没有直接禁止药企自费委托中国公司，但卖药给政府医保的大药企会担心受牵连。",
+                     "US agencies may not buy biotechnology equipment or services from a listed company, nor give contracts, loans or grants to firms that use one for that work. It does not ban a drug company from hiring a Chinese contractor with its own money, though large companies that sell to the government worry about being caught.") + "</p><p>"
+                 + T("名单出来后还要先改联邦采购规则，规则改完 60 到 90 天才生效，已经签的合同有最长五年的过渡期。", "After the list comes a change to federal purchasing rules; the ban starts 60 to 90 days after that, and contracts already signed get up to five years.") + "</p><p>"
+                 + T("到目前为止订单没有减少：药明康德来自美国客户的收入占比从 2025 年的 72% 升到 2026 上半年的 77%。想接替的韩国和欧洲公司在扩产，三星生物正在收购瑞士多肽公司 PolyPeptide。",
+                     "Orders have not suffered so far: US clients rose from 72% of WuXi AppTec's revenue in 2025 to 77% in the first half of 2026. Korean and European rivals are adding plants, and Samsung Biologics is buying the Swiss peptide maker PolyPeptide.") + "</p></div></div>")
+
+        # monkeys
+        M, J = X["monkey"], X["joinn"]
+        KM = {"tender": T("中标价", "tender"), "budget": T("预算价", "budget"), "farm quote": T("猴场报价", "farm quote")}
+        ch["mky"] = dict(t="cols", f="k", lab=38, hot=len(M) - 1, l=[m[0] if len(m[0]) == 4 else m[0][2:].replace("-", ".") for m in M], s=[dict(n=T("每只价格，元", "Price each, yuan"), c="a", y=[m[1] * 1e4 for m in M])], notes=[KM[m[3]] for m in M], sub=T("食蟹猴每只价格，元。2020 年是预算价，2026 年 11 月是报价，其余是中标价", "One long-tailed macaque, in yuan. 2020: budget; November 2026: asking price; others: public tenders"),
+                         num=[T(f"{M[-1][1]:g} 万元", f"¥{M[-1][1] * 10:g}k"), T("11 月猴场报价", "farm quote, Nov"), ""])
+        H += sec(T("一只实验猴报价 25 万元，一年半涨了近两倍", "A laboratory monkey is now quoted at about ¥255,000"),
+                 T(f"新药上人体之前要先在猴子身上测毒性。食蟹猴 2022 年涨到近 20 万元，2025 年跌回 {M[4][1]} 万元，猴场那几年不愿留种，现在订单回来却没有猴了。2020 年是预算价，2026 年 11 月是猴场报价，其余是政府采购的中标价。",
+                   f"Toxicity is tested in monkeys before people. A long-tailed macaque cost almost ¥200,000 in 2022 and ¥{M[4][1] * 10:.0f},000 in 2025, when farms stopped keeping breeding stock. Now orders are back and the animals are not. 2020 is a budget, November 2026 a farm's asking price, the rest public tenders."),
+                 svg("mky", T("食蟹猴价格", "Monkey prices"), False, " tall"), "mky", True)
+        yi = lambda v, d=2: T(f"{v:.{d}f} 亿元", f"¥{v * 100:,.0f}M")  # noqa: E731
+        H += sec(T("昭衍新药的利润，九成多来自猴子涨价", "Most of Joinn's profit is the rising value of its monkeys"),
+                 T("昭衍自己养猴，猴价涨了要计入利润。看它的主业要看实验室服务这一项。", "Joinn owns monkey farms, and a higher price counts as profit. Its actual business is the laboratory line."),
+                 tiles([(T("前三季度净利润", "Net profit, nine months"), yi(J["np"]), T(f"扣除一次性项目后 {yi(J['core'])}", f"{yi(J['core'])} excluding one-off items"), ""),
+                        (T("其中：猴子涨价", "Of which: monkeys"), yi(J["ape"]), T("只是账面上重新估价", "a revaluation on paper"), ""),
+                        (T("实验室服务", "Laboratory services"), yi(J["lab"]), T(f"去年同期亏损 {yi(-J['lab0'])}", f"a loss of {yi(-J['lab0'])} a year earlier"), "")]))
+
+        # money
+        B = X["fund"]
+        ch["fnd"] = dict(t="cols", f="m", lab=30, l=[b[0] for b in B], s=[dict(n=T("融资额，美元", "Raised"), c="s", y=[b[1] * 1000 for b in B])], sub=T("全球生物医药公司每年前三季度的融资额，美元", "Raised by drug companies worldwide in the first nine months"),
+                         num=[self.usd(B[-1][1]), T(f"{B[-1][0]} 年前三季度", f"nine months of {B[-1][0]}"), ""])
+        H += sec(T("订单从哪来：药企重新有钱了", "Where the orders come from: drug companies have money again"),
+                 T(f"生物医药公司今年前三季度融资 {self.usd(B[-1][1])}，比去年同期多 {(B[-1][1] / B[-2][1] - 1) * 100:.0f}%，仅次于 2020 和 2021 年。小公司多半没有自己的实验室和工厂，拿到钱后要把研究、试验和生产交给外包公司，订单会晚一步跟上。",
+                   f"Drug companies raised {self.usd(B[-1][1])} in nine months, {(B[-1][1] / B[-2][1] - 1) * 100:.0f}% more than a year earlier and behind only 2020 and 2021. Most small companies have no laboratories or plants of their own, so research, trials and production go to contractors, and orders follow the money."),
+                 svg("fnd", T("生物医药融资额", "Drug company fundraising"), False, " tall"), "fnd")
+
+        # everyone
+        CUR = {"USD": ("亿美元", "$"), "CNY": ("亿元", "¥"), "CHF": ("亿瑞郎", "CHF "), "KRW": ("亿韩元", "₩")}
+
+        def rev(t):
+            f = CO.get(t)
+            if f:
+                v, c, k = f["rev"], f["cur"], int(f["e"][5:7])
+                per = {3: T("一季度", "Q1"), 6: T("上半年", "H1"), 9: T("前三季度", "9 months"), 12: T("全年", "Full year")}.get(k, f["e"][:7])
+            elif t in X["fin"]:
+                a, b, v, c, _ = X["fin"][t]
+                per = a if self.zh else b
+            else:
+                return "—"
+            return (f"{v / 100:,.{0 if v >= 100000 else 1}f} {CUR[c][0]}" if self.zh else f"{CUR[c][1]}{v / 1000:,.{0 if v >= 100000 else 1 if v >= 1000 else 2}f}B") + f"<small>{per}</small>"
+        td = lambda v: "—" if v is None else f'<span class="{gc(v)}">{gr(v)}</span>'  # noqa: E731
+        md = lambda L: statistics.median(L) if L else None  # noqa: E731
+        body = ""
+        for k, zn, en, zd, ed in STEPS:
+            L = sorted((r for r in X["rows"] if r[5][0] == k), key=lambda r: -cap(r[0]))
+            if not L:
+                continue
+            y = md([R[r[0]]["ytd"] for r in L if r[0] in R])
+            body += f'<tr class="gh"><td class="l" colspan="8"><b>{T(zn, en)}</b><span>{T(f"{len(L)} 家，今年股价中位数 {pct(y, 0)}", f"{len(L)} companies, median share price {pct(y, 0)} this year")}</span></td></tr>'
+            for r in L:
+                f, z, u = fin(r[0]), R.get(r[0], {}), self.link(r[0])
+                c = z.get("cap")
+                body += (f'<tr><td class="l">{f"<a href={chr(34)}{u}{chr(34)}>{esc(r[i])}</a>" if u else esc(r[i])}<small>{esc(r[3 if self.zh else 4])}</small></td><td>{rev(r[0])}</td><td>{td(f.get("yoy"))}{"*" if r[0] in ("1548.HK", "688293.SS", "CRL") else ""}</td><td>{"—" if f.get("gm") is None else f"{f["gm"]:.0f}%"}</td>'
+                         f'<td>{"—" if r[6] is None else f"{r[6]:.0f}%"}</td><td>{td(z.get("ytd"))}</td><td>{td(z.get("y3"))}</td><td>{"—" if not c else T(f"{c * 10:,.0f} 亿", f"${c:,.1f}B")}</td></tr>')
+        H += sec(T(f"{len(X['rows'])} 家公司一览", f"All {len(X['rows'])} companies"), T("按主业分组，组内按市值从大到小，市值折算成美元。", "Grouped by main business, largest first; market values in US dollars."),
+                 '<div class="tw"><table class="tb stt cxt"><thead><tr>' + "".join(f'<th{" class=l" if j == 0 else ""}>{h}</th>' for j, h in enumerate([T("公司", "Company"), T("收入", "Revenue"), T("同比", "Growth"), T("毛利率", "Gross margin"), T("境外收入", "From abroad"), T("今年股价", "Shares, 2026"), T("三年", "3 years"), T("市值", "Value")])) + f"</tr></thead><tbody>{body}</tbody></table></div>"
+                 + '<p class="nt">' + T("* 金斯瑞上年同期有一大笔授权收入，按可比口径增长 27.3%；奥浦迈并入了澎立生物；Charles River 卖掉了部分业务，三季度内生增长 4.7%。没上市的大公司还有 Syneos、Parexel、Catalent，赛默飞旗下的 PPD 也是临床 CRO 前几名。",
+                                       "* GenScript booked a large licence fee a year earlier and grew 27.3% on a comparable basis; OPM consolidated a preclinical CRO; Charles River sold businesses and grew 4.7% organically in Q3. Large private companies: Syneos, Parexel and Catalent. Thermo Fisher owns PPD, another of the leading clinical CROs.") + "</p>")
+        qas = [(T("CRO、CDMO 和 CXO 有什么区别？", "What is the difference between a CRO and a CDMO?"), T("CRO 替药企做研究和试验，按项目收费。CDMO 替药企开发工艺和生产，药卖得越好订单越多。CXO 是中文里对两者的统称。", "A CRO does research and trials for a drug company and is paid by the project. A CDMO develops the process and makes the drug, so it earns more when the drug sells. CXO is a Chinese umbrella term for both.")),
+               (T("药明康德、药明生物、药明合联是什么关系？", "How are the three WuXi companies related?"), T("药明康德做化学药和多肽，药明生物做抗体，是两家分别上市的公司。药明合联做 ADC，是药明生物的控股子公司。", "WuXi AppTec works on chemistry and peptides, WuXi Biologics on antibodies; they are separate listed companies. WuXi XDC makes ADCs and is a controlled subsidiary of WuXi Biologics.")),
+               (T("《生物安全法案》已经限制药明康德了吗？", "Does the BIOSECURE Act already restrict WuXi AppTec?"), T(f"还没有。法案没有点名公司，名单到 {self.day(X['law'][0][0], True)}还没公布。药明康德 6 月被列入国防部的 1260H 名单，8 月法院叫停，11 月被移出。", f"Not yet. The law names no company and its list had not appeared by {self.day(X['law'][0][0], True)}. WuXi AppTec was put on the Pentagon's 1260H list in June, a court suspended that in August, and it was removed in November.")),
+               (T("外包公司比创新药公司安全吗？", "Are contractors safer than drug developers?"), T("不赌单个药的成败，收入更稳，但会跟着药企的融资一起涨落。2022 到 2024 年收入增速大幅下滑，股价跌得也很深。", "They do not depend on a single drug, so revenue is steadier, but it rises and falls with the funding of their clients. Growth collapsed between 2022 and 2024 and so did the shares."))]
+        H += faq(qas, self.zh) + foot(T("收入来自公司财报，每日检查更新；订单、境外占比和猴价按公告和政府采购结果手工整理。", "Revenue comes from company reports and is checked daily; orders, foreign shares and monkey prices are compiled from filings and public tenders."), [(BASE + "stocks.html", T("创新药股票", "Drug stocks")), (BASE + "china.html", T("中国创新药", "China")), (BASE + "deals.html", T("并购与授权", "Deals"))], self.zh)
+        return self.write(BASE + "cxo.html", T(f"CXO 板块：{len(X['rows'])} 家 CRO、CDMO 公司的订单、收入和生物安全法案", "CRO and CDMO companies: orders, revenue and the BIOSECURE Act"),
+                          T(f"药明康德、药明生物、康龙化成、昭衍新药等 {len(X['rows'])} 家 CRO 和 CDMO 公司：各做哪一步、订单和收入增速、境外收入占比、实验猴价格、《生物安全法案》最新进展，和股价市值一览。",
+                            f"{len(X['rows'])} contract research and manufacturing companies, from WuXi AppTec and Samsung Biologics to IQVIA and Lonza: what each does, orders against revenue, dependence on US clients, monkey prices and the BIOSECURE Act."), H, qas, ch, js={"cx": {"co": info, "pic": pic, "st": {r[0]: r[5] for r in X["rows"]}, "nm": {k: T(z, e) for k, z, e, *_ in STEPS}}})
+
     # ------------------------------------------------------------ stocks
     def stocks(self):
         T, F, C, D = self.T, self.F, self.C, self.D
@@ -533,7 +694,7 @@ class Section:
                           T(f"{len(L)} 只创新药股票的股价、涨跌、估值和市值，分全球大药企、欧美生物科技、港股、A 股和研发生产外包五组。更新到 {S['day']}。", f"Prices, returns, valuations and size of {len(L)} drug stocks in five groups: large pharma, Western biotech, Hong Kong, mainland China and contract makers. Updated {S['day']}."), H, qas, ch, alt)
 
     def all(self):
-        return [self.overview(), self.drugs(), self.glp1(), self.tech(), self.china(), self.approvals(), self.deals(), self.stocks()]
+        return [self.overview(), self.drugs(), self.glp1(), self.tech(), self.china(), self.approvals(), self.deals(), self.cxo(), self.stocks()]
 
 
 def main():

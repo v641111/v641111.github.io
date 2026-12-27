@@ -7,7 +7,9 @@ trials  every active company-run drug trial on ClinicalTrials.gov sorted by dise
         pipelines, phase 3 trials about to finish; once a day at most
 starts  company-run trials by start year, kind and "has a site in China"; only the last two years are read again (--full: since 2015)
 fda     this year's new drugs from the FDA's own page; companies from openFDA. Earlier years are in content/biotech.json
-stocks  quotes of the companies listed in content/biotech.json
+stocks  quotes of the companies listed in content/biotech.json (groups of the stocks page, rows of the CRO / CDMO page)
+cxo     latest reported revenue, growth and margin of the CRO / CDMO companies (Eastmoney for mainland and Hong Kong, SEC for US filers) and the
+        median growth of the mainland ones quarter by quarter
 A part that fails keeps its last figures. ClinicalTrials.gov and openFDA are US government data, free to use.
 """
 import collections
@@ -17,6 +19,7 @@ import json
 import math
 import os
 import re
+import statistics
 import sys
 import time
 import urllib.parse
@@ -212,8 +215,9 @@ def num(v):
 
 def stocks(old):
     import yfinance as yf
-    T = [s[0] for g in C["stocks"] for s in g["rows"]]
-    FX = {"EUR": "EURUSD=X", "GBP": "GBPUSD=X", "JPY": "JPY=X", "CNY": "CNY=X", "HKD": "HKD=X", "DKK": "DKK=X", "CHF": "CHF=X", "KRW": "KRW=X"}
+    G = [s[0] for g in C["stocks"] for s in g["rows"]]
+    T = list(dict.fromkeys(G + [r[0] for r in C["cxo"]["rows"]]))
+    FX = {"INR": "INR=X", "EUR": "EURUSD=X", "GBP": "GBPUSD=X", "JPY": "JPY=X", "CNY": "CNY=X", "HKD": "HKD=X", "DKK": "DKK=X", "CHF": "CHF=X", "KRW": "KRW=X"}
     px = yf.download([*T, "^GSPC", "XBI", *FX.values()], start=(TODAY - dt.timedelta(days=1105)).isoformat(), auto_adjust=True, progress=False, threads=4)["Close"]
     q = {k: float(px[v].dropna().iloc[-1]) for k, v in FX.items()}
     fx = {"USD": 1} | {k: v if FX[k].endswith("USD=X") else 1 / v for k, v in q.items()}
@@ -237,7 +241,8 @@ def stocks(old):
             if t in was:
                 rows[t] = was[t]
             continue
-        week[t] = [None if v != v else float(f"{v:.5g}") for v in wk[t].ffill()]
+        if t in G or t[0] == "^" or t == "XBI":
+            week[t] = [None if v != v else float(f"{v:.5g}") for v in wk[t].ffill()]
         last, end = float(s.iloc[-1]), s.index[-1]
         back = lambda d: (lambda q: float(q.iloc[-1]) if len(q) else None)(s[s.index <= d])  # noqa: B023, E731
         ch = lambda b: None if not b else round((last / b - 1) * 100, 1)  # noqa: B023, E731
@@ -254,9 +259,69 @@ def stocks(old):
     return dict(x=x, week=week, rows=rows, day=max(r["d"] for r in rows.values()))
 
 
+CIK = {"IQV": 1478242, "CRL": 1100682, "MEDP": 1668397, "FTRE": 1965040, "ICLR": 1060955, "TMO": 97745, "DHR": 313616, "RGEN": 730272}
+
+
+def cxo(old):
+    T = [r[0] for r in C["cxo"]["rows"]]
+    co = dict((old or {}).get("co", {}))
+    em = lambda **k: (json.loads(get("https://datacenter-web.eastmoney.com/api/data/v1/get?" + urllib.parse.urlencode(k), "Mozilla/5.0")).get("result") or {})  # noqa: E731
+    A = {t[:6]: t for t in T if t[-3:] in (".SS", ".SZ")}
+    rows, n = [], 1
+    while True:
+        r = em(reportName="RPT_LICO_FN_CPD", columns="SECURITY_CODE,REPORTDATE,TOTAL_OPERATE_INCOME,YSTZ,PARENT_NETPROFIT,XSMLL", filter="(SECURITY_CODE in (" + ",".join(f'"{c}"' for c in A) + "))(REPORTDATE>='2021-01-01')",
+               pageSize=500, pageNumber=n, sortColumns="REPORTDATE,SECURITY_CODE", sortTypes="-1,1")
+        rows += r["data"]
+        if n >= r["pages"]:
+            break
+        n += 1
+    by = collections.defaultdict(dict)
+    for x in rows:
+        if x["TOTAL_OPERATE_INCOME"]:
+            by[x["SECURITY_CODE"]][x["REPORTDATE"][:10]] = x
+    rnd = lambda v, d=1: None if v is None else round(v, d)  # noqa: E731
+    for c, d in by.items():
+        e = max(d)
+        x = d[e]
+        co[A[c]] = dict(e=e, rev=round(x["TOTAL_OPERATE_INCOME"] / 1e6, 1), cur="CNY", yoy=rnd(x["YSTZ"]), gm=rnd(x["XSMLL"]), np=round((x["PARENT_NETPROFIT"] or 0) / 1e6, 1))
+
+    def single(d, y, m):
+        """Revenue of one quarter out of the figures reported since January."""
+        was = {"06-30": "03-31", "09-30": "06-30", "12-31": "09-30"}.get(m)
+        a, b = d.get(f"{y}-{m}"), d.get(f"{y}-{was}") if was else None
+        return None if not a or was and not b else a["TOTAL_OPERATE_INCOME"] - (b["TOTAL_OPERATE_INCOME"] if b else 0)
+    Q = collections.defaultdict(list)
+    for d in by.values():
+        for e in d:
+            a, b = single(d, int(e[:4]), e[5:]), single(d, int(e[:4]) - 1, e[5:])
+            if a and b and b > 0:
+                Q[e].append((a / b - 1) * 100)
+    # a quarter counts once most companies have reported it
+    q = [[e, round(statistics.median(v), 1), sum(z > 0 for z in v), len(v)] for e, v in sorted(Q.items()) if len(v) >= len(A) * .75]
+    for t in T:
+        try:
+            if t.endswith(".HK"):
+                x = em(reportName="RPT_HKF10_FN_MAININDICATOR", columns="ALL", filter=f'(SECUCODE="0{t}")', pageSize=1, sortColumns="REPORT_DATE", sortTypes=-1)["data"][0]
+                co[t] = dict(e=x["REPORT_DATE"][:10], rev=round(x["OPERATE_INCOME"] / 1e6, 1), cur="CNY", yoy=rnd(x["OPERATE_INCOME_YOY"]), gm=rnd(x["GROSS_PROFIT_RATIO"]), np=round((x["HOLDER_PROFIT"] or 0) / 1e6, 1))
+            elif t in CIK:
+                tag = "Including" if t == "RGEN" else "Excluding"
+                v = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{CIK[t]:010d}/us-gaap/RevenueFromContractWithCustomer{tag}AssessedTax.json"))["units"]["USD"]
+                P = {}
+                for x in v:
+                    a, b = dt.date.fromisoformat(x["start"]), dt.date.fromisoformat(x["end"])
+                    if a.month == 1 and a.day < 9 or a.month == 12 and a.day > 24:                     # since the start of the year
+                        P[b] = x["val"] / 1e6
+                e = max(P)
+                b = next(z for z in P if abs((e - z).days - 365) < 10)
+                co[t] = dict(e=e.isoformat(), rev=round(P[e], 1), cur="USD", yoy=round((P[e] / P[b] - 1) * 100, 1), gm=None, np=None)
+        except Exception as e:  # noqa: BLE001
+            print("  cxo", t, repr(e)[:90])
+    return dict(co={t: co[t] for t in T if t in co}, q=q)
+
+
 def main():
     D = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
-    for f in (trials, starts, fda, stocks):
+    for f in (trials, starts, fda, stocks, cxo):
         k = f.__name__
         if (P := [a for a in sys.argv[1:] if a[0] != "-"]) and k not in P:
             continue

@@ -26,6 +26,15 @@ if($('mx'))(function(){var el=$('mx'),f='all',sel='solid.adc',S=innerWidth<640,Q
    D.k.forEach(function(k,j){h+=ZShare.text(L+j*cw+cw/2,14,k[2],wide?12:Z.zh?11:8,500,'#b3b6da','middle')});
    D.a.forEach(function(a,r){var y=24+r*ch;h+=ZShare.text(0,y+ch/2+4,wide?a[1].length>16?a[2]:a[1]:a[2],fs,600,'#f0f1ff');D.k.forEach(function(k,j){var v=n(a[0]+'.'+k[0]),c=tone(v);h+=ZShare.rect(L+j*cw+g/2,y+g/2,cw-g,ch-g,c[0]);if(v)h+=ZShare.text(L+j*cw+cw/2,y+ch/2+4,v>=1000&&!wide?(v/1000).toFixed(1)+'k':String(v),wide?12:11,600,c[1]?'#15162f':'#e8e9ff','middle')})});
    return {h:24+D.a.length*ch,html:h}}}}})();
+/* the chain of contractors: a company lights up under every step it works in. D.cx.co[ticker] = [name, what it does], st = its steps, pic = the columns for the picture */
+if($('cn7'))(function(){function V(k){return getComputedStyle(el).getPropertyValue('--'+k).trim()}var el=$('cn7'),X=D.cx,B=[].slice.call(el.querySelectorAll('button')),on='';
+ function show(t){on=on===t?'':t;el.classList.toggle('pk',!!on);B.forEach(function(b){b.classList.toggle('on',b.dataset.c===on);b.setAttribute('aria-pressed',b.dataset.c===on)});
+  var c=X.co[on];$('cnm').textContent=c?c[0]+T('：',': ')+c[1]+T('。做这几步：','. Works in: ')+X.st[on].split('').map(function(k){return X.nm[k]}).join(T('、',', ')):T('点公司名，看它还做哪几步。','Select a company to see its other steps.')}
+ el.onclick=function(e){var b=e.target.closest('[data-c]');if(b)show(b.dataset.c)};show('');
+ P.SH.cn7=function(){return {sub:T('亮的是主业，暗的是也在做。数字是最近一期收入同比','Bright: main business. Dim: also active. Figures: latest revenue growth'),plot:function(w,wide){var n=wide?7:2,g=wide?16:26,cw=(w-g*(n-1))/n,H='',y=[],st=wide?19:21,fs=wide?10.5:12.5,i;for(i=0;i<n;i++)y.push(0);
+  X.pic.forEach(function(c,k){var j=wide?k:y.indexOf(Math.min.apply(0,y)),x=j*(cw+g),t=y[j];H+=ZShare.text(x,t+14,c[0],wide?(Z.zh?13:10.5):15,700,'#f2b56b')+ZShare.rect(x,t+22,cw,1,'#3a3d6b');t+=26;
+   c[1].forEach(function(r){var nm=r[0],m=/[^\x00-\x7f]/.test(r[0])?8:wide?14:17;if(nm.length>m)nm=nm.slice(0,m-1)+'…';t+=st;H+=ZShare.text(x,t-5,nm,fs,r[1]?600:400,r[1]?'#f0f1ff':'#8487b3')+(r[2]?ZShare.text(x+cw,t-5,r[2],fs,600,r[3]?V(r[3]):'#b3b6da','end'):'')});y[j]=t+18});
+  return {h:Math.max.apply(0,y),html:H}}}}})();
 /* pictures of the bars split by phase */
 Object.keys(D.stk||{}).forEach(function(id){P.SH[id]=function(){return {sub:T('正在进行的公司试验，按阶段','Company-run trials under way, by phase'),legend:D.pn.map(function(n,i){return [n,D.pc[i]]}),plot:function(w,wide){var R=D.stk[id].slice(0,wide?14:20),m=Math.max.apply(0,R.map(function(r){return r[1][0]+r[1][1]+r[1][2]})),L=wide?190:Z.zh?120:150,V=54,st=wide?27:30,h='';
   R.forEach(function(r,i){var x=L,y=i*st;h+=ZShare.text(0,y+15,r[0],wide?14:12.5,600,'#f0f1ff')+ZShare.text(w,y+15,r[2],13,700,'#f0f1ff','end');r[1].forEach(function(v,j){var z=(w-L-V)*v/m;if(z<.5)return;h+=ZShare.rect(x,y+3,Math.max(.5,z-1),16,D.pc[j]);x+=z})});return {h:R.length*st,html:h}}}}});

@@ -895,18 +895,18 @@
   },
   {
    "k": "cxo",
-   "zh": "卖铲子的",
-   "en": "Tools & contract makers",
-   "zd": "替药企做研发、生产和仪器，不赌单个药",
-   "ed": "Research, production and instruments for all of them, without betting on one drug",
+   "zh": "CRO / CDMO 和仪器",
+   "en": "CRO, CDMO & tools",
+   "zd": "替药企做研发、试验、生产和仪器，不赌单个药",
+   "ed": "Research, trials, production and instruments for all of them, without betting on one drug",
    "c": "s",
    "rows": [
     [
      "TMO",
      "赛默飞",
      "Thermo Fisher",
-     "仪器、试剂、代工",
-     "Instruments, supplies, contract work"
+     "仪器、试剂，旗下 PPD 和 Patheon",
+     "Instruments and supplies; owns PPD and Patheon"
     ],
     [
      "DHR",
@@ -916,74 +916,165 @@
      "Bioprocessing equipment"
     ],
     [
-     "603259.SS",
-     "药明康德",
-     "WuXi AppTec",
-     "化学药、多肽代工",
-     "Chemistry and peptide contracts"
-    ],
-    [
-     "2269.HK",
-     "药明生物",
-     "WuXi Biologics",
-     "抗体代工",
-     "Antibody manufacturing"
-    ],
-    [
-     "2268.HK",
-     "药明合联",
-     "WuXi XDC",
-     "ADC 代工",
-     "ADC manufacturing"
-    ],
-    [
-     "207940.KS",
-     "三星生物",
-     "Samsung Biologics",
-     "抗体代工",
-     "Antibody manufacturing"
-    ],
-    [
-     "LONN.SW",
-     "龙沙",
-     "Lonza",
-     "抗体、细胞治疗代工",
-     "Antibody and cell-therapy contracts"
-    ],
-    [
      "IQV",
      "艾昆纬",
      "IQVIA",
-     "临床试验外包",
-     "Clinical trial services"
+     "全球最大的临床 CRO，也卖医药数据",
+     "The largest clinical CRO, also sells health data"
+    ],
+    [
+     "ICLR",
+     "ICON",
+     "ICON",
+     "爱尔兰，大药企的长期合作方",
+     "Ireland: long contracts with large pharma"
     ],
     [
      "MEDP",
      "Medpace",
      "Medpace",
-     "临床试验外包",
-     "Clinical trial services"
+     "专做中小生物科技公司",
+     "Works mostly for small biotechs"
+    ],
+    [
+     "CRL",
+     "查尔斯河",
+     "Charles River",
+     "全球最大的安全性评价公司",
+     "The largest safety-testing company"
+    ],
+    [
+     "FTRE",
+     "Fortrea",
+     "Fortrea",
+     "2023 年从 Labcorp 分拆",
+     "Spun off from Labcorp in 2023"
+    ],
+    [
+     "603259.SS",
+     "药明康德",
+     "WuXi AppTec",
+     "化学药、多肽从研发到量产",
+     "Chemistry and peptides, lab to factory"
+    ],
+    [
+     "2269.HK",
+     "药明生物",
+     "WuXi Biologics",
+     "抗体从研发到生产",
+     "Antibodies, research to production"
+    ],
+    [
+     "2268.HK",
+     "药明合联",
+     "WuXi XDC",
+     "ADC 一站式代工",
+     "ADCs, start to finish"
     ],
     [
      "300759.SZ",
      "康龙化成",
      "Pharmaron",
-     "研发外包",
-     "Research services"
+     "实验室服务为主，临床和生产也做",
+     "Lab services first, plus trials and plants"
     ],
     [
      "002821.SZ",
      "凯莱英",
      "Asymchem",
-     "化学药、多肽代工",
-     "Chemistry and peptide contracts"
+     "小分子和多肽代工",
+     "Small molecules and peptides"
     ],
     [
      "300347.SZ",
      "泰格医药",
      "Tigermed",
-     "临床试验外包",
-     "Clinical trial services"
+     "国内最大的临床 CRO",
+     "China's largest clinical CRO"
+    ],
+    [
+     "603127.SS",
+     "昭衍新药",
+     "Joinn Laboratories",
+     "安全性评价，自有猴场",
+     "Safety testing, owns monkey farms"
+    ],
+    [
+     "688202.SS",
+     "美迪西",
+     "Medicilon",
+     "安全性评价和药物发现",
+     "Safety testing and discovery"
+    ],
+    [
+     "688710.SS",
+     "益诺思",
+     "InnoStar",
+     "安全性评价，国药系",
+     "Safety testing, part of Sinopharm"
+    ],
+    [
+     "300363.SZ",
+     "博腾股份",
+     "Porton",
+     "小分子代工，扩到基因细胞",
+     "Small molecules, now cell and gene"
+    ],
+    [
+     "603456.SS",
+     "九洲药业",
+     "Jiuzhou Pharma",
+     "小分子代工，诺华是老客户",
+     "Small molecules, Novartis a long-time client"
+    ],
+    [
+     "688131.SS",
+     "皓元医药",
+     "Haoyuan Chemexpress",
+     "科研试剂，也做 ADC 原料",
+     "Research compounds and ADC ingredients"
+    ],
+    [
+     "688222.SS",
+     "成都先导",
+     "HitGen",
+     "DNA 编码库筛选",
+     "DNA-encoded library screening"
+    ],
+    [
+     "688076.SS",
+     "诺泰生物",
+     "Sinopep",
+     "多肽原料",
+     "Peptide ingredients"
+    ],
+    [
+     "1548.HK",
+     "金斯瑞",
+     "GenScript",
+     "基因合成为主，兼做代工",
+     "Gene synthesis first, plus manufacturing"
+    ],
+    [
+     "207940.KS",
+     "三星生物",
+     "Samsung Biologics",
+     "抗体产能全球第一梯队",
+     "Among the largest antibody plants"
+    ],
+    [
+     "LONN.SW",
+     "龙沙",
+     "Lonza",
+     "瑞士，抗体、小分子和细胞治疗",
+     "Switzerland: antibodies, small molecules, cells"
+    ],
+    [
+     "BANB.SW",
+     "巴亨",
+     "Bachem",
+     "瑞士，多肽原料",
+     "Switzerland: peptides"
     ]
    ]
   }
@@ -3269,6 +3360,790 @@
    "MK-8527",
    "每月一片预防艾滋",
    "monthly HIV-prevention pill"
+  ]
+ },
+ "cxo": {
+  "_doc": "The CRO / CDMO page. rows: ticker, names, small lines, steps (first letter = main step: d discovery, p preclinical, c clinical, m small molecules and peptides, b antibodies and ADC, g cell and gene, t supplies), share of 2025 revenue from outside the mainland in % (by hand, from the annual report each April). Revenue, margins and quotes refresh by themselves (update_biotech.py cxo / stocks). By hand after each quarter's reports: orders (growth of orders against growth of revenue, same company, same period), monkey (tender prices), joinn, fund (BioWorld, first nine months), law (events and state; look for the OMB list), us.",
+  "to": "2026-09",
+  "rows": [
+   [
+    "603259.SS",
+    "药明康德",
+    "WuXi AppTec",
+    "化学药、多肽从研发到量产",
+    "Chemistry and peptides, lab to factory",
+    "mdp",
+    87
+   ],
+   [
+    "300759.SZ",
+    "康龙化成",
+    "Pharmaron",
+    "实验室服务为主，临床和生产也做",
+    "Lab services first, plus trials and plants",
+    "dpcmg",
+    84.8
+   ],
+   [
+    "300149.SZ",
+    "睿智医药",
+    "ChemPartner",
+    "药物发现、药理和大分子",
+    "Discovery, pharmacology, biologics",
+    "dpb",
+    76.6
+   ],
+   [
+    "688222.SS",
+    "成都先导",
+    "HitGen",
+    "DNA 编码库筛选",
+    "DNA-encoded library screening",
+    "d",
+    83.4
+   ],
+   [
+    "301230.SZ",
+    "泓博医药",
+    "PharmaResources",
+    "先导化合物合成，商业化原料",
+    "Lead chemistry and commercial ingredients",
+    "dm",
+    69.2
+   ],
+   [
+    "1873.HK",
+    "维亚生物",
+    "Viva Biotech",
+    "蛋白结构研究，兼做生产",
+    "Protein structures, plus manufacturing",
+    "dm",
+    null
+   ],
+   [
+    "SYNGENE.NS",
+    "Syngene",
+    "Syngene",
+    "印度，研发外包和抗体生产",
+    "India: research services and antibodies",
+    "dbp",
+    null
+   ],
+   [
+    "EVT.DE",
+    "Evotec",
+    "Evotec",
+    "德国，药物发现外包",
+    "Germany: drug discovery",
+    "d",
+    null
+   ],
+   [
+    "603127.SS",
+    "昭衍新药",
+    "Joinn Laboratories",
+    "安全性评价，自有猴场",
+    "Safety testing, owns monkey farms",
+    "pt",
+    27.3
+   ],
+   [
+    "688202.SS",
+    "美迪西",
+    "Medicilon",
+    "安全性评价和药物发现",
+    "Safety testing and discovery",
+    "pd",
+    47.1
+   ],
+   [
+    "688710.SS",
+    "益诺思",
+    "InnoStar",
+    "安全性评价，国药系",
+    "Safety testing, part of Sinopharm",
+    "p",
+    6.1
+   ],
+   [
+    "1521.HK",
+    "方达控股",
+    "Frontage",
+    "生物分析，泰格控股",
+    "Bioanalysis, controlled by Tigermed",
+    "pc",
+    null
+   ],
+   [
+    "CRL",
+    "查尔斯河",
+    "Charles River",
+    "全球最大的安全性评价公司",
+    "The largest safety-testing company",
+    "pdt",
+    null
+   ],
+   [
+    "ERF.PA",
+    "欧陆集团",
+    "Eurofins",
+    "检测公司，药物只占一部分",
+    "Testing group, drugs are one part",
+    "p",
+    null
+   ],
+   [
+    "300347.SZ",
+    "泰格医药",
+    "Tigermed",
+    "国内最大的临床 CRO",
+    "China's largest clinical CRO",
+    "cp",
+    45.8
+   ],
+   [
+    "301333.SZ",
+    "诺思格",
+    "R&G PharmaStudies",
+    "临床试验全流程",
+    "Full-service clinical trials",
+    "c",
+    8.4
+   ],
+   [
+    "301257.SZ",
+    "普蕊斯",
+    "SMO ClinPlus",
+    "医院里的试验协调员",
+    "Trial coordinators in hospitals",
+    "c",
+    0
+   ],
+   [
+    "300404.SZ",
+    "博济医药",
+    "Boji Medical",
+    "临床试验和药学研究",
+    "Clinical trials and drug formulation",
+    "cp",
+    0.3
+   ],
+   [
+    "688621.SS",
+    "阳光诺和",
+    "Sun-Novo",
+    "仿制药研究和临床",
+    "Generic drug studies and trials",
+    "c",
+    0
+   ],
+   [
+    "301096.SZ",
+    "百诚医药",
+    "Bio-Sincerity",
+    "仿制药研发和临床",
+    "Generic drug development and trials",
+    "c",
+    0.1
+   ],
+   [
+    "301520.SZ",
+    "万邦医药",
+    "Wanbang Pharma",
+    "仿制药等效性试验",
+    "Generic drug equivalence trials",
+    "c",
+    null
+   ],
+   [
+    "IQV",
+    "艾昆纬",
+    "IQVIA",
+    "全球最大的临床 CRO，也卖医药数据",
+    "The largest clinical CRO, also sells health data",
+    "c",
+    null
+   ],
+   [
+    "ICLR",
+    "ICON",
+    "ICON",
+    "爱尔兰，大药企的长期合作方",
+    "Ireland: long contracts with large pharma",
+    "c",
+    null
+   ],
+   [
+    "MEDP",
+    "Medpace",
+    "Medpace",
+    "专做中小生物科技公司",
+    "Works mostly for small biotechs",
+    "c",
+    null
+   ],
+   [
+    "FTRE",
+    "Fortrea",
+    "Fortrea",
+    "2023 年从 Labcorp 分拆",
+    "Spun off from Labcorp in 2023",
+    "c",
+    null
+   ],
+   [
+    "002821.SZ",
+    "凯莱英",
+    "Asymchem",
+    "小分子和多肽代工",
+    "Small molecules and peptides",
+    "mbc",
+    73.8
+   ],
+   [
+    "300363.SZ",
+    "博腾股份",
+    "Porton",
+    "小分子代工，扩到基因细胞",
+    "Small molecules, now cell and gene",
+    "mgb",
+    68.2
+   ],
+   [
+    "603456.SS",
+    "九洲药业",
+    "Jiuzhou Pharma",
+    "小分子代工，诺华是老客户",
+    "Small molecules, Novartis a long-time client",
+    "m",
+    76.8
+   ],
+   [
+    "300725.SZ",
+    "药石科技",
+    "PharmaBlock",
+    "分子砌块起家，转向代工",
+    "Building blocks, moving into manufacturing",
+    "mt",
+    72.7
+   ],
+   [
+    "688076.SS",
+    "诺泰生物",
+    "Sinopep",
+    "多肽原料",
+    "Peptide ingredients",
+    "m",
+    70.3
+   ],
+   [
+    "301201.SZ",
+    "诚达药业",
+    "Chengda Pharma",
+    "小分子中间体",
+    "Small-molecule intermediates",
+    "m",
+    null
+   ],
+   [
+    "000739.SZ",
+    "普洛药业",
+    "Apeloa",
+    "原料药大厂，代工占一部分",
+    "Drug ingredients, contract work a part",
+    "m",
+    null
+   ],
+   [
+    "DIVISLAB.NS",
+    "Divi's",
+    "Divi's",
+    "印度，原料药和定制合成",
+    "India: ingredients and custom synthesis",
+    "m",
+    null
+   ],
+   [
+    "PPLPHARMA.NS",
+    "Piramal Pharma",
+    "Piramal Pharma",
+    "印度，全球工厂代工",
+    "India: contract plants worldwide",
+    "mb",
+    null
+   ],
+   [
+    "BANB.SW",
+    "巴亨",
+    "Bachem",
+    "瑞士，多肽原料",
+    "Switzerland: peptides",
+    "m",
+    null
+   ],
+   [
+    "SFZN.SW",
+    "Siegfried",
+    "Siegfried",
+    "瑞士，小分子代工",
+    "Switzerland: small molecules",
+    "m",
+    null
+   ],
+   [
+    "2269.HK",
+    "药明生物",
+    "WuXi Biologics",
+    "抗体从研发到生产",
+    "Antibodies, research to production",
+    "bd",
+    83.4
+   ],
+   [
+    "2268.HK",
+    "药明合联",
+    "WuXi XDC",
+    "ADC 一站式代工",
+    "ADCs, start to finish",
+    "b",
+    null
+   ],
+   [
+    "207940.KS",
+    "三星生物",
+    "Samsung Biologics",
+    "抗体产能全球第一梯队",
+    "Among the largest antibody plants",
+    "b",
+    null
+   ],
+   [
+    "LONN.SW",
+    "龙沙",
+    "Lonza",
+    "瑞士，抗体、小分子和细胞治疗",
+    "Switzerland: antibodies, small molecules, cells",
+    "bmg",
+    null
+   ],
+   [
+    "4901.T",
+    "富士胶片",
+    "Fujifilm",
+    "抗体代工是集团的一部分",
+    "Antibody plants are one part of the group",
+    "bg",
+    null
+   ],
+   [
+    "688238.SS",
+    "和元生物",
+    "OBiO",
+    "基因治疗载体",
+    "Viral vectors for gene therapy",
+    "g",
+    1.0
+   ],
+   [
+    "1548.HK",
+    "金斯瑞",
+    "GenScript",
+    "基因合成为主，兼做代工",
+    "Gene synthesis first, plus manufacturing",
+    "tbg",
+    null
+   ],
+   [
+    "688131.SS",
+    "皓元医药",
+    "Haoyuan Chemexpress",
+    "科研试剂，也做 ADC 原料",
+    "Research compounds and ADC ingredients",
+    "tmb",
+    40.2
+   ],
+   [
+    "301080.SZ",
+    "百普赛斯",
+    "ACROBiosystems",
+    "重组蛋白",
+    "Recombinant proteins",
+    "t",
+    63.8
+   ],
+   [
+    "301047.SZ",
+    "义翘神州",
+    "Sino Biological",
+    "重组蛋白和抗体试剂",
+    "Recombinant proteins and antibodies",
+    "t",
+    54.1
+   ],
+   [
+    "688073.SS",
+    "毕得医药",
+    "Bide Pharmatech",
+    "分子砌块",
+    "Molecular building blocks",
+    "t",
+    57.4
+   ],
+   [
+    "688046.SS",
+    "药康生物",
+    "GemPharmatech",
+    "实验小鼠",
+    "Laboratory mice",
+    "tp",
+    19.1
+   ],
+   [
+    "688265.SS",
+    "南模生物",
+    "Shanghai Model Organisms",
+    "基因编辑小鼠",
+    "Gene-edited mice",
+    "tp",
+    13.9
+   ],
+   [
+    "688293.SS",
+    "奥浦迈",
+    "OPM Biosciences",
+    "细胞培养基，2026 年并入澎立生物",
+    "Culture media; added a preclinical CRO in 2026",
+    "tpb",
+    30.9
+   ],
+   [
+    "688690.SS",
+    "纳微科技",
+    "NanoMicro",
+    "分离纯化用的微球",
+    "Microspheres for purification",
+    "t",
+    9.1
+   ],
+   [
+    "TMO",
+    "赛默飞",
+    "Thermo Fisher",
+    "仪器、试剂，旗下 PPD 和 Patheon",
+    "Instruments and supplies; owns PPD and Patheon",
+    "tcmb",
+    null
+   ],
+   [
+    "DHR",
+    "丹纳赫",
+    "Danaher",
+    "生物工艺设备",
+    "Bioprocessing equipment",
+    "t",
+    null
+   ],
+   [
+    "SRT3.DE",
+    "赛多利斯",
+    "Sartorius",
+    "生物工艺设备",
+    "Bioprocessing equipment",
+    "t",
+    null
+   ],
+   [
+    "RGEN",
+    "Repligen",
+    "Repligen",
+    "抗体纯化耗材",
+    "Antibody purification supplies",
+    "t",
+    null
+   ]
+  ],
+  "orders": [
+   [
+    "603127.SS",
+    109,
+    20.6,
+    "前三季度新签 34.2 亿元，在手约 45 亿元",
+    "New orders ¥3.42B in nine months, about ¥4.5B in hand",
+    "n"
+   ],
+   [
+    "688710.SS",
+    183.3,
+    37.8,
+    "前三季度新签 22.2 亿元，在手 26.3 亿元",
+    "New orders ¥2.22B in nine months, ¥2.63B in hand",
+    "n"
+   ],
+   [
+    "688202.SS",
+    104.7,
+    40.9,
+    "上半年新签",
+    "New orders, first half",
+    "n"
+   ],
+   [
+    "002821.SZ",
+    53.8,
+    16.5,
+    "在手 16.7 亿美元（8 月）",
+    "$1.67B in hand (August)",
+    "b"
+   ],
+   [
+    "2268.HK",
+    50.4,
+    37.0,
+    "未完成服务订单 20 亿美元（6 月底）",
+    "$2.0B of service orders in hand (June)",
+    "b"
+   ],
+   [
+    "603259.SS",
+    36.4,
+    46.3,
+    "在手 767 亿元，收入按持续经营业务",
+    "¥76.7B in hand; revenue of continuing business",
+    "b"
+   ],
+   [
+    "CRL",
+    32,
+    5.9,
+    "三季度安全性评价净订单 6.5 亿美元，收入为内生增长",
+    "Net safety-testing orders $652M in Q3; organic revenue",
+    "n"
+   ],
+   [
+    "300759.SZ",
+    30,
+    19.0,
+    "前三季度新签增长超过 30%",
+    "New orders up more than 30% in nine months",
+    "n"
+   ],
+   [
+    "300347.SZ",
+    30,
+    14.1,
+    "上半年新签增长超过 30%",
+    "New orders up more than 30%, first half",
+    "n"
+   ],
+   [
+    "2269.HK",
+    23.2,
+    18.4,
+    "在手 251 亿美元，含里程碑（6 月底）",
+    "$25.1B in hand with milestones (June)",
+    "b"
+   ],
+   [
+    "IQV",
+    15,
+    8.7,
+    "三季度研发业务净新签 32 亿美元",
+    "Net new R&D orders $3.2B in Q3",
+    "n"
+   ],
+   [
+    "MEDP",
+    10.6,
+    8.5,
+    "三季度净新签 8.7 亿美元",
+    "Net new orders $873M in Q3",
+    "n"
+   ]
+  ],
+  "fin": {
+   "LONN.SW": [
+    "上半年",
+    "H1",
+    3374,
+    "CHF",
+    11.2
+   ],
+   "207940.KS": [
+    "三季度",
+    "Q3",
+    1490000,
+    "KRW",
+    18.5
+   ]
+  },
+  "btb": [
+   [
+    "ICLR",
+    1.56
+   ],
+   [
+    "IQV",
+    1.2
+   ],
+   [
+    "FTRE",
+    1.12
+   ],
+   [
+    "CRL",
+    1.09
+   ]
+  ],
+  "us": [
+   [
+    "603259.SS",
+    77.1,
+    "来自美国客户，2026 上半年",
+    "US clients, first half of 2026"
+   ],
+   [
+    "300759.SZ",
+    58.8,
+    "来自北美客户，2026 前三季度",
+    "North American clients, nine months of 2026"
+   ],
+   [
+    "2269.HK",
+    58.4,
+    "来自北美客户，2026 上半年",
+    "North American clients, first half of 2026"
+   ]
+  ],
+  "monkey": [
+   [
+    "2018",
+    1.35,
+    "中检院中标价",
+    "tender"
+   ],
+   [
+    "2020",
+    3.0,
+    "中检院预算价",
+    "budget"
+   ],
+   [
+    "2022",
+    19.4,
+    "中检院中标价",
+    "tender"
+   ],
+   [
+    "2023-04",
+    17.0,
+    "中检院中标价",
+    "tender"
+   ],
+   [
+    "2025-05",
+    9.2,
+    "中检院中标价",
+    "tender"
+   ],
+   [
+    "2026-03",
+    13.1,
+    "上海药物所中标价",
+    "tender"
+   ],
+   [
+    "2026-06",
+    17.8,
+    "中检院中标价",
+    "tender"
+   ],
+   [
+    "2026-08",
+    18.8,
+    "中检院中标价",
+    "tender"
+   ],
+   [
+    "2026-11",
+    25.5,
+    "猴场报价 25 到 26 万",
+    "farm quote"
+   ]
+  ],
+  "joinn": {
+   "np": 9.3,
+   "core": 8.81,
+   "ape": 8.66,
+   "lab": 0.146,
+   "lab0": -1.11
+  },
+  "fund": [
+   [
+    "2020",
+    104.09
+   ],
+   [
+    "2021",
+    94.06
+   ],
+   [
+    "2022",
+    45.74
+   ],
+   [
+    "2023",
+    49.35
+   ],
+   [
+    "2024",
+    86.7
+   ],
+   [
+    "2025",
+    48.45
+   ],
+   [
+    "2026",
+    90.21
+   ]
+  ],
+  "law": [
+   [
+    "2026-12-21",
+    "美国管理和预算办公室应在 12 月 18 日前公布“受关注生物技术公司”名单，到期没有公布，也没有说明原因。",
+    "The White House budget office was due to publish the list of “biotechnology companies of concern” by December 18. The date passed without a list or an explanation.",
+    "https://finance.biggo.com/news/8d17d1ab-516c-4825-a455-3ab446d815a9"
+   ],
+   [
+    "2026-12-03",
+    "参议员 Jim Banks 致信国防部和预算办公室，要求把药明康德和药明生物列入名单。",
+    "Senator Jim Banks wrote to the Pentagon and the budget office asking them to list WuXi AppTec and WuXi Biologics.",
+    "https://finance.biggo.com/news/61aadf7c-eb5c-4f74-88e4-6950bdf0dad7"
+   ],
+   [
+    "2026-11-10",
+    "国防部把药明康德移出 1260H 名单，但保留以其他理由重新列入的权利。",
+    "The Pentagon removed WuXi AppTec from its 1260H list, keeping the right to list it again on other grounds.",
+    "https://www.federalregister.gov/documents/2026/11/10/2026-22840/notice-of-removal-of-designated-chinese-military-company"
+   ],
+   [
+    "2026-08-07",
+    "联邦法院发出初步禁令，暂停对药明康德的 1260H 认定。",
+    "A federal court suspended the 1260H designation of WuXi AppTec with a preliminary injunction.",
+    "https://www.ropesgray.com/en/insights/alerts/2026/08/federal-court-enjoins-dod-designation-of-wuxi-apptec-as-a-chinese-military-company-under-section"
+   ],
+   [
+    "2026-06",
+    "国防部更新 1260H“中国军事企业”名单，加入药明康德。公司随后起诉。",
+    "The Pentagon added WuXi AppTec to its 1260H list of “Chinese military companies”. The company sued.",
+    "https://www.ropesgray.com/en/insights/alerts/2026/06/department-of-defense-releases-updated-1260h-list-that-includes-wuxi-apptec"
+   ],
+   [
+    "2025-12-18",
+    "《生物安全法案》随 2026 财年国防授权法生效，没有点名任何公司。",
+    "The BIOSECURE Act became law inside the 2026 defence bill. It names no company.",
+    "https://www.arnoldporter.com/en/perspectives/advisories/2025/12/the-biosecure-act-becomes-law-in-the-united-states"
+   ]
   ]
  }
 }
