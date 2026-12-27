@@ -1,0 +1,9 @@
+/* The SpaceX section, on top of tesla.css and sect.css */
+.spacex .hero img{object-position:50% 6%}
+.fl16 .w{text-align:left;font-family:inherit;color:var(--mid);min-width:15em;padding-left:28px}.fl16 td:first-child{font-size:var(--s4)}.fl16 td{white-space:nowrap}.fl16 td.w{white-space:normal}
+.ot{display:inline-block;min-width:7.4em;text-align:center;font:600 var(--s1)/24px var(--body,inherit);padding:0 10px;border-radius:3px;background:#23264d;color:#b3b6da}.o-catch{background:#5a3fb0;color:#fff}.o-sea{background:#1d4f68;color:#d9f3fd}.o-lost{background:transparent;box-shadow:inset 0 0 0 1px #53578a;color:#8d91bd}
+.mk h3{align-items:start}.mk em{margin-top:2px}.spacex section:not(.light) .mk>div{border-color:var(--rule)}.spacex section:not(.light) .mk p{color:var(--mid)}.spacex section:not(.light) .mk em{background:#23264d;color:#b3b6da}.spacex section:not(.light) .mk .on{background:var(--violet);color:#fff}
+.lk td{opacity:1}.stt .lk td{color:var(--mid)}.stt .lk .l{color:var(--tx)}
+.k2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important;align-items:center}.kb div{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:0 14px;align-items:center;padding:9px 0;font-size:var(--s2)}.kb i{display:block;height:14px;border-radius:0 3px 3px 0}.kb b{font-family:var(--num);text-align:right}
+.pd{white-space:nowrap}
+@media(max-width:640px){.spacex .hero img{object-position:54% 0}.k2{grid-template-columns:minmax(0,1fr)!important}.fl16 .w{min-width:13em}.fl16 td:nth-child(3),.fl16 th:nth-child(3){display:none}.tl .fl16 td,.tl .fl16 th{padding-left:8px}.tl .fl16 td:first-child,.tl .fl16 th:first-child{padding-left:0}.tl .fl16 td:nth-child(2){font-size:var(--s1)}.ot{min-width:0;padding:0 7px}.kb div{grid-template-columns:86px minmax(0,1fr) 74px}}

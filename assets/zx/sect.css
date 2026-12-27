@@ -1,0 +1,12 @@
+/* Shared by the commodities and SpaceX sections (scripts/sect_kit.py), on top of tesla.css */
+.stt small{display:block;font-weight:400;font-size:var(--s1);color:var(--dim);white-space:normal;max-width:24em}.light .stt small{color:var(--ltm)}.stt td a:hover{color:var(--sky)}.light .stt td a:hover{color:#1b6d90}
+.stt .gh td{padding:26px 0 8px;border-top:0;font-family:inherit}.stt .gh b{font-size:var(--s4);margin-right:14px}.stt .gh span{font-weight:400;font-size:var(--s2);color:var(--mid);white-space:normal}.light .stt .gh span{color:var(--ltm)}
+.tl .tb .up,.tl .tb .dn{font-weight:600}
+.cts.lo{float:none;margin:18px 0 4px}.cts .sg{width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}.cts .sg button{white-space:nowrap}
+.tl h3{font-size:var(--s3);font-weight:700}.gap{margin-top:28px}.gap .bk{margin-top:8px}.tw2.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,64px)}
+.pts h3{margin-top:18px}.pts h3:first-child{margin-top:10px}.pts p{color:var(--ltm);font-size:var(--s2);margin-top:4px}
+.tw2 p a{color:var(--sky)}.light .tw2 p a{color:#1b6d90;text-decoration:underline}
+.cv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px clamp(28px,5vw,80px);margin-top:22px;align-items:start}.cvi{display:grid;gap:16px}.cvi label{display:grid;gap:6px;font-size:var(--s2);color:var(--mid)}.light .cvi label{color:var(--ltm)}
+.cvi input{font:600 var(--s4)/1.3 var(--num);padding:9px 12px;border:1px solid var(--ln);background:var(--ink2);color:var(--tx);width:100%;border-radius:3px}.light .cvi input{background:#fff;color:#15162f;border-color:#b9bbd3}.cvi input:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+@media(max-width:900px){.tw2.n3{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:minmax(0,1fr)}.cvi{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px}}
+@media(max-width:640px){.cvi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cvi label:first-child{grid-column:1/-1}#ct td:first-child{white-space:normal;min-width:9em}}

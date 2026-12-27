@@ -10,6 +10,11 @@ name: Refresh industry research
 # /industry/biotech/: update_biotech.py reads ClinicalTrials.gov, the FDA's
 # approval list and yfinance (sales, deals and calendar are hand-kept in
 # content/biotech.json).
+# /industry/commodities/: update_commodities.py reads Yahoo futures, the World Bank
+# Pink Sheet, FRED, CFTC, EIA gas storage and USDA PSD (USGS output, news and dates
+# are hand-kept in content/commodities.json). /industry/spacex/: update_spacex.py reads
+# Yahoo, planet4589.org and Launch Library 2 (accounts, unlock dates, Starship flights
+# and news are hand-kept in content/spacex.json).
 # /industry/cancer-vaccine/: update_oncology.py reads
 # trial status from the ClinicalTrials.gov API and quotes from yfinance, and
 # /industry/taiwan-revenue/: update_tw_revenue.py reads TWSE open data and FinMind;

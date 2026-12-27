@@ -1,0 +1,1148 @@
+{
+ "_doc": "Hand-kept side of /industry/commodities/ (scripts/gen_industry_commodities.py). usgs: once a year, in February. stocks: [Yahoo symbol, Chinese, English, what it does zh, en]. funds: [symbol, key in update_commodities.ITEMS or another word, what it holds zh, en]. events: dated notes on the price charts, by page. news: newest first. cocoa_yearend: last futures price of each year, New York, $ a tonne; add a row each January.",
+ "usgs": {
+  "_doc": "USGS Mineral Commodity Summaries (public domain), each February: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-<name>.pdf . Rows: Chinese, English, output in the last year, reserves (null = not given). w: world output, world reserves, the year before's output.",
+  "y": 2025,
+  "silver": {
+   "u": "t",
+   "w": [
+    26000,
+    610000,
+    25300
+   ],
+   "r": [
+    [
+     "墨西哥",
+     "Mexico",
+     6300,
+     37000
+    ],
+    [
+     "秘鲁",
+     "Peru",
+     3600,
+     110000
+    ],
+    [
+     "中国",
+     "China",
+     3400,
+     67000
+    ],
+    [
+     "玻利维亚",
+     "Bolivia",
+     1500,
+     22000
+    ],
+    [
+     "智利",
+     "Chile",
+     1400,
+     33000
+    ],
+    [
+     "波兰",
+     "Poland",
+     1300,
+     59000
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     1200,
+     92000
+    ],
+    [
+     "美国",
+     "United States",
+     1100,
+     23000
+    ]
+   ]
+  },
+  "copper": {
+   "u": "kt",
+   "w": [
+    23000,
+    980000,
+    23000
+   ],
+   "r": [
+    [
+     "智利",
+     "Chile",
+     5300,
+     180000
+    ],
+    [
+     "刚果（金）",
+     "DR Congo",
+     3200,
+     80000
+    ],
+    [
+     "秘鲁",
+     "Peru",
+     2700,
+     85000
+    ],
+    [
+     "中国",
+     "China",
+     1800,
+     41000
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     1300,
+     80000
+    ],
+    [
+     "美国",
+     "United States",
+     1000,
+     47000
+    ],
+    [
+     "赞比亚",
+     "Zambia",
+     940,
+     21000
+    ],
+    [
+     "澳大利亚",
+     "Australia",
+     730,
+     100000
+    ]
+   ],
+   "ref": [
+    [
+     "中国",
+     "China",
+     14000
+    ],
+    [
+     "刚果（金）",
+     "DR Congo",
+     2800
+    ],
+    [
+     "智利",
+     "Chile",
+     1700
+    ],
+    [
+     "日本",
+     "Japan",
+     1400
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     950
+    ],
+    [
+     "美国",
+     "United States",
+     850
+    ]
+   ],
+   "refw": 29000
+  },
+  "aluminum": {
+   "u": "kt",
+   "w": [
+    74000,
+    null,
+    72800
+   ],
+   "r": [
+    [
+     "中国",
+     "China",
+     45000,
+     null
+    ],
+    [
+     "印度",
+     "India",
+     4200,
+     null
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     3900,
+     null
+    ],
+    [
+     "加拿大",
+     "Canada",
+     3300,
+     null
+    ],
+    [
+     "阿联酋",
+     "UAE",
+     2700,
+     null
+    ],
+    [
+     "美国",
+     "United States",
+     660,
+     null
+    ]
+   ]
+  },
+  "platinum": {
+   "u": "kg",
+   "w": [
+    170000,
+    null,
+    179000
+   ],
+   "r": [
+    [
+     "南非",
+     "South Africa",
+     120000,
+     null
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     20000,
+     null
+    ],
+    [
+     "津巴布韦",
+     "Zimbabwe",
+     18000,
+     null
+    ],
+    [
+     "加拿大",
+     "Canada",
+     5000,
+     null
+    ]
+   ]
+  },
+  "palladium": {
+   "u": "kg",
+   "w": [
+    190000,
+    null,
+    217000
+   ],
+   "r": [
+    [
+     "俄罗斯",
+     "Russia",
+     84000,
+     null
+    ],
+    [
+     "南非",
+     "South Africa",
+     70000,
+     null
+    ],
+    [
+     "加拿大",
+     "Canada",
+     16000,
+     null
+    ],
+    [
+     "津巴布韦",
+     "Zimbabwe",
+     15000,
+     null
+    ]
+   ]
+  },
+  "nickel": {
+   "u": "t",
+   "w": [
+    3900000,
+    140000000,
+    3710000
+   ],
+   "r": [
+    [
+     "印度尼西亚",
+     "Indonesia",
+     2600000,
+     62000000
+    ],
+    [
+     "菲律宾",
+     "Philippines",
+     270000,
+     4800000
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     200000,
+     8300000
+    ]
+   ]
+  },
+  "cobalt": {
+   "u": "t",
+   "w": [
+    310000,
+    12000000,
+    302000
+   ],
+   "r": [
+    [
+     "刚果（金）",
+     "DR Congo",
+     230000,
+     6000000
+    ],
+    [
+     "印度尼西亚",
+     "Indonesia",
+     44000,
+     760000
+    ],
+    [
+     "俄罗斯",
+     "Russia",
+     7700,
+     800000
+    ]
+   ]
+  },
+  "lithium": {
+   "u": "t",
+   "w": [
+    290000,
+    37000000,
+    222000
+   ],
+   "r": [
+    [
+     "澳大利亚",
+     "Australia",
+     92000,
+     8400000
+    ],
+    [
+     "中国",
+     "China",
+     62000,
+     4600000
+    ],
+    [
+     "智利",
+     "Chile",
+     56000,
+     9200000
+    ]
+   ]
+  },
+  "rare": {
+   "u": "t",
+   "w": [
+    390000,
+    75000000,
+    380000
+   ],
+   "r": [
+    [
+     "中国",
+     "China",
+     270000,
+     44000000
+    ],
+    [
+     "美国",
+     "United States",
+     51000,
+     1900000
+    ],
+    [
+     "澳大利亚",
+     "Australia",
+     29000,
+     6300000
+    ]
+   ]
+  },
+  "iron": {
+   "u": "kt",
+   "w": [
+    2600000,
+    200000000,
+    2600000
+   ],
+   "r": [
+    [
+     "澳大利亚",
+     "Australia",
+     980000,
+     59000000
+    ],
+    [
+     "巴西",
+     "Brazil",
+     420000,
+     34000000
+    ],
+    [
+     "印度",
+     "India",
+     310000,
+     5500000
+    ]
+   ]
+  }
+ },
+ "stocks": [
+  {
+   "key": "silver",
+   "zh": "白银",
+   "en": "Silver",
+   "c": "g",
+   "zd": "大多数银矿公司还挖金、铅、锌",
+   "ed": "most also mine gold, lead or zinc",
+   "rows": [
+    [
+     "PAAS",
+     "泛美白银",
+     "Pan American Silver",
+     "拉美银矿和金矿",
+     "silver and gold in Latin America"
+    ],
+    [
+     "WPM",
+     "惠顿贵金属",
+     "Wheaton",
+     "买断矿山未来的银和金",
+     "buys mines' future silver and gold"
+    ],
+    [
+     "AG",
+     "第一雄伟银业",
+     "First Majestic",
+     "墨西哥银矿",
+     "silver in Mexico"
+    ],
+    [
+     "HL",
+     "赫克拉矿业",
+     "Hecla",
+     "美国最大银矿商",
+     "largest US silver miner"
+    ],
+    [
+     "CDE",
+     "科尔矿业",
+     "Coeur",
+     "美洲银矿和金矿",
+     "silver and gold in the Americas"
+    ],
+    [
+     "000426.SZ",
+     "兴业银锡",
+     "Xingye Silver-Tin",
+     "内蒙古银锡矿",
+     "silver and tin in Inner Mongolia"
+    ]
+   ]
+  },
+  {
+   "key": "copper",
+   "zh": "铜",
+   "en": "Copper",
+   "c": "a",
+   "zd": "铜价每变一点，利润放大几倍",
+   "ed": "profits move several times as much as copper",
+   "rows": [
+    [
+     "FCX",
+     "自由港",
+     "Freeport-McMoRan",
+     "美国和印尼的铜矿",
+     "copper in the US and Indonesia"
+    ],
+    [
+     "SCCO",
+     "南方铜业",
+     "Southern Copper",
+     "秘鲁和墨西哥，储量最大之一",
+     "Peru and Mexico, among the largest reserves"
+    ],
+    [
+     "BHP",
+     "必和必拓",
+     "BHP",
+     "铜和铁矿石",
+     "copper and iron ore"
+    ],
+    [
+     "RIO",
+     "力拓",
+     "Rio Tinto",
+     "铁矿石、铝、铜",
+     "iron ore, aluminium and copper"
+    ],
+    [
+     "TECK",
+     "泰克资源",
+     "Teck",
+     "加拿大铜锌矿",
+     "Canadian copper and zinc"
+    ],
+    [
+     "601899.SS",
+     "紫金矿业",
+     "Zijin Mining",
+     "金和铜，海外矿多",
+     "gold and copper, many mines abroad"
+    ],
+    [
+     "603993.SS",
+     "洛阳钼业",
+     "CMOC",
+     "刚果金的铜和钴",
+     "copper and cobalt in the DR Congo"
+    ],
+    [
+     "600362.SS",
+     "江西铜业",
+     "Jiangxi Copper",
+     "中国最大铜冶炼商之一",
+     "one of China's largest smelters"
+    ]
+   ]
+  },
+  {
+   "key": "oil",
+   "zh": "石油",
+   "en": "Oil",
+   "c": "p",
+   "zd": "从开采到加油站",
+   "ed": "from wells to petrol stations",
+   "rows": [
+    [
+     "XOM",
+     "埃克森美孚",
+     "ExxonMobil",
+     "一体化油气",
+     "integrated oil and gas"
+    ],
+    [
+     "CVX",
+     "雪佛龙",
+     "Chevron",
+     "一体化油气",
+     "integrated oil and gas"
+    ],
+    [
+     "SHEL",
+     "壳牌",
+     "Shell",
+     "一体化油气，液化天然气最大",
+     "integrated, the largest LNG trader"
+    ],
+    [
+     "BP",
+     "英国石油",
+     "BP",
+     "一体化油气",
+     "integrated oil and gas"
+    ],
+    [
+     "COP",
+     "康菲石油",
+     "ConocoPhillips",
+     "只做上游开采",
+     "production only"
+    ],
+    [
+     "OXY",
+     "西方石油",
+     "Occidental",
+     "美国页岩油，巴菲特持股",
+     "US shale, part-owned by Berkshire"
+    ],
+    [
+     "SLB",
+     "斯伦贝谢",
+     "SLB",
+     "油田服务",
+     "oilfield services"
+    ],
+    [
+     "601857.SS",
+     "中国石油",
+     "PetroChina",
+     "中国最大油气公司",
+     "China's largest oil and gas company"
+    ],
+    [
+     "0883.HK",
+     "中国海油",
+     "CNOOC",
+     "海上开采，成本低",
+     "offshore, low cost"
+    ]
+   ]
+  },
+  {
+   "key": "gas",
+   "zh": "天然气",
+   "en": "Natural gas",
+   "c": "s",
+   "zd": "美国产气商和出口商",
+   "ed": "US producers and exporters",
+   "rows": [
+    [
+     "EQT",
+     "EQT",
+     "EQT",
+     "美国最大天然气生产商之一",
+     "one of the largest US gas producers"
+    ],
+    [
+     "EXE",
+     "Expand Energy",
+     "Expand Energy",
+     "美国最大天然气生产商",
+     "largest US gas producer"
+    ],
+    [
+     "AR",
+     "Antero",
+     "Antero Resources",
+     "阿巴拉契亚产气",
+     "gas in Appalachia"
+    ],
+    [
+     "LNG",
+     "Cheniere",
+     "Cheniere",
+     "美国最大液化天然气出口商",
+     "largest US LNG exporter"
+    ],
+    [
+     "WMB",
+     "威廉姆斯",
+     "Williams",
+     "输气管道",
+     "gas pipelines"
+    ]
+   ]
+  },
+  {
+   "key": "metals",
+   "zh": "其他金属",
+   "en": "Other metals",
+   "c": "v",
+   "zd": "铝、钢、锂、铀、稀土、铂钯",
+   "ed": "aluminium, steel, lithium, uranium, rare earths, platinum",
+   "rows": [
+    [
+     "AA",
+     "美国铝业",
+     "Alcoa",
+     "氧化铝和铝",
+     "alumina and aluminium"
+    ],
+    [
+     "601600.SS",
+     "中国铝业",
+     "Chalco",
+     "氧化铝和铝",
+     "alumina and aluminium"
+    ],
+    [
+     "NUE",
+     "纽柯",
+     "Nucor",
+     "美国最大钢厂",
+     "largest US steelmaker"
+    ],
+    [
+     "ALB",
+     "雅保",
+     "Albemarle",
+     "锂",
+     "lithium"
+    ],
+    [
+     "SQM",
+     "智利化工矿业",
+     "SQM",
+     "锂和化肥",
+     "lithium and fertiliser"
+    ],
+    [
+     "CCJ",
+     "卡梅科",
+     "Cameco",
+     "铀",
+     "uranium"
+    ],
+    [
+     "MP",
+     "MP Materials",
+     "MP Materials",
+     "美国唯一稀土大矿",
+     "the one large US rare-earth mine"
+    ],
+    [
+     "SBSW",
+     "斯班一",
+     "Sibanye-Stillwater",
+     "铂、钯和金",
+     "platinum, palladium and gold"
+    ]
+   ]
+  },
+  {
+   "key": "farm",
+   "zh": "农业",
+   "en": "Farming",
+   "c": "a",
+   "zd": "粮商、化肥和农机",
+   "ed": "grain traders, fertiliser and machines",
+   "rows": [
+    [
+     "DE",
+     "迪尔",
+     "Deere",
+     "农机",
+     "farm machines"
+    ],
+    [
+     "ADM",
+     "ADM",
+     "ADM",
+     "粮食贸易和加工",
+     "grain trading and processing"
+    ],
+    [
+     "BG",
+     "邦吉",
+     "Bunge",
+     "大豆压榨和粮食贸易",
+     "soy crushing and grain trading"
+    ],
+    [
+     "NTR",
+     "Nutrien",
+     "Nutrien",
+     "钾肥和氮肥",
+     "potash and nitrogen"
+    ],
+    [
+     "CF",
+     "CF 工业",
+     "CF Industries",
+     "氮肥",
+     "nitrogen fertiliser"
+    ],
+    [
+     "MOS",
+     "美盛",
+     "Mosaic",
+     "磷肥和钾肥",
+     "phosphate and potash"
+    ],
+    [
+     "300999.SZ",
+     "金龙鱼",
+     "Yihai Kerry Arawana",
+     "食用油和米面",
+     "cooking oil, rice and flour"
+    ],
+    [
+     "000998.SZ",
+     "隆平高科",
+     "Longping High-Tech",
+     "水稻和玉米种子",
+     "rice and corn seed"
+    ]
+   ]
+  },
+  {
+   "key": "food",
+   "zh": "买原料的公司",
+   "en": "Buyers",
+   "c": "g",
+   "zd": "咖啡、可可、糖涨价时成本上升",
+   "ed": "costs rise with coffee, cocoa and sugar",
+   "rows": [
+    [
+     "SBUX",
+     "星巴克",
+     "Starbucks",
+     "全球最大咖啡连锁",
+     "the largest coffee chain"
+    ],
+    [
+     "HSY",
+     "好时",
+     "Hershey",
+     "可可是主要成本",
+     "cocoa is a main cost"
+    ],
+    [
+     "MDLZ",
+     "亿滋",
+     "Mondelez",
+     "饼干和巧克力",
+     "biscuits and chocolate"
+    ],
+    [
+     "KO",
+     "可口可乐",
+     "Coca-Cola",
+     "用糖和铝罐",
+     "uses sugar and aluminium cans"
+    ]
+   ]
+  }
+ ],
+ "funds": [
+  [
+   "GLD",
+   "gold",
+   "实物黄金",
+   "gold bars"
+  ],
+  [
+   "SLV",
+   "silver",
+   "实物白银",
+   "silver bars"
+  ],
+  [
+   "PPLT",
+   "platinum",
+   "实物铂金",
+   "platinum bars"
+  ],
+  [
+   "PALL",
+   "palladium",
+   "实物钯金",
+   "palladium bars"
+  ],
+  [
+   "CPER",
+   "copper",
+   "铜期货",
+   "copper futures"
+  ],
+  [
+   "USO",
+   "wti",
+   "美国原油期货",
+   "US crude futures"
+  ],
+  [
+   "BNO",
+   "brent",
+   "布伦特期货",
+   "Brent futures"
+  ],
+  [
+   "UNG",
+   "natgas",
+   "天然气期货",
+   "gas futures"
+  ],
+  [
+   "CORN",
+   "corn",
+   "玉米期货",
+   "corn futures"
+  ],
+  [
+   "WEAT",
+   "wheat",
+   "小麦期货",
+   "wheat futures"
+  ],
+  [
+   "SOYB",
+   "soy",
+   "大豆期货",
+   "soybean futures"
+  ],
+  [
+   "DBA",
+   "farm",
+   "一篮子农产品期货",
+   "a basket of farm futures"
+  ],
+  [
+   "DBC",
+   "basket",
+   "一篮子商品期货",
+   "a broad commodity basket"
+  ],
+  [
+   "COPX",
+   "miners",
+   "全球铜矿股",
+   "copper miners"
+  ],
+  [
+   "SIL",
+   "silverminers",
+   "全球银矿股",
+   "silver miners"
+  ],
+  [
+   "XLE",
+   "oilstocks",
+   "美国能源股",
+   "US energy shares"
+  ],
+  [
+   "LIT",
+   "lithium",
+   "锂和电池公司",
+   "lithium and battery companies"
+  ],
+  [
+   "URA",
+   "uranium",
+   "铀矿公司",
+   "uranium miners"
+  ],
+  [
+   "REMX",
+   "rare",
+   "稀土和战略金属公司",
+   "rare earths and strategic metals"
+  ]
+ ],
+ "cocoa_yearend": {
+  "2022": 2600,
+  "2023": 4196,
+  "2024": 11675,
+  "2025": 6065
+ },
+ "news": {
+  "oil": [
+   {
+    "date": "2026-12-17",
+    "zh": "一天多里至少八艘油轮在霍尔木兹海峡附近遇袭。",
+    "en": "At least eight tankers were hit near the Strait of Hormuz in about a day.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   },
+   {
+    "date": "2026-12-08",
+    "zh": "美国能源信息署预计布伦特 2027 年平均 85 美元，四季度降到 77 美元；中东 11 月每天停产约 320 万桶。",
+    "en": "The EIA expects Brent to average $85 in 2027 and $77 by the fourth quarter; about 3.2 million barrels a day of Middle East output was shut in during November.",
+    "src": "EIA",
+    "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php"
+   },
+   {
+    "date": "2026-07-08",
+    "zh": "临时停火破裂，伊朗再次袭击商船，海峡通行又受阻。",
+    "en": "The interim truce broke down as Iran struck commercial ships again.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   },
+   {
+    "date": "2026-06-17",
+    "zh": "美伊签署伊斯兰堡备忘录，油价回落到 70 多美元。",
+    "en": "The US and Iran signed the Islamabad Memorandum; oil fell back into the seventies.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   },
+   {
+    "date": "2026-04-08",
+    "zh": "美伊临时停火。布伦特在 3 月底收过 118 美元。",
+    "en": "A temporary US–Iran ceasefire. Brent had closed at $118 at the end of March.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   },
+   {
+    "date": "2026-03-11",
+    "zh": "国际能源署成员国同意释放 4 亿桶紧急储备。",
+    "en": "IEA members agreed to release 400 million barrels from emergency stocks.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   },
+   {
+    "date": "2026-03-04",
+    "zh": "伊朗宣布关闭霍尔木兹海峡。战前每天约有 2,000 万桶油从这里运出。",
+    "en": "Iran declared the Strait of Hormuz closed. About 20 million barrels a day passed through it before the war.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   },
+   {
+    "date": "2026-02-28",
+    "zh": "美国和以色列开始空袭伊朗。",
+    "en": "US and Israeli strikes on Iran began.",
+    "src": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+   }
+  ],
+  "silver": [
+   {
+    "date": "2026-12-18",
+    "zh": "研究机构 Metals Focus 预计 2026 年白银缺口约 3,900 万盎司，连续第六年供不应求，2027 年转为小幅过剩；光伏每块电池用的银越来越少。",
+    "en": "Metals Focus puts the 2026 deficit at about 39 million ounces, the sixth in a row, turning to a small surplus in 2027; solar makers use less silver in each cell.",
+    "src": "pv magazine",
+    "url": "https://pv-magazine-usa.com/2026/12/18/silver-prices-expected-to-consolidate-in-early-2027-as-solar-demand-weakens/"
+   },
+   {
+    "date": "2026-12-10",
+    "zh": "美联储加息到 4.00% 至 4.25%，并暗示 2027 年还会加。利率越高，拿着不生息的金银越不划算。",
+    "en": "The Fed raised rates to 4.00–4.25% and signalled more in 2027. Higher rates make metals that pay nothing less attractive.",
+    "src": "Trading Economics",
+    "url": "https://tradingeconomics.com/commodity/platinum"
+   },
+   {
+    "date": "2026-01-29",
+    "zh": "现货盘中到过 121.65 美元，是历史最高，随后两天跌掉约四分之一。",
+    "en": "Spot silver touched $121.65, its record, then lost about a quarter in two days.",
+    "src": "pv magazine",
+    "url": "https://pv-magazine-usa.com/2026/12/18/silver-prices-expected-to-consolidate-in-early-2027-as-solar-demand-weakens/"
+   }
+  ],
+  "copper": [
+   {
+    "date": "2026-12-23",
+    "zh": "智利下令英美资源的 Los Bronces 铜矿停产 10 天，起因是污水事故，何时复产还不确定。",
+    "en": "Chile suspended Anglo American's Los Bronces mine for ten days after a contaminated-water incident; the restart is uncertain.",
+    "src": "Trading Economics",
+    "url": "https://tradingeconomics.com/commodity/copper"
+   },
+   {
+    "date": "2026-12-18",
+    "zh": "美国商务部建议从 2027 年 1 月起对精炼铜征 15% 关税，一年后升到 30%，还没有最后决定。关税预期让铜提前运往美国。",
+    "en": "The US Commerce Department has recommended a 15% tariff on refined copper from January 2027, rising to 30% a year later. No final decision yet; the prospect has drawn metal into the US.",
+    "src": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/18/copper-price-forecast.html"
+   },
+   {
+    "date": "2026-09-09",
+    "zh": "纽约铜期货收在每磅 6.80 美元，是历史最高。",
+    "en": "New York copper futures closed at $6.80 a pound, a record.",
+    "src": "",
+    "url": ""
+   }
+  ],
+  "metals": [
+   {
+    "date": "2026-12-25",
+    "zh": "中国碳酸锂约每吨 9.14 万元，比一年前低 18%；铀约每磅 89.7 美元，比一年前高 10%。",
+    "en": "Lithium carbonate in China is about 91,400 yuan a tonne, 18% below a year ago; uranium is about $89.70 a pound, 10% above.",
+    "src": "Trading Economics",
+    "url": "https://tradingeconomics.com/commodity/lithium"
+   },
+   {
+    "date": "2026-12-24",
+    "zh": "铝价比 5 月的高点低三成多：印尼新产能投产，海湾地区恢复出口。",
+    "en": "Aluminium is more than 30% below its May peak as Indonesian capacity comes on and Gulf exports resume.",
+    "src": "Trading Economics",
+    "url": "https://tradingeconomics.com/commodity/aluminum"
+   },
+   {
+    "date": "2026-12-18",
+    "zh": "美国热轧钢涨到 2022 年 4 月以来最高。",
+    "en": "US hot-rolled steel reached its highest since April 2022.",
+    "src": "Trading Economics",
+    "url": "https://tradingeconomics.com/commodity/hrc-steel"
+   },
+   {
+    "date": "2026-12-10",
+    "zh": "世界铂金投资协会把 2026 年铂金过剩量上调到 46.8 万盎司。",
+    "en": "The World Platinum Investment Council raised its 2026 platinum surplus to 468,000 ounces.",
+    "src": "Trading Economics",
+    "url": "https://tradingeconomics.com/commodity/platinum"
+   }
+  ],
+  "grains": [
+   {
+    "date": "2026-12-10",
+    "zh": "美国农业部把印度大米产量下调 300 万吨到 1.44 亿吨，比去年的纪录少 1,120 万吨，原因是季风雨水不足；全球大米库存降到 1.969 亿吨。",
+    "en": "The USDA cut India's rice crop by 3 million tons to 144 million, 11.2 million below last year's record, after a weak monsoon. World rice stocks fall to 196.9 million.",
+    "src": "USDA WASDE",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf"
+   },
+   {
+    "date": "2026-12-10",
+    "zh": "全球玉米库存预计 2.814 亿吨，中国进口下调；全球小麦库存 2.829 亿吨，比上月多 210 万吨。",
+    "en": "World corn stocks are seen at 281.4 million tons with Chinese imports cut; wheat stocks at 282.9 million, up 2.1 million on the month.",
+    "src": "USDA WASDE",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf"
+   },
+   {
+    "date": "2026-12-10",
+    "zh": "美国大豆出口上调到 17.4 亿蒲式耳，农场均价预计每蒲式耳 12.10 美元。",
+    "en": "US soybean exports were raised to 1.74 billion bushels; the average farm price is forecast at $12.10 a bushel.",
+    "src": "USDA WASDE",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf"
+   }
+  ],
+  "softs": [
+   {
+    "date": "2026-12-22",
+    "zh": "可可涨到三个半月高位，西非作物出问题，市场担心新一季供应转为短缺。",
+    "en": "Cocoa reached a three-and-a-half-month high on crop problems in West Africa and fears of a deficit.",
+    "src": "Business Recorder",
+    "url": "https://www.brecorder.com/news/amp/40454676"
+   },
+   {
+    "date": "2026-12-10",
+    "zh": "美国农业部把全球棉花库存下调 280 万包，库存与用量之比降到 55.1%，是 2010/11 年度以来最低。",
+    "en": "The USDA cut world cotton stocks by 2.8 million bales; at 55.1% of use they are the lowest since 2010/11.",
+    "src": "USDA WASDE",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf"
+   }
+  ],
+  "gas": [
+   {
+    "date": "2026-12-23",
+    "zh": "美国天然气库存一周减少 1,010 亿立方英尺，仍比五年平均多 6.6%。",
+    "en": "US storage fell by 101 billion cubic feet in a week and is still 6.6% above the five-year average.",
+    "src": "EIA",
+    "url": "https://ir.eia.gov/ngs/ngs.html"
+   },
+   {
+    "date": "2026-12-08",
+    "zh": "美国能源信息署预计 2027 年 Henry Hub 平均 2.91 美元；液化天然气出口比 2025 年增加 27%。",
+    "en": "The EIA expects Henry Hub to average $2.91 in 2027, with LNG exports 27% above 2025.",
+    "src": "EIA",
+    "url": "https://www.eia.gov/outlooks/steo/report/natgas.php"
+   }
+  ]
+ },
+ "next": [
+  {
+   "date": "2027-01-12",
+   "zh": "美国农业部月度供需报告（之后是 2 月 10 日、3 月 10 日）；同一天美国能源信息署发布短期能源展望",
+   "en": "USDA supply and demand report (then 10 February and 10 March); the EIA's short-term energy outlook comes the same day"
+  },
+  {
+   "date": "2027-01",
+   "zh": "美国对精炼铜关税的最后决定，商务部建议从 1 月起征",
+   "en": "A US decision on refined copper tariffs, which the Commerce Department recommends from January"
+  },
+  {
+   "date": "2027-01-28",
+   "zh": "美联储议息会议结束",
+   "en": "Federal Reserve decision"
+  }
+ ]
+}

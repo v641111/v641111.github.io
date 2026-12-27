@@ -35,7 +35,9 @@ PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", 
          *((f"/industry/memory/{n}.html", "daily", "0.8") for n in ("dram", "nand", "hbm", "cycle", "makers", "stocks", "news")),
          *((f"/industry/power/{n}.html", "daily", "0.8") for n in ("prices", "mix", "datacenters", "demand", "supply", "stocks")),
          *((f"/industry/llm/{n}", "daily", "0.8") for n in ("ranking.html", "pace.html", "flagship.html", "open.html", "training.html", "posttrain.html", "data.html", "infra.html", "multimodal.html", "safety.html", "frontier.html")),
-         *((f"/industry/biotech/{n}", "daily", "0.8") for n in ("", "drugs.html", "glp1.html", "tech.html", "china.html", "approvals.html", "deals.html", "cxo.html", "stocks.html")))
+         *((f"/industry/biotech/{n}", "daily", "0.8") for n in ("", "drugs.html", "glp1.html", "tech.html", "china.html", "approvals.html", "deals.html", "cxo.html", "stocks.html")),
+         *((f"/industry/commodities/{n}", "daily", "0.8") for n in ("", "silver.html", "oil.html", "gas.html", "copper.html", "metals.html", "grains.html", "softs.html")),
+         *((f"/industry/spacex/{n}", "daily", "0.8") for n in ("", "launches.html", "starship.html", "starlink.html", "ai.html", "earnings.html", "valuation.html", "unlock.html", "peers.html")))
 UNLISTED = re.compile(r"^(zh/)?(404\.html|fortune/)")      # public but deliberately not announced
 
 

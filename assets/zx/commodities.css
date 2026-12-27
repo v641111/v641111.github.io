@@ -1,0 +1,12 @@
+/* The commodities overview: the board of tiles and the yearly ranking (scripts/gen_industry_commodities.py) */
+.bd{display:grid;gap:18px 3px;margin-top:22px;grid-template-columns:repeat(8,minmax(0,1fr))}.bd>div{grid-column:span var(--n)}.bd h3{font-size:var(--s2);color:var(--mid);font-weight:500;margin-bottom:6px}
+.bd>div>div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.bd a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-content:start;min-height:104px;padding:11px 12px 38px;color:#fff;overflow:hidden;transition:background-color .35s}
+.bd a:hover{outline:2px solid var(--tx);outline-offset:-2px;z-index:1}.bd a span{grid-column:1/-1;font-size:var(--s2);line-height:1.4;font-weight:600}.bd a b{font-size:var(--s4);line-height:1.3;grid-column:1/-1}.bd a small{grid-column:1/-1;font-size:var(--s1);opacity:.86;white-space:nowrap}
+.bd svg{position:absolute;left:0;right:0;bottom:4px;width:100%;height:28px}.bd polyline{fill:none;stroke:#fff;stroke-opacity:.62;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.qw{margin-top:22px;overflow-x:auto;scrollbar-width:thin}.qt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(108px,1fr);gap:2px;min-width:100%}.qt>div{display:grid;gap:2px;align-content:start}.qt h4{font:600 var(--s2)/1.6 var(--num);text-align:center}
+.qt button{display:flex;justify-content:space-between;align-items:center;gap:6px;height:31px;padding:0 8px;border:0;color:#fff;font:500 12px/1 inherit;font-family:inherit;cursor:pointer;transition:opacity .2s;white-space:nowrap;overflow:hidden;min-width:0}.qt button i{font:500 11.5px/1 var(--num);opacity:.9}
+.qt.pick button{opacity:.2}.qt.pick button.on{opacity:1;outline:2px solid #15162f;outline-offset:-2px}
+@media(max-width:1100px){.bd>div{grid-column:1/-1}.bd>div>div{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+@media(max-width:640px){.bd>div>div{grid-template-columns:repeat(3,minmax(0,1fr))}.bd a{min-height:92px;padding:9px 9px 32px}.bd a b{font-size:var(--s3)}.bd a small{font-size:10.5px}.bd a span{font-size:var(--s1)}.qt button{height:30px}}
+@media(prefers-reduced-motion:reduce){.bd a,.qt button{transition:none}}

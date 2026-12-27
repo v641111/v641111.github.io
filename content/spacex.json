@@ -1,0 +1,82 @@
+{
+"_doc": "SpaceX section, kept by hand. After each results release (next about 2027-02-09): add a quarter to q, seg and ops from the 8-K/10-Q (CIK 1181412), refresh balance, and add the exact unlock date to unlock. Money in $ millions.",
+"updated": "2026-12-27",
+"q": ["2025-03-31","2025-06-30","2025-09-30","2025-12-31","2026-03-31","2026-06-30","2026-09-30"],
+"tot": {"rev":[4067,4071,5576,4960,4694,7814,14575],"op":[27,-970,-273,-1373,-1943,-143,2791],"ni":[-528,-1008,-1054,-2347,-4276,-541,4404],"eb":[1730,1214,2169,1471,1127,3538,8809],"capex":[4141,2825,6880,6891,10107,18369,19593]},
+"seg": {
+ "space":{"rev":[865,746,1666,809,619,962,1767],"op":[-71,-369,259,-476,-662,-542,-7],"eb":[222,-93,674,-150,-351,-205,357],"capex":[759,946,1113,1014,1052,1174,1606]},
+ "conn":{"rev":[2474,2588,3097,3228,3257,4291,5248],"op":[1034,923,1190,1276,1188,1656,2367],"eb":[1617,1583,1923,2045,2087,2597,3499],"capex":[814,1130,1007,1227,1332,1367,1543]},
+ "si":{"rev":[728,737,813,923,818,2561,7560],"op":[-936,-1524,-1722,-2173,-2469,-1257,431],"eb":[-109,-276,-428,-424,-609,1146,4953],"capex":[2568,749,4760,4650,7723,15828,16444]}},
+"sub": {"q":["2025-06-30","2025-09-30","2026-03-31","2026-06-30","2026-09-30"],"launch":[490,1000,330,648,1130],"dev":[256,666,289,314,637],"consumer":[1721,1986,2148,2485,3121],"ent":[867,1111,1109,1806,2127],"ads":[426,454,343,367,538],"infra":[311,359,475,2194,7022]},
+"ops": {"cust":[9,15,7,10,12],"own":[37,29,33,28,23],"mass":[652,525,556,485,476],"subs":[6.0,7.2,10.3,12.0,13.6],"arpu":[85,83,66,66,69],"gw":[0.4,0.6,1.0,1.4,1.7]},
+"year": {"y":[2023,2024,2025],"rev":[10387,14015,18674],"op":[-3505,466,-2589],"ni":[-4628,791,-4937],"capex":[4415,11163,20737],"ocf":[4520,5776,6785]},
+"bal": {"cash":51294,"sec":38561,"debt":38844,"assets":254045,"equity":176768,"goodwill":48423,"ppe":89483,"rpo":62959,"rpo1":67,"commit":37840,"btc":18712,"btcv":1573,"ocf9":13097,"cx9":48069},
+"guide": {"q4capex":[35,40],"q1rev":[33,37],"gw26":3,"gw27":13,"arr27":[500,1000]},
+"cust": {"a":16.6,"b":34.5},
+"ipo": {"price":135,"day":"2026-06-12","raised":86.25,"class_a":8246.5,"class_b":5334.5,"musk_vote":82.4},
+"unlock": [
+ {"d":"2026-06-12","n":638.9,"zh":"上市发行的新股","en":"New shares sold in the offering","k":"ipo"},
+ {"d":"2026-08-06","n":911.5,"zh":"第一次财报后的第二个交易日","en":"Second trading day after the first results"},
+ {"d":"2026-08-20","n":319.0,"zh":"按日期解禁","en":"Set date"},
+ {"d":"2026-09-09","n":319.0,"zh":"按日期解禁","en":"Set date"},
+ {"d":"2026-09-10","n":59.1,"zh":"关联方的一部分","en":"Part of affiliates' shares"},
+ {"d":"2026-09-24","n":328.4,"zh":"按日期解禁","en":"Set date"},
+ {"d":"2026-10-09","n":328.4,"zh":"按日期解禁","en":"Set date"},
+ {"d":"2026-10-24","n":328.4,"zh":"按日期解禁","en":"Set date"},
+ {"d":"2026-10-22","n":1300,"zh":"三季报后的第二个交易日，最大的一次","en":"Second trading day after Q3 results, the largest"},
+ {"d":"2026-12-08","n":797.6,"zh":"普通锁定期全部到期","en":"End of the ordinary lock-up"},
+ {"d":"2027-02","n":351.9,"zh":"延长锁定的 20%，四季报后的第二个交易日","en":"20% of the extended lock-up, second trading day after Q4 results","est":1},
+ {"d":"2027-03-18","n":176.0,"zh":"延长锁定的 10%","en":"10% of the extended lock-up"},
+ {"d":"2027-05","n":351.9,"zh":"延长锁定的 20%，一季报后的第二个交易日","en":"20% of the extended lock-up, second trading day after Q1 results","est":1},
+ {"d":"2027-05-17","n":176.0,"zh":"延长锁定的 10%","en":"10% of the extended lock-up"},
+ {"d":"2027-06-12","n":351.9,"zh":"延长锁定的 20%","en":"20% of the extended lock-up"},
+ {"d":"2027-06-12","n":6400,"zh":"马斯克的持股，不能提前解禁","en":"Elon Musk's holding, no early release","k":"musk"},
+ {"d":"2027-08","n":351.9,"zh":"延长锁定的最后 20%，二季报后的第二个交易日","en":"The last 20% of the extended lock-up, second trading day after Q2 results","est":1}
+],
+"flights": [
+ {"n":1,"d":"2023-04-20","v":"V1","b":"lost","s":"lost","zh":"第一次全箭起飞，四分钟后解体","en":"First full stack to fly; broke up after four minutes"},
+ {"n":2,"d":"2023-11-18","v":"V1","b":"lost","s":"lost","zh":"第一次热分离成功","en":"First hot staging"},
+ {"n":3,"d":"2024-03-14","v":"V1","b":"lost","s":"lost","zh":"飞到预定速度，再入时解体","en":"Reached its planned speed, lost on re-entry"},
+ {"n":4,"d":"2024-06-06","v":"V1","b":"sea","s":"sea","zh":"两级都受控落海","en":"Both stages came down under control at sea"},
+ {"n":5,"d":"2024-10-13","v":"V1","b":"catch","s":"sea","zh":"发射塔第一次夹住助推器","en":"The tower caught a booster for the first time"},
+ {"n":6,"d":"2024-11-19","v":"V1","b":"sea","s":"sea","zh":"太空中重新点火成功","en":"Relit an engine in space"},
+ {"n":7,"d":"2025-01-16","v":"V2","b":"catch","s":"lost","zh":"第一艘 V2 飞船失事","en":"First V2 ship lost"},
+ {"n":8,"d":"2025-03-06","v":"V2","b":"catch","s":"lost","zh":"飞船再次失事","en":"Ship lost again"},
+ {"n":9,"d":"2025-05-27","v":"V2","b":"lost","s":"lost","zh":"第一次重复使用助推器","en":"First reuse of a booster"},
+ {"n":10,"d":"2025-08-26","v":"V2","b":"sea","s":"sea","zh":"第一次放出模拟卫星","en":"Released dummy satellites for the first time"},
+ {"n":11,"d":"2025-10-13","v":"V2","b":"sea","s":"sea","zh":"V2 收官","en":"The last V2"},
+ {"n":12,"d":"2026-05-22","v":"V3","b":"lost","s":"sea","zh":"第一枚 V3","en":"First V3"},
+ {"n":13,"d":"2026-07-24","v":"V3","b":"lost","s":"sea","zh":"亚轨道放出 20 颗 V3 星链","en":"Released 20 V3 Starlinks below orbit"},
+ {"n":14,"d":"2026-09-28","v":"V3","b":"sea","s":"sea","zh":"第一次入轨，送上 26 颗 V3 星链","en":"First to reach orbit, with 26 V3 Starlinks"},
+ {"n":15,"d":"2026-11-13","v":"V3","b":"sea","s":"catch","zh":"发射塔第一次夹住飞船","en":"The tower caught a ship for the first time"},
+ {"n":16,"d":"2026-12-21","v":"V3","b":"catch","s":"catch","zh":"两级第一次都被夹住","en":"Both stages caught for the first time"}
+],
+"news": {
+ "launch": [
+  {"date":"2026-12-26","zh":"猎鹰九号从范登堡发射 27 颗星链，这是该火箭今年第 133 次入轨发射。","en":"A Falcon 9 took 27 Starlinks up from Vandenberg, its 133rd orbital launch this year.","src":"Jonathan McDowell","url":"https://planet4589.org/space/gcat/"},
+  {"date":"2026-12-19","zh":"猎鹰九号替亚马逊发射 Leo 卫星，竞争对手也是客户。","en":"A Falcon 9 launched Amazon Leo satellites: a rival network, and a customer.","src":"Jonathan McDowell","url":"https://planet4589.org/space/gcat/"}],
+ "starship": [
+  {"date":"2026-12-21","zh":"星舰第 16 次试飞，助推器和飞船第一次都被发射塔夹住，送上 24 颗星链。","en":"On Starship’s 16th flight the tower caught both booster and ship for the first time, after 24 Starlinks were released.","src":"Wikipedia","url":"https://en.wikipedia.org/wiki/List_of_Starship_launches"},
+  {"date":"2026-11-13","zh":"第 15 次试飞，飞船第一次飞回发射塔。","en":"On flight 15 a ship returned to the tower for the first time.","src":"Wikipedia","url":"https://en.wikipedia.org/wiki/List_of_Starship_launches"}],
+ "ai": [
+  {"date":"2026-12-01","zh":"和 Apollo 关联公司签下设备租赁，最多 513 亿美元的 GPU，每批租期约五年。","en":"Signed a lease with an Apollo affiliate for up to $51.3 billion of GPU equipment, about five years for each batch.","src":"SEC","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"},
+  {"date":"2026-08-14","zh":"完成收购编程工具 Cursor，账面对价 425 亿美元。","en":"Closed the purchase of the coding tool Cursor, booked at $42.5 billion.","src":"SEC","url":"https://www.sec.gov/Archives/edgar/data/0001181412/000162828026066880/spcx-20260930.htm"},
+  {"date":"2026-05-06","zh":"Anthropic 租下 Colossus 1 的全部算力。","en":"Anthropic took all of the computing capacity at Colossus 1.","src":"Anthropic","url":"https://www.anthropic.com/news/higher-limits-spacex"}],
+ "company": [
+  {"date":"2026-12-07","zh":"和特斯拉合并的讨论结束，特别委员会解散。","en":"Talks on combining with Tesla ended and the special committee was dissolved.","src":"SEC","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm"},
+  {"date":"2026-10-20","zh":"三季度收入 146 亿美元，上市后第一次季度盈利。","en":"Third-quarter revenue of $14.6 billion and the first quarterly profit since listing.","src":"SEC","url":"https://www.sec.gov/Archives/edgar/data/0001181412/000162828026066880/spcx-20260930.htm"}]
+},
+"next": [
+ {"date":"2027-01","zh":"星舰第 17 次试飞，第一次从佛罗里达 39A 发射","en":"Starship flight 17, the first from pad 39A in Florida"},
+ {"date":"2027-02","zh":"2026 年四季报，雅虎预计 2 月 9 日；之后第二个交易日再解禁约 3.5 亿股","en":"Fourth-quarter results, 9 February by Yahoo’s estimate; about 352 million shares unlock on the second trading day after"},
+ {"date":"2027-03","zh":"载人龙飞船 Crew-14 飞往空间站；3 月 18 日解禁 1.76 亿股","en":"Crew-14 flies to the space station; 176 million shares unlock on 18 March"},
+ {"date":"2027-06-12","zh":"上市满一年：马斯克的约 64 亿股到期，标普 500 的一年门槛也到","en":"A year since listing: Elon Musk’s 6.4 billion shares come free and the S&P 500’s one-year wait ends"},
+ {"date":"2027","zh":"上半年计划第一次在轨加注，年中 Artemis III 测试登月舱对接","en":"First refuelling in orbit planned for the first half; Artemis III tests docking with the lander in mid-year"}
+],
+"stocks": [
+ {"key":"own","zh":"持有 SpaceX 或等着拿股票","en":"Own SpaceX, or are due its shares","zd":"股价会跟着它动","ed":"their prices move with it","rows":[["GOOGL","谷歌","Alphabet","早期股东，6 月底持股值 941 亿美元","early investor; stake worth $94.1bn in June"],["ECHO","EchoStar","EchoStar","卖频谱，2027 年 11 月可收约 2.6 亿股","sold it spectrum for about 262m shares, due in Nov 2027"],["DXYZ","Destiny Tech100","Destiny Tech100","封闭式基金，持有未上市科技公司","closed-end fund of private tech companies"]]},
+ {"key":"rocket","zh":"造火箭","en":"Rockets","zd":"和猎鹰、星舰抢订单","ed":"compete with Falcon and Starship","rows":[["RKLB","Rocket Lab","Rocket Lab","小火箭 Electron，中型 Neutron 在研","small Electron rocket; medium Neutron in development"],["FLY","Firefly","Firefly","小火箭和月球着陆器","small rockets and lunar landers"],["BA","波音","Boeing","持有 ULA 一半","owns half of ULA"],["LMT","洛克希德·马丁","Lockheed Martin","持有 ULA 另一半","owns the other half of ULA"]]},
+ {"key":"sat","zh":"卫星上网","en":"Satellite internet","zd":"和星链抢用户","ed":"compete with Starlink","rows":[["AMZN","亚马逊","Amazon","Leo 计划 3,276 颗卫星，也买猎鹰发射","Leo plans 3,276 satellites, some launched by Falcon"],["ASTS","AST SpaceMobile","AST SpaceMobile","让普通手机直接连卫星","links ordinary phones to satellites"],["GSAT","全球星","Globalstar","亚马逊同意以每股 90 美元收购","Amazon has agreed to buy it at $90 a share"],["VSAT","Viasat","Viasat","高轨卫星，主要做飞机上网","high-orbit satellites, mainly in-flight internet"],["TMUS","T-Mobile","T-Mobile","星链手机直连的美国伙伴","Starlink’s US partner for phones"]]},
+ {"key":"serv","zh":"太空服务","en":"Space services","zd":"卫星影像、月球运输、零部件","ed":"imagery, lunar transport and parts","rows":[["PL","Planet Labs","Planet Labs","每天给地球拍照","photographs the Earth daily"],["LUNR","直觉机器","Intuitive Machines","月球着陆器","lunar landers"],["RDW","Redwire","Redwire","太空零部件","space components"],["VOYG","Voyager","Voyager","参与建商业空间站 Starlab","partner in the Starlab station"],["KRMN","Karman","Karman","火箭和导弹零部件","rocket and missile parts"]]}
+]
+}
