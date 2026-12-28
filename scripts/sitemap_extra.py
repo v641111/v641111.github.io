@@ -39,6 +39,7 @@ PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", 
          *((f"/industry/biotech/{n}", "daily", "0.8") for n in ("", "drugs.html", "glp1.html", "tech.html", "china.html", "approvals.html", "deals.html", "cxo.html", "stocks.html")),
          *((f"/industry/commodities/{n}", "daily", "0.8") for n in ("", "silver.html", "oil.html", "gas.html", "copper.html", "metals.html", "grains.html", "softs.html")),
          *((f"/industry/spacex/{n}", "daily", "0.8") for n in ("", "launches.html", "starship.html", "starlink.html", "ai.html", "earnings.html", "valuation.html", "unlock.html", "peers.html")),
+         *((f"/industry/rare-earths/{n}", "daily", "0.8") for n in ("", "elements.html", "supply.html", "prices.html", "controls.html", "magnets.html", "projects.html", "earnings.html", "stocks.html")),
          *((f"/industry/macro/{n}", "daily", "0.8") for n in ("", "money.html", "money-gdp.html", "rates.html", "central-banks.html", "inflation.html", "gdp.html", "debt.html", "jobs.html", "assets.html", "china.html")))
 UNLISTED = re.compile(r"^(zh/)?(404\.html|fortune/)")      # public but deliberately not announced
 

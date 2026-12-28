@@ -418,8 +418,8 @@ def hub_page(lang, M, HI):
     p = "/zh" if zh else ""
     path = f"{p}/industry/"
     title = T(zh, "行业研究", "Industry research")
-    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。特斯拉和 SpaceX 各有一组专页，“大宗商品”板块跟踪白银、石油、铜和粮食；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗；“宏观经济”板块讲印钱、利率、通胀、国债和衰退。",
-             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. Tesla and SpaceX each have a set of pages, the commodities section follows silver, oil, copper and grains, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines. The macro section covers money, rates, inflation, debt and recessions.")
+    lede = T(zh, "沿着 AI 的产业链往上游走：算力集群要芯片和存储，芯片之间要光模块连接，整座数据中心最后要电。每个环节都用真实价格、财报和建设数据跟踪。“大模型”板块讲各家模型谁最强、怎样训练出来、花多少钱。特斯拉和 SpaceX 各有一组专页，“大宗商品”板块跟踪白银、石油、铜和粮食；“稀土”板块讲十七种元素、出口管制、磁铁和海外供应链；“创新药”板块画出全球在研新药的版图，并跟踪重磅药、减肥药、中国创新药出海和癌症疫苗；“宏观经济”板块讲印钱、利率、通胀、国债和衰退。",
+             "Following AI up its supply chain: compute clusters need chips and memory, the chips need optical links, and the whole data centre needs power. Each link is tracked with real prices, filings and build-out data. A page on building LLMs covers how the models themselves are trained and what that costs. Tesla and SpaceX each have a set of pages, the commodities section follows silver, oil, copper and grains, the rare-earths section covers the 17 elements, export controls, magnets and supply outside China, and the new-drugs section maps every medicine in trials and follows best sellers, weight-loss drugs, China and cancer vaccines. The macro section covers money, rates, inflation, debt and recessions.")
     h = shell(lang, title, lede, path)
     h += f'<header class="hub-h">{crumbs(zh, p, [(None, title)])}<h1>{esc(title)}</h1><p>{esc(lede)}</p></header>'
     P, X = zx_index(M, {"items": HI})
@@ -508,6 +508,11 @@ def hub_page(lang, M, HI):
         v = [x for x in CM["d"]["silver"] if x]
         cards.append((f"{p}/industry/commodities/", fig(v[::max(1, len(v) // 40)] + [v[-1]], "#7cd6f0", f"${CM['rows']['silver']['last']:,.2f}", T(zh, "白银，每盎司", "Silver, an ounce")),
                       T(zh, "大宗商品", "Commodities"), T(zh, "白银、石油、天然气、铜、其他金属、粮食、咖啡等软商品，23 种商品的涨跌、历史位置和供需。", "Silver, oil, natural gas, copper, other metals, grains and softs: price moves, history and supply for 23 commodities.")))
+    rp = os.path.join(ROOT, "data", "rare_earths.json")
+    if os.path.exists(rp):
+        RE = json.load(open(os.path.join(ROOT, "content", "rare_earths.json"), encoding="utf-8"))["mag"]
+        cards.append((f"{p}/industry/rare-earths/", fig([v for _, v in RE], "#f2b56b", T(zh, f"{RE[-1][1]:,} 吨", f"{RE[-1][1]:,} t"), T(zh, f"中国磁铁出口 · {RE[-1][0]}", f"China’s magnet exports · {RE[-1][0]}")),
+                      T(zh, "稀土", "Rare earths"), T(zh, "十七种元素、产量和储量、价格、出口管制、磁铁和需求、海外供应链、龙头财报和稀土股。", "The 17 elements, output, prices, export controls, magnets, supply outside China, company results and stocks.")))
     h += '<div class="ind-grid g2">'
     for href, f, t, d in cards:
         h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'

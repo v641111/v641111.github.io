@@ -154,6 +154,17 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [SpaceX 解禁时间表](https://zxcapitalgroup.com/zh/industry/spacex/unlock.html): 每次解禁的日期、股数和之后股价变化，马斯克持股与奖励，纳入纳斯达克 100 和标普 500 的时间
 - [太空概念股](https://zxcapitalgroup.com/zh/industry/spacex/peers.html): 17 只火箭、卫星和太空服务股票的涨跌、估值和市值，谁持有 SpaceX
 
+## 稀土
+- [稀土总览](https://zxcapitalgroup.com/zh/industry/rare-earths/): 稀土总览：十七种元素哪些受出口管制、中国在开采、分离、磁铁三步的份额、每月磁铁出口量，和元素、产量储量、价格、出口管制、磁铁需求、海外供应链、龙头财报、稀土股八个板块各一句结论
+- [十七种稀土元素](https://zxcapitalgroup.com/zh/industry/rare-earths/elements.html): 每种元素的用途、2021 到 2025 年价格、是否在中国出口管制清单上
+- [稀土产量和储量](https://zxcapitalgroup.com/zh/industry/rare-earths/supply.html): 1995 年以来各国产量，2025 年产量与储量排名，缅甸重稀土，中国开采指标
+- [稀土价格](https://zxcapitalgroup.com/zh/industry/rare-earths/prices.html): 镨钕氧化物最新价、北方稀土精矿季度价、2010 年以来钕镝铽铕价格、中国与欧洲价差、美国 110 美元保底价计算器
+- [中国稀土出口管制](https://zxcapitalgroup.com/zh/industry/rare-earths/controls.html): 2010 年以来的时间线、现在管制的元素、每月磁铁出口量和去向、美国 2027 年国防采购新规
+- [稀土磁铁和需求](https://zxcapitalgroup.com/zh/industry/rare-earths/magnets.html): 钕铁硼用途占比、每辆电动车和每台风机的磁铁用量、机器人需求计算器、替代与回收
+- [海外稀土项目](https://zxcapitalgroup.com/zh/industry/rare-earths/projects.html): 14 个矿、分离厂和磁铁厂的地点、产能与进度，海外自给率
+- [稀土公司财报](https://zxcapitalgroup.com/zh/industry/rare-earths/earnings.html): MP Materials、Lynas 逐季产量、收入、利润，九家 A 股公司单季和累计利润
+- [稀土股](https://zxcapitalgroup.com/zh/industry/rare-earths/stocks.html): 21 只全球稀土股的涨跌、估值和市值，按产业链分组
+
 ## 宏观经济
 - [宏观经济总览](https://zxcapitalgroup.com/zh/industry/macro/): 美国经济现在处在增长和物价的哪一格（1948 年以来每个季度），和 M2、印钱与 GDP、利率周期、各国央行、通胀、GDP、政府债务、就业与衰退、资产表现、中国宏观十个板块各一句结论，附经济数据公布日历，每日更新
 - [M2 和印钱](https://zxcapitalgroup.com/zh/industry/macro/money.html): 美国 M2 总量和增速（1959 年起），疫情后钱去了哪里，美联储资产负债表，中美欧日 M2 对比

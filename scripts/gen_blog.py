@@ -271,6 +271,7 @@ LLMS_DESC = {
     "/industry/tesla/": "特斯拉数据总览：Robotaxi、估值、马斯克薪酬、销量、FSD、财报、股价七个板块各一句结论，每日更新",
     "/industry/commodities/": "23 种大宗商品（能源、贵金属、工业金属、粮食、软商品和牲畜）从一周到十年的涨跌、历年排行、扣除通胀后的历史位置，和白银、石油、天然气、铜、其他金属、粮食、咖啡等软商品七个板块各一句结论，每日更新",
     "/industry/spacex/": "SpaceX（SPCX）股价与各业务收入，和火箭发射、星舰、星链、AI 算力、财报、估值拆解、解禁和马斯克、太空概念股八个板块各一句结论，每日更新",
+    "/industry/rare-earths/": "稀土总览：十七种元素哪些受出口管制、中国在开采、分离、磁铁三步的份额、每月磁铁出口量，和元素、产量储量、价格、出口管制、磁铁需求、海外供应链、龙头财报、稀土股八个板块各一句结论",
     "/industry/macro/": "美国经济现在处在增长和物价的哪一格（1948 年以来每个季度），和 M2、印钱与 GDP、利率周期、各国央行、通胀、GDP、政府债务、就业与衰退、资产表现、中国宏观十个板块各一句结论，附经济数据公布日历，每日更新",
     "/industry/biotech/": "全球药企约 1.2 万项在研新药试验，按 14 类疾病和 11 类技术画成一张版图，和重磅药、减肥药、技术路线、中国创新药、新药审批、并购与授权、CRO/CDMO、创新药股票各一句结论，每日更新",
     "/industry/cancer-vaccine/": "27 个癌种的五年生存率与各疫苗项目最新临床结果（不构成医疗建议）",
@@ -346,6 +347,15 @@ LLMS_SUB = {"/green-card/": [
     ("valuation.html", "SpaceX 估值拆解", "按业务设定用户、算力、利润率和市盈率，算出占现在市值的比例"),
     ("unlock.html", "SpaceX 解禁时间表", "每次解禁的日期、股数和之后股价变化，马斯克持股与奖励，纳入纳斯达克 100 和标普 500 的时间"),
     ("peers.html", "太空概念股", "17 只火箭、卫星和太空服务股票的涨跌、估值和市值，谁持有 SpaceX")],
+    "/industry/rare-earths/": [
+    ("elements.html", "十七种稀土元素", "每种元素的用途、2021 到 2025 年价格、是否在中国出口管制清单上"),
+    ("supply.html", "稀土产量和储量", "1995 年以来各国产量，2025 年产量与储量排名，缅甸重稀土，中国开采指标"),
+    ("prices.html", "稀土价格", "镨钕氧化物最新价、北方稀土精矿季度价、2010 年以来钕镝铽铕价格、中国与欧洲价差、美国 110 美元保底价计算器"),
+    ("controls.html", "中国稀土出口管制", "2010 年以来的时间线、现在管制的元素、每月磁铁出口量和去向、美国 2027 年国防采购新规"),
+    ("magnets.html", "稀土磁铁和需求", "钕铁硼用途占比、每辆电动车和每台风机的磁铁用量、机器人需求计算器、替代与回收"),
+    ("projects.html", "海外稀土项目", "14 个矿、分离厂和磁铁厂的地点、产能与进度，海外自给率"),
+    ("earnings.html", "稀土公司财报", "MP Materials、Lynas 逐季产量、收入、利润，九家 A 股公司单季和累计利润"),
+    ("stocks.html", "稀土股", "21 只全球稀土股的涨跌、估值和市值，按产业链分组")],
     "/industry/macro/": [
     ("money.html", "M2 和印钱", "美国 M2 总量和增速（1959 年起），疫情后钱去了哪里，美联储资产负债表，中美欧日 M2 对比"),
     ("money-gdp.html", "印钱和 GDP 的关系", "每个年代多印的钱变成了增长还是通胀，货币流通速度，M2 领先物价多久，114 个国家的对比"),
@@ -400,7 +410,7 @@ def llms(posts):
     t = LLMS_HEAD + llms_sections()
     t += "\n## 量化\n- [量化策略实测](https://zxcapitalgroup.com/zh/quant/): 36 个经典规则（均线、动量轮动、海龟突破、控波动、资产配置）在美股、A股、港股、比特币、黄金的回测，和一直持有比收益与最大回撤，每天更新今天的仓位；美股四因子自由组合\n"
     # sections the menu inside the pages does not have
-    for h, a in (("/industry/biotech/", "创新药"), ("/industry/commodities/", "大宗商品"), ("/industry/spacex/", "SpaceX"), ("/industry/macro/", "宏观经济")):
+    for h, a in (("/industry/biotech/", "创新药"), ("/industry/commodities/", "大宗商品"), ("/industry/spacex/", "SpaceX"), ("/industry/rare-earths/", "稀土"), ("/industry/macro/", "宏观经济")):
         t += f"\n## {a}\n- [{a}总览](https://zxcapitalgroup.com/zh{h}): {LLMS_DESC[h]}\n" + "".join(f"- [{b}](https://zxcapitalgroup.com/zh{h}{n}): {x}\n" for n, b, x in LLMS_SUB[h])
     t += f"\n## FIRE\n- [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): {LLMS_DESC['/calculator/fire-cashflow.html']}\n"
     t += "\n## 美股板块龙头\n- [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n"

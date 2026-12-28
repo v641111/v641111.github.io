@@ -15,7 +15,7 @@ import gen_industry_tesla as te  # noqa: E402
 
 esc = html.escape
 sec, svg, ctl, tiles, bars, table, head, faq, foot, pct, cls = te.sec, te.svg, te.ctl, te.tiles, te.bars, te.table, te.head, te.faq, te.foot, te.pct, te.cls
-CUR = {"USD": "$", "EUR": "€", "JPY": "¥", "CNY": "¥", "HKD": "HK$", "GBp": "£"}
+CUR = {"USD": "$", "EUR": "€", "JPY": "¥", "CNY": "¥", "HKD": "HK$", "GBp": "£", "AUD": "A$", "CAD": "C$"}
 
 
 class Sect:

@@ -18,7 +18,9 @@ name: Refresh industry research
 # Pink Sheet, FRED, CFTC, EIA gas storage and USDA PSD (USGS output, news and dates
 # are hand-kept in content/commodities.json). /industry/spacex/: update_spacex.py reads
 # Yahoo, planet4589.org and Launch Library 2 (accounts, unlock dates, Starship flights
-# and news are hand-kept in content/spacex.json).
+# and news are hand-kept in content/spacex.json). /industry/rare-earths/:
+# update_rare_earths.py reads Yahoo and Eastmoney (output, prices, export figures, rules
+# and projects are hand-kept in content/rare_earths.json).
 # /industry/cancer-vaccine/: update_oncology.py reads
 # trial status from the ClinicalTrials.gov API and quotes from yfinance, and
 # /industry/taiwan-revenue/: update_tw_revenue.py reads TWSE open data and FinMind;
