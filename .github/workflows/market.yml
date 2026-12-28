@@ -14,13 +14,35 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: refresh-market
   cancel-in-progress: false
 
 jobs:
+  # valuation_loop.py starts this workflow at 17:20 New York time. The cron stays as a
+  # stand-in (and for the weekend) and does nothing when that run went through.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=yes
+          if [ "${{ github.event_name }}" = schedule ]; then
+            since=$(date -u -d '10 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh run list -R "${{ github.repository }}" --workflow market.yml --event workflow_dispatch --status success --created ">=$since" --limit 1 --json databaseId -q length || echo 0)
+            if [ "${n:-0}" != 0 ]; then go=no; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
   refresh:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
     runs-on: ubuntu-latest
     # job level so the step's `if` can test it; a step's own env is not
     # visible to its own `if` expression
@@ -112,7 +134,10 @@ jobs:
       - name: Rebuild convertible-bond pages
         env:
           PYTHONIOENCODING: utf-8
-        run: python scripts/gen_cb.py || echo "::warning::convertible-bond pages not refreshed"
+        run: |
+          # hkipo_loop.py writes these on the evening of a session; written then, both bond steps rest
+          if python scripts/fresh.py data/cb.json 18; then echo "CB=fresh" >> "$GITHUB_ENV"
+          else python scripts/gen_cb.py || echo "::warning::convertible-bond pages not refreshed"; fi
 
       # US real estate: monthly sources (Case-Shiller, Realtor.com), weekly
       # mortgage rate; the script exits without writing when nothing is new.
@@ -148,6 +173,7 @@ jobs:
       - name: Rebuild per-bond pages
         env:
           PYTHONIOENCODING: utf-8
+        if: ${{ env.CB != 'fresh' }}
         run: python scripts/gen_cb_bonds.py || echo "::warning::per-bond pages not refreshed"
 
       # Prospectus-only fields (cornerstone, greenshoe, public tranche,

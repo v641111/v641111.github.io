@@ -611,7 +611,7 @@ class Section:
                 body += (f'<tr><td class="l">{f"<a href={chr(34)}{u}{chr(34)}>{n}</a>" if u else n}<small>{esc(s[3 if self.zh else 4])}</small></td><td>{CUR.get(r["cur"], "")}{r["px"]:,.{0 if r["px"] >= 1000 else 2}f}</td><td>{td(r["d1"], 1)}</td><td>{td(r["m1"])}</td><td>{td(r["ytd"])}</td><td>{td(r["y3"])}</td><td>{td(r["dd"])}</td>'
                          f'<td>{r["fpe"] or "—"}</td><td>{"—" if not cap else T(f"{cap * 10:,.0f} 亿", f"${cap:,.0f}B")}</td></tr>')
         H += sec(T(f"{len(L)} 只电力相关股票", f"{len(L)} power stocks"), T("分五组，组内按市值从大到小，市值折算成美元。", "In five groups, largest first; market values in US dollars."),
-                 '<div class="tw"><table class="tb stt"><thead><tr>' + "".join(f'<th{" class=l" if i == 0 else ""}>{h}</th>' for i, h in enumerate([T("公司", "Company"), T("股价", "Price"), T("今日", "Day"), T("近 1 月", "1 month"), T("今年", "This year"), T("三年", "3 years"), T("距一年高点", "From high"), T("预期市盈率", "Forward P/E"), T("市值", "Value")])) + f"</tr></thead><tbody>{body}</tbody></table></div>", "all")
+                 '<div class="tw"><table class="tb stt"><thead><tr>' + "".join(f'<th{" class=l" if i == 0 else ""}>{h}</th>' for i, h in enumerate([T("公司", "Company"), T("股价", "Price"), T("当日", "Day"), T("近 1 月", "1 month"), T("今年", "This year"), T("三年", "3 years"), T("距一年高点", "From high"), T("预期市盈率", "Forward P/E"), T("市值", "Value")])) + f"</tr></thead><tbody>{body}</tbody></table></div>", "all")
         O = sorted(L, reverse=True)
         mm = max(abs(v) for v, _ in O)
         ch["all"] = dict(t="rows", sub=T("今年涨跌", "This year"), r=[dict(n=names[t], v=abs(v) / mm, t=pct(v, 0), s="", c="a" if v > 0 else "g") for v, t in [*O[:7], *O[-5:]]], o=dict(val=80, lab=180))

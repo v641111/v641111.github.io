@@ -260,7 +260,7 @@ def pct(v):
 
 
 def stocks_table(zh, rows, S):
-    h = ('<div class="ut zx-tb"><table><thead><tr><th>' + T(zh, "公司", "Company") + "</th><th>" + T(zh, "股价", "Price") + "</th><th>" + T(zh, "今日", "Day")
+    h = ('<div class="ut zx-tb"><table><thead><tr><th>' + T(zh, "公司", "Company") + "</th><th>" + T(zh, "股价", "Price") + "</th><th>" + T(zh, "当日", "Day")
          + "</th><th>" + T(zh, "近1月", "1M") + "</th><th>" + T(zh, "今年", "YTD") + "</th><th>" + T(zh, "近1年", "1Y") + "</th><th>"
          + T(zh, "距一年高点", "From 1Y high") + "</th><th>" + T(zh, "市值", "Mkt cap") + "</th><th>" + T(zh, "下次财报", "Next report")
          + '</th><th class="l">' + T(zh, "近一年走势", "Past year") + "</th></tr></thead><tbody>")

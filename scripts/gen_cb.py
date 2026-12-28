@@ -664,6 +664,13 @@ def main():
         bs = derive(fetch(), today)
         if len(bs) < 100:
             sys.exit(f"only {len(bs)} bonds came back; keeping the old pages")
+        if "--closed" in sys.argv:        # on the evening of a session: the source must hold that day's prices by now
+            from hk_market import quotes
+            Q = quotes([("sh" if b["stock_code"][0] == "6" else "sz") + b["stock_code"] for b in bs[:120] if b["stock_code"][0] in "036"])
+            ok = [abs(b["sp"] / float(q[3]) - 1) < .003 for b in bs[:120] if b["sp"] and (q := next((Q[p + b["stock_code"]] for p in ("sh", "sz") if p + b["stock_code"] in Q), None))]
+            print(f"{sum(ok)} of {len(ok)} share prices match the close")
+            if len(ok) < 60 or sum(ok) < .9 * len(ok):
+                sys.exit("the source still has the session before; keeping the old pages")
         d = {"today": today.isoformat(), "fetched_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
              "fetched_cn": now.strftime("%Y-%m-%d %H:%M"), "source": "Eastmoney data centre", "bonds": bs}
         os.makedirs(os.path.dirname(DATA), exist_ok=True)

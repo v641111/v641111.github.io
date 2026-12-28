@@ -44,3 +44,12 @@ def checked(path, old):
     old["fetched_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(old, f, ensure_ascii=False, separators=(",", ":"))
+
+
+if __name__ == "__main__":       # python scripts/fresh.py data/cb.json 18: exit 0 when that file was fetched within 18 hours
+    import sys
+    with open(sys.argv[1], encoding="utf-8") as f:
+        t = datetime.datetime.strptime(json.load(f)["fetched_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+    age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
+    print(f"{sys.argv[1]} is {age:.1f} hours old")
+    sys.exit(0 if age < float(sys.argv[2]) else 1)

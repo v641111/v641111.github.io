@@ -46,6 +46,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           FORCE_REFRESH: ${{ inputs.force_refresh }}
+          GH_TOKEN: ${{ github.token }}      # starts market.yml after the close
         run: python scripts/valuation_loop.py
 
       - name: Hand off to next run

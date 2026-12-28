@@ -591,7 +591,7 @@ class Section:
                                                     f"{x['pe']:.1f}" if x.get("pe") else "—", f"{v['fpe']:.1f}" if v.get("fpe") else "—", "—" if not cap else te.usd(cap / 1e6, zh) if zh else (f"${cap / 1e12:.2f}T" if cap >= 1e12 else f"${cap / 1e9:,.0f}B")]))
         rows = [r for _c, r in sorted(rows, key=lambda r: -r[0])]
         H += sec(T(f"{len(rows)} 只存储相关股票", f"{len(rows)} memory and storage stocks"), T("按市值从大到小。韩国、日本、中国台湾和大陆的股票用当地货币报价，市值折算成美元。", "Largest first. Prices are in local currency, market values in US dollars."),
-                 table([T("公司", "Company"), T("股价", "Price"), T("今日", "Day"), T("近 1 月", "1 month"), T("近 1 年", "1 year"), T("距一年高点", "From 1-year high"), T("市盈率", "P/E"), T("预期市盈率", "Forward P/E"), T("市值", "Market value")], rows), "all")
+                 table([T("公司", "Company"), T("股价", "Price"), T("当日", "Day"), T("近 1 月", "1 month"), T("近 1 年", "1 year"), T("距一年高点", "From 1-year high"), T("市盈率", "P/E"), T("预期市盈率", "Forward P/E"), T("市值", "Market value")], rows), "all")
         ch["all"] = dict(t="rows", sub=T("比一年内最高价低多少", "How far each is below its one-year high"), r=[dict(n=x["zh" if zh else "en"], v=abs(x["dd"]) / 100, t=pct(x["dd"], 0), s=T("高点 ", "High ") + self.m(x["hi_date"]), c="p") for _t, x in sorted([*st.items(), *(X.get("peers") or {}).items()], key=lambda i: i[1]["dd"])[:10]], o=dict(val=80, lab=210))
         # shares against the price index, both as a share of their own highs
         k = next((r for r in P.R if r["k"] == "stocks"), None)

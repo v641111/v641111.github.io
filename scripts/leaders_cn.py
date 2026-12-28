@@ -404,8 +404,13 @@ class Site:
         return (f'<article class="k{i}"><div class="rk">{T(RANK[i], f"No. {i + 1}")}</div><h3>{self.link(c, esc(self.nm(c)) + f"<span class=n>{c}</span>")}{a}</h3><p class="wt">{esc(w[k])}</p>'
                 f'<div class="bg"><b class="n">{self.money(r["v"])}</b><small>{label if rev else T("市值", "market value")}</small>{f"<p>{ex}</p>" if ex else ""}</div>'
                 f'<dl><dt>{T("优势", "Strength")}</dt><dd>{esc(w[2 + k])}</dd><dt>{T("风险", "Risk")}</dt><dd>{esc(w[4 + k])}</dd></dl>'
-                f'<div class="ft n"><span><small>{T("股价", "Price")}</small>{self.M["sign"]}{x["p"]:,.{2 if self.m == "a" or x["p"] < 100 else 1}f}</span><span><small>{on(self.asof, self.zh)}</small><i class="{cl(x["chg"])}">{mv(x["chg"])}</i></span>'
+                f'<div class="ft n"><span><small>{T("股价", "Price")}</small>{self.M["sign"]}{self.price(x["p"])}</span><span><small>{on(self.asof, self.zh)}</small><i class="{cl(x["chg"])}">{mv(x["chg"])}</i></span>'
                 f'<span><small>{since}</small><i class="{cl(y1)}">{mv(y1, 0)}</i></span><span><small>{T("市盈率", "P/E")}</small>{f"{x["pe"]:.0f}" if 0 < x["pe"] < 1000 else T("亏损", "Loss") if x["pe"] < 0 else "—"}</span></div></article>')
+
+    def price(self, v):
+        """Hong Kong shares under ten dollars trade in thousandths."""
+        s = f"{v:,.{2 if self.m == 'a' or 10 <= v < 100 else 3 if v < 10 else 1}f}"
+        return s[:-1] if self.m == "hk" and v < 10 and s[-1] == "0" else s
 
     def sector(self, sec):
         T, k, L, nm = self.T, self.k, self.L, self.nm
@@ -468,13 +473,25 @@ def due(m):
     return day == now.strftime("%Y%m%d") and json.load(open(store(m), encoding="utf-8"))["asof"].replace("-", "") < day
 
 
+def trading(m):
+    """During a session a quote is not a close: the daily job can start hours late and land in one."""
+    now = dt.datetime.now(CN)
+    if now.weekday() > 4 or not "0900" <= now.strftime("%H%M") < ("1515" if m == "a" else "1625"):
+        return False
+    q = next(iter(quotes(["sh600519" if m == "a" else "hk00700"]).values()), None)
+    return bool(q) and re.sub(r"\D", "", q[30])[:8] == now.strftime("%Y%m%d")
+
+
 def main():
     for m in [x for x in sys.argv[1:] if x in MK] or list(MK):
         if "--due" in sys.argv and not due(m):
             print(f"leaders {m}: nothing new")
             continue
-        L, C = read(m)
         off = "--offline" in sys.argv or "--audit" in sys.argv
+        if not off and trading(m):
+            print(f"leaders {m}: the market is open, pages keep the last close")
+            continue
+        L, C = read(m)
         O = json.load(open(store(m), encoding="utf-8")) if off else fetch(m, L)
         rank(m, L, O)
         if "--audit" in sys.argv:

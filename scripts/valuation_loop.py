@@ -29,6 +29,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ET = ZoneInfo("America/New_York")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 DATA = "valuation/data.json"
+DAILY = (17, 20)      # market.yml is started here: its own cron fires three to four hours late
 
 
 def slots_for(day):
@@ -39,6 +40,7 @@ def slots_for(day):
     for h in range(9, 16):                       # 09:35 .. 15:35
         out.append(datetime(day.year, day.month, day.day, h, 35, tzinfo=ET))
     out.append(datetime(day.year, day.month, day.day, 16, 15, tzinfo=ET))
+    out.append(datetime(day.year, day.month, day.day, *DAILY, tzinfo=ET))
     return out
 
 
@@ -111,7 +113,10 @@ def main():
         if wait > 0:
             print(f"sleep {wait / 60:.1f} min until {slot:%m-%d %H:%M}", flush=True)
             time.sleep(wait)
-        refresh_and_push()
+        if (slot.hour, slot.minute) == DAILY:
+            sh("gh", "workflow", "run", "market.yml", "--ref", "main", check=False)
+        else:
+            refresh_and_push()
         last_done = slot
     print("loop end", flush=True)
 

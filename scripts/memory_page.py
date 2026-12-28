@@ -454,7 +454,7 @@ class Page:
             avg = sum(x["dd"] for x in st.values()) / len(st)
             s2 = T(f"{st[t]['zh']}的毛利率一年里从 {a:.0f}% 升到 {b_:.0f}%，是这几家里变化最大的。股价却先掉了头，{len(st)} 只平均比一年高点低 {abs(avg):.0f}%。",
                    f"{st[t]['en']}'s gross margin went from {a:.0f}% to {b_:.0f}% in a year, the biggest swing of the group. The shares turned first: the {len(st)} average {abs(avg):.0f}% below their one-year highs.")
-        cols = T(["季度营收", "同比", "毛利率，一年前到现在", "股价", "今日", "近 1 月", "近 1 年", "距高点", "市盈率", "市值"], ["Quarterly revenue", "On year", "Gross margin, year ago to now", "Price", "Day", "1 month", "1 year", "From high", "P/E", "Mkt cap"])
+        cols = T(["季度营收", "同比", "毛利率，一年前到现在", "股价", "当日", "近 1 月", "近 1 年", "距高点", "市盈率", "市值"], ["Quarterly revenue", "On year", "Gross margin, year ago to now", "Price", "Day", "1 month", "1 year", "From high", "P/E", "Mkt cap"])
         asof = max((x["asof"] for x in st.values()), default="")
         tbl = (f'<div class="hd"><h3 class="lh">{T("赚了多少，股价走到哪", "What they earn and where the shares are")}<small>{s2}</small></h3>{self.share("co", T("厂商业绩与股价", "makers"))}</div><div class="tw"><table class="co"><thead><tr><th>{T("公司", "Company")}</th>' + "".join(f"<th>{c}</th>" for c in cols) + f"</tr></thead><tbody>{rows}</tbody></table></div>"
                f'<p class="nt">{T(f"股价截至 {self.day(asof)}。柱子是最近五个季度的营收；市值折算成美元；三星的营收和毛利率包含手机、家电等其他业务。", f"Prices to {self.day(asof)}. Columns show the last five quarters of revenue; market caps are in US dollars; Samsung includes phones, appliances and other businesses.")}</p>') if st else ""

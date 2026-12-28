@@ -11,6 +11,7 @@ and pushes each refresh, then re-dispatches the workflow so the chain never
 breaks. Cron stays in the workflow only to resurrect the chain if it dies.
 
 Timetable (Asia/Taipei, every day):
+  05:45  New York closed at 04:00 or 05:00; its share prices
   18:40  DRAMeXchange posts DRAM spot around 18:10
   23:40  catch-up, in case the board was late or the first fetch failed
 
@@ -31,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
-SLOTS = [(18, 40), (23, 40)]
+SLOTS = [(5, 45), (18, 40), (23, 40)]
 PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "data/power.json", "data/biotech.json", "data/commodities.json", "content/ngas_storage.json", "data/spacex.json", "data/compute.json", "data/macro.json", "data/rare_earths.json", "industry", "zh/industry"]
 
 
@@ -120,7 +121,7 @@ def main():
     # same at any hour.
     forced = os.environ.get("FORCE_REFRESH", "").lower() in ("1", "true", "yes")
     todays = slots_for(started.date())
-    behind = bool(todays) and started >= todays[0] and spot_date() < started.date().isoformat()
+    behind = bool(todays) and started >= todays[1] and spot_date() < started.date().isoformat()
     if forced or behind:
         print("forced refresh" if forced else "today's print missing, refreshing now", flush=True)
         refresh_and_push()
