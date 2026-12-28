@@ -806,7 +806,7 @@
 },
 "Sugar Land, Texas": {
 "f": "/assets/city/e14c4803a3-0.webp",
-"by": "Ed Schipul ()",
+"by": "Ed Schipul",
 "lic": "CC BY-SA 2.5",
 "page": "https://commons.wikimedia.org/wiki/File:Sugarland_Town_Square.jpg",
 "t": "Sugar Land, Texas"
@@ -4443,5 +4443,929 @@
 "lic": "CC BY 2.5",
 "page": "https://commons.wikimedia.org/wiki/File:LYNX_Car_104_at_TremontStation.jpg",
 "t": "Lynx Blue Line"
+},
+"hero:sacramento-ca": {
+"f": "/assets/city/c71131ae2c-0.webp",
+"by": "Quintin Soloviev",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sacramento,_CA_skyline_(cropped).jpg",
+"t": "sacramento-ca"
+},
+"East Sacramento, California": {
+"f": "/assets/city/18b53fa11d-g0.webp",
+"by": "Ingawh",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Spring_at_McKinley_Park.jpg",
+"t": "East Sacramento, California"
+},
+"Land Park, Sacramento, California": {
+"f": "/assets/city/2cb72abce1-g4.webp",
+"by": "Wikimedia Commons",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:FunderlandCarRideSacramentoCA.JPG",
+"t": "Land Park, Sacramento, California"
+},
+"Midtown Sacramento, California": {
+"f": "/assets/city/a3ea5623ae-g3.webp",
+"by": "Daderot.",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Governor%27s_Mansion_State_Historic_Park_-_exterior_1_(cropped).JPG",
+"t": "Midtown Sacramento, California"
+},
+"Arden-Arcade, California": {
+"f": "/assets/city/9a483872fa-g3.webp",
+"by": "Teresa.r.ogrady",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:American_River_on_William_B._Pond_Recreation_Area_.jpg",
+"t": "Arden-Arcade, California"
+},
+"Granite Bay, California": {
+"f": "/assets/city/a4aaaf1560-0.webp",
+"by": "UncleVinny",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Welcome_to_Granite_Bay_sign_-_panoramio.jpg",
+"t": "Granite Bay, California"
+},
+"El Dorado Hills, California": {
+"f": "/assets/city/0843089a52-0.webp",
+"by": "Quintin Soloviev",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:El_Dorado_Hills_Town_Center.jpg",
+"t": "El Dorado Hills, California"
+},
+"Folsom, California": {
+"f": "/assets/city/43c76947ba-0.webp",
+"by": "Quintin Soloviev",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Folsom,_California.jpg",
+"t": "Folsom, California"
+},
+"Roseville, California": {
+"f": "/assets/city/e85583e25b-0.webp",
+"by": "UncleVinny",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Roseville,_CA_391_-_panoramio_(cropped).jpg",
+"t": "Roseville, California"
+},
+"Elk Grove, California": {
+"f": "/assets/city/a00e816aef-g2.webp",
+"by": "The original uploader was EG-Richard at English Wikipedia.",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:OldTownElkGrove.jpg",
+"t": "Elk Grove, California"
+},
+"Davis, California": {
+"f": "/assets/city/06b0c0aa28-0.webp",
+"by": "Pi.1415926535",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Davis_station_facing_west,_November_2017.JPG",
+"t": "Davis, California"
+},
+"Banana cream pie": {
+"f": "/assets/city/631397611b-0.webp",
+"by": "Cullen328",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Frank_Fat%27s_banana_cream_pie.jpg",
+"t": "Banana cream pie"
+},
+"Cheeseburger": {
+"f": "/assets/city/7ea624cbf1-0.webp",
+"by": "Renee Comet (photographer)",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg",
+"t": "Cheeseburger"
+},
+"Sundae": {
+"f": "/assets/city/03c9d5b89f-g1.webp",
+"by": "Wikimedia Commons",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Traditional_Banana_Boat.jpg",
+"t": "Sundae"
+},
+"California State Capitol": {
+"f": "/assets/city/b2e6bf53ba-0.webp",
+"by": "Quintin Soloviev",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:California_State_Capitol_building.jpg",
+"t": "California State Capitol"
+},
+"California State Railroad Museum": {
+"f": "/assets/city/b3c63851d0-0.webp",
+"by": "The original uploader was Swampyank at English Wikipedia.",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:California_State_Railroad_Museum_in_Sacramento.jpg",
+"t": "California State Railroad Museum"
+},
+"Old Sacramento State Historic Park": {
+"f": "/assets/city/6cc01b96d6-0.webp",
+"by": "Morn",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Old_Sacramento.jpg",
+"t": "Old Sacramento State Historic Park"
+},
+"Crocker Art Museum": {
+"f": "/assets/city/0cddf96e5b-0.webp",
+"by": "Amadscientist",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Crocker_Museum_entrance.jpg",
+"t": "Crocker Art Museum"
+},
+"Locke, California": {
+"f": "/assets/city/f1e7ae2a7e-0.webp",
+"by": "Mliu92",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Main_Street_in_Locke,_CA_(2026)_02.jpg",
+"t": "Locke, California"
+},
+"Folsom Lake": {
+"f": "/assets/city/8f09db4e12-0.webp",
+"by": "Gamesyns",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Folsom_Lake_2026.jpg",
+"t": "Folsom Lake"
+},
+"Tower Bridge (California)": {
+"f": "/assets/city/baa9d9d6d2-0.webp",
+"by": "Michael Grindstaff of Sacramento, CA, edited by Fir0002",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_Sacramento_edit.jpg",
+"t": "Tower Bridge (California)"
+},
+"Sutter's Fort": {
+"f": "/assets/city/9590918dfe-g1.webp",
+"by": "Holly Cheng",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sutter%27s_Fort_interior_(1).JPG",
+"t": "Sutter's Fort"
+},
+"Sutter's Mill": {
+"f": "/assets/city/ba77c86e75-0.webp",
+"by": "Holly Cheng",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sutter%27s_Mill_(2).JPG",
+"t": "Sutter's Mill"
+},
+"sch:University of California-Davis": {
+"f": "/assets/city/4e5d714544-g2.webp",
+"by": "KMashian",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mrak_Hall_(UC_Davis)_Across_Lake_Spafford.jpg",
+"t": "University of California-Davis"
+},
+"hero:raleigh-nc": {
+"f": "/assets/city/8c5c4e3758-0.webp",
+"by": "Abhiram Juvvadi",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Raleigh_Skyline.jpg",
+"t": "raleigh-nc"
+},
+"Hayes Barton Historic District": {
+"f": "/assets/city/f03e537d5a-0.webp",
+"by": "Nyttend",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Vance_and_Jarvis,_eastern_corner,_in_Hayes_Barton.jpg",
+"t": "Hayes Barton Historic District"
+},
+"Carter–Finley Stadium": {
+"f": "/assets/city/fc2058ce96-0.webp",
+"by": "SMaloney",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Carter-Finley_Stadium_1.jpg",
+"t": "Carter–Finley Stadium"
+},
+"North Hills (Raleigh)": {
+"f": "/assets/city/fd70414b78-g1.webp",
+"by": "Cgb628",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:North_Hills_April_7_2013.jpg",
+"t": "North Hills (Raleigh)"
+},
+"Downtown Raleigh": {
+"f": "/assets/city/5fbe886e4f-g0.webp",
+"by": "Jmturner",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:North-Carolina-Legislative-Building-20080321.jpeg",
+"t": "Downtown Raleigh"
+},
+"Falls Lake": {
+"f": "/assets/city/740227b0ba-0.webp",
+"by": "MadeYourReadThis",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Falls_Lake_sunset.jpg",
+"t": "Falls Lake"
+},
+"Cary, North Carolina": {
+"f": "/assets/city/dc7c21cc5c-g4.webp",
+"by": "Yassie",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Page-WalkerHotel.jpg",
+"t": "Cary, North Carolina"
+},
+"Morrisville, North Carolina": {
+"f": "/assets/city/99169d7bca-g3.webp",
+"by": "Pithon314",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lake_Crabtree.jpg",
+"t": "Morrisville, North Carolina"
+},
+"Apex, North Carolina": {
+"f": "/assets/city/223a26dcc7-0.webp",
+"by": "Pithon314",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Apex_Downtown_2025.jpg",
+"t": "Apex, North Carolina"
+},
+"Holly Springs, North Carolina": {
+"f": "/assets/city/fd9642d994-g6.webp",
+"by": "Hieu",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Bass_Lake_Retreat_Center_-_panoramio_(2).jpg",
+"t": "Holly Springs, North Carolina"
+},
+"Wake Forest, North Carolina": {
+"f": "/assets/city/3140b52b80-0.webp",
+"by": "Rysnap1024",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wake_forest_nc_downtown.jpg",
+"t": "Wake Forest, North Carolina"
+},
+"Barbecue in North Carolina": {
+"f": "/assets/city/3e4955a64c-0.webp",
+"by": "Christian Geischeder",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pulled_pork_008.jpg",
+"t": "Barbecue in North Carolina"
+},
+"Hamburger": {
+"f": "/assets/city/7aa99f13e4-0.webp",
+"by": "Hongreddotbrewhouse",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg",
+"t": "Hamburger"
+},
+"Ice cream cone": {
+"f": "/assets/city/ebb5e65eea-g5.webp",
+"by": "KEN",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Krone-is_med_jordb%C3%A6r.jpg",
+"t": "Ice cream cone"
+},
+"North Carolina Museum of Art": {
+"f": "/assets/city/a0fc66dd83-0.webp",
+"by": "NC Museum of Art",
+"lic": "Attribution",
+"page": "https://commons.wikimedia.org/wiki/File:West_Building_Entrance_Canopy.jpg",
+"t": "North Carolina Museum of Art"
+},
+"North Carolina Museum of Natural Sciences": {
+"f": "/assets/city/a541ca4d1b-0.webp",
+"by": "Chanilim714",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:North_Carolina_Museum_of_Natural_Since_-_panoramio_-_Chanilim714.jpg",
+"t": "North Carolina Museum of Natural Sciences"
+},
+"Pullen Park": {
+"f": "/assets/city/5a1ae74797-0.webp",
+"by": "RadioFan",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pullen_Park_entrance_2011.jpg",
+"t": "Pullen Park"
+},
+"North Carolina State Capitol": {
+"f": "/assets/city/6c6277f84d-0.webp",
+"by": "Farragutful",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2015_North_Carolina_State_Capitol.JPG",
+"t": "North Carolina State Capitol"
+},
+"William B. Umstead State Park": {
+"f": "/assets/city/2253dd5892-0.webp",
+"by": "Zanter at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Umstead.JPG",
+"t": "William B. Umstead State Park"
+},
+"JC Raulston Arboretum": {
+"f": "/assets/city/19392de973-0.webp",
+"by": "Daderot",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:J._C._Raulston_Arboretum_-_DSC06146.JPG",
+"t": "JC Raulston Arboretum"
+},
+"Fayetteville Street (Raleigh, North Carolina)": {
+"f": "/assets/city/32f2418f75-g0.webp",
+"by": "Bz3rk",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Fayetteville_Street_in_downtown_Raleigh,_North_Carolina.jpg",
+"t": "Fayetteville Street (Raleigh, North Carolina)"
+},
+"Shaw University": {
+"f": "/assets/city/2397689f1d-g4.webp",
+"by": "Jmturner",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Estey-Hall-20080321.jpeg",
+"t": "Shaw University"
+},
+"North Carolina Executive Mansion": {
+"f": "/assets/city/99d89e6ead-0.webp",
+"by": "Mark Turner",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:North-Carolina-Executive-Mansion-20080321.jpeg",
+"t": "North Carolina Executive Mansion"
+},
+"sch:North Carolina State University at Raleigh": {
+"f": "/assets/city/c7c28185a0-g2.webp",
+"by": "CramBetter.com",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:NCSU_wolf_sculpture.jpg",
+"t": "North Carolina State University at Raleigh"
+},
+"sch:Southeastern Baptist Theological Seminary": {
+"f": "/assets/city/c8931a4c40-g1.webp",
+"by": "Ildar Sagdejev (Specious)",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2009-02-21_Jacumin-Simpson_Missions_Center.jpg",
+"t": "Southeastern Baptist Theological Seminary"
+},
+"sch:Meredith College": {
+"f": "/assets/city/dd867c2562-g2.webp",
+"by": "Abbylabar",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Meredith_College.JPG",
+"t": "Meredith College"
+},
+"hero:nashville-tn": {
+"f": "/assets/city/f55a352dc6-0.webp",
+"by": "King of Hearts",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Nashville_from_Cumberland_River_September_2026_005.jpg",
+"t": "nashville-tn"
+},
+"Belle Meade, Tennessee": {
+"f": "/assets/city/67a90ff33f-g8.webp",
+"by": "Nick Amoscato",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Belle_Meade_Plantation_(33521401036).jpg",
+"t": "Belle Meade, Tennessee"
+},
+"Radnor Lake State Park": {
+"f": "/assets/city/5883b25191-0.webp",
+"by": "Jonathan James from Nashville, USA",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:RadnorLakeApril2007.jpg",
+"t": "Radnor Lake State Park"
+},
+"Belmont University": {
+"f": "/assets/city/9fd3d8e3d4-g4.webp",
+"by": "Irishjames2909 at English Wikipedia",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mansion_Front_2010.JPG",
+"t": "Belmont University"
+},
+"East Nashville, Tennessee": {
+"f": "/assets/city/e87d06174f-g4.webp",
+"by": "Andrew Jameson",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:EdgefieldHDNashville.jpg",
+"t": "East Nashville, Tennessee"
+},
+"Germantown Historic District (Nashville, Tennessee)": {
+"f": "/assets/city/efab6efc94-g1.webp",
+"by": "Andrew Jameson",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:GermantownHDNashville.jpg",
+"t": "Germantown Historic District (Nashville, Tennessee)"
+},
+"Brentwood, Tennessee": {
+"f": "/assets/city/bf71cf8e1c-0.webp",
+"by": "Concord715",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Brentwood_Tennessee_Town_Hall.jpg",
+"t": "Brentwood, Tennessee"
+},
+"Franklin, Tennessee": {
+"f": "/assets/city/238bd84567-0.webp",
+"by": "Ichabod",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:4th_ave_main_street_historic_franklin_tennessee_2010.jpg",
+"t": "Franklin, Tennessee"
+},
+"Arrington, Tennessee": {
+"f": "/assets/city/0ffd101545-0.webp",
+"by": "Dclemens1971",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Houses_in_Arrington,_Tennessee.jpg",
+"t": "Arrington, Tennessee"
+},
+"Murfreesboro, Tennessee": {
+"f": "/assets/city/ca97d3b135-0.webp",
+"by": "The original uploader was Pollinator at English Wikipedia.",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Downtown_murfreesboro9741.JPG",
+"t": "Murfreesboro, Tennessee"
+},
+"Mount Juliet, Tennessee": {
+"f": "/assets/city/d9f979acd5-g3.webp",
+"by": "Kaldari",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Riverfront_Station_platform.jpg",
+"t": "Mount Juliet, Tennessee"
+},
+"Hot chicken": {
+"f": "/assets/city/5262f665f0-0.webp",
+"by": "Sean Russell from Knoxville, TN, USA",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Princes_hot_chicken.jpg",
+"t": "Hot chicken"
+},
+"Meat and three": {
+"f": "/assets/city/28924c2da7-0.webp",
+"by": "Kenneth C. Zirkel",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Meat_and_three_at_Walnut_Hills_restaurant.jpg",
+"t": "Meat and three"
+},
+"Biscuit (bread)": {
+"f": "/assets/city/9bfda46b43-0.webp",
+"by": "Dale Cruse",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Loveless_Cafe_Biscuits.jpg",
+"t": "Biscuit (bread)"
+},
+"Goo Goo Cluster": {
+"f": "/assets/city/a740c9de01-0.webp",
+"by": "Evan-Amos",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Goo-Goo-Cluster-Split.jpg",
+"t": "Goo Goo Cluster"
+},
+"Broadway (Nashville, Tennessee)": {
+"f": "/assets/city/099af59cac-0.webp",
+"by": "dconvertini",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Broadway_(Nashville)_lights.jpg",
+"t": "Broadway (Nashville, Tennessee)"
+},
+"Country Music Hall of Fame and Museum": {
+"f": "/assets/city/a0b9d6afe0-0.webp",
+"by": "Antony-22",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Country_Music_Hall_of_Fame_2022a.jpg",
+"t": "Country Music Hall of Fame and Museum"
+},
+"Ryman Auditorium": {
+"f": "/assets/city/952a9885ed-0.webp",
+"by": "Daniel Schwen",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ryman_Auditorium.jpg",
+"t": "Ryman Auditorium"
+},
+"Parthenon (Nashville)": {
+"f": "/assets/city/25e6ea1bcc-g7.webp",
+"by": "White.alister.t",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Parthenon_Nashville.png",
+"t": "Parthenon (Nashville)"
+},
+"Cheekwood Botanical Garden and Museum of Art": {
+"f": "/assets/city/c91514074b-0.webp",
+"by": "Wikimedia Commons",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:WTN_PeepHoles_082.JPG",
+"t": "Cheekwood Botanical Garden and Museum of Art"
+},
+"The Hermitage (Nashville, Tennessee)": {
+"f": "/assets/city/8e08250ac8-0.webp",
+"by": "Jim Bowen from Zhenhai, China",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:The_Hermitage_by_Jim_Bowen.jpg",
+"t": "The Hermitage (Nashville, Tennessee)"
+},
+"Fort Nashborough": {
+"f": "/assets/city/c0ca420446-g1.webp",
+"by": "Antony-22",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Fort_Nashborough_History_Center_2022.jpg",
+"t": "Fort Nashborough"
+},
+"Grand Ole Opry": {
+"f": "/assets/city/d2d2473b27-g3.webp",
+"by": "Antony-22",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Grand_Ole_Opry_House_2022a.jpg",
+"t": "Grand Ole Opry"
+},
+"Fisk University": {
+"f": "/assets/city/6b618a79b7-g2.webp",
+"by": "Fhaywood25",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:JubileeHallFiskU.jpg",
+"t": "Fisk University"
+},
+"sch:Vanderbilt University": {
+"f": "/assets/city/246a9e8200-g4.webp",
+"by": "Clodfevj",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Occupy_Vanderbilt%27s_Floating_Tent.jpg",
+"t": "Vanderbilt University"
+},
+"sch:Middle Tennessee State University": {
+"f": "/assets/city/9579dc48f1-g1.webp",
+"by": "Skye Marthaler",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Middle_Tennessee_State_Teachers_College_Training_School.JPG",
+"t": "Middle Tennessee State University"
+},
+"sch:Tennessee State University": {
+"f": "/assets/city/e0af622069-0.webp",
+"by": "Wikimedia Commons",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:WTN_PeepHoles_052.JPG",
+"t": "Tennessee State University"
+},
+"hero:pittsburgh-pa": {
+"f": "/assets/city/40575c3e9b-g1.webp",
+"by": "Whpq",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Duquesne_Incline_in_operation_(cropped).jpg",
+"t": "pittsburgh-pa"
+},
+"Squirrel Hill (Pittsburgh)": {
+"f": "/assets/city/b61e056461-0.webp",
+"by": "Clarkbhm at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:SquirrelHillPA.jpg",
+"t": "Squirrel Hill (Pittsburgh)"
+},
+"Shadyside (Pittsburgh)": {
+"f": "/assets/city/7d30332761-g4.webp",
+"by": "TheZachMorrisExperience",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Chancellor%27sResidencePitt2.jpg",
+"t": "Shadyside (Pittsburgh)"
+},
+"Oakland (Pittsburgh)": {
+"f": "/assets/city/4cc4323532-0.webp",
+"by": "Pittsburgh7",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Oakland.jpg",
+"t": "Oakland (Pittsburgh)"
+},
+"Lawrenceville (Pittsburgh)": {
+"f": "/assets/city/03b03e6f76-0.webp",
+"by": "Morgan.rice.bassline.design",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lawrencevillepgh2021.jpg",
+"t": "Lawrenceville (Pittsburgh)"
+},
+"Strip District, Pittsburgh": {
+"f": "/assets/city/1c0d88b19e-0.webp",
+"by": "Perry Quan from Oakville, Canada",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Strip_District,_Pittsburgh.jpg",
+"t": "Strip District, Pittsburgh"
+},
+"Fox Chapel, Pennsylvania": {
+"f": "/assets/city/81f8037665-0.webp",
+"by": "Brastins",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Rowe_Hall_Shady_Side_Academy_Senior_School.jpg",
+"t": "Fox Chapel, Pennsylvania"
+},
+"Sewickley, Pennsylvania": {
+"f": "/assets/city/98ff640faa-0.webp",
+"by": "Tim Tierney",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sewickley.jpg",
+"t": "Sewickley, Pennsylvania"
+},
+"Wexford, Pennsylvania": {
+"f": "/assets/city/fd3da9d00a-g2.webp",
+"by": "Cbaile19",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:North_Park_Lake,_2021-10-06,_02.jpg",
+"t": "Wexford, Pennsylvania"
+},
+"Cranberry Township, Butler County, Pennsylvania": {
+"f": "/assets/city/6d6c28526a-g0.webp",
+"by": "v343790",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Westinghouse_-_Cranberry_TWP,_PA_-_panoramio.jpg",
+"t": "Cranberry Township, Butler County, Pennsylvania"
+},
+"Mt. Lebanon, Pennsylvania": {
+"f": "/assets/city/06af88bb69-0.webp",
+"by": "Pittsburgh7 at en.wikipedia",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Washington_Road_Mt._Lebanon_Pennsylvania.jpg",
+"t": "Mt. Lebanon, Pennsylvania"
+},
+"Upper St. Clair, Pennsylvania": {
+"f": "/assets/city/16ff4d3b28-g1.webp",
+"by": "InvadingInvader",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:USC_High_School_2022.jpg",
+"t": "Upper St. Clair, Pennsylvania"
+},
+"Primanti Brothers": {
+"f": "/assets/city/9be1bffbac-g2.webp",
+"by": "Adam Stone from Fort Worth, TX, USA",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Primanti_Bros_at_PNC_Park.jpg",
+"t": "Primanti Brothers"
+},
+"Pierogi": {
+"f": "/assets/city/8c9b648daf-0.webp",
+"by": "Aw58",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pierogi_z_mas%C5%82em_-_2023.03.31.jpg",
+"t": "Pierogi"
+},
+"Xiaolongbao": {
+"f": "/assets/city/02dcde3470-0.webp",
+"by": "Peachyeung316",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:A_Xiaolongbao_from_The_Modern_Shanghai.jpg",
+"t": "Xiaolongbao"
+},
+"Pancake": {
+"f": "/assets/city/694840c5bc-g0.webp",
+"by": "Kaj Tallungs",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Swedish_pancakes.jpg",
+"t": "Pancake"
+},
+"Duquesne Incline": {
+"f": "/assets/city/2e5c000b18-0.webp",
+"by": "Dllu",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ascending_the_Duquesne_Incline.jpg",
+"t": "Duquesne Incline"
+},
+"Carnegie Museum of Natural History": {
+"f": "/assets/city/79b301062f-0.webp",
+"by": "Andre Carrotflower",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Carnegie_Museum_of_Natural_History,_Pittsburgh_-_20191226.jpg",
+"t": "Carnegie Museum of Natural History"
+},
+"Phipps Conservatory and Botanical Gardens": {
+"f": "/assets/city/e7ce57a8de-0.webp",
+"by": "Piotrus",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Phipps_conservatory_0.JPG",
+"t": "Phipps Conservatory and Botanical Gardens"
+},
+"Andy Warhol Museum": {
+"f": "/assets/city/f6d8c73858-0.webp",
+"by": "Popscreenshot",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:The_Andy_Warhol_Museum.jpg",
+"t": "Andy Warhol Museum"
+},
+"Fallingwater": {
+"f": "/assets/city/00740762fb-0.webp",
+"by": "lachrimae72",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Fallingwater3.jpg",
+"t": "Fallingwater"
+},
+"Point State Park": {
+"f": "/assets/city/a05fe4b805-0.webp",
+"by": "Matt Joseph",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2019-12-28_-_Point_State_Park_in_Pittsburgh_PA_US.jpg",
+"t": "Point State Park"
+},
+"Fort Pitt Block House": {
+"f": "/assets/city/03f6886413-0.webp",
+"by": "en:User:Kevin Myers",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Bouquet_blockhouse.JPG",
+"t": "Fort Pitt Block House"
+},
+"Carrie Furnace": {
+"f": "/assets/city/e388f7baf9-0.webp",
+"by": "RandyMower",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pennsylvania_-_Carrie_Furnace_-_20180527175834.jpg",
+"t": "Carrie Furnace"
+},
+"Cathedral of Learning": {
+"f": "/assets/city/dc5aada70f-0.webp",
+"by": "Notyourbroom",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_stitch_1.jpg",
+"t": "Cathedral of Learning"
+},
+"sch:University of Pittsburgh-Pittsburgh Campus": {
+"f": "/assets/city/b8b5751e2d-g3.webp",
+"by": "w_lemay",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_Learning,_University_of_Pittsburgh,_5th_Avenue_and_Bigelow_Boulevard,_Oakland,_Pittsburgh,_PA_-_53617734372.jpg",
+"t": "University of Pittsburgh-Pittsburgh Campus"
+},
+"sch:Carnegie Mellon University": {
+"f": "/assets/city/57420f595d-g0.webp",
+"by": "Jared Luxenberg",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wean_hall.jpg",
+"t": "Carnegie Mellon University"
+},
+"sch:Duquesne University": {
+"f": "/assets/city/e8493f0766-g2.webp",
+"by": "Alekjds",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Duquesne_University_-_Nasuti_College_of_Osteopathic_Medicine.jpg",
+"t": "Duquesne University"
+},
+"hero:salt-lake-city-ut": {
+"f": "/assets/city/a64f6659fc-0.webp",
+"by": "Invictus323",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:SLC_Skyline_2024.jpg",
+"t": "salt-lake-city-ut"
+},
+"The Avenues, Salt Lake City": {
+"f": "/assets/city/7feb8107da-0.webp",
+"by": "Greatwoodcuts",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:5th_and_G_st._in_the_Avenues_neighborhood_of_SLC.jpg",
+"t": "The Avenues, Salt Lake City"
+},
+"Yalecrest": {
+"f": "/assets/city/73e6eb66cf-0.webp",
+"by": "Kellymwhite",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Yalecrest_Harvard_Streetscape.jpg",
+"t": "Yalecrest"
+},
+"Sugar House, Salt Lake City": {
+"f": "/assets/city/870ab3f91c-g0.webp",
+"by": "Pollardjosephd",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sugarhouse_Park.jpg",
+"t": "Sugar House, Salt Lake City"
+},
+"Downtown Salt Lake City": {
+"f": "/assets/city/a96ee09087-0.webp",
+"by": "Jordan W.",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Downtown_SLC_seen_from_LDS_Church_Office_Building_-_panoramio_(1).jpg",
+"t": "Downtown Salt Lake City"
+},
+"Holladay, Utah": {
+"f": "/assets/city/e1e6de622e-0.webp",
+"by": "Derrellwilliams",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:View_of_Downtown_Holladay,_Utah.jpg",
+"t": "Holladay, Utah"
+},
+"Cottonwood Heights, Utah": {
+"f": "/assets/city/dce90f85aa-g3.webp",
+"by": "GyozaDumpling",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Big_Cottonwood_Canyon_9-26-21.jpg",
+"t": "Cottonwood Heights, Utah"
+},
+"Sandy, Utah": {
+"f": "/assets/city/562a43d177-g3.webp",
+"by": "Scott Catron",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:SandyUtahView.JPG",
+"t": "Sandy, Utah"
+},
+"Draper, Utah": {
+"f": "/assets/city/e948a15863-g1.webp",
+"by": "Helen854 at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Corner_Canyon2.jpg",
+"t": "Draper, Utah"
+},
+"Daybreak, Utah": {
+"f": "/assets/city/c7afb3c2a7-g2.webp",
+"by": "Egray Daybreak",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Daybreak_Model-15.jpg",
+"t": "Daybreak, Utah"
+},
+"Riverton, Utah": {
+"f": "/assets/city/33f9ed79a2-g2.webp",
+"by": "Caseysaxton",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Riverton_City_Hall.jpg",
+"t": "Riverton, Utah"
+},
+"Pastrami": {
+"f": "/assets/city/29eed6640f-0.webp",
+"by": "Jeff",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ben%27s_Best_Deli_Rego_Park_pastrami_sandwich.jpg",
+"t": "Pastrami"
+},
+"Mole (sauce)": {
+"f": "/assets/city/767c452fcb-0.webp",
+"by": "AlejandroLinaresGarcia",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:ChickRedMole.JPG",
+"t": "Mole (sauce)"
+},
+"Dirty soda": {
+"f": "/assets/city/1ad488dede-g1.webp",
+"by": "Lolly Jane",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Dirty_Coke.jpg",
+"t": "Dirty soda"
+},
+"Funeral potatoes": {
+"f": "/assets/city/a8d1598f71-0.webp",
+"by": "GreenGlass1972",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Funeralpotatoesserving.JPG",
+"t": "Funeral potatoes"
+},
+"Temple Square": {
+"f": "/assets/city/3e1d013c43-g1.webp",
+"by": "Diliff",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Salt_Lake_Temple,_Utah_-_Sept_2004.jpg",
+"t": "Temple Square"
+},
+"Antelope Island": {
+"f": "/assets/city/2ffc1b3674-g0.webp",
+"by": "Simple Insomnia",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:White_Rock_Bay_Sunset.jpg",
+"t": "Antelope Island"
+},
+"Snowbird, Utah": {
+"f": "/assets/city/01e08ed177-g4.webp",
+"by": "VeggieGarden",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Snowbird_Tram_at_Hidden_Peak.jpg",
+"t": "Snowbird, Utah"
+},
+"Natural History Museum of Utah": {
+"f": "/assets/city/3a7adb7a57-g2.webp",
+"by": "Jim Nista",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_of_Utah.jpg",
+"t": "Natural History Museum of Utah"
+},
+"Bonneville Salt Flats": {
+"f": "/assets/city/9f3fe7772c-g0.webp",
+"by": "Ricraider",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Winter_at_Bonneville_Salt_Flats.jpg",
+"t": "Bonneville Salt Flats"
+},
+"Utah State Capitol": {
+"f": "/assets/city/b3bfeefc95-0.webp",
+"by": "Andrew Smith from Seattle, WA, USA",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol,_Salt_Lake_City_(7631480380)_(cropped).jpg",
+"t": "Utah State Capitol"
+},
+"2002 Winter Olympics opening ceremony": {
+"f": "/assets/city/2d565d1443-g0.webp",
+"by": "Journalist 1st Class Preston Keres",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:2002_Winter_Olympics_flame.jpg",
+"t": "2002 Winter Olympics opening ceremony"
+},
+"Bingham Canyon Mine": {
+"f": "/assets/city/dccb974b6e-0.webp",
+"by": "Farragutful",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2019_Bingham_Canyon_Mine_04.jpg",
+"t": "Bingham Canyon Mine"
+},
+"Golden spike": {
+"f": "/assets/city/81b3be2900-g1.webp",
+"by": "The original uploader was Mr Snrub at English Wikipedia.",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:UP_steam_loco.jpg",
+"t": "Golden spike"
+},
+"sch:University of Utah": {
+"f": "/assets/city/0c4ba1e22f-g3.webp",
+"by": "Klubbit",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Uofu_marriottlibraryfront.jpg",
+"t": "University of Utah"
+},
+"sch:Western Governors University": {
+"f": "/assets/city/007a83054e-g0.webp",
+"by": "Paul Smith111977",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:WGU_Graduation_Anaheim_2019.jpg",
+"t": "Western Governors University"
+},
+"sch:Ensign College": {
+"f": "/assets/city/ba86a1403f-g0.webp",
+"by": "Beneathtimp",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Ensign_College_at_4_Triad_Center_-_Salt_Lake_City,_Utah_-_26_April_2025.jpg",
+"t": "Ensign College"
 }
 }

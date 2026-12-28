@@ -1,0 +1,41 @@
+L 摩门教总部，滑雪场就在四十分钟外。人口年轻，工作多，房价十年里涨得很快。 | The headquarters of the Latter-day Saints, with ski resorts 40 minutes away. The population is young, jobs are plentiful, and prices have climbed fast.
+I 城市夹在瓦萨奇山和大盐湖之间，街道按离圣殿多远编号，学会了就不会迷路。往南的利希和普罗沃是另一个都市区，软件公司很多。 | The city sits between the Wasatch mountains and the Great Salt Lake. Streets are numbered by distance from the temple. Lehi and Provo to the south are a separate metro, full of software companies.
+I 冬天有时逆温，雾霾压在谷里几天不散。大盐湖水位离 2022 年的最低纪录不远，湖底的尘土是长期的担心。 | Winter inversions can trap smog in the valley for days. The lake is not far above its 2022 record low, and dust from the exposed bed is a long-term worry.
+T 1847 | 摩门先民到达 | 杨百翰带队走了一千多英里，在沙漠里开渠种地。 | The pioneers | Brigham Young led them more than 1,000 miles, and they dug canals to farm the desert.
+T 1869 | 铁路接通 | 横贯大陆铁路在盐湖北边合龙，西段多是华工修的。 | The railroad | The transcontinental line was joined north of the lake. Chinese workers built most of the western half.
+T 1893 | 圣殿落成 | 花岗岩圣殿盖了四十年。 | The temple | The granite temple took 40 years.
+T 1896 | 建州 | 教会放弃一夫多妻后，犹他才获准加入联邦。 | Statehood | Utah joined the union after the church gave up polygamy.
+T 2002 | 冬季奥运会 | 场馆一直在用，2034 年还会再办一次。 | The Winter Olympics | The venues are still in use, and the Games return in 2034.
+T 2020 | 新机场 | 老机场旁边整座重建，离市中心只有十分钟。 | A new airport | Rebuilt from scratch beside the old one, ten minutes from downtown.
+T 2024 | 冰球队来了 | 亚利桑那的球队搬来，市中心球馆在改造。 | Hockey arrives | Arizona's team moved in, and the downtown arena is being rebuilt around it.
+E 医疗器械 | 就业比重接近全国平均的七倍，美瑞特医疗总部在南乔丹，好几家大厂在这里设厂。 | Medical devices | Nearly seven times the usual share of jobs. Merit Medical is based in South Jordan and several big makers have plants here.
+E 金融 | 高盛在这里有几千人，很多公司把州特许的产业银行设在犹他。 | Finance | Goldman Sachs has thousands of staff here, and many companies keep a state-chartered industrial bank in Utah.
+E 航空和物流 | 达美航空的枢纽，几条州际公路和铁路在这里交叉，仓库多。 | Aviation and logistics | A Delta hub where interstates and railroads cross, with many warehouses.
+E 大学、教会和矿业 | 犹他大学和它的医院是最大的雇主之一，教会总部在市中心，西边的宾厄姆铜矿挖了一百多年。 | University, church and mining | The University of Utah and its hospitals are among the largest employers, the church is run from downtown, and the Bingham copper pit has been dug for over a century.
+G 市区 | In the city
+A 大道区和国会山 | The Avenues and Capitol Hill | 84103 | The Avenues, Salt Lake City | 山坡上的维多利亚老房子，看得到全城，走路到市中心。 | Victorian houses on a hillside with views over the city, in walking distance of downtown.
+A 东台地和耶鲁街区 | East Bench and Yalecrest | 84108 84109 | Yalecrest | 犹他大学旁边，1920 年代的砖房和大树，城里挂牌价最高。 | By the university, with 1920s brick houses and big trees, and the highest asking prices in the city.
+A 糖屋区 | Sugar House | 84105 84106 | Sugar House, Salt Lake City | 小平房、公园、咖啡馆，年轻人喜欢。 | Bungalows, a park and cafes, popular with younger buyers.
+A 市中心 | Downtown | 84101 84111 | Downtown Salt Lake City | 新公寓楼不少，轻轨直达机场，圣殿和球馆都在附近。 | Plenty of new apartments, light rail to the airport, and the temple and arena nearby.
+G 东南山脚 | Southeast, by the mountains
+A 霍拉迪 | Holladay | 84117 84124 | Holladay, Utah | 大树和溪流边的大地块，老牌富人区，离滑雪场近。 | Large lots along wooded creeks, old money, and close to the ski canyons.
+A 棉白杨高地 | Cottonwood Heights | 84121 | Cottonwood Heights, Utah | 正对两条滑雪峡谷的入口，下班就能上山。 | At the mouth of both ski canyons, so you can ski after work.
+A 桑迪 | Sandy | 84092 84093 | Sandy, Utah | 东边靠山的一侧房子最大，挂牌价谷里最高。 | The side under the mountains has the largest houses and the highest asking prices in the valley.
+A 德雷珀 | Draper | 84020 | Draper, Utah | 山坡上的新房和山地车道，去利希的软件公司上班方便。 | New hillside houses and bike trails, handy for the software jobs in Lehi.
+G 西南的新区 | The newer southwest
+A 南乔丹和破晓社区 | South Jordan and Daybreak | 84009 84095 | Daybreak, Utah | 大型规划社区，有湖、有轻轨，新房多，年轻家庭多。 | A large planned community with a lake, light rail, new houses and young families.
+A 里弗顿和赫里曼 | Riverton and Herriman | 84065 84096 | Riverton, Utah | 更靠西南，院子大，同样的钱买得更宽敞。 | Farther out, with bigger yards and more space for the money.
+F 熏牛肉汉堡 | Pastrami burger | 芝士汉堡上再堆一层熏牛肉，希腊移民带来的吃法，薯条蘸番茄酱兑蛋黄酱。 | A cheeseburger piled with pastrami, brought by Greek families, with fries dipped in ketchup and mayonnaise. | Crown Burgers | Crown Burgers | Pastrami
+F 墨西哥摩尔酱 | Mole | 辣椒、坚果和巧克力熬的浓酱，红鬣蜥一家店就有六七种，可以先要小碟试味。 | A thick sauce of chilies, nuts and chocolate. Red Iguana makes six or seven, and will bring a tasting plate. | Red Iguana，北圣殿街 | Red Iguana, North Temple | Mole (sauce)
+F 加料汽水 | Dirty soda | 汽水里加椰子糖浆、奶油和青柠。教徒不喝酒和咖啡，汽水店开得满街都是。 | Soda with coconut syrup, cream and lime. Church members skip alcohol and coffee, so soda shops are everywhere. | Swig 或 Fiiz，免下车窗口 | Swig or Fiiz, at the drive-through | Dirty soda
+F 葬礼土豆 | Funeral potatoes | 芝士土豆丝烤菜，上面撒碎玉米片，教会聚餐必有。 | Cheesy hash browns baked under crushed cornflakes, on the table at every church supper. | 家常菜，超市熟食柜也有 | Home cooking, or a supermarket deli counter | Funeral potatoes
+P 圣殿广场 | Temple Square | 圣殿翻修完毕，2027 年 4 月 5 日到 10 月 1 日对所有人开放参观，免费，要预约。 | The temple's renovation is done. From April 5 to October 1, 2027 anyone can tour it, free, with a reservation. | Temple Square
+P 羚羊岛和大盐湖 | Antelope Island and the Great Salt Lake | 湖里的岛，有野牛群，看日落最好。 | An island in the lake with a bison herd, best at sunset. | Antelope Island
+P 阿尔塔和雪鸟 | Alta and Snowbird | 小棉白杨峡谷里的两座雪场，雪又干又厚。 | Two resorts in Little Cottonwood Canyon, known for deep, dry snow. | Snowbird, Utah
+P 自然历史博物馆 | Natural History Museum of Utah | 犹他是恐龙化石大州，一整面墙都是角龙头骨。 | Utah is dinosaur country, and one wall is all horned skulls. | Natural History Museum of Utah
+P 博纳维尔盐滩 | Bonneville Salt Flats | 往西一个半小时多，一片白到天边，冬春积水时像镜子。 | A little over 90 minutes west, white to the horizon and like a mirror when wet in winter and spring. | Bonneville Salt Flats
+P 州议会大厦 | Utah State Capitol | 1916 年建成，免费参观，春天樱花开满一圈。 | Finished in 1916 and free to visit, ringed by cherry blossom in spring. | Utah State Capitol
+S 盐湖谷分成几个学区：市区是盐湖城学区，霍拉迪一带归格拉尼特，桑迪、德雷珀和棉白杨高地归峡谷学区，南乔丹和里弗顿归乔丹学区。按住址分，有空位也可以申请跨校。犹他孩子多，班级人数偏大。 | The valley has several districts: Salt Lake City in the city, Granite around Holladay, Canyons for Sandy, Draper and Cottonwood Heights, and Jordan for South Jordan and Riverton. Schools go by address, though you can apply elsewhere if there is room. Utah has many children and large classes.
+H 2002 年冬奥会 | The 2002 Winter Olympics | 2002 Winter Olympics opening ceremony
+H 宾厄姆铜矿 | The Bingham Canyon copper mine | Bingham Canyon Mine
+H 铁路接通，1869 年 | The railroad joined, 1869 | Golden spike

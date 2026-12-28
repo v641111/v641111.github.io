@@ -295,3 +295,27 @@ Belmont Abbey College|贝尔蒙特修道院学院
 Catawba College|卡托巴学院
 Johnson C Smith University|约翰逊·C·史密斯大学
 Johnson & Wales University-Charlotte|强生威尔士大学夏洛特校区
+Belmont University|贝尔蒙特大学
+Carlow University|卡洛大学
+Cumberland University|坎伯兰大学
+Duquesne University|杜肯大学
+Ensign College|恩赛因学院
+Fisk University|菲斯克大学
+Lipscomb University|利普斯科姆大学
+Meharry Medical College|梅哈里医学院
+Meredith College|梅雷迪斯学院
+Pennsylvania Western University|宾州西部大学
+Point Park University|波因特帕克大学
+Robert Morris University|罗伯特莫里斯大学
+SUM Bible College and Theological Seminary|SUM 圣经学院和神学院
+Saint Augustine's University|圣奥古斯丁大学
+Seton Hill University|西顿山大学
+Shaw University|肖大学
+Slippery Rock University of Pennsylvania|宾州滑石大学
+Southeastern Baptist Theological Seminary|东南浸信会神学院
+Tennessee State University|田纳西州立大学
+Trevecca Nazarene University|特雷维卡拿撒勒大学
+Western Governors University|西部州长大学
+Westminster University|威斯敏斯特大学
+William Jessup University|杰瑟普大学
+William Peace University|威廉皮斯大学

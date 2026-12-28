@@ -1,0 +1,41 @@
+L 北卡首府，研究三角园的一个角。科技、制药和大学工作多，一半以上的成年人有本科学历。 | North Carolina's capital and one corner of the Research Triangle, with jobs in tech, drugs and universities. More than half of adults have a degree.
+I 这一页只算罗利、凯瑞和周边三个县。达勒姆和教堂山是另一个都市区，开车半小时，很多人住这边、去那边上班。 | This page covers Raleigh, Cary and three counties. Durham and Chapel Hill are a separate metro half an hour away, and many people commute between them.
+I 城市散在树林里，出门基本靠开车。往东两个多小时到海边，往西三四个小时进山。 | The city is spread through woods and you need a car. The beach is a little over two hours east, the mountains three to four hours west.
+T 1792 | 为首府建城 | 州政府买下一千英亩地，从零规划一座首府。 | Built to be the capital | The state bought 1,000 acres and planned a capital from scratch.
+T 1887 | 州立大学成立 | 北卡州立大学起步于农业和机械，现在有四万左右学生。 | NC State | It began with farming and mechanics and now has about 40,000 students.
+T 1959 | 研究三角园 | 州里在三所大学之间划地建研究园，留住毕业生。 | Research Triangle Park | The state set aside land between three universities to keep graduates from leaving.
+T 1960 | 学生民权组织 | 学生非暴力协调委员会在罗利的肖大学成立。 | Student activists | The Student Nonviolent Coordinating Committee was founded at Shaw University.
+T 1993 | 红帽成立 | 开源软件公司，后来被 IBM 用 340 亿美元买下。 | Red Hat | The open-source software company was later bought by IBM for $34 billion.
+T 2021 | 苹果宣布建园区 | 答应投资 10 亿美元，进度一再推迟，州里又给了四年时间。 | Apple's campus | Apple promised $1 billion. It has slipped repeatedly and the state has allowed four more years.
+T 2026 | 冰球总冠军 | 飓风队第二次拿下斯坦利杯，近二十万人上街庆祝。 | Stanley Cup | The Hurricanes won their second title, and nearly 200,000 people came downtown to celebrate.
+E 软件和游戏 | 红帽总部在市中心，统计软件公司 SAS 和《堡垒之夜》的开发商 Epic 都在凯瑞，联想的美国总部在莫里斯维尔。 | Software and games | Red Hat is downtown, SAS and Fortnite maker Epic Games are in Cary, and Lenovo's US headquarters is in Morrisville.
+E 制药 | 霍利斯普林斯成了药厂集中地：富士胶片的工厂 2025 年开张，安进在扩建，基因泰克的新厂计划 2029 年投产。 | Drug making | Holly Springs has become a cluster. Fujifilm opened in 2025, Amgen is expanding, and Genentech plans to start in 2029.
+E 政府和大学 | 州政府、北卡州立大学和两家医院系统是稳定的大雇主。 | Government and universities | The state, NC State and two hospital systems are steady employers.
+E 银行 | 第一公民银行总部在罗利，2023 年接手了硅谷银行。 | Banking | First Citizens Bank, which took over Silicon Valley Bank in 2023, is based here.
+G 市区 | In the city
+A 五点和海斯巴顿 | Five Points and Hayes Barton | 27608 | Hayes Barton Historic District | 环线以内的老牌富人区，1920 年代的砖房、大橡树，走路能到餐馆。 | Old money inside the Beltline, with 1920s brick houses, big oaks and restaurants on foot.
+A 西罗利 | West Raleigh | 27607 | Carter–Finley Stadium | 靠近州立大学、美术馆和雷克斯医院，老房子常被拆掉盖新豪宅，挂牌价全城最高。 | Near NC State, the art museum and Rex Hospital. Older houses are often replaced by large new ones, and asking prices are the highest in the city.
+A 北山 | North Hills | 27609 | North Hills (Raleigh) | 从商场改成的第二个市中心，写字楼、公寓、餐馆都在一起。 | A mall turned into a second downtown of offices, apartments and restaurants.
+A 市中心 | Downtown | 27601 27605 | Downtown Raleigh | 新公寓楼和翻新的老房子，博物馆和酒吧都能走到。 | New apartment towers and restored houses, with museums and bars on foot.
+A 北罗利 | North Raleigh | 27614 27615 | Falls Lake | 树林里的大地块和高尔夫社区，靠近福尔斯湖。 | Large wooded lots and golf communities near Falls Lake.
+G 西边 | West
+A 凯瑞 | Cary | 27519 27513 27518 27511 | Cary, North Carolina | 整洁的规划郊区，学校好，西凯瑞华人和印度裔都多，中餐馆和亚洲超市集中。 | A tidy planned suburb with good schools. West Cary has large Chinese and Indian communities and most of the Asian shops.
+A 莫里斯维尔 | Morrisville | 27560 | Morrisville, North Carolina | 挨着研究园和机场，联排多，印度裔比例很高。 | Next to the research park and airport, with many townhouses and a large Indian community.
+G 南边和北边 | South and north
+A 阿佩克斯 | Apex | 27502 27539 | Apex, North Carolina | 老火车小镇的主街很漂亮，周围一片片新社区。 | A pretty railroad main street ringed by new subdivisions.
+A 霍利斯普林斯 | Holly Springs | 27540 | Holly Springs, North Carolina | 药厂带来的工作多，新房多，价格也涨起来了。 | Drug plants have brought jobs, new houses and higher prices.
+A 维克森林 | Wake Forest | 27587 | Wake Forest, North Carolina | 北边的小镇，老街加高尔夫社区，同样的钱能买更大的房子。 | A town to the north with an old main street and golf communities, where the same money buys more space.
+F 东部风味烤猪肉 | Eastern-style barbecue | 整只猪慢烤后切碎，只用醋和辣椒调味，不放番茄。 | Whole hog, chopped and dressed with vinegar and pepper, no tomato. | Longleaf Swine 或 Sam Jones BBQ | Longleaf Swine or Sam Jones BBQ | Barbecue in North Carolina
+F 炭烤汉堡 | Charcoal burger | 1959 年开的窗口店，在纸条上勾好要什么递进去，配厚奶昔。 | A walk-up stand from 1959. Tick your order on a slip, and get a thick shake. | Char-Grill | Char-Grill | Hamburger
+F 南印度薄饼 | Dosa | 莫里斯维尔和凯瑞交界处印度餐馆很集中，从街边小吃到南印度菜都有。 | Indian restaurants cluster where Morrisville meets Cary, from street snacks to the south. | 莫里斯维尔的查珀尔山路 | Chapel Hill Road, Morrisville | Dosa
+F 大学自产冰淇淋 | Howling Cow ice cream | 北卡州立大学自己养牛、自己做冰淇淋，牧场边有门店。 | NC State keeps the cows and makes the ice cream, with a shop by the dairy farm. | Howling Cow，莱克惠勒路 | Howling Cow, Lake Wheeler Road | Ice cream cone
+P 北卡美术馆 | North Carolina Museum of Art | 免费，罗丹雕塑多，外面是很大的雕塑公园。 | Free, with many Rodins and a large sculpture park outside. | North Carolina Museum of Art
+P 自然科学博物馆 | Museum of Natural Sciences | 东南部最大，免费，有恐龙和鲸鱼骨架。 | The largest in the Southeast and free, with dinosaurs and whale skeletons. | North Carolina Museum of Natural Sciences
+P 普伦公园 | Pullen Park | 1887 年开的公园，1911 年的旋转木马还在转。 | An 1887 park whose 1911 carousel still turns. | Pullen Park
+P 州议会老楼 | State Capitol | 1840 年建成的希腊式石头楼，免费进。 | A Greek Revival building finished in 1840, free to enter. | North Carolina State Capitol
+P 昂斯特德州立公园 | Umstead State Park | 机场旁边的大片树林，几十公里步道。 | Miles of trails through woods beside the airport. | William B. Umstead State Park
+P 劳尔斯顿植物园 | JC Raulston Arboretum | 州立大学的植物园，免费，春天最好看。 | NC State's garden, free and best in spring. | JC Raulston Arboretum
+S 维克县是一个大学区，覆盖罗利、凯瑞、阿佩克斯和维克森林，按住址分学校，另有抽签的磁石学校和全年制学校。人口长得快，学校划片经常改，买房前要查当年的分配。 | One county district, Wake, covers Raleigh, Cary, Apex and Wake Forest. Schools are assigned by address, with lotteries for magnet and year-round schools. Growth means boundaries change often, so check the current year before buying.
+H 市中心和州议会 | Downtown and the Capitol | Fayetteville Street (Raleigh, North Carolina)
+H 肖大学，1865 年成立 | Shaw University, founded in 1865 | Shaw University
+H 州长官邸，1891 年 | The Executive Mansion, 1891 | North Carolina Executive Mansion

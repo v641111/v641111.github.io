@@ -1,0 +1,42 @@
+L 从钢铁城变成医院、大学和机器人之城。房价在大城市里数一数二地低，收入却不差。 | A steel town turned hospital, university and robotics town. Homes are among the cheapest of any big metro, and incomes hold up.
+I 两条河在市中心汇成俄亥俄河，四百多座桥连着山坡上的街区。一座山就是一个社区，走法和地图上看着不一样。 | Two rivers meet downtown to form the Ohio, and more than 400 bridges tie the hillsides together. Each hill is its own neighborhood, and distances are not what the map suggests.
+I 人口几十年没怎么长，房子老、阴天多。买房要看清地下室、挡土墙和房产税，学区不同税差很多。 | The population has barely grown in decades, the houses are old and the skies are often gray. Check basements, retaining walls and property tax, which varies a lot by school district.
+T 1758 | 皮特堡 | 英军从法国人手里夺下三河口，用首相皮特的名字命名。 | Fort Pitt | The British took the river junction from the French and named it for William Pitt.
+T 1875 | 卡内基的钢厂 | 布拉多克的钢厂投产，到今天还在炼钢。 | Carnegie's mill | His steelworks in Braddock opened, and it still makes steel.
+T 1892 | 霍姆斯特德罢工 | 钢厂工人和保安队交火，工会此后几十年没恢复元气。 | The Homestead strike | Steelworkers fought company guards. The union did not recover for decades.
+T 1955 | 脊髓灰质炎疫苗 | 索尔克在匹兹堡大学研制成功。 | The polio vaccine | Jonas Salk developed it at the University of Pittsburgh.
+T 1979 | 机器人研究所 | 卡内基梅隆大学创办，后来的自动驾驶公司很多出自这里。 | The Robotics Institute | Carnegie Mellon founded it, and many self-driving companies came out of it.
+T 1983 | 钢厂倒闭 | 失业率冲到 17% 以上，年轻人大批离开，城市花了二三十年转型。 | The mills close | Unemployment passed 17%, many young people left, and the city took decades to remake itself.
+T 2025 | 日本制铁买下美国钢铁 | 总部和名字留在匹兹堡。同一年，新机场航站楼开张。 | Nippon Steel buys U.S. Steel | The name and headquarters stayed. The new airport terminal opened the same year.
+E 医院和大学 | 匹兹堡大学医学中心是全州最大的非政府雇主，匹兹堡大学和卡内基梅隆就在旁边。 | Hospitals and universities | UPMC is the state's largest non-government employer, next door to Pitt and Carnegie Mellon.
+E 机器人和人工智能 | 本地行业组织统计有 160 多家机器人公司，语言学习软件多邻国的总部也在这里。 | Robots and AI | The local trade group counts more than 160 robotics companies, and Duolingo is based here.
+E 金融和老牌工业 | PNC 银行、涂料公司 PPG 和做火车设备的西屋制动总部都在市中心一带。 | Banks and old industry | PNC, paint maker PPG and rail equipment maker Wabtec have their headquarters in the city.
+E 钢铁和天然气 | 钢铁业的就业比重仍是全国平均的十二倍，地下的马塞勒斯页岩让这里成了天然气中心。 | Steel and gas | Steel still has twelve times its usual share of jobs, and the Marcellus Shale made this a natural gas center.
+G 市区 | In the city
+A 松鼠山 | Squirrel Hill | 15217 | Squirrel Hill (Pittsburgh) | 离两所大学近，华人和犹太人都多，中餐馆集中在福布斯街和默里街。 | Close to both universities, with large Chinese and Jewish communities and most of the Chinese restaurants.
+A 影边 | Shadyside | 15232 | Shadyside (Pittsburgh) | 老洋房和联排，胡桃街能逛街吃饭，医生和教授多。 | Old mansions and row houses, shops on Walnut Street, and many doctors and professors.
+A 奥克兰 | Oakland | 15213 | Oakland (Pittsburgh) | 匹兹堡大学、卡内基梅隆和医院都在这里，学生租房为主。 | Pitt, Carnegie Mellon and the hospitals, mostly student rentals.
+A 劳伦斯维尔 | Lawrenceville | 15201 | Lawrenceville (Pittsburgh) | 工人联排屋翻新，机器人公司、餐馆和酒吧都搬来了。 | Workers' row houses made over, with robotics companies, restaurants and bars.
+A 市中心和带状区 | Downtown and the Strip | 15222 | Strip District, Pittsburgh | 老仓库改公寓，周末早市最热闹。 | Warehouses turned into apartments, and a busy Saturday market.
+G 北边 | North
+A 福克斯教堂 | Fox Chapel | 15238 | Fox Chapel, Pennsylvania | 林子里的大宅和高尔夫俱乐部，老牌富人区。 | Large houses in the woods and golf clubs, long the address for old money.
+A 塞威克利 | Sewickley | 15143 | Sewickley, Pennsylvania | 俄亥俄河边的小镇，老火车站、小店，往山上走是大庄园。 | A river town with an old station and small shops, and estates up the hill.
+A 韦克斯福德 | Wexford | 15090 | Wexford, Pennsylvania | 北阿勒格尼学区，华人家庭多，独栋大、院子大。 | The North Allegheny schools draw many Chinese families, with large houses and yards.
+A 蔓越莓镇 | Cranberry Township | 16066 | Cranberry Township, Butler County, Pennsylvania | 新房、新公司、新商场，过了县界税低一些。 | New houses, offices and shops, with lower taxes over the county line.
+G 南边 | South
+A 黎巴嫩山 | Mt. Lebanon | 15228 | Mt. Lebanon, Pennsylvania | 1920 年代的砖石房子，轻轨直达市中心，走路上学。 | Brick and stone houses from the 1920s, light rail downtown, and children who walk to school.
+A 上圣克莱尔 | Upper St. Clair | 15241 | Upper St. Clair, Pennsylvania | 学区一直有名，房子大一些、新一些。 | Long known for its schools, with larger and newer houses.
+F 普里曼蒂三明治 | Primanti sandwich | 薯条和卷心菜沙拉直接夹进肉三明治，1933 年给卡车司机做的，单手就能吃。 | Fries and slaw inside the meat sandwich, made since 1933 for truckers eating with one hand. | Primanti Bros.，带状区老店 | Primanti Bros., the Strip | Primanti Brothers
+F 波兰饺子 | Pierogi | 土豆芝士馅，黄油洋葱煎过。棒球赛中场还有饺子人赛跑。 | Potato and cheese, fried in butter and onions. At baseball games people race dressed as them. | Pierogies Plus，麦基斯罗克斯 | Pierogies Plus, McKees Rocks | Pierogi
+F 小笼包 | Soup dumplings | 松鼠山的台湾馆子现包现蒸，隔着玻璃看师傅拉面。 | Made to order at a Taiwanese place in Squirrel Hill, where you can watch the noodles being pulled. | Everyday Noodles，福布斯街 | Everyday Noodles, Forbes Avenue | Xiaolongbao
+F 薄边煎饼 | Crepe-style hotcakes | 边缘煎得焦脆，像可丽饼，奥巴马吃过以后请店主去白宫做。 | Thin, with crisp edges. After Obama tried them he had the owners cook at the White House. | Pamela's，带状区等几家店 | Pamela's, in the Strip and elsewhere | Pancake
+P 华盛顿山和缆车 | Mount Washington and the inclines | 坐 1877 年的缆车上山，看三河口夜景。 | Ride an 1877 cable car up the hill for the view over the rivers. | Duquesne Incline
+P 卡内基博物馆 | Carnegie Museums | 一张票看美术馆和自然历史馆，恐龙化石是真的。 | Art and natural history on one ticket, with real dinosaur fossils. | Carnegie Museum of Natural History
+P 菲普斯温室 | Phipps Conservatory | 1893 年的玻璃温室，四季换花展。 | An 1893 glasshouse with a new show each season. | Phipps Conservatory and Botanical Gardens
+P 沃霍尔博物馆 | The Andy Warhol Museum | 他是本地人，七层楼全是他的作品。 | He was from here, and seven floors are his. | Andy Warhol Museum
+P 流水别墅 | Fallingwater | 赖特把房子架在瀑布上，往东南开车一个半小时，要提前订票。 | Frank Lloyd Wright's house over a waterfall, 90 minutes southeast. Book ahead. | Fallingwater
+P 三河口公园 | Point State Park | 三条河汇合的地方，大喷泉和老堡垒都在。 | Where the rivers meet, with a fountain and the old fort. | Point State Park
+S 每个小镇都有自己的学区，按住址分，学区好坏直接写进房价和房产税。北边的北阿勒格尼、福克斯教堂和松林里奇兰，南边的黎巴嫩山和上圣克莱尔口碑最好。市区学区有几所磁石学校，松鼠山的奥尔德戴斯高中也受欢迎。 | Nearly every town runs its own district, assigned by address, and the quality shows in prices and property tax. North Allegheny, Fox Chapel and Pine-Richland to the north and Mt. Lebanon and Upper St. Clair to the south are the best regarded. The city has magnet schools, and Allderdice High in Squirrel Hill is popular.
+H 皮特堡留下的碉堡，1764 年 | The Fort Pitt Block House, 1764 | Fort Pitt Block House
+H 停产的卡丽高炉 | The Carrie Furnace, now silent | Carrie Furnace
+H 匹兹堡大学的学习大教堂 | Pitt's Cathedral of Learning | Cathedral of Learning

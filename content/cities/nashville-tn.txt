@@ -1,0 +1,42 @@
+L 乡村音乐之都，也是美国医院管理公司最集中的城市。没有工资税，这些年搬来的人多，房价跟着涨。 | The home of country music and of America's hospital companies. There is no tax on wages, and newcomers have pushed prices up.
+I 市区在坎伯兰河边，百老汇街的酒吧从上午十点开始有现场演奏。往南是全州最富的威廉森县，布伦特伍德和富兰克林都在那里。 | The city sits on the Cumberland River, where the bars on Broadway have live bands from 10 am. To the south is Williamson County, the richest in the state, with Brentwood and Franklin.
+I 田纳西不收工资税，但销售税将近 10%。公共交通少，早晚高峰堵得厉害。 | Tennessee does not tax wages, but sales tax is close to 10%. There is little transit and rush hour is slow.
+T 1779 | 纳什堡 | 移民在河边搭起木堡，城市从这里开始。 | Fort Nashborough | Settlers built a log fort on the river.
+T 1897 | 复制帕特农神庙 | 建州百年博览会上造的一比一复制品，后来用混凝土重建，现在还在。 | A Parthenon | Built full size for the state's centennial fair, later redone in concrete, and still there.
+T 1925 | 大奥普里开播 | 一档电台节目，把纳什维尔变成了乡村音乐之都。 | The Grand Ole Opry | A radio show that made the city the capital of country music.
+T 1960 | 午餐柜台静坐 | 黑人学生坐进只招待白人的餐台，几个月后店家开放，是南方最早的城市之一。 | The sit-ins | Black students sat at whites-only lunch counters. Within months the counters opened, among the first in the South.
+T 1968 | 医院公司 HCA | 几位医生和商人在这里创办，后来成为美国最大的连锁医院。 | HCA | Founded here by doctors and a businessman, it became the country's largest hospital chain.
+T 2010 | 大洪水 | 两天下了三十多厘米雨，市中心和大奥普里都被淹。 | The flood | More than a foot of rain in two days put downtown and the Opry under water.
+T 2024 | 交通税通过 | 选民同意加半美分销售税，增加公交、人行道和红绿灯。 | A tax for transit | Voters approved half a cent on the sales tax for buses, sidewalks and signals.
+T 2026 | 甲骨文动工 | 东岸的新总部园区 11 月开工，投资 45 亿美元。旁边的新橄榄球场计划 2027 年初完工。 | Oracle breaks ground | Work began in November on a $4.5 billion headquarters on the East Bank. The new football stadium next door is due in early 2027.
+E 医疗管理 | HCA 总部在这里，周围有几百家医疗公司，范德堡大学医学中心是最大的雇主之一。 | Health care | HCA is based here among hundreds of health companies, and Vanderbilt's medical center is one of the largest employers.
+E 音乐和旅游 | 唱片公司、录音棚和音乐版权公司集中在音乐街，周末来开单身派对的游客很多。 | Music and tourism | Labels, studios and publishers cluster on Music Row, and weekend visitors fill Broadway.
+E 汽车 | 日产的工厂在士麦那，北美总部在富兰克林，周围有不少零部件厂。 | Cars | Nissan builds cars in Smyrna and runs the Americas from Franklin, with suppliers all around.
+E 零售和科技 | 达乐和拖拉机供应公司总部在近郊，甲骨文打算 2030 年前在这里有 8,500 名员工。 | Retail and tech | Dollar General and Tractor Supply are based in the suburbs, and Oracle aims for 8,500 staff here by 2030.
+G 市区 | In the city
+A 贝尔米德和西边 | Belle Meade and West End | 37205 | Belle Meade, Tennessee | 老牌富人区，大草坪、大房子，单独设市，有自己的警察。 | Old money, with wide lawns, large houses and its own city government and police.
+A 绿山、森林山和橡树山 | Green Hills, Forest Hills and Oak Hill | 37215 37220 | Radnor Lake State Park | 山坡上的大地块，不少歌星住在这里，绿山有高档商场。 | Large hillside lots where many singers live, with an upscale mall in Green Hills.
+A 十二街南和贝尔蒙特 | 12 South and Belmont | 37204 37212 | Belmont University | 小洋房、咖啡馆和排队的甜甜圈店，走路就能逛。 | Bungalows, cafes and lines for doughnuts, all on foot.
+A 东纳什维尔 | East Nashville | 37206 | East Nashville, Tennessee | 过河就到，音乐人多，老平房翻新，酒吧和小餐馆有个性。 | Across the river, with musicians, renovated bungalows and independent bars.
+A 日耳曼城和峡谷区 | Germantown and the Gulch | 37208 37203 | Germantown Historic District (Nashville, Tennessee) | 日耳曼城是砖头老房子和好餐馆，峡谷区是高层公寓。 | Germantown has brick row houses and good restaurants; the Gulch has apartment towers.
+G 威廉森县 | Williamson County
+A 布伦特伍德 | Brentwood | 37027 | Brentwood, Tennessee | 大地块、门禁社区、好学校，医疗公司高管多，挂牌价中位数接近两百万美元。 | Large lots, gated communities and good schools, home to health care executives, with a median asking price near $2 million.
+A 富兰克林 | Franklin | 37064 37067 37069 | Franklin, Tennessee | 内战古战场和漂亮的老主街，周围是新社区和公司园区。 | A Civil War battlefield and a handsome main street, with new communities and office parks around them.
+A 学院林和阿灵顿 | College Grove and Arrington | 37046 37014 | Arrington, Tennessee | 高尔夫社区和马场，挂牌价都市区最高。 | Golf communities and horse farms, with the highest asking prices in the metro.
+G 便宜一些的郊区 | Cheaper suburbs
+A 默弗里斯伯勒 | Murfreesboro | 37128 37129 | Murfreesboro, Tennessee | 州立大学城，新房多，价格不到布伦特伍德的三分之一。 | A state university town with many new houses, at less than a third of Brentwood's prices.
+A 朱丽叶山 | Mount Juliet | 37122 | Mount Juliet, Tennessee | 往东的湖边小城，有一条通勤火车。 | A town to the east by a lake, with a commuter train.
+F 辣炸鸡 | Hot chicken | 炸鸡刷上辣椒油，垫白面包、配酸黄瓜。传说是女友为了报复普林斯先生做的。 | Fried chicken painted with cayenne oil, on white bread with pickles. The story is that a girlfriend made it to punish Mr. Prince. | Prince's，或排队的 Hattie B's | Prince's, or the line at Hattie B's | Hot chicken
+F 一荤三素 | Meat and three | 食堂式的南方家常菜，选一种肉、三样配菜，加玉米面包。 | Southern cafeteria food: one meat, three sides and cornbread. | Swett's，1954 年开 | Swett's, since 1954 | Meat and three
+F 比司吉早餐 | Biscuits | 现烤软面饼配乡村火腿和自制果酱。 | Fresh biscuits with country ham and homemade preserves. | Loveless Cafe，1951 年开 | Loveless Cafe, since 1951 | Biscuit (bread)
+F 咕咕糖 | Goo Goo Cluster | 1912 年在这里发明，花生、焦糖和棉花糖外面裹巧克力。 | Invented here in 1912: peanuts, caramel and marshmallow in chocolate. | 市中心旗舰店 | The downtown shop | Goo Goo Cluster
+P 百老汇街酒吧 | Honky-tonks on Broadway | 几十家酒吧从早到晚现场演奏，不收门票，记得给乐队小费。 | Dozens of bars with live bands all day and no cover. Tip the band. | Broadway (Nashville, Tennessee)
+P 乡村音乐名人堂 | Country Music Hall of Fame | 猫王的车、手写歌词和老吉他，不听乡村乐也看得进去。 | Elvis's car, handwritten lyrics and old guitars, good even if you do not follow country. | Country Music Hall of Fame and Museum
+P 莱曼礼堂 | Ryman Auditorium | 1892 年的教堂，大奥普里在这里演了三十年。 | An 1892 church where the Opry played for three decades. | Ryman Auditorium
+P 帕特农神庙 | The Parthenon | 一比一复制雅典的神庙，里面有近 13 米高的女神像。 | A full-size copy of the one in Athens, with a 42-foot Athena inside. | Parthenon (Nashville)
+P 奇克伍德庄园 | Cheekwood | 咖啡家族的老宅子和花园，春天的郁金香最有名。 | A coffee family's estate and gardens, best known for spring tulips. | Cheekwood Botanical Garden and Museum of Art
+P 隐士庐 | The Hermitage | 杰克逊总统的种植园，也讲奴隶的生活。 | President Andrew Jackson's plantation, which also tells the story of the people enslaved there. | The Hermitage (Nashville, Tennessee)
+S 纳什维尔市是一个大学区，按住址分学校，几所磁石高中要抽签，成绩好的学生才能进。很多家庭搬去威廉森县，布伦特伍德和富兰克林的公立学校全州口碑最好。市里私立学校也多。 | Nashville runs one district assigned by address, with academic magnet high schools that need good grades and a lottery. Many families move to Williamson County, whose Brentwood and Franklin schools are the best regarded in the state. The city also has many private schools.
+H 重建的纳什堡 | Fort Nashborough, rebuilt | Fort Nashborough
+H 大奥普里 | The Grand Ole Opry | Grand Ole Opry
+H 菲斯克大学，静坐学生的母校之一 | Fisk University, where some of the sit-in students studied | Fisk University

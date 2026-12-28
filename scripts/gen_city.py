@@ -98,7 +98,12 @@ def gap(a, s, b=""):
 
 
 def pc(v, d=1):
-    return "—" if v is None else ("+" if v > 0 else "−" if round(v, d) < 0 else "") + f"{abs(v):.{d}f}%"
+    return "—" if v is None else ("+" if round(v, d) > 0 else "−" if round(v, d) < 0 else "") + f"{abs(v):.{d}f}%"
+
+
+def yoy(y):
+    y = round(y or 0, 1)
+    return f"一年{'涨' if y > 0 else '跌'} {abs(y):.1f}%" if y else "一年持平"
 
 
 def cls(v):
@@ -161,6 +166,7 @@ def credit(a):
     """The author's name out of what Commons gives."""
     a = re.sub(r"(?i)file:[^:]*?\.(jpe?g|png|tiff?)\s*:?|\(?archival photograph by|https?://\S+|\((talk|log)\)|no machine-readable author provided\.|assumed \(based.*|\(if there is.*|,? *photographer not specified.*", " ", a or "")
     a = " ".join(re.sub(r"\s*\n?\s*derivative work:", ";", a).split()).strip(" ,;:")
+    a = re.sub(r"\s*\(\s*\)", "", a)
     a = a + ")" if a.count("(") > a.count(")") else a[:-1] if a.count(")") > a.count("(") and a.endswith(")") else a
     return (a if len(a) <= 72 else a[:72].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…") or "Wikimedia Commons"
 
@@ -244,12 +250,12 @@ class City:
         k = []
         if hv:
             y = ch(hv, 12)
-            k.append((money(hv[-1][1], zh), T("典型房价", "typical home value"), T(f"一年{'涨' if (y or 0) >= 0 else '跌'} {abs(y or 0):.1f}%", f"{pc(y)} in a year"), cls(y)))
+            k.append((money(hv[-1][1], zh), T("典型房价", "typical home value"), T(yoy(y), f"{pc(y)} in a year"), cls(y)))
         else:
             k.append((money(m[4], zh), T("挂牌中位价", "median asking price"), T(f"一年 {pc(m[5])}", f"{pc(m[5])} in a year"), cls(m[5])))
         if rv:
             y = ch(rv, 12)
-            k.append((f"${rv[-1][1]:,}", T("典型月租", "typical monthly rent"), "" if y is None else T(f"一年{'涨' if y >= 0 else '跌'} {abs(y):.1f}%", f"{pc(y)} in a year"), cls(y)))
+            k.append((f"${rv[-1][1]:,}", T("典型月租", "typical monthly rent"), "" if y is None else T(yoy(y), f"{pc(y)} in a year"), cls(y)))
         inc, us = (self.row or {}).get("inc") or (self.det["acs"] or [None])[0], d["acs"]["us"][0] if isinstance(d["acs"].get("us"), (list, tuple)) else 84780
         if inc:
             k.append((money(inc, zh), T("家庭年收入中位数", "median household income"), T(f"全美 {money(us, 1)}", f"US {money(us, 0)}"), ""))
@@ -633,13 +639,13 @@ class City:
         mth = lambda i: f"{i + 1} 月" if zh else "January February March April May June July August September October November December".split()[i]  # noqa: E731
         a, b = max(range(12), key=lambda i: hi[i]), min(range(12), key=lambda i: lo[i])
         s = (T("橙色的月份，白天 18 到 27 度，最舒服。", "The orange months are the pleasant ones, with highs of 64 to 81°F. ") if n else T("没有哪个月白天落在 18 到 27 度。", "No month has average highs between 64 and 81°F. "))
-        s += T(f"最热是 {mth(a)}，白天平均 {round(hi[a])} 度；最冷是 {mth(b)}，夜里平均 {round(lo[b])} 度。", f"{mth(a)} is hottest, with highs around {f(hi[a]):.0f}°F; {mth(b)} is coldest, with lows around {f(lo[b]):.0f}°F.")
+        s += T(f"最热是 {mth(a)}，白天平均 {round(hi[a])} 度；最冷是 {mth(b)}，夜里平均 {round(lo[b])} 度。", f"{mth(a)} is hottest, with highs around {round(f(hi[a]))}°F; {mth(b)} is coldest, with lows around {round(f(lo[b]))}°F.")
         if rain:
             s += T(f"一年降水约 {rain * 25.4:,.0f} 毫米", f" A year brings about {rain:.0f} inches of rain") + (T(f"，下雪约 {snow * 2.54:.0f} 厘米。", f" and {snow:.0f} inches of snow.") if snow and snow >= 1 else T("。", "."))
         h = f'<section id="weather"><h2>{T("天气怎么样，什么时候去最好" if self.tx else "天气怎么样", "Weather, and when to visit" if self.tx else "What the weather is like")}</h2><p class="sub">{s}</p><div class="wx" data-noshare>'
         for i in range(12):
             y0, y1 = (lo[i] - bot) / (top - bot) * 100, (hi[i] - bot) / (top - bot) * 100
-            h += f'<div{" class=ok" if ok[i] else ""}><div><i style="bottom:{y0:.1f}%;height:{y1 - y0:.1f}%"><b class="n">{f(hi[i]):.0f}°</b><s class="n">{f(lo[i]):.0f}°</s></i></div><span>{T(f"{i + 1} 月", MON[i])}</span></div>'
+            h += f'<div{" class=ok" if ok[i] else ""}><div><i style="bottom:{y0:.1f}%;height:{y1 - y0:.1f}%"><b class="n">{round(f(hi[i]))}°</b><s class="n">{round(f(lo[i]))}°</s></i></div><span>{T(f"{i + 1} 月", MON[i])}</span></div>'
         return h + "</div></section>"
 
     def ziplist(self, mon):

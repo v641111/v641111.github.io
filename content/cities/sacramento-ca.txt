@@ -1,0 +1,41 @@
+L 加州首府，离旧金山和太浩湖都是两小时左右。房价比湾区低一大截，湾区搬来的人很多。 | California's capital, about two hours from both San Francisco and Lake Tahoe. Homes cost far less than in the Bay Area, and many people have moved from there.
+I 萨克拉门托河和美国河在这里汇合，市中心绿树成荫。往东是富尔瑟姆湖和内华达山脉的山脚，往西是大学城戴维斯。 | The Sacramento and American rivers meet here, under a thick canopy of street trees. Folsom Lake and the Sierra foothills are to the east, the college town of Davis to the west.
+I 夏天干热，白天常到 35 度以上，傍晚有河风降温。城区靠堤坝防洪，买房要先查洪水区。 | Summers are dry and hot, with a river breeze in the evening. Levees hold back the rivers, so check the flood zone before buying.
+T 1839 | 萨特的堡垒 | 瑞士移民约翰·萨特在河边建贸易站。 | Sutter's Fort | Swiss immigrant John Sutter built a trading post by the river.
+T 1848 | 发现黄金 | 萨特的锯木厂在东边的科洛马，工人在水渠里看到金子，淘金热开始。 | Gold | Workers at Sutter's sawmill in Coloma, to the east, saw gold in the millrace. The rush followed.
+T 1854 | 成为首府 | 州政府搬来，从此没再换地方。 | State capital | The state government moved in and stayed.
+T 1863 | 修横贯大陆铁路 | 中央太平洋铁路从这里动工，往东翻山的路段主要靠华工。 | The railroad east | The Central Pacific started here. Chinese workers built most of the way over the mountains.
+T 1915 | 乐居镇 | 南边河口的华人在火灾后自己建镇，是美国少有的由华人建、给华人住的乡镇。 | Locke | After a fire, Chinese residents of the delta built their own town, a rare one made by and for Chinese people.
+T 2016 | 新球馆 | 国王队搬进市中心，周围开了酒店和餐馆。 | A downtown arena | The Kings moved downtown and hotels and restaurants followed.
+T 2025 | 运动家队来了 | 棒球队离开奥克兰，搬去拉斯维加斯之前先在西萨克拉门托打三个赛季。 | The A's arrive | The baseball team left Oakland and is playing three seasons in West Sacramento before Las Vegas.
+E 州政府 | 州政府是最大的雇主，经济起伏比湾区小，工资也低一些。 | State government | The state is the largest employer. The economy swings less than the Bay Area's, and pay is lower.
+E 医疗 | 萨特健康总部在这里，加大戴维斯分校的医院和凯撒也是大雇主。凯撒在旧铁路场盖新医院，计划 2029 年开。 | Health care | Sutter Health is based here, alongside UC Davis Health and Kaiser, which is building a hospital at the old railyards for 2029.
+E 农业和食品 | 四周是中央谷地的农田，出产番茄、大米和杏仁。戴维斯的农学和酿酒专业全国有名。 | Farming and food | Central Valley fields of tomatoes, rice and almonds surround the city, and Davis is known for agriculture and winemaking.
+E 芯片研发 | 英特尔在富尔瑟姆的园区从 1984 年开到现在，不过 2025 年以来裁了不少人。 | Chip design | Intel has been in Folsom since 1984, though it has cut many jobs there since 2025.
+G 市区 | In the city
+A 东萨克拉门托 | East Sacramento | 95819 95816 | East Sacramento, California | 大树、都铎式老房子，“四十街区”最气派，走路能到餐馆和医院。 | Big trees and Tudor houses. The Fabulous Forties blocks are the grandest, with restaurants and hospitals in walking distance.
+A 兰德公园和柯蒂斯公园 | Land Park and Curtis Park | 95818 | Land Park, Sacramento, California | 公园、动物园和老房子，离市中心五分钟。 | A park, a zoo and older houses, five minutes from downtown.
+A 中城 | Midtown | 95811 95814 | Midtown Sacramento, California | 维多利亚老房子、新公寓、咖啡馆和酒吧，不开车也能过日子。 | Victorians, new apartments, cafes and bars, and a life that works without a car.
+A 塞拉橡树和雅顿 | Sierra Oaks and Arden | 95864 | Arden-Arcade, California | 美国河边的老牌富人区，大地块、大树、离市区近。 | Old money by the American River, with large lots close to downtown.
+G 东边 | East
+A 花岗岩湾和卢米斯 | Granite Bay and Loomis | 95746 95650 | Granite Bay, California | 富尔瑟姆湖边的大宅和马场，都市区里最贵的一带。 | Estates and horse property by Folsom Lake, the most expensive part of the metro.
+A 埃尔多拉多山 | El Dorado Hills | 95762 | El Dorado Hills, California | 山坡上的门禁社区和高尔夫，学区好，通勤要开车。 | Gated hillside communities and golf, with good schools and a drive to work.
+A 富尔瑟姆 | Folsom | 95630 | Folsom, California | 淘金时代老街加英特尔园区，湖边骑车，学区口碑好。 | A Gold Rush main street and the Intel campus, with lakeside bike trails and well-regarded schools.
+A 罗斯维尔和罗克林 | Roseville and Rocklin | 95661 95747 95765 | Roseville, California | 新房多、商场大，年轻家庭最常选。 | Newer houses and a big mall, a common choice for young families.
+G 南边和西边 | South and west
+A 埃尔克格罗夫 | Elk Grove | 95757 95758 95624 | Elk Grove, California | 华人和其他亚裔最多的郊区，新房整齐，中餐和亚洲超市都方便。 | The suburb with the most Chinese and other Asian residents, with newer houses and plenty of Asian food.
+A 戴维斯 | Davis | 95616 95618 | Davis, California | 加大戴维斯分校所在地，满街自行车，教育程度高，房子少，所以贵。 | Home of UC Davis. Everyone cycles, most people have degrees, and few houses come up for sale.
+F 弗兰克胖的老派中餐 | Old-school Chinese at Frank Fat's | 1939 年开的老店，州议员在这里谈过不少法案，香蕉奶油派和锅贴一样有名。 | Open since 1939, a place where state politicians have cut deals. The banana cream pie is as famous as the potstickers. | Frank Fat's，州议会旁边 | Frank Fat's, by the Capitol | Banana cream pie
+F 芝士裙边汉堡 | Cheese-skirt burger | 一大把芝士在铁板上煎成脆边，比汉堡大两圈。 | A handful of cheese fried crisp on the griddle, far wider than the burger. | Squeeze Burger，鲍尔因路 | Squeeze Burger, Power Inn Road | Cheeseburger
+F 越南河粉 | Pho | 斯托克顿大道南段叫“小西贡”，越南菜、老挝菜和苗族小吃都有。 | The south end of Stockton Boulevard is Little Saigon, with Vietnamese, Lao and Hmong food. | 斯托克顿大道 | Stockton Boulevard | Pho
+F 老式冰淇淋 | Ice cream | 1940 年开的冰淇淋店，屋顶的霓虹灯小人在抛冰淇淋球。 | A 1940 ice cream parlor with a neon man juggling scoops on the roof. | Gunther's，柯蒂斯公园边 | Gunther's, near Curtis Park | Sundae
+P 州议会大厦 | California State Capitol | 1874 年建成，免费参观，周围的公园种了世界各地的树。 | Finished in 1874 and free to visit, in a park planted with trees from around the world. | California State Capitol
+P 加州铁路博物馆 | California State Railroad Museum | 能走进真的老火车，也讲了华工修路的历史。 | Walk through real old trains, and learn about the Chinese workers who built the line. | California State Railroad Museum
+P 老城 | Old Sacramento | 淘金时代的木头人行道和砖楼，就在河边。 | Boardwalks and brick buildings from the Gold Rush, right on the river. | Old Sacramento State Historic Park
+P 克罗克美术馆 | Crocker Art Museum | 铁路大亨的宅子改成，1885 年对公众开放。 | A railroad family's mansion, open to the public since 1885. | Crocker Art Museum
+P 乐居镇 | Locke | 南边开车半小时，木头老街、赌馆博物馆和中文学校都还在。 | Half an hour south, with its wooden main street, gambling hall museum and Chinese school. | Locke, California
+P 富尔瑟姆湖 | Folsom Lake | 游泳、划船、骑车，夏天本地人都来。 | Swimming, boats and bike trails, where locals go in summer. | Folsom Lake
+S 萨克拉门托地区有很多学区，按住址分学校，过一条街就可能换学区。戴维斯、富尔瑟姆、埃尔多拉多山、花岗岩湾和罗克林的口碑好，埃尔克格罗夫的学区最大。市区的西校园高中要申请。 | The area has many school districts, assigned by address, and crossing a street can change yours. Davis, Folsom, El Dorado Hills, Granite Bay and Rocklin are well regarded, and Elk Grove runs the largest district. West Campus High in the city takes applications.
+H 塔桥，1935 年 | Tower Bridge, 1935 | Tower Bridge (California)
+H 萨特堡 | Sutter's Fort | Sutter's Fort
+H 科洛马的锯木厂，黄金从这里发现 | The Coloma sawmill where gold was found | Sutter's Mill

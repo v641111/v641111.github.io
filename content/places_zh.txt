@@ -14,10 +14,12 @@ Amherst Town|阿默斯特
 Anaheim|阿纳海姆
 Anchorage|安克雷奇
 Antioch|安提阿
+Apex|阿佩克斯
 Apopka|阿波普卡
 Appleton|阿普尔顿
 Arlington Heights|阿灵顿高地
 Arlington|阿灵顿
+Arrington|阿灵顿
 Arvada|阿瓦达
 Ashburn|阿什本
 Asheville|阿什维尔
@@ -65,6 +67,7 @@ Brandon|布兰登
 Branson|布兰森
 Breckenridge|布雷肯里奇
 Bremerton|布雷默顿
+Brentwood|布伦特伍德
 Brighton|布赖顿
 Brockton|布罗克顿
 Bronx|布朗克斯
@@ -77,6 +80,7 @@ Buckeye|巴克艾
 Burbank|伯班克
 Burlington|伯灵顿
 Burnsville|伯恩斯维尔
+Butler|巴特勒
 Camarillo|卡马里奥
 Cambridge|剑桥
 Camden|卡姆登
@@ -113,6 +117,7 @@ Clifton|克利夫顿
 Clovis|克洛维斯
 Coeur D Alene|科达伦
 Coeur d'Alene|科达伦
+College Grove|学院林
 College Park|大学公园
 College Station|大学城
 Colorado Springs|科罗拉多泉
@@ -126,6 +131,7 @@ Corona|科罗纳
 Corpus Christi|科珀斯克里斯蒂
 Corvallis|科瓦利斯
 Council Bluffs|康瑟尔布拉夫斯
+Cranberry Township|蔓越莓镇
 Cranston|克兰斯顿
 Crestview|克雷斯特维尤
 Cumberland|坎伯兰
@@ -149,17 +155,20 @@ Des Plaines|德斯普兰斯
 Dorchester|多切斯特
 Dothan|多森
 Dover|多佛
+Draper|德雷珀
 Dublin|都柏林
 Dubuque|迪比克
 Duluth|德卢斯
 Dunedin|达尼丁
 Durango|杜兰戈
+Eagleville|伊格尔维尔
 Easton|伊斯顿
 Eau Claire|欧克莱尔
 Edison|爱迪生
 Edmond|埃德蒙
 El Cajon|埃尔卡洪
 El Centro|埃尔森特罗
+El Dorado Hills|埃尔多拉多山
 Elgin|埃尔金
 Elizabethtown|伊丽莎白敦
 Elizabeth|伊丽莎白
@@ -221,6 +230,7 @@ Gary|加里
 Gastonia|加斯托尼亚
 Georgetown|乔治敦
 Gettysburg|葛底斯堡
+Gibsonia|吉布索尼亚
 Gilbert|吉尔伯特
 Gillette|吉列
 Gilroy|吉尔罗伊
@@ -234,6 +244,7 @@ Grand Forks|大福克斯
 Grand Junction|大章克申
 Grand Prairie|大草原城
 Grand Rapids|大急流城
+Granite Bay|花岗岩湾
 Great Falls|大瀑布城
 Greeley|格里利
 Green Bay|绿湾
@@ -261,6 +272,7 @@ Hilo|希洛
 Hilton Head Island|希尔顿黑德岛
 Hoboken|霍博肯
 Holland|荷兰
+Holly Springs|霍利斯普林斯
 Hollywood|好莱坞
 Homestead|霍姆斯特德
 Honolulu|檀香山
@@ -353,6 +365,7 @@ Logan|洛根
 Long Beach|长滩
 Longmont|朗蒙特
 Longview|朗维尤
+Loomis|卢米斯
 Los Alamos|洛斯阿拉莫斯
 Los Altos Hills|洛斯阿尔托斯山
 Loveland|拉夫兰
@@ -376,12 +389,14 @@ Maple Grove|枫树林
 Maricopa|马里科帕
 Marietta|玛丽埃塔
 Marquette|马凯特
+Mars|马尔斯
 Marysville|马里斯维尔
 Matthews|马修斯
 McAllen|麦卡伦
 McKinney|麦金尼
 Mcallen|麦卡伦
 Mckinney|麦金尼
+Meadow Vista|梅多维斯塔
 Medford|梅德福
 Melbourne|墨尔本
 Merced|默塞德
@@ -420,6 +435,7 @@ Nampa|楠帕
 Nantucket|楠塔基特
 Napa|纳帕
 Nashua|纳舒厄
+Nashville|纳什维尔
 Natchez|纳奇兹
 National City|国家城
 New Bedford|新贝德福德
@@ -430,6 +446,7 @@ New Haven|纽黑文
 New Rochelle|新罗谢尔
 Newark|纽瓦克
 Newberg|纽伯格
+Newcastle|纽卡斯尔
 Newport News|纽波特纽斯
 Newport|纽波特
 Niagara Falls|尼亚加拉瀑布城
@@ -444,6 +461,7 @@ Northville|诺斯维尔
 Norwalk|诺沃克
 Norwich|诺威奇
 Novi|诺维
+Oakdale|奥克代尔
 Oakland|奥克兰
 Ocala|奥卡拉
 Oceanside|欧申赛德
@@ -472,9 +490,12 @@ Paterson|帕特森
 Pawtucket|波塔基特
 Pearl City|珍珠城
 Pearland|皮尔兰
+Penryn|彭林
 Pensacola|彭萨科拉
 Peoria|皮奥里亚
 Pflugerville|弗吕格维尔
+Pilot Hill|派洛特山
+Pittsburgh|匹兹堡
 Pittsburg|匹兹堡
 Pittsfield|皮茨菲尔德
 Pleasanton|普莱森顿
@@ -491,6 +512,8 @@ Poughkeepsie|波基普西
 Prairie View|普雷里维尤
 Prescott Valley|普雷斯科特谷
 Prescott|普雷斯科特
+Presto|普雷斯托
+Primm Springs|普里姆斯普林斯
 Princeton|普林斯顿
 Provo|普罗沃
 Pueblo|普韦布洛
@@ -500,6 +523,7 @@ Puyallup|皮阿拉普
 Queen Creek|奎因克里克
 Quincy|昆西
 Racine|拉辛
+Raleigh|罗利
 Rapid City|拉皮德城
 Reading|雷丁
 Redding|雷丁
@@ -507,11 +531,13 @@ Redmond|雷德蒙德
 Redwood City|红木城
 Reno|里诺
 Renton|伦顿
+Rescue|雷斯丘
 Revere|里维尔
 Richardson|理查森
 Richmond|里士满
 Ridgewood|里奇伍德
 Rio Rancho|里奥兰乔
+Riverton|里弗顿
 Roanoke|罗阿诺克
 Rochester Hills|罗切斯特山
 Rock Hill|罗克希尔
@@ -523,6 +549,7 @@ Rome|罗马
 Roseville|罗斯维尔
 Roswell|罗斯韦尔
 Round Rock|朗德罗克
+Sacramento|萨克拉门托
 Saginaw|萨吉诺
 Saint Augustine|圣奥古斯丁
 Saint Cloud|圣克劳德
@@ -534,6 +561,7 @@ Saint Petersburg|圣彼得堡
 Salem|塞勒姆
 Salinas|萨利纳斯
 Salisbury|索尔兹伯里
+Salt Lake City|盐湖城
 San Angelo|圣安吉洛
 San Bernardino|圣贝纳迪诺
 San Bruno|圣布鲁诺
@@ -562,6 +590,7 @@ Scranton|斯克兰顿
 Sebastian|塞巴斯蒂安
 Seguin|塞甘
 Selma|塞尔玛
+Sewickley|塞威克利
 Sheboygan|希博伊根
 Sherman|谢尔曼
 Shreveport|什里夫波特
@@ -625,6 +654,7 @@ Valdosta|瓦尔多斯塔
 Vallejo|瓦列霍
 Van Nuys|范奈斯
 Vancouver|温哥华
+Venetia|韦尼夏
 Ventura|文图拉
 Vicksburg|维克斯堡
 Victoria|维多利亚
@@ -637,6 +667,7 @@ Waco|韦科
 Wahiawa|瓦希阿瓦
 Waianae|怀厄奈
 Waipahu|怀帕胡
+Wake Forest|维克森林
 Walla Walla|沃拉沃拉
 Walnut Creek|核桃溪
 Waltham|沃尔瑟姆
@@ -656,6 +687,7 @@ West Jordan|西乔丹
 West Palm Beach|西棕榈滩
 West Valley City|西谷城
 Westminster|威斯敏斯特
+Wexford|韦克斯福德
 Wheeling|惠灵
 White Plains|白原
 Whittier|惠蒂尔
