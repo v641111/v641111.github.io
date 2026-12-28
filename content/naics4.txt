@@ -1,0 +1,215 @@
+1131 林场|Timber tracts
+1133 伐木|Logging
+1151 种植服务|Crop services
+1152 养殖服务|Livestock services
+1153 林业服务|Forestry services
+2111 油气开采|Oil and gas extraction
+2121 煤矿|Coal mining
+2122 金属矿|Metal ore mining
+2123 采石采砂|Quarrying
+2131 油田和矿山服务|Oilfield and mining services
+2211 发电和供电|Electric power
+2212 燃气供应|Natural gas distribution
+2213 供水排水|Water and sewage
+2361 盖住宅|Home building
+2362 盖商业楼|Commercial building
+2371 管线工程|Utility construction
+2372 土地开发|Land subdivision
+2373 修路架桥|Road and bridge building
+2379 其他土木工程|Other civil engineering
+2381 房屋主体施工|Foundation and structure trades
+2382 水电安装|Plumbing and electrical trades
+2383 装修|Finishing trades
+2389 其他专业施工|Other specialty trades
+3111 饲料|Animal feed
+3112 粮油加工|Grain and oilseed milling
+3113 糖果|Sugar and confectionery
+3114 果蔬罐头和冷冻食品|Canned and frozen food
+3115 乳制品|Dairy products
+3116 肉类加工|Meat processing
+3117 水产加工|Seafood processing
+3118 烘焙食品|Bakeries and tortillas
+3119 其他食品|Other food making
+3121 饮料|Beverages
+3122 烟草|Tobacco
+3131 纺纱|Yarn and fibre
+3132 织布|Fabric mills
+3133 印染|Textile finishing
+3141 地毯和家纺|Carpet and home textiles
+3149 其他纺织品|Other textile products
+3151 针织服装|Knitwear
+3152 服装|Clothing
+3169 皮革制品|Leather goods
+3211 锯木|Sawmills
+3212 胶合板|Plywood and engineered wood
+3219 木制品|Wood products
+3221 纸浆和造纸|Pulp and paper mills
+3222 纸制品|Paper products
+3231 印刷|Printing
+3241 炼油|Oil refining
+3251 基础化工|Basic chemicals
+3252 树脂和合成纤维|Resins and synthetic fibre
+3253 化肥农药|Fertiliser and pesticides
+3254 制药|Drug making
+3255 油漆和胶粘剂|Paint and adhesives
+3256 日化用品|Soap and toiletries
+3259 其他化工品|Other chemicals
+3261 塑料制品|Plastics
+3262 橡胶制品|Rubber products
+3271 陶瓷|Clay products
+3272 玻璃|Glass
+3273 水泥和混凝土|Cement and concrete
+3274 石灰石膏|Lime and gypsum
+3279 其他矿物制品|Other mineral products
+3311 钢铁|Iron and steel
+3312 钢材加工|Steel products
+3313 铝|Aluminium
+3314 有色金属|Nonferrous metals
+3315 铸造|Foundries
+3321 锻造冲压|Forging and stamping
+3322 刀具和手工具|Cutlery and hand tools
+3323 建筑金属件|Structural metal
+3324 锅炉和储罐|Boilers and tanks
+3325 五金|Hardware
+3326 弹簧和线材|Springs and wire
+3327 机械加工和螺丝|Machine shops
+3328 金属表面处理|Metal coating
+3329 其他金属制品|Other metal products
+3331 农机和工程机械|Farm and building machinery
+3332 工业机械|Industrial machinery
+3333 商用设备|Commercial machinery
+3334 空调和制冷设备|Heating and cooling equipment
+3335 机床和模具|Machine tools and moulds
+3336 发动机和涡轮机|Engines and turbines
+3339 其他通用机械|Other machinery
+3341 计算机|Computers
+3342 通信设备|Communications equipment
+3344 芯片和电子元件|Chips and electronic parts
+3345 仪器仪表|Instruments
+3351 照明设备|Lighting
+3352 家电|Home appliances
+3353 电气设备|Electrical equipment
+3359 电池和电线电缆|Batteries, wire and cable
+3361 汽车整车|Car and truck assembly
+3362 车身和拖车|Vehicle bodies and trailers
+3363 汽车零部件|Car parts
+3364 飞机和航天器|Aircraft and spacecraft
+3365 铁路车辆|Rail cars
+3366 造船|Shipbuilding
+3369 其他交通设备|Other transport equipment
+3371 家具|Household furniture
+3372 办公家具|Office furniture
+3379 床垫窗帘|Mattresses and blinds
+3391 医疗器械|Medical devices
+3399 其他制造|Other manufacturing
+4231 汽车批发|Vehicle wholesale
+4232 家具批发|Furniture wholesale
+4233 建材批发|Building material wholesale
+4234 专业设备批发|Professional equipment wholesale
+4235 金属批发|Metal wholesale
+4236 电子产品批发|Electronics wholesale
+4237 五金水暖批发|Hardware and plumbing wholesale
+4238 机械批发|Machinery wholesale
+4239 其他耐用品批发|Other durable goods wholesale
+4241 纸品批发|Paper wholesale
+4242 药品批发|Drug wholesale
+4243 服装批发|Clothing wholesale
+4244 食品批发|Food wholesale
+4245 农产品批发|Farm produce wholesale
+4246 化工批发|Chemical wholesale
+4247 油品批发|Fuel wholesale
+4248 酒类批发|Alcohol wholesale
+4249 其他日用品批发|Other goods wholesale
+4251 批发代理|Wholesale agents
+4541 电商仓配|Online retail and fulfilment
+4811 航空公司|Airlines
+4812 包机|Charter flights
+4831 海运|Sea shipping
+4832 内河航运|Inland shipping
+4841 货运卡车|Trucking
+4842 专业货运|Specialised trucking
+4851 公共交通|City transit
+4852 长途客车|Intercity buses
+4853 出租车和网约车|Taxis and ride hailing
+4854 校车和班车|School and staff buses
+4859 其他客运|Other passenger transport
+4861 输油管道|Oil pipelines
+4862 天然气管道|Gas pipelines
+4871 观光陆路交通|Sightseeing by land
+4872 观光游船|Sightseeing by boat
+4881 机场服务|Airport services
+4882 铁路服务|Rail services
+4883 港口服务|Port services
+4884 公路服务|Road services
+4885 货运代理|Freight forwarding
+4889 其他运输服务|Other transport services
+4921 快递|Couriers
+4922 同城配送|Local delivery
+4931 仓储|Warehousing
+5111 出版|Publishing
+5112 软件|Software
+5121 影视制作|Film and video
+5151 广播电视|Radio and television
+5152 有线电视频道|Cable channels
+5173 电信|Telecoms
+5182 云计算和数据中心|Hosting and data centers
+5191 互联网平台和搜索|Internet platforms and search
+5211 中央银行|Central banking
+5222 信用卡和贷款公司|Card and loan companies
+5223 贷款中介|Loan brokers
+5231 证券公司和投行|Brokers and investment banks
+5239 资产管理|Asset management
+5241 保险公司|Insurance companies
+5242 保险代理|Insurance agencies
+5311 房东和出租管理|Property leasing
+5312 房产中介|Estate agents
+5321 租车|Car rental
+5322 日用品出租|Consumer goods rental
+5324 机械设备出租|Machinery rental
+5331 特许权和专利授权|Franchising and licensing
+5411 律师事务所|Law firms
+5412 会计师事务所|Accounting firms
+5413 建筑和工程设计|Architecture and engineering
+5414 设计|Design
+5415 IT 服务|IT services
+5416 管理咨询|Consulting
+5417 科研机构|Research labs
+5418 广告和公关|Advertising and PR
+5419 其他专业服务|Other professional services
+5511 企业总部|Company head offices
+5611 办公行政服务|Office administration
+5612 设施管理|Facilities support
+5614 呼叫中心和催收|Call centers and collections
+5615 旅行社和订票|Travel agencies and booking
+5616 安保|Security services
+5617 保洁和园艺|Cleaning and landscaping
+5619 会展和包装服务|Trade shows and packaging
+5621 垃圾清运|Waste collection
+5622 垃圾处理|Waste disposal
+5629 环境修复|Environmental clean-up
+6112 社区学院|Community colleges
+6113 大学|Universities
+6114 商业和电脑培训|Business and computer training
+6116 兴趣和语言培训|Arts, sports and language schools
+6117 教育服务|Education support
+6214 门诊中心|Outpatient centers
+6215 医学检验|Medical labs
+6216 上门护理|Home health care
+6219 其他医疗服务|Other health services
+6221 综合医院|General hospitals
+6222 精神专科医院|Psychiatric hospitals
+6223 专科医院|Specialist hospitals
+6242 社区救助|Food and housing relief
+7111 演出团体|Performing arts companies
+7112 职业体育|Professional sports
+7113 演出和赛事主办|Event promoters
+7114 艺人经纪|Talent agents
+7115 独立艺术家|Independent artists
+7121 博物馆和景点|Museums and historic sites
+7131 主题公园|Theme parks
+7132 赌场|Casinos
+7139 高尔夫、滑雪和健身|Golf, skiing and gyms
+7211 酒店|Hotels
+7212 露营地|Campgrounds
+7213 员工宿舍和寄宿|Boarding houses
+7224 酒吧|Bars

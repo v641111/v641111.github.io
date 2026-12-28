@@ -1,0 +1,40 @@
+L 得州首府，十年里靠科技公司搬迁涨得最猛，2022 年之后也跌得最明显。音乐现场、烤肉和泉水是它的招牌。 | The Texas capital rose fastest on a decade of tech moves and has fallen hardest since 2022. Live music, barbecue and spring-fed swimming are its signature.
+I 奥斯汀是州政府和得州大学所在地，1980 年代起戴尔和芯片厂带来工程师，后来苹果、特斯拉、甲骨文也来了。得州没有个人所得税，但房产税高，买房要一起算。 | Austin has the state government and the University of Texas. Dell and the chip plants drew engineers from the 1980s, and Apple, Tesla and Oracle followed. Texas has no income tax, but property taxes are high, so count both.
+I 科罗拉多河把城市分成南北，西边是丘陵和湖，房子贵；东边地势平，便宜也在快速翻新。 | The Colorado River splits the city. Hills and lakes to the west are expensive; the flat east side is cheaper and changing fast.
+T 1839 | 选为得州共和国首都 | 当时得州还是独立国家。 | Capital of a republic | Texas was still an independent country.
+T 1883 | 得州大学开学 | 如今有五万多学生。 | The University of Texas opens | It now has more than 50,000 students.
+T 1888 | 州议会大厦落成 | 粉红花岗岩，比华盛顿的国会大厦还高几米。 | The state capitol | Pink granite, and a few feet taller than the one in Washington.
+T 1984 | 戴尔从宿舍起步 | 迈克尔·戴尔在得州大学宿舍里组装电脑卖。 | Dell starts in a dorm | Michael Dell sold computers from his room at the university.
+T 1987 | 第一届西南偏南 | 现在是全球最大的音乐、电影和科技节之一。 | The first South by Southwest | Now one of the biggest music, film and tech festivals anywhere.
+T 2021 | 特斯拉总部搬来 | 超级工厂在城东南，第二年投产。 | Tesla moves its headquarters | The Gigafactory southeast of town opened the next year.
+T 2022 | 房价见顶 | 疫情期间涨了六成多，之后新房大量交付，价格一路回落。 | House prices peak | They had climbed more than 60% in the pandemic; then a wave of new homes arrived and prices slid.
+E 芯片和电子 | 三星、恩智浦、英飞凌都有工厂，AMD、苹果和 Arm 有设计团队。三星在北边的泰勒镇投资数百亿美元建新厂。 | Chips and electronics | Samsung, NXP and Infineon have plants here, and AMD, Apple and Arm have design teams. Samsung is spending tens of billions on a new site in Taylor, to the north.
+E 软件和互联网 | 戴尔在圆石城，甲骨文、Indeed 在奥斯汀，苹果的园区是加州以外最大的之一。 | Software and internet | Dell is in Round Rock, Oracle and Indeed have large Austin offices, and Apple's campus is among its biggest outside California.
+E 汽车 | 特斯拉超级工厂造 Model Y 和 Cybertruck，2025 年起在城里跑无人出租车。 | Cars | Tesla's Gigafactory builds the Model Y and Cybertruck, and its robotaxis have run in the city since 2025.
+E 州政府和大学 | 科技行业裁员时，这两块仍然稳定，托住租房需求。 | State government and the university | Steady when tech is not, and a floor under rental demand.
+G 西边的丘陵 | The western hills
+A 西湖山 | West Lake Hills | 78746 | West Lake Hills, Texas | 伊恩斯学区全州拔尖，看得到市区和湖，是奥斯汀最贵的一带。 | The Eanes school district is among the best in Texas, with views of downtown and the lake. The most expensive side of Austin.
+A 塔里敦 | Tarrytown | 78703 | Tarrytown, Austin, Texas | 市中心西边的老富人区，大树、老房子，走几分钟到湖边。 | Old money just west of downtown, with big trees and older houses near the lake.
+A 莱克韦和蜂洞 | Lakeway and Bee Cave | 78738 78734 | Lakeway, Texas | 特拉维斯湖边，高尔夫社区和新房多，学区好。 | By Lake Travis, with golf communities, newer homes and good schools.
+G 市区 | In town
+A 市中心和雨街 | Downtown and Rainey Street | 78701 | Downtown Austin | 高层公寓这几年大量落成，走路到湖边步道和酒吧。 | Many new condo towers, within a walk of the lake path and the bars.
+A 南国会 | South Congress | 78704 | South Congress | 过河往南，小店、食品车和现场音乐最集中，游客也多。 | South of the river, thick with small shops, food trucks and live music.
+A 穆勒和东区 | Mueller and the East Side | 78723 78702 | Mueller Community | 穆勒是老机场改建的步行社区，东区是翻新最快的老街区。 | Mueller is a walkable district on the old airport; the East Side is changing fastest.
+G 北边学区和公司 | Schools and offices to the north
+A 雪松公园和利安德 | Cedar Park and Leander | 78613 78641 | Cedar Park, Texas | 新房多，学区好，价格比西湖低很多，利安德有通勤火车。 | New homes and good schools for far less than West Lake, with a commuter train from Leander.
+A 圆石城 | Round Rock | 78681 78664 78665 | Round Rock, Texas | 戴尔总部所在地，家庭友好，房价适中。 | Home of Dell, family friendly and moderately priced.
+A 斯派斯伍德和阿伯勒塔姆 | Northwest Hills | 78759 78750 78731 | Arboretum, Austin, Texas | 离苹果园区和公司近，安德森高中和韦斯特伍德高中学区，华人和印度裔工程师多。 | Close to Apple's campus, in the Anderson and Westwood High districts, with many Chinese and Indian engineers.
+F 烟熏牛胸肉 | Smoked brisket | 橡木慢烤十几个小时，外层焦黑、里面多汁，要早点去排队。 | Cooked over oak for half a day, black outside and juicy within. Queue early. | Franklin Barbecue；洛克哈特镇 | Franklin Barbecue, or the town of Lockhart | Barbecue in Texas
+F 早餐塔可 | Breakfast tacos | 软面饼包鸡蛋、土豆、培根和芝士，几块钱一个。 | Eggs, potato, bacon and cheese in a soft tortilla for a few dollars. | 街边食品车 | Food trucks | Breakfast burrito
+F 奎索芝士酱 | Chile con queso | 融化的芝士加辣椒，配玉米片，得州墨西哥菜的开场。 | Melted cheese with chillies and a basket of chips, the start of any Tex-Mex meal. | Matt's El Rancho | Matt's El Rancho | Chile con queso
+F 现场音乐配啤酒 | A beer and a band | 奥斯汀自称“世界现场音乐之都”，一周七晚都有演出。 | The self-styled Live Music Capital of the World has shows every night. | 第六街、红河街 | Sixth Street and Red River | Sixth Street (Austin, Texas)
+P 巴顿泉 | Barton Springs | 天然泉水泳池，全年水温约 20 度。 | A spring-fed pool that stays near 68°F all year. | Barton Springs
+P 州议会大厦 | Texas State Capitol | 免费参观，草坪上能看到市区。 | Free to visit, with downtown beyond the lawns. | Texas State Capitol
+P 国会大道桥蝙蝠 | The Congress Avenue bats | 三月到十月，傍晚约 150 万只蝙蝠从桥下飞出来。 | From March to October some 1.5 million bats pour out from under the bridge at dusk. | Ann W. Richards Congress Avenue Bridge
+P 伯德夫人湖 | Lady Bird Lake | 环湖步道约 16 公里，跑步、划船都行。 | A ten-mile loop to run, cycle or paddle. | Lady Bird Lake
+P 邦内尔山 | Mount Bonnell | 爬百来级台阶看河谷日落。 | A hundred or so steps up to a sunset over the river. | Mount Bonnell
+P 汉密尔顿池 | Hamilton Pool | 半塌的石灰岩洞和瀑布，开车四十多分钟，要预约。 | A collapsed grotto with a waterfall, 45 minutes out. Book ahead. | Hamilton Pool Preserve
+S 口碑最好的是伊恩斯、莱克特拉维斯和圆石城几个独立学区，和奥斯汀学区分开，房价差别也跟着学区线走。 | Eanes, Lake Travis and Round Rock run their own well-regarded districts, separate from Austin's, and prices follow the lines.
+H 得州大学塔楼 | The University of Texas tower | Main Building (University of Texas at Austin)
+H 特斯拉超级工厂 | Tesla's Gigafactory | Gigafactory Texas
+H 国会大道 | Congress Avenue | Congress Avenue Historic District (Austin, Texas)

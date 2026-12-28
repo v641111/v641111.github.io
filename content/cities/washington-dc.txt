@@ -1,0 +1,42 @@
+L 美国首都，联邦政府和承包商让收入一直很稳。博物馆大多免费，春天看樱花。 | The capital. The federal government and its contractors keep incomes steady, most museums are free, and the cherry trees flower in spring.
+I 华盛顿特区不属于任何一个州，都市区跨着弗吉尼亚北部和马里兰。很多人在特区上班，住在阿灵顿、费尔法克斯或贝塞斯达，坐地铁往返。 | The District belongs to no state, and the metro stretches into northern Virginia and Maryland. Many people work in the city and live in Arlington, Fairfax or Bethesda, riding the Metro.
+I 三地的税和学区都不一样。弗吉尼亚学区好、公司多，马里兰离国立卫生研究院近，特区内走路方便但房子小。 | Taxes and schools differ on each side. Virginia has the companies and strong districts, Maryland is close to the National Institutes of Health, and the city itself is walkable but short on space.
+T 1790 | 选址建都 | 国会同意在波托马克河边建新首都，由华盛顿亲自选地。 | A site for the capital | Congress agreed to build on the Potomac, and George Washington chose the spot.
+T 1800 | 政府搬来 | 国会和总统从费城迁到这里。 | The government arrives | Congress and the president moved from Philadelphia.
+T 1814 | 英军火烧白宫 | 第二次独立战争期间，白宫和国会大厦被烧。 | The British burn the White House | The Capitol went up too, in the War of 1812.
+T 1846 | 史密森学会成立 | 靠一位英国科学家的遗产建起来，如今有 21 座博物馆。 | The Smithsonian is founded | An English scientist's bequest grew into 21 museums.
+T 1912 | 樱花树从东京运来 | 三千多棵，种在潮汐湖边。 | The cherry trees arrive | More than 3,000 came from Tokyo and were planted by the Tidal Basin.
+T 1963 | 我有一个梦想 | 马丁·路德·金在林肯纪念堂前演讲，约 25 万人参加。 | I have a dream | Martin Luther King Jr. spoke at the Lincoln Memorial to about 250,000 people.
+T 1976 | 地铁通车 | 站内的混凝土拱顶成了城市标志。 | The Metro opens | Its vaulted concrete stations became a landmark.
+T 2018 | 亚马逊选中阿灵顿 | 第二总部带来新公寓和涨价预期。 | Amazon picks Arlington | Its second headquarters brought new towers and higher hopes for prices.
+E 联邦政府 | 几十万人直接为联邦政府工作，收入稳、福利好。2025 年起大规模裁减联邦雇员，这一块不再像过去那样铁饭碗。 | Federal government | Hundreds of thousands work for it directly on steady pay. The deep federal job cuts that began in 2025 have made that less certain than it was.
+E 国防和政府承包商 | 洛克希德·马丁、诺斯罗普·格鲁曼、通用动力、RTX 的总部都在这里，靠近五角大楼。 | Defence and contractors | Lockheed Martin, Northrop Grumman, General Dynamics and RTX are all based here, near the Pentagon.
+E 数据中心 | 弗吉尼亚的劳登县是世界上数据中心最密的地方，AI 带来的扩建让电力和土地都紧张。 | Data centers | Loudoun County, Virginia, has the densest cluster in the world, and the AI build-out is straining both land and power.
+E 律师、游说和国际组织 | K 街的律所和游说公司、世界银行、国际货币基金组织和各国使馆，撑起高薪服务业。 | Law, lobbying and world bodies | The firms of K Street, the World Bank, the IMF and the embassies support a well-paid service economy.
+G 特区内 | In the District
+A 乔治城 | Georgetown | 20007 | Georgetown (Washington, D.C.) | 比首都还老的港口小镇，砖房、运河和名店街，乔治城大学也在这里。没有地铁站。 | A port town older than the capital, with brick houses, a canal, smart shops and Georgetown University. It has no Metro station.
+A 卡洛拉马和克利夫兰公园 | Kalorama and Cleveland Park | 20008 | Kalorama (Washington, D.C.) | 使馆和前总统的宅邸区，奥巴马一家离开白宫后就住这里。 | Embassies and former presidents. The Obamas moved here after the White House.
+A 国会山 | Capitol Hill | 20003 20002 | Capitol Hill | 国会大厦东边成片的 19 世纪排屋，周末逛东方市场。 | Rows of 19th-century houses east of the Capitol, with Eastern Market at weekends.
+G 弗吉尼亚 | Virginia
+A 麦克莱恩 | McLean | 22101 22102 | McLean, Virginia | 弗吉尼亚北部最贵的一片，住着议员、外交官和承包商高管，兰利高中学区有名。中央情报局总部就在旁边。 | The most expensive part of northern Virginia, home to members of Congress, diplomats and contractors, with the CIA next door and the Langley High district.
+A 大瀑布镇 | Great Falls | 22066 | Great Falls, Virginia | 地块常在两英亩以上，靠近波托马克河大瀑布。 | Lots often run past two acres, close to the falls on the Potomac.
+A 阿灵顿 | Arlington | 22201 22207 22202 | Arlington County, Virginia | 过河就是五角大楼和亚马逊第二总部，地铁沿线是公寓，北边 22207 是独栋。 | Over the river, with the Pentagon and Amazon's second headquarters. Apartments follow the Metro; 22207 to the north has the houses.
+G 马里兰 | Maryland
+A 贝塞斯达和切维蔡斯 | Bethesda and Chevy Chase | 20814 20815 20816 20817 | Bethesda, Maryland | 国立卫生研究院所在地，居民学历极高，坐红线进城。 | Home of the National Institutes of Health, with some of the best-educated residents in the US and the Red Line into town.
+A 波托马克 | Potomac | 20854 | Potomac, Maryland | 大宅区，丘吉尔高中和沃顿高中学区好，华人家庭多。 | Large houses, the Churchill and Wootton High districts, and many Chinese families.
+G 华人多的地方 | Largest Chinese communities
+A 罗克维尔 | Rockville | 20850 20852 20855 | Rockville, Maryland | 马里兰的中餐馆和华人超市大多在罗克维尔大道一带，学区也不错。 | Most of Maryland's Chinese restaurants and supermarkets are along Rockville Pike, and the schools are good.
+F 半熏肠 | Half-smoke | 半牛半猪的烟熏香肠，浇辣肉酱，特区自己的热狗。 | A smoked beef and pork sausage under chili, the District's own hot dog. | Ben's Chili Bowl，1958 年开业 | Ben's Chili Bowl, since 1958 | Half-smoke
+F 埃塞俄比亚菜 | Ethiopian food | 这里有全美最大的埃塞俄比亚社区，用酸味软饼卷着炖菜吃。 | The largest Ethiopian community in the US lives here. Stews are scooped up with sour flatbread. | U 街和银泉市 | U Street and Silver Spring | Ethiopian cuisine
+F 马里兰蟹饼和清蒸蓝蟹 | Blue crab | 切萨皮克湾的蓝蟹，撒老湾香料蒸，拿木锤敲着吃。 | Chesapeake blue crabs steamed with Old Bay and cracked with a mallet. | 韦夫码头 | The Wharf | Chesapeake blue crab
+F 曼波酱炸鸡翅 | Wings with mumbo sauce | 甜辣番茄味的蘸酱，来自特区的外卖小店。 | A sweet, tangy red sauce from the city's carry-outs. | 街边外卖店 | Neighborhood carry-outs | Mumbo sauce
+P 国家广场 | The National Mall | 从国会大厦到林肯纪念堂约三公里，纪念碑晚上亮灯也好看。 | Two miles from the Capitol to the Lincoln Memorial. The monuments are lovely lit up at night. | National Mall
+P 国家航空航天博物馆 | Air and Space Museum | 有莱特兄弟的飞机和阿波罗 11 号指令舱，免费但要预约。 | The Wright Flyer and the Apollo 11 command module. Free, with timed passes. | National Air and Space Museum
+P 国家美术馆 | National Gallery of Art | 免费，藏有美洲唯一一幅公开展出的达·芬奇油画。 | Free, with the only Leonardo painting on public view in the Americas. | National Gallery of Art
+P 潮汐湖樱花 | The Tidal Basin | 三月底到四月初开花，清晨去人少。 | The cherries flower in late March or early April. Go at dawn. | Tidal Basin
+P 国会图书馆 | Library of Congress | 世界最大的图书馆之一，主阅览室的穹顶值得看。 | One of the largest libraries in the world, worth it for the main reading room alone. | Library of Congress
+P 弗农山庄 | Mount Vernon | 华盛顿的故居，在波托马克河边，开车半小时。 | George Washington's house on the Potomac, half an hour away. | Mount Vernon
+S 费尔法克斯县和蒙哥马利县的公立学区都很大、水平高。托马斯·杰斐逊科技高中要考核录取，常被排在全美公立高中前列。 | Fairfax and Montgomery counties run large, strong public systems. Thomas Jefferson High School for Science and Technology admits by application and often ranks near the top nationally.
+H 美国国会大厦 | The Capitol | United States Capitol
+H 林肯纪念堂，马丁·路德·金在这里演讲 | The Lincoln Memorial, where Dr King spoke | Lincoln Memorial
+H 1976 年通车的地铁 | The Metro, open since 1976 | Washington Metro

@@ -398,36 +398,3 @@ def hub_html(zh, p, d):
           f'<div class="re-card"><h3>{T(zh, "预测涨得最多", "Forecast to rise most")}</h3>{lst(sorted(fc, key=lambda m: -m[17])[:8], fore)}</div>'
           f'<div class="re-card"><h3>{T(zh, "预测跌得最多", "Forecast to fall most")}</h3>{lst(sorted(fc, key=lambda m: m[17])[:8], fore)}</div></div>')
     return h
-
-
-def metro_html(zh, p, d, m, det, nm, c, v):
-    """what it takes to buy here, whether renting wins, and how the market leans"""
-    h, rate, sl = "", d["mort_last"][1], m[12]
-    if c and c["tax"]:
-        mo = monthly(c["hv"], 0.2 * c["hv"], rate, c["tax"])
-        need = income_needed(c["hv"], rate, c["tax"])
-        s = T(zh, f"按今天 {rate:.2f}% 的房贷利率、首付两成，买一套 {usd(c['hv'])} 的典型房，月供、房产税和保险每月约 <b>{usd(round(mo, -1))}</b>，税前年收入要到 <b>{usd(round(need, -2))}</b> 才比较稳妥。当地家庭收入中位数是 {usd(c['inc'])}。",
-              f"At today's {rate:.2f}% mortgage rate with 20% down, a typical {usd(c['hv'])} home costs about <b>{usd(round(mo, -1))}</b> a month in payment, property tax and insurance, which takes a pre-tax income of <b>{usd(round(need, -2))}</b> to carry comfortably. The local median household income is {usd(c['inc'])}.")
-        if v:
-            s += T(zh, f"换成租，典型{dict(s='独立屋', c='公寓', a='')[v['k']]}月租 {usd(v['r'])}；" + (f"住满 <b>{v['year']} 年</b>以上，买才比租划算。" if v["year"] else "按默认假设，<b>30 年内都是租更划算</b>。"),
-                   f" Rent for a typical {dict(s='house', c='apartment', a='home')[v['k']]} is {usd(v['r'])}; " + (f"buying beats renting if you stay <b>{v['year']} years</b> or more." if v["year"] else "on the default assumptions <b>renting stays ahead for 30 years</b>."))
-        h += h2(T(zh, f"在{esc(nm)}买得起吗", f"Can you afford {esc(nm)}?")) + f'<p class="zx-need">{s}</p>'
-        h += (f'<p class="rt-links"><a href="{p}{TOOLS[0]}">{T(zh, "按我的收入算 →", "Use my income →")}</a>' + (f'<a href="{p}{TOOLS[1]}?city={sl}">{T(zh, "买还是租，改成我的数字 →", "Rent or buy, with my numbers →")}</a>' if v else "")
-              + f'<a href="{p}{TOOLS[2]}?c={sl}">{T(zh, "和别的城市对比 →", "Compare with another city →")}</a></p>')
-    ht, fc = det["heat"], m[17]
-    if ht:
-        def kp(label, big, sub, k=""):
-            return f'<div><small>{label}</small><b class="{k}">{big}</b><span>{sub}</span></div>'
-        h += h2(T(zh, "市场冷热", "How hot is the market"), T(zh, "冷热指数 0 到 100，越低买家越好还价。", "Heat runs from 0 to 100; the lower it is, the more room buyers have."))
-        h += '<div class="re-kp">' + kp(T(zh, "冷热指数", "Heat index"), ht[1], f'{heat_name(ht[1], zh)}{"" if ht[2] is None else T(zh, f" · 一年前 {ht[2]}", f" · {ht[2]} a year ago")}')
-        if fc is not None:
-            h += kp(T(zh, "未来一年预测", "One-year forecast"), pct(fc), T(zh, f"全美 {pct(d['fc'][1])}，到 {month_label(d['fc'][0], zh)}", f"US {pct(d['fc'][1])}, to {month_label(d['fc'][0], zh)}"), cls(fc))
-        if det["stl"]:
-            h += kp(T(zh, "成交价 ÷ 挂牌价", "Sale price ÷ list price"), f'{det["stl"][1]:.1f}%', T(zh, "低于 100% 说明多数能还价" if det["stl"][1] < 100 else "高于 100% 说明常要加价", "under 100% means buyers get discounts" if det["stl"][1] < 100 else "over 100% means bidding up"))
-        if det["above"]:
-            h += kp(T(zh, "加价成交的占比", "Sold above list"), f'{det["above"][1]:.0f}%', T(zh, f"一年前 {det['above'][2]:.0f}%", f"{det['above'][2]:.0f}% a year ago") if det["above"][2] is not None else month_label(det["above"][0], zh))
-        if c and c["tax"]:
-            a = det["acs"]
-            h += kp(T(zh, "房产税", "Property tax"), f'{c["tax"]:.2f}%', T(zh, f"中位数每年 {usd(a[1])}{' 以上' if c['top'] else ''}", f"median {usd(a[1])}{'+' if c['top'] else ''} a year"))
-        h += "</div>"
-    return h

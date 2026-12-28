@@ -1,0 +1,43 @@
+L 电影和电视之都，城市摊得很开，出门基本靠开车。海边、山上和圣盖博谷，是三种完全不同的生活。 | The capital of film and television, spread so wide that most trips are by car. The beach, the hills and the San Gabriel Valley are three different lives.
+I 洛杉矶市只是洛杉矶县 88 座城市里最大的一座，比弗利山庄、圣莫尼卡、帕萨迪纳都是独立的城市。都市区还包括南边的橙县，尔湾就在那里。 | The City of Los Angeles is only the largest of 88 cities in its county: Beverly Hills, Santa Monica and Pasadena all govern themselves. The metro also includes Orange County to the south, home of Irvine.
+I 这里没有单一的市中心。工作散在下城、世纪城、好莱坞、伯班克、圣莫尼卡和尔湾，所以住哪里先看在哪里上班，十几公里的路早晚高峰可能要开一个小时。 | There is no single center. Jobs are scattered across Downtown, Century City, Hollywood, Burbank, Santa Monica and Irvine, so where you live starts with where you work: ten miles can take an hour at rush hour.
+T 1781 | 西班牙人建村 | 44 个定居者在河边落脚，这里原来住着通瓦人。 | A Spanish pueblo | Forty-four settlers founded it by the river, on Tongva land.
+T 1850 | 加州建州 | 美墨战争后归美国，同一年洛杉矶设市。 | California joins the union | Los Angeles became a city the same year.
+T 1892 | 发现石油 | 市区打出油井，几十年里加州是产油大户。 | Oil is struck | Wells went up in the city itself.
+T 1913 | 引水渠通水 | 从三百多公里外的欧文斯谷调水，城市才长得大。 | The aqueduct opens | Water from the Owens Valley, over 200 miles away, let the city grow.
+T 1923 | 好莱坞标志立起 | 原来是一个楼盘广告，写的是 Hollywoodland。 | The Hollywood sign | It began as a property advert reading Hollywoodland.
+T 1932 | 第一次办奥运 | 1984 年又办一次，2028 年是第三次。 | The first Olympics | Again in 1984, with a third in 2028.
+T 1994 | 北岭地震 | 6.7 级，此后老房子抗震改造越来越严。 | The Northridge earthquake | Magnitude 6.7. Retrofit rules have tightened since.
+T 2025 | 帕利塞德和伊顿大火 | 1 月两场山火烧毁一万多栋建筑，买山边的房子先问保险。 | The Palisades and Eaton fires | In January they destroyed more than 10,000 buildings. Ask about insurance before buying near the hills.
+E 影视娱乐 | 迪士尼、华纳兄弟、环球、派拉蒙和索尼的片场都在这里，奈飞在好莱坞也有大片办公楼。流媒体收缩和外地减税让拍摄量这几年下降不少。 | Film and television | Disney, Warner Bros., Universal, Paramount and Sony all have their studios here, and Netflix has a large base in Hollywood. Fewer streaming orders and tax breaks elsewhere have cut local filming in recent years.
+E 港口和贸易 | 洛杉矶港和长滩港挨在一起，是全美最大的集装箱港口群，大量中国商品从这里进美国，带动了内陆的仓储和卡车运输。 | Ports and trade | The neighboring ports of Los Angeles and Long Beach form the largest container complex in the country. Much of what the US buys from China lands here, feeding warehouses and trucking inland.
+E 航天和国防 | 从二战造飞机开始积累起来的行业。SpaceX 在霍桑起家，诺斯罗普格鲁曼、波音在南湾都有大厂。 | Aerospace and defence | An industry that dates from wartime plane building. SpaceX grew up in Hawthorne, and Northrop Grumman and Boeing have large plants in the South Bay.
+E 时装、玩具和消费品 | 美国成衣制造最集中的地方，下城有整片服装区。美泰的总部在埃尔塞贡多。 | Clothes, toys and consumer brands | The largest cluster of garment making in the US, with its own district downtown. Mattel is based in El Segundo.
+G 西区和海边 | Westside and the coast
+A 比弗利山庄 | Beverly Hills | 90210 90211 90212 | Beverly Hills, California | 独立城市，有自己的警察和学区。日落大道以北是大宅，南边平地上房子小一些，也有公寓。 | Its own city with its own police and schools. Estates lie north of Sunset Boulevard; the flats to the south have smaller houses and apartments.
+A 贝莱尔和布伦特伍德 | Bel Air and Brentwood | 90077 90049 | Bel Air, Los Angeles | 盖蒂中心两边的山坡，大宅藏在弯路和围墙后面，靠近加州大学洛杉矶分校。山火风险要考虑。 | The hills on either side of the Getty Center, with large houses behind walls and close to UCLA. Wildfire risk is part of the price.
+A 圣莫尼卡 | Santa Monica | 90402 90403 90405 | Santa Monica, California | 能走路到海边的城市，北边 90402 最贵。科技公司多，外号“硅滩”。 | A walkable city on the beach; the north end, 90402, is the most expensive. Enough tech firms to earn the name Silicon Beach.
+A 马里布 | Malibu | 90265 | Malibu, California | 沿太平洋排开三十多公里的海边房子。2025 年 1 月的大火烧掉了东段不少海景房。 | A strip of beach houses more than 20 miles long. The fire of January 2025 took many of the homes at its eastern end.
+A 曼哈顿海滩 | Manhattan Beach | 90266 | Manhattan Beach, California | 南湾最贵的海滩城，学区好，离机场和航天公司近。 | The most expensive of the South Bay beach towns, with good schools and a short drive to the airport and the aerospace firms.
+G 橙县 | Orange County
+A 纽波特海滩 | Newport Beach | 92660 92661 92657 | Newport Beach, California | 橙县最富的城市之一，港湾里停满游艇，南端的 92657 是全美最贵的邮编之一。 | One of the richest cities in Orange County, built around a yacht harbor. ZIP code 92657 at the south end is among the most expensive in the US.
+A 尔湾 | Irvine | 92602 92603 92618 92620 | Irvine, California | 从 1960 年代起按规划建起来的城市，学区好、治安好、新房多，亚裔是最大的族群，华人买家很多。 | Laid out from the 1960s on one master plan: good schools, low crime and plenty of new homes. Asian Americans are its largest group.
+G 圣盖博谷 | San Gabriel Valley
+A 圣马力诺 | San Marino | 91108 | San Marino, California | 亨廷顿图书馆所在地，全是独栋，不许盖公寓。学区拔尖，华人家庭占很大比例。 | Home of the Huntington Library, all detached houses and no apartments, with top schools and many Chinese families.
+A 阿凯迪亚 | Arcadia | 91006 91007 | Arcadia, California | 圣盖博谷的华人富裕城市，很多老平房被推倒重建成大宅。圣安妮塔购物中心里中餐馆不少。 | A well-off, heavily Chinese city where many old ranch houses have been rebuilt as large new ones.
+A 蒙特利公园和阿罕布拉 | Monterey Park and Alhambra | 91754 91755 91801 91803 | Monterey Park, California | 1970 年代起，台湾和香港移民在蒙特利公园聚居，有“小台北”之称。这一带中文够用，价格也比周边低。 | Immigrants from Taiwan and Hong Kong settled here from the 1970s and it was nicknamed Little Taipei. You can live in Chinese, for less than in the towns around it.
+F 街头塔可 | Street tacos | 小玉米饼托着现切的烤肉，撒洋葱和香菜。旋转烤肉 al pastor 最出名。 | Small corn tortillas with meat sliced to order, onion and coriander. Al pastor, shaved off a spit, is the one to try. | 晚上路边的塔可车 | Trucks and stands, after dark | Taco
+F 法式蘸汁三明治 | French dip | 烤牛肉夹法棍，蘸着肉汁吃。洛杉矶两家百年老店都说是自己发明的。 | Roast beef on a roll dipped in its juices. Two century-old Los Angeles restaurants both claim to have invented it. | Philippe the Original，1908 年开业 | Philippe the Original, since 1908 | French dip
+F 圣盖博谷中餐 | San Gabriel Valley Chinese | 很多人认为是全美最好的中餐聚集地，川菜、粤式点心、台湾小吃、西安面食都有。 | Often called the best Chinese food in the country: Sichuan, dim sum, Taiwanese snacks and Xi'an noodles. | 蒙特利公园、圣盖博、阿罕布拉 | Monterey Park, San Gabriel and Alhambra | Dim sum
+F 韩国烤肉 | Korean barbecue | 洛杉矶有全美最大的韩国城，很多店营业到后半夜。 | Los Angeles has the largest Koreatown in the US, and many places stay open past midnight. | 威尔希尔大道附近的韩国城 | Koreatown, near Wilshire Boulevard | Korean barbecue
+F 双层芝士汉堡 | A double cheeseburger | 1948 年从鲍德温公园起家的 In-N-Out，菜单几十年没怎么变，还有“隐藏菜单”。 | In-N-Out started in Baldwin Park in 1948 and has barely changed its menu since, apart from the secret one. | In-N-Out，到处都有 | In-N-Out, everywhere | In-N-Out Burger
+P 格里菲斯天文台 | Griffith Observatory | 1935 年开放，免费参观，看好莱坞标志和全城夜景的最佳位置。 | Free since 1935, with the best view of the Hollywood sign and the city lights. | Griffith Observatory
+P 盖蒂中心 | The Getty Center | 山顶上的美术馆，门票免费，停车收费。有梵高的《鸢尾花》。 | A hilltop art museum. Entry is free, parking is not. Van Gogh's Irises hangs here. | Getty Center
+P 圣莫尼卡码头 | Santa Monica Pier | 1909 年开放，66 号公路的终点标志就在码头上，可以坐太阳能摩天轮。 | Open since 1909, with the End of the Trail sign for Route 66 and a solar-powered Ferris wheel. | Santa Monica Pier
+P 迪士尼乐园 | Disneyland | 1955 年开业，世界上第一座迪士尼乐园，在橙县的阿纳海姆。 | The first Disney park, open in Anaheim since 1955. | Disneyland
+P 亨廷顿图书馆 | The Huntington | 图书馆、美术馆和植物园合在一起，里面的流芳园是中国境外最大的中式园林之一。 | A library, gallery and botanical garden in one. Its Garden of Flowing Fragrance is among the largest Chinese gardens outside China. | Huntington Library
+P 环球影城 | Universal Studios Hollywood | 真正在用的片场加主题公园，坐小火车看拍摄布景。 | A theme park on a working studio lot, with a tram tour of the sets. | Universal Studios Hollywood
+S 公立学区差别很大。圣马力诺、阿凯迪亚、尔湾和比弗利山庄都是独立学区，不属于洛杉矶联合学区，这也是房价差距的一大原因。 | Public schools vary a lot. San Marino, Arcadia, Irvine and Beverly Hills run their own districts, separate from Los Angeles Unified, and that explains much of the gap in house prices.
+H 好莱坞标志，1923 年立起 | The Hollywood sign, up since 1923 | Hollywood Sign
+H 1932 和 1984 年奥运会的主体育场 | The Coliseum, main stadium in 1932 and 1984 | Los Angeles Memorial Coliseum
+H 1913 年通水的引水渠 | The aqueduct of 1913 | Los Angeles Aqueduct

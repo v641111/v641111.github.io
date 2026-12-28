@@ -1,0 +1,39 @@
+L 沙漠里长出来的大城市，台积电的工厂让它成了芯片重镇。冬天舒服，夏天四十多度。 | A big city grown out of the desert, now a chip town thanks to TSMC. Winters are lovely; summers run past 110°F.
+I 都市区当地人叫“山谷”，包括斯科茨代尔、坦佩、钱德勒、梅萨和吉尔伯特，路是整齐的棋盘格。房子多是一层带车库和泳池，新房多，涨跌也比较猛。 | Locals call it the Valley: Scottsdale, Tempe, Chandler, Mesa and Gilbert on one regular grid. Houses are mostly single-storey with garages and pools, building is brisk, and prices swing.
+I 水和高温是长期话题。冬天有大批北方来的“雪鸟”过来住几个月。 | Water and heat are the long-term questions. In winter the snowbirds arrive from the north for a few months.
+T 1868 | 重挖古运河 | 移民清理了霍霍坎人留下的灌溉渠，城市取名凤凰，意思是在旧文明上重生。 | Old canals, new town | Settlers cleared irrigation ditches dug by the Hohokam and named the place for a city reborn.
+T 1911 | 罗斯福大坝建成 | 有了稳定的水，农业和人口都起来。 | Roosevelt Dam | A steady supply of water brought farms and people.
+T 1912 | 亚利桑那建州 | 美国本土最后一个州。 | Arizona becomes a state | The last of the lower 48.
+T 1950 | 空调普及 | 人口从十万出头开始猛涨。 | Air conditioning | The population took off from just over 100,000.
+T 1980 | 英特尔在钱德勒建厂 | 芯片业由此扎根。 | Intel builds in Chandler | The chip industry put down roots.
+T 2008 | 房地产崩盘 | 房价从高点跌去一半多，是全美跌得最惨的城市之一。 | The housing crash | Prices more than halved from the peak, one of the worst falls in the US.
+T 2020 | 台积电宣布建厂 | 后来追加到上千亿美元，第一座工厂已经量产。 | TSMC commits | The plan has since grown past $100 billion, and the first plant is in production.
+E 芯片 | 台积电在北凤凰城，英特尔在钱德勒，封装厂和材料供应商跟着来，附近的房子和租金需求随之上升。 | Chips | TSMC is in north Phoenix and Intel in Chandler, with packagers and suppliers following, and housing demand has risen around them.
+E 金融后台 | 摩根大通、富国、美国运通在这里都有上万人的办公园区。 | Financial back offices | JPMorgan Chase, Wells Fargo and American Express all have large campuses here.
+E 医疗 | 退休人口多，班纳健康是全州最大的私人雇主，梅奥诊所在斯科茨代尔有院区。 | Health care | With so many retirees, Banner Health is the largest private employer in the state, and the Mayo Clinic has a Scottsdale campus.
+E 自动驾驶 | Waymo 最早在这里开放无人出租车，现在从机场就能叫到。 | Driverless cars | Waymo opened its first public service here, and you can hail one from the airport.
+G 富人区 | The most expensive
+A 天堂谷 | Paradise Valley | 85253 | Paradise Valley, Arizona | 骆驼背山北边的小镇，一户一英亩，全州最贵，度假酒店多。 | A town north of Camelback Mountain with one-acre lots and resorts. The most expensive in Arizona.
+A 北斯科茨代尔 | North Scottsdale | 85255 85262 85266 | Scottsdale, Arizona | 高尔夫社区和沙漠山景大宅，冬天来住的人多。 | Golf communities and desert views, with many winter residents.
+A 阿卡迪亚 | Arcadia | 85018 | Arcadia, Phoenix | 老柑橘园改成的社区，能看到骆驼背山，翻新大宅多。 | Old citrus groves under Camelback Mountain, with many rebuilt houses.
+A 比尔特莫 | Biltmore | 85016 | Camelback East, Phoenix | 1929 年开业的老酒店周围，公寓和办公楼集中。 | Around the grand hotel of 1929, with condos and offices.
+G 家庭和学区 | Families and schools
+A 钱德勒 | Chandler | 85248 85249 85286 | Chandler, Arizona | 英特尔所在地，学区好，亚洲超市集中，工程师家庭多。 | Intel's home, with good schools, Asian supermarkets and many engineers.
+A 吉尔伯特 | Gilbert | 85295 85297 85298 | Gilbert, Arizona | 四十年前还是干草小镇，现在有二十多万人，新房多、治安好。 | A hay town 40 years ago, now over 250,000 people, new and safe.
+A 北凤凰城 | North Phoenix | 85085 85083 85087 | Deer Valley, Phoenix | 台积电工厂附近，新社区和台湾餐馆都在增加。 | Near the TSMC plant, where new housing and Taiwanese restaurants are both arriving.
+G 学生和年轻人 | Students and the young
+A 坦佩 | Tempe | 85281 85283 85284 | Tempe, Arizona | 亚利桑那州立大学所在地，有轻轨和湖。南边的 85284 是独栋。 | Home of Arizona State University, with light rail and a lake. Houses are in 85284 to the south.
+F 索诺拉热狗 | Sonoran hot dog | 培根裹香肠，加豆子、番茄和蛋黄酱，边境那边传来的。 | Bacon-wrapped, with beans, tomato and mayonnaise, from over the border. | 晚上的路边摊 | Night-time stands | Sonoran hot dog
+F 炸玉米卷和绿辣椒 | Chimichanga | 整个炸过的卷饼，亚利桑那好几家餐馆都说是自己发明的。 | A deep-fried burrito that several Arizona restaurants claim to have invented. | Macayo's 等老店 | Macayo's and other old places | Chimichanga
+F 纳瓦霍炸饼 | Fry bread | 原住民的炸面饼，抹蜂蜜或盖肉豆。 | Native American fried dough, with honey or beans and meat. | The Fry Bread House | The Fry Bread House | Frybread
+F 木烤披萨 | Wood-fired pizza | 获过大奖的一家小店，把这里变成披萨爱好者的目的地。 | One prize-winning shop made this a place pizza lovers travel to. | Pizzeria Bianco | Pizzeria Bianco | Pizza
+P 骆驼背山 | Camelback Mountain | 市区里的山，日出前去爬，夏天高温时会关闭步道。 | A mountain in the middle of town. Start before dawn; trails close in extreme heat. | Camelback Mountain
+P 沙漠植物园 | Desert Botanical Garden | 几万株仙人掌，春天开花。 | Tens of thousands of cacti and succulents, in flower in spring. | Desert Botanical Garden
+P 西塔里埃森 | Taliesin West | 建筑大师赖特的冬季住所和学校，世界遗产。 | Frank Lloyd Wright's winter home and school, a World Heritage site. | Taliesin West
+P 乐器博物馆 | Musical Instrument Museum | 按国家展出上千件乐器，走到哪里听到哪里。 | Thousands of instruments by country, and you hear each as you walk up. | Musical Instrument Museum (Phoenix)
+P 塞多纳 | Sedona | 往北两小时，红色岩山和徒步。 | Red rock country two hours north. | Sedona, Arizona
+P 大峡谷 | Grand Canyon | 开车三个半小时，住一晚看日出更值。 | Three and a half hours away. Stay the night for sunrise. | Grand Canyon
+S 吉尔伯特、钱德勒、斯科茨代尔学区口碑较好。亚利桑那特许学校多，BASIS 系列常被排在全美前列。 | Gilbert, Chandler and Scottsdale districts are well regarded. Arizona has many charter schools, and the BASIS group often ranks near the top nationally.
+H 罗斯福大坝 | Roosevelt Dam | Theodore Roosevelt Dam
+H 霍霍坎人的遗址 | Ruins left by the Hohokam | Pueblo Grande Ruin and Irrigation Sites
+H 1929 年的比尔特莫酒店 | The Biltmore hotel of 1929 | Arizona Biltmore Hotel

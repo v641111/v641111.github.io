@@ -1,0 +1,41 @@
+L 美国第三大城市，靠着像海一样的密歇根湖。大城市的工作和建筑，房价却只有海岸城市的一半，代价是冬天和房产税。 | The third-largest US city, on a lake that looks like a sea. Big-city jobs and architecture for half the coastal price, paid for with winter and property tax.
+I 芝加哥市中心叫“环线”，得名于绕圈的高架轨道。北边沿湖富裕，西边和南边差别很大，有的街区治安问题多，选房要细看到街区。 | Downtown is called the Loop after the elevated tracks around it. The lakefront north of it is well off; the west and south sides vary greatly, some with serious crime, so look block by block.
+I 郊区沿着铁路线展开。北岸的几个镇是老富人区，西边的内珀维尔是中产和亚裔家庭常选的地方。 | The suburbs follow the railway lines. The North Shore is old money; Naperville to the west is a common choice for middle-class and Asian families.
+T 1837 | 芝加哥设市 | 当时只有四千多人。 | Chicago becomes a city | It had about 4,000 people.
+T 1848 | 运河和期货交易所 | 伊利诺伊密歇根运河通航，芝加哥期货交易所同年成立。 | A canal and a futures exchange | The Illinois and Michigan Canal opened and the Board of Trade was founded the same year.
+T 1871 | 芝加哥大火 | 烧掉约九平方公里，三分之一居民无家可归，重建催生了摩天楼。 | The Great Fire | It took over three square miles and left a third of residents homeless. Rebuilding gave the world the skyscraper.
+T 1885 | 第一座摩天楼 | 家庭保险大楼，10 层，用钢铁骨架。 | The first skyscraper | The Home Insurance Building: ten storeys on a metal frame.
+T 1893 | 哥伦布世博会 | 第一座摩天轮在这里转动。 | The World's Columbian Exposition | The first Ferris wheel turned here.
+T 1942 | 第一次可控核反应 | 费米在芝加哥大学的看台下完成。 | The first nuclear chain reaction | Enrico Fermi ran it under a university grandstand.
+T 1973 | 西尔斯大厦封顶 | 442 米，此后二十多年是世界最高楼，现在叫威利斯大厦。 | The Sears Tower | At 1,451 feet it was the world's tallest for over 20 years. It is now the Willis Tower.
+E 期货和金融 | 芝加哥商品交易所是全球最大的期货交易所之一，农产品、利率和股指期货都在这里定价。 | Futures and finance | CME Group runs one of the largest futures exchanges in the world. Crops, interest rates and share indexes are priced here.
+E 食品和农业 | 离玉米带近，麦当劳、卡夫亨氏、亿滋和 ADM 的总部都在这里。 | Food and farming | Close to the Corn Belt and home to McDonald's, Kraft Heinz, Mondelez and Archer Daniels Midland.
+E 铁路和物流 | 全国铁路的总枢纽，约四分之一的铁路货运经过这里，奥黑尔是全美最忙的机场之一。 | Rail and logistics | The hub of the national rail network, with about a quarter of US rail freight passing through, and O'Hare is among the busiest airports.
+E 制造和医药 | 雅培、艾伯维在北郊，卡特彼勒、迪尔的供应商遍布周边。 | Manufacturing and medicine | Abbott and AbbVie are in the northern suburbs, and suppliers to the big machinery makers are all around.
+G 市区 | In the city
+A 黄金海岸和河北区 | Gold Coast and River North | 60610 60611 60654 | Gold Coast Historic District (Chicago) | 湖边高层和 19 世纪大宅，走路到密歇根大道购物。 | Lakefront towers and 19th-century mansions, a walk from the shops of Michigan Avenue.
+A 林肯公园 | Lincoln Park | 60614 | Lincoln Park, Chicago | 红砖老房子、免费动物园和湖边步道，年轻家庭最想住的市区。 | Old brick houses, a free zoo and the lakefront path. The city neighborhood young families want most.
+A 西环 | West Loop | 60607 60661 | Near West Side, Chicago | 肉类仓库改成的餐馆街，谷歌和麦当劳都把办公室搬到这里。 | Meat warehouses turned restaurant row. Google and McDonald's both moved in.
+A 海德公园 | Hyde Park | 60637 60615 | Hyde Park, Chicago | 芝加哥大学所在地，奥巴马一家以前也住在附近。 | Home of the University of Chicago, and once of the Obamas.
+G 北岸 | The North Shore
+A 温内特卡和凯尼尔沃思 | Winnetka and Kenilworth | 60093 60043 | Winnetka, Illinois | 新特里尔高中学区，湖边大宅，《小鬼当家》里的房子就在温内特卡。 | The New Trier High district, with lakefront mansions. The Home Alone house is in Winnetka.
+A 埃文斯顿 | Evanston | 60201 60202 | Evanston, Illinois | 西北大学所在地，能走路、有地铁，房子从公寓到大宅都有。 | Home of Northwestern University: walkable, on the L, and with everything from flats to mansions.
+G 西郊 | Western suburbs
+A 欣斯代尔 | Hinsdale | 60521 | Hinsdale, Illinois | 坐火车半小时到市区，学区好，西郊最贵的镇之一。 | Half an hour by train, with good schools, and among the most expensive western suburbs.
+A 内珀维尔 | Naperville | 60540 60564 60565 | Naperville, Illinois | 治安好、学区强，房子大，华人和印度裔家庭多。 | Safe, with strong schools and large houses, and many Chinese and Indian families.
+G 华人多的地方 | Largest Chinese communities
+A 唐人街和桥港 | Chinatown and Bridgeport | 60616 60608 | Chinatown, Chicago | 全美少数还在扩大的老唐人街，居民往南搬到桥港和麦金利公园。 | One of the few old Chinatowns still growing, spilling south into Bridgeport and McKinley Park.
+F 深盘披萨 | Deep-dish pizza | 像派一样厚，芝士在下、番茄在上，烤四十多分钟。 | As deep as a pie, with cheese under the tomato and 40 minutes in the oven. | Pizzeria Uno，1943 年开业 | Pizzeria Uno, since 1943 | Chicago-style pizza
+F 芝加哥热狗 | Chicago dog | 罂粟籽面包、七种配料，不能放番茄酱。 | A poppy-seed bun, seven toppings and never ketchup. | Portillo's 或街边小店 | Portillo's, or any stand | Chicago-style hot dog
+F 意大利牛肉三明治 | Italian beef | 薄切牛肉泡在肉汁里，剧集《大熊餐厅》拍的就是它。 | Thin beef soaked in its own juices, the sandwich in the series The Bear. | Al's，小意大利 | Al's, Little Italy | Italian beef
+F 爆米花 | Popcorn | 芝士味和焦糖味混在一起，叫“芝加哥混合”。 | Cheese and caramel in one bag, the Chicago mix. | Garrett，1949 年开业 | Garrett, since 1949 | Popcorn
+P 千禧公园和云门 | Millennium Park | 2004 年开放，那颗“大豆子”能照出整条天际线。 | Open since 2004. The Bean reflects the whole skyline. | Millennium Park
+P 芝加哥艺术博物馆 | Art Institute of Chicago | 有修拉的《大碗岛的星期天下午》和霍珀的《夜游者》。 | Seurat's A Sunday on La Grande Jatte and Hopper's Nighthawks. | Art Institute of Chicago
+P 建筑游船 | The river architecture cruise | 沿芝加哥河看一百多年的摩天楼，第一次来先坐这个。 | A century of towers from the Chicago River. Do this first. | Chicago River
+P 威利斯大厦 | Willis Tower | 103 层有伸出楼外的玻璃盒子。 | Glass boxes jut out from the 103rd floor. | Willis Tower
+P 瑞格利球场 | Wrigley Field | 1914 年建，小熊队主场，外墙爬满常春藤。 | Built in 1914, home of the Cubs, with ivy on the outfield wall. | Wrigley Field
+P 菲尔德自然史博物馆 | Field Museum | 有保存最完整的霸王龙骨架之一，名叫苏。 | Home of Sue, one of the most complete T. rex skeletons known. | Field Museum of Natural History
+S 市内的公立学校差距很大，有十来所选拔制高中，沃尔特·佩顿和诺思赛德最难进。北岸的新特里尔、西郊的内珀维尔学区口碑稳定。 | City schools vary widely; about a dozen selective high schools admit by test, with Walter Payton and Northside the hardest to enter. New Trier on the North Shore and the Naperville districts are steady favourites.
+H 大火里留下来的水塔 | The Water Tower, a survivor of the fire | Chicago Water Tower
+H 1893 年世博会 | The world's fair of 1893 | World's Columbian Exposition
+H 芝加哥期货交易所大楼 | The Board of Trade building | Chicago Board of Trade Building

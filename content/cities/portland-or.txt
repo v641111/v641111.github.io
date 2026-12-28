@@ -1,0 +1,38 @@
+L 桥、咖啡、书店和自行车，城市小而舒服。英特尔和耐克在西郊，买东西没有销售税。 | Bridges, coffee, bookshops and bicycles in a city that is easy to live in. Intel and Nike are in the western suburbs, and there is no sales tax.
+I 威拉米特河把城市分成东西两边，西边是山和市中心，东边平地是一片片老街区。河北岸的温哥华市属于华盛顿州，有人住那边省所得税，再过桥来俄勒冈买东西。 | The Willamette splits the city: hills and downtown on the west bank, flat old neighborhoods on the east. Vancouver, over the Columbia, is in Washington state, where some live to avoid income tax and cross back to shop tax free.
+I 2020 年之后市中心空置多，流浪和毒品问题上过全国新闻，这几年在慢慢恢复。人口增长放慢，房价也比西雅图便宜得多。 | After 2020 downtown emptied and its homelessness and drug problems made national news; recovery has been slow. Growth has cooled, and homes cost far less than in Seattle.
+T 1845 | 抛硬币定名字 | 两个合伙人都想用家乡的名字，波特兰赢了波士顿。 | Named by a coin toss | Two partners wanted their home towns. Portland beat Boston.
+T 1905 | 刘易斯克拉克博览会 | 人口在此后几年翻倍。 | The Lewis and Clark Exposition | The population doubled in the years that followed.
+T 1948 | 范波特洪水 | 冲毁一座近两万人的战时工人城。 | The Vanport flood | It swept away a wartime town of nearly 20,000.
+T 1964 | 耐克的前身成立 | 奈特和教练鲍尔曼从卖日本跑鞋开始。 | The start of Nike | Phil Knight and his coach Bill Bowerman began by importing Japanese running shoes.
+T 1973 | 划定城市增长边界 | 俄勒冈立法限制城市往农田扩张，影响到今天的房价。 | The growth boundary | Oregon law stops cities spreading over farmland, and still shapes prices.
+T 1974 | 英特尔来到俄勒冈 | 现在最先进的研发工厂在希尔斯伯勒。 | Intel arrives | Its leading research plants are in Hillsboro.
+T 1980 | 圣海伦斯火山喷发 | 山就在东北边，火山灰落到城里。 | Mount St. Helens erupts | The volcano is just to the northeast, and ash fell on the city.
+E 芯片 | 英特尔是最大的私人雇主，希尔斯伯勒一带叫“硅林”。公司这两年裁员，影响了西郊。 | Chips | Intel is the largest private employer and the area around Hillsboro is called the Silicon Forest. Its recent layoffs have been felt in the western suburbs.
+E 运动服装 | 耐克在比弗顿，哥伦比亚的总部和阿迪达斯的北美总部也在这里，全球的鞋类设计师都往这里来。 | Sportswear | Nike is by Beaverton, and Adidas North America and Columbia Sportswear are here too, drawing shoe designers from everywhere.
+E 医疗和大学 | 俄勒冈健康与科学大学在山上，坐缆车能到，是市内最大的雇主。 | Health and research | Oregon Health & Science University, up the hill by aerial tram, is the largest employer in the city.
+E 食品和手工业 | 小酿酒厂、咖啡烘焙和木工作坊多，规模不大但名气响。 | Food and makers | Small breweries, roasters and workshops, more famous than they are large.
+G 西边山上 | The west hills
+A 西山 | The West Hills | 97221 97205 97210 | Southwest Hills, Portland, Oregon | 能看到胡德山和市区的坡上老宅，旁边是玫瑰园。 | Older houses on the slopes with views of Mount Hood and downtown, by the rose garden.
+A 奥斯威戈湖 | Lake Oswego | 97034 97035 | Lake Oswego, Oregon | 南边的湖边城市，学区全州最好之一，最富的郊区。 | A lakeside city to the south, with some of the best schools in Oregon. The wealthiest suburb.
+A 西林恩 | West Linn | 97068 | West Linn, Oregon | 河边山坡，学区好，比奥斯威戈湖便宜一些。 | On the slopes above the river, with good schools and somewhat lower prices.
+G 东边老街区 | East side
+A 劳雷尔赫斯特和欧文顿 | Laurelhurst and Irvington | 97232 97212 | Irvington, Portland, Oregon | 一百年前的大木屋和行道树，走路到餐馆街。 | Hundred-year-old houses under street trees, with restaurants in walking distance.
+A 塞尔伍德和霍桑 | Sellwood and Hawthorne | 97202 97214 | Sellwood-Moreland, Portland, Oregon | 小店、咖啡馆和自行车道，里德学院也在这边。 | Small shops, cafés and bike lanes, with Reed College nearby.
+G 西郊科技带 | The tech suburbs
+A 比弗顿和贝瑟尼 | Beaverton and Bethany | 97229 97007 | Bethany, Oregon | 离耐克和英特尔近，亚裔工程师多，学区好。 | Close to Nike and Intel, with many Asian engineers and good schools.
+A 希尔斯伯勒 | Hillsboro | 97124 97123 | Hillsboro, Oregon | 英特尔工厂和数据中心所在地，轻轨能到市区。 | Intel's plants and a cluster of data centers, on the light rail.
+F 食品车 | Food carts | 全城几百辆，围成一圈圈的“车村”，泰国鸡饭最出名。 | Hundreds of them, parked in pods. The Thai chicken and rice is the legend. | Nong's Khao Man Gai | Nong's Khao Man Gai | Food cart
+F 甜甜圈 | Doughnuts | 粉红盒子和怪口味，培根枫糖那种最有名。 | Pink boxes and odd flavours, bacon maple above all. | Voodoo Doughnut，2003 年开业 | Voodoo Doughnut, since 2003 | Voodoo Doughnut
+F 手冲咖啡 | Coffee | 精品咖啡的发源地之一，Stumptown 1999 年从这里开始。 | One of the birthplaces of speciality coffee. Stumptown began here in 1999. | Stumptown、Coava | Stumptown and Coava | Stumptown Coffee Roasters
+F 黑皮诺葡萄酒 | Pinot noir | 威拉米特谷开车一小时，酒庄几百家。 | The Willamette Valley has hundreds of wineries an hour away. | 邓迪和麦克明维尔 | Dundee and McMinnville | Willamette Valley AVA
+P 鲍威尔书城 | Powell's City of Books | 占一整个街区，全球最大的独立新旧书店。 | A full city block, and the largest independent new and used bookshop in the world. | Powell's Books
+P 马特诺玛瀑布 | Multnomah Falls | 高约 189 米，半小时车程，在哥伦比亚河峡谷。 | 620 feet high, half an hour away in the Columbia River Gorge. | Multnomah Falls
+P 国际玫瑰试验园 | International Rose Test Garden | 六月开得最好，免费。 | Free, and best in June. | International Rose Test Garden
+P 日本庭园 | Portland Japanese Garden | 常被称为日本以外最好的日式庭园之一。 | Often called one of the finest outside Japan. | Portland Japanese Garden
+P 胡德山 | Mount Hood | 海拔 3,429 米，夏天也能滑雪。 | At 11,249 feet, with skiing even in summer. | Mount Hood
+P 坎农海滩 | Cannon Beach | 一个半小时到海边，草垛岩从沙滩上立起来。 | An hour and a half to the coast and Haystack Rock. | Cannon Beach, Oregon
+S 奥斯威戈湖、西林恩和比弗顿学区口碑较好。都市区北边的温哥华、卡马斯属于华盛顿州，学区另算。 | Lake Oswego, West Linn and Beaverton are well regarded. Vancouver and Camas to the north are in Washington state with their own systems.
+H 圣约翰斯大桥，1931 年 | The St. Johns Bridge of 1931 | St. Johns Bridge
+H 圣海伦斯火山 | Mount St. Helens | Mount St. Helens
+H 先锋法院广场 | Pioneer Courthouse Square | Pioneer Courthouse Square

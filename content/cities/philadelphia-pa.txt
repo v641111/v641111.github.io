@@ -1,0 +1,39 @@
+L 美国独立的诞生地，大城市里房价最亲民的之一。坐火车一个多小时到纽约，两个小时到华盛顿。 | Where the United States began, and among the most affordable of the big cities. New York is little more than an hour by train, Washington two.
+I 费城中心城区能走路逛完，砖排屋从市中心一直铺到南北两边。西边铁路沿线叫“主线”，是老富人区和一串名校。 | Center City can be crossed on foot, and brick row houses spread north and south of it. The rail suburbs to the west, known as the Main Line, hold old money and a string of colleges.
+I 都市区跨着宾州、新泽西、特拉华三个州。市区要另交工资税，这是不少人选郊区的原因。 | The metro crosses into New Jersey and Delaware. The city charges its own wage tax, one reason people choose the suburbs.
+T 1682 | 威廉·佩恩建城 | 贵格会教徒，城名是希腊语“兄弟之爱”。 | William Penn founds the city | A Quaker, he chose a Greek name meaning brotherly love.
+T 1776 | 独立宣言 | 在今天的独立厅通过。 | The Declaration of Independence | Adopted in what is now Independence Hall.
+T 1787 | 起草美国宪法 | 在同一座楼里。 | The Constitution | Drafted in the same building.
+T 1790 | 当了十年首都 | 到 1800 年政府才搬去华盛顿。 | Capital for ten years | Until the government left for Washington in 1800.
+T 1876 | 百年博览会 | 贝尔在这里展示了电话。 | The Centennial Exposition | Alexander Graham Bell showed his telephone.
+T 1976 | 《洛奇》上映 | 艺术博物馆前的台阶从此叫洛奇台阶。 | Rocky | The museum steps have carried his name ever since.
+T 2017 | 费城长大的基因疗法获批 | FDA 批准了 Luxturna 和 Kymriah，两种药都源自费城的研究。 | Gene therapy made in Philadelphia | The FDA approved Luxturna and Kymriah, both born of research here.
+E 医院和大学 | 宾夕法尼亚大学和它的医院是市里最大的私人雇主，还有儿童医院、杰斐逊和天普。 | Hospitals and universities | Penn and its health system are the largest private employer in the city, alongside the Children's Hospital, Jefferson and Temple.
+E 基因和细胞治疗 | 有人把这里叫“细胞谷”，CAR-T 疗法就是宾大做出来的。 | Gene and cell therapy | Sometimes called Cellicon Valley. CAR-T treatment was developed at Penn.
+E 传媒和通信 | 康卡斯特总部是全市最高的楼，旗下有 NBC 环球。 | Media and telecoms | Comcast, owner of NBCUniversal, has the tallest tower in the city.
+E 制药和化工 | 默沙东在西点有大厂区，杜邦和多家信用卡公司在特拉华的威尔明顿。 | Drugs and chemicals | Merck has a large site at West Point, and DuPont and several card companies are in Wilmington, Delaware.
+G 市中心 | Center City
+A 里滕豪斯广场 | Rittenhouse Square | 19103 | Rittenhouse Square | 费城最贵的地段，广场四周是老公寓楼和餐馆。 | The best address in the city, with old apartment houses and restaurants around the square.
+A 社会山和老城 | Society Hill and Old City | 19106 19147 | Society Hill, Philadelphia | 18 世纪砖房和石子路，走路到独立厅。 | Eighteenth-century brick and cobbles, a walk from Independence Hall.
+A 费尔芒特和北自由区 | Fairmount and Northern Liberties | 19130 19123 | Fairmount, Philadelphia | 艺术博物馆附近的排屋，年轻人多，新公寓不少。 | Row houses near the art museum, full of young people and new apartments.
+A 栗树山 | Chestnut Hill | 19118 | Chestnut Hill, Philadelphia | 市区西北角的老派富人区，石头大宅，坐火车进城。 | Stone mansions in the northwest corner of the city, with trains into town.
+G 主线 | The Main Line
+A 格拉德温 | Gladwyne | 19035 | Gladwyne, Pennsylvania | 主线上最贵的邮编，大地块、老庄园。 | The most expensive ZIP code on the Main Line, with large lots and old estates.
+A 阿德莫尔和布林莫尔 | Ardmore and Bryn Mawr | 19003 19010 | Bryn Mawr, Pennsylvania | 洛厄梅里恩学区，科比就在这里上高中，火车站旁边能走路。 | The Lower Merion district, where Kobe Bryant went to high school, with walkable station towns.
+A 韦恩和伯温 | Wayne and Berwyn | 19087 19312 | Wayne, Pennsylvania | 拉德诺和特雷迪弗林两个学区常年全州前列，亚裔家庭多。 | The Radnor and Tredyffrin-Easttown districts are regulars near the top in the state, and popular with Asian families.
+G 新泽西一侧 | New Jersey side
+A 樱桃山 | Cherry Hill | 08003 08002 | Cherry Hill, New Jersey | 过桥就到，学区好，华人餐馆和超市多，但房产税高。 | Over the bridge, with good schools and Chinese shops, but high property tax.
+F 费城芝士牛排 | Cheesesteak | 薄切牛肉加芝士和洋葱，夹长面包，点单要快。 | Thin beef, cheese and onions on a long roll. Know your order. | Pat's 和 Geno's 隔街相对，南费城 | Pat's and Geno's face each other in South Philly | Cheesesteak
+F 烤猪肉三明治 | Roast pork sandwich | 本地人更爱的那一种，配西兰花菜薹和尖味芝士。 | The one locals prefer, with broccoli rabe and sharp provolone. | DiNic's，瑞丁车站市场 | DiNic's, Reading Terminal Market | Roast pork
+F 软椒盐卷饼 | Soft pretzel | 早上刚出炉，抹黄芥末。 | Fresh in the morning, with yellow mustard. | 街边小摊 | Street stands | Soft pretzel
+F 意式冰沙 | Water ice | 夏天的水果冰沙，本地口音念成“wooder ice”。 | Summer fruit ice, pronounced wooder ice. | John's，南费城 | John's, South Philly | Italian ice
+P 独立厅和自由钟 | Independence Hall | 《独立宣言》和宪法诞生的房间，自由钟在对面。 | The room where both founding documents were agreed, with the Liberty Bell across the street. | Independence Hall
+P 费城艺术博物馆 | Philadelphia Museum of Art | 跑上洛奇台阶，再进去看塞尚和杜尚。 | Run up the Rocky steps, then go in for Cézanne and Duchamp. | Philadelphia Museum of Art
+P 巴恩斯基金会 | The Barnes Foundation | 雷诺阿、塞尚、马蒂斯挂满墙，私人收藏里数一数二。 | Walls packed with Renoir, Cézanne and Matisse. | Barnes Foundation
+P 瑞丁车站市场 | Reading Terminal Market | 1893 年开业的室内市场，阿米什人摊位值得逛。 | An indoor market since 1893, with Amish stalls. | Reading Terminal Market
+P 东州教养所 | Eastern State Penitentiary | 废弃的老监狱，关过阿尔·卡彭。 | An abandoned prison that once held Al Capone. | Eastern State Penitentiary
+P 长木花园 | Longwood Gardens | 杜邦家族留下的大花园，开车约一小时，喷泉和圣诞灯有名。 | The du Pont family's great garden, an hour away, known for fountains and Christmas lights. | Longwood Gardens
+S 主线的洛厄梅里恩、拉德诺和特雷迪弗林学区口碑最好。市里的朱莉娅·马斯特曼和中央高中要申请，成绩达标才行。 | Lower Merion, Radnor and Tredyffrin-Easttown on the Main Line are the best regarded. In the city, Masterman and Central High take applications from students who meet a grade bar.
+H 自由钟 | The Liberty Bell | Liberty Bell
+H 费城市政厅，1901 年落成 | City Hall, finished in 1901 | Philadelphia City Hall
+H 埃尔弗雷思巷，18 世纪初的老街 | Elfreth's Alley, a street from the early 1700s | Elfreth's Alley

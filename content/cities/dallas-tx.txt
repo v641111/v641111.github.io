@@ -1,0 +1,39 @@
+L 全美搬来的公司和人口最多的城市之一，工作多、房子新、开车为主。北边的郊区一路往外盖。 | One of the biggest magnets for companies and people in the US: plenty of jobs, new houses and a lot of driving, with suburbs still marching north.
+I 达拉斯和西边的沃思堡是两座城，中间是机场和阿灵顿。达拉斯是金融和公司总部，沃思堡保留着牛仔城的样子。 | Dallas and Fort Worth, to the west, are two cities with the airport and Arlington between them. Dallas is finance and head offices; Fort Worth keeps its cattle-town look.
+I 得州没有个人所得税，但房产税高。普莱诺、弗里斯科、麦金尼这一串北郊学区好、新房多，华人和印度裔家庭大多住在这边。 | Texas has no income tax but high property tax. The northern suburbs of Plano, Frisco and McKinney have good schools and new homes, and most Chinese and Indian families settle there.
+T 1841 | 达拉斯建立 | 一个商人在三一河边开了交易站。 | Dallas is founded | A trader set up a post on the Trinity River.
+T 1873 | 两条铁路交汇 | 成为棉花集散地，商业由此起来。 | Two railways meet | It became a cotton market and a place of business.
+T 1930 | 发现东得州大油田 | 达拉斯的银行给石油公司放贷，成了金融中心。 | The East Texas oil field | Dallas banks lent to the oilmen and the city became a financial center.
+T 1958 | 集成电路诞生 | 德州仪器的杰克·基尔比做出第一块。 | The integrated circuit | Jack Kilby built the first at Texas Instruments.
+T 1963 | 肯尼迪遇刺 | 车队经过迪利广场时中枪。 | President Kennedy is shot | His motorcade was passing Dealey Plaza.
+T 1974 | 达拉斯沃思堡机场启用 | 面积比曼哈顿还大，如今是全球最忙的机场之一。 | DFW Airport opens | Larger than Manhattan, and now among the busiest in the world.
+T 2017 | 丰田北美总部搬到普莱诺 | 从加州迁来，此后不断有公司跟着搬。 | Toyota moves to Plano | Its North American head office came from California, and others have followed.
+E 公司总部 | AT&T、德州仪器、金佰利、麦克森都在这一带，是全美财富 500 强总部最集中的地方之一。 | Head offices | AT&T, Texas Instruments, Kimberly-Clark and McKesson are all in the area, one of the densest clusters of large company headquarters in the US.
+E 金融 | 高盛、富国银行在这里盖了大园区，嘉信理财把总部搬到西湖镇，得州自己的证券交易所也设在达拉斯。 | Finance | Goldman Sachs and Wells Fargo have built big campuses, Charles Schwab moved its head office to Westlake, and the new Texas Stock Exchange is based in Dallas.
+E 航空和国防 | 美国航空和西南航空的总部都在这里，洛克希德·马丁在沃思堡组装 F-35。 | Airlines and defence | American and Southwest are both based here, and Lockheed Martin assembles the F-35 in Fort Worth.
+E 芯片和电信 | 理查森的“电信走廊”起步早，德州仪器在谢尔曼扩建新晶圆厂。 | Chips and telecoms | Richardson's Telecom Corridor dates back decades, and Texas Instruments is adding new plants in Sherman.
+G 老富人区 | Old money
+A 高地公园和大学公园 | Highland Park and University Park | 75205 75225 | Highland Park, Texas | 被达拉斯包住的两座小城，合称“公园城”，自己的学区，南卫理公会大学就在旁边。 | Two small cities enclosed by Dallas, known as the Park Cities, with their own schools and SMU next door.
+A 普雷斯顿谷 | Preston Hollow | 75229 75230 75220 | Preston Hollow, Dallas | 大地块豪宅区，小布什卸任后住在这里。 | Large lots and large houses. George W. Bush lives here.
+A 南湖 | Southlake | 76092 | Southlake, Texas | 卡罗尔学区全州前列，离机场近，新式大宅。 | The Carroll school district is among the best in Texas. Big newer houses close to the airport.
+G 市区 | In the city
+A 上城 | Uptown | 75201 75204 | Uptown, Dallas | 公寓和酒吧最密的地方，走路或坐老电车到艺术区。 | The densest patch of apartments and bars, with a vintage trolley to the Arts District.
+A 沃思堡西区 | West Fort Worth | 76107 76109 | Fort Worth, Texas | 文化区三座好美术馆和德州基督教大学附近的老社区。 | Older neighborhoods by three fine art museums and Texas Christian University.
+G 北郊学区 | Northern suburbs
+A 普莱诺 | Plano | 75024 75093 75025 | Plano, Texas | 丰田、摩根大通的大园区所在地，学区成熟，华人超市和中餐馆多。 | Home to large Toyota and JPMorgan campuses, with established schools and many Chinese shops and restaurants.
+A 弗里斯科 | Frisco | 75033 75034 75035 | Frisco, Texas | 二十多年从小镇长到二十多万人，牛仔队训练中心和职业高协总部都在这里。 | A small town 25 years ago, now over 200,000 people, with the Cowboys' training base and the PGA of America.
+A 科佩尔 | Coppell | 75019 | Coppell, Texas | 机场北边的小城，学区强，亚裔家庭多。 | A small city north of the airport with strong schools and many Asian families.
+F 得州烤牛胸肉 | Texas brisket | 橡木或山胡桃木慢烤，按磅称，配腌黄瓜和白面包。 | Smoked low and slow, sold by the pound with pickles and white bread. | Pecan Lodge，深埃伦区 | Pecan Lodge, Deep Ellum | Brisket
+F 铁板法吉塔 | Fajitas | 滋滋作响的铁板烤牛肉配面饼，得州墨西哥菜。 | Sizzling beef with tortillas, a Tex-Mex standard. | Mi Cocina 等 Tex-Mex 餐馆 | Mi Cocina and other Tex-Mex places | Fajita
+F 冰冻玛格丽特 | Frozen margarita | 第一台冰冻玛格丽特机 1971 年在达拉斯发明，原机在史密森博物馆。 | The first frozen margarita machine was built in Dallas in 1971 and is now in the Smithsonian. | Mariano's | Mariano's | Margarita
+F 炸鸡排牛排 | Chicken-fried steak | 牛排裹面糊炸，浇白肉汁，乡村菜代表。 | Steak battered and fried, under cream gravy. | 沃思堡的老餐馆 | Old diners in Fort Worth | Chicken-fried steak
+P 六楼博物馆 | The Sixth Floor Museum | 在肯尼迪遇刺时枪手所在的大楼里。 | In the building the shots were fired from. | Sixth Floor Museum at Dealey Plaza
+P 沃思堡牲畜围场 | Fort Worth Stockyards | 每天两次赶长角牛走过大街。 | Longhorns are driven down the street twice a day. | Fort Worth Stockyards
+P 金贝尔美术馆 | Kimbell Art Museum | 建筑大师路易斯·康的作品，馆藏免费看。 | A Louis Kahn building with a free permanent collection. | Kimbell Art Museum
+P 达拉斯植物园 | Dallas Arboretum | 白石湖边，春天的郁金香最好。 | On White Rock Lake, at its best for the spring tulips. | Dallas Arboretum and Botanical Garden
+P AT&T 体育场 | AT&T Stadium | 达拉斯牛仔队主场，在阿灵顿，2026 年世界杯比赛最多的球场。 | Home of the Cowboys, in Arlington, and host of more 2026 World Cup matches than any other venue. | AT&T Stadium
+P 克莱德沃伦公园 | Klyde Warren Park | 盖在高速公路上面的公园，中午有食品车。 | A park built over a freeway, with food trucks at lunch. | Klyde Warren Park
+S 高地公园、卡罗尔（南湖）、科佩尔和普莱诺都是独立学区，和达拉斯学区分开。买房前查清门牌属于哪个学区。 | Highland Park, Carroll (Southlake), Coppell and Plano all run their own districts, separate from Dallas. Check which one an address falls in.
+H 肯尼迪遇刺的迪利广场 | Dealey Plaza, where Kennedy was shot | Dealey Plaza
+H 老红法院，1892 年 | The Old Red Courthouse of 1892 | Old Red Museum
+H 达拉斯沃思堡机场 | DFW Airport | Dallas Fort Worth International Airport

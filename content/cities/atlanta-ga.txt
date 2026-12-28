@@ -1,0 +1,38 @@
+L 南方的商业中心，有全球最忙的机场和一大串公司总部，绿树多到从空中看不见房子。 | The business capital of the South, with the world's busiest airport, a long list of head offices and so many trees the houses vanish from the air.
+I 亚特兰大市本身只有五十万人左右，都市区却有六百多万，很多人住在北边的郊区。环城的 285 公路是分界，“环内”离工作近，“环外”学区新、房子大。 | The city has only about 500,000 people but the metro over six million, much of it in the northern suburbs. Interstate 285 is the line: inside the Perimeter is close to work, outside has newer schools and bigger houses.
+I 这里是民权运动的中心，也是黑人中产最集中的城市之一。韩国移民在北边的德卢斯和苏万尼形成大社区。 | It was a center of the civil rights movement and has one of the largest Black middle classes in the country. Korean immigrants have built a large community in Duluth and Suwanee.
+T 1837 | 铁路终点站 | 工程师在这里打下铁路尽头的木桩，城市由此开始。 | The end of the line | Surveyors drove a stake where the railway would stop, and a city grew.
+T 1864 | 谢尔曼将军焚城 | 南北战争中被烧，《飘》写的就是这一段。 | Sherman burns the city | The Civil War siege is the setting of Gone with the Wind.
+T 1886 | 可口可乐诞生 | 药剂师彭伯顿配出糖浆，在药店卖五分钱一杯。 | Coca-Cola | The pharmacist John Pemberton's syrup sold for five cents a glass.
+T 1929 | 马丁·路德·金出生 | 故居和教堂现在是国家历史公园。 | Martin Luther King Jr. is born | His home and church are now a national historical park.
+T 1980 | CNN 开播 | 第一个 24 小时新闻台。 | CNN goes on air | The first 24-hour news channel.
+T 1996 | 夏季奥运会 | 百年奥林匹克公园就是那时建的。 | The Summer Olympics | Centennial Olympic Park dates from then.
+E 公司总部 | 可口可乐、家得宝、UPS、达美航空和南方电力都在这里。 | Head offices | Coca-Cola, Home Depot, UPS, Delta and Southern Company are all based here.
+E 航空和物流 | 哈茨菲尔德杰克逊机场连续多年客流量全球第一，也是达美的大本营。 | Aviation and logistics | Hartsfield-Jackson has led the world in passengers for years and is Delta's main hub.
+E 影视 | 佐治亚的税收减免让漫威电影大多在这里拍，不过近年拍摄量明显下降。 | Film | State tax credits brought most of the Marvel films here, though shooting has fallen off lately.
+E 支付和金融科技 | 全美很大一部分刷卡交易由佐治亚的公司处理，环球支付总部就在亚特兰大。 | Payments | Georgia firms process a large share of US card transactions, and Global Payments is based in Atlanta.
+G 环内 | Inside the Perimeter
+A 巴克海特 | Buckhead | 30305 30327 30342 | Buckhead | 南方最有名的富人区之一，州长官邸、豪宅和高端商场都在这里。 | One of the best-known wealthy districts in the South: the governor's mansion, large estates and smart malls.
+A 中城和旧四区 | Midtown and Old Fourth Ward | 30308 30309 30312 | Midtown Atlanta | 高层公寓、谷歌和微软的办公楼，走路到皮埃蒙特公园和环城绿道。 | Towers, Google and Microsoft offices, and a walk to Piedmont Park and the BeltLine.
+A 弗吉尼亚高地和因曼公园 | Virginia-Highland and Inman Park | 30306 30307 | Inman Park | 一百年前的小木屋和维多利亚老房子，餐馆多。 | Century-old bungalows and Victorians, with plenty of restaurants.
+A 迪凯特 | Decatur | 30030 | Decatur, Georgia | 独立小城，自己的学区，走路就能逛，坐地铁进城。 | A small independent city with its own schools, a walkable square and MARTA into town.
+G 北郊 | Northern suburbs
+A 约翰斯克里克 | Johns Creek | 30097 30022 | Johns Creek, Georgia | 学区全州前列，亚裔占三成左右，收入高。 | Among the best schools in Georgia, about 30% Asian and well paid.
+A 阿尔法雷塔和米尔顿 | Alpharetta and Milton | 30009 30005 30004 | Alpharetta, Georgia | 科技公司多，阿瓦隆是新的步行商业区，米尔顿有马场和大地块。 | Plenty of tech firms, the walkable Avalon center, and horse farms and large lots in Milton.
+A 桑迪斯普林斯 | Sandy Springs | 30328 30350 30342 | Sandy Springs, Georgia | UPS 和梅赛德斯奔驰美国总部所在地，紧挨环线。 | Home of UPS and Mercedes-Benz USA, just by the Perimeter.
+G 亚洲人多的地方 | Largest Asian communities
+A 德卢斯和苏万尼 | Duluth and Suwanee | 30096 30024 | Duluth, Georgia | 韩国人聚居，烤肉、超市和中餐馆多，学区也不错。 | The heart of Korean Atlanta, with barbecue, supermarkets, Chinese restaurants and decent schools.
+F 炸鸡 | Fried chicken | 福来鸡 1967 年从亚特兰大起家，老派南方炸鸡去家庭餐馆吃。 | Chick-fil-A began here in 1967. For the old Southern kind, find a family restaurant. | Busy Bee Café，1947 年开业 | Busy Bee Café, since 1947 | Fried chicken
+F 柠檬胡椒鸡翅 | Lemon pepper wings | 炸鸡翅拌柠檬胡椒黄油，说唱歌词里常提到。 | Wings tossed in lemon pepper butter, and in a good many rap lyrics. | 街区里的鸡翅店 | Neighborhood wing shops | Buffalo wing
+F 虾和玉米糁 | Shrimp and grits | 粗玉米粥配虾和培根，南方早午餐常见。 | Coarse corn porridge with shrimp and bacon, a Southern brunch standard. | 早午餐馆 | Brunch places | Shrimp and grits
+F 布福德公路各国菜 | Buford Highway | 十几公里长的一条路，韩国、越南、墨西哥和中国菜都地道便宜。 | Miles of cheap and authentic Korean, Vietnamese, Mexican and Chinese food. | 布福德公路 | Buford Highway | Buford Highway
+P 佐治亚水族馆 | Georgia Aquarium | 全球最大的水族馆之一，有鲸鲨。 | One of the largest in the world, with whale sharks. | Georgia Aquarium
+P 马丁·路德·金国家历史公园 | MLK National Historical Park | 故居、教堂和墓地，免费。 | His birthplace, church and tomb. Free. | Martin Luther King Jr. National Historical Park
+P 可口可乐世界 | World of Coca-Cola | 能尝到各国卖的上百种饮料。 | Taste over a hundred drinks from around the world. | World of Coca-Cola
+P 亚特兰大环城绿道 | The BeltLine | 旧铁路改成的步道，串起餐馆、市集和公园。 | An old rail loop turned into a trail past restaurants, markets and parks. | Atlanta BeltLine
+P 皮埃蒙特公园 | Piedmont Park | 草坪上看中城天际线，旁边是植物园。 | Midtown's skyline from the lawn, with the botanical garden next door. | Piedmont Park
+P 石头山 | Stone Mountain | 一整块巨大的花岗岩，走上去约 1.6 公里。 | A single dome of granite. The walk up is about a mile. | Stone Mountain
+S 北富尔顿、福赛斯县和格威纳特县部分学校水平高，格威纳特理工高中要申请录取，常年排在全州第一梯队。 | North Fulton, Forsyth County and parts of Gwinnett have strong schools. The Gwinnett School of Mathematics, Science and Technology admits by application and is regularly near the top in Georgia.
+H 马丁·路德·金布道的教堂 | The church where Dr King preached | Ebenezer Baptist Church
+H 百年奥林匹克公园 | Centennial Olympic Park | Centennial Olympic Park
+H 佐治亚州议会大厦 | The Georgia State Capitol | Georgia State Capitol

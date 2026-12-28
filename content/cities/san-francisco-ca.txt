@@ -1,0 +1,43 @@
+L 三面环水的小城，面积只有 121 平方公里。人工智能公司把办公室和高薪又带了回来，房价这两年重新往上走。 | A small city with water on three sides, only 47 square miles in all. Artificial intelligence firms have brought offices and high pay back, and prices have turned up again.
+I 旧金山市和县是同一块地方，人口八十多万。都市区还包括东湾的奥克兰、伯克利、弗里蒙特，以及南边半岛上的圣马特奥县。圣何塞和硅谷核心算另一个都市区。 | The city and county of San Francisco are one and the same, with just over 800,000 people. The metro adds Oakland, Berkeley and Fremont in the East Bay and San Mateo County on the Peninsula. San Jose and the heart of Silicon Valley count as a separate metro.
+I 山多、雾多，隔几条街气温就不一样。西边靠海的日落区夏天常常只有十几度，东边的使命区却是晴天。 | Hills and fog mean the weather changes every few blocks: the Sunset, by the ocean, can be cold in July while the Mission is in sunshine.
+T 1776 | 西班牙人建堡垒和教堂 | 使命多洛雷斯教堂保存到今天，是全城最老的建筑。 | A Spanish fort and mission | Mission Dolores survives as the oldest building in the city.
+T 1849 | 淘金潮 | 一年里从约一千人涨到两万五千人。华人也在这时大批到来，管这里叫金山。 | The Gold Rush | From about 1,000 people to 25,000 in a year. Many Chinese came too and called it Gold Mountain.
+T 1882 | 排华法案 | 联邦法律禁止华工入境，直到 1943 年才废除。 | The Chinese Exclusion Act | Federal law barred Chinese labourers until 1943.
+T 1906 | 大地震和大火 | 毁掉全城八成，唐人街随后在原地重建。 | Earthquake and fire | Four fifths of the city was lost. Chinatown rebuilt on the same spot.
+T 1937 | 金门大桥通车 | 主跨 1,280 米，当时世界最长。 | The Golden Gate Bridge | Its 4,200-foot span was the longest in the world.
+T 1967 | 爱之夏 | 约十万年轻人聚到海特街一带，嬉皮文化由此传开。 | The Summer of Love | Some 100,000 young people came to Haight-Ashbury.
+T 1989 | 洛马普列塔地震 | 6.9 级，海湾大桥塌了一段。 | The Loma Prieta earthquake | Magnitude 6.9. Part of the Bay Bridge fell.
+T 2022 | 人工智能带来新一轮热潮 | 总部在旧金山的 OpenAI 发布 ChatGPT，之后 AI 公司大量租下办公楼。 | A new boom in AI | OpenAI, based here, released ChatGPT, and AI firms have since filled offices across the city.
+E 人工智能和软件 | OpenAI、Anthropic、Salesforce、Uber、Airbnb 的总部都在市内，办公室集中在使命湾和市场街以南。 | AI and software | OpenAI, Anthropic, Salesforce, Uber and Airbnb are all based in the city, with offices clustered in Mission Bay and South of Market.
+E 生物科技 | 南旧金山是生物科技行业的起点，基因泰克 1976 年在这里成立，吉利德在福斯特城。 | Biotech | The industry began in South San Francisco, where Genentech was founded in 1976. Gilead is in Foster City.
+E 金融和风险投资 | 富国银行、嘉信理财从这里起家，Visa 总部在使命湾。风险投资公司原来集中在南边的沙丘路，近年不少在城里开了办公室。 | Banking and venture capital | Wells Fargo and Charles Schwab started here, and Visa is based in Mission Bay. Venture firms long gathered on Sand Hill Road to the south; many now have city offices.
+E 旅游和会展 | 金门大桥、唐人街、恶魔岛每年带来两千多万游客，酒店和餐饮用人多，疫情后恢复得比别的城市慢。 | Tourism and conferences | The bridge, Chinatown and Alcatraz draw more than 20 million visitors a year. Hotels and restaurants have recovered more slowly than in most cities.
+G 旧金山市 | The city
+A 太平洋高地 | Pacific Heights | 94115 94123 | Pacific Heights, San Francisco | 山顶上看得到金门大桥和海湾，百老汇街那几条街是全城豪宅最集中的地方，被叫作“亿万富翁街”。山下是热闹的马里纳区。 | On the ridge above the bay, with the city's grandest houses along the stretch of Broadway known as Billionaires' Row. The lively Marina is at the foot of the hill.
+A 诺伊谷 | Noe Valley | 94114 | Noe Valley, San Francisco | 山挡住了雾，晴天多，维多利亚老房子保存得好。很多科技公司的员工带着孩子住在这里，班车也停。 | Sheltered from the fog, with well-kept Victorians. Popular with tech workers and young families, and the company shuttles stop here.
+A 日落区 | The Sunset | 94122 94116 | Sunset District, San Francisco | 靠海的一大片两层联排，1930 到 1950 年代建的。雾大，价格比城东低。华人很多，中餐馆和超市集中在欧文街和诺里埃加街。 | Rows of two-storey houses built from the 1930s to the 1950s out toward the ocean. Foggy and cheaper than the east side, with a large Chinese community around Irving and Noriega Streets.
+A 列治文区 | The Richmond | 94118 94121 | Richmond District, San Francisco | 金门公园北边，克莱门特街有“新唐人街”之称。北侧的海崖区是临海大宅。 | North of Golden Gate Park. Clement Street is often called the second Chinatown, and Sea Cliff at the edge has mansions above the water.
+G 半岛 | The Peninsula
+A 阿瑟顿 | Atherton | 94027 | Atherton, California | 连续多年是全美最贵的邮编。最小地块大约一英亩，没有商店，住着科技公司的创始人和投资人。 | The most expensive ZIP code in the US for years running. Lots start at about an acre, there are no shops, and residents include tech founders and investors.
+A 希尔斯伯勒 | Hillsborough | 94010 | Hillsborough, California | 全是独栋大宅，没有公寓和商店，学区拔尖。这个邮编和伯灵格姆共用，后者有热闹的主街和火车站。 | Large detached houses only, no shops, top schools. It shares a ZIP code with Burlingame, which has the busy main street and the train station.
+A 圣马特奥和福斯特城 | San Mateo and Foster City | 94402 94403 94404 | Foster City, California | 半岛中段，去旧金山和硅谷都方便。福斯特城是 1960 年代填海造出来的，水道环绕，亚裔家庭多。 | Mid-Peninsula, handy for both the city and Silicon Valley. Foster City was built on landfill in the 1960s around a set of lagoons and has many Asian families.
+G 东湾 | East Bay
+A 奥林达和拉斐特 | Orinda and Lafayette | 94563 94549 | Orinda, California | 过了伯克利山就是阳光和大院子，学区好，坐捷运进城。 | Over the Berkeley Hills to sunshine, big yards, strong schools and a BART ride into the city.
+A 皮德蒙特 | Piedmont | 94611 94610 | Piedmont, California | 被奥克兰整个包住的小城，独立学区，是东湾的老富人区。邮编和奥克兰山区共用。 | A small city entirely surrounded by Oakland, with its own schools and old money. It shares ZIP codes with the Oakland hills.
+A 弗里蒙特 | Fremont | 94539 94555 94536 | Fremont, California | 特斯拉工厂所在地，亚裔占六成左右。东南角的使命圣何塞学区最出名，也最贵。 | Home of the Tesla plant, and about six in ten residents are Asian. Mission San Jose in the southeast has the best-known schools and the highest prices.
+F 使命区卷饼 | Mission burrito | 蒸软的大面饼裹米饭、豆子和烤肉，锡纸一包有半斤多，1960 年代从使命区传开。 | A big steamed tortilla packed with rice, beans and grilled meat, wrapped in foil. It spread from the Mission in the 1960s. | La Taqueria、El Farolito，都在使命区 | La Taqueria and El Farolito, in the Mission | Mission burrito
+F 酸面包 | Sourdough bread | 淘金潮时期留下来的做法，外皮厚、带酸味，常挖空了盛蛤蜊汤。 | A Gold Rush habit: thick crust, sour crumb, often hollowed out and filled with chowder. | Boudin，1849 年开业 | Boudin, since 1849 | Sourdough
+F 珍宝蟹 | Dungeness crab | 冬天的本地螃蟹，圣诞和新年家里都吃，清蒸或者椒盐做都好。 | The local winter crab, a Christmas and New Year habit. Steamed, or salt-and-pepper in a Chinese restaurant. | 渔人码头，或列治文区的中餐馆 | Fisherman's Wharf, or Chinese places in the Richmond | Dungeness crab
+F 意大利海鲜炖锅 | Cioppino | 北滩的意大利渔民把卖剩的鱼虾蟹和番茄一起煮，配酸面包。 | Italian fishermen in North Beach stewed the day's leftover catch with tomatoes. Eat it with sourdough. | 北滩 | North Beach | Cioppino
+F 爱尔兰咖啡 | Irish coffee | 热咖啡、威士忌、糖，上面盖一层奶油。1952 年从爱尔兰学来，在这里出了名。 | Hot coffee, whiskey and sugar under cream, copied from Ireland and made famous here in 1952. | Buena Vista，渔人码头旁边 | The Buena Vista, by Fisherman's Wharf | Irish coffee
+P 金门大桥 | Golden Gate Bridge | 全长约 2.7 公里，可以走路或骑车过去，对岸是索萨利托小镇。 | About 1.7 miles long. Walk or cycle over to Sausalito. | Golden Gate Bridge
+P 恶魔岛 | Alcatraz | 1934 到 1963 年的联邦监狱，关过阿尔·卡彭。船票要提前几周订。 | A federal prison from 1934 to 1963, where Al Capone did time. Book the ferry weeks ahead. | Alcatraz Island
+P 唐人街 | Chinatown | 北美最老的唐人街，1848 年前后形成，从格兰特大道的龙门进去。 | The oldest in North America, dating from around 1848. Enter by the Dragon Gate on Grant Avenue. | Chinatown, San Francisco
+P 叮当车 | Cable cars | 1873 年开始运行，是世界上最后一批还用人手操作的缆索车。 | Running since 1873, the last cable cars in the world still worked by hand. | San Francisco cable car system
+P 金门公园 | Golden Gate Park | 比纽约中央公园还大两成，里面有日本茶园、科学馆和笛洋美术馆。 | A fifth larger than Central Park, with a Japanese tea garden, a science museum and the de Young. | Golden Gate Park
+P 彩绘女士 | The Painted Ladies | 阿拉莫广场边上的一排维多利亚老房子，背后就是市中心高楼。 | A row of Victorian houses on Alamo Square with downtown behind them. | Painted ladies
+S 旧金山市的公立学校按抽签和志愿分配，住在哪里不保证上哪所小学，洛厄尔高中按成绩录取。看重学区的家庭常去半岛、奥林达或弗里蒙特。 | Public schools in the city are assigned by choice and lottery, so an address does not guarantee a school; Lowell High admits on merit. Families who want a set district often look to the Peninsula, Orinda or Fremont.
+H 使命多洛雷斯教堂，全城最老的建筑 | Mission Dolores, the oldest building in the city | Mission San Francisco de Asís
+H 1906 年大地震后的城市 | The city after the 1906 earthquake | 1906 San Francisco earthquake
+H 科伊特塔，1933 年落成 | Coit Tower, finished in 1933 | Coit Tower

@@ -1,0 +1,47 @@
+L 美国最大的城市，三分之一以上的居民在国外出生。房子贵，但不是全美最贵的；真正贵的是曼哈顿，还有周围的几个小镇。 | The largest US city, where more than a third of residents were born abroad. Homes are expensive, though not the most expensive in the country; the truly expensive places are Manhattan and a handful of towns around it.
+I 纽约由曼哈顿、布鲁克林、皇后区、布朗克斯和史坦顿岛五个区组成。华尔街、联合国总部、百老汇和美国的几大媒体都在曼哈顿。 | New York is made up of five boroughs: Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Wall Street, the United Nations, Broadway and much of the national media sit in Manhattan.
+I 人们说的“纽约都市区”还包括长岛、哈德逊河谷下段和新泽西北部。很多人白天在曼哈顿上班，晚上坐火车回郊区。这页的房价按整个都市区算。 | The metro area also takes in Long Island, the lower Hudson Valley and northern New Jersey. Many people work in Manhattan and ride the train home to the suburbs. House prices on this page cover the whole metro.
+T 1624 | 荷兰人在这里落脚 | 岛上原来住着伦纳佩人。1626 年起叫新阿姆斯特丹。 | The Dutch settle | The Lenape were here first. From 1626 the town was called New Amsterdam.
+T 1664 | 英国人接管 | 改名纽约，纪念约克公爵。 | The English take over | Renamed New York for the Duke of York.
+T 1789 | 华盛顿就职 | 在华尔街的联邦大厅宣誓。1785 到 1790 年，纽约是美国首都。 | Washington sworn in | At Federal Hall on Wall Street. New York was the capital from 1785 to 1790.
+T 1811 | 画出棋盘格 | 一张规划图定下了曼哈顿今天的街道。 | The grid is drawn | One plan set out the Manhattan streets of today.
+T 1892 | 埃利斯岛开放 | 到 1954 年，约 1,200 万移民从这里入境。 | Ellis Island opens | About 12 million immigrants came through by 1954.
+T 1898 | 五区合并 | 布鲁克林原来是一座独立的城市。 | Five boroughs, one city | Brooklyn had been a city of its own.
+T 1904 | 地铁通车 | 如今 472 座车站，全天运行。 | The subway opens | It now has 472 stations and runs all night.
+T 1931 | 帝国大厦建成 | 102 层，近四十年里一直是世界最高楼。 | Empire State Building | At 102 floors, the world's tallest for almost 40 years.
+E 金融 | 纽约证券交易所和纳斯达克都在这里，摩根大通、高盛、花旗的总部也在曼哈顿。华尔街的奖金多少，直接影响这座城市的税收和高价房。 | Finance | The New York Stock Exchange and Nasdaq are here, along with the head offices of JPMorgan Chase, Goldman Sachs and Citigroup. Wall Street bonuses feed straight into city taxes and the top of the housing market.
+E 传媒和广告 | 几大电视网、《纽约时报》、《华尔街日报》和主要出版社都在曼哈顿，广告公司集中在麦迪逊大道一带。 | Media and advertising | The big television networks, The New York Times, The Wall Street Journal and the main book publishers are in Manhattan, with the ad business grown up around Madison Avenue.
+E 医疗 | 雇人最多的行业。纽约长老会、西奈山、纽约大学朗格尼和诺斯韦尔几家医院集团，每家都有几万名员工。 | Health care | The biggest employer. NewYork-Presbyterian, Mount Sinai, NYU Langone and Northwell each have tens of thousands of staff.
+E 科技和制药 | 谷歌、亚马逊、Meta 在曼哈顿都有大办公室。河对岸的新泽西是老牌制药基地，强生和默克都在那里。 | Tech and drugs | Google, Amazon and Meta run large Manhattan offices. New Jersey, across the river, is an old drug-making center and home to Johnson & Johnson and Merck.
+G 曼哈顿 | Manhattan
+A 特里贝克 | Tribeca | 10013 10007 | Tribeca | 曼哈顿下城，名字是“运河街以下的三角地”的缩写。原来是纺织品和干货仓库，后来改成层高很高的大开间住宅，是全城挂牌价最高的一片。 | Lower Manhattan; the name is short for Triangle Below Canal Street. Old textile and dry-goods warehouses became high-ceilinged lofts, and it now has the highest asking prices in the city.
+A 上东区 | Upper East Side | 10021 10065 10028 10075 10128 | Upper East Side | 中央公园东侧，长期是纽约最富的社区。第五大道一侧是博物馆和老式合作公寓，往东到约克大道，价格明显低一些。 | East of Central Park and for generations the richest part of the city. Museums and grand co-ops line Fifth Avenue; prices ease toward York Avenue.
+A 上西区 | Upper West Side | 10023 10024 10025 | Upper West Side | 中央公园西侧，自然史博物馆和林肯中心都在这里。家庭多，气氛比上东区随意。 | West of Central Park, with the natural history museum and Lincoln Center. Full of families and more relaxed than the East Side.
+A 西村 | West Village | 10014 | West Village | 格林威治村靠河的一半，街道不按棋盘格走，多是低矮的老排屋。房源少，每平方英尺挂牌价是这几处里最高的。 | The river side of Greenwich Village, off the grid and full of low old row houses. Few homes come up, and the price per square foot is the highest on this list.
+G 布鲁克林 | Brooklyn
+A 布鲁克林高地 | Brooklyn Heights | 11201 | Brooklyn Heights | 1814 年通了到曼哈顿的渡轮，这里就成了上班族住的地方。褐石排屋、临河步道，过一条河就是华尔街。邮编里还包括邓波和布鲁克林市中心。 | A commuter suburb since the ferry of 1814: brownstones, a river promenade and Wall Street just across the water. The ZIP code also covers Dumbo and Downtown Brooklyn.
+A 公园坡 | Park Slope | 11215 11217 | Park Slope | 展望公园西边的缓坡，公园建成后，1880 年代盖起成片的大宅和排屋。第五、第七大道是商业街，带孩子的家庭多。 | The slope west of Prospect Park, built up with mansions and row houses in the 1880s. Shops run along Fifth and Seventh Avenues, and young families are everywhere.
+G 郊区 | Suburbs
+A 斯卡斯代尔 | Scarsdale | 10583 | Scarsdale, New York | 曼哈顿以北约 31 公里，坐大都会北方铁路哈勒姆线进城，以学区出名。这个邮编比镇子大，含不少公寓，所以中位价比镇里的独栋低很多。 | About 19 miles north on Metro-North's Harlem Line and known for its schools. The ZIP code is wider than the village and has many apartments, so its median sits far below a house in the village.
+A 大颈 | Great Neck | 11020 11021 11023 11024 | Great Neck, New York | 长岛北岸的半岛，由九个小村组成。菲茨杰拉德的《了不起的盖茨比》写的就是长岛北岸这一带。南边靠火车站多公寓，北边是临水大宅。 | A North Shore peninsula of nine villages, the setting F. Scott Fitzgerald drew on for The Great Gatsby. Apartments cluster by the station; waterfront houses lie to the north.
+A 肖特山 | Short Hills | 07078 | Short Hills, New Jersey | 新泽西一侧最贵的通勤小镇之一，有直达曼哈顿的火车，学区好。 | One of the most expensive commuter towns on the New Jersey side, with direct trains to Manhattan and strong schools.
+A 阿尔派恩 | Alpine | 07620 | Alpine, New Jersey | 哈德逊河对岸的小镇，只有约 1,600 人，几乎全是大宅。2012 年被《福布斯》排为全美最贵邮编。 | A town of about 1,600 people above the Hudson, almost all of it large estates. Forbes ranked it the most expensive ZIP code in the country in 2012.
+G 华人多的地方 | Largest Chinese communities
+A 法拉盛 | Flushing | 11354 11355 | Flushing, Queens | 地铁 7 号线终点，缅街一带中文招牌连成片。11355 这个邮编约六成居民是华人，人数和比例都是全城最高。 | The end of the 7 train, with Chinese signs all along Main Street. About six in ten residents of 11355 are Chinese, the highest count and share in the city.
+A 日落公园和本森赫斯特 | Sunset Park and Bensonhurst | 11220 11214 11204 | Sunset Park, Brooklyn | 布鲁克林的华人聚居区，从第八大道一直延伸到南边的本森赫斯特，三个邮编加起来约有 7.8 万华人。房子以两三层的联排为主。 | Brooklyn's Chinese neighborhoods run from Eighth Avenue down to Bensonhurst, about 78,000 people across three ZIP codes, mostly in two- and three-storey row houses.
+F 贝果夹熏三文鱼 | Bagel with lox | 先煮后烤，外皮脆、里面韧，抹奶油奶酪，再铺熏三文鱼和红洋葱。做法是东欧犹太移民带来的。 | Boiled, then baked, so the crust is crisp and the middle chewy. Cream cheese, smoked salmon and red onion on top. Jewish immigrants from eastern Europe brought it over. | Russ & Daughters，1914 年开的老店，在下东区 | Russ & Daughters, Lower East Side, since 1914 | Bagel and cream cheese
+F 纽约披萨 | New York pizza | 一大张，饼薄，边脆心软。街边切一片卖，对折起来边走边吃。 | Big, thin and foldable, sold by the slice and eaten on the move. | Lombardi's，1905 年开业；Joe's，格林威治村的单片店 | Lombardi's, since 1905; Joe's, a slice shop in Greenwich Village | New York–style pizza
+F 熏牛肉三明治 | Pastrami on rye | 牛肉腌过、熏过再蒸，手工切厚片，夹黑麦面包，配酸黄瓜和芥末。 | Cured, smoked and steamed beef, hand cut thick, on rye with mustard and a pickle. | Katz's，1888 年开业，在下东区 | Katz's, Lower East Side, since 1888 | Pastrami on rye
+F 碎牛肉芝士三明治 | Chopped cheese | 铁板上把牛肉饼、洋葱和芝士剁在一起，塞进长面包。上城和布朗克斯的街角杂货店都有。 | Ground beef, onions and cheese chopped together on a griddle and packed into a roll. | 哈莱姆和布朗克斯的小杂货店 | Corner stores in Harlem and the Bronx | Chopped cheese
+F 法拉盛的中餐 | Chinese food in Flushing | 兰州拉面、西北小吃、川菜、上海菜都在缅街和罗斯福大道附近几条街里，价格比曼哈顿低。 | Hand-pulled noodles, Sichuan, Shanghai and northwestern dishes within a few blocks of Main Street, for less than in Manhattan. | 地铁 7 号线坐到底 | Take the 7 train to the end | Lamian
+F 曼哈顿鸡尾酒 | A Manhattan | 威士忌、甜味美思加几滴苦精，用这座城市的名字命名。 | Whiskey, sweet vermouth and bitters, named for the island. | Bemelmans Bar，1947 年开在上东区卡莱尔酒店里 | Bemelmans Bar in the Carlyle, since 1947 | Manhattan (cocktail)
+P 中央公园 | Central Park | 1858 年开放，3.4 平方公里，一年约 4,200 万人次。 | Opened in 1858: 843 acres and some 42 million visits a year. | Central Park
+P 大都会博物馆 | The Met | 全美洲最大的艺术博物馆，藏品约 150 万件。 | The largest art museum in the Americas, with about 1.5 million works. | Metropolitan Museum of Art
+P 自由女神像 | Statue of Liberty | 1886 年落成，法国送的礼物。免费的史坦顿岛渡轮也能远远看到。 | A gift from France, dedicated in 1886. The free Staten Island Ferry passes within sight. | Statue of Liberty
+P 布鲁克林大桥 | Brooklyn Bridge | 1883 年通车时是世界最长的悬索桥，可以走路过河，傍晚去最好。 | The world's longest suspension bridge when it opened in 1883. Walk across toward sunset. | Brooklyn Bridge
+P 高线公园 | The High Line | 废弃高架铁路改成的空中花园，长 2.3 公里。 | A park on an old elevated freight line, 1.45 miles long. | High Line
+P 百老汇 | Broadway | 41 座专业剧院，集中在时报广场一带。 | Forty-one professional theatres around Times Square. | Broadway theatre
+S 公立高中也出名。纽约有九所特殊高中，其中八所只看统一考试成绩录取，史岱文森高中、布朗士科学高中都在内；拉瓜迪亚艺术高中看面试和作品。 | Some public high schools are famous too. Of nine specialized high schools, eight admit on one exam alone, among them Stuyvesant and Bronx Science; LaGuardia auditions its students.
+H 1660 年的新阿姆斯特丹 | New Amsterdam in 1660 | Castello Plan
+H 埃利斯岛，移民入境的第一站 | Ellis Island, the first stop for immigrants | Ellis Island
+H 1931 年落成的帝国大厦 | The Empire State Building, finished in 1931 | Empire State Building

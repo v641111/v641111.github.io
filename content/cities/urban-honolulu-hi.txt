@@ -1,0 +1,39 @@
+L 太平洋中间的岛上城市，全年二十多度。地少人多，独栋常年在百万美元以上，生活成本全美最高之一。 | An island city in the middle of the Pacific, warm all year. Land is short, detached houses run past a million dollars, and living costs are among the highest in the US.
+I 檀香山都市区就是整个欧胡岛。市区夹在科奥劳山脉和海之间，威基基在东边，珍珠港在西边，往西的卡波雷是新开发的“第二城”。 | The metro is the whole island of Oahu. The city lies between the Koolau mountains and the sea, with Waikiki to the east, Pearl Harbor to the west and Kapolei, the new second city, further on.
+I 亚裔占多数，日裔、菲裔、华裔都有上百年历史。买房要分清“永久产权”和“租地产权”，后者便宜，但土地到期要还或者重新谈租金。 | People of Asian descent are the largest group, with Japanese, Filipino and Chinese families going back a century or more. Check whether a home is fee simple or leasehold: the second is cheaper, but the land goes back or the rent is reset when the lease ends.
+T 1795 | 卡美哈梅哈一世统一夏威夷 | 欧胡岛的努阿努之战是关键一仗。 | Kamehameha unites the islands | The battle of Nuuanu on Oahu was decisive.
+T 1850 | 定为夏威夷王国首都 | 捕鲸船和传教士让港口热闹起来。 | Capital of the kingdom | Whalers and missionaries filled the port.
+T 1852 | 华人劳工来种甘蔗 | 后来又有日本、葡萄牙和菲律宾人。 | Chinese workers for the sugar fields | Japanese, Portuguese and Filipinos followed.
+T 1893 | 王国被推翻 | 美国商人主导，五年后被美国吞并。孙中山次年在檀香山成立兴中会。 | The kingdom is overthrown | American businessmen led it, and annexation came five years later. In 1894 Sun Yat-sen founded his first revolutionary society here.
+T 1941 | 珍珠港遇袭 | 12 月 7 日，两千四百多人死亡，美国参战。 | Pearl Harbor | On 7 December more than 2,400 people died and the US entered the war.
+T 1959 | 成为第 50 个州 | 同年喷气客机通航，旅游业起飞。 | The 50th state | Jets arrived the same year, and tourism with them.
+T 2023 | 轻轨通车 | 从东卡波雷开始，分段往市区延伸。 | The Skyline opens | Trains run from East Kapolei and are being extended toward town in stages.
+E 旅游 | 欧胡岛每年来五百多万人，酒店、餐饮和航空是最大的一块，日本游客还没回到疫情前的水平。 | Tourism | Oahu receives over five million visitors a year. Hotels, restaurants and airlines lead the economy, though Japanese visitors have not fully returned.
+E 军队 | 珍珠港希卡姆联合基地和印太司令部所在地，军人的住房津贴托住了租金。 | The military | Home of Joint Base Pearl Harbor-Hickam and Indo-Pacific Command. Service housing allowances hold up rents.
+E 州政府和大学 | 夏威夷州府，夏威夷大学马诺阿分校在天文和海洋研究上有名。 | State government and the university | The state capital. The University of Hawaii at Manoa is known for astronomy and ocean science.
+E 进口和物价 | 大部分食物和日用品靠船运，所以什么都比本土贵。 | Shipping and prices | Most food and goods come by sea, so everything costs more than on the mainland.
+G 东边 | East
+A 卡哈拉和钻石头 | Kahala and Diamond Head | 96816 96815 | Kahala, Hawaii | 海边最贵的一条豪宅街，邮编 96816 也包括凯穆基这样的普通社区。 | The grandest beachfront street on the island. ZIP code 96816 also covers ordinary neighborhoods such as Kaimuki.
+A 夏威夷凯和艾纳海纳 | Hawaii Kai and Aina Haina | 96825 96821 | Hawaii Kai, Hawaii | 水道边带船位的房子，安静，家庭多，进城早高峰要堵。 | Houses with docks on the marina, quiet and family minded, with a slow drive into town.
+A 凯卢阿 | Kailua | 96734 | Kailua, Hawaii | 迎风面的海滩小镇，拉尼凯海滩在这里，奥巴马常来度假。 | A beach town on the windward side, with Lanikai. The Obamas used to spend Christmas here.
+G 市区 | In town
+A 马诺阿 | Manoa | 96822 | Mānoa | 大学旁边的山谷，雨多、绿、老房子，学区好。 | A green, rainy valley by the university with old houses and good schools.
+A 卡卡阿科和阿拉莫阿那 | Kakaako and Ala Moana | 96814 96813 | Kakaʻako | 新的高层海景公寓区，走路到商场和海滩，海外买家多。 | New ocean-view towers within a walk of the mall and the beach, popular with overseas buyers.
+A 威基基 | Waikiki | 96815 | Waikiki | 公寓小、酒店多，不少是租地产权，买前看清合同。 | Small apartments among the hotels, many of them leasehold. Read the contract.
+G 价格低一些 | Easier prices
+A 卡波雷和埃瓦海滩 | Kapolei and Ewa Beach | 96707 96706 | Kapolei, Hawaii | 新独栋最多的地方，天气干晴，进城通勤长。 | Most of the island's new houses, in dry sunny weather, with a long commute.
+F 生鱼盖饭 | Poke | 切块的生金枪鱼拌酱油、麻油和海苔，超市熟食柜就很好吃。 | Cubed raw tuna with soy, sesame oil and seaweed. The supermarket counter is excellent. | Foodland 超市、Ono Seafood | Foodland and Ono Seafood | Poke (dish)
+F 午餐盘 | Plate lunch | 两勺米饭、一勺通心粉沙拉，加烤肉或炸鸡，种植园工人留下的吃法。 | Two scoops of rice, one of macaroni salad and a main. A plantation habit. | Rainbow Drive-In，1961 年开业 | Rainbow Drive-In, since 1961 | Plate lunch
+F 午餐肉饭团 | Spam musubi | 煎午餐肉压在米饭上，便利店就有。 | Grilled Spam on rice wrapped in seaweed, sold at every corner shop. | 7-Eleven 和 ABC 商店 | 7-Eleven and ABC Stores | Spam musubi
+F 刨冰 | Shave ice | 细得像雪的刨冰，淋热带水果糖浆。 | Ice shaved as fine as snow, with tropical syrups. | Matsumoto，北岸，1951 年开业 | Matsumoto, North Shore, since 1951 | Shave ice
+F 葡式甜甜圈 | Malasada | 不带洞的炸面团，裹白糖，趁热吃。 | Fried dough with no hole, rolled in sugar. Eat it hot. | Leonard's，1952 年开业 | Leonard's, since 1952 | Malasada
+P 钻石头山 | Diamond Head | 火山口边缘的步道，来回约一个半小时，外地人要预约。 | The rim of an old crater, about 90 minutes there and back. Visitors must book. | Diamond Head, Hawaii
+P 亚利桑那号纪念馆 | USS Arizona Memorial | 建在沉没的战舰上方，免费，门票要提前订。 | Built over the sunken battleship. Free, but book ahead. | USS Arizona Memorial
+P 威基基海滩 | Waikiki Beach | 学冲浪最好的地方，浪缓。 | Gentle waves, and the best place to learn to surf. | Waikiki
+P 恐龙湾 | Hanauma Bay | 火山口里的浮潜海湾，周一周二关闭。 | Snorkelling in a flooded crater. Closed Mondays and Tuesdays. | Hanauma Bay
+P 伊奥拉尼王宫 | Iolani Palace | 美国境内唯一的王宫。 | The only royal palace in the United States. | ʻIolani Palace
+P 北岸 | The North Shore | 冬天有世界级大浪，虾车排成一排。 | World-class surf in winter and a row of shrimp trucks. | North Shore (Oahu)
+S 全州只有一个公立学区。很多家庭会考虑私立学校，普纳荷和伊奥拉尼最有名，奥巴马就毕业于普纳荷。 | The whole state is one public school district, and many families look at private schools. Punahou, where Barack Obama studied, and Iolani are the best known.
+H 卡美哈梅哈一世雕像 | The statue of Kamehameha I | Kamehameha statues
+H 唐人街，1900 年大火后重建 | Chinatown, rebuilt after the fire of 1900 | Chinatown, Honolulu
+H 珍珠港 | Pearl Harbor | Pearl Harbor

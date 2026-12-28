@@ -1,0 +1,41 @@
+L 美国能源之都，也是人口最多元的大城市之一。房子便宜、吃的好，要小心的是洪水和飓风。 | The US energy capital and one of its most mixed big cities. Houses are cheap and the food is excellent; the things to watch are floods and hurricanes.
+I 休斯顿没有传统的用地分区规定，办公楼、餐馆和住宅混在一起，城市沿着几圈环城高速往外摊。610 环线以内叫“环内”，离市中心、医学中心和莱斯大学近。 | Houston has no conventional zoning, so offices, restaurants and homes mix freely, and the city spreads out along rings of freeway. Inside Loop 610 you are close to downtown, the medical center and Rice University.
+I 买房前先查洪水区。2017 年的哈维飓风淹了很多不在洪水图上的房子，保险费这几年也涨得快。 | Check the flood map before buying. Hurricane Harvey in 2017 swamped many homes outside the marked zones, and insurance has climbed since.
+T 1836 | 休斯顿建城 | 用得州独立战争的将军命名。 | Houston is founded | Named for the general who won Texas its independence.
+T 1900 | 加尔维斯顿飓风 | 毁掉南边的港口城，商业转到休斯顿。 | The Galveston hurricane | It wrecked the port to the south, and trade moved to Houston.
+T 1901 | 斯平德尔托普喷油 | 附近打出大油田，石油公司聚到这里。 | Spindletop | A great gusher nearby drew the oil companies.
+T 1914 | 航道通海 | 挖深的水道让内陆的休斯顿成了大港。 | The Ship Channel opens | A deep channel made an inland city a major port.
+T 1945 | 医学中心成立 | 如今是全世界最大的医疗园区。 | The Texas Medical Center | Now the largest medical complex in the world.
+T 1969 | 休斯顿，鹰号已着陆 | 阿波罗登月由这里的任务控制中心指挥。 | Houston, the Eagle has landed | Mission Control here ran the Moon landings.
+T 2017 | 哈维飓风 | 几天下了一米多的雨，十几万栋房子进水。 | Hurricane Harvey | More than 40 inches of rain fell in days and flooded over 100,000 homes.
+E 石油和天然气 | 埃克森美孚、雪佛龙、康菲、西方石油都在这里，油价涨跌直接影响招聘和高价房。 | Oil and gas | ExxonMobil, Chevron, ConocoPhillips and Occidental are all here, and the oil price feeds straight into hiring and the top of the market.
+E 医疗 | 德州医学中心有十多万员工，MD 安德森是全美最好的癌症医院之一。 | Medicine | The Texas Medical Center employs over 100,000 people, and MD Anderson is one of the leading cancer hospitals in the US.
+E 港口和化工 | 休斯顿港按外贸吨位是全美第一，航道两边是美国最大的石化带，液化天然气也从这一带出口。 | Port and petrochemicals | Houston is the top US port for foreign tonnage. The Ship Channel is lined by the largest petrochemical belt in the country, and liquefied gas leaves from nearby.
+E 航天 | NASA 约翰逊航天中心负责训练宇航员和指挥载人飞行。 | Space | NASA's Johnson Space Center trains astronauts and runs crewed flights.
+G 环内 | Inside the Loop
+A 河橡树 | River Oaks | 77019 | River Oaks, Houston | 1920 年代规划的豪宅区，石油家族的老地盘。 | A mansion district laid out in the 1920s, long home to oil families.
+A 西大学城 | West University Place | 77005 | West University Place, Texas | 莱斯大学旁边的独立小城，学区好，走路到莱斯村。 | A small independent city beside Rice University, with good schools and Rice Village in walking distance.
+A 高地 | The Heights | 77008 77007 | Houston Heights | 维多利亚老房子、大橡树和小店，近年翻新很快。 | Victorian houses, live oaks and small shops, much renovated of late.
+G 西边 | West
+A 纪念区 | Memorial Villages | 77024 | Memorial, Houston | 六个独立小村，大树大地块，春枝学区，能源公司高管多。 | Six small independent villages with tall trees, large lots and Spring Branch schools. Popular with energy executives.
+A 贝莱尔 | Bellaire | 77401 | Bellaire, Texas | 独立小城，学区好，华人多，去医学中心近。 | An independent city with good schools and many Chinese residents, close to the medical center.
+A 糖城 | Sugar Land | 77479 77478 77498 | Sugar Land, Texas | 本德堡县最有名的郊区，克莱门茨高中学区，亚裔占三分之一以上。 | The best-known suburb in Fort Bend County, with the Clements High district. Over a third of residents are Asian.
+A 凯蒂 | Katy | 77494 77450 77493 | Katy, Texas | 能源走廊往西，新房多、学区好，新的亚洲城也在这里。 | West of the Energy Corridor, with new homes, good schools and a new Asian Town.
+G 北边 | North
+A 伍德兰兹 | The Woodlands | 77380 77381 77382 | The Woodlands, Texas | 森林里规划出来的新城，西方石油和多家公司在这里办公。 | A planned town in the pines where Occidental and others have offices.
+G 华人多的地方 | Largest Chinese communities
+A 百利大道中国城 | Bellaire Boulevard Chinatown | 77036 77072 77099 | Chinatown, Houston | 沿百利大道好几公里，中餐馆、越南粉和超市连成片，房价低。 | Miles of Chinese restaurants, pho shops and supermarkets along Bellaire Boulevard, with low house prices.
+F 越南卡真小龙虾 | Viet-Cajun crawfish | 路易斯安那的小龙虾加越南式蒜蓉黄油，一到六月是季节。 | Louisiana crawfish in Vietnamese garlic butter. The season runs from January to June. | Crawfish & Noodles，亚洲城 | Crawfish & Noodles, Asiatown | Viet-Cajun cuisine
+F 得州墨西哥菜 | Tex-Mex | 铁板法吉塔 1973 年从 Ninfa's 火起来。 | Fajitas took off at Ninfa's in 1973. | The Original Ninfa's，导航街 | The Original Ninfa's on Navigation | Tex-Mex cuisine
+F 烟熏肋排和牛胸肉 | Barbecue | 休斯顿的烤肉混着东得州、墨西哥和亚洲口味。 | Houston barbecue mixes East Texas, Mexican and Asian habits. | Truth BBQ | Truth BBQ | Barbecue in Texas
+F 墨西哥湾海鲜 | Gulf seafood | 生蚝、红鲷鱼和虾，去加尔维斯顿海边吃最新鲜。 | Oysters, red snapper and shrimp, freshest down in Galveston. | 加尔维斯顿 | Galveston | Shrimp
+P 休斯顿航天中心 | Space Center Houston | 能摸月球石头，看阿波罗时代的控制室和土星五号。 | Touch a Moon rock, see the Apollo control room and a Saturn V. | Space Center Houston
+P 博物馆区 | The Museum District | 十九座博物馆挤在一起，好几座免费。 | Nineteen museums close together, several of them free. | Houston Museum District
+P 梅尼尔收藏馆 | The Menil Collection | 免费，旁边是罗斯科教堂。 | Free, with the Rothko Chapel next door. | Menil Collection
+P 水牛河公园 | Buffalo Bayou Park | 沿河步道看天际线，桥下傍晚有蝙蝠。 | River paths with skyline views, and bats under the bridge at dusk. | Buffalo Bayou Park
+P 加尔维斯顿 | Galveston | 开车一小时到海边，老街和邮轮码头。 | An hour to the beach, with a historic Strand and a cruise port. | Galveston, Texas
+P 圣哈辛托纪念碑 | San Jacinto Monument | 高约 173 米，比华盛顿纪念碑还高，纪念得州独立。 | At 567 feet it is taller than the Washington Monument, and marks Texan independence. | San Jacinto Monument
+S 环内的家庭常选西大学城和贝莱尔，这两处归休斯顿学区里口碑较好的几所学校；郊区常选糖城、凯蒂和伍德兰兹，各有自己的学区。 | Inside the Loop, families favor West University and Bellaire, which feed some of the better schools in the Houston district. Further out, Sugar Land, Katy and The Woodlands each belong to districts of their own.
+H 阿波罗任务控制中心 | Apollo Mission Control | Christopher C. Kraft Jr. Mission Control Center
+H 休斯顿航道 | The Ship Channel | Houston Ship Channel
+H 德州医学中心 | The Texas Medical Center | Texas Medical Center

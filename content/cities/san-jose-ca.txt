@@ -1,0 +1,41 @@
+L 硅谷的中心，全美家庭收入最高的大都市区。苹果、谷歌、英伟达都在这里，房价也是全美大城市里最高的。 | The heart of Silicon Valley and the richest large metro in the US by household income. Apple, Google and Nvidia are here, and so are the highest big-city house prices in the country.
+I 圣何塞是加州第三大城市，但很多人说的“硅谷”是指它北边和西边的一串小城：帕洛阿尔托、山景城、桑尼维尔、库比蒂诺和圣克拉拉。它们都在同一个县，来往靠 101 和 280 两条高速。 | San Jose is the third-largest city in California, but Silicon Valley usually means the string of smaller cities north and west of it: Palo Alto, Mountain View, Sunnyvale, Cupertino and Santa Clara. All are in one county, tied together by Highways 101 and 280.
+I 亚裔是这里最大的族群，印度和华人工程师多。好天气、好工作和好学区都有，代价是房价和通勤。 | Asian Americans are the largest group, with many Indian and Chinese engineers. Good weather, good jobs and good schools, paid for in house prices and traffic.
+T 1777 | 加州第一座平民城镇 | 西班牙人在这里种粮食供应军营。 | California's first civilian town | The Spanish grew food here for their forts.
+T 1850 | 加州第一个州府 | 建州后头两年，议会在圣何塞开会。 | First state capital | The legislature met here after statehood.
+T 1891 | 斯坦福大学开学 | 铁路大王斯坦福夫妇为纪念早逝的儿子创办。 | Stanford opens | Founded by the railroad magnate Leland Stanford and his wife in memory of their son.
+T 1939 | 惠普成立 | 两个斯坦福毕业生在帕洛阿尔托的车库里起步，这间车库被称为硅谷诞生地。 | Hewlett-Packard is founded | Two Stanford graduates started in a Palo Alto garage now marked as the birthplace of Silicon Valley.
+T 1957 | 仙童半导体成立 | 八个工程师出来创业，后来英特尔、AMD 都从这里分出去。 | Fairchild Semiconductor | Eight engineers struck out on their own; Intel and AMD later grew out of it.
+T 1971 | “硅谷”这个名字见报 | 记者用它写了一组半导体行业的报道，从此叫开。 | The name Silicon Valley | A reporter used it for a series on the chip business and it stuck.
+T 1976 | 苹果成立 | 从洛斯阿尔托斯的一间车库开始，后来把总部设在库比蒂诺。 | Apple is founded | It began at a house in Los Altos and settled in Cupertino.
+T 1993 | 英伟达成立 | 创始人在圣何塞一家 Denny's 餐厅谈成的主意。 | Nvidia is founded | The founders worked out the idea in a San Jose Denny's.
+E 半导体 | 名字就从硅来。英伟达、英特尔、AMD 总部都在圣克拉拉，应用材料、博通和众多芯片设计公司也在附近。 | Chips | The silicon in the name. Nvidia, Intel and AMD are all based in Santa Clara, with Applied Materials, Broadcom and many design houses close by.
+E 互联网和软件 | 苹果在库比蒂诺，谷歌在山景城，Adobe、思科、Zoom 在圣何塞，领英在桑尼维尔。Meta 在县界北边的门洛帕克。 | Internet and software | Apple in Cupertino, Google in Mountain View, Adobe, Cisco and Zoom in San Jose, LinkedIn in Sunnyvale. Meta is just over the county line in Menlo Park.
+E 风险投资和创业 | 斯坦福、沙丘路的投资机构和大公司出来的工程师，形成了别处很难复制的创业圈子。 | Venture capital and start-ups | Stanford, the investors on Sand Hill Road and engineers leaving the big firms make a network few places can copy.
+E 科技股和房价 | 很多家庭收入的一大块是股票，所以股价涨跌会很快反映到学区房上。裁员潮来时，高价房的成交也先冷下来。 | Tech shares and house prices | Stock is a large part of many pay packets, so share prices show up quickly in the best school districts, and layoffs cool the top of the market first.
+G 最贵的几处 | The most expensive
+A 洛斯阿尔托斯 | Los Altos | 94022 94024 | Los Altos, California | 杏园改成的住宅城，独栋为主，地块大，小镇中心可以走路逛。94022 还包括山上的洛斯阿尔托斯山，一户至少一英亩。 | Former apricot orchards, now detached houses on generous lots around a walkable village. ZIP code 94022 also covers Los Altos Hills, where lots start at an acre.
+A 帕洛阿尔托 | Palo Alto | 94301 94306 94303 | Palo Alto, California | 紧挨斯坦福，大学路是主街。学区常年名列加州前几名，老城区有乔布斯和佩奇住过的街道。 | Next to Stanford, with University Avenue as its main street. Its schools rank near the top in California, and Steve Jobs lived in the old part of town.
+A 萨拉托加 | Saratoga | 95070 | Saratoga, California | 靠山，安静，几乎没有公司和公寓。学区好，中国和印度家庭多。 | Quiet, against the hills, with few offices or apartments. Strong schools and many Chinese and Indian families.
+A 洛斯加托斯 | Los Gatos | 95030 95032 | Los Gatos, California | 山脚下的老镇，主街热闹，奈飞总部在镇子北边。 | An old town at the foot of the mountains with a lively main street. Netflix has its headquarters at the north end.
+G 学区和上班两头方便 | Schools and a short commute
+A 库比蒂诺 | Cupertino | 95014 | Cupertino, California | 苹果飞船总部就在城里。蒙塔维斯塔高中一带学区房抢手，亚裔约占七成。 | Apple's ring-shaped headquarters is in town. Homes around Monta Vista High are fought over, and about seven in ten residents are Asian.
+A 桑尼维尔 | Sunnyvale | 94087 94086 94085 | Sunnyvale, California | 280 高速以南的 94087 能上库比蒂诺的高中，最贵；北边公寓多，离谷歌和领英近。 | 94087 in the south feeds Cupertino's high schools and costs the most; the north has more apartments, close to Google and LinkedIn.
+A 山景城 | Mountain View | 94040 94041 94043 | Mountain View, California | 谷歌总部所在地，卡斯特罗街是餐馆街，坐火车能到旧金山。 | Google's home town. Castro Street is lined with restaurants and there are trains to San Francisco.
+G 价格低一些 | Easier prices
+A 圣何塞南部 | South San Jose | 95123 95136 95111 | San Jose, California | 1960、70 年代的独栋和联排为主，价格比北边几座小城低一大截，早晚高峰往北开会堵。 | Mostly houses and townhomes from the 1960s and 70s at well under the prices to the north, with a slow drive up at rush hour.
+A 米尔皮塔斯 | Milpitas | 95035 | Milpitas, California | 有大华超市和一大片中餐馆，捷运已经通到这里，新联排多。 | Chinese supermarkets and restaurants, a BART station and many new townhomes.
+F 越南粉 | Pho | 圣何塞的越南裔人口在全美城市里最多，市中心东边有一整片越南商场。 | San Jose has more Vietnamese residents than any other US city, with a whole district of malls east of downtown. | 狮子广场、世纪商场 | Lion Plaza and Grand Century Mall | Pho
+F 越南冰咖啡 | Vietnamese iced coffee | 滴滤的浓咖啡加炼乳和冰，配越南法棍正好。 | Strong drip coffee over condensed milk and ice, good with a banh mi. | 斯托里路一带 | Around Story Road | Vietnamese iced coffee
+F 台湾牛肉面和小笼包 | Taiwanese noodles and dumplings | 早年来硅谷的工程师很多是台湾人，所以库比蒂诺和米尔皮塔斯的台菜很扎实。 | Many of the valley's early engineers came from Taiwan, so Cupertino and Milpitas do this well. | 库比蒂诺、米尔皮塔斯 | Cupertino and Milpitas | Beef noodle soup
+F 南印度煎薄饼 | Dosa | 发酵米浆摊成的大薄饼，里面包土豆馅，蘸豆汤和椰子酱。 | A crisp fermented-rice crêpe around spiced potato, with lentil soup and coconut chutney. | 桑尼维尔的国王大道 | El Camino Real in Sunnyvale | Dosa
+P 斯坦福大学校园 | Stanford campus | 登胡佛塔看全景，罗丹雕塑园和美术馆都免费。 | Go up Hoover Tower for the view. The Rodin sculptures and the museum are free. | Stanford University
+P 计算机历史博物馆 | Computer History Museum | 在山景城，从算盘讲到自动驾驶。 | In Mountain View, from the abacus to self-driving cars. | Computer History Museum
+P 温彻斯特神秘屋 | Winchester Mystery House | 枪械大亨的遗孀几十年不停加盖的房子，有通向天花板的楼梯。 | A rifle heiress kept building for decades, and some stairs lead to the ceiling. | Winchester Mystery House
+P 桑塔纳街 | Santana Row | 仿欧洲街道建的露天商场，周末最热闹的地方。 | An open-air shopping street built to look European, busiest at weekends. | Santana Row
+P 利克天文台 | Lick Observatory | 汉密尔顿山顶，1888 年建成，沿山路能看到整个硅谷。 | On top of Mount Hamilton since 1888, with the whole valley below. | Lick Observatory
+P 圣克鲁斯海滩 | Santa Cruz Beach Boardwalk | 翻过山约四十分钟到海边，1907 年开的海滩游乐场还在营业。 | Forty minutes over the hills to a seaside amusement park open since 1907. | Santa Cruz Beach Boardwalk
+S 学区界线决定房价。库比蒂诺联合学区、弗里蒙特联合高中学区、帕洛阿尔托联合学区最抢手，同一条街两边可能分属不同高中，买房前要按门牌号查。 | District lines set prices. Cupertino Union, Fremont Union High and Palo Alto Unified are the most sought after, and two sides of one street can feed different high schools, so check the exact address.
+H 惠普起步的车库 | The garage where Hewlett-Packard began | HP Garage
+H 苹果飞船总部 | Apple's ring-shaped headquarters | Apple Park
+H 圣何塞市中心 | Downtown San Jose | Downtown San Jose

@@ -1,0 +1,42 @@
+L 大学、医院和生物科技撑起来的老城，街道窄、历史长，房子少而贵。九月搬家、十月看红叶、冬天扫雪。 | An old city carried by universities, hospitals and biotech, with narrow streets, long memories and too few homes. Everyone moves in September and shovels in January.
+I 波士顿市只有 65 万人左右，很多人说的“波士顿”其实包括河对岸的剑桥，还有布鲁克莱恩、牛顿、列克星敦这些各自独立的城镇。哈佛和麻省理工都在剑桥。 | Boston itself has only about 650,000 people. What most call Boston also takes in Cambridge across the river, home of Harvard and MIT, and independent towns such as Brookline, Newton and Lexington.
+I 每个镇有自己的学区和房产税，差一条街，价格和学校就不同。老房子很多，买之前要看供暖、含铅油漆和停车位。 | Each town sets its own schools and property tax, so one street can change both. Homes are old: check the heating, the lead paint and whether there is parking.
+T 1630 | 清教徒建城 | 从英国来的移民在肖马特半岛落脚。 | Puritans found Boston | Settlers from England landed on the Shawmut peninsula.
+T 1636 | 哈佛学院成立 | 美国最老的大学。 | Harvard College | The oldest university in the US.
+T 1773 | 波士顿倾茶事件 | 抗议茶税，把茶叶倒进海港，两年后独立战争打响。 | The Boston Tea Party | Tea went into the harbor over a tax. War began two years later.
+T 1897 | 美国第一条地铁 | 特雷蒙特街隧道，绿线今天还在用。 | America's first subway | The Tremont Street tunnel is still used by the Green Line.
+T 1912 | 芬威球场开放 | 美国职棒现存最老的主场。 | Fenway Park opens | The oldest ballpark in the major leagues.
+T 1982 | 渤健搬进肯德尔广场 | 这里后来成了生物科技公司最密的地方。 | Biogen moves in | Kendall Square went on to become the densest patch of biotech anywhere.
+T 2007 | 大开挖完工 | 高架路埋进地下，上面改成一条带状公园。 | The Big Dig is finished | The elevated highway went underground and a ribbon of parks took its place.
+E 生物科技和制药 | 肯德尔广场走路十分钟内能碰到莫德纳、渤健和大药厂的研究中心，福泰在海港区，人才来自哈佛、麻省理工和几家大医院。 | Biotech and drugs | Moderna, Biogen and the research arms of the big drug makers sit within a short walk in Kendall Square, and Vertex is in the Seaport. Harvard, MIT and the teaching hospitals supply the people.
+E 医院 | 麻省总医院、布列根和妇女医院、波士顿儿童医院和丹娜法伯癌症研究院都是全国顶尖，最大的私人雇主就是医院集团。 | Hospitals | Mass General, Brigham and Women's, Boston Children's and Dana-Farber are among the best in the country, and a hospital group is the largest private employer.
+E 大学 | 都市区里有几十所大学，学生和教职工带来稳定的租房需求，租约大多从 9 月 1 日算起。 | Universities | Dozens of colleges keep rental demand steady, and most leases start on 1 September.
+E 资产管理 | 共同基金 1924 年在这里诞生，富达和道富的总部都在市中心。 | Asset management | The mutual fund was born here in 1924, and Fidelity and State Street are both based downtown.
+G 市区 | In the city
+A 灯塔山和后湾 | Beacon Hill and Back Bay | 02108 02114 02116 | Beacon Hill, Boston | 灯塔山是煤气灯和鹅卵石街，后湾是 19 世纪填海造出来的排屋街区，纽伯里街是购物街。 | Gas lamps and cobbles on Beacon Hill; grand row houses in Back Bay, laid out on 19th-century landfill, with shopping on Newbury Street.
+A 海港区 | Seaport | 02210 | Seaport District | 二十年前还是停车场，现在是玻璃高楼、药厂和餐馆。房子新，价格也高，要留意海水倒灌。 | Car parks 20 years ago, now glass towers, drug companies and restaurants. New and costly, with an eye on flooding.
+A 南端 | South End | 02118 | South End, Boston | 全美保存最完整的维多利亚砖排屋区之一，餐馆多，离几家大医院近。 | One of the largest intact Victorian brick neighborhoods in the US, good for restaurants and close to the hospitals.
+G 河对岸和近郊 | Across the river and close in
+A 剑桥 | Cambridge | 02138 02139 02140 02142 | Cambridge, Massachusetts | 哈佛和麻省理工之间的城市。布拉特尔街一带是独立战争前留下的大宅，肯德尔广场是新公寓。 | The city between Harvard and MIT. Brattle Street has mansions from before the Revolution; Kendall Square has new apartments.
+A 布鲁克莱恩 | Brookline | 02445 02446 02467 | Brookline, Massachusetts | 被波士顿三面包住的独立镇，学区好，坐绿线进城，华人和犹太家庭多。 | An independent town almost surrounded by Boston, with good schools, the Green Line and many Chinese and Jewish families.
+A 牛顿 | Newton | 02459 02461 02465 02468 | Newton, Massachusetts | 十三个小村组成的城市，学区强，华人多，去市区和 128 公路的公司都方便。 | A city of 13 villages with strong schools and a sizeable Chinese community, handy for both downtown and the Route 128 firms.
+G 学区镇 | School towns
+A 列克星敦 | Lexington | 02420 02421 | Lexington, Massachusetts | 1775 年独立战争第一枪在这里打响。学区拔尖，亚裔学生占比很高。 | The first shots of the Revolution were fired here in 1775. Top schools, with a large share of Asian students.
+A 韦尔斯利和韦斯顿 | Wellesley and Weston | 02481 02482 02493 | Weston, Massachusetts | 西郊最富的两个镇。韦斯顿地块大、房子大，韦尔斯利有火车和热闹的小镇中心。 | The two richest western suburbs: big houses on big lots in Weston, trains and a busy center in Wellesley.
+G 华人多的地方 | Largest Chinese communities
+A 昆西 | Quincy | 02169 02170 02171 | Quincy, Massachusetts | 红线直达，华人占两成左右，中餐馆和超市多，价格比近郊西边低。 | On the Red Line, about a fifth Chinese, with plenty of restaurants and supermarkets and lower prices than the western suburbs.
+F 龙虾卷 | Lobster roll | 龙虾肉夹在烤过的面包里，凉的拌蛋黄酱，热的淋黄油。 | Lobster in a toasted bun, cold with mayonnaise or hot with butter. | Neptune Oyster，北端 | Neptune Oyster, North End | Lobster roll
+F 新英格兰蛤蜊浓汤 | New England clam chowder | 蛤蜊、土豆、奶油煮的浓汤，冬天最合适。 | Clams, potatoes and cream, made for winter. | Union Oyster House，1826 年开业，全美最老的餐馆之一 | Union Oyster House, open since 1826 and among the oldest restaurants in the US | Clam chowder
+F 奶油甜馅卷 | Cannoli | 炸脆的卷皮灌进甜乳清奶酪，北端两家老店隔街竞争。 | A crisp shell piped with sweet ricotta. Two rival bakeries face off in the North End. | Mike's 和 Modern，汉诺威街 | Mike's and Modern, Hanover Street | Cannoli
+F 波士顿奶油派 | Boston cream pie | 名字叫派，其实是夹奶黄馅、盖巧克力的蛋糕，麻州的官方甜点。 | A cake, despite the name, with custard inside and chocolate on top. The state dessert. | 奥姆尼帕克酒店，发明它的地方 | The Omni Parker House, which invented it | Boston cream pie
+F 精酿啤酒 | Craft beer | 塞缪尔·亚当斯在牙买加平原的酒厂可以参观。 | You can tour the Samuel Adams brewery in Jamaica Plain. | 牙买加平原和海港区 | Jamaica Plain and the Seaport | Samuel Adams (beer)
+P 自由之路 | The Freedom Trail | 四公里红砖线，串起 16 处独立战争旧址，走一遍两三个小时。 | A red line 2.5 miles long linking 16 sites of the Revolution. Allow two or three hours. | Freedom Trail
+P 芬威球场 | Fenway Park | 红袜队主场，左外野那堵高墙叫“绿色怪物”。 | Home of the Red Sox and of the high left-field wall called the Green Monster. | Fenway Park
+P 波士顿公共花园 | The Public Garden | 1837 年建，春天到秋天有天鹅船。 | Laid out in 1837, with swan boats from spring to fall. | Public Garden (Boston)
+P 伊莎贝拉嘉纳艺术博物馆 | The Gardner Museum | 仿威尼斯宫殿的私人收藏馆，1990 年被偷走 13 件作品，空画框至今挂着。 | A private collection in a Venetian-style palace. Thirteen works were stolen in 1990 and the empty frames still hang. | Isabella Stewart Gardner Museum
+P 哈佛广场 | Harvard Square | 逛哈佛园、书店和自然历史博物馆的玻璃花。 | Harvard Yard, bookshops and the glass flowers in the natural history museum. | Harvard Square
+P 科德角 | Cape Cod | 开车约一个半小时，沙滩、灯塔和海鲜，夏天周末很堵。 | Beaches, lighthouses and seafood an hour and a half away. Avoid summer Fridays. | Cape Cod
+S 公立学区按镇划分，列克星敦、布鲁克莱恩、牛顿、韦尔斯利常年靠前。波士顿市内有三所考试高中，波士顿拉丁学校建于 1635 年，是全美最老的公立学校。 | Public schools go by town, and Lexington, Brookline, Newton and Wellesley are regulars near the top. Boston has three exam schools; Boston Latin, founded in 1635, is the oldest public school in the US.
+H 老州议会大厦，1770 年惨案就在门前 | The Old State House, scene of the 1770 massacre | Old State House (Boston)
+H 1897 年通车的特雷蒙特街地铁 | The Tremont Street subway of 1897 | Tremont Street subway
+H 班克山纪念碑 | The Bunker Hill Monument | Bunker Hill Monument

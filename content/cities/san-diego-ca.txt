@@ -1,0 +1,39 @@
+L 全年二十来度的海边城市，海军、生物科技和高通撑着经济。天气好到要为它付钱。 | A seaside city that sits around 70°F all year, supported by the Navy, biotech and Qualcomm. You pay for the weather.
+I 圣地亚哥紧挨墨西哥边境，对面就是蒂华纳，每天有大量的人过境上班和上学。海岸线上一串小城镇，越靠海越贵，往东进山谷就热，也便宜得多。 | San Diego lies on the Mexican border opposite Tijuana, and large numbers cross each day to work and study. A string of small towns follows the coast: the closer to the sea the pricier, while the valleys to the east are hotter and much cheaper.
+I 军人和退伍军人多，北边的卡尔斯巴德、拉霍亚聚着生物科技和通信公司。 | There are many service members and veterans, and biotech and wireless firms gather in La Jolla and Carlsbad to the north.
+T 1542 | 欧洲人第一次登陆加州 | 西班牙船队在洛马岬上岸，这里住着库米亚伊人。 | Europeans first land in California | A Spanish expedition came ashore at Point Loma, in Kumeyaay country.
+T 1769 | 加州第一座传教站 | 加州的西班牙殖民从这里开始。 | California's first mission | Spanish settlement of California began here.
+T 1850 | 随加州建市 | 美墨战争后并入美国。 | Part of the new state | It joined the US after the war with Mexico.
+T 1915 | 巴拿马加州博览会 | 巴尔波亚公园的西班牙风格建筑和动物园都由此而来。 | The Panama-California Exposition | Balboa Park's Spanish buildings and the zoo date from it.
+T 1922 | 成为海军基地 | 后来是美国太平洋舰队最大的母港之一。 | The Navy settles in | It grew into one of the main ports of the Pacific Fleet.
+T 1960 | 索尔克研究所和加大分校 | 两者都在拉霍亚，带起了后来的生物科技。 | The Salk Institute and UC San Diego | Both in La Jolla, and the seed of its biotech.
+T 1985 | 高通成立 | 手机通信芯片的专利从这里收全世界的钱。 | Qualcomm is founded | Its wireless patents collect royalties from the whole world.
+E 军队和国防 | 海军和海军陆战队加起来有十几万人，通用原子在这里造“收割者”无人机。 | Military and defence | The Navy and Marines together employ well over 100,000 people, and General Atomics builds Reaper drones here.
+E 生物科技 | 拉霍亚一带有因美纳、索尔克研究所和斯克里普斯研究所，是全美第三大生物科技集群。 | Biotech | La Jolla has Illumina, the Salk Institute and Scripps Research, the third-largest cluster in the country.
+E 通信和芯片 | 高通是最大的本地科技公司，苹果也在这里开了芯片团队。 | Wireless and chips | Qualcomm is the largest home-grown tech firm, and Apple has a chip team here too.
+E 旅游 | 海滩、动物园、动漫展和会议中心，每年有三千多万访客。 | Tourism | Beaches, the zoo, Comic-Con and conventions bring more than 30 million visits a year.
+G 海边 | The coast
+A 拉霍亚 | La Jolla | 92037 | La Jolla | 悬崖、海狮和加大校园，圣地亚哥市内最贵的地方。 | Cliffs, sea lions and the UC campus, and the most expensive part of the city.
+A 德尔马 | Del Mar | 92014 | Del Mar, California | 小海滨城，夏天有赛马，走路到沙滩。 | A small beach city with summer racing and sand within a walk.
+A 科罗纳多 | Coronado | 92118 | Coronado, California | 一座大桥连着的半岛，海军基地和 1888 年的老酒店都在上面。 | A peninsula over the bridge, with a naval base and a grand hotel of 1888.
+A 恩西尼塔斯和卡尔斯巴德 | Encinitas and Carlsbad | 92024 92011 92009 | Encinitas, California | 北边的冲浪城镇，学区好，公司也多。 | Surf towns to the north with good schools and plenty of employers.
+G 内陆富人区 | Inland estates
+A 兰乔圣菲 | Rancho Santa Fe | 92067 | Rancho Santa Fe, California | 地块两三英亩起，桉树林、马场和高尔夫，全县最贵的邮编。 | Lots of two or three acres and up among eucalyptus, stables and golf. The most expensive ZIP code in the county.
+A 卡梅尔谷 | Carmel Valley | 92130 | Carmel Valley, San Diego | 1990 年代后建的新社区，托里松高中学区，华人和印度家庭多。 | Newer neighborhoods from the 1990s on, the Torrey Pines High district, and many Chinese and Indian families.
+G 学区和亚洲餐馆 | Schools and Asian food
+A 康沃伊街和米拉梅萨 | Convoy and Mira Mesa | 92111 92126 | Kearny Mesa, San Diego | 康沃伊街是中韩日越餐馆和超市最集中的地方，米拉梅萨离高通和生物科技公司近。 | Convoy Street has the Chinese, Korean, Japanese and Vietnamese restaurants; Mira Mesa is close to Qualcomm and biotech.
+A 波威 | Poway | 92064 | Poway, California | 自称“乡村里的城市”，波威联合学区口碑好。 | It calls itself the city in the country, and Poway Unified is well regarded.
+F 鱼肉塔可 | Fish taco | 炸鱼、卷心菜丝和白酱，1983 年由 Rubio's 从下加州带过来卖红。 | Battered fish, cabbage and white sauce, brought up from Baja and made famous by Rubio's in 1983. | 海边的塔可店 | Taco shops by the beach | Fish taco
+F 加州卷饼 | California burrito | 卷饼里直接塞薯条、烤牛肉和芝士，冲浪完吃正好。 | Fries, carne asada and cheese inside the burrito. Made for after a surf. | 二十四小时墨西哥小店 | Any all-night taco shop | San Diego burrito
+F 精酿啤酒 | Craft beer | 有一百多家酿酒厂，双倍 IPA 是这里的招牌。 | More than 100 breweries, best known for double IPAs. | 北公园和米拉马尔 | North Park and Miramar | Stone Brewing Co.
+F 海胆和海鲜 | Sea urchin | 洛马岬外海打捞，周六早上码头直接从渔船买。 | Landed off Point Loma. On Saturday mornings you can buy from the boats. | 金枪鱼港码头市场 | Tuna Harbor Dockside Market | Sea urchin
+P 圣地亚哥动物园 | San Diego Zoo | 1916 年起家，2024 年又迎来两只大熊猫。 | Going since 1916, and home to a new pair of giant pandas since 2024. | San Diego Zoo
+P 巴尔波亚公园 | Balboa Park | 比中央公园还大，十几座博物馆都在里面。 | Bigger than Central Park, with more than a dozen museums inside. | Balboa Park (San Diego)
+P 中途岛号航母 | USS Midway | 退役航母改的博物馆，可以上甲板看飞机。 | A retired aircraft carrier you can walk all over. | USS Midway Museum
+P 托里松自然保护区 | Torrey Pines | 海边悬崖步道，去看日落。 | Clifftop trails above the sea. Go for sunset. | Torrey Pines State Natural Reserve
+P 科罗纳多酒店 | Hotel del Coronado | 1888 年的木结构度假酒店，《热情似火》在这里拍过。 | A wooden seaside resort from 1888, seen in Some Like It Hot. | Hotel del Coronado
+P 拉霍亚海湾 | La Jolla Cove | 海狮躺在石头上，水清，适合浮潜。 | Sea lions on the rocks and clear water for snorkelling. | La Jolla Cove
+S 学区口碑较好的是波威联合学区、圣迭吉托联合高中学区，以及德尔马、索拉纳海滩两个小学学区。 | The better regarded districts are Poway Unified, San Dieguito Union High, and the Del Mar and Solana Beach elementary districts.
+H 加州第一座传教站 | California's first mission | Mission San Diego de Alcalá
+H 索尔克研究所 | The Salk Institute | Salk Institute for Biological Studies
+H 老灯塔和洛马岬 | Point Loma and its old lighthouse | Old Point Loma Lighthouse

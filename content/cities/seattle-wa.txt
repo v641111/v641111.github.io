@@ -1,0 +1,39 @@
+L 微软和亚马逊的城市，湖和海湾把它切成几块，抬头能看见雪山。冬天阴雨多，夏天干爽得像度假地。 | The city of Microsoft and Amazon, cut up by lakes and sound with a snow-capped volcano on the skyline. Winters are gray and wet; summers are dry and lovely.
+I 西雅图夹在普吉特海湾和华盛顿湖之间。湖东边的贝尔维尤、雷德蒙德、柯克兰统称“东区”，微软总部在雷德蒙德，华人和印度裔工程师多数住在这边。 | Seattle sits between Puget Sound and Lake Washington. Bellevue, Redmond and Kirkland across the lake are the Eastside: Microsoft is in Redmond, and many Chinese and Indian engineers live there.
+I 华盛顿州一直没有工资所得税，这是很多科技员工从加州搬来的原因之一；2028 年起，年收入超过一百万美元的部分要交 9.9%。北边的埃弗里特造波音飞机，南边的塔科马是港口。 | Washington has never taxed ordinary wages, one reason many tech workers move up from California; from 2028 income above $1 million a year is due to be taxed at 9.9%. Everett, to the north, builds Boeing jets, and Tacoma, to the south, is a port.
+T 1851 | 第一批移民上岸 | 城市名字来自杜瓦米什部落的首领西雅图。 | The first settlers land | The city is named for Chief Seattle of the Duwamish.
+T 1889 | 大火烧掉市中心 | 重建时把街道抬高一层，老街现在还埋在先锋广场地下。 | The great fire | Streets were rebuilt a storey higher, and the old ones still lie under Pioneer Square.
+T 1897 | 去育空淘金 | 淘金的人在这里买装备上船，商人发了财。 | The Klondike gold rush | Prospectors bought their gear here, and the shopkeepers got rich.
+T 1916 | 波音成立 | 从联合湖边的船屋里造水上飞机开始。 | Boeing is founded | It began with seaplanes built by Lake Union.
+T 1962 | 世博会 | 太空针塔为此而建。 | The World's Fair | The Space Needle was built for it.
+T 1979 | 微软搬来 | 比尔·盖茨和保罗·艾伦把公司从新墨西哥搬回家乡。 | Microsoft moves home | Bill Gates and Paul Allen brought it back from New Mexico.
+T 1994 | 亚马逊成立 | 贝索斯从贝尔维尤的车库卖书起步。 | Amazon is founded | Jeff Bezos began selling books from a Bellevue garage.
+E 软件和云计算 | 微软和亚马逊的云业务都在这里，也吸引谷歌、Meta 和甲骨文来开大办公室。两家公司的招聘和裁员直接影响东区房价。 | Software and cloud | Both the Microsoft and Amazon clouds are run from here, and Google, Meta and Oracle have followed with big offices. Hiring and layoffs at the two giants move Eastside prices.
+E 飞机制造 | 波音的总装厂在埃弗里特和伦顿，埃弗里特厂房按体积算是世界最大的建筑。 | Aircraft | Boeing assembles jets in Everett and Renton. The Everett plant is the largest building in the world by volume.
+E 零售和餐饮品牌 | 星巴克总部在西雅图，好市多在伊萨夸，诺德斯特龙百货也从这里起家。 | Retail names | Starbucks is based in Seattle and Costco in Issaquah, and Nordstrom started here.
+E 生命科学和全球卫生 | 盖茨基金会、弗雷德·哈钦森癌症中心和华盛顿大学聚在联合湖周围。 | Life science and global health | The Gates Foundation, the Fred Hutchinson Cancer Center and the University of Washington cluster around Lake Union.
+G 东区 | The Eastside
+A 麦地那 | Medina | 98039 | Medina, Washington | 华盛顿湖边的小城，比尔·盖茨和贝索斯都在这里有房子，是全州最贵的邮编。 | A small lakeside city where Bill Gates and Jeff Bezos have owned homes. The most expensive ZIP code in the state.
+A 西贝尔维尤 | West Bellevue | 98004 | Bellevue, Washington | 贝尔维尤市中心的高楼和西边的大宅都在这个邮编里，走路能到购物中心和亚马逊新办公楼。 | Downtown towers and the large houses west of them, within a walk of the mall and Amazon's newer offices.
+A 默瑟岛 | Mercer Island | 98040 | Mercer Island, Washington | 华盛顿湖中间的岛，走 90 号公路去西雅图和贝尔维尤都是十来分钟，学区好。 | An island in the lake, ten minutes by I-90 from both Seattle and Bellevue, with strong schools.
+A 雷德蒙德和萨马米什 | Redmond and Sammamish | 98052 98074 98075 | Sammamish, Washington | 微软总部周边。萨马米什在高地上，多是 1990 年以后建的独栋，学区好，亚裔家庭多。 | Around Microsoft. Sammamish, on the plateau, is mostly houses built since 1990, with good schools and many Asian families.
+A 贝尔维尤东部 | East Bellevue | 98006 98007 98008 | Newcastle, Washington | 98006 的新港高中一带是华人家庭最集中的学区房，98007 有不少中餐馆和亚洲超市。 | The Newport High area in 98006 is a favorite with Chinese families; 98007 has many of the Asian groceries and restaurants.
+G 西雅图市 | Seattle
+A 华盛顿公园和麦迪逊 | Madison Park | 98112 | Madison Park, Seattle | 湖边的老富人区，旁边是植物园，去华盛顿大学和国会山都近。 | An old-money pocket on the lake beside the arboretum, close to the university and Capitol Hill.
+A 安妮女王山 | Queen Anne | 98109 98119 | Queen Anne, Seattle | 太空针塔旁边的山，凯瑞公园的城市照片就是在这里拍的。山下是亚马逊总部。 | The hill beside the Space Needle, where the postcard view from Kerry Park is taken. Amazon is at the bottom.
+A 巴拉德 | Ballard | 98107 98117 | Ballard, Seattle | 原来是北欧渔民的镇子，现在是酿酒馆和餐馆最多的地方，周日有农夫市集。 | A former Scandinavian fishing town, now full of breweries and restaurants, with a Sunday farmers' market.
+F 雪蟹、珍宝蟹和三文鱼 | Salmon and crab | 夏天是野生三文鱼季，派克市场的鱼贩会把整条鱼扔来扔去。 | Wild salmon runs in summer, and the fishmongers at Pike Place throw whole fish to each other. | 派克市场 | Pike Place Market | Sockeye salmon
+F 西雅图热狗 | Seattle dog | 热狗里抹奶油奶酪，加烤洋葱，看完球赛路边买。 | A hot dog with cream cheese and grilled onions, sold outside after the game. | 国会山和球场外的小摊 | Stands on Capitol Hill and by the stadiums | Seattle-style hot dog
+F 咖啡 | Coffee | 第一家星巴克 1971 年开在派克市场，不过本地人更常去独立小店。 | The first Starbucks opened at Pike Place in 1971, though locals tend to use the independents. | 国会山、巴拉德 | Capitol Hill and Ballard | Pike Place Starbucks
+F 生蚝 | Oysters | 普吉特海湾养的蚝个头不大、味道清甜，冬天最好。 | Small, sweet oysters from Puget Sound, best in winter. | 巴拉德和海边的蚝吧 | Oyster bars in Ballard and on the waterfront | Oyster
+F 照烧鸡 | Teriyaki | 日本移民 1976 年开始卖的平价快餐，烤鸡切片配米饭，全城几百家小店。 | Cheap grilled chicken over rice, first sold here by a Japanese immigrant in 1976 and now on every other corner. | 街边小店 | Small shops all over | Teriyaki
+P 派克市场 | Pike Place Market | 1907 年开业，全美最老的持续经营的农夫市场之一。 | Open since 1907, one of the oldest continuously run farmers' markets in the US. | Pike Place Market
+P 太空针塔 | Space Needle | 高 184 米，有玻璃地板的旋转观景层，天好能看到雷尼尔山。 | 605 feet tall, with a revolving glass floor and Mount Rainier on clear days. | Space Needle
+P 雷尼尔山 | Mount Rainier | 海拔 4,392 米的活火山，离市区约两小时车程，七八月野花最好。 | A 14,410-foot volcano two hours away, at its best for wildflowers in July and August. | Mount Rainier
+P 奇胡利玻璃花园 | Chihuly Garden and Glass | 本地艺术家奇胡利的玻璃作品，就在太空针塔脚下。 | Glass by the local artist Dale Chihuly, at the foot of the Space Needle. | Chihuly Garden and Glass
+P 飞行博物馆 | Museum of Flight | 能走进协和客机和老空军一号。 | Walk through a Concorde and an old Air Force One. | Museum of Flight
+P 华盛顿州渡轮 | Washington State Ferries | 从市中心坐 35 分钟到班布里奇岛，回头看城市天际线。 | Thirty-five minutes from downtown to Bainbridge Island, with the skyline behind you. | Washington State Ferries
+S 看重学区的家庭多选东区，贝尔维尤、默瑟岛、伊萨夸和华盛顿湖学区口碑最好。 | Families who put schools first tend to look at the Eastside: the Bellevue, Mercer Island, Issaquah and Lake Washington districts.
+H 先锋广场，大火后重建的老城 | Pioneer Square, rebuilt after the fire | Pioneer Square, Seattle
+H 波音在埃弗里特的总装厂 | Boeing's plant in Everett | Boeing Everett Factory
+H 1914 年的史密斯塔 | The Smith Tower of 1914 | Smith Tower

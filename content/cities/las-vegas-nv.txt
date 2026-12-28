@@ -1,0 +1,38 @@
+L 靠赌场和会展吃饭的沙漠城市，这些年来了很多加州人。没有个人所得税，房子新，夏天热。 | A desert city that lives on casinos and conventions and has filled with Californians. No income tax, newish houses, hot summers.
+I 著名的拉斯维加斯大道其实不在市内，而在县里的天堂镇。大多数居民住在西边的萨默林和南边的亨德森，和赌场隔着十几公里。 | The Strip is not in the city at all but in the county township of Paradise. Most residents live miles from the casinos, in Summerlin to the west or Henderson to the south.
+I 经济跟着旅游走，2008 年和 2020 年都跌得很重，所以房价波动比多数城市大。 | The economy follows tourism. It was hit hard in 2008 and again in 2020, so house prices swing more than most.
+T 1905 | 铁路小镇拍卖地皮 | 城市从一场土地拍卖开始。 | A railway land auction | The city began with a sale of plots.
+T 1931 | 赌博合法化，胡佛大坝开工 | 两件事在同一年，决定了后来的样子。 | Legal gambling and Hoover Dam | Both began the same year and shaped what followed.
+T 1946 | 火烈鸟酒店开业 | 黑帮人物巴格西·西格尔出钱盖的。 | The Flamingo opens | Backed by the mobster Bugsy Siegel.
+T 1989 | 海市蜃楼酒店 | 开启大型度假村时代，这家酒店 2024 年关门改建。 | The Mirage | It began the age of the mega-resort, and closed in 2024 for rebuilding.
+T 2008 | 房价崩盘 | 从高点跌掉六成，全美最惨。 | The crash | Prices fell about 60% from the peak, the worst of any big metro.
+T 2020 | 突袭者队搬来 | 职业体育一个接一个来，运动家棒球队的新球场也在建。 | The Raiders arrive | Big-league sport keeps coming, and a ballpark for the Athletics is being built.
+T 2023 | 球形剧场开幕 | 造价 23 亿美元，外墙是一整块屏幕。 | The Sphere opens | A $2.3 billion venue whose outside is one screen.
+E 赌场和酒店 | 美高梅、凯撒、永利和金沙的总部都在这里，酒店客房约 15 万间，是全美最多的城市。 | Casinos and hotels | MGM, Caesars, Wynn and Las Vegas Sands are all based here, with about 150,000 rooms, the most of any US city.
+E 会展 | 每年一月的消费电子展来十多万人，会展客房价高，填补平日空房。 | Conventions | CES alone brings over 100,000 people each January, and delegates fill midweek rooms.
+E 体育和演出 | 橄榄球、冰球、F1 和驻场演唱会，让收入不再只靠赌桌。 | Sport and shows | Football, hockey, Formula 1 and residencies mean the tables no longer pay for everything.
+E 仓储和数据中心 | 离加州近、税低，北边工业区的仓库和数据中心增加很快。 | Warehouses and data centers | Close to California and lightly taxed, the northern industrial belt is filling up.
+G 西边 | West
+A 萨默林 | Summerlin | 89135 89138 89144 | Summerlin, Nevada | 红岩峡谷旁边的规划社区，步道、好学校和市中心商场，最受搬来的家庭欢迎。 | A planned community beside Red Rock Canyon with trails, good schools and its own downtown, popular with families moving in.
+A 山脊 | The Ridges | 89135 | Red Rock Canyon National Conservation Area | 萨默林里的带门禁豪宅区，现代风格，看得到大道夜景。和萨默林共用邮编 89135。 | Gated modern mansions in Summerlin with views of the Strip. It shares ZIP code 89135.
+G 南边 | South
+A 亨德森 | Henderson | 89052 89012 89074 | Henderson, Nevada | 内华达第二大城市，治安好，绿谷和安瑟姆是成熟社区。 | The second city of Nevada, safe, with the established districts of Green Valley and Anthem.
+A 麦克唐纳高地 | MacDonald Highlands | 89012 | Henderson, Nevada | 亨德森山上的豪宅区，俯瞰整条大道。 | Hillside mansions in Henderson that look down on the Strip.
+A 西南区 | The Southwest | 89148 89178 89113 | Spring Valley, Nevada | 新房最多的方向，离唐人街和机场近，亚裔多。 | Where most new homes are going up, close to Chinatown and the airport, with many Asian residents.
+G 市区 | Central
+A 大道上的公寓 | Condos on the Strip | 89109 89158 | Las Vegas Strip | 高层度假公寓，物业费高，适合常来住的人，不适合全家。 | High-rise resort condos with steep fees, for regular visitors rather than families.
+A 唐人街 | Chinatown | 89102 89146 | Chinatown, Las Vegas | 春山路沿线，1995 年从一座购物中心开始，现在有几百家亚洲餐馆。 | Along Spring Mountain Road. It began with one plaza in 1995 and now has hundreds of Asian restaurants.
+F 自助餐 | The buffet | 凯撒宫和永利的自助餐还开着，周末要预约。 | Caesars Palace and Wynn still run theirs. Book at weekends. | Bacchanal，凯撒宫 | Bacchanal, Caesars Palace | Buffet
+F 牛排馆 | A steakhouse | 老派的那几家还保留着黑帮年代的气氛。 | The old ones still feel like the mob years. | Golden Steer，1958 年开业 | Golden Steer, since 1958 | Steakhouse
+F 春山路夜宵 | Late-night Chinatown | 韩国烤肉、日式居酒屋和港式茶餐厅开到凌晨，厨师下班也来吃。 | Korean barbecue, izakayas and Cantonese cafés open into the small hours, full of off-duty chefs. | 春山路 | Spring Mountain Road | Yakitori
+F 鲜虾鸡尾杯 | Shrimp cocktail | 1959 年金门赌场只卖五毛钱，成了老城的标志。 | The Golden Gate sold it for 50 cents in 1959 and made it a downtown emblem. | 弗里蒙特街 | Fremont Street | Prawn cocktail
+P 拉斯维加斯大道 | The Strip | 晚上从百乐宫喷泉走到威尼斯人。 | Walk from the Bellagio fountains to the Venetian after dark. | Las Vegas Strip
+P 红岩峡谷 | Red Rock Canyon | 半小时车程，景观环路约 21 公里，十月到次年五月要预约。 | Half an hour out, with a 13-mile scenic loop. Book from October to May. | Red Rock Canyon National Conservation Area
+P 胡佛大坝 | Hoover Dam | 1936 年建成，高 221 米，四十分钟车程。 | Finished in 1936 and 726 feet high, 40 minutes away. | Hoover Dam
+P 球形剧场 | The Sphere | 里面是 16K 环形屏幕，看电影或演唱会。 | A wraparound 16K screen inside, for films and concerts. | Sphere (venue)
+P 弗里蒙特街 | Fremont Street | 老城霓虹灯，旁边的黑帮博物馆值得去。 | Old downtown neon, with the Mob Museum nearby. | Fremont Street Experience
+P 锡安国家公园 | Zion National Park | 开车两个半小时，峡谷和红色悬崖。 | Two and a half hours to canyons and red cliffs. | Zion National Park
+S 整个克拉克县是一个学区，水平参差。萨默林和亨德森的学校相对好，也可以申请磁石学校。 | All of Clark County is one district of mixed quality. Schools in Summerlin and Henderson do better, and there are magnet programmes.
+H 1946 年开业的火烈鸟酒店 | The Flamingo, open since 1946 | Flamingo Las Vegas
+H 欢迎来到拉斯维加斯的招牌 | The Welcome sign | Welcome to Fabulous Las Vegas sign
+H 金门赌场，1906 年 | The Golden Gate of 1906 | Golden Gate Hotel and Casino

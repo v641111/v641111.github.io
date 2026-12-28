@@ -1,0 +1,41 @@
+L 拉美的钱和纽约的人在这里碰头。海滩、豪宅和国际买家多，保险费和海平面是绕不开的话题。 | Where Latin American money meets New Yorkers. Beaches, mansions and foreign buyers, with insurance bills and the rising sea never far from the conversation.
+I 都市区从迈阿密往北，经过劳德代尔堡一直到西棕榈滩，三个县连成一条海岸带。迈阿密市里多数居民在家说西班牙语，生意常用两种语言谈。 | The metro runs up the coast from Miami through Fort Lauderdale to West Palm Beach, three counties in one strip. In Miami itself most people speak Spanish at home, and business is done in two languages.
+I 佛州没有个人所得税，疫情后对冲基金和富人搬来不少。买公寓要看楼龄：2021 年瑟夫赛德塌楼后，老楼要做检查和补维修基金，物业费涨得很猛。 | Florida has no income tax, and hedge funds and wealthy families moved in after the pandemic. With condos, look at the building's age: since the Surfside collapse of 2021 older towers must be inspected and top up reserves, and fees have jumped.
+T 1896 | 铁路通到，迈阿密设市 | 铁路大王弗拉格勒把铁轨修过来。 | The railway and a city | Henry Flagler brought the tracks south.
+T 1926 | 地产泡沫和大飓风 | 炒地热潮破灭，同年飓风袭击。 | Bust and hurricane | A land boom collapsed, and a hurricane hit the same year.
+T 1959 | 古巴革命 | 几十万古巴人逃来，小哈瓦那由此形成。 | The Cuban revolution | Hundreds of thousands fled here and made Little Havana.
+T 1980 | 马列尔偷渡潮 | 几个月里约 12.5 万古巴人坐船来到佛州。 | The Mariel boatlift | About 125,000 Cubans arrived by boat within months.
+T 1992 | 安德鲁飓风 | 五级飓风摧毁南部郊区，佛州此后改用全美最严的建筑标准。 | Hurricane Andrew | A category 5 storm flattened the southern suburbs and led to the toughest building code in the US.
+T 2002 | 迈阿密巴塞尔艺术展 | 每年十二月，全球画廊和藏家都来。 | Art Basel arrives | Each December the art world comes to town.
+T 2022 | 城堡基金搬来 | 肯·格里芬把总部从芝加哥迁到布里克尔。 | Citadel moves in | Ken Griffin shifted its headquarters from Chicago to Brickell.
+E 国际贸易和银行 | 很多跨国公司的拉美总部设在这里，布里克尔是外国银行最集中的地方之一。 | Trade and banking | Many multinationals run Latin America from here, and Brickell has one of the largest groups of foreign banks in the US.
+E 旅游和邮轮 | 迈阿密港是全球最忙的邮轮港之一，皇家加勒比和嘉年华总部都在这里。 | Tourism and cruises | PortMiami is among the busiest cruise ports in the world, and Royal Caribbean and Carnival are both based here.
+E 对冲基金和财富管理 | 从棕榈滩到布里克尔，近年新开的基金办公室很多，推高了顶级豪宅。 | Hedge funds and wealth | New offices from Palm Beach to Brickell have pushed up the very top of the market.
+E 房地产 | 盖楼、中介和装修占比很高，外国买家的比例全美最高，利率和汇率变动影响大。 | Property | Building, broking and fitting out homes is a big part of the economy, with the highest share of foreign buyers in the US.
+G 海岛 | The islands
+A 迈阿密海滩和日落岛 | Miami Beach | 33139 33140 33141 | Miami Beach, Florida | 南滩的装饰艺术老楼，往北和小岛上是带码头的豪宅。 | Art Deco in South Beach, with waterfront mansions further north and on the small islands.
+A 费舍尔岛 | Fisher Island | 33109 | Fisher Island, Florida | 只能坐船去的私人岛，人均收入长期全美最高的邮编之一。 | A private island reached only by boat, for years among the highest-income ZIP codes in the US.
+A 比斯坎岛 | Key Biscayne | 33149 | Key Biscayne, Florida | 一座桥连着的家庭型岛屿，学校好，拉美富裕家庭多。 | An island for families over one causeway, with a good school and many well-off Latin Americans.
+A 巴尔港和瑟夫赛德 | Bal Harbour and Surfside | 33154 | Bal Harbour, Florida | 高端商场和海边新公寓，自成小镇。 | A luxury mall and new oceanfront condos in towns of their own.
+G 大陆一侧 | On the mainland
+A 珊瑚阁 | Coral Gables | 33134 33146 | Coral Gables, Florida | 1920 年代按地中海风格规划的城市，迈阿密大学在这里，树多。 | A 1920s city planned in Mediterranean style, leafy and home to the University of Miami.
+A 椰林区 | Coconut Grove | 33133 | Coconut Grove | 迈阿密最老的社区，树荫、帆船和私立学校。 | Miami's oldest neighborhood: shade, sailing and private schools.
+A 布里克尔 | Brickell | 33131 33129 | Brickell | 金融区高层公寓，走路上班，年轻人多。 | Towers in the financial district, where young professionals walk to work.
+G 北边 | Up the coast
+A 棕榈滩 | Palm Beach | 33480 | Palm Beach, Florida | 老牌富豪的冬季度假岛，海湖庄园就在这里。 | The old winter island of the very rich, and home of Mar-a-Lago.
+A 韦斯顿和帕克兰 | Weston and Parkland | 33326 33327 33076 | Weston, Florida | 劳德代尔堡西边的规划社区，学区好，家庭多。 | Planned suburbs west of Fort Lauderdale with good schools.
+F 古巴三明治 | Cuban sandwich | 火腿、烤猪肉、瑞士芝士和酸黄瓜，压扁烤脆。 | Ham, roast pork, Swiss cheese and pickle, pressed until crisp. | Versailles，小哈瓦那，1971 年开业 | Versailles, Little Havana, since 1971 | Cuban sandwich
+F 古巴咖啡 | Cafecito | 加糖打出泡沫的浓缩咖啡，站在窗口喝。 | Sweet, foamy espresso drunk standing at a window. | 街边的咖啡窗口 | Any ventanita | Cuban espresso
+F 石蟹爪 | Stone crab claws | 十月到次年五月是季节，只取一只钳子就放回海里。 | In season from October to May. The crab is returned to the sea to regrow its claw. | Joe's Stone Crab，1913 年开业 | Joe's Stone Crab, since 1913 | Florida stone crab
+F 青柠派 | Key lime pie | 佛罗里达群岛的小青柠做的酸甜派。 | A tart pie from the small limes of the Keys. | 往南开到群岛吃最正宗 | Best on the drive down the Keys | Key lime pie
+F 酸橘汁腌鱼 | Ceviche | 秘鲁移民带来的凉菜，生鱼用青柠汁腌。 | Raw fish cured in lime, brought by Peruvians. | 市区和多拉的秘鲁餐馆 | Peruvian places downtown and in Doral | Ceviche
+P 南滩 | South Beach | 海洋大道的装饰艺术酒店，早上去沙滩人少。 | Art Deco hotels along Ocean Drive. The sand is quiet in the morning. | South Beach
+P 温伍德涂鸦墙 | Wynwood Walls | 仓库区变成的露天壁画馆。 | A warehouse district turned outdoor gallery of murals. | Wynwood Walls
+P 维兹卡亚庄园 | Vizcaya | 1916 年落成的意大利风格庄园，在海湾边。 | An Italianate villa on the bay, finished in 1916. | Vizcaya Museum and Gardens
+P 大沼泽地国家公园 | Everglades National Park | 开车一小时看鳄鱼，坐风扇船。 | Alligators and airboats an hour away. | Everglades National Park
+P 小哈瓦那 | Little Havana | 第八街的雪茄店、多米诺公园和现场音乐。 | Cigar shops, Domino Park and live music on Calle Ocho. | Little Havana
+P 佛罗里达群岛 | The Florida Keys | 跨海公路开到基韦斯特，单程三个多小时。 | The Overseas Highway runs to Key West, over three hours each way. | Florida Keys
+S 公立学校按县管理，迈阿密戴德县是全美最大的学区之一，家长常看磁石学校和特许学校。布劳沃德县的韦斯顿、帕克兰口碑较好。 | Schools are run by county; Miami-Dade is one of the largest districts in the US and parents look to magnet and charter schools. Weston and Parkland in Broward are well regarded.
+H 自由塔，接收古巴难民的地方 | The Freedom Tower, where Cuban refugees were received | Freedom Tower (Miami)
+H 南滩的装饰艺术街区 | The Art Deco district | Miami Beach Architectural District
+H 迈阿密港 | PortMiami | PortMiami

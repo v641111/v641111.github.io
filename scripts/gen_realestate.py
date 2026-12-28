@@ -47,6 +47,7 @@ import zx_ui as zui  # noqa: E402
 import seo  # noqa: E402
 import zx_index as zx  # noqa: E402
 import acs_metro  # noqa: E402
+import gen_city  # noqa: E402
 import re_tools  # noqa: E402
 sys.argv = _argv
 g, esc = gh.g, gh.esc
@@ -105,6 +106,9 @@ METRO_ZH = {
     "North Port": "北港", "Madison": "麦迪逊", "Des Moines": "得梅因", "Durham": "达勒姆", "Ann Arbor": "安娜堡",
     "Santa Rosa": "圣罗莎", "Santa Cruz": "圣克鲁斯", "Naples": "那不勒斯", "Boulder": "博尔德",
 }
+# smaller cities and towns, also the names on the city pages' maps
+with open(os.path.join(ROOT, "content", "places_zh.txt"), encoding="utf-8") as _f:
+    METRO_ZH = {**dict(x.rstrip("\n").split("|") for x in _f), **METRO_ZH}
 
 
 def log(*a):
@@ -284,7 +288,7 @@ def collect():
         k = zkey(title)
         hv, rv = zv.get(k) or [], zr.get(k) or []
         rt = ratio(hv, rv)
-        return [r["cbsa_code"], title, METRO_ZH.get(first, ""), num(r.get("HouseholdRank")), num(r["median_listing_price"]),
+        return [r["cbsa_code"], title, METRO_ZH.get(first.split("/")[0], ""), num(r.get("HouseholdRank")), num(r["median_listing_price"]),
                 num(r["median_listing_price_yy"], 100, 1), num(r["median_listing_price_per_square_foot"]),
                 num(r["active_listing_count"]), num(r["active_listing_count_yy"], 100, 1), num(r["median_days_on_market"]),
                 num(r["price_reduced_share"], 100, 1), num(r["pending_ratio"], 1, 2),
@@ -369,7 +373,7 @@ def collect():
              acs=dict(us=acs["us"], y1=acs["y1"], y5=acs["y5"]),
              like=[t["united states"][-1][1] for t in (zvs, zrs, zvc, zrm)], heat=heat["united states"], fc=[fcast["united states"][0], fcast["united states"][1]],
              zx=dict(now=zx_now, rows=zx_rows, hist=[round(v, 2) for v in zx_hist], types=us_types))
-    d["sig"] = hashlib.md5(json.dumps([us[-1], mort_w[-1], rdc_month, aff[-1], cs["c20"][-1], d["zmonth"], d["heat"], d["fc"], acs["y1"], acs["y5"], 5]).encode()).hexdigest()[:12]
+    d["sig"] = hashlib.md5(json.dumps([us[-1], mort_w[-1], rdc_month, aff[-1], cs["c20"][-1], d["zmonth"], d["heat"], d["fc"], acs["y1"], acs["y5"], 6]).encode()).hexdigest()[:12]
     log(f"CS {us[-1]}  mortgage {mort_w[-1]}  RDC {rdc_month}  metros {len(metros)} counties {len(cty)} zips {len(zp)}")
     return d, cty, zp, detail, us_z
 
@@ -786,147 +790,6 @@ def living(zh, p, slug, nm):
              f'Beyond house prices: <a href="{col}">cost of living</a> compares countries, and the <a href="{fc}">FIRE city ranking</a> scores ten cities.')
 
 
-def page_metro(lang, d, m, det, us_z, city_zips, imgs, city=None, verdict=None):
-    zh = lang == "zh"
-    p = "/zh" if zh else ""
-    code, title, mzh, rank, price, yy, ppsf, act, ayy, dom, cut, pend, sl, rent, rr = m[:15]
-    path = f"{p}/realestate/metros/{sl}/"
-    row = city
-    city, st = principal(title)
-    nm = metro_name(m, zh)
-    mon = month_label(d["rdc_month"], zh)
-    hv, rv, rt, hi = det["zhvi"], det["zori"], det["ratio"], det["hist"]
-    hv_y, rv_y = chg(hv, 12), chg(rv, 12)
-    yld = 100 / rr if rr else None
-    usr = d["zus"]["ratio"]
-    allp = sorted((x for x in d["metros"] if x[4]), key=lambda x: -x[4])
-    prank = next(i for i, x in enumerate(allp, 1) if x[0] == code)
-    same = [x for x in d["metros"] if x[0] != code and st in x[1].rpartition(",")[2].strip().split("-")]
-    st_all = sorted([x for x in d["metros"] if st in x[1].rpartition(",")[2].strip().split("-") and x[4]], key=lambda x: -x[4])
-    srank = next((i for i, x in enumerate(st_all, 1) if x[0] == code), None)
-    stn = STATE_ZH.get(st, st) if zh else st
-
-    title_tag = T(zh, f"{nm}房价{mon[:4]}：挂牌价、房价走势、租金与租售比（{title}）| 珍兴资本",
-                  f"{city}, {st} house prices: listing price, home values, rent and price-to-rent ({mon}) | ZX Capital")
-    bits = [T(zh, f"{nm}都市区（{title}）{mon}在售房源挂牌中位价 {wan(price)}，同比 {pct(yy)}",
-              f"Homes for sale in the {title} metro area had a median listing price of {usd(price)} in {mon}, {pct(yy)} on a year earlier")]
-    if hv:
-        bits.append(T(zh, f"Zillow 典型房屋价值 {wan(hv[-1][1])}", f"Zillow's typical home value is {usd(hv[-1][1])}"))
-    if rent and rr:
-        bits.append(T(zh, f"典型月租金 {rent:,} 美元，租售比 {rr:.1f}（全美 {usr:.1f}），毛租金回报率约 {yld:.1f}%",
-                      f"typical rent is ${rent:,} a month, a price-to-rent ratio of {rr:.1f} (US {usr:.1f}) and a gross rental yield of about {yld:.1f}%"))
-    lede = ("，".join(bits) + "。") if zh else ("; ".join(bits) + ".")
-    h = shell(zh, lang, title_tag, lede, path, current=f"/realestate/metros/")
-    h += f'<div class="hx zt re {"re-cn" if zh else "re-en"}">'
-
-    img = imgs.get(sl)
-    bc = (f'<a href="{p}/">{T(zh, "首页", "Home")}</a> <span>/</span> <a href="{p}/realestate/">{T(zh, "美国房价", "US house prices")}</a> <span>/</span> '
-          f'<a href="{p}/realestate/metros/">{T(zh, "城市排行", "Metros")}</a> <span>/</span> <span>{esc(nm)}</span>')
-    hero = f'<div class="re-hero{" ph" if img else ""}">'
-    if img:
-        hero += (f'<img src="/assets/metro/{sl}.webp" alt="{esc(img.get("article", city))}" width="1200" height="480" fetchpriority="high">'
-                 f'<a class="re-cr" href="{esc(img["page"])}" rel="nofollow noopener" target="_blank">{T(zh, "图", "Photo")}: {esc(img["artist"])} · {esc(img["license"])} · Wikimedia Commons</a>')
-    hero += (f'<div class="re-hin"><div class="bc">{bc}</div><h1>{T(zh, f"{esc(nm)}房价", f"{esc(city)} house prices")}</h1>'
-             f'<p class="re-sub">{esc(title)} · {T(zh, f"全美第 {rank} 大都市区（按家庭户数）", f"No. {rank} US metro by households") if rank else ""}</p></div></div>')
-    h += hero
-    h += f'<p class="re-lede">{esc(lede)}</p>'
-    h += f'<div class="meta re-meta">{T(zh, "数据月份", "Data month")} {mon} · {T(zh, "数据：Realtor.com、Zillow Research", "Data: Realtor.com, Zillow Research")} · <a href="{p}/realestate/map/#q={urllib.parse.quote(city + ", " + st)}">{T(zh, "在地图上看各邮编 →", "See its ZIP codes on the map →")}</a></div>'
-
-    def kp(label, big, sub, c=""):
-        return f'<div><small>{label}</small><b class="{c}">{big}</b><span>{sub}</span></div>'
-    h += '<div class="re-kp re-kp4">'
-    h += kp(T(zh, "挂牌中位价", "Median listing price"), wan(price) if zh else usd(price), T(zh, f"同比 <em class={cls(yy)}>{pct(yy)}</em> · 全美第 {prank} 贵", f"<em class={cls(yy)}>{pct(yy)}</em> y/y · {nth(prank)} dearest of {len(allp)}"))
-    if hv:
-        h += kp(T(zh, "典型房屋价值 · Zillow", "Typical home value · Zillow"), wan(hv[-1][1]) if zh else usd(hv[-1][1]), T(zh, f"同比 <em class={cls(hv_y)}>{pct(hv_y)}</em> · {month_label(hv[-1][0], zh)}", f"<em class={cls(hv_y)}>{pct(hv_y)}</em> y/y · {month_label(hv[-1][0], zh)}"))
-    if rv:
-        h += kp(T(zh, "典型月租金 · Zillow", "Typical rent · Zillow"), f"${rv[-1][1]:,}", T(zh, f"同比 <em class={cls(rv_y)}>{pct(rv_y)}</em>", f"<em class={cls(rv_y)}>{pct(rv_y)}</em> y/y"))
-    if rr:
-        h += kp(T(zh, "租售比", "Price-to-rent ratio"), f"{rr:.1f}", T(zh, f"房价÷年租金 · 全美 {usr:.1f}", f"value ÷ annual rent · US {usr:.1f}"))
-        h += kp(T(zh, "毛租金回报率", "Gross rental yield"), f"{yld:.1f}%", T(zh, f"全美 {100 / usr:.1f}% · 未扣税费物业", f"US {100 / usr:.1f}% · before costs"))
-    sid = next((k for k, v in CS_SLUG.items() if v == sl), None)
-    if sid:
-        cs = d["cs"]["m"][sid]
-        cy = chg(cs, 12)
-        h += kp(T(zh, "Case-Shiller 城市指数", "Case-Shiller index"), f"{cs[-1][1]:.1f}",
-                T(zh, f"同比 <em class={cls(cy)}>{pct(cy)}</em> · {month_label(cs[-1][0], zh)}", f"<em class={cls(cy)}>{pct(cy)}</em> y/y · {month_label(cs[-1][0], zh)}"))
-    h += kp(T(zh, "每平方英尺挂牌价", "List price per sq ft"), usd(ppsf), (f"约 ${ppsf * 10.764:,.0f}/㎡" if ppsf else "") if zh else "median listing")
-    h += kp(T(zh, "在售房源", "Homes for sale"), f"{act or 0:,}", T(zh, f"同比 <em class={cls(ayy)}>{pct(ayy)}</em>", f"<em class={cls(ayy)}>{pct(ayy)}</em> y/y"))
-    h += kp(T(zh, "在售天数 · 降价占比", "Days on market · price cuts"), f"{dom if dom is not None else '—'}{T(zh, ' 天', 'd')}", f"{'—' if cut is None else f'{cut:.1f}%'} {T(zh, '的房源降过价', 'have cut the price')}")
-    h += "</div>"
-
-    if hv:
-        h += h2(T(zh, "房价走势", "Home values"), T(zh, "Zillow 典型房屋价值（价格居中三分之一的房子，经季节调整，2000 年起）与 Realtor.com 在售挂牌中位价（2016 年起）。", "Zillow's typical home value (the middle third of homes, seasonally adjusted, since 2000) and Realtor.com's median listing price (since 2016)."))
-        h += ('<div class="re-card"><div class="re-ctl" data-for="c-px"><span class="re-seg" data-k="range"><button data-v="5">5Y</button><button data-v="10">10Y</button><button data-v="0" class="on">'
-              + T(zh, "全部", "All") + '</button></span></div><div id="c-px" class="re-ch"></div></div>')
-    if rv:
-        h += h2(T(zh, "租金与租售比", "Rent and price-to-rent"),
-                T(zh, f"左：Zillow 典型月租金（2015 年起）。右：租售比 = 典型房屋价值 ÷ 一年租金，越高说明相对租金房子越贵、买来出租的回报越低；灰线为全美。", "Left: Zillow typical monthly rent (since 2015). Right: price-to-rent = typical home value ÷ a year's rent; higher means homes are dear relative to rents and buying to let yields less. Grey: the US."))
-        h += ('<div class="re-two"><div class="re-card"><div id="c-rent" class="re-ch sm"></div></div>'
-              '<div class="re-card"><div id="c-rr" class="re-ch sm"></div></div></div>')
-    h += re_tools.metro_html(zh, p, d, m, det, nm if zh else city, row, verdict)
-    h += metro_zx_html(zh, p, det, nm if zh else city)
-    if len(hi) > 12:
-        h += h2(T(zh, "在售市场", "The for-sale market"), T(zh, "Realtor.com 月度数据：在售房源越多、在售天数越长、降价占比越高，买方议价空间越大。", "Realtor.com monthly: more listings, longer days on market and more price cuts give buyers more room to negotiate."))
-        h += '<div class="re-four re-three">' + "".join(f'<div class="re-card"><div id="{i}" class="re-ch xs"></div></div>' for i in ("c-act", "c-dom", "c-cut")) + "</div>"
-
-    if city_zips:
-        h += h2(T(zh, f"{esc(nm)}市区各邮编", f"{esc(city)} by ZIP code"),
-                T(zh, f"邮编所属城市为 {esc(city)}, {st} 的 {len(city_zips)} 个邮编，按挂牌中位价排序。", f"The {len(city_zips)} ZIP codes with {esc(city)}, {st} as their city, by median listing price."))
-        head = T(zh, ["邮编", "挂牌中位价", "每平方英尺", "同比", "在售房源", "在售天数", "降价占比"], ["ZIP", "Median price", "Per sq ft", "1 yr", "For sale", "Days on market", "Price cuts"])
-        h += '<div class="ut re-t re-sort re-zt"><table><thead><tr>' + "".join(f'<th data-i="{i}">{x}</th>' for i, x in enumerate(head)) + "</tr></thead><tbody>"
-        for z in city_zips[:80]:
-            zc, _, _, zpx, zf, zy, zd, zn, za, zr_, _ = z
-            h += (f'<tr><td data-v="{zc}">{zc}</td><td data-v="{zpx or 0}">{usd(zpx)}</td><td data-v="{zf or 0}">{usd(zf)}</td>'
-                  f'<td data-v="{zy if zy is not None else -999}" class="{cls(zy)}">{pct(zy)}</td><td data-v="{zn or 0}">{zn or 0:,}</td>'
-                  f'<td data-v="{zd or 0}">{zd if zd is not None else "—"}</td><td data-v="{zr_ or 0}">{"—" if zr_ is None else f"{zr_:.1f}%"}</td></tr>')
-        h += "</tbody></table></div>"
-
-    # related
-    rel = sorted(same, key=lambda x: x[3] or 9999)[:12]
-    if rel:
-        h += h2(T(zh, f"{stn}其他城市", f"Other metros in {st}"), T(zh, f"{stn}共 {len(st_all)} 个都市区，{esc(nm)}挂牌价排第 {srank}。", f"{len(st_all)} metros in {st}; {esc(city)} ranks {nth(srank)} by listing price.") if srank else "")
-        h += '<div class="re-rel">' + "".join(
-            f'<a href="{p}/realestate/metros/{x[12]}/"><b>{esc(metro_name(x, zh))}</b><span>{usd(x[4])} · <em class={cls(x[5])}>{pct(x[5])}</em></span></a>' for x in rel) + "</div>"
-
-    h += '<p class="tcap">' + living(zh, p, m[12], nm if zh else city) + "</p>"
-
-    qas = [(T(zh, f"{nm}房价多少钱？", f"How much do homes cost in {city}?"),
-            T(zh, f"{mon}，{nm}都市区在售房源的挂牌中位价是 {usd(price)}（约 {wan(price)}），每平方英尺 {usd(ppsf)}，在全美 {len(allp)} 个都市区里排第 {prank} 贵。" + (f"Zillow 估算的典型房屋价值是 {usd(hv[-1][1])}。" if hv else ""),
-              f"In {mon} the median listing price in the {title} metro was {usd(price)}, {usd(ppsf)} per square foot, the {nth(prank)} highest of {len(allp)} US metros." + (f" Zillow's typical home value is {usd(hv[-1][1])}." if hv else ""))),
-           (T(zh, f"{nm}房价是涨还是跌？", f"Are {city} home prices rising or falling?"),
-            T(zh, f"挂牌中位价同比 {pct(yy)}" + (f"，Zillow 典型房屋价值同比 {pct(hv_y)}" if hv else "") + f"。在售房源同比 {pct(ayy)}，{'—' if cut is None else f'{cut:.1f}%'} 的房源降过价，在售天数中位数 {dom} 天。",
-              f"The median listing price is {pct(yy)} on a year earlier" + (f" and Zillow's typical home value {pct(hv_y)}" if hv else "") + f". Listings are {pct(ayy)} on a year ago, {'—' if cut is None else f'{cut:.1f}%'} have had a price cut, and the median home sits {dom} days on the market."))]
-    if rr:
-        qas.append((T(zh, f"{nm}租售比和租金回报率是多少？", f"What is the price-to-rent ratio in {city}?"),
-                    T(zh, f"按 Zillow 数据，典型月租金 {rent:,} 美元，租售比 {rr:.1f}，即买一套房的钱相当于 {rr:.1f} 年租金；毛租金回报率约 {yld:.1f}%（未扣房产税、保险、维修和空置）。全美租售比为 {usr:.1f}。一般认为租售比低于 15 买房更划算，高于 20 租房更划算。",
-                      f"On Zillow's figures, typical rent is ${rent:,} a month and the price-to-rent ratio {rr:.1f}: a home costs {rr:.1f} years of rent, a gross yield of about {yld:.1f}% before tax, insurance, upkeep and vacancy. The US ratio is {usr:.1f}. A common rule of thumb: below 15 favours buying, above 20 favours renting.")))
-    h += seo.faq_html(qas, T(zh, "常见问题", "FAQ"))
-    h += '<p class="tdisc">' + T(zh, "在售数据来自 Realtor.com Economic Research；典型房屋价值（ZHVI）与典型租金（ZORI）来自 Zillow Research。挂牌价是卖家要价，不是成交价。仅供参考，不构成投资建议。",
-                                  "Listing data from Realtor.com Economic Research; typical home value (ZHVI) and rent (ZORI) from Zillow Research. Listing prices are asking prices, not sale prices. For reference only, not investment advice.") + "</p></div>"
-    crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美国房价指数", "US house prices"), f"{p}/realestate/"),
-              (T(zh, "城市排行", "Metro ranking"), f"{p}/realestate/metros/"), (T(zh, f"{nm}房价", f"{city} house prices"), path)]
-    ld = seo.ld({"@type": "Dataset", "name": T(zh, f"{nm}房价", f"{city}, {st} house prices"), "description": lede, "url": SITE + path,
-                 "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
-                crumbs, qas, d["updated"][:10])
-    data = dict(zh=zh, nm=nm, hv=pack(hv), lp=pack([(x[0], x[1]) for x in hi if x[1]]), rv=pack(rv), rt=pack(rt),
-                usrt=pack(us_z["ratio"]), act=pack([(x[0], x[2]) for x in hi if x[2] is not None]),
-                dom=pack([(x[0], x[3]) for x in hi if x[3] is not None]), cut=pack([(x[0], x[4]) for x in hi if x[4] is not None]),
-                sfr=pack(det["sfr"]) if det["zx"]["sfr"] and det["zx"]["condo"] else [], condo=pack(det["condo"]) if det["zx"]["sfr"] and det["zx"]["condo"] else [])
-    return finish(h, lang, path, ld, METRO_JS, data)
-
-
-METRO_JS = r"""
-segs('c-px',function(st){var from=since(st.range);LC(document.getElementById('c-px'),[{n:ZHP?'Zillow 典型房屋价值':'Zillow typical home value',p:P(RE.hv,from)},{n:ZHP?'挂牌中位价':'Median listing price',p:P(RE.lp,from)}],{ml:54,fmt:function(v){return ZHP?(v/1e4).toFixed(1)+'万':'$'+Math.round(v/1e3)+'k'}})});
-function sm(){LC(document.getElementById('c-rent'),[{n:'',p:P(RE.rv)}],{title:ZHP?'典型月租金（美元）':'Typical monthly rent ($)',fmt:function(v){return '$'+Math.round(v).toLocaleString('en-US')}});
-LC(document.getElementById('c-rr'),[{n:RE.nm,p:P(RE.rt)},{n:ZHP?'全美':'US',p:P(RE.usrt),c:'#64748b'}],{title:ZHP?'租售比':'Price-to-rent ratio',fmt:function(v){return v.toFixed(1)}});
-LC(document.getElementById('c-act'),[{n:'',p:P(RE.act)}],{title:ZHP?'在售房源（套）':'Homes for sale',fmt:function(v){return Math.round(v).toLocaleString('en-US')}});
-LC(document.getElementById('c-dom'),[{n:'',p:P(RE.dom)}],{title:ZHP?'在售天数中位数':'Median days on market',fmt:function(v){return Math.round(v)+(ZHP?'天':'d')}});
-if(RE.sfr.length)LC(document.getElementById('c-ty'),[{n:ZHP?'独立屋典型价格':'Single-family',p:P(RE.sfr)},{n:ZHP?'公寓典型价格':'Condo / co-op',p:P(RE.condo)}],{fmt:function(v){return ZHP?(v/1e4).toFixed(1)+'万':'$'+Math.round(v/1e3)+'k'}});
-LC(document.getElementById('c-cut'),[{n:'',p:P(RE.cut)}],{title:ZHP?'降价房源占比':'Share with a price cut',fmt:function(v){return v.toFixed(1)+'%'},yfmt:function(v){return v+'%'}})}
-sm();var tm;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(sm,150)});
-var zt=document.querySelector('.re-zt');if(zt)sortable(zt);
-"""
-
 METRO_CSS = r"""
 .re-hero{position:relative;margin:26px 0 0;border-radius:18px;overflow:hidden;min-height:230px;background:radial-gradient(120% 140% at 0% 0%,#123047 0%,#0b0f16 60%);border:1px solid #161d2a;display:flex;align-items:flex-end}
 .re-hero.ph{min-height:clamp(220px,32vw,380px)}
@@ -1145,34 +1008,6 @@ def type_row(lab, x, k):
     return (f'<tr><td>{lab}</td><td>{usd(x["price"])}</td><td class="{cls(x["y1"])}">{pct(x["y1"])}</td>'
             f'<td class="{cls(x["y5"])}">{pct(x["y5"])}</td><td class="{cls(x["peak"])}">{pct(x["peak"])}</td>'
             f'<td>{usd(x["rent"])}{star if x["rent"] else ""}</td><td>{prs}{star if x.get("pr") else ""}</td></tr>')
-
-
-def metro_zx_html(zh, p, det, nm):
-    e = det["zx"]["sfr"]
-    c = det["zx"]["condo"]
-    h = ""
-    if e:
-        h += h2(T(zh, "珍兴买房指数（独立屋）", "ZX Home-Buying Index (single-family)"),
-                T(zh, f"首付两成买一套独立屋出租的时机，0–100 分，50 为历史中位。<a href=\"{p}{ZX_PATH}\">方法和全美读数 →</a>",
-                  f"The timing of buying a single-family home to rent out with 20% down, 0-100; 50 is the historical middle. <a href=\"{p}{ZX_PATH}\">Method and the US reading →</a>"))
-        h += ('<div class="zx-hero zx-sm"><div class="zx-dial">' + gauge(e["score"]) + f'<b>{e["score"]:.0f}</b>{zbadge(e["score"], zh)}</div><div class="re-kp zx-kp">'
-              f'<div><small>{T(zh, "首付两成 · 首年现金回报", "First-year cash return")}</small><b class="{cls(e["carry"])}">{e["carry"]:+.1f}%</b><span>{T(zh, "含还掉的本金", "principal counted")}</span></div>'
-              f'<div><small>{T(zh, "独立屋租售比", "Single-family price / rent")}</small><b>{e["pr"]:.1f}</b><span>{T(zh, f"折算到全美 1975 年以来第 {e["pct"]:.0f} 百分位", f"{nth(round(e["pct"]))} percentile on the US 1975+ scale")}</span></div>'
-              f'<div><small>{T(zh, "独立屋典型价格", "Typical single-family home")}</small><b>{usd(e["price"])}</b><span>{T(zh, "月租", "Rent")} {usd(e["rent"])}</span></div>'
-              f'<div><small>{T(zh, "模型隐含 10 年年化", "Model 10-yr return")}</small><b class="{cls(e["fit"])}">{e["fit"]:+.1f}%</b><span>{T(zh, "回测拟合值，非保证", "backtest fit, not a promise")}</span></div>'
-              "</div></div>")
-        h += f'<p class="zx-need">{need_text(e, zh)}</p>'
-    if e and c:
-        h += h2(T(zh, f"{esc(nm)}：独立屋 vs 公寓", f"{esc(nm)}: houses vs condos"),
-                T(zh, "两类房子的价格和走势常常差很多，分开看更准。公寓只做对比、不打分（HOA 物业费和特别摊派没有公开数据）。",
-                  "The two often differ a lot in price and trend. Condos are compared, not scored (HOA fees and special assessments are not published)."))
-        th = T(zh, ["", "典型价格", "1 年", "5 年", "较 2022 年以来高点", "月租金", "租售比"], ["", "Typical value", "1 yr", "5 yr", "From 2022+ peak", "Rent / mo", "Price / rent"])
-        h += '<div class="ut re-t"><table><thead><tr>' + "".join(f"<th>{x}</th>" for x in th) + "</tr></thead><tbody>"
-        h += type_row(T(zh, "独立屋", "Single-family"), e, "sfr") + type_row(T(zh, "公寓", "Condo / co-op"), c, "condo")
-        h += "</tbody></table></div>"
-        h += f'<p class="tcap">{T(zh, "* 公寓月租和租售比用出租公寓楼的租金近似。", "* Condo rent and price-to-rent use apartment rents as a stand-in.")}</p>'
-        h += '<div class="re-card"><div id="c-ty" class="re-ch sm"></div></div>'
-    return h
 
 
 ZX_JS = r"""
@@ -1495,16 +1330,7 @@ def main():
         imgs = json.load(open(os.path.join(ROOT, "data", "metro_images.json"), encoding="utf-8"))
     except (OSError, ValueError):
         imgs = {}
-    by_city = {}
-    for z in zp:
-        by_city.setdefault(z[10].lower(), []).append(z)
-    n = 0
-    for m in d["metros"]:
-        city, st = principal(m[1])
-        cz = sorted(by_city.get(f"{city}, {st}".lower(), []), key=lambda z: -(z[3] or 0))
-        for lang in ("zh", "en"):
-            page_metro(lang, d, m, detail[m[0]], us_z, cz, imgs, rows.get(m[12]), verdicts.get(m[12]))
-        n += 1
+    n = gen_city.make(d, detail, us_z, rows, verdicts, dict(principal=principal, metro_name=metro_name, chg=chg, living=living, METRO_ZH=METRO_ZH, CS=CS_SLUG, imgs=imgs))
     patch_sitemap([m[12] for m in d["metros"]])
     print("wrote", *made, f"and {n} metro pages in each language ({sum(1 for m in d['metros'] if m[12] in imgs)} with photos)")
 

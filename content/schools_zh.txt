@@ -1,0 +1,260 @@
+New York University|纽约大学
+Rutgers University-New Brunswick|罗格斯大学新布朗斯维克校区
+Columbia University in the City of New York|哥伦比亚大学
+Stony Brook University|纽约州立大学石溪分校
+New Jersey Institute of Technology|新泽西理工学院
+CUNY Graduate School and University Center|纽约市立大学研究生中心
+Montclair State University|蒙特克莱尔州立大学
+Long Island University|长岛大学
+Fordham University|福特汉姆大学
+University of Southern California|南加州大学
+University of California-Los Angeles|加州大学洛杉矶分校
+University of California-Irvine|加州大学尔湾分校
+California Institute of Technology|加州理工学院
+California State University-Fullerton|加州州立大学富勒顿分校
+California State University-Long Beach|加州州立大学长滩分校
+Loyola Marymount University|洛约拉马利蒙特大学
+Chapman University|查普曼大学
+Azusa Pacific University|阿苏萨太平洋大学
+University of California-Berkeley|加州大学伯克利分校
+San Francisco State University|旧金山州立大学
+California State University-East Bay|加州州立大学东湾分校
+Skyline College|天际学院
+University of San Francisco|旧金山大学
+Golden Gate University|金门大学
+University of California-San Francisco|加州大学旧金山分校
+Saint Mary's College of California|加州圣玛丽学院
+Samuel Merritt University|塞缪尔梅里特大学
+Stanford University|斯坦福大学
+San Jose State University|圣何塞州立大学
+Foothill College|山麓学院
+Santa Clara University|圣克拉拉大学
+Palo Alto University|帕洛阿尔托大学
+University of Washington-Seattle Campus|华盛顿大学
+Bellevue College|贝尔维尤学院
+Everett Community College|埃弗里特社区学院
+Edmonds College|埃德蒙兹学院
+Pierce College District|皮尔斯学院
+Green River College|绿河学院
+Tacoma Community College|塔科马社区学院
+Seattle Central College|西雅图中央学院
+North Seattle College|北西雅图学院
+Boston University|波士顿大学
+Northeastern University|东北大学
+Harvard University|哈佛大学
+Boston College|波士顿学院
+Tufts University|塔夫茨大学
+University of New Hampshire-Main Campus|新罕布什尔大学
+Massachusetts Institute of Technology|麻省理工学院
+Brandeis University|布兰迪斯大学
+University of Massachusetts-Lowell|麻省大学洛厄尔分校
+George Mason University|乔治梅森大学
+University of Maryland-College Park|马里兰大学帕克分校
+George Washington University|乔治华盛顿大学
+Georgetown University|乔治城大学
+American University|美利坚大学
+Howard University|霍华德大学
+The Catholic University of America|美国天主教大学
+University of Maryland Global Campus|马里兰大学全球校区
+Bowie State University|鲍伊州立大学
+University of Illinois Chicago|伊利诺伊大学芝加哥分校
+Northwestern University|西北大学
+University of Chicago|芝加哥大学
+DePaul University|德保罗大学
+Loyola University Chicago|芝加哥洛约拉大学
+Northern Illinois University|北伊利诺伊大学
+Illinois Institute of Technology|伊利诺伊理工学院
+National Louis University|国家路易斯大学
+Purdue University Northwest|普渡大学西北分校
+University of California-San Diego|加州大学圣地亚哥分校
+San Diego State University|圣地亚哥州立大学
+University of San Diego|圣地亚哥大学
+National University|国家大学
+California State University-San Marcos|加州州立大学圣马科斯分校
+Point Loma Nazarene University|洛马岬拿撒勒大学
+The University of Texas at Austin|得州大学奥斯汀分校
+Texas State University|得州州立大学
+Austin Community College District|奥斯汀社区学院
+Saint Edward's University|圣爱德华大学
+The University of Texas at Arlington|得州大学阿灵顿分校
+University of North Texas|北得州大学
+The University of Texas at Dallas|得州大学达拉斯分校
+Texas Christian University|得州基督教大学
+Southern Methodist University|南卫理公会大学
+Dallas College|达拉斯学院
+Texas Woman's University|得州女子大学
+University of Houston|休斯顿大学
+Rice University|莱斯大学
+Prairie View A & M University|普雷里维尤农工大学
+Texas Southern University|得州南方大学
+Lone Star College System|孤星学院
+Houston Community College|休斯顿社区学院
+Georgia Institute of Technology-Main Campus|佐治亚理工学院
+Georgia State University|佐治亚州立大学
+Emory University|埃默里大学
+Kennesaw State University|肯尼索州立大学
+Clark Atlanta University|克拉克亚特兰大大学
+Florida International University|佛罗里达国际大学
+University of Miami|迈阿密大学
+Florida Atlantic University|佛罗里达大西洋大学
+Nova Southeastern University|诺瓦东南大学
+Miami Dade College|迈阿密戴德学院
+Broward College|布劳沃德学院
+Palm Beach State College|棕榈滩州立学院
+Barry University|巴里大学
+University of Pennsylvania|宾夕法尼亚大学
+Temple University|天普大学
+University of Delaware|特拉华大学
+Drexel University|德雷塞尔大学
+Rowan University|罗文大学
+West Chester University of Pennsylvania|西切斯特大学
+Villanova University|维拉诺瓦大学
+Thomas Jefferson University|托马斯杰斐逊大学
+Rutgers University-Camden|罗格斯大学卡姆登校区
+University of Colorado Denver/Anschutz Medical Campus|科罗拉多大学丹佛分校
+University of Denver|丹佛大学
+Colorado School of Mines|科罗拉多矿业大学
+Metropolitan State University of Denver|丹佛大都会州立大学
+Arizona State University Campus Immersion|亚利桑那州立大学
+Arizona State University Digital Immersion|亚利桑那州立大学网络学院
+Rio Salado College|里奥萨拉多学院
+Mesa Community College|梅萨社区学院
+University of Nevada-Las Vegas|内华达大学拉斯维加斯分校
+College of Southern Nevada|南内华达学院
+Nevada State University|内华达州立大学
+Portland State University|波特兰州立大学
+Lewis & Clark College|路易斯克拉克学院
+University of Portland|波特兰大学
+Oregon Health & Science University|俄勒冈健康与科学大学
+Reed College|里德学院
+University of Central Florida|中佛罗里达大学
+Valencia College|瓦伦西亚学院
+Rollins College|罗林斯学院
+University of Hawaii at Manoa|夏威夷大学马诺阿分校
+Hawaii Pacific University|夏威夷太平洋大学
+University of Hawaii-West Oahu|夏威夷大学西欧胡分校
+Brigham Young University-Hawaii|杨百翰大学夏威夷分校
+Chaminade University of Honolulu|檀香山沙米纳德大学
+Princeton University|普林斯顿大学
+Yale University|耶鲁大学
+Brown University|布朗大学
+Dartmouth College|达特茅斯学院
+Cornell University|康奈尔大学
+Duke University|杜克大学
+Johns Hopkins University|约翰斯霍普金斯大学
+Carnegie Mellon University|卡内基梅隆大学
+Vanderbilt University|范德堡大学
+Washington University in St Louis|圣路易斯华盛顿大学
+University of Notre Dame|圣母大学
+Case Western Reserve University|凯斯西储大学
+Tulane University of Louisiana|杜兰大学
+Wake Forest University|维克森林大学
+Rochester Institute of Technology|罗切斯特理工学院
+University of Rochester|罗切斯特大学
+Rensselaer Polytechnic Institute|伦斯勒理工学院
+Syracuse University|雪城大学
+Lehigh University|理海大学
+Baylor University|贝勒大学
+Clemson University|克莱姆森大学
+Auburn University|奥本大学
+Appalachian State University|阿巴拉契亚州立大学
+Ball State University|鲍尔州立大学
+Binghamton University|纽约州立大学宾汉姆顿分校
+Boise State University|博伊西州立大学
+Bowling Green State University-Main Campus|鲍灵格林州立大学
+Brigham Young University|杨百翰大学
+California Polytechnic State University-San Luis Obispo|加州理工州立大学圣路易斯奥比斯波分校
+California State University-Fresno|加州州立大学弗雷斯诺分校
+California State University-Sacramento|加州州立大学萨克拉门托分校
+California State University-San Bernardino|加州州立大学圣贝纳迪诺分校
+Colorado State University-Fort Collins|科罗拉多州立大学
+East Carolina University|东卡罗来纳大学
+Florida Gulf Coast University|佛罗里达湾岸大学
+Florida State University|佛罗里达州立大学
+Georgia Southern University|佐治亚南方大学
+Grand Valley State University|大河谷州立大学
+Illinois State University|伊利诺伊州立大学
+Indiana University-Bloomington|印第安纳大学伯明顿分校
+Indiana University-Indianapolis|印第安纳大学印第安纳波利斯分校
+Iowa State University|艾奥瓦州立大学
+James Madison University|詹姆斯麦迪逊大学
+Kansas State University|堪萨斯州立大学
+Kent State University at Kent|肯特州立大学
+Liberty University|自由大学
+Louisiana State University and Agricultural & Mechanical College|路易斯安那州立大学
+Miami University-Oxford|迈阿密大学（俄亥俄）
+Michigan State University|密歇根州立大学
+Middle Tennessee State University|中田纳西州立大学
+Mississippi State University|密西西比州立大学
+Montana State University|蒙大拿州立大学
+North Carolina State University at Raleigh|北卡罗来纳州立大学
+Northern Arizona University|北亚利桑那大学
+Oakland University|奥克兰大学
+Ohio State University-Main Campus|俄亥俄州立大学
+Ohio University-Main Campus|俄亥俄大学
+Oklahoma State University-Main Campus|俄克拉荷马州立大学
+Old Dominion University|老道明大学
+Oregon State University|俄勒冈州立大学
+Pennsylvania State University-Main Campus|宾夕法尼亚州立大学
+Purdue University-Main Campus|普渡大学
+Saint Louis University|圣路易斯大学
+Savannah College of Art and Design|萨凡纳艺术与设计学院
+Texas A&M University-College Station|得州农工大学
+Texas Tech University|得州理工大学
+The University of Alabama|阿拉巴马大学
+The University of Tennessee-Knoxville|田纳西大学诺克斯维尔分校
+The University of Texas at El Paso|得州大学埃尔帕索分校
+The University of Texas at San Antonio|得州大学圣安东尼奥分校
+The University of Texas Rio Grande Valley|得州大学里奥格兰德河谷分校
+Towson University|陶森大学
+University at Albany|纽约州立大学奥尔巴尼分校
+University at Buffalo|纽约州立大学布法罗分校
+University of Alabama at Birmingham|阿拉巴马大学伯明翰分校
+University of Arizona|亚利桑那大学
+University of Arkansas|阿肯色大学
+University of California-Davis|加州大学戴维斯分校
+University of California-Riverside|加州大学河滨分校
+University of California-Santa Barbara|加州大学圣塔芭芭拉分校
+University of California-Santa Cruz|加州大学圣克鲁斯分校
+University of California-Merced|加州大学默塞德分校
+University of Cincinnati-Main Campus|辛辛那提大学
+University of Colorado Boulder|科罗拉多大学博尔德分校
+University of Connecticut|康涅狄格大学
+University of Florida|佛罗里达大学
+University of Georgia|佐治亚大学
+University of Illinois Urbana-Champaign|伊利诺伊大学厄巴纳-香槟分校
+University of Iowa|艾奥瓦大学
+University of Kansas|堪萨斯大学
+University of Kentucky|肯塔基大学
+University of Louisville|路易斯维尔大学
+University of Massachusetts-Amherst|麻省大学阿默斯特分校
+University of Memphis|孟菲斯大学
+University of Michigan-Ann Arbor|密歇根大学安娜堡分校
+University of Minnesota-Twin Cities|明尼苏达大学双城分校
+University of Mississippi|密西西比大学
+University of Missouri-Columbia|密苏里大学
+University of Nebraska-Lincoln|内布拉斯加大学林肯分校
+University of Nevada-Reno|内华达大学里诺分校
+University of New Mexico-Main Campus|新墨西哥大学
+University of North Carolina at Chapel Hill|北卡罗来纳大学教堂山分校
+University of North Carolina at Charlotte|北卡罗来纳大学夏洛特分校
+University of Oklahoma-Norman Campus|俄克拉荷马大学
+University of Oregon|俄勒冈大学
+University of Pittsburgh-Pittsburgh Campus|匹兹堡大学
+University of Rhode Island|罗得岛大学
+University of South Carolina-Columbia|南卡罗来纳大学
+University of South Florida|南佛罗里达大学
+University of Utah|犹他大学
+University of Vermont|佛蒙特大学
+University of Virginia-Main Campus|弗吉尼亚大学
+University of Wisconsin-Madison|威斯康星大学麦迪逊分校
+University of Wisconsin-Milwaukee|威斯康星大学密尔沃基分校
+University of Wyoming|怀俄明大学
+Utah State University|犹他州立大学
+Virginia Commonwealth University|弗吉尼亚联邦大学
+Virginia Polytechnic Institute and State University|弗吉尼亚理工大学
+Washington State University|华盛顿州立大学
+Wayne State University|韦恩州立大学
+West Virginia University|西弗吉尼亚大学
+Western Michigan University|西密歇根大学
+Wichita State University|威奇托州立大学

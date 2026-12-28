@@ -1,0 +1,648 @@
+Aberdeen|阿伯丁
+Abilene|阿比林
+Adelphi|阿德尔菲
+Aiea|艾亚
+Akron|阿克伦
+Alameda|阿拉米达
+Alexandria|亚历山德里亚
+Allen|艾伦
+Alpharetta|阿尔法利塔
+Altoona|阿尔图纳
+Amarillo|阿马里洛
+Ames|埃姆斯
+Amherst Town|阿默斯特
+Anaheim|阿纳海姆
+Anchorage|安克雷奇
+Antioch|安提阿
+Apopka|阿波普卡
+Appleton|阿普尔顿
+Arlington|阿灵顿
+Arlington Heights|阿灵顿高地
+Arvada|阿瓦达
+Ashburn|阿什本
+Asheville|阿什维尔
+Astoria|阿斯托里亚
+Athens|雅典
+Atlantic City|大西洋城
+Auburn|奥本
+Augusta|奥古斯塔
+Aurora|奥罗拉
+Avondale|埃文代尔
+Bangor|班戈
+Barnstable Town|巴恩斯特布尔
+Battle Creek|巴特尔克里克
+Bay City|贝城
+Baytown|贝敦
+Beaumont|博蒙特
+Beaverton|比弗顿
+Bellevue|贝尔维尤
+Bellingham|贝灵汉
+Bend|本德
+Bennington|本宁顿
+Bensalem|本塞勒姆
+Bentonville|本顿维尔
+Berkeley|伯克利
+Bethlehem|伯利恒
+Billings|比灵斯
+Biloxi|比洛克西
+Binghamton|宾厄姆顿
+Bismarck|俾斯麦
+Blacksburg|布莱克斯堡
+Bloomington|布卢明顿
+Boca Raton|博卡拉顿
+Boise|博伊西
+Bolingbrook|博灵布鲁克
+Bothell|博塞尔
+Boulder City|博尔德城
+Bowie|鲍伊
+Bowling Green|鲍灵格林
+Boynton Beach|博因顿海滩
+Bozeman|博兹曼
+Bradenton|布雷登顿
+Brainerd|布雷纳德
+Branson|布兰森
+Breckenridge|布雷肯里奇
+Bremerton|布雷默顿
+Brighton|布赖顿
+Brockton|布罗克顿
+Bronx|布朗克斯
+Brooklyn|布鲁克林
+Brookville|布鲁克维尔
+Broomfield|布鲁姆菲尔德
+Brownsville|布朗斯维尔
+Brunswick|不伦瑞克
+Buckeye|巴克艾
+Burbank|伯班克
+Burlington|伯灵顿
+Camarillo|卡马里奥
+Cambridge|剑桥
+Camden|卡姆登
+Campbell|坎贝尔
+Canton|坎顿
+Cape Girardeau|开普吉拉多
+Carlsbad|卡尔斯巴德
+Carmel|卡梅尔
+Carrollton|卡罗尔顿
+Carson City|卡森城
+Cary|卡里
+Casper|卡斯珀
+Castle Rock|城堡岩
+Cedar Park|雪松公园
+Cedar Rapids|锡达拉皮兹
+Champaign|香槟
+Chandler|钱德勒
+Chapel Hill|教堂山
+Charlottesville|夏洛茨维尔
+Chattanooga|查塔努加
+Chesapeake|切萨皮克
+Chester|切斯特
+Cheyenne|夏延
+Chico|奇科
+Chula Vista|丘拉维斯塔
+Cicero|西塞罗
+Citrus Heights|柑橘高地
+Clarksville|克拉克斯维尔
+Clearwater|清水
+Clermont|克莱蒙特
+Clifton|克利夫顿
+Clovis|克洛维斯
+Coeur D Alene|科达伦
+Coeur d'Alene|科达伦
+College Park|大学公园
+College Station|大学城
+Colorado Springs|科罗拉多泉
+Compton|康普顿
+Concord|康科德
+Conroe|康罗
+Coral Springs|珊瑚泉
+Corning|康宁
+Corona|科罗纳
+Corpus Christi|科珀斯克里斯蒂
+Corvallis|科瓦利斯
+Council Bluffs|康瑟尔布拉夫斯
+Cranston|克兰斯顿
+Crestview|克雷斯特维尤
+Cumberland|坎伯兰
+Cumming|卡明
+Cypress|赛普拉斯
+Dalton|道尔顿
+Daly City|戴利城
+Danbury|丹伯里
+Danville|丹维尔
+Davenport|达文波特
+Davis|戴维斯
+Dayton|代顿
+Daytona Beach|代托纳海滩
+Dearborn|迪尔伯恩
+Decatur|迪凯特
+Dekalb|迪卡尔布
+Delray Beach|德尔雷海滩
+Deltona|德尔托纳
+Denton|登顿
+Des Plaines|德斯普兰斯
+Dorchester|多切斯特
+Dothan|多森
+Dover|多佛
+Dublin|都柏林
+Dubuque|迪比克
+Duluth|德卢斯
+Durango|杜兰戈
+Easton|伊斯顿
+Eau Claire|欧克莱尔
+Edison|爱迪生
+Edmond|埃德蒙
+El Cajon|埃尔卡洪
+El Centro|埃尔森特罗
+Elgin|埃尔金
+Elizabeth|伊丽莎白
+Elizabethtown|伊丽莎白敦
+Elk Grove|埃尔克格罗夫
+Elkhart|埃尔克哈特
+Ellensburg|埃伦斯堡
+Elmhurst|艾姆赫斯特
+Elmira|埃尔迈拉
+Encinitas|恩西尼塔斯
+Englewood|恩格尔伍德
+Erie|伊利
+Escondido|埃斯孔迪多
+Eugene|尤金
+Eureka|尤里卡
+Evanston|埃文斯顿
+Evansville|埃文斯维尔
+Everett|埃弗里特
+Ewa Beach|埃瓦海滩
+Fairbanks|费尔班克斯
+Fairfax|费尔法克斯
+Fairfield|费尔菲尔德
+Fall River|福尔里弗
+Falls Church|福尔斯彻奇
+Far Rockaway|远洛克威
+Fargo|法戈
+Farmington|法明顿
+Fayetteville|费耶特维尔
+Federal Way|费德勒尔韦
+Fishers|费舍斯
+Flagstaff|弗拉格斯塔夫
+Flint|弗林特
+Florence|弗洛伦斯
+Folsom|福尔瑟姆
+Fond Du Lac|丰迪拉克
+Fond du Lac|丰迪拉克
+Fontana|丰塔纳
+Forest Grove|福里斯特格罗夫
+Fort Collins|柯林斯堡
+Fort Lauderdale|劳德代尔堡
+Fort Myers|迈尔斯堡
+Fort Smith|史密斯堡
+Fort Wayne|韦恩堡
+Fort Worth|沃思堡
+Framingham|弗雷明翰
+Franklin|富兰克林
+Frederick|弗雷德里克
+Fremont|费利蒙
+Fullerton|富勒顿
+Gadsden|加兹登
+Gainesville|盖恩斯维尔
+Gaithersburg|盖瑟斯堡
+Garden City|花园城
+Garden Grove|加登格罗夫
+Garland|加兰
+Gary|加里
+Gastonia|加斯托尼亚
+Georgetown|乔治敦
+Gettysburg|葛底斯堡
+Gilbert|吉尔伯特
+Gillette|吉列
+Gilroy|吉尔罗伊
+Glassboro|格拉斯伯勒
+Glendale|格伦代尔
+Glens Falls|格伦斯福尔斯
+Golden|戈尔登
+Goldsboro|戈尔兹伯勒
+Goodyear|古德伊尔
+Grand Forks|大福克斯
+Grand Junction|大章克申
+Grand Prairie|大草原城
+Grand Rapids|大急流城
+Great Falls|大瀑布城
+Greeley|格里利
+Green Bay|绿湾
+Greensboro|格林斯伯勒
+Greenwich|格林威治
+Gresham|格雷舍姆
+Gulfport|格尔夫波特
+Hagerstown|黑格斯敦
+Hammond|哈蒙德
+Hampton|汉普顿
+Hanford|汉福德
+Harrisburg|哈里斯堡
+Harrisonburg|哈里森堡
+Hattiesburg|哈蒂斯堡
+Haverhill|黑弗里尔
+Hayward|海沃德
+Helena|海伦娜
+Henderson|亨德森
+Hialeah|海厄利亚
+Hickory|希科里
+High Point|高点
+Hillsboro|希尔斯伯勒
+Hilo|希洛
+Hilton Head Island|希尔顿黑德岛
+Hoboken|霍博肯
+Holland|荷兰
+Hollywood|好莱坞
+Homestead|霍姆斯特德
+Honolulu|檀香山
+Hot Springs|温泉城
+Houma|霍马
+Hudson|哈德逊
+Humble|亨布尔
+Huntington|亨廷顿
+Huntington Beach|亨廷顿海滩
+Huntsville|亨茨维尔
+Hyattsville|海厄茨维尔
+Idaho Falls|爱达荷福尔斯
+Independence|独立城
+Inglewood|英格尔伍德
+Iowa City|艾奥瓦城
+Irvine|尔湾
+Irving|欧文
+Ithaca|伊萨卡
+Jackson|杰克逊
+Jamaica|牙买加
+Jamestown|詹姆斯敦
+Janesville|简斯维尔
+Jefferson City|杰斐逊城
+Jersey City|泽西城
+Johnson City|约翰逊城
+Johnstown|约翰斯敦
+Joliet|乔利埃特
+Jonesboro|琼斯伯勒
+Joplin|乔普林
+Juneau|朱诺
+Kahului|卡胡卢伊（毛伊岛）
+Kailua|凯卢阿
+Kalamazoo|卡拉马祖
+Kalispell|卡利斯佩尔
+Kaneohe|卡内奥赫
+Kapaa|考艾岛
+Kapolei|卡波雷
+Keller|凯勒
+Kennesaw|肯尼索
+Kennewick|肯纳威克
+Kenosha|基诺沙
+Kent|肯特
+Key West|基韦斯特
+Kill Devil Hills|外滩群岛
+Killeen|基林
+Kingsport|金斯波特
+Kingston|金斯顿
+Kirkland|柯克兰
+Kissimmee|基西米
+Kokomo|科科莫
+Kyle|凯尔
+La Crosse|拉克罗斯
+La Mesa|拉梅萨
+Lafayette|拉斐特
+Laie|莱耶
+Lake Charles|查尔斯湖
+Lake Havasu City|哈瓦苏湖城
+Lake Worth|莱克沃思
+Lakeland|莱克兰
+Lakewood|莱克伍德
+Lancaster|兰开斯特
+Lansing|兰辛
+Laramie|拉勒米
+Laredo|拉雷多
+Largo|拉戈
+Las Cruces|拉斯克鲁塞斯
+Lawrence|劳伦斯
+Lawrenceville|劳伦斯维尔
+Lawton|劳顿
+League City|利格城
+Leander|利安德
+Lebanon|黎巴嫩
+Leesburg|利斯堡
+Lehi|利海
+Levittown|莱维敦
+Lewiston|刘易斯顿
+Lewisville|刘易斯维尔
+Lexington|列克星敦
+Lima|利马
+Lincoln|林肯
+Little Rock|小石城
+Littleton|利特尔顿
+Livermore|利弗莫尔
+Livonia|利沃尼亚
+Lodi|洛代
+Logan|洛根
+Long Beach|长滩
+Longmont|朗蒙特
+Longview|朗维尤
+Los Alamos|洛斯阿拉莫斯
+Los Altos Hills|洛斯阿尔托斯山
+Loveland|拉夫兰
+Lowell|洛厄尔
+Lubbock|拉伯克
+Lynchburg|林奇堡
+Lynn|林恩
+Lynnwood|林伍德
+Macon|梅肯
+Madera|马德拉
+Malden|莫尔登
+Malibu|马里布
+Manassas|马纳萨斯
+Manchester|曼彻斯特
+Manhattan|曼哈顿
+Mankato|曼凯托
+Mansfield|曼斯菲尔德
+Manteca|曼特卡
+Maricopa|马里科帕
+Marietta|玛丽埃塔
+Marquette|马凯特
+Marysville|马里斯维尔
+McAllen|麦卡伦
+McKinney|麦金尼
+Mcallen|麦卡伦
+Mckinney|麦金尼
+Medford|梅德福
+Melbourne|墨尔本
+Merced|默塞德
+Meridian|默里迪恩
+Mesa|梅萨
+Mesquite|梅斯基特
+Mexico|墨西哥
+Miami Beach|迈阿密海滩
+Miami Gardens|迈阿密花园
+Middletown|米德尔敦
+Midland|米德兰
+Mililani|米利拉尼
+Milpitas|米尔皮塔斯
+Minot|迈诺特
+Missoula|米苏拉
+Missouri City|密苏里城
+Mobile|莫比尔
+Modesto|莫德斯托
+Monroe|门罗
+Montclair|蒙特克莱尔
+Montgomery|蒙哥马利
+Moraga|莫拉加
+Moreno Valley|莫雷诺谷
+Morgan Hill|摩根山
+Morgantown|摩根敦
+Moscow|莫斯科
+Mount Pleasant|芒特普莱森特
+Mountain View|山景城
+Muncie|曼西
+Murfreesboro|默弗里斯伯勒
+Muskegon|马斯基根
+Myrtle Beach|默特尔比奇
+Nampa|楠帕
+Nantucket|楠塔基特
+Napa|纳帕
+Nashua|纳舒厄
+Natchez|纳奇兹
+National City|国家城
+New Bedford|新贝德福德
+New Braunfels|新布朗费尔斯
+New Britain|新不列颠
+New Brunswick|新不伦瑞克
+New Haven|纽黑文
+New Rochelle|新罗谢尔
+Newark|纽瓦克
+Newberg|纽伯格
+Newport|纽波特
+Newport News|纽波特纽斯
+Niagara Falls|尼亚加拉瀑布城
+Norfolk|诺福克
+Norman|诺曼
+Norristown|诺里斯敦
+North Charleston|北查尔斯顿
+North Hollywood|北好莱坞
+North Las Vegas|北拉斯维加斯
+North Miami Beach|北迈阿密海滩
+Norwalk|诺沃克
+Norwich|诺威奇
+Oakland|奥克兰
+Ocala|奥卡拉
+Oceanside|欧申赛德
+Odessa|敖德萨
+Ogden|奥格登
+Olathe|奥拉西
+Olympia|奥林匹亚
+Ontario|安大略
+Orange|奥兰治
+Oregon City|俄勒冈城
+Orem|奥勒姆
+Oshkosh|奥什科什
+Overland Park|欧弗兰帕克
+Owensboro|欧文斯伯勒
+Oxford|牛津
+Paducah|帕迪尤卡
+Palatine|帕拉廷
+Palm Bay|棕榈湾
+Panama City|巴拿马城
+Paris|巴黎
+Parker|帕克
+Parkersburg|帕克斯堡
+Pasadena|帕萨迪纳
+Paterson|帕特森
+Pawtucket|波塔基特
+Pearl City|珍珠城
+Pearland|皮尔兰
+Pensacola|彭萨科拉
+Peoria|皮奥里亚
+Pflugerville|弗吕格维尔
+Pittsburg|匹兹堡
+Pittsfield|皮茨菲尔德
+Pleasanton|普莱森顿
+Plymouth|普利茅斯
+Pocatello|波卡特洛
+Pomona|波莫纳
+Pompano Beach|庞帕诺比奇
+Ponce|庞塞
+Port Saint Lucie|圣露西港
+Port St. Lucie|圣露西港
+Portsmouth|朴次茅斯
+Poughkeepsie|波基普西
+Prairie View|普雷里维尤
+Prescott|普雷斯科特
+Prescott Valley|普雷斯科特谷
+Princeton|普林斯顿
+Provo|普罗沃
+Pueblo|普韦布洛
+Pullman|普尔曼
+Punta Gorda|蓬塔戈尔达
+Puyallup|皮阿拉普
+Queen Creek|奎因克里克
+Quincy|昆西
+Racine|拉辛
+Rapid City|拉皮德城
+Reading|雷丁
+Redding|雷丁
+Redmond|雷德蒙德
+Redwood City|红木城
+Reno|里诺
+Renton|伦顿
+Revere|里维尔
+Richardson|理查森
+Richmond|里士满
+Ridgewood|里奇伍德
+Rio Rancho|里奥兰乔
+Roanoke|罗阿诺克
+Rock Hill|罗克希尔
+Rock Springs|罗克斯普林斯
+Rockford|罗克福德
+Rocky Mount|落基芒特
+Rogers|罗杰斯
+Rome|罗马
+Roseville|罗斯维尔
+Roswell|罗斯韦尔
+Round Rock|朗德罗克
+Saginaw|萨吉诺
+Saint Augustine|圣奥古斯丁
+Saint Cloud|圣克劳德
+Saint George|圣乔治
+Saint Joseph|圣约瑟夫
+Saint Louis|圣路易斯
+Saint Paul|圣保罗
+Saint Petersburg|圣彼得堡
+Salem|塞勒姆
+Salinas|萨利纳斯
+Salisbury|索尔兹伯里
+San Angelo|圣安吉洛
+San Bernardino|圣贝纳迪诺
+San Bruno|圣布鲁诺
+San Juan|圣胡安
+San Leandro|圣利安德罗
+San Luis Obispo|圣路易斯-奥比斯波
+San Marcos|圣马科斯
+San Mateo|圣马特奥
+San Ramon|圣拉蒙
+Sandy|桑迪
+Sanford|桑福德
+Santa Ana|圣安娜
+Santa Barbara|圣芭芭拉
+Santa Clara|圣克拉拉
+Santa Fe|圣塔菲
+Santa Maria|圣玛丽亚
+Santa Monica|圣莫尼卡
+Santee|桑蒂
+Sarasota|萨拉索塔
+Savannah|萨凡纳
+Schaumburg|绍姆堡
+Schenectady|斯克内克塔迪
+Scottsdale|斯科茨代尔
+Scranton|斯克兰顿
+Sebastian|塞巴斯蒂安
+Selma|塞尔玛
+Sheboygan|希博伊根
+Sherman|谢尔曼
+Shreveport|什里夫波特
+Silver Spring|银泉
+Simi Valley|西米谷
+Sioux City|苏城
+Sioux Falls|苏福尔斯
+Smyrna|士麦那
+Somerville|萨默维尔
+South Bend|南本德
+South Jordan|南乔丹
+Spartanburg|斯帕坦堡
+Spokane|斯波坎
+Spring|斯普林
+Springdale|斯普林代尔
+Springfield|斯普林菲尔德
+St. Cloud|圣克劳德
+St. George|圣乔治
+St. Joseph|圣约瑟夫
+Stamford|斯坦福德
+Stanford|斯坦福
+State College|斯泰特科利奇
+Staten Island|史坦顿岛
+Steamboat Springs|斯廷博特斯普林斯
+Sterling Heights|斯特灵高地
+Stillwater|斯蒂尔沃特
+Stockton|斯托克顿
+Stony Brook|石溪
+Suffolk|萨福克
+Sunnyvale|桑尼维尔
+Surprise|瑟普赖斯
+Syracuse|锡拉丘兹
+Tacoma|塔科马
+Tallahassee|塔拉哈西
+Taos|陶斯
+Tempe|坦佩
+Temple|坦普尔
+Terre Haute|特雷霍特
+Texarkana|特克萨卡纳
+Thornton|桑顿
+Thousand Oaks|千橡市
+Toledo|托莱多
+Topeka|托皮卡
+Torrance|托伦斯
+Tracy|特雷西
+Traverse City|特拉弗斯城
+Trenton|特伦顿
+Troy|特洛伊
+Truckee|特拉基
+Tulare|图莱里
+Tupelo|图珀洛
+Turlock|特洛克
+Tuscaloosa|塔斯卡卢萨
+Twin Falls|双瀑城
+Tyler|泰勒
+Utica|尤蒂卡
+Vacaville|瓦卡维尔
+Valdosta|瓦尔多斯塔
+Vallejo|瓦列霍
+Van Nuys|范奈斯
+Vancouver|温哥华
+Ventura|文图拉
+Vicksburg|维克斯堡
+Victoria|维多利亚
+Villanova|维拉诺瓦
+Vineland|瓦恩兰
+Vineyard Haven|玛莎葡萄园岛
+Visalia|维塞利亚
+Vista|维斯塔
+Waco|韦科
+Wahiawa|瓦希阿瓦
+Waianae|怀厄奈
+Waipahu|怀帕胡
+Walla Walla|沃拉沃拉
+Walnut Creek|核桃溪
+Waltham|沃尔瑟姆
+Warren|沃伦
+Warwick|沃里克
+Waterbury|沃特伯里
+Waterloo|滑铁卢
+Watertown|沃特敦
+Watsonville|沃森维尔
+Waukegan|沃基根
+Wausau|沃索
+Wenatchee|韦纳奇
+West Chester|西切斯特
+West Jordan|西乔丹
+West Palm Beach|西棕榈滩
+West Valley City|西谷城
+Westminster|威斯敏斯特
+Wheeling|惠灵
+White Plains|白原
+Whittier|惠蒂尔
+Wichita|威奇托
+Wichita Falls|威奇托福尔斯
+Williamsport|威廉斯波特
+Williston|威利斯顿
+Wilmington|威尔明顿
+Winchester|温切斯特
+Winston|温斯顿-塞勒姆
+Winston Salem|温斯顿-塞勒姆
+Woodbridge|伍德布里奇
+Worcester|伍斯特
+Yakima|亚基马
+Yonkers|扬克斯
+York|约克
+Youngstown|扬斯敦
+Ypsilanti|伊普西兰蒂
+Yuba City|尤巴城
+Yuma|尤马

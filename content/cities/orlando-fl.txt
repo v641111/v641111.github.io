@@ -1,0 +1,39 @@
+L 主题公园之都，一年来几千万游客。退休的人和搬来的家庭多，新房盖得快。 | The theme park capital, with tens of millions of visitors a year, many retirees and new arrivals, and houses going up fast.
+I 迪士尼在西南边，离市中心半小时，很多人在公园和酒店上班，工资不高，租房压力不小。东边有中佛罗里达大学和模拟训练产业，机场南边的诺娜湖是新的医疗城。 | Disney is half an hour southwest of downtown. Many people work in the parks and hotels for modest pay, and rents weigh on them. To the east are the University of Central Florida and the simulation industry; Lake Nona, south of the airport, is a new medical city.
+I 佛州没有个人所得税。内陆比海边少受风暴潮影响，但房屋保险同样涨得快。靠近公园的很多房子可以做短租，买前要查社区规定。 | Florida has no income tax. Inland Orlando escapes storm surge, though insurance has still climbed. Many homes near the parks may be let short term; check the community rules before buying.
+T 1838 | 军事堡垒 | 塞米诺尔战争时期的加特林堡，城市由此开始。 | Fort Gatlin | The city grew from a fort of the Seminole Wars.
+T 1880 | 柑橘种植兴起 | 铁路通了，橘园铺满全县。 | Citrus boom | The railway came and orange groves covered the county.
+T 1895 | 大冻害 | 橘树冻死，很多种植户离开。 | The Great Freeze | It killed the trees, and many growers left.
+T 1965 | 迪士尼宣布建园 | 之前用空壳公司悄悄买下约 110 平方公里土地。 | Disney shows its hand | It had quietly bought some 27,000 acres through shell companies.
+T 1971 | 魔法王国开园 | 城市从此换了一个行业。 | The Magic Kingdom opens | The city changed trades.
+T 1990 | 环球影城开园 | 2010 年哈利波特园区开放后和迪士尼正面竞争。 | Universal arrives | The Wizarding World of 2010 put it head to head with Disney.
+T 2025 | 史诗宇宙开园 | 环球的第三座主题公园，五月开放。 | Epic Universe opens | Universal's third Orlando park, open since May.
+E 主题公园和酒店 | 迪士尼世界约有八万名员工，是全美单一地点雇人最多的公司之一。 | Theme parks and hotels | Walt Disney World employs about 80,000 people, among the largest single-site employers in the US.
+E 会展 | 橙县会展中心是全美第二大，平日里的酒店靠会议撑着。 | Conventions | The Orange County Convention Center is the second largest in the US and keeps hotels busy midweek.
+E 模拟训练和国防 | 军队的飞行和作战模拟大多在这里采购，洛克希德·马丁有大基地。 | Simulation and defence | The military buys much of its flight and combat simulation here, and Lockheed Martin has a large base.
+E 医疗 | 诺娜湖有儿童医院、退伍军人医院和医学院，带动周边新房。 | Medicine | Lake Nona has a children's hospital, a veterans' hospital and a medical school, and new housing around them.
+G 老富人区 | Old money
+A 温特帕克 | Winter Park | 32789 32792 | Winter Park, Florida | 湖、砖路和罗林斯学院，公园大道能逛一下午，奥兰多最有味道的地方。 | Lakes, brick streets and Rollins College, with an afternoon's worth of shops on Park Avenue.
+A 温德米尔 | Windermere | 34786 | Windermere, Florida | 巴特勒湖区的湖边大宅，艾尔沃斯门禁社区住过老虎伍兹。 | Mansions on the Butler Chain of Lakes. Tiger Woods lived in the gated Isleworth.
+A 菲利普斯博士区 | Dr. Phillips | 32836 32819 | Dr. Phillips, Florida | 离环球影城近，餐馆街有名，学区好，华人和巴西家庭多。 | Near Universal, with a well-known restaurant row, good schools and many Chinese and Brazilian families.
+G 新社区 | New communities
+A 诺娜湖 | Lake Nona | 32827 32832 | Lake Nona, Orlando, Florida | 机场南边从零规划的新城，医院、公司和网球中心都在里面。 | A new town south of the airport with hospitals, offices and the national tennis campus.
+A 冬日花园 | Winter Garden | 34787 | Winter Garden, Florida | 老镇中心加大片新房，骑行道穿过主街。 | An old main street with a cycle trail through it, surrounded by new homes.
+A 庆典镇 | Celebration | 34747 | Celebration, Florida | 迪士尼 1990 年代规划的复古小镇，这个邮编还包括很多度假短租房。 | Disney's planned old-style town of the 1990s. The ZIP code also covers many holiday lets.
+G 市区和东北 | Central and northeast
+A 鲍德温公园和大学公园 | Baldwin Park and College Park | 32814 32804 | Baldwin Park, Orlando, Florida | 离市中心近，走路方便，小湖多。 | Close to downtown, walkable and dotted with small lakes.
+A 玛丽湖 | Lake Mary | 32746 | Lake Mary, Florida | 塞米诺尔县，学区好，公司园区多。 | In Seminole County, with good schools and office parks.
+F 迪士尼火鸡腿 | Disney turkey leg | 比手臂还粗的烟熏火鸡腿，边走边啃。 | A smoked leg the size of your forearm, eaten on the move. | 魔法王国 | The Magic Kingdom | Turkey as food
+F 古巴和波多黎各菜 | Cuban and Puerto Rican food | 波多黎各人是这里最大的拉美群体，烤猪肉和炸大蕉泥最常见。 | Puerto Ricans are the largest Latino group. Try roast pork and mofongo. | 基西米和东奥兰多 | Kissimmee and East Orlando | Mofongo
+F 越南粉 | Pho | 米尔斯 50 街区是越南餐馆聚集地。 | Vietnamese restaurants gather in the Mills 50 district. | 米尔斯 50 | Mills 50 | Pho
+F 黄油啤酒 | Butterbeer | 哈利波特园区卖的奶油糖汽水，有冰的也有热的。 | Butterscotch soda from the Wizarding World, cold or hot. | 环球影城 | Universal Orlando | Butterbeer
+P 魔法王国 | Magic Kingdom | 全球客流最多的主题公园，早上开门就进。 | The most visited theme park in the world. Be there at opening. | Magic Kingdom
+P 环球影城度假区 | Universal Orlando | 哈利波特分布在三座园区，坐霍格沃茨特快往来其中两座。 | Harry Potter spans three parks, two of them joined by the Hogwarts Express. | Universal Orlando
+P 肯尼迪航天中心 | Kennedy Space Center | 一小时车程，看航天飞机亚特兰蒂斯号，运气好能碰上发射。 | An hour away, with the shuttle Atlantis and, with luck, a launch. | Kennedy Space Center Visitor Complex
+P 天然泉水 | The springs | 韦基瓦泉和蓝泉全年约 22 度，冬天能看海牛。 | Wekiwa and Blue Spring stay near 72°F all year, with manatees in winter. | Wekiwa Springs State Park
+P 温特帕克游船 | Winter Park boat tour | 从 1938 年开到今天，穿过湖间运河看豪宅。 | Running since 1938 through canals between the lakes. | Winter Park, Florida
+P 鳄鱼乐园 | Gatorland | 1949 年开的老牌景点，从大鳄鱼嘴巴门口走进去。 | An old roadside attraction from 1949, entered through a giant jaw. | Gatorland
+S 塞米诺尔县整体口碑比橙县好，橙县里菲利普斯博士区、温德米尔和温特帕克的学校较受欢迎。 | Seminole County has the better overall reputation; in Orange County, schools in Dr. Phillips, Windermere and Winter Park are the most sought after.
+H 迪士尼未来世界的地球飞船 | Spaceship Earth at Epcot | Spaceship Earth (Epcot)
+H 伊奥拉湖，市中心 | Lake Eola, downtown | Lake Eola Park
+H 橙县会展中心 | The convention center | Orange County Convention Center

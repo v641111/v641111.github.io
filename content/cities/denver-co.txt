@@ -1,0 +1,37 @@
+L 海拔一英里的城市，往西一小时就是雪山。年轻人多、户外多，房价这两年在高位横着走。 | The Mile High City, an hour from the ski slopes. Young, outdoorsy, and with prices that have moved sideways from a high level.
+I 丹佛在大平原和落基山的交界处，一年约 300 天能见到太阳，空气干，早晚温差大。滑雪季周末往西的 70 号公路很堵。 | Denver sits where the plains meet the Rockies, with sun most days, dry air and cold nights. On ski weekends Interstate 70 crawls.
+I 西北边的博尔德算另一个都市区，南边的科罗拉多斯普林斯是军事城市。工作集中在市中心和南边的丹佛科技中心。 | Boulder to the northwest counts as its own metro, and Colorado Springs to the south is a military town. Jobs cluster downtown and in the Denver Tech Center to the south.
+T 1858 | 淘金建镇 | 樱桃溪边发现金沙，人群涌来。 | A gold camp | Flakes in Cherry Creek brought the crowds.
+T 1876 | 科罗拉多建州 | 正好美国独立一百年，外号“百年州”。 | Colorado becomes a state | A hundred years after independence, hence the Centennial State.
+T 1893 | 白银崩盘 | 矿业城市一夜萧条。 | The silver crash | Mining towns emptied overnight.
+T 1995 | 丹佛国际机场启用 | 帐篷形屋顶像雪山，占地是全美最大。 | Denver International Airport | Its tented roof echoes the peaks, and it is the largest US airport by area.
+T 2014 | 大麻合法销售 | 科罗拉多是最早开放的州。 | Legal cannabis goes on sale | Colorado was the first state to allow it.
+T 2016 | 联合车站到机场通火车 | 老车站翻新成市中心的客厅。 | A train to the airport | The restored Union Station became the city's living room.
+E 能源 | 油气公司总部和联邦能源实验室都在这里，戈尔登的国家实验室研究风能和太阳能。 | Energy | Oil and gas firms are based here, and the national laboratory in Golden works on wind and solar.
+E 航天和国防 | 洛克希德·马丁、BAE 系统（原鲍尔航天）和联合发射联盟有大基地，航天从业人数全美前列。 | Aerospace and defence | Lockheed Martin, BAE Systems (formerly Ball Aerospace) and United Launch Alliance have large sites, and Colorado ranks near the top for space jobs.
+E 电信和软件 | 有线和卫星电视公司在这里起家，帕兰提尔曾把总部设在丹佛。 | Telecoms and software | Cable and satellite television grew up here, and Palantir was based in Denver for several years.
+E 户外和啤酒 | 滑雪、徒步带动零售和旅游，库尔斯啤酒厂在戈尔登。 | Outdoors and beer | Skiing and hiking support shops and tourism, and Coors brews in Golden.
+G 市区 | In the city
+A 樱桃溪 | Cherry Creek | 80206 80209 | Cherry Creek, Denver | 高端商场和画廊，走路方便，旁边是老牌富人区乡村俱乐部。 | Smart shops and galleries you can walk to, next to the old Country Club district.
+A 华盛顿公园 | Washington Park | 80210 80209 | Washington Park (Denver) | 湖和草坪边的小砖房，周末人最多，家庭喜欢。 | Brick bungalows around lakes and lawns, a family favorite.
+A 高地 | The Highlands | 80211 80212 | Highland, Denver | 过桥就是市中心，餐馆多，老房子和新联排混在一起。 | A footbridge from downtown, with restaurants and a mix of old houses and new townhomes.
+G 南郊 | South
+A 樱桃山村 | Cherry Hills Village | 80113 80111 | Cherry Hills Village, Colorado | 地块两英亩起的马场大宅，樱桃溪学区。 | Horse properties of two acres and up, in the Cherry Creek school district.
+A 格林伍德村 | Greenwood Village | 80111 80121 | Greenwood Village, Colorado | 丹佛科技中心旁边，公司多，学区好，华人家庭也多。 | By the Tech Center, with employers, good schools and many Chinese families.
+A 高地牧场 | Highlands Ranch | 80126 80129 80130 | Highlands Ranch, Colorado | 1980 年代起的大型规划社区，步道多，适合带孩子。 | A vast planned community begun in the 1980s, laced with trails and good for children.
+G 西边山脚 | Toward the mountains
+A 戈尔登 | Golden | 80401 80403 | Golden, Colorado | 山脚下的老城，科罗拉多矿业大学和啤酒厂都在这里。 | An old town in the foothills with the School of Mines and the brewery.
+F 绿辣椒炖肉 | Green chili | 猪肉和绿辣椒慢炖，浇在卷饼和汉堡上。 | Pork stewed with green chillies and poured over burritos and burgers. | 市区的墨西哥餐馆 | Mexican places across town | Green chile stew
+F 野牛肉 | Bison | 比牛肉瘦，做汉堡或牛排。 | Leaner than beef, as a burger or a steak. | Buckhorn Exchange，1893 年开业 | Buckhorn Exchange, since 1893 | American bison
+F 落基山牡蛎 | Rocky Mountain oysters | 名字骗人，其实是炸牛睾丸，敢不敢试看你。 | Not oysters at all but fried bull testicles. Up to you. | Buckhorn Exchange 或球场 | Buckhorn Exchange, or the ballpark | Rocky Mountain oysters
+F 精酿啤酒 | Craft beer | 每年秋天办全美啤酒节，城里酿酒馆上百家。 | Home of the Great American Beer Festival each fall, and of scores of breweries. | 河北艺术区 | River North | Craft beer
+P 红石露天剧场 | Red Rocks | 两块天然红砂岩之间的剧场，白天免费参观。 | An amphitheatre between two great sandstone slabs, free to visit by day. | Red Rocks Amphitheatre
+P 落基山国家公园 | Rocky Mountain National Park | 开车一个半小时，夏天可开到海拔 3,700 米。 | An hour and a half away. In summer the road climbs past 12,000 feet. | Rocky Mountain National Park
+P 联合车站 | Union Station | 1914 年的车站大厅，改成酒店和餐馆。 | A 1914 station hall, now a hotel and restaurants. | Denver Union Station
+P 丹佛艺术博物馆 | Denver Art Museum | 尖角外形出自利伯斯金之手，美洲原住民艺术收藏好。 | A jagged Libeskind building with a fine Native American collection. | Denver Art Museum
+P 丹佛植物园 | Denver Botanic Gardens | 夏天有露天音乐会。 | Outdoor concerts in summer. | Denver Botanic Gardens
+P 滑雪场 | The ski resorts | 洛夫兰和冬季公园一个多小时到，韦尔两小时。 | Loveland and Winter Park are a little over an hour away, Vail two. | Vail Ski Resort
+S 樱桃溪学区、道格拉斯县和利特尔顿口碑好。科罗拉多允许跨学区申请，名额有限。 | Cherry Creek, Douglas County and Littleton are well regarded. Colorado lets families apply across district lines, where there is room.
+H 科罗拉多州议会大厦 | The Colorado State Capitol | Colorado State Capitol
+H 丹佛国际机场的帐篷屋顶 | The tented roof of the airport | Denver International Airport
+H 拉里默广场，最老的街区 | Larimer Square, the oldest block | Larimer Square
