@@ -122,6 +122,12 @@ def chips(L, p, k, on=None):
             + "".join(f'<a href="{p}/us/leaders/{x["id"]}.html"{" aria-current=page" if x["id"] == on else ""}>{esc(x["n"][k])}</a>' for x in L) + "</nav>")
 
 
+def on(asof, zh):
+    """The session the day's move belongs to: "today" is wrong at weekends, and from the next opening on."""
+    m, d = int(asof[5:7]), int(asof[8:10])
+    return f"{m} 月 {d} 日" if zh else "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[m - 1] + f" {d}"
+
+
 def overview(lang, L, info, st, names, what, asof, us):
     zh, T, p, nm, sh = _kit(lang, names, st)
     k = 0 if zh else 1
@@ -140,7 +146,7 @@ def overview(lang, L, info, st, names, what, asof, us):
          f'<h1>{T("板块龙头", "Sector leaders")}</h1><p class="sub">' + T(f"{len(L)} 个板块、{n} 个子板块，每个选出龙一、龙二、龙三。多数按市值排，芯片、云这些一家公司做很多生意的，只按这块业务的年收入排。",
                                                                               f"{len(L)} sectors, {n} industries, three leaders each. Most are ranked by market value; where companies do many things, only the revenue from that business counts.") + "</p>"
          + chips(L, p, k) + "</header>"
-         f'<section class="map" id="map"><div class="hd"><h2>{T("谁是龙头", "Who leads")}</h2><div class="sg" id="per"><button type="button" class="on" data-v="0">{T("今日", "Day")}</button><button type="button" data-v="1">{T("今年以来", "This year")}</button><button type="button" data-v="2">{T("近一年", "1 year")}</button></div></div><p class="sub" id="say"></p>')
+         f'<section class="map" id="map"><div class="hd"><h2>{T("谁是龙头", "Who leads")}</h2><div class="sg" id="per"><button type="button" class="on" data-v="0">{on(asof, zh)}</button><button type="button" data-v="1">{T("今年以来", "This year")}</button><button type="button" data-v="2">{T("近一年", "1 year")}</button></div></div><p class="sub" id="say"></p>')
     for sec in L:
         b += f'<div class="sr" id="{sec["id"]}"><h3><a href="{p}/us/leaders/{sec["id"]}.html">{esc(sec["n"][k])}</a></h3><div class="lt">'
         for s in sec["subs"]:
@@ -200,7 +206,7 @@ def sector(lang, L, sec, info, st, names, what, asof, us):
             b += (f'<article class="k{i}"><div class="rk">{T(RANK[i], f"No. {i + 1}")}</div><h3><a href="{p}/stock/{t}.html">{esc(nm(t))}<span class="n">{sh(t)}</span></a></h3><p class="wt">{esc(w[k])}</p>'
                   f'<div class="bg">{big}{f"<p>{extra}</p>" if extra else ""}</div>'
                   + (f'<dl><dt>{T("优势", "Strength")}</dt><dd>{esc(w[2 + k])}</dd><dt>{T("风险", "Risk")}</dt><dd>{esc(w[4 + k])}</dd></dl>' if len(w) == 6 else "")
-                  + f'<div class="ft n"><span><small>{T("股价", "Price")}</small>${st[t]["price"]:,.2f}</span><span><small>{T("今日", "Day")}</small><i class="{us.cls(st[t]["chg"])}">{mv(st[t]["chg"])}</i></span>'
+                  + f'<div class="ft n"><span><small>{T("股价", "Price")}</small>${st[t]["price"]:,.2f}</span><span><small>{on(asof, zh)}</small><i class="{us.cls(st[t]["chg"])}">{mv(st[t]["chg"])}</i></span>'
                   f'<span><small>{T("近一年", "1 year")}</small><i class="{us.cls(st[t]["r1y"])}">{mv(st[t]["r1y"], 0)}</i></span><span><small>{T("市盈率", "P/E")}</small>{f"{pe:.0f}" if pe and 0 < pe < 1000 else T("亏损", "Loss") if not pe else "—"}</span></div></article>')
         b += '</div>'
         mx = R[0]["v"]

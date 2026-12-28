@@ -1,7 +1,8 @@
 /* Sector leaders (scripts/gen_leaders.py; leaders_cn.py for the mainland and Hong Kong, which name their market in D.mk). Overview: D.sec = [[sector, [[industry, [t,t,t]]]]], D.s = {t: [name, ticker, day, this year, one year %]}.
    A sector's page: D.sub = [{id, n, how, line, r: [[name, ticker, figure, what it does, one year %]], y: {d: [dates], s: [[multiple of the first]]}}]. */
 (function(){var T=Z.T,mk=D.mk?D.mk+(Z.zh?'':' '):'',$=Z.$,K=['#a684e6','#7cd6f0','#f2b56b'],big=function(v){return Z.pc(v,Math.abs(v)>=100?0:1)};
-if(D.s){var per=0,PN=T(['今日','今年以来','近一年'],['today','this year','over a year']),FULL=[4,50,100],C=[].slice.call(document.querySelectorAll('.lt .c'));
+if(D.s){var per=0,PN=T(['今日','今年以来','近一年'],['today','this year','over a year']),FULL=[4,50,100],C=[].slice.call(document.querySelectorAll('.lt .c')),b0=$('per').querySelector('button');
+ if(/\d/.test(b0.textContent))PN[0]=T('','on ')+b0.textContent;
  var avg=function(ts){var a=ts.map(function(t){return D.s[t][2+per]}).filter(function(v){return v!=null});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null};
  var paint=function(){C.forEach(function(a){var v=D.s[a.dataset.t][2+per];a.style.backgroundColor=v==null?'#323560':Z.tone(v,FULL[per]);a.lastChild.textContent=v==null?T('新上市','New'):big(v)});
   var all=[];D.sec.forEach(function(s){s[1].forEach(function(q){var v=avg(q[1]);if(v!=null)all.push([q[0],v])})});all.sort(function(a,b){return b[1]-a[1]});

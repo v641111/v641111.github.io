@@ -976,6 +976,10 @@ def main():
     # Hong Kong date: the daily run lands around 06:30 HKT, and IPO close
     # dates are HK dates
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+    if "--hub" in sys.argv:        # one market's page alone, after its close (hkipo_loop.py)
+        for lang in ("en", "zh"):
+            print("  wrote", gen_hub(lang, sys.argv[sys.argv.index("--hub") + 1], today))
+        return 0
     import gen_privacy
     made = []
     for lang in ("en", "zh"):

@@ -4,6 +4,7 @@
     python scripts/leaders_cn.py            both markets, about a minute
     python scripts/leaders_cn.py a          one of them
     python scripts/leaders_cn.py hk --offline   rebuild from data/leaders_hk.json, without the network
+    python scripts/leaders_cn.py hk --due       only once a session has closed that the pages do not show yet
     python scripts/leaders_cn.py --audit    texts to write, shares that may be missing from a list, texts at odds with results
 
 content/leaders_a.txt and leaders_hk.txt hold the sectors, their sub-sectors, the candidates and what is said about each
@@ -31,7 +32,7 @@ sys.path[:0] = [ROOT, os.path.join(ROOT, "scripts")]
 _argv, sys.argv = sys.argv, ["leaders_cn"]
 import seo  # noqa: E402
 import zx_ui as ui  # noqa: E402
-from gen_leaders import RANK, lead_line, markets, mv, sp as _sp  # noqa: E402
+from gen_leaders import RANK, lead_line, markets, mv, on, sp as _sp  # noqa: E402
 from hk_market import get, quotes  # noqa: E402
 from market_board import history, sym  # noqa: E402
 sys.argv = _argv
@@ -362,7 +363,7 @@ class Site:
         cr, bc = self.crumbs()
         b = (f'<main class="ldr"><header class="lh">{bc}<h1>{T(mk + "板块龙头", "Hong Kong sector leaders")}</h1><p class="sub">'
              + T(f"{len(L)} 个板块、{n} 个子板块，每个选出龙一、龙二、龙三。", f"{len(L)} sectors, {n} industries, three leaders each. ") + self.order() + "</p>" + self.chips() + "</header>"
-             f'<section class="map" id="map"><div class="hd"><h2>{T("谁是龙头", "Who leads")}</h2><div class="sg" id="per"><button type="button" class="on" data-v="0">{T("今日", "Day")}</button><button type="button" data-v="1">{T("今年以来", "This year")}</button><button type="button" data-v="2">{T("近一年", "1 year")}</button></div></div><p class="sub" id="say"></p>')
+             f'<section class="map" id="map"><div class="hd"><h2>{T("谁是龙头", "Who leads")}</h2><div class="sg" id="per"><button type="button" class="on" data-v="0">{on(self.asof, self.zh)}</button><button type="button" data-v="1">{T("今年以来", "This year")}</button><button type="button" data-v="2">{T("近一年", "1 year")}</button></div></div><p class="sub" id="say"></p>')
         for sec in L:
             u = f"{self.base}{sec['id']}.html"
             b += f'<div class="sr" id="{sec["id"]}"><h3><a href="{u}">{esc(sec["n"][k])}</a></h3><div class="lt">'
@@ -403,7 +404,7 @@ class Site:
         return (f'<article class="k{i}"><div class="rk">{T(RANK[i], f"No. {i + 1}")}</div><h3>{self.link(c, esc(self.nm(c)) + f"<span class=n>{c}</span>")}{a}</h3><p class="wt">{esc(w[k])}</p>'
                 f'<div class="bg"><b class="n">{self.money(r["v"])}</b><small>{label if rev else T("市值", "market value")}</small>{f"<p>{ex}</p>" if ex else ""}</div>'
                 f'<dl><dt>{T("优势", "Strength")}</dt><dd>{esc(w[2 + k])}</dd><dt>{T("风险", "Risk")}</dt><dd>{esc(w[4 + k])}</dd></dl>'
-                f'<div class="ft n"><span><small>{T("股价", "Price")}</small>{self.M["sign"]}{x["p"]:,.{2 if self.m == "a" or x["p"] < 100 else 1}f}</span><span><small>{T("今日", "Day")}</small><i class="{cl(x["chg"])}">{mv(x["chg"])}</i></span>'
+                f'<div class="ft n"><span><small>{T("股价", "Price")}</small>{self.M["sign"]}{x["p"]:,.{2 if self.m == "a" or x["p"] < 100 else 1}f}</span><span><small>{on(self.asof, self.zh)}</small><i class="{cl(x["chg"])}">{mv(x["chg"])}</i></span>'
                 f'<span><small>{since}</small><i class="{cl(y1)}">{mv(y1, 0)}</i></span><span><small>{T("市盈率", "P/E")}</small>{f"{x["pe"]:.0f}" if 0 < x["pe"] < 1000 else T("亏损", "Loss") if x["pe"] < 0 else "—"}</span></div></article>')
 
     def sector(self, sec):
@@ -457,8 +458,21 @@ def audit(m, L, C, O):
             print(f"  {c} {O['st'][c]['n']} profit {r['np'] / 1e8:.1f} revenue {r['rev'] / 1e8:.0f} {r['yoy'] or 0:+.0f}% to {r['end']}: {t[:120]}")
 
 
+def due(m):
+    """True after the close of a session the pages do not show yet. The day comes from a busy share's own quote, so holidays need no list."""
+    now = dt.datetime.now(CN)
+    if now.strftime("%H%M") < ("1515" if m == "a" else "1625"):
+        return False
+    q = next(iter(quotes(["sh600519" if m == "a" else "hk00700"]).values()), None)
+    day = q and re.sub(r"\D", "", q[30])[:8]
+    return day == now.strftime("%Y%m%d") and json.load(open(store(m), encoding="utf-8"))["asof"].replace("-", "") < day
+
+
 def main():
     for m in [x for x in sys.argv[1:] if x in MK] or list(MK):
+        if "--due" in sys.argv and not due(m):
+            print(f"leaders {m}: nothing new")
+            continue
         L, C = read(m)
         off = "--offline" in sys.argv or "--audit" in sys.argv
         O = json.load(open(store(m), encoding="utf-8")) if off else fetch(m, L)

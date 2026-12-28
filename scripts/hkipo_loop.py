@@ -25,6 +25,10 @@ Timetable (Asia/Hong_Kong, every day): every 30 minutes, 09:00-23:30.
                 scripts/hk_market.py           (indexes, sectors and shares for
                                                    /hk/; works only after the close
                                                    and at 20:00 for Southbound)
+                scripts/market_board.py a      (the mainland market page, after its close)
+                scripts/leaders_cn.py --due    (sector leaders of both markets, after
+                                                   each close; market.yml runs only the
+                                                   next morning)
   every 2 hours scripts/update_hkipo.py          (three pages, aastocks.com)
                 -- runs before the margin script, which takes the list of
                    open books, dates and public tranche from its output
@@ -54,6 +58,8 @@ ODDS_PAGES = ["hk/ipo-odds", "zh/hk/ipo-odds"]
 GREY = "data/hk_grey.json"             # hk_grey.py, gen_hk_grey.py
 GREY_PAGES = ["hk/ipo-grey", "zh/hk/ipo-grey"]
 MARKET = ["data/hk_market.json", "data/hk_lines.json", "hk/index.html", "zh/hk/index.html"]   # hk_market.py, gen_hk.py
+BOARD = ["data/a_market.json", "data/a_lines.json", "a-share/index.html", "zh/a-share/index.html"]           # market_board.py, gen_home.py --hub
+LEADERS = {"a": ["data/leaders_a.json", "zh/a-share/leaders"], "hk": ["data/leaders_hk.json", "hk/leaders", "zh/hk/leaders"]}   # leaders_cn.py
 MODEL = next((d for d in ("private", "scripts") if os.path.exists(f"{d}/update_hkipo_odds.py")), None)
 
 
@@ -174,8 +180,20 @@ def market(slot):
     run("git", "checkout", "--", *MARKET)
 
 
-def commit(slot, what):
-    run("git", "add", "--", IPO, MARGIN, PROSP, ODDS, ONE, GREY, *PAGES, *ODDS_PAGES, *GREY_PAGES, *MARKET, "sitemap.xml")
+def after_close(slot):
+    """The mainland market page and both markets' sector leaders, once each after the close; the scripts know when nothing is due."""
+    changed = lambda f: subprocess.run(["git", "diff", "--quiet", "--", f]).returncode  # noqa: E731
+    if run(sys.executable, "scripts/market_board.py", "a") == 0 and changed(BOARD[0]) and run(sys.executable, "scripts/gen_home.py", "--hub", "ashare") == 0:
+        commit(slot, "data: mainland market", BOARD)
+    run("git", "checkout", "--", *BOARD)
+    for m, files in LEADERS.items():
+        if run(sys.executable, "scripts/leaders_cn.py", m, "--due") == 0 and changed(files[0]):
+            commit(slot, f"data: sector leaders {m}", files)
+        run("git", "checkout", "--", *files)
+
+
+def commit(slot, what, files=None):
+    run("git", "add", "--", *(files or [IPO, MARGIN, PROSP, ODDS, ONE, GREY, *PAGES, *ODDS_PAGES, *GREY_PAGES, *MARKET, "sitemap.xml"]))
     if subprocess.run(["git", "diff", "--quiet", "--staged"]).returncode == 0:
         print("nothing staged", flush=True)
         return
@@ -200,6 +218,7 @@ def main():
         refresh(now, full=True)
         grey(now)
         market(now)
+        after_close(now)
     last_full = datetime.now(HK)
     last_done = datetime.now(HK)
     while True:
@@ -219,6 +238,7 @@ def main():
         refresh(slot, full)
         grey(slot)
         market(slot)
+        after_close(slot)
         if full:
             last_full = slot
         last_done = slot
