@@ -633,7 +633,7 @@ class City:
         mth = lambda i: f"{i + 1} 月" if zh else "January February March April May June July August September October November December".split()[i]  # noqa: E731
         a, b = max(range(12), key=lambda i: hi[i]), min(range(12), key=lambda i: lo[i])
         s = (T("橙色的月份，白天 18 到 27 度，最舒服。", "The orange months are the pleasant ones, with highs of 64 to 81°F. ") if n else T("没有哪个月白天落在 18 到 27 度。", "No month has average highs between 64 and 81°F. "))
-        s += T(f"最热是 {mth(a)}，白天平均 {hi[a]:.0f} 度；最冷是 {mth(b)}，夜里平均 {lo[b]:.0f} 度。", f"{mth(a)} is hottest, with highs around {f(hi[a]):.0f}°F; {mth(b)} is coldest, with lows around {f(lo[b]):.0f}°F.")
+        s += T(f"最热是 {mth(a)}，白天平均 {round(hi[a])} 度；最冷是 {mth(b)}，夜里平均 {round(lo[b])} 度。", f"{mth(a)} is hottest, with highs around {f(hi[a]):.0f}°F; {mth(b)} is coldest, with lows around {f(lo[b]):.0f}°F.")
         if rain:
             s += T(f"一年降水约 {rain * 25.4:,.0f} 毫米", f" A year brings about {rain:.0f} inches of rain") + (T(f"，下雪约 {snow * 2.54:.0f} 厘米。", f" and {snow:.0f} inches of snow.") if snow and snow >= 1 else T("。", "."))
         h = f'<section id="weather"><h2>{T("天气怎么样，什么时候去最好" if self.tx else "天气怎么样", "Weather, and when to visit" if self.tx else "What the weather is like")}</h2><p class="sub">{s}</p><div class="wx" data-noshare>'
@@ -681,6 +681,10 @@ class City:
             q.append((T(f"{nm}房价多少钱？", f"How much is a house in {self.city}?"), T(f"{mon}在售房源的挂牌中位价是 {money(price, 1)}，一年 {pc(m[5])}。", f"The median asking price in {mon} was {money(price, 0)}, {pc(m[5])} in a year.")))
         if self.areas:
             a = self.areas[:4]
+            if self.tx:          # written up in map order, so rank by asking price here
+                pz = base()["zip"]
+                pr = lambda x: max([pz[z][3] or 0 for z in x["z"] if z in pz] or [0])
+                a = sorted(self.areas, key=pr, reverse=True)[:4]
             sep = T("、", ", ")
             q.append((T(f"{nm}的富人区在哪里？", f"What are the wealthy areas of {self.city}?"), T("房价和收入最高的地方包括" + ("" if self.tx or not a[0]["n"][:1].isascii() else " "), "The most expensive and best-paid places include ") + sep.join(x["n"] + (f" {x['s']}" if not self.tx and x["s"] else "") for x in a) + T("。地图上可以看每个邮编的房价、收入和学历。", ". The map shows prices, incomes and degrees by ZIP code.")))
         if rr and m[13]:

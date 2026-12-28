@@ -1,0 +1,41 @@
+L 和圣保罗合称“双子城”。冬天冷，但收入高、大公司多、湖和公园多，房价在同等收入的城市里不算贵。 | One of the Twin Cities with St. Paul. Winters are hard, but incomes are high, big employers many, lakes and parks everywhere, and homes modest for the pay.
+I 密西西比河把两座城分开：明尼阿波利斯是商业中心，圣保罗是州府，更安静，老房子更多。 | The Mississippi runs between the two: Minneapolis is the business center, St. Paul the state capital, quieter and with more old houses.
+I 一月平均最低零下十几度，市中心用空中走廊把几十个街区连起来，冬天不用出门。圣保罗有美国城市里最大的苗族社区，明尼阿波利斯的索马里社区也是全美最大的。 | January nights average below 10 °F, so enclosed skyways link dozens of downtown blocks. St. Paul has the largest urban Hmong community in the country, and Minneapolis the largest Somali one.
+T 1819 | 斯内林堡 | 美军在两河交汇处建堡，这里是达科他人的土地。 | Fort Snelling | The Army built where two rivers meet, on Dakota land.
+T 1880 | 面粉之都 | 靠圣安东尼瀑布的水力，之后五十年磨面产量全美第一。 | Flour capital | Powered by St. Anthony Falls, the city led the country in milling for fifty years.
+T 1956 | 第一座室内商场 | 伊代纳的南谷购物中心，全美第一座全封闭带空调的商场。 | The first indoor mall | Southdale in Edina was the first enclosed, climate-controlled mall in the country.
+T 1984 | 紫雨 | 王子在第一大道俱乐部拍了电影，这座城从此有了自己的声音。 | Purple Rain | Prince shot the film at the First Avenue club.
+T 1992 | 美国商城开业 | 全美最大的商场，里面有过山车。 | The Mall of America | The largest mall in the country, with a roller coaster inside.
+T 2020 | 弗洛伊德之死 | 警察跪颈致死，抗议从这里传到全世界。 | George Floyd | His killing by a police officer set off protests around the world.
+T 2020 | 取消独栋专用区 | 全美第一个这样做的大城市，一块地可以建三户。 | Single-family zoning ends | The first big US city to do so, allowing three homes on a lot.
+E 大公司总部 | 塔吉特、联合健康、3M、百思买、通用磨坊和美国合众银行都在这里，按人口算是全美总部最密的城市之一。 | Head offices | Target, UnitedHealth, 3M, Best Buy, General Mills and U.S. Bancorp are all here, among the most head offices per person of any metro.
+E 医疗器械 | 美敦力 1949 年在一间车库起家，做出第一台电池供电的心脏起搏器，波士顿科学和雅培也有大厂。 | Medical devices | Medtronic began in a garage in 1949 and made the first battery-powered wearable pacemaker. Boston Scientific and Abbott have large sites too.
+E 粮食和食品 | 美国最大的私人公司嘉吉在西郊，通用磨坊和蓝多湖也从这里管生意。 | Grain and food | Cargill, the largest private company in the country, is in the western suburbs, along with General Mills, and Land O'Lakes is near St. Paul.
+E 大学和医疗 | 明尼苏达大学主校区就在城里，医院和诊所是最大的雇主之一。 | University and health care | The University of Minnesota sits inside the city, and hospitals are among the largest employers.
+G 市区 | In the cities
+A 北环 | North Loop | 55401 | North Loop, Minneapolis | 老仓库改成的公寓，餐馆和酒吧最集中，走路到球场。 | Warehouses turned into apartments, the best eating in town, and a walk to the ballpark.
+A 肯伍德和群岛湖 | Kenwood and Lake of the Isles | 55405 | Kenwood, Minneapolis | 湖边的老大宅，市区里最贵的地段之一。 | Old mansions by the lake, among the most expensive streets in the city.
+A 林登山 | Linden Hills | 55410 | Linden Hills, Minneapolis | 两个湖之间的小镇味道，书店和面包房，家庭多。 | A village between two lakes, with a bookshop, bakeries and families.
+A 圣保罗山顶大道 | Summit Avenue, St. Paul | 55105 55102 | Summit Avenue (St. Paul) | 几英里长的维多利亚式大宅，菲茨杰拉德在这里长大。 | Miles of Victorian mansions. F. Scott Fitzgerald grew up here.
+G 西南郊 | Southwest
+A 伊代纳 | Edina | 55424 55436 55439 | Edina, Minnesota | 离市区最近的富人区，学区全州有名，老房子常拆了重建。 | The wealthy suburb closest in, with schools known across the state and many rebuilt houses.
+A 明尼通卡湖和韦扎塔 | Lake Minnetonka and Wayzata | 55391 55331 55356 | Wayzata, Minnesota | 湖边豪宅，夏天开船、冬天凿冰钓鱼，都市区最贵的房子在这里。 | Lakefront estates, boats in summer and ice fishing in winter. The most expensive homes in the metro.
+G 华人多的地方 | Chinese communities
+A 伊登草原 | Eden Prairie | 55347 55344 | Eden Prairie, Minnesota | 公司园区多，湖和步道多，学区好，印度和华人家庭多。 | Office parks, lakes and trails, good schools, and many Indian and Chinese families.
+A 普利茅斯 | Plymouth | 55446 55447 | Plymouth, Minnesota | 新房子多，北半边属于抢手的韦扎塔学区。 | Newer houses, much of it in the sought-after Wayzata school district.
+A 肖尔维尤 | Shoreview | 55126 | Shoreview, Minnesota | 圣保罗北边，离明尼苏达大学近，教授和工程师多。 | North of St. Paul and close to the university, home to professors and engineers.
+F 爆浆芝士汉堡 | Jucy Lucy | 奶酪夹在两层肉饼里面，咬开会流出来，先晾一会儿。 | Cheese sealed inside the patty. Let it cool before you bite. | Matt's Bar，1954 年开业 | Matt's Bar, since 1954 | Jucy Lucy
+F 白斑鱼 | Walleye | 本州的州鱼，裹粉炸或者煎，夹面包也行。 | The state fish, fried or grilled, or in a sandwich. | 湖边的老餐馆 | Supper clubs by the lakes | Walleye
+F 苗族菜 | Hmong food | 香肠、青木瓜沙拉和整条炸鱼，两个大市场从早开到晚。 | Sausage, papaya salad and whole fried fish at two large markets. | Hmongtown Marketplace，圣保罗 | Hmongtown Marketplace, St. Paul | Green papaya salad
+F 野米汤 | Wild rice soup | 野米是湖里长的草籽，原住民采了几百年，加奶油和鸡肉煮汤。 | The grain grows in the lakes and has been gathered by Native people for centuries. Here with cream and chicken. | 冬天到处都有 | Everywhere in winter | Wild rice
+F 州博览会小吃 | State Fair food | 八月底十二天，什么都插在棍子上卖，一天能来二十多万人。 | For twelve days in late August everything comes on a stick, and a day can draw over 200,000 people. | 圣保罗北边的博览会场 | The fairgrounds near St. Paul | Minnesota State Fair
+P 明尼哈哈瀑布 | Minnehaha Falls | 市区公园里 16 米高的瀑布，冬天冻成蓝色冰柱。 | A 53-foot waterfall in a city park that freezes blue in winter. | Minnehaha Park (Minneapolis)
+P 雕塑公园 | The Sculpture Garden | 大勺子托着一颗樱桃，城市的标志，免费。 | A giant spoon holding a cherry, the emblem of the city. Free. | Minneapolis Sculpture Garden
+P 面粉城博物馆 | Mill City Museum | 建在烧毁的面粉厂里，门外就是石拱桥和瀑布。 | Built inside a burned-out flour mill, beside the Stone Arch Bridge and the falls. | Mill City Museum
+P 连湖公园 | The Chain of Lakes | 五个湖用步道连起来，夏天划船，冬天滑冰。 | Five lakes joined by paths, for paddling in summer and skating in winter. | Chain of Lakes (Minneapolis)
+P 明尼阿波利斯美术馆 | Minneapolis Institute of Art | 九万件藏品，中国青铜器和玉器很强，免费。 | Some 90,000 works, strong in Chinese bronzes and jade. Free. | Minneapolis Institute of Art
+P 美国商城 | Mall of America | 五百多家店，衣服不收销售税。 | More than 500 shops, and no sales tax on clothes. | Mall of America
+S 伊代纳、韦扎塔、明尼通卡和伊登草原的学区口碑好，北边是蒙兹维尤。明尼苏达允许全州跨学区报名，热门学校要抽签。 | Edina, Wayzata, Minnetonka and Eden Prairie are well regarded, as is Mounds View to the north. Minnesota lets families enroll in any district, with lotteries where places are short.
+H 石拱桥，1883 年的铁路桥 | The Stone Arch Bridge, a railroad bridge of 1883 | Stone Arch Bridge (Minneapolis)
+H 1929 年的福谢大厦 | The Foshay Tower, 1929 | Foshay Tower
+H 第一大道俱乐部 | The First Avenue club | First Avenue (nightclub)

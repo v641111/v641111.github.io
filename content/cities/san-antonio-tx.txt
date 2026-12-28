@@ -1,0 +1,40 @@
+L 得州最早的城市之一，三分之二居民是拉美裔。军事基地、保险和旅游撑起经济，房价在得州四大城市里最便宜。 | One of the oldest cities in Texas, and close to two thirds Hispanic. Military bases, insurance and tourism carry the economy, and homes are the cheapest of the state's four big cities.
+I 市区很大，自己就有一百五十万人，排全美第七。往北半小时进丘陵地带，水库和葡萄酒庄都在那边。 | The city alone has about 1.5 million people, seventh in the country. Half an hour north the Hill Country begins, with its lakes and wineries.
+I 贵的房子集中在北边。得州没有州所得税，但房产税一年常在房价的 2% 上下，买房要算进去。 | Expensive homes are in the north. Texas has no state income tax, but property tax often runs near 2% of a home's value a year, so count it in.
+T 1718 | 传教站和军营 | 西班牙人在河边建传教站，就是后来的阿拉莫。 | A mission and a fort | Spain founded a mission by the river, the future Alamo.
+T 1731 | 加那利岛民到来 | 十几户人家建起得州第一个民选政府。 | Canary Islanders arrive | Some fifteen families set up the first civil government in Texas.
+T 1836 | 阿拉莫之战 | 约两百名守军被墨西哥军队围困 13 天后几乎全部战死。 | The Alamo | About 200 defenders held out for 13 days and almost all were killed.
+T 1877 | 铁路通车 | 赶牛的起点变成商业城，一度是得州最大的城市。 | The railroad | A cattle town became a trading city, for a time the largest in Texas.
+T 1941 | 河滨步道建成 | 原来要把河盖住当下水道，最后修成了步道。 | The River Walk | The river was nearly paved over as a sewer; it became a promenade instead.
+T 1968 | 世界博览会 | 留下 229 米高的美洲塔。 | HemisFair | The world's fair left the 750-foot Tower of the Americas.
+T 2006 | 丰田开工 | 南边的工厂生产坦途皮卡。 | Toyota starts up | The plant on the south side builds Tundra pickups.
+T 2015 | 传教站成世界遗产 | 五座西班牙传教站，得州唯一的世界遗产。 | World Heritage | The five Spanish missions are the only site in Texas on the list.
+E 军队 | 圣安东尼奥联合基地是美国军队最大的联合基地，空军新兵都在拉克兰受训。 | The military | Joint Base San Antonio is the largest of its kind, and Air Force recruits train at Lackland.
+E 保险和银行 | 专做军人家庭生意的 USAA 总部在西北边，弗罗斯特银行也在本地。 | Insurance and banking | USAA, which serves military families, has its headquarters in the northwest, and Frost Bank is local too.
+E 能源和制造 | 炼油商瓦莱罗总部在这里，往南是鹰滩页岩油田，丰田在南城造皮卡。 | Energy and manufacturing | Refiner Valero is based here, the Eagle Ford oil field lies to the south, and Toyota builds pickups on the south side.
+E 医疗和网络安全 | 西北边的南得州医疗中心聚了十几家医院，空军的网络部队也驻在这里。 | Health and cyber security | The South Texas Medical Center gathers a dozen hospitals, and the Air Force bases its cyber units here.
+G 老城附近 | Near downtown
+A 阿拉莫高地 | Alamo Heights | 78209 | Alamo Heights, Texas | 自己是一座小城，有自己的学区，树大路窄，老牌家庭多。 | A small city of its own, with its own school district, big trees and old families.
+A 威廉国王区 | King William | 78204 78210 | King William Historic District (San Antonio) | 十九世纪德国商人的石头大宅，走路能到河滨步道。 | Stone houses of German merchants, a walk from the River Walk.
+A 珍珠区 | The Pearl | 78215 | Pearl Brewery | 老啤酒厂改成的街区，公寓、餐馆和周末市集，价格是市区最高一档。 | An old brewery turned into apartments, restaurants and a weekend market, among the dearest addresses in town.
+A 蒙特维斯塔和奥尔莫斯公园 | Monte Vista and Olmos Park | 78212 | Olmos Park, Texas | 1920 年代的大宅和小城，离三一大学近。 | Grand houses of the 1920s near Trinity University.
+G 北边 | North
+A 多米尼恩 | The Dominion | 78257 | The Dominion, San Antonio | 有门禁的高尔夫社区，球星和歌手住的地方，挂牌价全城最高。 | A gated golf community favored by athletes and singers, with the highest asking prices in the city.
+A 石橡 | Stone Oak | 78258 78260 | Stone Oak, San Antonio | 新社区一片接一片，学区好，购物方便，墨西哥来的富裕家庭也多。 | One new subdivision after another, with good schools and shops, and many well-off families from Mexico.
+A 伯尼 | Boerne | 78006 78015 | Boerne, Texas | 丘陵地带的德国小镇，学区口碑好，这些年涨得快。 | A German town in the Hill Country with well-regarded schools, growing fast.
+A 新布朗费尔斯 | New Braunfels | 78130 78132 | New Braunfels, Texas | 往奥斯汀方向半小时，夏天漂流，秋天办香肠节。 | Half an hour toward Austin, with river tubing in summer and a sausage festival in the fall.
+F 蓬松塔可 | Puffy taco | 玉米面团下锅炸到鼓起来，外酥里软，再塞牛肉或鸡肉。 | Raw corn dough fried until it puffs, crisp outside and soft inside, filled with beef or chicken. | Ray's Drive Inn，1950 年代开业 | Ray's Drive Inn, from the 1950s | Taco
+F 辣肉酱 | Chili con carne | 十九世纪“辣椒女王”在广场上摆摊卖，后来成了得州的州菜。 | Sold in the plazas by the chili queens of the 1800s, and now the state dish. | 市场广场一带 | Around Market Square | Chili con carne
+F 早餐塔可 | Breakfast taco | 面饼卷鸡蛋、土豆和培根，早上人手一个。 | A flour tortilla with egg, potato and bacon, the city's breakfast. | 街边小店 | Corner taquerias | Breakfast taco
+F 墨西哥甜面包 | Pan dulce | 上百种甜面包，配热巧克力。 | Sweet breads by the dozen, with hot chocolate. | Mi Tierra，市场广场的老店 | Mi Tierra, on Market Square | Pan dulce
+F 烤牛胸肉 | Smoked brisket | 橡木慢熏十几个小时，配墨西哥卷饼吃。 | Smoked for half a day over oak and eaten here in a tortilla. | 2M Smokehouse，东南边 | 2M Smokehouse, southeast side | Brisket (beef)
+P 阿拉莫 | The Alamo | 市中心的老教堂，进去免费，要先预约时段。 | The old church is downtown and free, with a timed ticket. | Alamo Mission
+P 河滨步道 | The River Walk | 比街面低一层的河道，两边是餐馆，可以坐船。 | A river a level below the street, lined with restaurants and plied by boats. | San Antonio River Walk
+P 传教站国家公园 | The Missions | 四座还在做弥撒的西班牙教堂，沿河骑车能串起来。 | Four Spanish churches that still hold Mass, linked by a riverside bike path. | San Antonio Missions National Historical Park
+P 圣费尔南多大教堂 | San Fernando Cathedral | 1730 年代起建，晚上常在正面放免费的灯光秀。 | Begun in the 1730s; many nights a free light show plays on its front. | San Fernando Cathedral (San Antonio)
+P 天然桥洞穴 | Natural Bridge Caverns | 往北半小时，地下五十多米，全年二十来度。 | Half an hour north and 180 feet down, at 70 degrees all year. | Natural Bridge Caverns
+P 日式茶园 | Japanese Tea Garden | 老采石场改的花园，有瀑布和锦鲤，免费。 | A garden in an old quarry, with a waterfall and koi. Free. | San Antonio Japanese Tea Garden
+S 阿拉莫高地、伯尼和东北区（石橡一带）的学区口碑好，西北边的北区最大。得州学区边界和城市边界不一样，看房要按地址查。 | Alamo Heights, Boerne and North East, which covers Stone Oak, are well regarded; Northside in the northwest is the largest. District lines do not follow city lines, so check by address.
+H 圣何塞传教站 | Mission San José | Mission San José (Texas)
+H 1968 年世博会的美洲塔 | The Tower of the Americas, 1968 | Tower of the Americas
+H 1929 年的马杰斯蒂克剧院 | The Majestic Theatre, 1929 | Majestic Theatre (San Antonio)

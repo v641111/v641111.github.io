@@ -3603,5 +3603,845 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2.jpg",
 "t": "Lamian"
+},
+"hero:detroit-mi": {
+"f": "/assets/city/34167f25e0-0.webp",
+"by": "TheWxResearcher",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit_Skyline_from_Windsor_2025-09-01.jpg",
+"t": "detroit-mi"
+},
+"Midtown Detroit": {
+"f": "/assets/city/d83b8327a3-0.webp",
+"by": "Nick Allen",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Midtown_Detroit_Northern_Aerial.jpg",
+"t": "Midtown Detroit"
+},
+"Corktown, Detroit": {
+"f": "/assets/city/2a8daf6bd6-g2.webp",
+"by": "w_lemay",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:6th_Street,_Corktown,_Detroit,_MI.jpg",
+"t": "Corktown, Detroit"
+},
+"Indian Village, Detroit": {
+"f": "/assets/city/719a34a710-0.webp",
+"by": "Stanthejeep at English Wikipedia",
+"lic": "CC BY-SA 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Indian_Village_Historic_District_-_Detroit_Michigan.jpg",
+"t": "Indian Village, Detroit"
+},
+"Birmingham, Michigan": {
+"f": "/assets/city/f3e4dca671-0.webp",
+"by": "Notorious4life (Uploads)",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Downtown_Birmingham_MI_2025.jpg",
+"t": "Birmingham, Michigan"
+},
+"Bloomfield Hills, Michigan": {
+"f": "/assets/city/630a098ec5-0.webp",
+"by": "Bradley Portnoy, User:Piranhaex at en.wikipedia",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cranbrook_Tower_and_Quadrangle.jpg",
+"t": "Bloomfield Hills, Michigan"
+},
+"Royal Oak, Michigan": {
+"f": "/assets/city/7c46626358-0.webp",
+"by": "Lrgjr72",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Downtown_Royal_Oak_(2020).jpg",
+"t": "Royal Oak, Michigan"
+},
+"Grosse Pointe, Michigan": {
+"f": "/assets/city/9a5c6a62de-g0.webp",
+"by": "Wthomaskarr",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Edsel_%26_Eleanor_Ford_House_in_Spring.jpg",
+"t": "Grosse Pointe, Michigan"
+},
+"Troy, Michigan": {
+"f": "/assets/city/1b2847d68f-0.webp",
+"by": "Lrgjr72",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Troy_Skyline_looking_east_fr_Coolidge_Hwy_and_Big_Beaver_Rd.jpg",
+"t": "Troy, Michigan"
+},
+"Novi, Michigan": {
+"f": "/assets/city/fd7b2c3620-g1.webp",
+"by": "Shibamouli Lahiri",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Venkateswara_Novi_MI_2019_11_09_14_15_46.jpg",
+"t": "Novi, Michigan"
+},
+"Detroit-style pizza": {
+"f": "/assets/city/93e4e88e4c-g0.webp",
+"by": "Renewableandalternativeenergy",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit-style_pizza_corner.jpg",
+"t": "Detroit-style pizza"
+},
+"Coney Island hot dog": {
+"f": "/assets/city/1c289c402c-0.webp",
+"by": "PureMichiganChip",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit_Coney.jpg",
+"t": "Coney Island hot dog"
+},
+"Shawarma": {
+"f": "/assets/city/dd8c19f969-0.webp",
+"by": "Vis M",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Shawarma_2.jpg",
+"t": "Shawarma"
+},
+"Pączki": {
+"f": "/assets/city/f83fa6b5e4-0.webp",
+"by": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-75mm f/2.8",
+"lic": "GFDL 1.2",
+"page": "https://commons.wikimedia.org/wiki/File:Polskie_p%C4%85czki.jpg",
+"t": "Pączki"
+},
+"Detroit Institute of Arts": {
+"f": "/assets/city/6db0dbff76-0.webp",
+"by": "Sailko",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit_institute_of_arts,_esterno_01_(cropped).jpg",
+"t": "Detroit Institute of Arts"
+},
+"The Henry Ford": {
+"f": "/assets/city/7cf70d0e5b-0.webp",
+"by": "ajay_suresh",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:The_Henry_Ford_Museum_(53623974456).jpg",
+"t": "The Henry Ford"
+},
+"Michigan Central Station": {
+"f": "/assets/city/98fa87deb9-0.webp",
+"by": "WMrapids",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Michigan_Central_Station_2026.jpg",
+"t": "Michigan Central Station"
+},
+"Motown Museum": {
+"f": "/assets/city/fc32bafee1-0.webp",
+"by": "Blob4000 at English Wikipedia Later versions were uploaded by…",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Hitsville_USA.jpg",
+"t": "Motown Museum"
+},
+"Belle Isle Park (Michigan)": {
+"f": "/assets/city/a4e4fc3a6c-0.webp",
+"by": "WMrapids",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Belle_Isle_Park.jpg",
+"t": "Belle Isle Park (Michigan)"
+},
+"Eastern Market, Detroit": {
+"f": "/assets/city/6860bb195e-0.webp",
+"by": "Michael Barera",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit_December_2019_01_(Eastern_Market_Shed_2).jpg",
+"t": "Eastern Market, Detroit"
+},
+"Fisher Building": {
+"f": "/assets/city/ef7d56d265-0.webp",
+"by": "Michael Barera",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit_December_2021_12_(Fisher_Building).jpg",
+"t": "Fisher Building"
+},
+"Detroit Industry Murals": {
+"f": "/assets/city/37cc03b04d-0.webp",
+"by": "Antony-22",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Detroit_Institute_of_Arts_2025b.jpg",
+"t": "Detroit Industry Murals"
+},
+"Highland Park Ford Plant": {
+"f": "/assets/city/a91b6ff0dc-g3.webp",
+"by": "Andrew Jameson at en.wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Highland_Park_Ford_Plant_south_side.jpg",
+"t": "Highland Park Ford Plant"
+},
+"sch:Wayne State University": {
+"f": "/assets/city/89a0a733e1-g3.webp",
+"by": "Del arte at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Old_Main_WSU_-_Detroit_Michigan.jpg",
+"t": "Wayne State University"
+},
+"sch:Oakland University": {
+"f": "/assets/city/5cbcc42634-g3.webp",
+"by": "Wm. Chris Rowland, II",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Meadowbrook_Hall.JPG",
+"t": "Oakland University"
+},
+"hero:san-antonio-tx": {
+"f": "/assets/city/ede1b50071-g6.webp",
+"by": "Jouaienttoi",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Downtown_San_Antonio_view_from_The_Tower_of_the_Americas.jpg",
+"t": "san-antonio-tx"
+},
+"Alamo Heights, Texas": {
+"f": "/assets/city/3e4d0e274e-g2.webp",
+"by": "Csyberblue",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:McNayArtMuseum.jpg",
+"t": "Alamo Heights, Texas"
+},
+"King William Historic District (San Antonio)": {
+"f": "/assets/city/439a8af849-g0.webp",
+"by": "Larry D. Moore",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Carl_guenther_house_2012.jpg",
+"t": "King William Historic District (San Antonio)"
+},
+"Pearl Brewery": {
+"f": "/assets/city/c7669295fd-g1.webp",
+"by": "Bilestone",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pearl_Brewing_Company,_San_Antonio,_Texas,_September_2017.jpg",
+"t": "Pearl Brewery"
+},
+"Olmos Park, Texas": {
+"f": "/assets/city/571a868f53-g1.webp",
+"by": "Darrylpearson",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Monte-vista-historic-district2016-2.jpg",
+"t": "Olmos Park, Texas"
+},
+"Boerne, Texas": {
+"f": "/assets/city/a372ca8c91-0.webp",
+"by": "Unknown authorUnknown author",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Boerne_Main_Street.jpg",
+"t": "Boerne, Texas"
+},
+"New Braunfels, Texas": {
+"f": "/assets/city/4ce63eeaa7-0.webp",
+"by": "Billy Hathorn at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Guadalupe_River_of_Texas_IMG_0500.JPG",
+"t": "New Braunfels, Texas"
+},
+"Chili con carne": {
+"f": "/assets/city/2c6e6390a0-0.webp",
+"by": "Carstor",
+"lic": "CC BY-SA 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg",
+"t": "Chili con carne"
+},
+"Breakfast taco": {
+"f": "/assets/city/2d442cc1e4-g2.webp",
+"by": "Thelmadatter",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:EggTomatoTacoDF.JPG",
+"t": "Breakfast taco"
+},
+"Pan dulce": {
+"f": "/assets/city/a2f5bc2533-0.webp",
+"by": "Estef93",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Canasta_con_pan_dulce_de_la_%22Fonda_Garufa%22_en_la_Colonia_Condesa_en_la_Ciudad_de_M%C3%A9xico.jpg",
+"t": "Pan dulce"
+},
+"Brisket (beef)": {
+"f": "/assets/city/0349e0868f-g2.webp",
+"by": "Gatorfan252525",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Plate_of_brisket,_BBQ_ribs,_pulled_pork,_South_Texas_beans_and_pickled_jalape%C3%B1os_from_the_Pinkerton%27s_BBQ_San_Antonio_location.jpg",
+"t": "Brisket (beef)"
+},
+"Alamo Mission": {
+"f": "/assets/city/525522ac9d-0.webp",
+"by": "Daniel Schwen",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Alamo_pano.jpg",
+"t": "Alamo Mission"
+},
+"San Antonio River Walk": {
+"f": "/assets/city/7dd76a2260-g6.webp",
+"by": "Daniel J Simanek",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Casa_Rio_in_San_Antonio.jpg",
+"t": "San Antonio River Walk"
+},
+"San Antonio Missions National Historical Park": {
+"f": "/assets/city/4ef1230826-0.webp",
+"by": "Liveon001 ©Travis Witt",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mission_Concepcion_San_Antonio.JPG",
+"t": "San Antonio Missions National Historical Park"
+},
+"San Fernando Cathedral (San Antonio)": {
+"f": "/assets/city/efa4327d75-g1.webp",
+"by": "Daniel Schwen",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:San_Fernando_Cathedral.jpg",
+"t": "San Fernando Cathedral (San Antonio)"
+},
+"Natural Bridge Caverns": {
+"f": "/assets/city/151f672328-g2.webp",
+"by": "Rei at en.wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:NaturalBridgeCaverns7.jpg",
+"t": "Natural Bridge Caverns"
+},
+"San Antonio Japanese Tea Garden": {
+"f": "/assets/city/7e0e70a87f-0.webp",
+"by": "Jouaienttoi",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:San_Antonio_Japanese_Tea_Garden_2022.jpg",
+"t": "San Antonio Japanese Tea Garden"
+},
+"Mission San José (Texas)": {
+"f": "/assets/city/0899b21de0-0.webp",
+"by": "Liveon001 ©Travis Witt",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mission_San_Jos%C3%A9_San_Antonio.JPG",
+"t": "Mission San José (Texas)"
+},
+"Tower of the Americas": {
+"f": "/assets/city/c5650d7c92-0.webp",
+"by": "Michael Barera",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:San_Antonio_May_2018_8_(Tower_of_the_Americas).jpg",
+"t": "Tower of the Americas"
+},
+"Majestic Theatre (San Antonio)": {
+"f": "/assets/city/4d3c290898-0.webp",
+"by": "Zereshk",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Majestic_(12).JPG",
+"t": "Majestic Theatre (San Antonio)"
+},
+"sch:The University of Texas at San Antonio": {
+"f": "/assets/city/58ef79c75e-g0.webp",
+"by": "Runner1928",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:University_of_Texas_at_San_Antonio_commons.jpg",
+"t": "The University of Texas at San Antonio"
+},
+"sch:San Antonio College": {
+"f": "/assets/city/a3c92cd3b0-g2.webp",
+"by": "Wikimedia Commons",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:SAC_Nima2.jpg",
+"t": "San Antonio College"
+},
+"sch:Northwest Vista College": {
+"f": "/assets/city/09004e3938-0.webp",
+"by": "Nightryder84",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:NVC_Lago_Vista.jpg",
+"t": "Northwest Vista College"
+},
+"hero:minneapolis-mn": {
+"f": "/assets/city/f41e91924a-0.webp",
+"by": "BpA9543",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Minneapolis_Skyline_looking_south.jpg",
+"t": "minneapolis-mn"
+},
+"North Loop, Minneapolis": {
+"f": "/assets/city/2263e51c10-g0.webp",
+"by": "User:Mulad",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Minneapolis_Warehouse_District.jpg",
+"t": "North Loop, Minneapolis"
+},
+"Kenwood, Minneapolis": {
+"f": "/assets/city/ddddaf44e5-0.webp",
+"by": "McGhiever",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kenwood_Water_Tower.jpg",
+"t": "Kenwood, Minneapolis"
+},
+"Linden Hills, Minneapolis": {
+"f": "/assets/city/d32cbde91c-0.webp",
+"by": "Ben Franske",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:TCRT_1300_at_Linden_Hills_Depot.jpg",
+"t": "Linden Hills, Minneapolis"
+},
+"Summit Avenue (St. Paul)": {
+"f": "/assets/city/032a04f2a5-0.webp",
+"by": "William Wesen Appraiser",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:SummitAvenue2.jpg",
+"t": "Summit Avenue (St. Paul)"
+},
+"Edina, Minnesota": {
+"f": "/assets/city/2c4218c323-g6.webp",
+"by": "Bobak Ha'Eri",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:2009-0611-002-50thFrance.JPG",
+"t": "Edina, Minnesota"
+},
+"Wayzata, Minnesota": {
+"f": "/assets/city/1b4b3e1839-0.webp",
+"by": "123dieinafire",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:DowntownWayzata1.jpg",
+"t": "Wayzata, Minnesota"
+},
+"Eden Prairie, Minnesota": {
+"f": "/assets/city/c6a664f48d-g1.webp",
+"by": "Bjoertvedt",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:MN_240720095092_bryant_lake.jpg",
+"t": "Eden Prairie, Minnesota"
+},
+"Plymouth, Minnesota": {
+"f": "/assets/city/d1806e7caf-g0.webp",
+"by": "William Wesen (Appraiser at en.wikipedia)",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:PlyCityHall.jpg",
+"t": "Plymouth, Minnesota"
+},
+"Shoreview, Minnesota": {
+"f": "/assets/city/1535d866cc-0.webp",
+"by": "Aaron Fulkerson (AaronRoe at English Wikipedia)",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:ShorviewMN.JPG",
+"t": "Shoreview, Minnesota"
+},
+"Jucy Lucy": {
+"f": "/assets/city/35d7b42f7c-0.webp",
+"by": "Kim",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Inside_of_the_Juicy_Lucy_from_the_5-8_Club,_July_2011.jpg",
+"t": "Jucy Lucy"
+},
+"Walleye": {
+"f": "/assets/city/1a51d1bb7d-0.webp",
+"by": "USFWS Mountain Prairie",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Walleye_(Sander_vitreus)_(1).jpg",
+"t": "Walleye"
+},
+"Green papaya salad": {
+"f": "/assets/city/e43631ba1c-0.webp",
+"by": "Takeaway",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:2013_Tam_Lao.jpg",
+"t": "Green papaya salad"
+},
+"Wild rice": {
+"f": "/assets/city/e50fc3068d-g1.webp",
+"by": "ElinorD",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wildricecooked.jpg",
+"t": "Wild rice"
+},
+"Minnesota State Fair": {
+"f": "/assets/city/15341fd486-g4.webp",
+"by": "Xopher Smith from minneapolis, mn, usa",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Midway-Minnesota_State_Fair-2006.jpg",
+"t": "Minnesota State Fair"
+},
+"Minnehaha Park (Minneapolis)": {
+"f": "/assets/city/5427cf570e-0.webp",
+"by": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of…",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Minnehaha_Falls,_Minneapolis.jpg",
+"t": "Minnehaha Park (Minneapolis)"
+},
+"Minneapolis Sculpture Garden": {
+"f": "/assets/city/fc00456fc5-0.webp",
+"by": "McGhiever",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Minneapolis_Sculpture_Garden_02.jpg",
+"t": "Minneapolis Sculpture Garden"
+},
+"Mill City Museum": {
+"f": "/assets/city/5f9dc05fcb-g0.webp",
+"by": "McGhiever",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Washburn_A_Mill_2014.jpg",
+"t": "Mill City Museum"
+},
+"Chain of Lakes (Minneapolis)": {
+"f": "/assets/city/ae886498be-g1.webp",
+"by": "August Schwerdfeger",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lake_Calhoun_refectory_and_downtown_Minneapolis_skyline_2017-12-02.jpg",
+"t": "Chain of Lakes (Minneapolis)"
+},
+"Minneapolis Institute of Art": {
+"f": "/assets/city/400fb75103-g6.webp",
+"by": "Myotus",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pair_of_winged_dragons_50_46.371,2.jpg",
+"t": "Minneapolis Institute of Art"
+},
+"Mall of America": {
+"f": "/assets/city/323be6c864-0.webp",
+"by": "Farragutful",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2018_Mall_of_America_01.jpg",
+"t": "Mall of America"
+},
+"Stone Arch Bridge (Minneapolis)": {
+"f": "/assets/city/8c09cc70c1-0.webp",
+"by": "Runner1928",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mill_City_Museum_20_view_of_Stone_Arch_bridge.jpg",
+"t": "Stone Arch Bridge (Minneapolis)"
+},
+"Foshay Tower": {
+"f": "/assets/city/07e744813d-g3.webp",
+"by": "Carol M. Highsmith",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Foshay_Tower_Highsmith.jpg",
+"t": "Foshay Tower"
+},
+"First Avenue (nightclub)": {
+"f": "/assets/city/579cf57789-0.webp",
+"by": "Jonathunder",
+"lic": "GFDL 1.2",
+"page": "https://commons.wikimedia.org/wiki/File:FirstAvenue.jpg",
+"t": "First Avenue (nightclub)"
+},
+"sch:University of Minnesota-Twin Cities": {
+"f": "/assets/city/1341621fa8-g4.webp",
+"by": "Jon Platek",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Walter_Library_Minnesota_5.jpg",
+"t": "University of Minnesota-Twin Cities"
+},
+"sch:University of St Thomas": {
+"f": "/assets/city/d0e1c50daa-g3.webp",
+"by": "Mulad",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:St_Thomas_campus.jpg",
+"t": "University of St Thomas"
+},
+"hero:tampa-fl": {
+"f": "/assets/city/adb44fab04-0.webp",
+"by": "Clément Bardot",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Downtown_Tampa,_Florida.jpg",
+"t": "tampa-fl"
+},
+"Palma Ceia": {
+"f": "/assets/city/9880967084-g1.webp",
+"by": "Ebyabe",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Tampa_Bayshore_Blvd_looking_north01.jpg",
+"t": "Palma Ceia"
+},
+"Hyde Park (Tampa)": {
+"f": "/assets/city/74457bc231-0.webp",
+"by": "Ebyabe",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tampa_FL_Hyde_Park_Hist_Dist12c.jpg",
+"t": "Hyde Park (Tampa)"
+},
+"Westchase, Florida": {
+"f": "/assets/city/5132a78c2c-g0.webp",
+"by": "Wknight94 talk",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Westchase,_Florida_neighborhood.jpg",
+"t": "Westchase, Florida"
+},
+"Wesley Chapel, Florida": {
+"f": "/assets/city/0a8927cd3b-0.webp",
+"by": "LittleT889",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Wesley_Chapel,_Florida.jpg",
+"t": "Wesley Chapel, Florida"
+},
+"Historic Old Northeast": {
+"f": "/assets/city/d3f41f976b-g1.webp",
+"by": "Elisa.rolle",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Historic_Vinoy_Park_Hotel,_St._Petersburgh,_FL.jpg",
+"t": "Historic Old Northeast"
+},
+"Downtown St. Petersburg, Florida": {
+"f": "/assets/city/244af90280-0.webp",
+"by": "Jackdude101",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:St._Pete_Pier_-_East.jpg",
+"t": "Downtown St. Petersburg, Florida"
+},
+"Clearwater Beach": {
+"f": "/assets/city/ffccd1d75b-0.webp",
+"by": "ajay_suresh",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Clearwater_Beach_(54357452307).jpg",
+"t": "Clearwater Beach"
+},
+"Dunedin, Florida": {
+"f": "/assets/city/40d165e143-0.webp",
+"by": "Roman Eugeniusz",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Dunedin,Florida,USA._-_panoramio_(3).jpg",
+"t": "Dunedin, Florida"
+},
+"Deviled crab": {
+"f": "/assets/city/5c4f265d75-0.webp",
+"by": "Zeng8r",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Deviled_crabs.JPG",
+"t": "Deviled crab"
+},
+"Fish sandwich": {
+"f": "/assets/city/ac806a7278-g1.webp",
+"by": "Daniela Kloth",
+"lic": "GFDL 1.2",
+"page": "https://commons.wikimedia.org/wiki/File:Fischbroetchen_Luebeck_04_2008_001.jpg",
+"t": "Fish sandwich"
+},
+"Smoked fish": {
+"f": "/assets/city/81ac41b6d7-g2.webp",
+"by": "Beeblebrox",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Smokedhalibut.JPG",
+"t": "Smoked fish"
+},
+"Greek cuisine": {
+"f": "/assets/city/d52fdff285-0.webp",
+"by": "LIttleGreekFreshGrill",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Grk2020.jpg",
+"t": "Greek cuisine"
+},
+"Salvador Dalí Museum": {
+"f": "/assets/city/5818bc5a7d-0.webp",
+"by": "Ebyabe",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:St._Pete_Dali_Museum03.jpg",
+"t": "Salvador Dalí Museum"
+},
+"Ybor City": {
+"f": "/assets/city/2b0c0588d8-0.webp",
+"by": "Peter K Burian",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Centro_Ybor,_Ybor_City,_Tampa,_Florida.jpg",
+"t": "Ybor City"
+},
+"Busch Gardens Tampa Bay": {
+"f": "/assets/city/b3d0051063-0.webp",
+"by": "ClaudiaTampa39 at en.wikipedia",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Edge-of-africa-giraffes.jpg",
+"t": "Busch Gardens Tampa Bay"
+},
+"Weeki Wachee Springs": {
+"f": "/assets/city/5fa7ab8707-0.webp",
+"by": "Leonard J. DeFrancisci",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Weeki_Wachee_Springs_State_Park_001.jpg",
+"t": "Weeki Wachee Springs"
+},
+"Fort De Soto Park": {
+"f": "/assets/city/b28e657b31-0.webp",
+"by": "Richard Mc Neil",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:La_Plage_%5E1,_Fort_De_Soto_Park,_Tierra_Verde,_Floride._%5E1_beach_-_panoramio.jpg",
+"t": "Fort De Soto Park"
+},
+"Henry B. Plant Museum": {
+"f": "/assets/city/cb2a46bbdc-0.webp",
+"by": "Bbphotos",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tampa_Bay_Hotel--7022-1.jpg",
+"t": "Henry B. Plant Museum"
+},
+"Ybor Factory Building": {
+"f": "/assets/city/fb0de5130b-0.webp",
+"by": "Ebyabe",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Tampa_Ybor_Factory01.jpg",
+"t": "Ybor Factory Building"
+},
+"Sunshine Skyway Bridge": {
+"f": "/assets/city/73ed8cf17a-0.webp",
+"by": "Robert Neff",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:SunshineSkywayBridge-4SC_6643-15.jpg",
+"t": "Sunshine Skyway Bridge"
+},
+"sch:University of South Florida": {
+"f": "/assets/city/23d07c1961-g2.webp",
+"by": "Rick DeBow",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:USF_Marshall_Center_Running_of_the_Bulls.JPG",
+"t": "University of South Florida"
+},
+"hero:charlotte-nc": {
+"f": "/assets/city/7f32858321-g1.webp",
+"by": "Fortibus",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Romare_Bearden_Park_2.JPG",
+"t": "charlotte-nc"
+},
+"Myers Park (Charlotte neighborhood)": {
+"f": "/assets/city/a9a75c8229-0.webp",
+"by": "James Willamor",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Withers_Building_Queens_University_campus.jpg",
+"t": "Myers Park (Charlotte neighborhood)"
+},
+"SouthPark (Charlotte neighborhood)": {
+"f": "/assets/city/8b60b47e97-0.webp",
+"by": "Bz3rk",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Southpark_aerial_Charlotte_NC.jpg",
+"t": "SouthPark (Charlotte neighborhood)"
+},
+"Dilworth (Charlotte neighborhood)": {
+"f": "/assets/city/27b823a7c7-0.webp",
+"by": "Nheyob",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_Saint_Patrick_(Charlotte,_North_Carolina)_-_exterior.JPG",
+"t": "Dilworth (Charlotte neighborhood)"
+},
+"NoDa": {
+"f": "/assets/city/9e1ccc6dda-g0.webp",
+"by": "Washuotaku",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:36th_Street_Station_Sunset.jpg",
+"t": "NoDa"
+},
+"Ballantyne (Charlotte neighborhood)": {
+"f": "/assets/city/5c7ed35b9e-0.webp",
+"by": "City Dweller 2",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ballantyne_Arches_at_Ballantyne_Commons_Parkway_and_Johnston_Mid-April_2024.jpg",
+"t": "Ballantyne (Charlotte neighborhood)"
+},
+"Waxhaw, North Carolina": {
+"f": "/assets/city/63449b1ee4-g1.webp",
+"by": "Jerrye & Roy Klotz, MD",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:WAXHAW_HISTORIC_DISTRICT,_UNION_COUNTY,_NC.jpg",
+"t": "Waxhaw, North Carolina"
+},
+"Fort Mill, South Carolina": {
+"f": "/assets/city/07192bbcdc-0.webp",
+"by": "Bill Fitzpatrick",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Fort_Mill_Historic_District.jpg",
+"t": "Fort Mill, South Carolina"
+},
+"Davidson, North Carolina": {
+"f": "/assets/city/44c22ccabf-0.webp",
+"by": "Cscdavidson",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Toast_on_Main_Street.jpg",
+"t": "Davidson, North Carolina"
+},
+"Mooresville, North Carolina": {
+"f": "/assets/city/9fb366ee5a-0.webp",
+"by": "Cdtew at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mooresville_Historic_District_(Main_Street).jpg",
+"t": "Mooresville, North Carolina"
+},
+"Pulled pork": {
+"f": "/assets/city/e1ae36ac54-0.webp",
+"by": "Thogru",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pulled_pork_while_pulling.JPG",
+"t": "Pulled pork"
+},
+"Bojangles": {
+"f": "/assets/city/ea30c6d408-g1.webp",
+"by": "CalebJay",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:North_Carolina_Style_Southern_Fried_Chicken_Biscuit_Sandwich.jpg",
+"t": "Bojangles"
+},
+"Cheerwine": {
+"f": "/assets/city/36e545ef86-g1.webp",
+"by": "Ser Amantio di Nicolao",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Bottle_and_plastic_cup_of_Cheerwine_at_dinner.jpg",
+"t": "Cheerwine"
+},
+"NASCAR Hall of Fame": {
+"f": "/assets/city/88d6e7cf17-0.webp",
+"by": "Groupuscule",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:NASCAR_HoF_from_CCC.JPG",
+"t": "NASCAR Hall of Fame"
+},
+"U.S. National Whitewater Center": {
+"f": "/assets/city/c1ca3c065f-0.webp",
+"by": "Dunnce",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:US_National_Whitewater_Center_(10_March_2007).jpg",
+"t": "U.S. National Whitewater Center"
+},
+"Mint Museum": {
+"f": "/assets/city/bc990050f5-g1.webp",
+"by": "Bz3rk",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mint_Museum_in_uptown_Charlotte,_North_Carolina.jpg",
+"t": "Mint Museum"
+},
+"Carowinds": {
+"f": "/assets/city/0f11e3a82b-0.webp",
+"by": "Jeremy Thompson",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Carowinds_Entrance_and_Fury_325.jpg",
+"t": "Carowinds"
+},
+"Lake Norman": {
+"f": "/assets/city/78f08e8edd-g2.webp",
+"by": "LakeNormanMike",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lake_Norman_-_Peninsula_Yacht_Club.jpg",
+"t": "Lake Norman"
+},
+"Reed Gold Mine": {
+"f": "/assets/city/4414fd1e36-0.webp",
+"by": "Bang-Ning Hsu from Durham (NC, USA), Taiwan",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:ReedGoldMine.jpg",
+"t": "Reed Gold Mine"
+},
+"Charlotte Motor Speedway": {
+"f": "/assets/city/f42cedc26e-g4.webp",
+"by": "Dough4872",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2024_Coca-Cola_600_third_stage_from_frontstretch.jpeg",
+"t": "Charlotte Motor Speedway"
+},
+"Charlotte Mint": {
+"f": "/assets/city/390f5dbcc8-0.webp",
+"by": "Bob Merchant Collection of U.S. Numismatic Postcards",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:U._S._Mint_and_Assay_Office,_Charlotte,_N._C.jpg",
+"t": "Charlotte Mint"
+},
+"sch:University of North Carolina at Charlotte": {
+"f": "/assets/city/213680c9f4-0.webp",
+"by": "Bz3rk",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ucity.jpg",
+"t": "University of North Carolina at Charlotte"
+},
+"sch:Winthrop University": {
+"f": "/assets/city/115f51ef89-g0.webp",
+"by": "Bill Fitzpatrick",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Winthrop_College_Historic_D.jpg",
+"t": "Winthrop University"
+},
+"Lynx Blue Line": {
+"f": "/assets/city/45bded6bef-g0.webp",
+"by": "Patriarca12 at English Wikipedia",
+"lic": "CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:LYNX_Car_104_at_TremontStation.jpg",
+"t": "Lynx Blue Line"
 }
 }

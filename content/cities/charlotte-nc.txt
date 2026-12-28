@@ -1,0 +1,40 @@
+L 美国第二大银行中心，也是赛车之都。人口长得快，新房子多，房价比东北部便宜很多。 | The country's second banking center and the capital of stock car racing. It is growing fast, builds a lot, and costs far less than the Northeast.
+I 都市区跨两个州，南边的米尔堡和石山属于南卡罗来纳，不少人住南卡、在夏洛特上班。 | The metro spans two states. Fort Mill and Rock Hill to the south are in South Carolina, and many people live there and work in Charlotte.
+I 本地人把市中心叫“上城”。房子越往南越贵，北边是诺曼湖，往西两个小时进阿巴拉契亚山，往东三个多小时到海边。 | Locals call downtown Uptown. Prices rise to the south, Lake Norman is to the north, the mountains are two hours west and the beach three and a half east.
+T 1768 | 以王后命名 | 用英王乔治三世的妻子夏洛特王后命名，外号“女王城”。 | Named for a queen | Charlotte, wife of George III, hence the Queen City.
+T 1799 | 发现黄金 | 12 岁男孩在溪里捡到 17 磅重的金块，是美国第一次有记录的发现。 | Gold | A 12-year-old found a 17-pound nugget in a creek, the first documented find in the country.
+T 1949 | 第一场纳斯卡大赛 | 在夏洛特的土路赛道上跑，车队从此扎根周边。 | The first NASCAR race | Run on a dirt track in Charlotte. The teams never left.
+T 1971 | 校车判决 | 最高法院支持用校车打破种族隔离，影响全国。 | The busing ruling | The Supreme Court backed busing to desegregate schools, here and then nationwide.
+T 1998 | 美国银行落户 | 本地的国民银行买下美国银行，总部留在夏洛特。 | Bank of America | The local NationsBank bought it and kept the headquarters in Charlotte.
+T 2007 | 轻轨开通 | 蓝线带动南端从仓库区变成公寓区。 | Light rail | The Blue Line turned South End from warehouses into apartments.
+T 2025 | 交通税通过 | 选民同意加一美分销售税，修往诺曼湖方向的通勤铁路和更多轻轨。 | A tax for transit | Voters approved a penny on the sales tax for a commuter line toward Lake Norman and more light rail.
+E 银行 | 美国银行和特鲁伊斯特的总部在这里，富国银行员工最多的城市也是夏洛特。 | Banking | Bank of America and Truist are based here, and Wells Fargo has more staff in Charlotte than anywhere else.
+E 航空 | 美国航空第二大枢纽，直飞城市一百多个。 | Aviation | American Airlines' second-largest hub, with nonstop flights to well over 100 cities.
+E 电力和制造 | 杜克能源、钢铁公司纽柯和锂业公司雅保总部在这里，往北的莫尔斯维尔是劳氏总部。 | Power and industry | Duke Energy, steelmaker Nucor and lithium producer Albemarle are based here, and Lowe's is up the road in Mooresville.
+E 赛车和汽车 | 大多数纳斯卡车队在康科德和莫尔斯维尔。大众旗下的电动车品牌斯考特 2025 年选中这里做总部，计划招 1,200 人。 | Racing and cars | Most NASCAR teams work out of Concord and Mooresville. Volkswagen's Scout brand chose Charlotte for its headquarters in 2025 and plans 1,200 jobs.
+G 市区 | In the city
+A 迈尔斯公园和伊斯托弗 | Myers Park and Eastover | 28207 28209 | Myers Park (Charlotte neighborhood) | 橡树遮满街道的老牌富人区，全城挂牌价最高。 | Old money under a canopy of willow oaks, with the highest asking prices in the city.
+A 南园 | SouthPark | 28211 28210 | SouthPark (Charlotte neighborhood) | 高档商场周边，独栋和高档公寓都有，公司也多。 | Houses and smart condos around an upscale mall, with plenty of offices.
+A 迪尔沃思和南端 | Dilworth and South End | 28203 | Dilworth (Charlotte neighborhood) | 迪尔沃思是老房子和大树，南端是轻轨边的新公寓和啤酒厂。 | Dilworth has old houses and big trees; South End has new apartments and breweries by the light rail.
+A 诺达和中城广场 | NoDa and Plaza Midwood | 28205 | NoDa | 艺术街区，壁画、小酒馆和翻新的小房子。 | The arts district, with murals, small bars and renovated bungalows.
+G 南边和东南边 | South
+A 巴兰坦 | Ballantyne | 28277 | Ballantyne (Charlotte neighborhood) | 1990 年代起的规划社区，办公园区和好学校都在，华人最多。 | Planned from the 1990s, with offices and good schools, and the largest Chinese community.
+A 韦丁顿和瓦克斯霍 | Weddington and Waxhaw | 28173 28104 | Waxhaw, North Carolina | 联合县的大地块新房，税低，学区好，通勤要开车。 | Large new homes in Union County, with lower taxes, good schools and a drive to work.
+A 南卡的米尔堡 | Fort Mill, South Carolina | 29708 29715 29707 | Fort Mill, South Carolina | 过州界就到，学区口碑好，房产税低，新房一片片盖。 | Just over the state line, with well-regarded schools, low property tax and new subdivisions.
+G 北边诺曼湖 | Lake Norman
+A 戴维森和科尼利厄斯 | Davidson and Cornelius | 28036 28031 | Davidson, North Carolina | 大学小镇加湖边住宅，周末开船。 | A college town and lakeside homes, with boats at the weekend.
+A 莫尔斯维尔 | Mooresville | 28117 | Mooresville, North Carolina | 湖边豪宅，劳氏总部和赛车队都在这里。 | Lakefront estates, the Lowe's headquarters and racing teams.
+F 烟熏手撕猪肉 | Pulled pork barbecue | 山核桃木慢熏猪肩，北卡西部的酱是醋加番茄，配红色卷心菜沙拉。 | Pork shoulder over hickory. The western Carolina sauce is vinegar with tomato, and the slaw is red. | Midwood Smokehouse，或往北去列克星敦 | Midwood Smokehouse, or drive north to Lexington | Pulled pork
+F 炸鸡比司吉 | Chicken biscuit | 辣味炸鸡夹在黄油面饼里，连锁店 Bojangles 1977 年从这里起家。 | Spicy fried chicken in a buttermilk biscuit. The Bojangles chain began here in 1977. | Bojangles，满街都是 | Bojangles, on every main road | Bojangles
+F 虾仁玉米糊 | Shrimp and grits | 奶酪玉米糊上盖炒虾和培根，卡罗来纳沿海的做法。 | Shrimp and bacon over cheese grits, a dish from the Carolina coast. | Mert's Heart and Soul，上城 | Mert's Heart and Soul, Uptown | Shrimp and grits
+F 樱桃汽水 | Cheerwine | 1917 年在附近的索尔兹伯里发明，颜色像红酒，不含酒精。 | A cherry soda invented in nearby Salisbury in 1917. It looks like wine and has no alcohol. | 超市和烧烤店 | Supermarkets and barbecue joints | Cheerwine
+P 纳斯卡名人堂 | NASCAR Hall of Fame | 真车和模拟驾驶，不懂赛车也好玩。 | Real cars and simulators, fun even if you do not follow racing. | NASCAR Hall of Fame
+P 国家白水中心 | U.S. National Whitewater Center | 人工激流，奥运选手在这里训练，也能攀岩和高空滑索。 | A man-made river where Olympians train, plus climbing and zip lines. | U.S. National Whitewater Center
+P 明特博物馆 | The Mint Museum | 老馆原来是联邦铸币厂，1936 年改成北卡第一座美术馆。 | The original building was a US Mint. In 1936 it became the state's first art museum. | Mint Museum
+P 卡罗温兹乐园 | Carowinds | 过山车跨在两州边界上。 | A park whose rides cross the state line. | Carowinds
+P 诺曼湖 | Lake Norman | 北卡最大的人工湖，坐船、游泳、看日落。 | The largest man-made lake in the state, for boats, swimming and sunsets. | Lake Norman
+P 里德金矿 | Reed Gold Mine | 1799 年发现金块的地方，能下矿洞，免费。 | Where the 1799 nugget turned up. You can walk into the mine for free. | Reed Gold Mine
+S 夏洛特市和周边小城共用一个县级大学区，按住址分学校，磁石学校要抽签，南边的几所高中最抢手。联合县和南卡的米尔堡学区口碑也好。 | Charlotte and its nearer suburbs share one county district, assigned by address, with lotteries for the magnets. High schools in the south are the most sought after. Union County and Fort Mill, South Carolina, are well regarded too.
+H 2007 年开通的轻轨 | The light rail, opened in 2007 | Lynx Blue Line
+H 夏洛特赛车场 | Charlotte Motor Speedway | Charlotte Motor Speedway
+H 老铸币厂，1837 年启用 | The old US Mint, opened in 1837 | Charlotte Mint

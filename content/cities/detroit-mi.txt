@@ -1,0 +1,42 @@
+L 汽车城。2013 年破产过，现在市中心重新热闹起来，人口连续三年回升。房价在大都市里算低的，好学区在西北郊。 | The Motor City. Bankrupt in 2013, busy again downtown and growing three years in a row. Homes are cheap for a big metro, and the strong school districts lie to the northwest.
+I 底特律隔着一条河就是加拿大的温莎，奇怪的是温莎在南边。市区住着六十几万人，不到 1950 年的四成，大多数人住在郊区。 | Across the river is Windsor, Canada, which oddly lies to the south. The city proper holds some 650,000 people, less than two fifths of its 1950 peak, and most of the metro lives in the suburbs.
+I 八英里路是市区和北郊的分界，越往西北房子越贵。安娜堡和密歇根大学主校区在西边四十分钟，算另一个都市区。 | Eight Mile Road divides the city from its northern suburbs, and prices climb as you go northwest. Ann Arbor and the main University of Michigan campus are 40 minutes west and count as a separate metro.
+T 1701 | 法国人建堡 | 凯迪拉克带人在河边筑城，地名是法语“海峡”。 | A French fort | Cadillac landed by the river; the name is French for strait.
+T 1913 | 流水线开动 | 福特在高地公园厂把装一辆车的时间从 12 小时降到一个半小时。 | The moving assembly line | At Highland Park, Ford cut the time to build a car from 12 hours to about 90 minutes.
+T 1950 | 人口到顶 | 市区 185 万人，全美第五。之后工厂和居民往郊区搬。 | The peak | 1.85 million people, fifth in the country, before plants and families moved out.
+T 1959 | 摩城唱片成立 | 贝里·戈迪在一栋小房子里录歌，捧出至上女声和史蒂维·旺德。 | Motown is founded | Berry Gordy recorded the Supremes and Stevie Wonder in a small house.
+T 1967 | 七月骚乱 | 五天里 43 人死亡，搬离市区的人更多了。 | The July uprising | 43 people died in five days, and the move out of the city sped up.
+T 2013 | 城市破产 | 债务约 180 亿美元，是美国最大的城市破产案。 | Bankruptcy | With about $18 billion owed, the largest city bankruptcy in US history.
+T 2024 | 老火车站重开 | 荒废 36 年的密歇根中央车站由福特修好，改成科技园区。 | Michigan Central reopens | Ford restored the station, empty for 36 years, as a technology campus.
+T 2026 | 通往加拿大的新桥 | 戈迪·豪国际大桥 7 月通车，直接连上两国高速公路。 | A new bridge to Canada | The Gordie Howe bridge opened in July and joins the highways of both countries.
+E 汽车 | 通用在 2026 年 1 月把总部搬到市中心的哈德逊大楼，福特在迪尔伯恩，斯特兰蒂斯的北美总部在奥本山。 | Cars | GM moved its headquarters to the Hudson's tower downtown in January 2026, Ford is in Dearborn, and Stellantis runs North America from Auburn Hills.
+E 房贷 | 火箭公司在市中心，联合批发抵押在庞蒂亚克，全美最大的两家房贷机构都在这里。 | Mortgages | Rocket is downtown and United Wholesale Mortgage is in Pontiac: the country's two largest home lenders.
+E 工程和国防 | 车厂养出大批工程师，北郊还造坦克，陆军的车辆采购部门在沃伦。 | Engineering and defence | Carmaking left a deep pool of engineers. The northern suburbs also design tanks, and the Army buys its vehicles from Warren.
+E 边境贸易 | 底特律和温莎之间是美加货运最忙的口岸，汽车零件一天来回好几趟。 | Border trade | Detroit and Windsor form the busiest freight crossing between the two countries, with car parts going back and forth all day.
+G 市区 | In the city
+A 市中心和中城 | Downtown and Midtown | 48226 48201 | Midtown Detroit | 老写字楼改成公寓，球场、美术馆和韦恩州立大学都在走路和有轨电车范围内。 | Old office towers turned into apartments, with stadiums, museums and Wayne State on foot or by streetcar.
+A 科克敦 | Corktown | 48216 | Corktown, Detroit | 最老的街区，爱尔兰移民建的小木屋，福特修好火车站后餐馆越开越多。 | The oldest neighborhood, with Irish workers' cottages and more restaurants each year since Ford took on the station.
+A 印第安村 | Indian Village | 48214 | Indian Village, Detroit | 二十世纪初汽车老板的大宅，三层砖楼，价格远低于郊区同等大小的房子。 | Mansions built for the first car barons, far cheaper than houses of that size in the suburbs.
+G 北郊富人区 | North
+A 伯明翰 | Birmingham | 48009 | Birmingham, Michigan | 能走路逛街的小城，精品店、餐馆和影院集中，老房子常被拆掉重建。 | A town you can walk, with shops, restaurants and cinemas. Older houses are often torn down and rebuilt.
+A 布卢姆菲尔德山 | Bloomfield Hills | 48302 48304 48301 | Bloomfield Hills, Michigan | 汽车公司高管住的地方，湖边大宅，克兰布鲁克私校和美术馆在这里。 | Where car executives live, with lakeside estates, the Cranbrook schools and its art museum.
+A 皇家橡树 | Royal Oak | 48067 48073 | Royal Oak, Michigan | 年轻人多，小独栋，酒吧餐馆集中，动物园就在旁边。 | Young, with small houses, plenty of bars and the zoo next door.
+G 东边湖岸 | On the lake
+A 格罗斯波因特 | Grosse Pointe | 48230 48236 | Grosse Pointe, Michigan | 圣克莱尔湖边的老牌富人区，福特家族的宅子能参观。 | Old money on Lake St. Clair. The Edsel Ford house is open to visitors.
+G 华人多的地方 | Chinese communities
+A 特洛伊 | Troy | 48098 48085 48083 | Troy, Michigan | 汽车工程师多，学区口碑好，华人超市和餐馆集中在麦迪逊高地一带。 | Home to many car engineers, with well-regarded schools. Asian supermarkets cluster in nearby Madison Heights.
+A 诺维和诺斯维尔 | Novi and Northville | 48374 48375 48167 48168 | Novi, Michigan | 日本、印度和华人工程师家庭多，新房子多，两地学区都抢手。 | Popular with Japanese, Indian and Chinese engineering families, with newer houses and two sought-after school districts.
+F 底特律披萨 | Detroit-style pizza | 方形厚底，奶酪铺到边，烤出一圈焦脆，番茄酱浇在最上面。 | Square and thick, with cheese baked to a crisp edge and sauce on top. | Buddy's，1946 年起做 | Buddy's, making it since 1946 | Detroit-style pizza
+F 科尼热狗 | Coney dog | 热狗浇牛肉辣酱、芥末和生洋葱，希腊移民开的店。 | A hot dog under beef chili, mustard and raw onion, the work of Greek immigrants. | American 和 Lafayette，两家店门挨门 | American and Lafayette, side by side | Coney Island hot dog
+F 中东菜 | Middle Eastern food | 迪尔伯恩阿拉伯裔占一半以上，沙威玛、烤羊排和甜点在全美都排得上号。 | More than half of Dearborn has Arab roots, and its shawarma, lamb chops and pastries rank with the best in the country. | 迪尔伯恩的沃伦大道 | Warren Avenue, Dearborn | Shawarma
+F 波兰甜甜圈 | Paczki | 填满果酱或奶油的大甜甜圈，每年大斋节前的星期二全城排队买。 | Big filled doughnuts. The whole city queues for them on the Tuesday before Lent. | 哈姆特拉姆克的波兰面包房 | Polish bakeries in Hamtramck | Pączki
+P 底特律美术馆 | Detroit Institute of Arts | 迭戈·里维拉画的 27 幅工厂壁画铺满整个大厅，周边三县居民免费。 | Diego Rivera's 27 factory murals fill a whole court. Free for residents of the three counties. | Detroit Institute of Arts
+P 亨利·福特博物馆 | The Henry Ford | 肯尼迪遇刺时坐的车、罗莎·帕克斯坐的公交车都在，旁边还能参观皮卡工厂。 | Holds Kennedy's limousine and the Rosa Parks bus, and you can tour a truck plant next door. | The Henry Ford
+P 密歇根中央车站 | Michigan Central Station | 1913 年的大厅，2024 年修好重开。 | The 1913 hall, restored and reopened in 2024. | Michigan Central Station
+P 摩城博物馆 | Motown Museum | 当年录歌的小房子，录音室原样保留。 | The little house where the hits were recorded, studio intact. | Motown Museum
+P 贝尔岛 | Belle Isle | 河中间的公园，比纽约中央公园还大，一边看底特律，一边看加拿大。 | An island park bigger than Central Park, with views of both countries. | Belle Isle Park (Michigan)
+P 东部市场 | Eastern Market | 一百多年的菜市场，周六最热闹，墙上全是壁画。 | A market more than a century old, busiest on Saturdays, with murals on every wall. | Eastern Market, Detroit
+S 特洛伊、诺维、诺斯维尔、伯明翰和布卢姆菲尔德山这几个学区口碑好。密歇根允许跨学区入学，但热门学区名额很少。底特律市区的公立学校差距大，家长常选特许学校。 | Troy, Novi, Northville, Birmingham and Bloomfield Hills are the districts families seek out. Michigan allows transfers between districts, though popular ones have few places. Schools in the city vary widely, and many parents choose charters.
+H 1928 年建成的渔人大厦 | The Fisher Building, 1928 | Fisher Building
+H 里维拉的《底特律工业》壁画 | The Detroit Industry Murals, 1932–33 | Detroit Industry Murals
+H 高地公园的福特工厂 | Ford's Highland Park plant | Highland Park Ford Plant

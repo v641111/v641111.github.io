@@ -258,3 +258,40 @@ Wayne State University|韦恩州立大学
 West Virginia University|西弗吉尼亚大学
 Western Michigan University|西密歇根大学
 Wichita State University|威奇托州立大学
+Henry Ford College|亨利·福特学院
+Schoolcraft Community College District|斯库尔克拉夫特社区学院
+University of Michigan-Dearborn|密歇根大学迪尔伯恩分校
+University of Detroit Mercy|底特律慈悲大学
+Lawrence Technological University|劳伦斯理工大学
+Madonna University|麦当娜大学
+Walsh College|沃尔什学院
+San Antonio College|圣安东尼奥学院
+Northwest Vista College|西北维斯塔学院
+St Philip's College|圣菲利普学院
+Palo Alto College|帕洛阿尔托学院
+University of the Incarnate Word|道成肉身大学
+Texas A&M University-San Antonio|得州农工大学圣安东尼奥分校
+The University of Texas Health Science Center at San Antonio|得州大学圣安东尼奥健康科学中心
+St. Mary's University|圣玛丽大学
+University of St Thomas|圣托马斯大学
+Metropolitan State University|大都会州立大学
+Concordia University-Saint Paul|圣保罗康考迪亚大学
+University of Wisconsin-River Falls|威斯康星大学河瀑分校
+Bethel University|伯特利大学
+St Catherine University|圣凯瑟琳大学
+Augsburg University|奥格斯堡大学
+University of Northwestern-St Paul|圣保罗西北大学
+Hillsborough Community College|希尔斯伯勒社区学院
+St Petersburg College|圣彼得堡学院
+Saint Leo University|圣利奥大学
+Pasco-Hernando State College|帕斯科-赫尔南多州立学院
+The University of Tampa|坦帕大学
+Eckerd College|埃克德学院
+Winthrop University|温斯洛普大学
+Wingate University|温盖特大学
+Queens University of Charlotte|夏洛特皇后大学
+Davidson College|戴维森学院
+Belmont Abbey College|贝尔蒙特修道院学院
+Catawba College|卡托巴学院
+Johnson C Smith University|约翰逊·C·史密斯大学
+Johnson & Wales University-Charlotte|强生威尔士大学夏洛特校区

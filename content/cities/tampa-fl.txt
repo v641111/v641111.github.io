@@ -1,0 +1,39 @@
+L 佛州西海岸的中心，海湾、沙滩、没有州所得税。这几年搬来的人多，飓风和保险费是买房前要先算清楚的事。 | The hub of Florida's Gulf coast, with a bay, beaches and no state income tax. Many people have moved here, but reckon with hurricanes and insurance before you buy.
+I 坦帕、圣彼得堡和清水围着同一个海湾，三座桥连起来，各有各的样子：坦帕是写字楼，圣彼得堡是美术馆和老街，清水是沙滩。 | Tampa, St. Petersburg and Clearwater share one bay and are joined by three bridges. Tampa has the offices, St. Petersburg the museums and old streets, Clearwater the beach.
+I 夏天几乎每天下午有雷雨。2024 年两周内来了两场飓风，海边很多房子进水，看房要查洪水分区和保险报价。 | Summer brings a thunderstorm most afternoons. Two hurricanes struck within two weeks in 2024 and flooded many homes near the water, so check the flood zone and get an insurance quote first.
+T 1824 | 布鲁克堡 | 美军在河口建军营，城市从这里开始。 | Fort Brooke | An Army post at the river mouth grew into the city.
+T 1886 | 伊博城卷雪茄 | 古巴、西班牙和西西里工人让这里成为世界雪茄之都。 | Cigars in Ybor City | Cuban, Spanish and Sicilian workers made it the cigar capital of the world.
+T 1898 | 美西战争 | 罗斯福的骑兵从坦帕上船去古巴。 | War with Spain | Roosevelt's Rough Riders sailed for Cuba from here.
+T 1914 | 第一条定期航线 | 水上飞机从圣彼得堡飞到坦帕，全程 23 分钟，票价 5 美元。 | The first airline | A flying boat linked St. Petersburg and Tampa in 23 minutes, for $5.
+T 1980 | 阳光高架桥断裂 | 货轮撞桥，35 人死亡，现在的斜拉桥 1987 年通车。 | The Skyway falls | A freighter hit the bridge and 35 people died. Today's bridge opened in 1987.
+T 2024 | 两场飓风 | 海伦带来创纪录的海水倒灌，米尔顿两周后掀掉棒球场屋顶。 | Two hurricanes | Helene brought a record surge, and Milton tore the roof off the ballpark two weeks later.
+T 2026 | 新球场获批 | 光芒队的新棒球场定在坦帕，目标 2029 年启用。 | A new ballpark | The Rays won approval for a stadium in Tampa, aimed at 2029.
+E 金融和保险 | 摩根大通、花旗和很多保险公司在这里设大型运营中心，雷蒙德詹姆斯总部在圣彼得堡。 | Finance and insurance | JPMorgan, Citi and many insurers run large operations here, and Raymond James is based in St. Petersburg.
+E 军队 | 麦克迪尔空军基地是中央司令部和特种作战司令部的驻地。 | The military | MacDill Air Force Base houses Central Command and Special Operations Command.
+E 医疗 | 莫菲特是佛州最有名的癌症中心，退休人口多，医院一直在扩建。 | Health care | Moffitt is Florida's leading cancer center, and an older population keeps the hospitals growing.
+E 港口和旅游 | 佛州最大的港口，运燃油和磷肥，也停邮轮。海滩和主题公园带来游客。 | Port and tourism | The state's largest port by tonnage handles fuel, phosphate and cruise ships. Beaches and theme parks bring the visitors.
+G 坦帕 | Tampa
+A 南坦帕 | South Tampa | 33629 33609 | Palma Ceia | 棕榈塞亚和海滩公园一带，老牌富人区，普兰特高中的学区最抢手。 | Palma Ceia and Beach Park: old money, and the coveted Plant High School zone.
+A 海德公园和戴维斯群岛 | Hyde Park and Davis Islands | 33606 | Hyde Park (Tampa) | 离市中心最近，老木屋、街边店和海湾大道的豪宅，部分地段飓风时要撤离。 | Closest to downtown, with old bungalows, shops and the mansions of Bayshore Boulevard. Parts evacuate in a hurricane.
+A 韦斯特切斯 | Westchase | 33626 | Westchase, Florida | 1990 年代起的规划社区，高尔夫球场和好学校，家庭多。 | A planned community from the 1990s, with golf and good schools.
+A 新坦帕和韦斯利查珀尔 | New Tampa and Wesley Chapel | 33647 33543 33544 | Wesley Chapel, Florida | 北边内陆，新房子多，离水远，保险便宜些，印度和华人家庭多。 | Inland to the north, newer and away from the water, so cheaper to insure, with many Indian and Chinese families.
+G 海湾对岸 | Across the bay
+A 圣彼得堡老东北区 | Old Northeast, St. Petersburg | 33704 | Historic Old Northeast | 砖路和 1920 年代的房子，走路到海边公园和美术馆。 | Brick streets and 1920s houses, a walk from the waterfront and the museums.
+A 圣彼得堡市中心 | Downtown St. Petersburg | 33701 | Downtown St. Petersburg, Florida | 海边高层公寓越盖越多，走路就能吃饭看展，不用开车。 | Condo towers on the water, with restaurants and museums on foot.
+A 清水海滩和贝莱尔 | Clearwater Beach and Belleair | 33767 33786 33756 | Clearwater Beach | 门口就是白沙滩，价格高，保险也最贵。 | White sand at the door, high prices and the costliest insurance.
+A 达尼丁和棕榈港 | Dunedin and Palm Harbor | 34698 34683 | Dunedin, Florida | 苏格兰移民建的小镇，骑行道穿城而过，悠闲。 | A town founded by Scots, easygoing, with a bike trail through the middle.
+F 古巴三明治 | Cuban sandwich | 火腿、烤猪肉、奶酪和酸黄瓜压扁烤脆，坦帕的做法要加萨拉米。 | Ham, roast pork, cheese and pickle, pressed until crisp. Tampa adds salami. | Columbia，1905 年开业 | The Columbia, since 1905 | Cuban sandwich
+F 辣味蟹肉饼 | Deviled crab | 蟹肉调味后裹上古巴面包屑油炸，早年雪茄工人的街头小吃。 | Spiced crab in Cuban bread crumbs, deep-fried. Cigar workers bought it on the street. | 伊博城和西坦帕 | Ybor City and West Tampa | Deviled crab
+F 石斑鱼三明治 | Grouper sandwich | 墨西哥湾的石斑鱼，煎、炸或熏黑，夹面包。 | Gulf grouper, grilled, fried or blackened, on a bun. | Frenchy's，清水海滩 | Frenchy's, Clearwater Beach | Fish sandwich
+F 烟熏鱼 | Smoked fish | 红橡木熏的鲻鱼和鲑鱼，配土豆沙拉，在露天桌子上吃。 | Mullet and salmon over red oak, eaten outside with potato salad. | Ted Peters，南帕萨迪纳 | Ted Peters, South Pasadena | Smoked fish
+F 希腊菜 | Greek food | 采海绵的希腊人建起塔彭斯普林斯，烤章鱼和蜂蜜千层酥最值得吃。 | Greek sponge divers built Tarpon Springs. Go for grilled octopus and baklava. | 塔彭斯普林斯的海绵码头 | The sponge docks, Tarpon Springs | Greek cuisine
+P 清水海滩 | Clearwater Beach | 白沙细，海水浅而暖，每天傍晚码头上有街头表演。 | Fine white sand and warm shallow water, with buskers on the pier at sunset. | Clearwater Beach
+P 达利博物馆 | The Dalí Museum | 欧洲以外最大的达利收藏，在圣彼得堡海边。 | The largest Dalí collection outside Europe, on the St. Petersburg waterfront. | Salvador Dalí Museum
+P 伊博城 | Ybor City | 雪茄厂和铁花阳台，街上有散养的鸡，晚上是酒吧街。 | Cigar factories, iron balconies and wild chickens, with nightlife after dark. | Ybor City
+P 布希公园 | Busch Gardens | 过山车和非洲动物在同一个园子里。 | Roller coasters and African animals in one park. | Busch Gardens Tampa Bay
+P 威基沃奇泉 | Weeki Wachee Springs | 1947 年起就有美人鱼在泉水里表演，水终年 23 度。 | Mermaids have performed underwater since 1947, in a spring that stays at 74 degrees. | Weeki Wachee Springs
+P 德索托堡公园 | Fort De Soto Park | 五个小岛连成的公园，沙滩安静，能露营和划艇。 | Five small islands with quiet beaches, camping and kayaks. | Fort De Soto Park
+S 佛州按县办学，希尔斯伯勒、皮内拉斯和帕斯科各是一个大学区，看房要看具体学校。普兰特高中、几所国际文凭高中和磁石学校抢手，州里还发择校补贴。 | Florida runs schools by county: Hillsborough, Pinellas and Pasco are each one large district, so look at the school itself. Plant High, the International Baccalaureate schools and the magnets are in demand, and the state gives vouchers for private schools.
+H 1891 年的坦帕湾酒店，现在是坦帕大学 | The Tampa Bay Hotel of 1891, now the University of Tampa | Henry B. Plant Museum
+H 伊博城的雪茄厂 | A cigar factory in Ybor City | Ybor Factory Building
+H 阳光高架桥 | The Sunshine Skyway | Sunshine Skyway Bridge
