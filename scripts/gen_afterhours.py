@@ -417,6 +417,8 @@ def page(lang, d):
     upd = dt.datetime.strptime(d["updated"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     upd_s = (upd.astimezone(ZoneInfo("Asia/Shanghai")).strftime("%m-%d %H:%M") + " 北京时间") if zh else (upd.astimezone(NY).strftime("%b %d %H:%M") + " ET")
     title = T(zh, "美股暗盘", "US after-hours")
+    # over a weekend or a holiday the heading says so (the script does the same in the browser)
+    head = T(zh, "美股周末暗盘", "US weekend trading") if d["live"] and (en_.date() - st.date()).days > 1 else title
     lede = T(zh, "美股收盘以后、周末和假期，Hyperliquid 上的美股永续合约照样 7×24 小时交易。这里看标普、纳指、七姐妹、芯片、Anthropic 和 SpaceX 等新股，以及礼来、开市客、Coinbase 从上一个收盘到现在的涨跌：工作日晚上比当天收盘，周末比周五收盘。",
              "After the close, over weekends and on holidays, stock perpetuals on Hyperliquid keep trading around the clock. Here is how the S&P 500, Nasdaq-100, the Magnificent 7, chip stocks, new listings such as Anthropic and SpaceX, and names such as Eli Lilly, Costco and Coinbase have moved since the last close: on weeknights against that day's close, at weekends against Friday's.")
     global _CAPS
@@ -476,7 +478,7 @@ def page(lang, d):
         + f'</select></div><div class="ag"><div id="hc"></div><div class="ab"><h3>{T(zh, "暗盘动得越大，越可信", "The bigger the move, the more it held") if grow else T(zh, "暗盘和开盘方向一致吗", "Did the open go the same way?")}</h3><p>{T(zh, "个股暗盘涨跌幅，和开盘方向一致的次数", "How often a stock opened in the direction of its weekend move")}</p>'
         + "".join(f'<div class="bd"><span>{n}</span><i><b style="width:{a / c * 100:.0f}%"></b></i><strong class="n">{a / c * 100:.0f}%</strong><small class="n">{a}/{c}</small></div>' for n, a, c in bands if c)
         + f'<p class="nt">{T(zh, "暗盘取开市前一晚美东 18:00，美股期货恢复交易之前。同一个周末里个股常常同涨同跌，周末的次数还不多，比例会随记录增加而变化。", "Contracts are read at 18:00 New York time on the last evening, before index futures reopen. Stocks tend to move together within a weekend and there are few weekends so far, so these shares will shift as the record grows.")}</p></div></div></section>')
-    h = (f'<header class="scr"><div class="top"><div><h1>{title}</h1><p class="st" id="st">{status}</p></div><div class="kp n" id="kp">{kp}</div></div>'
+    h = (f'<header class="scr"><div class="top"><div><h1>{head}</h1><p class="st" id="st">{status}</p></div><div class="kp n" id="kp">{kp}</div></div>'
          f'<div class="tm" id="tm"></div><div class="sl"><div><button class="pl" id="pl">{T(zh, "回放这一夜", "Replay")}</button><p class="now n" id="nw"></p></div>'
          f'<svg id="ln" tabindex="0" role="slider" aria-label="{T(zh, "拖动查看收盘后任意时刻的暗盘涨跌", "Drag to see the moves at any time since the close")}"></svg></div></header>'
          f'<section class="lst"><div class="hd"><div><h2>{T(zh, "谁动得最多", "Biggest moves")}</h2><p class="sub" id="ls">'
@@ -488,15 +490,15 @@ def page(lang, d):
              "Tiles grow with market value, on a compressed scale so that small companies stay visible; ETFs are left off the map. Contracts with a median daily volume under $400,000 over two weeks are left out. Prices come from perpetual contracts on Hyperliquid, which trade less than the shares, so the open can differ. Closing prices are from Yahoo Finance. For reference only, not investment advice.")
          + f'</p></section>{acc}<section class="qa" style="padding-top:0"><h2>{T(zh, "常见问题", "Questions")}</h2><div>{faq}</div></section>')
     crumbs = [(T(zh, "首页", "Home"), f"{p}/"), (T(zh, "美股", "US"), f"{p}/us/"), (title, path)]
-    ld = seo.ld({"@type": "Dataset", "name": title, "description": lede, "url": "https://zxcapitalgroup.com" + path,
+    ld = seo.ld({"@type": "Dataset", "name": T(zh, "美股暗盘、周末暗盘", "US after-hours and weekend trading"), "description": lede, "url": "https://zxcapitalgroup.com" + path,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}, "isAccessibleForFree": True},
                 crumbs, qas, d["updated"][:10])
     data = dict(start=d["start"], dex=d["dex"], hol=sorted(HOLIDAYS), early=sorted(EARLY),
                 rows=[dict(t=r["t"], n=name[r["t"]], g=r["g"], coin=r["coin"], close=r["close"], base=r["base"], direct=r["direct"],
                            cap=_CAPS.get(r["t"], 0), u=stock_url(r["t"], p), sp=r["spark"], ts=r["ts"], vol=r["vol"]) for r in rows],
                 hist=[[w["close"], w["open"], {t: w["rows"][t] for t in dict.fromkeys([*pick, *M7]) if t in w["rows"]}] for w in H[-10:]])
-    zx_ui.page(lang, T(zh, "美股暗盘：盘后与周末七姐妹、Anthropic、SpaceX、纳指、标普最新涨跌（Hyperliquid 24 小时行情）| 珍兴资本",
-                         "US after-hours: Magnificent 7, Anthropic, SpaceX, Nasdaq and S&P moves since the close, nights and weekends | ZX Capital"), lede[:155], path, h, "after-hours", data, "/us/after-hours/", ld)
+    zx_ui.page(lang, T(zh, "美股暗盘、周末暗盘：七姐妹、Anthropic、SpaceX、纳指、标普最新涨跌（Hyperliquid 24 小时行情）| 珍兴资本",
+                         "US after-hours and weekend trading: Magnificent 7, Anthropic, SpaceX, Nasdaq and S&P moves since the close | ZX Capital"), lede[:155], path, h, "after-hours", data, "/us/after-hours/", ld)
     return path
 
 

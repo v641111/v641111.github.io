@@ -80,8 +80,11 @@ function list(){var a=order(),mx=Math.max.apply(0,ts.map(function(t){return Math
  $('tb').innerHTML='<div class="rw h"><span>'+T('名称','Name')+'</span><span>'+lab()+'</span><span>'+(CUR===null?T('最新','Latest'):bj(X[CUR]))+'</span><span style="text-align:center">'+T('相对收盘的涨跌','Move since the close')+'</span><span>'+T('收盘以来','Path')+'</span><span>'+T('24 小时成交','24h volume')+'</span></div>'+a.map(function(t){var r=R[t],c=chg(t,CUR),w=Math.abs(c)/mx*36,tag=r.u?'a':'div';
   return '<'+tag+' class="rw"'+(r.u?' href="'+r.u+'"':'')+'><span><b>'+r.n+'</b>'+'<span class="n">'+(r.n.toUpperCase()===t?'':t+'<em> · </em>')+'<em>'+money(r.vol)+'</em></span>'+'</span><span class="n o">'+px(r.close)+'</span><span class="n">'+px(r.close*(1+c/100))+'</span><span class="br n"><i class="'+(c>=0?'up':'dn')+'" style="width:'+w+'%"></i><span class="'+cl(c)+'" style="--w:'+(50+w)+'%" data-s="'+(c>=0?1:0)+'">'+pc(c)+'</span></span>'+spark(t)+'<span class="n o">'+money(r.vol)+'</span></'+tag+'>'}).join('')}
 Z.seg($('sg'),function(v){mode=v;list()});
+/* over a weekend or a holiday (more than a day from close to open) the page and its pictures are headed "weekend" */
+function head(){return live()&&Date.parse(ymd(W.e))-Date.parse(W.sd)>864e5?T('美股周末暗盘','US weekend trading'):T('美股暗盘','US after-hours')}
 function lab(){return T('周'+WD[dow(W.sd)]+'收盘',WD[dow(W.sd)]+' close')}
 function words(){var c=ts.map(function(t){return [t,chg(t)]}).filter(function(x){return x[1]!==null}).sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])}),u=c.filter(function(x){return x[1]>0}).length,d=c.filter(function(x){return x[1]<0}).length,L=lab(),U='<b class="up n">'+u+'</b>',N='<b class="dn n">'+d+'</b>',B='<b class="n '+cl(c[0][1])+'">'+pc(c[0][1])+'</b>';
+ document.querySelector('.top h1').textContent=head();
  $('st').innerHTML=live()?T('<b>正在交易</b>，'+L+'到现在，离开盘还有 '+dur(W.e-Date.now()),'<b>Trading now</b>, moves since the '+L+'. The market opens in '+dur(W.e-Date.now())):T('已经开盘，这里是'+L+'到开盘前的最后价格','The market has opened. These are the last prices before the open, against the '+L);
  $('ls').innerHTML=T(c.length+' 只里 '+U+' 只上涨，'+N+' 只下跌。动得最多的是'+R[c[0][0]].n+'，'+B+'。',U+' of '+c.length+' are up and '+N+' are down. The biggest move is '+R[c[0][0]].n+', '+B+'.');
  var w=bj(X[X.length-1],{month:'numeric',day:'numeric'}),l=M7.map(function(t){return R[t].n+' '+pc(chg(t))});
@@ -113,9 +116,8 @@ if(Z.share){(function(){
  function when(){var i=CUR===null?X.length-1:CUR;return bj(X[i],{month:'numeric',day:'numeric'})+T(' 北京时间，相对',' New York time, against the ')+lab()}
  function name(){var d=new Date(CUR===null?X[X.length-1]:X[CUR]).toLocaleString('sv-SE',{timeZone:SZ});return d.slice(0,16).replace(/\D/g,'')}
  function split(a){var u=0,d=0;a.forEach(function(t){var c=chg(t,CUR);if(c>0)u++;if(c<0)d++});return [u,d]}
- var TT=T('美股暗盘','US after-hours');
- var h1=document.querySelector('.top h1'),hr=document.createElement('div');hr.className='ctl';hr.style.cssText='justify-content:flex-start;gap:4px 22px';h1.parentNode.insertBefore(hr,h1);hr.appendChild(h1);hr.appendChild(Z.share(TT,function(){now();var a=ts.filter(function(t){return chg(t,CUR)!==null}),n=split(a);
-  return {file:T('美股暗盘-','us-after-hours-')+name(),title:TT+T('：'+n[0]+' 只涨，'+n[1]+' 只跌',': '+n[0]+' up, '+n[1]+' down'),sub:when(),plot:function(w,wide){
+ var h1=document.querySelector('.top h1'),hr=document.createElement('div');hr.className='ctl';hr.style.cssText='justify-content:flex-start;gap:4px 22px';h1.parentNode.insertBefore(hr,h1);hr.appendChild(h1);hr.appendChild(Z.share(head(),function(){now();var a=ts.filter(function(t){return chg(t,CUR)!==null}),n=split(a);
+  return {file:head().replace(/ /g,'-')+'-'+name(),title:head()+T('：'+n[0]+' 只涨，'+n[1]+' 只跌',': '+n[0]+' up, '+n[1]+' down'),sub:when(),plot:function(w,wide){
    var R4=[[T('标普 500','S&P 500'),chg('VOO',CUR)],[T('纳指 100','Nasdaq-100'),chg('QQQ',CUR)],[T('半导体','Chips'),chg('SMH',CUR)],[T('七姐妹平均','Magnificent 7'),m7(CUR)]],o='',mh=wide?340:430,lh=wide?120:130,y=62,x=ZShare.text;
    R4.forEach(function(k,i){var p=wide?i*170:i*w/4;o+=x(p,22,pc(k[1]),wide?26:21,700,k[1]?'var(--'+cl(k[1])+')':'#f0f1ff')+x(p,41,k[0],12,400,'#b3b6da')});
    var G=Object.keys(GN).map(function(g){return {n:GN[g],k:ts.filter(function(t){return R[t].cap&&R[t].g===g}).map(function(t){return {n:t,v:area(t,!wide),c:chg(t,CUR)}})}});
@@ -126,7 +128,7 @@ if(Z.share){(function(){
  function shift(h,y){var d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.innerHTML=h;[].forEach.call(d.querySelectorAll('*'),function(e){['y','y1','y2','cy'].forEach(function(k){if(e.hasAttribute(k))e.setAttribute(k,+e.getAttribute(k)+y)});
   if(e.hasAttribute('d'))e.setAttribute('d',e.getAttribute('d').replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g,function(_,m,a,b){return m+a+' '+(+b+y).toFixed(1)}))});return d.innerHTML}
  var B=Z.share(T('涨跌排行','Biggest moves'),function(){now();var a=order(),n=split(a),k=$('sg').querySelector('.on').textContent;
-  return {file:T('美股暗盘-排行-','us-after-hours-moves-')+name(),title:mode?TT+T('：',': ')+k+T('，'+n[0]+' 涨 '+n[1]+' 跌',', '+n[0]+' up, '+n[1]+' down'):T('美股暗盘：动得最多的 '+(a=a.slice(0,20)).length+' 只','US after-hours: the '+a.length+' biggest moves'),sub:when(),plot:function(w,wide){
+  return {file:head().replace(/ /g,'-')+T('-排行-','-moves-')+name(),title:mode?head()+T('：',': ')+k+T('，'+n[0]+' 涨 '+n[1]+' 跌',', '+n[0]+' up, '+n[1]+' down'):head()+T('：动得最多的 '+(a=a.slice(0,20)).length+' 只',': the '+a.length+' biggest moves'),sub:when(),plot:function(w,wide){
    var x=ZShare.text,b=ZShare.rect,o='',cols=wide&&a.length>8?2:1,gap=44,W=(w-gap*(cols-1))/cols,N=Math.ceil(a.length/cols),rh=wide?27:29,mx=Math.max.apply(0,a.map(function(t){return Math.abs(chg(t,CUR))}))||1;
    a.forEach(function(t,i){var c=chg(t,CUR),r=R[t],X0=Math.floor(i/N)*(W+gap),y=(i%N)*rh,nm=r.n.length>T(9,17)?t:r.n,mid=X0+W*.6,half=W*.13,L=Math.abs(c)/mx*half,co='var(--'+(c<0?'dn':'up')+')';
     o+=x(X0,y+18,nm,13,700,'#f0f1ff')+x(X0+W*.45,y+18,px(r.close*(1+c/100)),12,400,'#b3b6da','end')+b(c<0?mid-L:mid,y+7,Math.max(1.5,L),14,co,2)+b(mid-.5,y,1,rh,'#3d4178')+x(X0+W,y+18,pc(c),13,700,c?co:'#f0f1ff','end')});
