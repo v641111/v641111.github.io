@@ -98,6 +98,7 @@ def facts(key, zh, u, us):
         mo = N["months"][-2]
         eq = N["size"][mo]["active"] + N["size"][mo]["index"]
         out = {"/a-share/stock/": (f'{len(load("data/a_stocks.json")["codes"]):,}', T("只个股页面", "stock pages")),
+               "/a-share/futures/": (f'{load("data/ixf/meta.json")["ic"]:+.1f}%'.replace("-", "−"), T("IC 贴水折合一年", "IC discount, a year")),
                "/a-share/unlock/": (T(f'{u["fwd"] / 1e4:.2f} 万亿', f'¥{u["fwd"] / 1e4:.2f}tn') if u else "", T("未来 12 个月解禁", "unlocking in 12 months")),
                "/a-share/new-funds/": (T(f"{eq:.0f} 亿", f"¥{eq / 10:.0f}bn"), T(f"{int(mo[5:])} 月权益类新发", f"equity raised, {mo}")),
                "/cb/": (str(len(c["bonds"])), T("只在市转债", "bonds listed"))}

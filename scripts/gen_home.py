@@ -65,6 +65,10 @@ TOOLS = {
         en=("Stocks", "A page for each of 1,500 larger A-shares: PE and PB against their own five years, results, dividends, lockups."),
         zh=("A股个股与选股", "约 1500 只大中盘股的单独页面，加上高股息、三年高 ROE、神奇公式、格雷厄姆、PEG、估值低位、红利低波 7 个经典选股策略，按最新财报每日重算。"),
         src="/data/a_stocks.json", ts="fetched_utc", stale=80),
+    "/a-share/futures/": dict(
+        en=("Index Futures", "Rolling, hedging, spreads and option overlays with China's index futures, tested on every contract (Chinese)."),
+        zh=("股指期货", "滚 IC、滚 IM、对冲、跨期和期权增强，每种做法的历年收益和具体操作；今日贴水实时更新。"),
+        src="/data/ixf/meta.json", ts="fetched_utc", stale=80),
     "/a-share/new-funds/": dict(
         en=("New Fund Issuance", "How much new Chinese mutual funds raise each month, equity split from bonds, "
                                  "against the CSI 300."),
@@ -210,6 +214,7 @@ TOOLS = {
 
 MARKETS = {k: (en, zh, [h for h, *_ in items if h != "/hk/"])
            for k, en, zh, items in g.SECTIONS}
+MARKETS["ashare"][2].insert(1, "/a-share/futures/")
 
 
 def href(h, p):
@@ -823,6 +828,7 @@ SOURCES = [
                           "东方财富数据中心（限售解禁）；上交所、深交所市场概况（流通市值）"),
      ("Daily", "每日")),
     ("/a-share/stock/", ("Eastmoney data centre (valuation, results, profiles, lockups); Tencent forward-adjusted prices", "东方财富数据中心（估值、业绩、公司资料、解禁）；腾讯前复权行情"), ("Each trading day", "每个交易日")),
+    ("/a-share/futures/", ("China Financial Futures Exchange daily files; Tencent index closes; Eastmoney fund values and live futures prices", "中国金融期货交易所每日行情；腾讯指数收盘价；东方财富基金净值和期货实时报价"), ("Live; tests each trading day", "盘中实时；回测每个交易日")),
     ("/a-share/new-funds/", ("Eastmoney Tiantian fund new-issue lists; Eastmoney CSI 300 monthly",
                              "天天基金新发基金（新成立与在售）；东方财富沪深 300 月线"), ("Daily", "每日")),
     (LOF, ("Eastmoney fund notices and NAV; Tencent quotes; Sina index quotes",

@@ -1,0 +1,9 @@
+/* The index futures section (scripts/gen_futures.py), on top of tesla.css and sect.css */
+.xt{height:430px}.stp{list-style:none;counter-reset:s;display:grid;gap:0;margin-top:20px;max-width:860px;padding:0}.stp li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:16px 0;border-top:1px solid var(--ln)}
+.light .stp li{border-color:#cbc6e8}.stp li:before{content:counter(s);grid-row:span 2;font:700 var(--s4)/1.2 var(--num);color:var(--amber,#f2b56b)}.light .stp li:before{color:#b5660c}.stp b{font-size:var(--s3)}.stp p{color:var(--mid);font-size:var(--s2)}.light .stp p{color:var(--ltm)}
+.cvi select{font:600 var(--s3)/1.3 inherit;padding:11px 12px;border:1px solid var(--ln);background:var(--ink2);color:var(--tx);width:100%;border-radius:3px}.light .cvi select{background:#fff;color:#15162f;border-color:#b9bbd3}.cvi select:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);margin-top:18px}.gl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #cbc6e8}.gl dt{font-weight:700}.gl dd{margin:0;color:var(--ltm);font-size:var(--s2)}
+#bt .gh i{font-style:normal;font-weight:600;color:var(--tx)}#bt td{transition:background-color .6s}#bt td.fl{background:#2b2e58}
+.tl .tw2.n3+.tw2.n3{margin-top:28px}
+.futures .ph+section.light{margin-top:30px}.tl .stt td{white-space:nowrap}.tl .stt td small{white-space:normal}
+@media(max-width:640px){#bt tr:not(.gh)>:nth-child(4){display:none}.xt{height:460px}.gl{grid-template-columns:minmax(0,1fr)}.stp li{grid-template-columns:34px minmax(0,1fr)}#bt td small{min-width:8.5em}}

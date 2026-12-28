@@ -29,6 +29,9 @@ Timetable (Asia/Hong_Kong, every day): every 30 minutes, 09:00-23:30.
                 scripts/leaders_cn.py --due    (sector leaders of both markets, after
                                                    each close; market.yml runs only the
                                                    next morning)
+                scripts/index_futures.py, gen_futures.py
+                                                  (index futures, from 15:30 on, once
+                                                   the exchange has published the day)
                 scripts/gen_a_stocks.py, gen_cb.py, gen_cb_bonds.py
                                                   (A-share, screen and convertible
                                                    pages, from 16:30 on, as soon as
@@ -65,6 +68,7 @@ MARKET = ["data/hk_market.json", "data/hk_lines.json", "hk/index.html", "zh/hk/i
 BOARD = ["data/a_market.json", "data/a_lines.json", "a-share/index.html", "zh/a-share/index.html"]           # market_board.py, gen_home.py --hub
 LEADERS = {"a": ["data/leaders_a.json", "zh/a-share/leaders"], "hk": ["data/leaders_hk.json", "hk/leaders", "zh/hk/leaders"]}   # leaders_cn.py
 STOCKS = ["data/a_stocks.json", "data/a_screen.json", "data/a_picks.json", "zh/a-share/stock"]      # gen_a_stocks.py
+FUTURES = ["data/ixf", "zh/a-share/futures"]                                                       # index_futures.py, gen_futures.py
 BONDS = ["data/cb.json", "cb", "zh/cb"]                                                             # gen_cb.py, gen_cb_bonds.py
 MODEL = next((d for d in ("private", "scripts") if os.path.exists(f"{d}/update_hkipo_odds.py")), None)
 
@@ -203,6 +207,15 @@ def day(path):
         return json.load(f)["asof"][:10]
 
 
+def futures(slot):
+    """Index futures, once the exchange has published the day's file."""
+    if (slot.hour, slot.minute) < (15, 30) or not day("data/ixf/meta.json") < day(BOARD[0]) == f"{slot:%Y-%m-%d}":
+        return
+    if run(sys.executable, "scripts/index_futures.py") == 0 and day("data/ixf/meta.json") == f"{slot:%Y-%m-%d}" and run(sys.executable, "scripts/gen_futures.py") == 0:
+        commit(slot, "data: index futures", FUTURES)
+    run("git", "checkout", "--", *FUTURES)
+
+
 def evening(slot):
     """The A-share pages, once Eastmoney has published the day (an evening rather than the next morning). market.yml then
     finds them fresh and leaves them, so they are still written once a session."""
@@ -251,6 +264,7 @@ def main():
         grey(now)
         market(now)
         after_close(now)
+        futures(now)
         evening(now)
     last_full = datetime.now(HK)
     last_done = datetime.now(HK)
@@ -272,6 +286,7 @@ def main():
         grey(slot)
         market(slot)
         after_close(slot)
+        futures(slot)
         evening(slot)
         if full:
             last_full = slot
