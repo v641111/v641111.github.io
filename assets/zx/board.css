@@ -198,7 +198,7 @@
 .old .re-ol,.old .re-lists h3{font-size:var(--s2)}.old .re-lists h3{color:var(--tx)}
 .old .re-mctl{margin:0 0 18px}.old .re-mapbar{margin-bottom:16px}.old .re-mapbar form button{flex:none;white-space:nowrap;background:var(--tx);color:var(--ink);border-radius:var(--r3);font-weight:500;padding:0 20px;font-size:var(--s2)}
 .old .zx-hero{grid-template-columns:minmax(260px,360px) 1fr;gap:36px clamp(32px,6vw,110px);align-items:center;margin:30px 0 10px}
-.old .zx-g{max-width:340px}.old .zx-dial>b{font-size:var(--s7);font-weight:700;margin-top:-26px}.old .zx-dial small{font-size:var(--s2);color:var(--mid)}
+.old .zx-g{max-width:340px}.old .zx-dial>b{font-size:var(--s7);font-weight:700;margin-top:6px}.old .zx-dial small{font-size:var(--s2);color:var(--mid)}
 .old .zx-b{font-size:var(--s2)}.old .re-kp.zx-kp{grid-template-columns:1fr 1fr;margin:0}
 .old .zx-map{height:clamp(420px,60vh,600px)}.old .zx-yl{font-size:12px}.old .zx-map .ax{font-size:12px;fill:var(--mid)}.old .zx-lg{font-size:var(--s1);max-width:560px}
 .old .zx-in label,.old .zx-out dl{font-size:var(--s2)}.old .zx-calc{gap:36px clamp(32px,6vw,100px)}.old .zx-big b{font-size:var(--s6)}

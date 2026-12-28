@@ -92,3 +92,5 @@ document.addEventListener('copy',function(e){try{
  [].forEach.call(d.querySelectorAll('a[href]'),function(x){x.setAttribute('href',x.href)});
  e.clipboardData.setData('text/plain',t+'\n\n'+l+b+' '+u);e.clipboardData.setData('text/html',d.innerHTML);e.preventDefault();
  if(window.gtag)gtag('event','copy_text',{chars:n})}catch(x){}});
+/* Buttons for figures that no page script gave one (xshare.js). Raise the number whenever that file changes. */
+if(!/^(lof|options|usoption)\./.test(location.hostname))(function(){var s=document.createElement('script');s.src='/assets/zx/xshare.js?n=1';document.head.appendChild(s)})();
