@@ -147,6 +147,15 @@ def us_page(gh, zh, p, name, u, us, T):
     b += mp.sectors(zh, T("十一个标准行业，按市值加权。市盈率是行业内盈利公司远期市盈率的中位数。点表头排序。", "The eleven standard sectors, weighted by market value. P/E is the median forward P/E of the profitable companies. Click a heading to sort."),
                     mp.leaders(zh, f"{p}/us/leaders/") + f'<a class="go" href="{p}/valuation/">{T("打开估值看板", "Open the valuation dashboard")}</a>')
     b += mp.shares(zh, sets, groups)
+    try:
+        sc = load("data/us_screen.json")["top"]
+    except (OSError, KeyError, ValueError):
+        sc = []
+    if sc:
+        k = 0 if zh else 1
+        b += (f'<section class="light"><h2><a href="{p}/us/screens/">{T("八个选股策略，各选出多少只", "Eight stock screens, and how many pass")}</a></h2><p class="sub">'
+              + T("每个交易日收盘后重算，下面是排在前面的三只。", "Worked out again after every trading day; the first three of each are shown.") + '</p><div class="scr">'
+              + "".join(f'<a href="{p}/us/screens/{x["id"]}.html"><b class="n">{x["n"]}</b><h3>{x["name"][k]}</h3><p>{gh.esc(T("、", ", ").join(x["top"][k]))}</p></a>' for x in sc) + "</div></section>")
     b += f'<section class="dirs"><h2>{T("美股工具", "US tools")}</h2><div class="hdir">{tools(gh, "us", p, zh, u, us)}</div></section>'
     src = T("行情来自腾讯，历史收盘价来自雅虎财经。涨跌不含分红，七姐妹按市值加权。仅供参考，不构成投资建议。", "Quotes from Tencent, closing prices from Yahoo Finance. Moves exclude dividends; the Magnificent 7 are weighted by market value. For information only, not investment advice.")
     return b + f'<section class="src"><p class="nt">{src}</p></section>' + book(gh, zh, T), dict(f=gen_fear.kit(gen_fear.load(), zh), **D)
