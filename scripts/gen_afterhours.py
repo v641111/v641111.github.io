@@ -434,6 +434,15 @@ def page(lang, d):
     until = (f"{left // 60} 小时 {left % 60} 分" if zh else f"{left // 60}h {left % 60}m") if left < 2880 else T(zh, f"{round(left / 1440)} 天", f"{round(left / 1440)} days")
     status = (T(zh, f"<b>正在交易</b>，{cl}到现在，离开盘还有 {until}", f"<b>Trading now</b>, moves since the {cl}. The market opens in {until}") if d["live"] else
               T(zh, f"已经开盘，这里是{cl}到开盘前的最后价格", f"The market has opened. These are the last prices before the open, against the {cl}"))
+    # Search engines and AI readers take the page from its first dated sentence and its table: keep both in the HTML.
+    asof = min(upd, dt.datetime.strptime(d["end"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC))
+    asof_s = (asof.astimezone(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M") + "（北京时间）") if zh else (asof.astimezone(NY).strftime("%b %-d, %Y, %H:%M" if os.name != "nt" else "%b %#d, %Y, %H:%M") + " New York time")
+    cl_d = f"{cl}（{sny[:10]}）" if zh else f"{cl} ({sny[:10]})"
+    s7 = sorted((t for t in M7 if t in by), key=lambda t: -by[t]["chg"])
+    ab = T(zh, f"截至 {asof_s}，相对{cl_d}，", f"As of {asof_s}, against the {cl_d}: ") + T(zh, "，", ", ").join(
+        f"{n} {sg(v)}" for n, v in [(n, by[t]["chg"]) for t, n in (("VOO", T(zh, "标普 500", "S&P 500")), ("QQQ", T(zh, "纳指 100", "Nasdaq-100"))) if t in by] + [(T(zh, "七姐妹平均", "Magnificent 7 average"), avg)])
+    ab += (T(zh, f"；七姐妹里最强的是{name[s7[0]]} {sg(by[s7[0]]['chg'])}，最弱的是{name[s7[-1]]} {sg(by[s7[-1]]['chg'])}。",
+              f"; the strongest of the seven is {name[s7[0]]} {sg(by[s7[0]]['chg'])}, the weakest {name[s7[-1]]} {sg(by[s7[-1]]['chg'])}.") if s7 else T(zh, "。", "."))
     kp = "".join(f'<div><b class="{cls(v)}">{sg(v)}</b>{esc(n)}</div>' for n, v in (
         [(n, by[t]["chg"]) for t, n in (("VOO", T(zh, "标普 500", "S&P 500")), ("QQQ", T(zh, "纳指 100", "Nasdaq-100")), ("SMH", T(zh, "半导体", "Chips"))) if t in by]
         + [(T(zh, "七姐妹平均", "Magnificent 7"), avg)]))
@@ -448,6 +457,14 @@ def page(lang, d):
                f'<span class="n o">{px(r["close"])}</span><span class="n">{px(r["close"] * (1 + c / 100))}</span>'
                f'<span class="br n"><i class="{"up" if c >= 0 else "dn"}" style="width:{w:.1f}%"></i><span class="{cls(c)}" style="--w:{50 + w:.1f}%" data-s="{int(c >= 0)}">{sg(c)}</span></span>'
                f'{spark_svg(r["spark"])}<span class="n o">{money(r["vol"], zh)}</span></{tag}>')
+    gn = dict(idx=T(zh, "ETF", "ETFs"), ipo=T(zh, "新上市", "New listings"), m7=T(zh, "七姐妹", "Magnificent 7"), chip=T(zh, "芯片", "Chips"),
+              soft=T(zh, "软件与 AI 云", "Software and AI cloud"), con=T(zh, "医药消费", "Health and consumer"), fin=T(zh, "金融加密", "Finance and crypto"))
+    dat = (f'<details class="dt"><summary>{T(zh, f"数据表：全部 {len(rows)} 只的收盘价和暗盘价", f"Table: closing and after-hours prices of all {len(rows)}")}</summary><div class="dw"><table class="n" data-noshare><caption id="dc">'
+           + T(zh, f"截至 {asof_s}，价格单位美元", f"As of {asof_s}, prices in US dollars") + "</caption><thead><tr>"
+           + "".join(f"<th>{x}</th>" for x in (T(zh, "名称", "Name"), T(zh, "代码", "Ticker"), T(zh, "类别", "Group"), cl_d, T(zh, "暗盘价", "After-hours"), T(zh, "涨跌", "Change"), T(zh, "24 小时成交", "24h volume")))
+           + '</tr></thead><tbody id="db">'
+           + "".join(f'<tr><td>{esc(name[r["t"]])}</td><td>{r["t"]}</td><td>{gn[r["g"]]}</td><td>{px(r["close"])}</td><td>{px(r["close"] * (1 + r["chg"] / 100))}</td><td class="{cls(r["chg"])}">{sg(r["chg"])}</td><td>{money(r["vol"], zh)}</td></tr>'
+                     for k in gn for r in sorted((x for x in rows if x["g"] == k), key=lambda x: -x["chg"])) + "</tbody></table></div></details>")
     qas = [(T(zh, "什么是美股暗盘？", "What is after-hours trading in US stocks here?"),
             T(zh, "美股正常交易时间是美东 9:30–16:00。收盘后、周末和假期正股不交易（盘前盘后时段成交也很少），但 Hyperliquid 上的美股永续合约 7×24 小时交易，它的价格反映了市场对下一次开盘的预期，所以常被称为美股暗盘。",
               "The regular US session runs 09:30-16:00 New York time. After the close, at weekends and on holidays the shares barely trade, but stock perpetuals on Hyperliquid trade around the clock; their prices show what traders expect for the next open.")),
@@ -478,14 +495,14 @@ def page(lang, d):
         + f'</select></div><div class="ag"><div id="hc"></div><div class="ab"><h3>{T(zh, "暗盘动得越大，越可信", "The bigger the move, the more it held") if grow else T(zh, "暗盘和开盘方向一致吗", "Did the open go the same way?")}</h3><p>{T(zh, "个股暗盘涨跌幅，和开盘方向一致的次数", "How often a stock opened in the direction of its weekend move")}</p>'
         + "".join(f'<div class="bd"><span>{n}</span><i><b style="width:{a / c * 100:.0f}%"></b></i><strong class="n">{a / c * 100:.0f}%</strong><small class="n">{a}/{c}</small></div>' for n, a, c in bands if c)
         + f'<p class="nt">{T(zh, "暗盘取开市前一晚美东 18:00，美股期货恢复交易之前。同一个周末里个股常常同涨同跌，周末的次数还不多，比例会随记录增加而变化。", "Contracts are read at 18:00 New York time on the last evening, before index futures reopen. Stocks tend to move together within a weekend and there are few weekends so far, so these shares will shift as the record grows.")}</p></div></div></section>')
-    h = (f'<header class="scr"><div class="top"><div><h1>{head}</h1><p class="st" id="st">{status}</p></div><div class="kp n" id="kp">{kp}</div></div>'
+    h = (f'<header class="scr"><div class="top"><div><h1>{head}</h1><p class="st" id="st">{status}</p></div><p class="ab1 n" id="ab">{esc(ab)}</p><div class="kp n" id="kp">{kp}</div></div>'
          f'<div class="tm" id="tm"></div><div class="sl"><div><button class="pl" id="pl">{T(zh, "回放这一夜", "Replay")}</button><p class="now n" id="nw"></p></div>'
          f'<svg id="ln" tabindex="0" role="slider" aria-label="{T(zh, "拖动查看收盘后任意时刻的暗盘涨跌", "Drag to see the moves at any time since the close")}"></svg></div></header>'
          f'<section class="lst"><div class="hd"><div><h2>{T(zh, "谁动得最多", "Biggest moves")}</h2><p class="sub" id="ls">'
          + T(zh, f'{len(rows)} 只里 <b class="up n">{ups}</b> 只上涨，<b class="dn n">{downs}</b> 只下跌。动得最多的是{esc(name[big["t"]])}，<b class="n {cls(big["chg"])}">{sg(big["chg"])}</b>。',
              f'<b class="up n">{ups}</b> of {len(rows)} are up and <b class="dn n">{downs}</b> are down. The biggest move is {esc(name[big["t"]])}, <b class="n {cls(big["chg"])}">{sg(big["chg"])}</b>.')
          + '</p></div><div class="sg" id="sg">' + "".join(f'<button data-v="{k}"{"" if k else " class=on"}>{n}</button>' for k, n in tabs)
-         + f'</div></div><div class="tb" id="tb">{tb}</div><p class="nt">'
+         + f'</div></div><div class="tb" id="tb">{tb}</div>{dat}<p class="nt">'
          + T(zh, "色块面积随市值增大，差距做过压缩，小公司也看得见，ETF 不在色块图里。近两周日成交中位数不到 40 万美元的合约不收。价格来自 Hyperliquid 上的永续合约，成交比正股少，开盘价可能与它不同。收盘价来自雅虎财经。仅供参考，不构成投资建议。",
              "Tiles grow with market value, on a compressed scale so that small companies stay visible; ETFs are left off the map. Contracts with a median daily volume under $400,000 over two weeks are left out. Prices come from perpetual contracts on Hyperliquid, which trade less than the shares, so the open can differ. Closing prices are from Yahoo Finance. For reference only, not investment advice.")
          + f'</p></section>{acc}<section class="qa" style="padding-top:0"><h2>{T(zh, "常见问题", "Questions")}</h2><div>{faq}</div></section>')

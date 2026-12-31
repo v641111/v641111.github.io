@@ -80,6 +80,14 @@ function list(){var a=order(),mx=Math.max.apply(0,ts.map(function(t){return Math
  $('tb').innerHTML='<div class="rw h"><span>'+T('名称','Name')+'</span><span>'+lab()+'</span><span>'+(CUR===null?T('最新','Latest'):bj(X[CUR]))+'</span><span style="text-align:center">'+T('相对收盘的涨跌','Move since the close')+'</span><span>'+T('收盘以来','Path')+'</span><span>'+T('24 小时成交','24h volume')+'</span></div>'+a.map(function(t){var r=R[t],c=chg(t,CUR),w=Math.abs(c)/mx*36,tag=r.u?'a':'div';
   return '<'+tag+' class="rw"'+(r.u?' href="'+r.u+'"':'')+'><span><b>'+r.n+'</b>'+'<span class="n">'+(r.n.toUpperCase()===t?'':t+'<em> · </em>')+'<em>'+money(r.vol)+'</em></span>'+'</span><span class="n o">'+px(r.close)+'</span><span class="n">'+px(r.close*(1+c/100))+'</span><span class="br n"><i class="'+(c>=0?'up':'dn')+'" style="width:'+w+'%"></i><span class="'+cl(c)+'" style="--w:'+(50+w)+'%" data-s="'+(c>=0?1:0)+'">'+pc(c)+'</span></span>'+spark(t)+'<span class="n o">'+money(r.vol)+'</span></'+tag+'>'}).join('')}
 Z.seg($('sg'),function(v){mode=v;list()});
+/* the dated sentence under the heading and the folded table: also written by the build, for readers without a script */
+function facts(){var x=Math.min(X[X.length-1],W.e),w=T(new Date(x).toLocaleString('sv-SE',{timeZone:SZ}).slice(0,16)+'（北京时间）',new Date(x).toLocaleDateString('en-US',{timeZone:SZ,month:'short',day:'numeric',year:'numeric'})+', '+bj(x)+' New York time'),L=lab()+T('（'+W.sd+'）',' ('+W.sd+')'),
+ s=M7.filter(function(t){return chg(t)!==null}).sort(function(a,b){return chg(b)-chg(a)}),z=s[s.length-1];if(!z)return;
+ $('ab').textContent=T('截至 '+w+'，相对'+L+'，标普 500 '+pc(chg('VOO'))+'，纳指 100 '+pc(chg('QQQ'))+'，七姐妹平均 '+pc(m7())+'；七姐妹里最强的是'+R[s[0]].n+' '+pc(chg(s[0]))+'，最弱的是'+R[z].n+' '+pc(chg(z))+'。',
+  'As of '+w+', against the '+L+': S&P 500 '+pc(chg('VOO'))+', Nasdaq-100 '+pc(chg('QQQ'))+', Magnificent 7 average '+pc(m7())+'; the strongest of the seven is '+R[s[0]].n+' '+pc(chg(s[0]))+', the weakest '+R[z].n+' '+pc(chg(z))+'.');
+ $('dc').textContent=T('截至 '+w+'，价格单位美元','As of '+w+', prices in US dollars');
+ $('db').parentNode.querySelectorAll('th')[3].textContent=L;
+ [].forEach.call($('db').rows,function(r){var t=r.cells[1].textContent,c=R[t]?chg(t):null;if(c===null)return;r.cells[3].textContent=px(R[t].close);r.cells[4].textContent=px(R[t].close*(1+c/100));r.cells[5].textContent=pc(c);r.cells[5].className=cl(c);r.cells[6].textContent=money(R[t].vol)})}
 /* over a weekend or a holiday (more than a day from close to open) the page and its pictures are headed "weekend" */
 function head(){return live()&&Date.parse(ymd(W.e))-Date.parse(W.sd)>864e5?T('美股周末暗盘','US weekend trading'):T('美股暗盘','US after-hours')}
 function lab(){return T('周'+WD[dow(W.sd)]+'收盘',WD[dow(W.sd)]+' close')}
@@ -88,7 +96,8 @@ function words(){var c=ts.map(function(t){return [t,chg(t)]}).filter(function(x)
  $('st').innerHTML=live()?T('<b>正在交易</b>，'+L+'到现在，离开盘还有 '+dur(W.e-Date.now()),'<b>Trading now</b>, moves since the '+L+'. The market opens in '+dur(W.e-Date.now())):T('已经开盘，这里是'+L+'到开盘前的最后价格','The market has opened. These are the last prices before the open, against the '+L);
  $('ls').innerHTML=T(c.length+' 只里 '+U+' 只上涨，'+N+' 只下跌。动得最多的是'+R[c[0][0]].n+'，'+B+'。',U+' of '+c.length+' are up and '+N+' are down. The biggest move is '+R[c[0][0]].n+', '+B+'.');
  var w=bj(X[X.length-1],{month:'numeric',day:'numeric'}),l=M7.map(function(t){return R[t].n+' '+pc(chg(t))});
- $('q7').textContent=T('截至 '+w+'（北京时间），相对'+L+'，七姐妹等权平均 '+pc(m7())+'：'+l.join('，')+'。','As of '+w+' New York time, against the '+L+', the equal-weight average is '+pc(m7())+': '+l.join(', ')+'.')}
+ $('q7').textContent=T('截至 '+w+'（北京时间），相对'+L+'，七姐妹等权平均 '+pc(m7())+'：'+l.join('，')+'。','As of '+w+' New York time, against the '+L+', the equal-weight average is '+pc(m7())+': '+l.join(', ')+'.');
+ facts()}
 
 /* ---- live ---- */
 function post(b){return fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
