@@ -51,7 +51,7 @@ def main():
     os.makedirs(DIR, exist_ok=True)
     F = os.path.join(DIR, "credits.json")
     P = json.load(open(F, encoding="utf-8")) if os.path.exists(F) else {}
-    names = {f"{r[0]}:{r[1]}": r[2] for r in C["youtube"]} | {"x:" + r["h"].lower(): r["en"] for r in C["x"]}
+    names = {f"{r[0]}:{r[1]}": r[2] for r in C["youtube"]} | {"h:" + r["k"]: r["en"] for r in C["yt_hand"]} | {"x:" + r["h"].lower(): r["en"] for r in C["x"]}
     want = {k: v if isinstance(v, list) else [v] for k, v in C["pics"].items() if k in names}
     P = {k: v for k, v in P.items() if k in want}
     todo = [k for k in want if "--all" in sys.argv or k not in P or P[k]["cut"] != want[k] or not os.path.exists(os.path.join(DIR, P[k]["file"]))]
@@ -71,7 +71,9 @@ def main():
         if not n or not FREE.match(lic):
             print("no free picture:", k, f, lic, flush=True)
             continue
-        name = re.sub(r"[^a-z0-9]+", "-", names[k].lower()).strip("-") + ".webp"
+        name = (re.sub(r"[^a-z0-9]+", "-", names[k].lower()).strip("-") or re.sub(r"[^a-z0-9]+", "", k.encode("punycode").decode().lower())) + ".webp"
+        if any(v["file"] == name and v["cut"] != want[k] for x, v in P.items() if x != k):      # the same name with another picture
+            name = "b-" + name
         if f not in pix:
             pix[f] = Image.open(io.BytesIO(get(n.get("thumburl") or n["url"]))).convert("RGBA")
         im = Image.alpha_composite(Image.new("RGBA", pix[f].size, "white"), pix[f]).convert("RGB")

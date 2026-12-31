@@ -517,7 +517,7 @@ def hub_page(lang, M, HI):
         import gen_industry_creators
         v, n, s = gen_industry_creators.card("zh" if zh else "en")
         cards.append((f"{p}/industry/creators/", fig(v, "#b292f0", n, s, bars=True), T(zh, "自媒体", "Creators"),
-                      T(zh, "YouTube 和 X 博主的粉丝、播放量和估算收入排行，可以只看中文区。", "YouTube and X creators ranked by followers, views and estimated income, with a Chinese-language list.")))
+                      T(zh, "YouTube 和 X 博主的粉丝、播放量和估算收入，按财经、时政、科技等类别排行，可以只看中文区。", "YouTube and X creators ranked by estimated income, by kind (finance, politics, tech and more), with a Chinese-language list.")))
     h += '<div class="ind-grid g2">'
     for href, f, t, d in cards:
         h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'

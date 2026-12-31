@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Subscribers, views and followers for /industry/creators/ -> data/creators.json. Once a day at most; about nine requests.
+"""Subscribers, views and followers for /industry/creators/ -> data/creators.json. Once a day at most; about 25 requests, a minute and a half.
 
     python scripts/update_creators.py [--force]
 

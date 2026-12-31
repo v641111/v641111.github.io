@@ -6,6 +6,9 @@
 .cb label{display:flex;align-items:center;gap:8px;font-size:var(--s2);color:var(--mid);white-space:nowrap}
 .cb select,.cb input{font:inherit;font-size:var(--s2);color:var(--tx);background:var(--ink2);border:1px solid var(--rule);border-radius:var(--r1);padding:7px 10px;min-height:38px}
 .cb input{flex:0 1 240px;min-width:0}.cb input::placeholder{color:var(--dim)}.cb select:focus-visible,.cb input:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.kd{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}.kd button{font:inherit;font-size:var(--s2);color:var(--mid);background:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+.kd button:hover{color:var(--tx);border-color:var(--dim)}.kd button.on{background:var(--tx);color:var(--ink);border-color:var(--tx);font-weight:700}.kd button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}.kd i{font-style:normal;font-family:var(--num);opacity:.65;margin-left:3px}.kd button.no{display:none}
+.kf td,.kf th{text-align:left;vertical-align:top;line-height:1.75}.kf td:first-child a{font-weight:700;color:var(--sky);white-space:nowrap}.kf td:first-child a:hover{text-decoration:underline}.kf td span{display:block}.kf i{font-style:normal;color:var(--dim);font-size:var(--s1);margin-left:4px;white-space:nowrap}
 .ct0{font-size:var(--s2);color:var(--dim);margin-left:auto}
 .rks .tw{margin-top:4px}
 .crt td{padding-top:9px;padding-bottom:9px;vertical-align:middle;white-space:nowrap}.crt td:first-child{color:var(--dim);text-align:left;width:2.6em;padding-left:0}.crt th:first-child{text-align:left;padding-left:0}
@@ -23,9 +26,9 @@ span.fc::before{content:attr(data-l)}span.fc{display:grid;place-items:center;fon
 @media(max-width:760px){
  /* a phone shows the figure the list is sorted by, and the income */
  .crt .ks,.crt .km,.crt .kv{display:none}.crt[data-by=s] .ks,.crt[data-by=m] .km,.crt[data-by=v] .kv{display:table-cell}
- .cb{gap:10px 14px}.cb .sg{width:100%}.cb .sg button{flex:1}.cb input{flex:1 1 100%}.ct0{margin-left:0}.cb label{flex:1;min-width:0}.cb select{flex:1;min-width:0;width:100%}
+ .cb{gap:10px 14px}.cb .sg{width:100%}.cb .sg button{flex:1}.cb label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cb label{flex:0 1 44%;min-width:0;position:relative}.cb select{min-width:0;width:100%}.cb input{flex:1 1 0}.ct0{display:none}
  .crt td:first-child{width:1.7em;font-size:var(--s1)}.crt td.l{min-width:0;gap:8px;padding-left:2px}.crt td.l>div{min-width:0}.fc{width:32px;height:32px}span.fc{font-size:15px}
  .crt td.l a{font-size:var(--s2)}.crt td b{font-size:var(--s2)}.crt td:nth-child(n+3),.crt th:nth-child(n+3){padding-left:8px}.crt td b+small{display:none}
  .crt{table-layout:fixed}.crt th:first-child{width:20px}.crt th.ks,.crt th.km,.crt th.kv{width:76px}.crt th:last-child{width:106px}
- .crt th{white-space:normal;vertical-align:bottom}.crt td.l small{overflow-wrap:break-word}.crt td:last-child small{white-space:normal}.creators .ph h1{font-size:34px}
+ .crt th{white-space:normal;vertical-align:bottom}.crt td.l small{overflow-wrap:break-word}.crt td:last-child small{white-space:normal}.kd{gap:6px}.kd button{padding:4px 11px;min-height:34px;font-size:13px}.kf td:nth-child(2),.kf th:nth-child(2){display:none}.kf td:nth-child(n+3){font-size:13px}.kf td span{line-height:1.45;margin-bottom:8px}.kf i{display:block;margin:0}.creators .ph h1{font-size:34px}
 }
