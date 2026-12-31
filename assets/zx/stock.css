@@ -13,7 +13,7 @@
 .lg{font-size:var(--s2);color:var(--mid);display:flex;gap:4px 20px;flex-wrap:wrap}
 .lg i{display:inline-block;width:14px;height:3px;vertical-align:4px;margin-right:7px}
 .lg b{font-weight:600;margin-left:6px}
-.lg em{font-style:normal;color:var(--dim)}.sg button:disabled{opacity:.45}
+.lg em{font-style:normal;color:var(--dim)}.sg button:disabled{opacity:.45}@media(max-width:480px){#sg{width:100%}#sg button{flex:1 1 auto;padding:6px 0}}
 svg.c{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
 svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
 .light svg text{fill:var(--ltm)}
