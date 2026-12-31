@@ -320,8 +320,8 @@ class Site:
         return f"HK${v / 1e12:.2f}T" if v >= 1e12 else f"HK${v / 1e9:,.0f}B" if v >= 1e10 else f"HK${v / 1e9:.1f}B"
 
     def stock(self, c):
-        """Address of the share's own page: every mainland share has one, in Hong Kong only the recent listings do."""
-        f = f"zh/a-share/stock/{c}.html" if self.m == "a" else f"{self.p[1:]}/hk/ipo/{c}.html".lstrip("/")
+        """Address of the share's own page."""
+        f = f"zh/a-share/stock/{c}.html" if self.m == "a" else f"{self.p[1:]}/hk/stock/{c}.html".lstrip("/")
         return "/" + f if os.path.exists(os.path.join(ROOT, f)) else None
 
     def link(self, c, inner):

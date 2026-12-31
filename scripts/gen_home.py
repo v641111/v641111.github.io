@@ -92,6 +92,10 @@ TOOLS = {
         en=("Hong Kong Market", "The Hang Seng and tech indexes, a map of 150 shares, 14 sectors and the shares people watch, side by side."),
         zh=("港股大盘", "恒指和恒生科技走势、150 只港股热力图、14 个板块涨跌，腾讯、阿里、智谱、MiniMax 等明星股对比，南向资金。"),
         src="/data/hk_market.json", ts="updated", stale=120),
+    "/hk/stock/": dict(
+        en=("Hong Kong Stocks", "A page each for the most followed Hong Kong shares: today's chart, P/E against its past, results, dividends, mainland holdings."),
+        zh=("港股个股", "港股通持有的全部股票和热门公司，每只一页：当天和十年走势、市盈率历史、业绩、分红、内地资金持股、同行对比。"),
+        src="/data/hk_stocks.json", ts="fetched_utc", stale=120),
     "/hk/ipo/": dict(
         en=("IPO Calendar", "What is open now, entry cost and dates, and how the last three "
                             "months of listings traded."),
@@ -837,6 +841,7 @@ SOURCES = [
     ("/cb/", ("Eastmoney data centre; yield to maturity computed from each prospectus",
               "东方财富数据中心；到期收益率按募集说明书的票息和赎回价计算"), ("Each trading day", "每个交易日")),
     ("/hk/", ("Tencent quotes; Yahoo Finance daily closes; Eastmoney for Hang Seng Tech history and Southbound trading", "腾讯行情；雅虎财经每日收盘价；恒生科技历史和南向资金来自东方财富"), ("Live; history daily", "盘中实时，历史每日")),
+    ("/hk/stock/", ("Tencent quotes and minute prices; Yahoo Finance daily closes; Eastmoney for results, dividends, company facts and Stock Connect holdings", "腾讯行情和分时；雅虎财经每日收盘价；业绩、分红、公司资料和港股通持股来自东方财富"), ("Live; the rest each trading day", "当天走势盘中实时，其余每个交易日")),
     ("/hk/ipo/", ("AAStocks IPO pages; HKEX prospectuses, read by a language model",
                   "AAStocks 新股页面；港交所披露易招股章程（由大模型读取）"), ("Daily", "每日")),
     ("/hk/ipo-grey/", ("Zhitong Finance reports (Livermore Securities quotes); Yahoo Finance for the first day", "智通财经新股暗盘报道（利弗莫尔证券报价）；首日股价来自 Yahoo Finance"), ("On the evening itself", "暗盘当晚")),

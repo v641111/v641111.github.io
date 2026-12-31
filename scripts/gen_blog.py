@@ -258,6 +258,7 @@ LLMS_DESC = {
     "https://options.zxcapitalgroup.com/": "9 只 A股 ETF 期权卖出认沽/认购的年化收益率、安全垫与行权概率",
     "/cb/": "沪深在市可转债的价格、转股溢价率、到期收益率与七种常用筛选（双低、强赎、下修等），每只转债一页",
     "/hk/ipo/": "正在招股的港股新股：孖展倍数（每 30 分钟更新）、入场费区间、公配手数（含 18C 回拨）、发行方案，以及近三个月新股的超购倍数、中签率和首日表现。每只新股另有单独页面 /zh/hk/ipo/<五位代码>.html：孖展走势、预计或实际中签率、上市后股价",
+    "/hk/stock/": "约 690 只港股的单独页面（港股通持有的全部股票，加上京东、携程等热门公司）：当天和十年走势、市盈率历史分位、历年业绩、分红记录、内地资金持股比例、A/H 差价、同行对比，每个交易日更新",
     "/hk/ipo-grey/": "今年港股新股的暗盘盘初价、暗盘收盘价（利弗莫尔证券报价，经智通财经报道）与上市首日开盘、收盘的对比，按暗盘涨幅分档和按月份的汇总，单只新股从招股价到暗盘再到上市后的走势，以及接下来的暗盘日期",
     "/hk/ipo-odds/": "预测正在招股的港股新股中签率，分一手、甲尾、乙头三档；附今年每只新股的官方实际中签率、孖展倍数与金额、最终认购倍数，以及模型误差",
     "/hk/bank-cards/": "15 家香港银行对比：内地身份证开户条件、月费与免月费条件、在内地取现和消费的收费",
@@ -415,6 +416,7 @@ def llms(posts):
     t += f"\n## FIRE\n- [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): {LLMS_DESC['/calculator/fire-cashflow.html']}\n"
     t += "\n## 美股板块龙头\n- [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n"
     t += "\n## 美股选股策略\n- [美股选股策略](https://zxcapitalgroup.com/zh/us/screens/): 约 590 只美股按 8 种策略筛选：回购大户、现金牛、高质量、合理价成长、软件股 40 法则、估值低位、分红连涨、动量；每个交易日重算，写明新进、调出和原因，可以叠加几个策略，附同类基金和标普 500 的长期回报对比\n"
+    t += f"\n## 港股个股\n- [港股个股](https://zxcapitalgroup.com/zh/hk/stock/): {LLMS_DESC['/hk/stock/']}\n"
     t += "\n## A股和港股板块龙头\n- [A股板块龙头](https://zxcapitalgroup.com/zh/a-share/leaders/): A股 13 个板块、约 100 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n- [港股板块龙头](https://zxcapitalgroup.com/zh/hk/leaders/): 港股 10 个板块、约 70 个子板块的龙一、龙二、龙三，同样的排法，中英文\n"
     t += "\n## 博客\n- [博客首页](https://zxcapitalgroup.com/zh/blog/): 市场观察、港股打新复盘、投资方法\n"
     t += "".join(f"- [{p['title']}](https://zxcapitalgroup.com/zh/blog/{p['slug']}.html) ({p['date']}): {p['summary']}\n" for p in posts[:40])

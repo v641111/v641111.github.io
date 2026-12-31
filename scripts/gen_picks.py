@@ -339,6 +339,8 @@ def wrap(lang, path, title, desc, body, data, current, ld, crumbs, css=()):
                                  "Prices, distributions and financials from Yahoo Finance, refreshed after each close. Backtests reinvest distributions and ignore costs and taxes. Fund and tax notes are general information; check the fund's documents, your broker and a tax adviser. For research only, not investment advice.") + "</p></div>"
     h = gh.close(h, lang, ld)
     js = "<script>window.PD=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + f";</script><script>{ui.JS}</script><script>{JS}{tah.JS}</script>"
+    if "/stock/" in path and not path.endswith("/"):
+        js += f'<script src="{zx_ui.asset("pday.js")}"></script>'
     h = zx_ui.reskin(h.replace("</body>", js + "</body>"), lang, path, current, css=("picks.css", *css), share=True)
     g.page(path.lstrip("/") + ("index.html" if path.endswith("/") else ""), h)
     return path

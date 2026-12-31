@@ -43,6 +43,16 @@ PAGES = (("/realestate/afford/", "weekly", "0.8"), ("/realestate/rent-or-buy/", 
          *((f"/industry/spacex/{n}", "daily", "0.8") for n in ("", "launches.html", "starship.html", "starlink.html", "ai.html", "earnings.html", "valuation.html", "unlock.html", "peers.html")),
          *((f"/industry/rare-earths/{n}", "daily", "0.8") for n in ("", "elements.html", "supply.html", "prices.html", "controls.html", "magnets.html", "projects.html", "earnings.html", "stocks.html")),
          *((f"/industry/macro/{n}", "daily", "0.8") for n in ("", "money.html", "money-gdp.html", "rates.html", "central-banks.html", "inflation.html", "gdp.html", "debt.html", "jobs.html", "assets.html", "china.html")))
+def pages():
+    """PAGES, and a page per Hong Kong share (gen_hk_stocks.py; English for some)."""
+    try:
+        with open(os.path.join(ROOT, "data", "hk_stocks.json"), encoding="utf-8") as f:
+            hk = json.load(f)["codes"]
+    except (OSError, ValueError):
+        return PAGES
+    return (*PAGES, ("/hk/stock/", "daily", "0.8"), *((f"/hk/stock/{c}.html", "daily", "0.6") for c in hk))
+
+
 UNLISTED = re.compile(r"^(zh/)?(404\.html|fortune/)")      # public but deliberately not announced
 
 
@@ -103,9 +113,10 @@ def redate():
 
 def add():
     s = old = open(FILE, encoding="utf-8").read()
-    for path, freq, pri in PAGES:
+    have = set(re.findall(rf"<loc>{DOMAIN}([^<]*)</loc>", s))
+    for path, freq, pri in pages():
         for u in (path, "/zh" + path):
-            if f"<loc>{DOMAIN}{u}</loc>" not in s and os.path.exists(os.path.join(ROOT, u.strip("/"), "" if u.endswith(".html") else "index.html").rstrip("\\/")):
+            if u not in have and os.path.exists(os.path.join(ROOT, u.strip("/"), "" if u.endswith(".html") else "index.html").rstrip("\\/")):
                 s = s.replace("</urlset>", f"  <url><loc>{DOMAIN}{u}</loc><changefreq>{freq}</changefreq><priority>{pri}</priority></url>\n</urlset>")
     s = stamp(s, dates())
     if s != old:

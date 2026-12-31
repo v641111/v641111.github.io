@@ -29,6 +29,8 @@ Timetable (Asia/Hong_Kong, every day): every 30 minutes, 09:00-23:30.
                 scripts/leaders_cn.py --due    (sector leaders of both markets, after
                                                    each close; market.yml runs only the
                                                    next morning)
+                scripts/gen_hk_stocks.py       (a page per Hong Kong share, once, from
+                                                   16:40 on)
                 scripts/index_futures.py, gen_futures.py
                                                   (index futures, from 15:30 on, once
                                                    the exchange has published the day)
@@ -68,6 +70,7 @@ MARKET = ["data/hk_market.json", "data/hk_lines.json", "hk/index.html", "zh/hk/i
 BOARD = ["data/a_market.json", "data/a_lines.json", "a-share/index.html", "zh/a-share/index.html"]           # market_board.py, gen_home.py --hub
 LEADERS = {"a": ["data/leaders_a.json", "zh/a-share/leaders"], "hk": ["data/leaders_hk.json", "hk/leaders", "zh/hk/leaders"]}   # leaders_cn.py
 STOCKS = ["data/a_stocks.json", "data/a_screen.json", "data/a_picks.json", "zh/a-share/stock"]      # gen_a_stocks.py
+HK_STOCKS = ["data/hk_stocks.json", "data/hk_south.json", "hk/stock", "zh/hk/stock"]                # gen_hk_stocks.py
 FUTURES = ["data/ixf", "zh/a-share/futures"]                                                       # index_futures.py, gen_futures.py
 BONDS = ["data/cb.json", "cb", "zh/cb"]                                                             # gen_cb.py, gen_cb_bonds.py
 MODEL = next((d for d in ("private", "scripts") if os.path.exists(f"{d}/update_hkipo_odds.py")), None)
@@ -207,6 +210,17 @@ def day(path):
         return json.load(f)["asof"][:10]
 
 
+def hk_stocks(slot):
+    """The Hong Kong share pages, once after the close; market.yml catches up the next morning if this fails."""
+    today = f"{slot:%Y-%m-%d}"
+    if (slot.hour, slot.minute) < (16, 40) or day(MARKET[0]) != today or day(HK_STOCKS[0]) >= today:
+        return
+    run("git", "config", "pack.usePathWalk", "true")
+    if run(sys.executable, "scripts/gen_hk_stocks.py") == 0 and day(HK_STOCKS[0]) == today:
+        commit(slot, "data: Hong Kong stock pages", HK_STOCKS)
+    run("git", "checkout", "--", *HK_STOCKS, "sitemap.xml")
+
+
 def futures(slot):
     """Index futures, once the exchange has published the day's file."""
     if (slot.hour, slot.minute) < (15, 30) or not day("data/ixf/meta.json") < day(BOARD[0]) == f"{slot:%Y-%m-%d}":
@@ -264,6 +278,7 @@ def main():
         grey(now)
         market(now)
         after_close(now)
+        hk_stocks(now)
         futures(now)
         evening(now)
     last_full = datetime.now(HK)
@@ -286,6 +301,7 @@ def main():
         grey(slot)
         market(slot)
         after_close(slot)
+        hk_stocks(slot)
         futures(slot)
         evening(slot)
         if full:

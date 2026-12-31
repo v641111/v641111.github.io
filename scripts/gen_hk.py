@@ -53,7 +53,7 @@ def build(lang, d, hk):
 
     # ---- the market now: three indexes, then the map
     H = [mp.top(zh, zx_hub.crumbs(p, zh, name), name, [(k, INDEX[k][i], ix[k]["p"], ix[k]["chg"]) for k in ("hsi", "hstech", "hscei") if k in ix],
-                T("面积是在港股上市部分的市值，颜色是涨跌。点一只股票，下面看它的走势。", "Area is the value of the Hong Kong listed shares, colour is the move. Pick a share to see its line below."))]
+                T("面积是在港股上市部分的市值，颜色是涨跌。点一只股票，打开它的页面。", "Area is the value of the Hong Kong listed shares, colour is the move. Tiles open the page of the share."))]
 
     # ---- the indexes over time
     y = lambda k: ix[k]["r"][3]  # noqa: E731
@@ -61,7 +61,7 @@ def build(lang, d, hk):
     say = T(f"今年到现在，恒生指数 {pc(y('hsi'))}，恒生科技 {pc(y('hstech'))}，比一年高点低 {abs(ix['hstech']['hi']):.0f}%。四个分类指数里最好的是{INDEX[best][0][2:]}，{pc(y(best))}。",
             f"This year the Hang Seng is {pc(y('hsi'))} and the tech index {pc(y('hstech'))}, {abs(ix['hstech']['hi']):.0f}% off its one-year high. The best of the four sub-indexes is {INDEX[best][1][3:]}, {pc(y(best))}.") if "hstech" in ix else ""
     H.append(mp.indexes(zh, say))
-    H.append(mp.sectors(zh, T("板块由本站按主营业务划分，每组 5 到 17 只，按港股市值加权。市盈率是组内盈利公司的中位数，过半亏损的不列。点表头排序。", "Sectors are our own grouping by main business, 5 to 17 shares each, weighted by value listed in Hong Kong. P/E is the median of the profitable ones, left out where most lose money. Click a heading to sort."), mp.leaders(zh, f"{p}/hk/leaders/")))
+    H.append(mp.sectors(zh, T("板块由本站按主营业务划分，每组 5 到 17 只，按港股市值加权。市盈率是组内盈利公司的中位数，过半亏损的不列。点表头排序。", "Sectors are our own grouping by main business, 5 to 17 shares each, weighted by value listed in Hong Kong. P/E is the median of the profitable ones, left out where most lose money. Click a heading to sort."), mp.leaders(zh, f"{p}/hk/leaders/") + f'<a class="go" href="{p}/hk/stock/">{T("全部港股个股", "All Hong Kong stocks")}</a>'))
     H.append(mp.shares(zh, [all(c in st for c in x[2]) and x[i] for x in SETS], [(SEC[k][i], [(c, nm(c)) for c in m if c in st]) for k, m in hm.SEC.items()]))
 
     # ---- mainland money
@@ -89,11 +89,12 @@ def build(lang, d, hk):
     H.append(f'<section class="dirs"><h2>{T("打新和开户", "New listings and accounts")}</h2><div class="hdir">{tl}</div></section>'
              f'<section class="src"><p class="nt">{T("行情和市值来自腾讯，历史收盘价来自雅虎财经，恒生科技历史和南向资金来自东方财富。涨跌不含分红。仅供参考，不构成投资建议。", "Quotes and market values from Tencent, closing prices from Yahoo Finance, Hang Seng Tech history and Southbound figures from Eastmoney. Moves exclude dividends. For information only, not investment advice.")}</p></section>')
 
+    page = lambda c: next((f"{q}/hk/stock/{c}.html" for q in (p, "/zh") if os.path.exists(os.path.join(ROOT, *f"{q}/hk/stock/{c}.html".strip("/").split("/")))), None)  # noqa: E731
     order = list(hm.SEC)
     M = dict(k="hk", n=T("港股", "Hong Kong"), on=["hsi", "hstech", "hscei"], ref="hsi", q=dict(hkHSI="hsi", hkHSTECH="hstech", hkHSCEI="hscei"), mark="00700", tz="Asia/Hong_Kong", open=[560, 975],
              w=T("按港股市值加权", "Weighted by value listed in Hong Kong"), pe=T("市盈率", "P/E"), lines="/data/hk_lines.json")
     D = dict(m=M, asof=d["asof"], ix={k: dict(n=INDEX[k][i], **{a: b for a, b in v.items()}) for k in INDEX if (v := ix.get(k))}, sec=[[k, SEC[k][i], d["sec"][k]["pe"], d["sec"][k]["r"]] for k in order],
-             s={c: [order.index(k), nm(c), v["p"], v["chg"], v["mc"], v["tm"], v["pe"], v["r"], v["hi"], v.get("sl")] for k, m in hm.SEC.items() for c in m if (v := st.get(c))},
+             s={c: [order.index(k), nm(c), v["p"], v["chg"], v["mc"], v["tm"], v["pe"], v["r"], v["hi"], v.get("sl"), u] for k, m in hm.SEC.items() for c in m if (v := st.get(c)) for u in [page(c)]},
              cards=[c for c in CARDS if c in st], sets=[x[2] for x in SETS], ver=d["updated"],
              sb=sb and dict(d=sb["d"], v=sb["v"], td=sb["td"], top=[[c, (en.get(c) or c) if not zh else hm.NAME.get(c) or hm.name(n), v, x] for c, n, v, x in sb["top"]]),
              ipo=[[str(r["_close"] or ""), str(r["_list"] or "")] for r in (hk or {}).get("rows", [])])
