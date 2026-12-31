@@ -82,3 +82,8 @@ html[lang=en] .nl li{grid-template-columns:76px 70px minmax(0,1fr)}
 .gls{columns:2;column-gap:clamp(32px,6vw,96px);margin-top:16px}.gls div{break-inside:avoid;border-top:1px solid var(--ln);padding:12px 0}.gls dt{font-weight:700}.gls dd{font-size:var(--s2);color:var(--mid);margin-top:2px}.light .nl.s time{color:var(--ltm)}
 .tb td small{display:block;font:400 var(--s1)/1.5 'Noto Sans SC','Archivo',sans-serif;color:var(--dim)}.light .tb td small{color:var(--ltm)}.tb td.t{font-family:inherit;text-align:left;min-width:220px;line-height:1.6}
 @media(max-width:700px){.mh{padding-top:12px}.sq.k4,.sq.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.tp .hd .ctl{justify-content:flex-start}.gls{columns:1}.nl.s li,html[lang=en] .nl.s li{grid-template-columns:minmax(0,1fr)}}
+
+/* month-by-month dollar table: first rows shown, a button opens the rest */
+.mpt .tb{min-width:760px}.mpt .tb th{vertical-align:bottom;line-height:1.35}.mpt .tb small{display:block;font-size:var(--s1);font-weight:400;color:var(--dim)}.mpt .tb tr.x{display:none}.mpt.all .tb tr.x{display:table-row}
+.mpt .tb th:first-child,.mpt .tb td:first-child{position:sticky;left:0;background:var(--ink);z-index:1}
+.mpb{margin-top:16px;font:inherit;font-size:var(--s2);font-weight:600;color:inherit;background:none;border:1px solid var(--ln);border-radius:var(--r1);padding:10px 18px;min-height:42px;cursor:pointer}.mpb:hover{border-color:currentColor}

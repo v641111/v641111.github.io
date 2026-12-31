@@ -130,6 +130,34 @@ class Section:
     def end(self, links):
         return foot("", links, self.zh)
 
+    def monthly(self, title, ids, index=False, names=None, note="", show=7):
+        """Month-by-month prices in dollars, newest first, all of it in the page's text: search engines and AI
+        assistants quote a dated table like this one, and cannot read prices that only a chart holds.
+        Past the first rows it folds; a button opens the rest."""
+        P, T, ms = self.P, self.T, self.P.ms
+        G = lambda v: "–" if v is None else f"${v:,.2f}"
+        nows = [P.P[k]["now"] for k in ids]
+        rows = []
+        if any(nows):
+            d = max(n[0] for n in nows if n)
+            rows.append([f'{self.m(d[:7])}<small>{T(f"到 {self.d(d)}", f"to {self.d(d)}")}</small>'] + ([f'{P.X["all_now"]:,.0f}'] if index and P.X.get("all_now") else ["–"] if index else [])
+                        + [G(n[1]) if n else "–" for n in nows])
+        der, star = set(P.M["nand_derived"]), False
+        for i in range(len(ms) - 1, -1, -1):
+            c = [self.m(ms[i])] + ([f'{P.X["all"][i]:,.0f}'] if index else [])
+            for k in ids:
+                v = P.P[k]["values"][i]
+                e = k == "nand_128_contract" and ms[i] in der and v is not None
+                star = star or e
+                c.append(G(v) + ("*" if e else ""))
+            rows.append(c)
+        hd = [T("月份", "Month")] + ([T("珍兴指数", "ZX index")] if index else []) + [f"{a}<small>{b}</small>" if b else a for a, b in names or [(esc(P.name(k)), esc(P.P[k]["unit_zh" if self.zh else "unit_en"])) for k in ids]]
+        tb = ('<div class="tw mpt"><table class="tb"><thead><tr>' + "".join(f'<th{"" if i else " class=l"}>{x}</th>' for i, x in enumerate(hd)) + "</tr></thead><tbody>"
+              + "".join(f'<tr{" class=x" if j >= show else ""}>' + "".join(f'<td{"" if i else " class=l"}>{x}</td>' for i, x in enumerate(c)) + "</tr>" for j, c in enumerate(rows)) + "</tbody></table></div>")
+        more = (f'<button type="button" class="mpb" onclick="this.previousElementSibling.classList.add(\'all\');this.remove()">{T(f"展开全部 {len(rows)} 个月", f"Show all {len(rows)} months")}</button>' if len(rows) > show else "")
+        return sec(title, note + T("现货是当月最后一次报价，合约是当月谈定的价格。", "Spot is the last price of each month; contract is the price agreed for that month.")
+                   + (T("带 * 的由公布的涨跌幅倒推。", " * Worked back from the reported change.") if star else ""), tb + more)
+
     # ------------------------------------------------------------ figures used on more than one page
     def facts(self):
         P, K, X, F = self.P, self.K, self.X, {}
@@ -211,6 +239,12 @@ class Section:
             n, s, t = W[u.split("/")[-1][:-5]]
             ent += f'<a href="{p}{u}"><h3>{c if self.zh else e}</h3><p>{t}</p><span><b class="n">{n}</b><small>{s}</small></span></a>'
         H = self.part["hero"] + f'<section class="es"><h2>{T("分板块看", "Section by section")}</h2><div class="ent">{ent}</div></section>' + self.part["ridge"]
+        H += self.monthly(T("内存和闪存逐月价格，美元", "DRAM and NAND prices by month, in US dollars"),
+                          ["ddr5_16g_spot", "ddr5_16g_contract", "ddr4_8g_spot", "ddr4_8g_contract", "wafer_512_spot", "nand_128_contract"], True,
+                          # short names first: the share picture has room for little more
+                          [(T(a, b), T(c, d)) for a, b, c, d in (("DDR5 现货", "DDR5 spot", "16Gb，美元/颗", "16Gb, $ per chip"), ("DDR5 合约", "DDR5 contract", "16Gb，美元/颗", "16Gb, $ per chip"),
+                                                                 ("DDR4 现货", "DDR4 spot", "8Gb，美元/颗", "8Gb, $ per chip"), ("DDR4 合约", "DDR4 contract", "8Gb，美元/颗", "8Gb, $ per chip"),
+                                                                 ("NAND 现货", "NAND spot", "512Gb TLC 晶圆，美元", "512Gb TLC wafer, $"), ("NAND 合约", "NAND contract", "128Gb MLC，美元/颗", "128Gb MLC, $ per chip"))])
         H += (f'<section class="nwx"><div><h2>{T("最近发生的事", "What just happened")}</h2><ol class="nl">{P.feed(4)}</ol><p class="lk"><a class="go" href="{p}{BASE}news.html">{T("全部动态和时间线", "All news and the timeline")}</a></p></div>'
               f'<aside><h2>{T("接下来看什么", "What comes next")}</h2><ul class="nx">{P.coming()}</ul></aside></section>')
         H += P.kinds() + P.faq()
@@ -251,7 +285,9 @@ class Section:
                  table([T("内存", "Memory"), T("芯片数", "Chips"), T("芯片成本", "Chip cost"), T("一年前", "A year earlier"), T("多花", "Extra")],
                        [[n, k, f"${k * c1:,.0f}", f"${k * c0:,.0f}", f"${k * (c1 - c0):,.0f}"] for n, k in KIT]), "kit", True)
         ch["kit"] = dict(t="rows", sub=T(f"按 {cm} DDR5 合约价算的芯片成本", f"Chip cost at the {cm} DDR5 contract price"), r=[dict(n=n, v=k / 40, t=f"${k * c1:,.0f}", s=T(f"一年前 ${k * c0:,.0f}", f"${k * c0:,.0f} a year earlier"), c="s") for n, k in KIT[:5]], o=dict(val=90, lab=230))
-        H += P.heat("DRAM")
+        H += P.heat("DRAM") + self.monthly(T("DDR5 和 DDR4 逐月价格，美元", "DDR5 and DDR4 prices by month, in US dollars"),
+                                           ["ddr5_16g_spot", "ddr5_16g_contract", "ddr4_16g_spot", "ddr4_16g_contract", "ddr4_8g_spot", "ddr4_8g_contract"],
+                                           names=[(re.sub(r"(16Gb|8Gb) (现货|合约)", r"\2 \1", P.name(k)), "") for k in ("ddr5_16g_spot", "ddr5_16g_contract", "ddr4_16g_spot", "ddr4_16g_contract", "ddr4_8g_spot", "ddr4_8g_contract")], note=T("单位：美元一颗。", "Dollars per chip. "))
         o = self.K["outlook"]
         r_ = self.rng
         H += sec(T("接下来怎么走：涨幅收窄，还没有人预测大跌", "What forecasters expect: smaller rises, no crash"),
@@ -299,7 +335,8 @@ class Section:
                    f"From the 512Gb TLC wafer price, with sixteen chips to a terabyte, before the controller, packaging and margin. It was ${t(y1):,.0f} at the end of {self.m(P.ms[i])} and ${t(F['wtop']):,.0f} at the peak."),
                  table([T("容量", "Capacity"), T("颗粒成本", "Flash cost"), T("一年前", "A year earlier"), T("最贵时", "At the peak")], [[n, f"${t(F['waf']) * k:,.0f}", f"${t(y1) * k:,.0f}", f"${t(F['wtop']) * k:,.0f}"] for n, k in KIT]), "tb")
         ch["tb"] = dict(t="rows", sub=T("按 512Gb TLC 晶圆现货价算，不含主控和组装", "From the 512Gb TLC wafer price, before controller and assembly"), r=[dict(n=n, v=k / 4, t=f"${t(F['waf']) * k:,.0f}", s=T(f"最贵时 ${t(F['wtop']) * k:,.0f}", f"${t(F['wtop']) * k:,.0f} at the peak"), c="s") for n, k in KIT[:4]], o=dict(val=90, lab=210))
-        H += P.heat("NAND")
+        H += P.heat("NAND") + self.monthly(T("NAND 逐月价格，美元", "NAND flash prices by month, in US dollars"),
+                                           ["wafer_512_spot", "wafer_256_spot", "nand_128_contract", "nand_64_contract"])
         sd = K["sandisk"]
         mx = max(r[2] for r in sd["rows"])
         o, r_ = K["outlook"], self.rng
