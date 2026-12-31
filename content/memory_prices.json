@@ -1,6 +1,6 @@
 {
  "_doc": "Monthly memory prices for /industry/memory/. Contract prices are TrendForce / DRAMeXchange month-end averages as reported by Korean press (Yonhap, News1, Newsis, Edaily, Asia Economy, SBS Biz, Seoul Economic Daily, Hankyung, ZDNet Korea). Spot = DRAMeXchange session average near month end. Add one row per month after DRAMeXchange's month-end release (last business day), then run scripts/gen_industry.py. 'd' marks a value worked back from a reported month-on-month change rather than printed directly; null = not found.",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "months": [
   "2024-12",
   "2025-01",
@@ -112,27 +112,27 @@
   "2025-11"
  ],
  "spot_now": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "rows": [
    [
     "DDR5 16Gb (2Gx8) 4800/5600",
-    48.398,
-    -1.51
+    47.729,
+    -1.38
    ],
    [
     "DDR4 16Gb (2Gx8) 3200",
-    61.75,
-    -2.95
+    60.625,
+    -1.82
    ],
    [
     "DDR4 8Gb (1Gx8) 3200",
-    37.6,
-    -0.79
+    37.4,
+    -0.53
    ],
    [
     "DDR4 8Gb (1Gx8) eTT",
-    4.13,
-    -0.96
+    4.1,
+    -0.73
    ]
   ],
   "wafer_date": "2026-12-21",
@@ -270,7 +270,11 @@
    "https://www.asiae.co.kr/en/article/2025073120025284463"
   ]
  ],
- "auto": [],
+ "auto": [
+  "2026-11:ddr4_16g_contract",
+  "2026-11:ddr5_8gb_sodimm_contract",
+  "2026-11:nand_64_contract"
+ ],
  "nand_spot": [
   2.48,
   2.405,
@@ -436,7 +440,7 @@
     null,
     52.0,
     54.0,
-    null
+    55.0
    ]
   },
   "ddr5_8gb_sodimm_contract": {
@@ -471,7 +475,7 @@
     null,
     133.0,
     165.0,
-    null
+    165.0
    ]
   },
   "wafer_256_spot": {
@@ -576,7 +580,7 @@
     null,
     23.528,
     23.528,
-    null
+    21.95
    ]
   }
  },
