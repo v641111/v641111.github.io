@@ -1,0 +1,2678 @@
+{
+ "_doc": "自媒体板块（/industry/creators/ 和 x.html）的手工部分，由 scripts/gen_industry_creators.py 使用。不收政界人物和以时政评论为主的账号。youtube：每行 = 维基语言、维基页面名、英文名、中文名、类型、国家或地区、语言、形式（L 长视频为主，M 长短都有，S 短视频为主）；粉丝和播放量不在这里，由 scripts/update_creators.py 每天从维基百科读。x：h 账号、q 是 Wikidata 编号（有就自动更新）、n 手工抄的 [日期, 粉丝]、s 出处、v 每条帖子中位浏览、e 是否估算收入。什么时候改：X 粉丝数每半年抄一次（出处都在 s 里）；YouTube 的形式和类型每半年看一次；每年 6 月福布斯新榜、或有人公开收入时改 disclosed_yt 和 disclosed_x；AIR 每年年中更新千次播放收入时改 rpm。加了新人想要头像：在 pics 里写维基共享资源的文件名，再跑 scripts/creator_pics.py。",
+ "rpm_src": [
+  "AIR Media-Tech, 300 channels, May 2025 to May 2026",
+  "https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels"
+ ],
+ "rpm_doc": "美元 / 千次长视频播放，已扣 YouTube 分成：[25 分位, 中位数, 75 分位]，来自 300 个频道的后台数据。页面用的区间是中位数和两头各取几何平均。",
+ "rpm": {
+  "ent": [
+   0.88,
+   2.43,
+   5.02
+  ],
+  "kids": [
+   0.16,
+   0.33,
+   0.88
+  ],
+  "game": [
+   0.7,
+   2.05,
+   3.62
+  ],
+  "tech": [
+   0.7,
+   2.33,
+   3.71
+  ],
+  "sci": [
+   2.31,
+   4.86,
+   10.22
+  ],
+  "edu": [
+   2.31,
+   4.86,
+   10.22
+  ],
+  "food": [
+   1.5,
+   2.25,
+   3.11
+  ],
+  "travel": [
+   1.77,
+   2.98,
+   5.24
+  ],
+  "vlog": [
+   1.77,
+   2.98,
+   5.24
+  ],
+  "beauty": [
+   1.77,
+   2.98,
+   5.24
+  ],
+  "pet": [
+   1.77,
+   2.98,
+   5.24
+  ],
+  "comedy": [
+   0.88,
+   2.43,
+   5.02
+  ],
+  "talk": [
+   0.88,
+   2.43,
+   5.02
+  ],
+  "news": [
+   1.79,
+   2.6,
+   3.62
+  ],
+  "biz": [
+   0.73,
+   2.01,
+   5.17
+  ],
+  "music": [
+   1.35,
+   2.28,
+   4.16
+  ],
+  "sport": [
+   0.72,
+   1.23,
+   1.53
+  ],
+  "car": [
+   3.17,
+   5.69,
+   9.81
+  ],
+  "film": [
+   0.88,
+   2.43,
+   5.02
+  ]
+ },
+ "region": {
+  "doc": "主要观众所在地的广告单价折扣，自己定的粗略系数；英语和中文频道不打折。AIR 的广告单价：美国 14.67 美元，印度 0.74 美元。",
+  "0.6": [
+   "ES",
+   "AR",
+   "UY",
+   "CL",
+   "SV",
+   "MX",
+   "BR"
+  ],
+  "0.4": [
+   "TR"
+  ],
+  "0.3": [
+   "ID",
+   "PH",
+   "IN"
+  ]
+ },
+ "format": {
+  "doc": "短视频占播放量的比例 [少, 多]；短视频千次收入约为长视频的 3% 到 14%（AIR，274 个频道）。",
+  "L": [
+   0.0,
+   0.3
+  ],
+  "M": [
+   0.4,
+   0.75
+  ],
+  "S": [
+   0.85,
+   0.97
+  ],
+  "shorts": [
+   0.03,
+   0.14
+  ]
+ },
+ "youtube": [
+  [
+   "en",
+   "MrBeast",
+   "MrBeast",
+   "MrBeast",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Vlad and Niki",
+   "Vlad and Niki",
+   "Vlad and Niki",
+   "kids",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Stokes Twins",
+   "Stokes Twins",
+   "Stokes Twins 双胞胎",
+   "ent",
+   "US",
+   "en",
+   "S"
+  ],
+  [
+   "en",
+   "Kids Diana Show",
+   "Kids Diana Show",
+   "Kids Diana Show",
+   "kids",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Alejo Igoa",
+   "Alejo Igoa",
+   "Alejo Igoa",
+   "ent",
+   "AR",
+   "es",
+   "S"
+  ],
+  [
+   "en",
+   "PewDiePie",
+   "PewDiePie",
+   "PewDiePie",
+   "vlog",
+   "SE",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Topper Guild",
+   "Topper Guild",
+   "Topper Guild",
+   "ent",
+   "US",
+   "en",
+   "S"
+  ],
+  [
+   "en",
+   "Mark Rober",
+   "Mark Rober",
+   "Mark Rober",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Fede Vigevani",
+   "Fede Vigevani",
+   "Fede Vigevani",
+   "ent",
+   "UY",
+   "es",
+   "M"
+  ],
+  [
+   "en",
+   "IShowSpeed",
+   "IShowSpeed",
+   "IShowSpeed 甲亢哥",
+   "vlog",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Dude Perfect",
+   "Dude Perfect",
+   "Dude Perfect",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Mikecrack",
+   "Mikecrack",
+   "Mikecrack",
+   "game",
+   "ES",
+   "es",
+   "L"
+  ],
+  [
+   "en",
+   "Germán Garmendia",
+   "HolaSoyGerman",
+   "HolaSoyGerman",
+   "comedy",
+   "CL",
+   "es",
+   "L"
+  ],
+  [
+   "en",
+   "Jess No Limit",
+   "Jess No Limit",
+   "Jess No Limit",
+   "game",
+   "ID",
+   "id",
+   "M"
+  ],
+  [
+   "en",
+   "Luccas Neto",
+   "Luccas Neto",
+   "Luccas Neto",
+   "kids",
+   "BR",
+   "pt",
+   "L"
+  ],
+  [
+   "en",
+   "Fernanfloo",
+   "Fernanfloo",
+   "Fernanfloo",
+   "game",
+   "SV",
+   "es",
+   "L"
+  ],
+  [
+   "en",
+   "Nick DiGiovanni",
+   "Nick DiGiovanni",
+   "Nick DiGiovanni",
+   "food",
+   "US",
+   "en",
+   "S"
+  ],
+  [
+   "en",
+   "Felipe Neto",
+   "Felipe Neto",
+   "Felipe Neto",
+   "vlog",
+   "BR",
+   "pt",
+   "L"
+  ],
+  [
+   "en",
+   "Luisito Comunica",
+   "Luisito Comunica",
+   "Luisito Comunica",
+   "travel",
+   "MX",
+   "es",
+   "L"
+  ],
+  [
+   "en",
+   "Whindersson Nunes",
+   "Whindersson Nunes",
+   "Whindersson Nunes",
+   "comedy",
+   "BR",
+   "pt",
+   "L"
+  ],
+  [
+   "en",
+   "Zach King",
+   "Zach King",
+   "Zach King",
+   "ent",
+   "US",
+   "en",
+   "S"
+  ],
+  [
+   "en",
+   "Brent Rivera",
+   "Brent Rivera",
+   "Brent Rivera",
+   "ent",
+   "US",
+   "en",
+   "S"
+  ],
+  [
+   "en",
+   "El Rubius",
+   "elrubiusOMG",
+   "elrubiusOMG",
+   "game",
+   "ES",
+   "es",
+   "L"
+  ],
+  [
+   "en",
+   "Ryan's World",
+   "Ryan's World",
+   "Ryan's World",
+   "kids",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Markiplier",
+   "Markiplier",
+   "Markiplier",
+   "game",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Jordan Matter",
+   "Jordan Matter",
+   "Jordan Matter",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "SSSniperWolf",
+   "SSSniperWolf",
+   "SSSniperWolf",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Vegetta777",
+   "Vegetta777",
+   "Vegetta777",
+   "game",
+   "ES",
+   "es",
+   "L"
+  ],
+  [
+   "en",
+   "Atta Halilintar",
+   "Atta Halilintar",
+   "Atta Halilintar",
+   "vlog",
+   "ID",
+   "id",
+   "M"
+  ],
+  [
+   "en",
+   "Smosh",
+   "Smosh",
+   "Smosh",
+   "comedy",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Tibo InShape",
+   "Tibo InShape",
+   "Tibo InShape",
+   "sport",
+   "FR",
+   "fr",
+   "S"
+  ],
+  [
+   "en",
+   "Bhuvan Bam",
+   "BB Ki Vines",
+   "BB Ki Vines",
+   "comedy",
+   "IN",
+   "hi",
+   "L"
+  ],
+  [
+   "en",
+   "Kurzgesagt",
+   "Kurzgesagt",
+   "Kurzgesagt",
+   "sci",
+   "DE",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Aphmau",
+   "Aphmau",
+   "Aphmau",
+   "game",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Deddy Corbuzier",
+   "Deddy Corbuzier",
+   "Deddy Corbuzier",
+   "vlog",
+   "ID",
+   "id",
+   "L"
+  ],
+  [
+   "en",
+   "CoryxKenshin",
+   "CoryxKenshin",
+   "CoryxKenshin",
+   "game",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Unbox Therapy",
+   "Unbox Therapy",
+   "Unbox Therapy",
+   "tech",
+   "CA",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Ryan Trahan",
+   "Ryan Trahan",
+   "Ryan Trahan",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "James Charles",
+   "James Charles",
+   "James Charles",
+   "beauty",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Logan Paul",
+   "Logan Paul",
+   "Logan Paul",
+   "vlog",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Ninja (gamer)",
+   "Ninja",
+   "Ninja",
+   "game",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Mrwhosetheboss",
+   "Mrwhosetheboss",
+   "Mrwhosetheboss",
+   "tech",
+   "GB",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Ms. Rachel",
+   "Ms Rachel",
+   "Ms Rachel",
+   "kids",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Derek Muller",
+   "Veritasium",
+   "Veritasium 真理元素",
+   "sci",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Joe Rogan",
+   "PowerfulJRE (Joe Rogan)",
+   "Joe Rogan 播客",
+   "talk",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Jake Paul",
+   "Jake Paul",
+   "Jake Paul",
+   "vlog",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Marques Brownlee",
+   "Marques Brownlee",
+   "Marques Brownlee（MKBHD）",
+   "tech",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Squeezie",
+   "Squeezie",
+   "Squeezie",
+   "ent",
+   "FR",
+   "fr",
+   "L"
+  ],
+  [
+   "en",
+   "Airrack",
+   "Airrack",
+   "Airrack",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Rhett & Link",
+   "Good Mythical Morning",
+   "Good Mythical Morning",
+   "ent",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Ruhi Çenet",
+   "Ruhi Çenet",
+   "Ruhi Çenet",
+   "travel",
+   "TR",
+   "tr",
+   "M"
+  ],
+  [
+   "en",
+   "Steven Bartlett (businessman)",
+   "The Diary of a CEO",
+   "The Diary of a CEO",
+   "talk",
+   "GB",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "MoistCr1tikal",
+   "penguinz0",
+   "penguinz0",
+   "vlog",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "HowToBasic",
+   "HowToBasic",
+   "HowToBasic",
+   "comedy",
+   "AU",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Enes Batur",
+   "Enes Batur",
+   "Enes Batur",
+   "game",
+   "TR",
+   "tr",
+   "L"
+  ],
+  [
+   "en",
+   "David Dobrik",
+   "David Dobrik",
+   "David Dobrik",
+   "vlog",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Linus Sebastian",
+   "Linus Tech Tips",
+   "Linus Tech Tips",
+   "tech",
+   "CA",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Liza Koshy",
+   "Liza Koshy",
+   "Liza Koshy",
+   "comedy",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Sam and Colby",
+   "Sam and Colby",
+   "Sam and Colby",
+   "ent",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Jeffree Star",
+   "Jeffree Star",
+   "Jeffree Star",
+   "beauty",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Nikkie de Jager",
+   "NikkieTutorials",
+   "NikkieTutorials",
+   "beauty",
+   "NL",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "The Slow Mo Guys",
+   "The Slow Mo Guys",
+   "The Slow Mo Guys",
+   "sci",
+   "GB",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Cyprien Iov",
+   "Cyprien",
+   "Cyprien",
+   "comedy",
+   "FR",
+   "fr",
+   "L"
+  ],
+  [
+   "en",
+   "Lilly Singh",
+   "Lilly Singh",
+   "Lilly Singh",
+   "comedy",
+   "CA",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "TheRadBrad",
+   "TheRadBrad",
+   "TheRadBrad",
+   "game",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Nas Daily",
+   "Nas Daily",
+   "Nas Daily",
+   "travel",
+   "IL",
+   "en",
+   "S"
+  ],
+  [
+   "en",
+   "Casey Neistat",
+   "Casey Neistat",
+   "Casey Neistat",
+   "vlog",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Best Ever Food Review Show",
+   "Best Ever Food Review Show",
+   "Best Ever Food Review Show",
+   "food",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Emma Chamberlain",
+   "Emma Chamberlain",
+   "Emma Chamberlain",
+   "vlog",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Destin Sandlin",
+   "SmarterEveryDay",
+   "SmarterEveryDay",
+   "sci",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Mark Wiens",
+   "Mark Wiens",
+   "Mark Wiens",
+   "food",
+   "TH",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "NileRed",
+   "NileRed",
+   "NileRed",
+   "sci",
+   "CA",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "WhistlinDiesel",
+   "WhistlinDiesel",
+   "WhistlinDiesel",
+   "car",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Nigel Ng",
+   "Uncle Roger (Nigel Ng)",
+   "Uncle Roger 罗杰叔叔",
+   "comedy",
+   "MY",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Binging with Babish",
+   "Binging with Babish",
+   "Binging with Babish",
+   "food",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Joshua Weissman",
+   "Joshua Weissman",
+   "Joshua Weissman",
+   "food",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Yes Theory",
+   "Yes Theory",
+   "Yes Theory",
+   "travel",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Kai Cenat",
+   "Kai Cenat",
+   "Kai Cenat",
+   "vlog",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Drew Binsky",
+   "Drew Binsky",
+   "Drew Binsky",
+   "travel",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Johnny Harris (journalist)",
+   "Johnny Harris",
+   "Johnny Harris",
+   "news",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "CGP Grey",
+   "CGP Grey",
+   "CGP Grey",
+   "sci",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Jynxzi",
+   "Jynxzi",
+   "Jynxzi",
+   "game",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Tom Scott (presenter)",
+   "Tom Scott",
+   "Tom Scott",
+   "sci",
+   "GB",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "H3h3Productions",
+   "h3h3Productions",
+   "h3h3Productions",
+   "comedy",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Graham Stephan",
+   "Graham Stephan",
+   "Graham Stephan",
+   "biz",
+   "US",
+   "en",
+   "M"
+  ],
+  [
+   "en",
+   "Doug DeMuro",
+   "Doug DeMuro",
+   "Doug DeMuro",
+   "car",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Gronkh",
+   "Gronkh",
+   "Gronkh",
+   "game",
+   "DE",
+   "de",
+   "L"
+  ],
+  [
+   "en",
+   "Lex Fridman",
+   "Lex Fridman",
+   "Lex Fridman",
+   "talk",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Coffeezilla",
+   "Coffeezilla",
+   "Coffeezilla",
+   "biz",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "William Osman",
+   "William Osman",
+   "William Osman",
+   "sci",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "XQc",
+   "xQc",
+   "xQc",
+   "game",
+   "CA",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Kevin Paffrath",
+   "Meet Kevin",
+   "Meet Kevin",
+   "biz",
+   "US",
+   "en",
+   "L"
+  ],
+  [
+   "en",
+   "Li Ziqi (vlogger)",
+   "Li Ziqi",
+   "李子柒",
+   "food",
+   "CN",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "奇軒Tricking",
+   "Chi Hsuan Tricking",
+   "奇轩Tricking",
+   "sport",
+   "TW",
+   "zh",
+   "S"
+  ],
+  [
+   "zh",
+   "老高",
+   "Mr & Mrs Gao",
+   "老高与小茉",
+   "talk",
+   "SG",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "葉式特工 Yes Ranger",
+   "Yes Ranger",
+   "叶式特工",
+   "comedy",
+   "TW",
+   "zh",
+   "S"
+  ],
+  [
+   "zh",
+   "Pan Piano",
+   "Pan Piano",
+   "Pan Piano",
+   "music",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "黄明志",
+   "Namewee",
+   "黄明志 Namewee",
+   "music",
+   "MY",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "這群人",
+   "TGOP",
+   "这群人 TGOP",
+   "comedy",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "阿神",
+   "A-Shen",
+   "阿神",
+   "game",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "阿滴 (YouTube頻道)",
+   "Ray Du English",
+   "阿滴英文",
+   "edu",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "Joeman",
+   "Joeman",
+   "Joeman",
+   "vlog",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "蔡阿嘎",
+   "Tsai A-Ga",
+   "蔡阿嘎",
+   "comedy",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "Andy老師",
+   "Andy Wang",
+   "Andy老师 王崇睿",
+   "edu",
+   "TW",
+   "zh",
+   "S"
+  ],
+  [
+   "zh",
+   "黃氏兄弟",
+   "Huang Brothers",
+   "黄氏兄弟",
+   "ent",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "酷 (YouTuber)",
+   "Ku's Dream",
+   "酷的梦",
+   "vlog",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "木曜4超玩",
+   "Muyao 4 Super Play",
+   "木曜4超玩",
+   "ent",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "眾量級",
+   "CROWD",
+   "众量级",
+   "vlog",
+   "TW",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "千千",
+   "Chien-Chien",
+   "千千进食中",
+   "food",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "有感筆電",
+   "Daptoper",
+   "有感笔电",
+   "game",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "HOOK (YouTuber)",
+   "HOOK",
+   "HOOK",
+   "edu",
+   "TW",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "六指淵",
+   "Howwork X",
+   "六指渊",
+   "tech",
+   "TW",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "人生肥宅x尊",
+   "Zun",
+   "人生肥宅x尊",
+   "ent",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "The DoDo Men",
+   "The DoDo Men",
+   "嘟嘟人",
+   "travel",
+   "TW",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "77老大",
+   "77 Laoda",
+   "77老大",
+   "sport",
+   "TW",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "張志祺",
+   "Shasha77",
+   "志祺七七",
+   "news",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "啾啾鞋",
+   "Chuchushoe",
+   "啾啾鞋",
+   "edu",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "Cheap",
+   "Cheap",
+   "Cheap",
+   "edu",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "黃阿瑪的後宮生活",
+   "Fumeancats",
+   "黄阿玛的后宫生活",
+   "pet",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "How How",
+   "HowFun",
+   "HowHow",
+   "comedy",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "滴妹",
+   "Crown Du",
+   "滴妹",
+   "vlog",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "安啾咪",
+   "Anchiumi",
+   "安啾咪",
+   "vlog",
+   "TW",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "魚乾 (YouTuber)",
+   "Yugan",
+   "鱼干",
+   "vlog",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "馬田 (YouTuber)",
+   "Dim Cook Guide",
+   "点 Cook Guide 马田",
+   "food",
+   "HK",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "托哥",
+   "Torres Pit",
+   "托哥",
+   "travel",
+   "HK",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "菜喳",
+   "Tsaicha",
+   "菜喳",
+   "game",
+   "TW",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "笑波子",
+   "Siu Bo Zi",
+   "笑波子",
+   "game",
+   "HK",
+   "zh",
+   "M"
+  ],
+  [
+   "zh",
+   "大J",
+   "JASON",
+   "大J",
+   "vlog",
+   "HK",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "影视飓风",
+   "MediaStorm",
+   "影视飓风",
+   "tech",
+   "CN",
+   "zh",
+   "L"
+  ],
+  [
+   "zh",
+   "Ming仔",
+   "Mingjai14",
+   "Ming仔",
+   "travel",
+   "HK",
+   "zh",
+   "L"
+  ]
+ ],
+ "check": {
+  "doc": "Linus Tech Tips 公开的高峰数字，用来验证算法",
+  "views": 60000000.0,
+  "low": 120000,
+  "high": 150000,
+  "url": "https://www.dexerto.com/youtube/linus-tech-tips-reveals-how-much-they-make-from-youtube-ads-3290406/"
+ },
+ "disclosed_yt": [
+  {
+   "who_zh": "MrBeast",
+   "who_en": "MrBeast",
+   "zh": "一条《鱿鱼游戏》视频累计 370 万美元，10 亿多次播放",
+   "en": "$3.7M in all from one video (Squid Game), over a billion views",
+   "when_zh": "2021 年发布至 2026 年 12 月",
+   "when_en": "2021 to December 2026",
+   "by_zh": "本人晒出的后台截图",
+   "by_en": "Own studio screenshot",
+   "url": "https://www.tubefilter.com/2026/12/28/mrbeast-squid-game-video-rpm-profit",
+   "src": "Tubefilter"
+  },
+  {
+   "who_zh": "Linus Tech Tips",
+   "who_en": "Linus Tech Tips",
+   "zh": "广告分成历年累计约 2,600 万美元，约占公司收入一成",
+   "en": "About $26M of ad income over the years, some 10% of company revenue",
+   "when_zh": "截至 2025 年 12 月",
+   "when_en": "To December 2025",
+   "by_zh": "本人在视频里说",
+   "by_en": "Said in a video",
+   "url": "https://www.dexerto.com/youtube/linus-tech-tips-reveals-how-much-they-make-from-youtube-ads-3290406/",
+   "src": "Dexerto"
+  },
+  {
+   "who_zh": "Linus Tech Tips",
+   "who_en": "Linus Tech Tips",
+   "zh": "最高时每月 12 万到 15 万美元，约 6,000 万次播放",
+   "en": "$120K–150K a month at the peak, about 60M views",
+   "when_zh": "2025 年 12 月说的",
+   "when_en": "Said in December 2025",
+   "by_zh": "本人在视频里说",
+   "by_en": "Said in a video",
+   "url": "https://www.dexerto.com/youtube/linus-tech-tips-reveals-how-much-they-make-from-youtube-ads-3290406/",
+   "src": "Dexerto"
+  },
+  {
+   "who_zh": "阿滴英文",
+   "who_en": "Ray Du English",
+   "zh": "公司每月营收约 80 万新台币，含杂志和课程",
+   "en": "Company revenue about NT$800K a month, with magazine and courses",
+   "when_zh": "2020 年",
+   "when_en": "2020",
+   "by_zh": "本人接受采访",
+   "by_en": "Interview",
+   "url": "https://www.mirrormedia.mg/story/20200909edi036",
+   "src": "镜周刊 Mirror Media"
+  },
+  {
+   "who_zh": "MrBeast",
+   "who_en": "MrBeast",
+   "zh": "3 亿美元",
+   "en": "$300M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  },
+  {
+   "who_zh": "Dhar Mann",
+   "who_en": "Dhar Mann",
+   "zh": "6,500 万美元",
+   "en": "$65M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  },
+  {
+   "who_zh": "Steven Bartlett",
+   "who_en": "Steven Bartlett",
+   "zh": "5,200 万美元",
+   "en": "$52M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  },
+  {
+   "who_zh": "Markiplier",
+   "who_en": "Markiplier",
+   "zh": "3,800 万美元",
+   "en": "$38M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  },
+  {
+   "who_zh": "Rhett & Link",
+   "who_en": "Rhett & Link",
+   "zh": "3,700 万美元",
+   "en": "$37M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  },
+  {
+   "who_zh": "Mark Rober",
+   "who_en": "Mark Rober",
+   "zh": "3,000 万美元",
+   "en": "$30M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  },
+  {
+   "who_zh": "IShowSpeed",
+   "who_en": "IShowSpeed",
+   "zh": "3,000 万美元",
+   "en": "$30M",
+   "when_zh": "2025 到 2026 年，一年",
+   "when_en": "A year, 2025 to 2026",
+   "by_zh": "福布斯估算，含公司、赞助、带货",
+   "by_en": "Forbes estimate, all businesses",
+   "url": "https://www.tubefilter.com/2026/06/23/forbes-top-50-creators-2026-1-billion/",
+   "src": "Forbes / Tubefilter"
+  }
+ ],
+ "disclosed_x": [
+  {
+   "who_zh": "MrBeast",
+   "who_en": "MrBeast",
+   "zh": "一条视频 26.4 万美元，1.56 亿次曝光",
+   "en": "$263,655 from one video, 156M impressions",
+   "when_zh": "2024 年 1 月",
+   "when_en": "January 2024",
+   "by_zh": "本人晒出的截图",
+   "by_en": "Own screenshot",
+   "url": "https://techcrunch.com/2024/01/22/mrbeast-made-263k-from-a-video-on-x-but-calls-the-payout-a-bit-of-a-facade/",
+   "src": "TechCrunch"
+  },
+  {
+   "who_zh": "Brian Krassenstein",
+   "who_en": "Brian Krassenstein",
+   "zh": "24,305 美元",
+   "en": "$24,305",
+   "when_zh": "2023 年 2 月到 7 月累计",
+   "when_en": "February to July 2023",
+   "by_zh": "本人晒出的收款通知",
+   "by_en": "Own payout notice",
+   "url": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
+   "src": "TechCrunch"
+  },
+  {
+   "who_zh": "Andrew Tate",
+   "who_en": "Andrew Tate",
+   "zh": "20,379 美元",
+   "en": "$20,379",
+   "when_zh": "2023 年 2 月到 7 月累计",
+   "when_en": "February to July 2023",
+   "by_zh": "本人晒出的收款通知",
+   "by_en": "Own payout notice",
+   "url": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
+   "src": "TechCrunch"
+  },
+  {
+   "who_zh": "Benny Johnson",
+   "who_en": "Benny Johnson",
+   "zh": "9,546 美元",
+   "en": "$9,546",
+   "when_zh": "2023 年 2 月到 7 月累计",
+   "when_en": "February to July 2023",
+   "by_zh": "本人晒出的收款通知",
+   "by_en": "Own payout notice",
+   "url": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
+   "src": "TechCrunch"
+  },
+  {
+   "who_zh": "Ashley St. Clair",
+   "who_en": "Ashley St. Clair",
+   "zh": "7,153 美元",
+   "en": "$7,153",
+   "when_zh": "2023 年 2 月到 7 月累计",
+   "when_en": "February to July 2023",
+   "by_zh": "本人晒出的收款通知",
+   "by_en": "Own payout notice",
+   "url": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
+   "src": "TechCrunch"
+  },
+  {
+   "who_zh": "SK",
+   "who_en": "SK",
+   "zh": "2,236 美元",
+   "en": "$2,236",
+   "when_zh": "2023 年 2 月到 7 月累计",
+   "when_en": "February to July 2023",
+   "by_zh": "本人晒出的收款通知",
+   "by_en": "Own payout notice",
+   "url": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
+   "src": "TechCrunch"
+  },
+  {
+   "who_zh": "ClimbX 创始人",
+   "who_en": "Founder of ClimbX",
+   "zh": "14 天 856 美元，69.8 万次认证曝光",
+   "en": "$856 for 14 days, 698K verified impressions",
+   "when_zh": "2026 年 9 月",
+   "when_en": "September 2026",
+   "by_zh": "本人文章；此人出售 X 运营工具",
+   "by_en": "Own article; sells an X growth tool",
+   "url": "https://climbx.so/blog/how-much-does-x-original-content-rewards-pay",
+   "src": "ClimbX"
+  }
+ ],
+ "x_fit": [
+  [
+   0.23,
+   447.2,
+   "SK",
+   2236
+  ],
+  [
+   0.75,
+   4861.0,
+   "Brian Krassenstein",
+   24305
+  ],
+  [
+   0.71,
+   1430.6,
+   "Ashley St. Clair",
+   7153
+  ],
+  [
+   1.7,
+   1909.2,
+   "Benny Johnson",
+   9546
+  ],
+  [
+   7,
+   4075.8,
+   "Andrew Tate",
+   20379
+  ]
+ ],
+ "x_src": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
+ "x_src2": "https://www.salon.com/2023/07/15/twitters-new-revenue-sharing-program-benefits-blue",
+ "x": [
+  {
+   "h": "elonmusk",
+   "en": "Elon Musk",
+   "zh": "埃隆·马斯克",
+   "t": "tech",
+   "l": "en",
+   "e": 0,
+   "q": "Q317521",
+   "no_zh": "平台老板",
+   "no_en": "Owns the platform"
+  },
+  {
+   "h": "MrBeast",
+   "en": "MrBeast",
+   "zh": "MrBeast",
+   "t": "ent",
+   "l": "en",
+   "e": 1,
+   "q": "Q57618112"
+  },
+  {
+   "h": "FabrizioRomano",
+   "en": "Fabrizio Romano",
+   "zh": "法布里齐奥·罗马诺",
+   "t": "sport",
+   "l": "en",
+   "e": 1,
+   "q": "Q105064384",
+   "n": [
+    "2026-12-31",
+    29157914
+   ],
+   "s": "https://www.blinkfire.com/publisher/person/psn_15967839525/fabrizio-romano"
+  },
+  {
+   "h": "cz_binance",
+   "en": "CZ (Changpeng Zhao)",
+   "zh": "CZ 赵长鹏",
+   "t": "crypto",
+   "l": "en",
+   "e": 0,
+   "q": "Q52714313",
+   "n": [
+    "2026-11-10",
+    13000000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 541858,
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "AdamSchefter",
+   "en": "Adam Schefter",
+   "zh": "Adam Schefter",
+   "t": "sport",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2025-11-05",
+    11600000
+   ],
+   "s": "https://www.favikon.com/blog/top-x-influencers-us"
+  },
+  {
+   "h": "VitalikButerin",
+   "en": "Vitalik Buterin",
+   "zh": "V 神 Vitalik Buterin",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    7900000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 295396
+  },
+  {
+   "h": "sama",
+   "en": "Sam Altman",
+   "zh": "Sam Altman 奥特曼",
+   "t": "tech",
+   "l": "en",
+   "e": 0,
+   "q": "Q7407093",
+   "n": [
+    "2026-12-04",
+    6487245
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x",
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "MKBHD",
+   "en": "Marques Brownlee",
+   "zh": "Marques Brownlee（MKBHD）",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "q": "Q15994958"
+  },
+  {
+   "h": "lexfridman",
+   "en": "Lex Fridman",
+   "zh": "Lex Fridman",
+   "t": "talk",
+   "l": "en",
+   "e": 1,
+   "q": "Q76448707",
+   "n": [
+    "2026-12-04",
+    5598888
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "paulg",
+   "en": "Paul Graham",
+   "zh": "Paul Graham",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "q": "Q92650",
+   "n": [
+    "2026-11-05",
+    5400000
+   ],
+   "s": "https://pasqualepillitteri.it/en/news/3633/ai-x-twitter-accounts-to-follow-2026"
+  },
+  {
+   "h": "saylor",
+   "en": "Michael Saylor",
+   "zh": "Michael Saylor",
+   "t": "crypto",
+   "l": "en",
+   "e": 0,
+   "n": [
+    "2026-11-10",
+    5200000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 574451,
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "HIDEO_KOJIMA_EN",
+   "en": "Hideo Kojima",
+   "zh": "小岛秀夫",
+   "t": "game",
+   "l": "en",
+   "e": 1,
+   "q": "Q315577"
+  },
+  {
+   "h": "karpathy",
+   "en": "Andrej Karpathy",
+   "zh": "Andrej Karpathy",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "q": "Q56037405",
+   "n": [
+    "2026-12-04",
+    4500827
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "justinsuntron",
+   "en": "Justin Sun",
+   "zh": "孙宇晨（英文号）",
+   "t": "crypto",
+   "l": "en",
+   "e": 0,
+   "q": "Q30948807",
+   "n": [
+    "2026-11-10",
+    4300000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 292393,
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "ID_AA_Carmack",
+   "en": "John Carmack",
+   "zh": "John Carmack",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-12-04",
+    4109110
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "brian_armstrong",
+   "en": "Brian Armstrong",
+   "zh": "Brian Armstrong",
+   "t": "crypto",
+   "l": "en",
+   "e": 0,
+   "n": [
+    "2026-11-10",
+    4000000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 135701,
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "ishowspeedsui",
+   "en": "IShowSpeed",
+   "zh": "IShowSpeed 甲亢哥",
+   "t": "ent",
+   "l": "en",
+   "e": 1,
+   "q": "Q114834007",
+   "n": [
+    "2025-11-05",
+    3800000
+   ],
+   "s": "https://www.favikon.com/blog/top-x-influencers-us"
+  },
+  {
+   "h": "AltcoinDaily",
+   "en": "Altcoin Daily",
+   "zh": "Altcoin Daily",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    2600000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 85953
+  },
+  {
+   "h": "APompliano",
+   "en": "Anthony Pompliano",
+   "zh": "Anthony Pompliano",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    2400000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 77736
+  },
+  {
+   "h": "100trillionUSD",
+   "en": "PlanB",
+   "zh": "PlanB",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    2200000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 296279
+  },
+  {
+   "h": "balajis",
+   "en": "Balaji Srinivasan",
+   "zh": "Balaji Srinivasan",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "q": "Q87684934",
+   "n": [
+    "2026-11-14",
+    2200000
+   ],
+   "s": "https://surgence.io/blog/crypto-influencers"
+  },
+  {
+   "h": "AndrewYNg",
+   "en": "Andrew Ng",
+   "zh": "吴恩达 Andrew Ng",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-12-04",
+    2000324
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "demishassabis",
+   "en": "Demis Hassabis",
+   "zh": "Demis Hassabis",
+   "t": "tech",
+   "l": "en",
+   "e": 0,
+   "q": "Q3022141",
+   "n": [
+    "2026-12-04",
+    1972332
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x",
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "MMCrypto",
+   "en": "MMCrypto",
+   "zh": "MMCrypto",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1800000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 93236
+  },
+  {
+   "h": "cryptorover",
+   "en": "Crypto Rover",
+   "zh": "Crypto Rover",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1600000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 111916
+  },
+  {
+   "h": "RaoulGMI",
+   "en": "Raoul Pal",
+   "zh": "Raoul Pal",
+   "t": "biz",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1500000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 105730
+  },
+  {
+   "h": "PeterLBrandt",
+   "en": "Peter Brandt",
+   "zh": "Peter Brandt",
+   "t": "biz",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1400000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 60701
+  },
+  {
+   "h": "danheld",
+   "en": "Dan Held",
+   "zh": "Dan Held",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1300000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 41879
+  },
+  {
+   "h": "cobie",
+   "en": "Cobie",
+   "zh": "Cobie",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1200000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 384669
+  },
+  {
+   "h": "ylecun",
+   "en": "Yann LeCun",
+   "zh": "杨立昆 Yann LeCun",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "q": "Q3571662",
+   "n": [
+    "2026-07-10",
+    1144073
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "coinbureau",
+   "en": "Coin Bureau",
+   "zh": "Coin Bureau",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1100000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 41981
+  },
+  {
+   "h": "FearedBuck",
+   "en": "FearBuck",
+   "zh": "FearBuck",
+   "t": "ent",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2025-11-05",
+    1100000
+   ],
+   "s": "https://www.favikon.com/blog/top-x-influencers-us"
+  },
+  {
+   "h": "scottmelker",
+   "en": "Scott Melker",
+   "zh": "Scott Melker",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    1100000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 34155
+  },
+  {
+   "h": "elliotrades",
+   "en": "EllioTrades",
+   "zh": "EllioTrades",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    926000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 54465
+  },
+  {
+   "h": "CryptoCred",
+   "en": "Cred",
+   "zh": "Cred",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    834000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 123531
+  },
+  {
+   "h": "CryptoMichNL",
+   "en": "Michaël van de Poppe",
+   "zh": "Michaël van de Poppe",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    823000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 34041
+  },
+  {
+   "h": "CryptoHayes",
+   "en": "Arthur Hayes",
+   "zh": "Arthur Hayes",
+   "t": "crypto",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-10",
+    815000
+   ],
+   "s": "https://flexe.io/blog/crypto-influencers-guide/",
+   "v": 105491
+  },
+  {
+   "h": "garrytan",
+   "en": "Garry Tan",
+   "zh": "Garry Tan",
+   "t": "tech",
+   "l": "en",
+   "e": 0,
+   "q": "Q23417057",
+   "n": [
+    "2026-07-10",
+    779149
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857",
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "fchollet",
+   "en": "François Chollet",
+   "zh": "François Chollet",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-23",
+    760000
+   ],
+   "s": "https://clickstrike.com/blog/ai-accounts-to-follow-on-x/"
+  },
+  {
+   "h": "rasbt",
+   "en": "Sebastian Raschka",
+   "zh": "Sebastian Raschka",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-23",
+    542000
+   ],
+   "s": "https://clickstrike.com/blog/ai-accounts-to-follow-on-x/"
+  },
+  {
+   "h": "emollick",
+   "en": "Ethan Mollick",
+   "zh": "Ethan Mollick",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-12-04",
+    432752
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "dwarkesh_sp",
+   "en": "Dwarkesh Patel",
+   "zh": "Dwarkesh Patel",
+   "t": "talk",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-11-23",
+    291000
+   ],
+   "s": "https://clickstrike.com/blog/ai-accounts-to-follow-on-x/"
+  },
+  {
+   "h": "simonw",
+   "en": "Simon Willison",
+   "zh": "Simon Willison",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-12-04",
+    265111
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "swyx",
+   "en": "Shawn Wang (swyx)",
+   "zh": "swyx",
+   "t": "tech",
+   "l": "en",
+   "e": 1,
+   "n": [
+    "2026-12-04",
+    218962
+   ],
+   "s": "https://weirapp.io/blog/best-ai-accounts-on-x"
+  },
+  {
+   "h": "Rumoreconomy",
+   "en": "Rumoreconomy",
+   "zh": "Rumoreconomy",
+   "t": "biz",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-09-09",
+    938034
+   ],
+   "s": "https://brisklore.com/zh/chinese-big-accounts-on-x/"
+  },
+  {
+   "h": "sunyuchentron",
+   "en": "Justin Sun (Chinese)",
+   "zh": "孙宇晨",
+   "t": "crypto",
+   "l": "zh",
+   "e": 0,
+   "n": [
+    "2026-09-09",
+    638274
+   ],
+   "s": "https://brisklore.com/zh/chinese-big-accounts-on-x/",
+   "no_zh": "企业负责人",
+   "no_en": "Runs a company"
+  },
+  {
+   "h": "fxtrader",
+   "en": "fxtrader",
+   "zh": "fxtrader",
+   "t": "biz",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-09-09",
+    404986
+   ],
+   "s": "https://brisklore.com/zh/chinese-big-accounts-on-x/"
+  },
+  {
+   "h": "realBingbingFan",
+   "en": "Fan Bingbing",
+   "zh": "范冰冰",
+   "t": "film",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-09-09",
+    384136
+   ],
+   "s": "https://brisklore.com/zh/chinese-big-accounts-on-x/"
+  },
+  {
+   "h": "yifaer_chen",
+   "en": "Chen Yifa'er",
+   "zh": "陈一发儿",
+   "t": "vlog",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-09-09",
+    264098
+   ],
+   "s": "https://brisklore.com/zh/chinese-big-accounts-on-x/"
+  },
+  {
+   "h": "dotey",
+   "en": "Baoyu",
+   "zh": "宝玉",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    214553
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "ruanyf",
+   "en": "Ruan Yifeng",
+   "zh": "阮一峰",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    198977
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "oran_ge",
+   "en": "Orange AI",
+   "zh": "Orange AI",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    170533
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "waylybaye",
+   "en": "Baye",
+   "zh": "Baye",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    158294
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "dingyi",
+   "en": "Ding",
+   "zh": "Ding",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    151205
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "op7418",
+   "en": "Guizang",
+   "zh": "歸藏",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    144288
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "HiTw93",
+   "en": "Tw93",
+   "zh": "Tw93",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    141827
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "yangyi",
+   "en": "Yangyi",
+   "zh": "Yangyi",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    122284
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "bearliu",
+   "en": "Bear Liu",
+   "zh": "Bear Liu",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    115339
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "DashHuang",
+   "en": "Dash",
+   "zh": "Dash",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    113575
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "tualatrix",
+   "en": "Tualatrix",
+   "zh": "图拉鼎",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    108450
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "vista8",
+   "en": "Xiangyang Qiaomu",
+   "zh": "向阳乔木",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    107140
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "xiaohu",
+   "en": "Xiaohu",
+   "zh": "小互",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    105522
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  },
+  {
+   "h": "lxfater",
+   "en": "Tiechui Ren",
+   "zh": "铁锤人",
+   "t": "tech",
+   "l": "zh",
+   "e": 1,
+   "n": [
+    "2026-07-10",
+    101200
+   ],
+   "s": "https://www.chaincatcher.com/article/2275857"
+  }
+ ],
+ "pics": {
+  "en:MrBeast": "MrBeast in 2026 (cropped 4).png",
+  "en:Stokes Twins": "Stokes Twins, 2019.png",
+  "en:Alejo Igoa": "Alejo Igoa 2024 Retrato.jpg",
+  "en:PewDiePie": "Pewdiepie head shot.jpg",
+  "en:Mark Rober": "Mark Rober profile picture (cropped).png",
+  "en:Fede Vigevani": "Fede Vigevani.jpg",
+  "en:IShowSpeed": "IShowSpeed at Chinatown (Portrait) 04.jpg",
+  "en:Dude Perfect": "Dude Perfect logo.svg",
+  "en:Mikecrack": "Mikecrack 2021.png",
+  "en:Germán Garmendia": "Garmendia at the Colosseum Theater (2017-11-04-22-33-56).jpg",
+  "en:Fernanfloo": "Fernanfloo Creatour Social Media Day.jpg",
+  "en:Nick DiGiovanni": "Nick DiGiovanni In Kitchen 2024 (3x4 cropped).jpg",
+  "en:Felipe Neto": "Felipe Neto at the Lady Night in 2022 (01).png",
+  "en:Luisito Comunica": "Luisito Comunica.jpg",
+  "en:Whindersson Nunes": "Whindersson Nunes em 2019.png",
+  "en:Zach King": "Zach King Photo.jpg",
+  "en:Brent Rivera": "Brent Rivera 2020 (cropped).jpg",
+  "en:El Rubius": "El Rubius en el Festival de cinema de Sitges 2018 (recorte).jpg",
+  "en:Markiplier": "Markiplier by Gage Skidmore.jpg",
+  "en:Jordan Matter": "Jordan Matter at the KCAs 2026.png",
+  "en:SSSniperWolf": "Alia Shelesh YouTube shorts screenshot.jpg",
+  "en:Atta Halilintar": "Atta Halilintar.png",
+  "en:Smosh": "Streamy Awards Photo 1180 (4513303273) without watermark.jpg",
+  "en:Tibo InShape": "Tibo InShape en 2026 07.png",
+  "en:Bhuvan Bam": "Bhuvan Bam at Taaza Khabar's success party (cropped).jpg",
+  "en:Deddy Corbuzier": "Deddy Corbuzier, Netmediatama, 03.38.jpg",
+  "en:CoryxKenshin": "CoryxKenshin.jpg",
+  "en:Ryan Trahan": "RyanTrahan Interview.png",
+  "en:James Charles": "James Charles (2019) (cropped).png",
+  "en:Logan Paul": "Logan Paul (48086619418).jpg",
+  "en:Ninja (gamer)": "Krystalogy, Jess, Ninja, and Typical Gamer relaxing in the State Farm Gamerhood (52899874282) (cropped) 3.jpg",
+  "en:Ms. Rachel": "Ms. Rachel 2026 (3x4 cropped).jpg",
+  "en:Derek Muller": "Derek Muller 2016.jpg",
+  "en:Joe Rogan": "2026 Joe Rogan at the White House (cropped).jpg",
+  "en:Jake Paul": "Jake Paul (53116882732).jpg",
+  "en:Marques Brownlee": "MARQUES BROWNLEE Profile Picture.jpg",
+  "en:Squeezie": "Squeezie Zack en Roue Libre 2025 (cropped).png",
+  "en:Airrack": "Airrack in 2021.png",
+  "en:Rhett & Link": "Rhett and Link High Angle.jpg",
+  "en:Ruhi Çenet": "Ruhi Çenet.jpg",
+  "en:MoistCr1tikal": "Moistcritical 2026 Documentary (cropped).png",
+  "en:HowToBasic": "HowToBasic on Cold Ones.png",
+  "en:David Dobrik": "DavidDobrikAMMF2019 (cropped).jpg",
+  "en:Linus Sebastian": "Linus Sebastian Seated Portrait.jpg",
+  "en:Liza Koshy": "20200303—Liza Koshy, interview, \"Pretty Big Deal\" screenshot (01m11s).jpg",
+  "en:Jeffree Star": "Jeffree Star crop.png",
+  "en:Nikkie de Jager": "NikkiedeJager2020-2.jpg",
+  "en:The Slow Mo Guys": "The Slow Mo Guys Logo.jpg",
+  "en:Cyprien Iov": "Monsieur Dream - Cyprien Iov.jpg",
+  "en:Lilly Singh": "Lilly Singh SDG 2025.jpg",
+  "en:Nas Daily": "NUSEIR YASSIN (Nas Daily) (cropped).jpg",
+  "en:Casey Neistat": "Casey Neistat @ SXSW 2017 (33229303282) (cropped).jpg",
+  "en:Best Ever Food Review Show": "Best Ever Food Review Show.jpg",
+  "en:Destin Sandlin": "Destin sandlin.jpg",
+  "en:Mark Wiens": "Mark Wiens în Delta Dunării 2019.jpg",
+  "en:NileRed": "Nigel Braun at Open Sauce 2026 Industry Day.jpg",
+  "en:Nigel Ng": "Nigel Ng, 2020-11-14 A (crop 2x3).jpg",
+  "en:Yes Theory": "YesTheory.jpg",
+  "en:Kai Cenat": "Kai Cenat in 2026.jpg",
+  "en:Drew Binsky": "In Namesti Miru, Prague in September 2024.jpg",
+  "en:CGP Grey": "CGPGrey.png",
+  "en:Jynxzi": "Jynxzi ohnePixel 2025 01.png",
+  "en:Tom Scott (presenter)": "Tom Scott in 2026 (cropped).jpg",
+  "en:H3h3Productions": "Ethan Klein.jpg",
+  "en:Graham Stephan": "CES 2026 - Graham Stephan 01.jpg",
+  "en:Doug DeMuro": "Doug DeMuro.jpg",
+  "en:Gronkh": "Gronkh IMG 7985.jpg",
+  "en:Lex Fridman": "Lex Fridman teaching at MIT in 2018.png",
+  "en:Coffeezilla": "Coffeezilla.png",
+  "en:William Osman": "William Osman 2019 (cropped).png",
+  "en:XQc": "Xqc 2021.jpg",
+  "en:Kevin Paffrath": "Kevin Paffrath (cropped).jpg",
+  "en:Li Ziqi (vlogger)": "李子柒210625.png",
+  "zh:Pan Piano": "Pan Piano.png",
+  "zh:黄明志": "Namewee 2016 2.jpg",
+  "zh:這群人": "這群人.JPG",
+  "zh:阿神": "Kouki in Vidcon.jpg",
+  "zh:阿滴 (YouTube頻道)": "Ray Du and Crown Du 2018.png",
+  "zh:Joeman": "WebTVAsia TOP10 - 那些令人難忘的告白方式(Joeman、林雨葶、小冰、魚乾) 01.png",
+  "zh:蔡阿嘎": "蔡阿嘎揪你逗陣玩台灣 台南新光三越簽書會 20130601.jpg",
+  "zh:黃氏兄弟": "Huang Brothers giving a V-sign at Iwplay World stage event 20220731b.jpg",
+  "zh:酷 (YouTuber)": "Ku at Hualien Int'l Exchange Lecture 01 (cropped).jpg",
+  "zh:張志祺": "Shasha77.png",
+  "zh:Cheap": "鄭才暐肖像.jpg",
+  "zh:How How": "WebTVAsia【BIG SHOT網路紅人誌】專訪 x HOWFUN 02.png",
+  "zh:滴妹": "WebTVAsia【BIG SHOT網路紅人誌】專訪 x 阿滴英文 01.png",
+  "zh:菜喳": "20190308菜喳.png",
+  "zh:笑波子": "Smilingboris in 2013 02.png",
+  "zh:大J": "Jason Chau in 2015 01.png",
+  "x:elonmusk": "Elon Musk (54816836217) (cropped 2) (b).jpg",
+  "x:mrbeast": "MrBeast in 2026 (cropped 4).png",
+  "x:fabrizioromano": "2021 - SportsTrade DG4 2088 (51649003892).jpg",
+  "x:cz_binance": "Changpeng Zhao in 2022.jpg",
+  "x:adamschefter": "Adam Schefter 2022 (cropped).jpg",
+  "x:sama": "Sam Altman speaking at TED (cropped).jpg",
+  "x:mkbhd": "MARQUES BROWNLEE Profile Picture.jpg",
+  "x:lexfridman": "Lex Fridman teaching at MIT in 2018.png",
+  "x:paulg": "Paulgraham 240x320.jpg",
+  "x:hideo_kojima_en": "Hideo Kojima 20100702 Japan Expo 1 (cropped).jpg",
+  "x:karpathy": "Andrej Karpathy, OpenAI.png",
+  "x:justinsuntron": "Head of the Grenadian Delegation to the 12th World Trade Organization Ministerial Conference Justin Sun.jpg",
+  "x:id_aa_carmack": "John Carmack at GDCA 2017 -- 1 March 2017 (cropped).jpeg",
+  "x:brian_armstrong": "Brian Armstrong - TechCrunch Disrupt 2018 01.jpg",
+  "x:ishowspeedsui": "IShowSpeed at Chinatown (Portrait) 04.jpg",
+  "x:balajis": "Balaji Srinivasan (cropped).png",
+  "x:andrewyng": "Andrew Ng at TechCrunch Disrupt SF 2017.jpg",
+  "x:demishassabis": "Demis Hassabis, 2024 Nobel Prize Laureate in Chemistry 7 (cropped).jpg",
+  "x:ylecun": "Yann LeCun - 2025 (cropped).jpg",
+  "x:garrytan": "Garry Tan, Web Summit 2018, November 6 SD5 6949 (45700698642)(tighter 4x3 crop).jpg",
+  "x:fchollet": "Fchollet.jpg",
+  "x:dwarkesh_sp": "Dwarkesh Patel 2025 (cropped).jpg",
+  "x:simonw": "Simon Willison (2929211382) (cropped).jpg",
+  "x:sunyuchentron": "Head of the Grenadian Delegation to the 12th World Trade Organization Ministerial Conference Justin Sun.jpg",
+  "x:realbingbingfan": "Fan Bingbing at the 2026 Toronto International Film Festival (cropped).jpg"
+ }
+}

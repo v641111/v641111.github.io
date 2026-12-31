@@ -513,6 +513,11 @@ def hub_page(lang, M, HI):
         RE = json.load(open(os.path.join(ROOT, "content", "rare_earths.json"), encoding="utf-8"))["mag"]
         cards.append((f"{p}/industry/rare-earths/", fig([v for _, v in RE], "#f2b56b", T(zh, f"{RE[-1][1]:,} 吨", f"{RE[-1][1]:,} t"), T(zh, f"中国磁铁出口 · {RE[-1][0]}", f"China’s magnet exports · {RE[-1][0]}")),
                       T(zh, "稀土", "Rare earths"), T(zh, "十七种元素、产量和储量、价格、出口管制、磁铁和需求、海外供应链、龙头财报和稀土股。", "The 17 elements, output, prices, export controls, magnets, supply outside China, company results and stocks.")))
+    if os.path.exists(os.path.join(ROOT, "data", "creators.json")):
+        import gen_industry_creators
+        v, n, s = gen_industry_creators.card("zh" if zh else "en")
+        cards.append((f"{p}/industry/creators/", fig(v, "#b292f0", n, s, bars=True), T(zh, "自媒体", "Creators"),
+                      T(zh, "YouTube 和 X 博主的粉丝、播放量和估算收入排行，可以只看中文区。", "YouTube and X creators ranked by followers, views and estimated income, with a Chinese-language list.")))
     h += '<div class="ind-grid g2">'
     for href, f, t, d in cards:
         h += f'<a class="ind-card" href="{href}">{f}<div><b>{t}</b><span>{d}</span></div></a>'

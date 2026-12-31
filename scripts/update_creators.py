@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""Subscribers, views and followers for /industry/creators/ -> data/creators.json. Once a day at most; about nine requests.
+
+    python scripts/update_creators.py [--force]
+
+Which channels and accounts: content/creators.json. YouTube figures come from the info box of each creator's Wikipedia page
+(CC BY-SA), which editors copy from the channel with a date; X followers from Wikidata (CC0) and Wikipedia's list of the
+most-followed accounts. No key, nothing read from YouTube or X themselves: their terms do not allow automated reading.
+Every dated reading is kept, because the views of a month are the difference between two of them. A reading that jumps in a
+way no channel does (a typing slip or vandalism) is left out until a later one replaces it.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "creators.json")
+UA = {"User-Agent": "static-site-build/1.0 (python-urllib)"}
+KEEP = 14                                                               # readings kept for each channel
+
+
+def api(host, **p):
+    """One request at a time, slowly: the wikis limit an address that hurries."""
+    for i in range(4):
+        time.sleep(3)
+        try:
+            q = urllib.request.Request(f"https://{host}/w/api.php?" + urllib.parse.urlencode(dict(p, format="json", formatversion=2)), headers=UA)
+            return json.load(urllib.request.urlopen(q, timeout=30))
+        except urllib.error.HTTPError as e:
+            time.sleep(min(90, int(e.headers.get("Retry-After") or 20) + 2))
+        except (OSError, ValueError):
+            time.sleep(10)
+    raise SystemExit(f"creators: {host} does not answer, last figures kept")
+
+
+# ---------------------------------------------------------------- reading an info box
+def clean(s):
+    s = re.sub(r"<!--.*?-->|<ref[^>]*/>|<ref.*?(</ref>|$)", "", s or "", flags=re.S).replace("&nbsp;", " ").replace("{{nbsp}}", " ")
+    return re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s).strip()
+
+
+def num(s):
+    """'533 million', '1,234,567', '24億5003萬1705次', '671萬'."""
+    s = re.sub(r"\{\{(?:nowrap|formatnum:?|val)\|?|\}\}|[,，]", "", clean(s))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*[億亿]\s*(?:(\d+(?:\.\d+)?)\s*[萬万])?\s*(\d+)?", s)
+    if m:
+        return float(m[1]) * 1e8 + float(m[2] or 0) * 1e4 + float(m[3] or 0)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*[萬万]\s*(\d+)?", s)
+    if m:
+        return float(m[1]) * 1e4 + float(m[2] or 0)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(billion|million|thousand|[BMK]\b)?", s, re.I)
+    return float(m[1]) * {"b": 1e9, "m": 1e6, "t": 1e3, "k": 1e3}.get((m[2] or " ")[0].lower(), 1) if m else None
+
+
+MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+
+
+def date(s):
+    s = clean(s)
+    m = re.search(r"(20\d\d)\s*[年|\-/.]\s*(\d{1,2})\s*[月|\-/.]\s*(\d{1,2})", s)
+    if m:
+        a = m[1], m[2], m[3]
+    elif m := re.search(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)", s):
+        a = m[3], MON.get(m[1].lower(), 0), m[2]
+    elif m := re.search(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[a-z]*,?\s+(20\d\d)", s):
+        a = m[3], MON.get(m[2].lower(), 0), m[1]
+    elif m := re.search(r"(\d{1,2})/(\d{1,2})/(20\d\d)", s):
+        a = (m[3], m[1], m[2]) if int(m[1]) <= 12 else (m[3], m[2], m[1])
+    else:
+        return None
+    try:
+        d = dt.date(*map(int, a))
+    except ValueError:
+        return None
+    return d.isoformat() if d <= dt.date.today() + dt.timedelta(1) else None
+
+
+def reading(w):
+    """[day, subscribers, views] of the main channel in a page's info box, or None."""
+    f = {}
+    for m in re.finditer(r"\|\s*([a-z_ ]+\d?)\s*=[ \t]*([^\n]*)", w):
+        f.setdefault(m[1].strip(), m[2])
+    g = lambda *k: next((f[x] for x in k if clean(f.get(x, ""))), "")  # noqa: E731
+    d, s, v = date(g("youtube_view_date", "youtube_subscriber_date", "stats_update")), num(g("youtube_subscribers")), num(g("youtube_views"))
+    return [d, int(s), int(v)] if d and s and v else None
+
+
+def since(w):
+    """The year the creator started, from the info box; None if it is missing or the creator has stopped."""
+    m = re.search(r"\|\s*(?:youtube_|channel_)?years_active\d?\s*=[ \t]*([^\n]*)", w)
+    s = clean(m[1]) if m else ""
+    y = re.findall(r"20[012]\d", s)
+    if not y or "inactive" in s or (len(y) > 1 and not re.search("至今|現|现|present|now", s)):
+        return None
+    return int(y[0])
+
+
+def believable(old, new):
+    """No channel loses a tenth of its views or triples them between two readings a few months apart."""
+    if not old:
+        return True
+    d = max(30, (dt.date.fromisoformat(new[0]) - dt.date.fromisoformat(old[0])).days)
+    return old[2] * .97 <= new[2] <= old[2] * (1.5 + d / 200) and old[1] * .8 <= new[1] <= old[1] * (1.4 + d / 200)
+
+
+# ---------------------------------------------------------------- the two platforms
+def youtube(C, D):
+    H, bad = D.setdefault("yt", {}), []
+    for w in ("en", "zh"):
+        T = [r[1] for r in C["youtube"] if r[0] == w]
+        for i in range(0, len(T), 40):
+            r = api(f"{w}.wikipedia.org", action="query", titles="|".join(T[i:i + 40]), redirects=1, prop="revisions", rvprop="content", rvslots="main", rvsection=0)["query"]
+            to = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in r.get(k, [])}
+            P = {p["title"]: p["revisions"][0]["slots"]["main"]["content"] for p in r["pages"] if "revisions" in p}
+            for t in T[i:i + 40]:
+                n = to.get(t, t)
+                z = reading(P.get(to.get(n, n), ""))
+                h = H.setdefault(f"{w}:{t}", [])
+                if y := since(P.get(to.get(n, n), "")):
+                    D.setdefault("since", {})[f"{w}:{t}"] = y
+                if not z or (h and z[0] <= h[-1][0]):
+                    continue
+                if believable(h[-1] if h else None, z):
+                    h.append(z)
+                    del h[:-KEEP]
+                else:
+                    bad.append((t, h[-1], z))
+    for b in bad:
+        print("creators: reading left out", *b)
+
+
+def x(C, D):
+    """D['x'][handle] = [day, followers]; the newest of Wikidata, Wikipedia's list and the hand-kept figure wins."""
+    X = D.setdefault("x", {})
+
+    def put(h, day, n):
+        h = h.lower()
+        if h in want and n and (h not in X or day > X[h][0]):
+            X[h] = [day, int(n)]
+    want = {r["h"].lower(): r for r in C["x"]}
+    for r in C["x"]:
+        if r.get("n"):
+            put(r["h"], *r["n"])
+    ids = sorted({r["q"] for r in C["x"] if r.get("q")})
+    for i in range(0, len(ids), 50):
+        E = api("www.wikidata.org", action="wbgetentities", ids="|".join(ids[i:i + 50]), props="claims")["entities"]
+        for q, e in E.items():
+            c, by = e.get("claims", {}), {}
+            for s in c.get("P2002", []):
+                for a in s.get("qualifiers", {}).get("P6552", []):
+                    if "datavalue" in a and "datavalue" in s["mainsnak"]:
+                        by[a["datavalue"]["value"]] = s["mainsnak"]["datavalue"]["value"]
+            for s in c.get("P8687", []):
+                k = s.get("qualifiers", {})
+                if "P585" not in k or "datavalue" not in s["mainsnak"] or "datavalue" not in k["P585"][0]:
+                    continue
+                who = [by.get(a["datavalue"]["value"], a["datavalue"]["value"]) for p in ("P6552", "P2002") for a in k.get(p, []) if "datavalue" in a]
+                if who:
+                    put(who[0], k["P585"][0]["datavalue"]["value"]["time"][1:11], float(s["mainsnak"]["datavalue"]["value"]["amount"]))
+    p = api("en.wikipedia.org", action="query", titles="List of most-followed Twitter accounts", redirects=1, prop="revisions", rvprop="content|timestamp", rvslots="main")["query"]["pages"][0]["revisions"][0]
+    w = p["slots"]["main"]["content"]
+    m = re.search(r"\{\{[Aa]s of\|(20\d\d)\|(\d{1,2})(?:\|(\d{1,2}))?", w)       # {{As of|2026|11}}
+    day = f"{m[1]}-{int(m[2]):02}-{int(m[3] or 1):02}" if m else p["timestamp"][:10]
+    for h, n in re.findall(r"\[https?://(?:x|twitter)\.com/(\w+)[^\]]*\].*?center\"\s*\|\s*([\d.]+)", w, re.S):
+        put(h, day, float(n) * 1e6)
+
+
+def main():
+    with open(os.path.join(ROOT, "content", "creators.json"), encoding="utf-8") as f:
+        C = json.load(f)
+    D = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            D = json.load(f)
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    if D.get("read") == today and "--force" not in sys.argv:
+        return print("creators: already read today")
+    youtube(C, D)
+    x(C, D)
+    D["read"] = today
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(D, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    print("creators:", sum(bool(v) for v in D["yt"].values()), "channels,", len(D["x"]), "X accounts")
+
+
+if __name__ == "__main__":
+    main()

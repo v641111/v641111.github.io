@@ -178,6 +178,10 @@ English pages exist for most sections under the same paths without /zh (A-share 
 - [宏观和资产](https://zxcapitalgroup.com/zh/industry/macro/assets.html): 增长和物价四种组合下股票、国债、黄金、现金的年化涨幅，加息和降息期间的表现，股市市值占 GDP
 - [中国宏观](https://zxcapitalgroup.com/zh/industry/macro/china.html): 出口、零售、CPI、PPI、M1、M2、LPR、存款准备金率、GDP 和 PMI
 
+## 自媒体
+- [自媒体总览](https://zxcapitalgroup.com/zh/industry/creators/): 约 130 个 YouTube 频道按估算月收入排行：粉丝数、近期每月播放、总播放、收入区间和数据日期，可单看中文区，附博主公开过的收入和估算方法，每日更新
+- [X（推特）博主收入排行](https://zxcapitalgroup.com/zh/industry/creators/x.html): 约 60 个 X 账号的粉丝数、每条帖子浏览和估算月收入，可单看中文区，附公开过的收款和估算方法
+
 ## FIRE
 - [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): 像打牌一样规划每一年：上班、低薪轻松工作、不上班各几年，看每年收入、开支、税和净资产，算出最早几岁能停
 

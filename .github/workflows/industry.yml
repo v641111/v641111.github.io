@@ -20,7 +20,9 @@ name: Refresh industry research
 # Yahoo, planet4589.org and Launch Library 2 (accounts, unlock dates, Starship flights
 # and news are hand-kept in content/spacex.json). /industry/rare-earths/:
 # update_rare_earths.py reads Yahoo and Eastmoney (output, prices, export figures, rules
-# and projects are hand-kept in content/rare_earths.json).
+# and projects are hand-kept in content/rare_earths.json). /industry/creators/:
+# update_creators.py reads Wikipedia and Wikidata once a day (who is listed, income
+# rates, public payouts and most X followers are hand-kept in content/creators.json).
 # /industry/cancer-vaccine/: update_oncology.py reads
 # trial status from the ClinicalTrials.gov API and quotes from yfinance, and
 # /industry/taiwan-revenue/: update_tw_revenue.py reads TWSE open data and FinMind;

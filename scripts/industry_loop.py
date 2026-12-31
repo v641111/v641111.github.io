@@ -33,7 +33,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 TPE = ZoneInfo("Asia/Taipei")
 MAX_RUNTIME = timedelta(hours=5, minutes=45)
 SLOTS = [(5, 45), (18, 40), (23, 40)]
-PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "data/power.json", "data/biotech.json", "data/commodities.json", "content/ngas_storage.json", "data/spacex.json", "data/compute.json", "data/macro.json", "data/rare_earths.json", "industry", "zh/industry"]
+PATHS = ["content/memory_prices.json", "data/memory_spot.json", "data/memory_stocks.json", "data/industry_ai.json", "data/tesla.json", "data/oncology.json", "data/cancer_stats.json", "data/llm_dev.json", "data/tw_revenue.json", "data/power.json", "data/biotech.json", "data/commodities.json", "content/ngas_storage.json", "data/spacex.json", "data/compute.json", "data/macro.json", "data/rare_earths.json", "data/creators.json", "industry", "zh/industry"]
 
 
 def slots_for(day):
@@ -75,6 +75,7 @@ def refresh_and_push():
     subprocess.run([py, "scripts/update_compute.py"])        # SEC filings, Epoch AI chips, Azure/Oracle GPU prices, Chinese chip makers, stocks
     subprocess.run([py, "scripts/update_macro.py"])          # M2, rates, inflation, GDP, debt, jobs, China; World Bank and BIS every five days
     subprocess.run([py, "scripts/update_rare_earths.py"])    # stocks along the chain, quarterly results from Eastmoney
+    subprocess.run([py, "scripts/update_creators.py"])       # subscribers, views and followers from Wikipedia and Wikidata; once a day
     subprocess.run([py, "scripts/update_oncology.py"])
     subprocess.run([py, "scripts/update_llm_dev.py"])        # Epoch AI models/chips/benchmarks, OpenRouter prices; once a day
     subprocess.run([py, "scripts/update_cancer_stats.py"])   # GLOBOCAN/SEER/WHO mortality; refetches only when a week old
@@ -84,7 +85,7 @@ def refresh_and_push():
             print(f"{gen} failed, skipping commit", flush=True)
             subprocess.run(["git", "checkout", "--", *PATHS])
             return
-    for gen in ("scripts/gen_industry_commodities.py", "scripts/gen_industry_spacex.py", "scripts/gen_industry_compute.py", "scripts/gen_industry_macro.py", "scripts/gen_industry_rare_earths.py"):      # a failure here keeps their old pages and holds up nothing else
+    for gen in ("scripts/gen_industry_commodities.py", "scripts/gen_industry_spacex.py", "scripts/gen_industry_compute.py", "scripts/gen_industry_macro.py", "scripts/gen_industry_rare_earths.py", "scripts/gen_industry_creators.py"):      # a failure here keeps their old pages and holds up nothing else
         if subprocess.run([py, gen]).returncode != 0:
             print(f"{gen} failed, its pages stay as they were", flush=True)
             d = "industry/" + gen.rsplit("_", 1)[1][:-3].replace("compute", "ai").replace("earths", "rare-earths")

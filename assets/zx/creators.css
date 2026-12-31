@@ -1,0 +1,30 @@
+/* Creators: /industry/creators/ (YouTube) and x.html. The ranking table and its controls, on top of tesla.css and sect.css. */
+.creators .rks{padding-top:8px}.creators .pf b{font-size:clamp(32px,3.6vw,52px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cb{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 0}
+.cb .sg i{font-style:normal;font-family:var(--num);opacity:.7;margin-left:4px}.cb .sg button{white-space:nowrap}
+.cb label{display:flex;align-items:center;gap:8px;font-size:var(--s2);color:var(--mid);white-space:nowrap}
+.cb select,.cb input{font:inherit;font-size:var(--s2);color:var(--tx);background:var(--ink2);border:1px solid var(--rule);border-radius:var(--r1);padding:7px 10px;min-height:38px}
+.cb input{flex:0 1 240px;min-width:0}.cb input::placeholder{color:var(--dim)}.cb select:focus-visible,.cb input:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.ct0{font-size:var(--s2);color:var(--dim);margin-left:auto}
+.rks .tw{margin-top:4px}
+.crt td{padding-top:9px;padding-bottom:9px;vertical-align:middle;white-space:nowrap}.crt td:first-child{color:var(--dim);text-align:left;width:2.6em;padding-left:0}.crt th:first-child{text-align:left;padding-left:0}
+.crt td small{display:block;font-size:var(--s1);color:var(--dim);font-weight:400;line-height:1.5}.crt td small a:hover{color:var(--sky);text-decoration:underline}
+.crt th[data-k]{cursor:pointer}.crt th[data-k]:hover{color:var(--tx)}.crt th.on{color:var(--tx);font-weight:700}
+.crt td.l{display:flex;align-items:center;gap:14px;min-width:230px;white-space:normal}.crt td.l a{font-weight:700;font-size:var(--s3);line-height:1.35}.crt td.l a:hover{color:var(--sky)}
+.crt td b{color:var(--amber);font-weight:700;font-size:var(--s3)}
+.crt td b.av{color:var(--mid)}
+.fc{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover;background:var(--ink3)}
+span.fc{display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:#4b4f86}span.fc[data-c="1"]{background:#6a4a9c}span.fc[data-c="2"]{background:#2b6f8d}span.fc[data-c="3"]{background:#8a5a24}span.fc[data-c="4"]{background:#8c3f6e}
+.na{color:var(--dim)}
+.more{display:block;margin:22px auto 0;padding:10px 28px;border:1px solid var(--rule);border-radius:var(--r3);color:var(--tx);background:none;font:inherit;font-size:var(--s2);cursor:pointer}.more:hover{border-color:var(--dim)}.more[hidden]{display:none}
+.dsc td{white-space:normal;vertical-align:top}.dsc td:nth-child(2){min-width:15em}.dsc td,.dsc th{text-align:left}.dsc td a:hover{color:var(--sky)}
+.crs{margin-top:14px;font-size:var(--s1);color:var(--dim)}.crs summary{cursor:pointer}.crs p{margin-top:8px;line-height:1.7;max-width:none}.crs a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){
+ /* a phone shows the figure the list is sorted by, and the income */
+ .crt .ks,.crt .km,.crt .kv{display:none}.crt[data-by=s] .ks,.crt[data-by=m] .km,.crt[data-by=v] .kv{display:table-cell}
+ .cb{gap:10px 14px}.cb .sg{width:100%}.cb .sg button{flex:1}.cb input{flex:1 1 100%}.ct0{margin-left:0}.cb label{flex:1;min-width:0}.cb select{flex:1;min-width:0;width:100%}
+ .crt td:first-child{width:1.7em;font-size:var(--s1)}.crt td.l{min-width:0;gap:10px;padding-left:4px}.fc{width:36px;height:36px}span.fc{font-size:15px}
+ .crt td.l a{font-size:var(--s2)}.crt td b{font-size:var(--s2)}.crt td:nth-child(n+3),.crt th:nth-child(n+3){padding-left:8px}.crt td b+small{display:none}
+ .crt th{white-space:normal;vertical-align:bottom}.crt td.l small{overflow-wrap:anywhere}.crt td:last-child small{white-space:normal}.creators .ph h1{font-size:34px}
+}
