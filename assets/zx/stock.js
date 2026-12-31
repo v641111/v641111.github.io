@@ -23,8 +23,8 @@ function years(c,d,X,R){var o='',last='',x0=-99;d.forEach(function(s,i){var y=s.
 function step(r,n){var p=Math.pow(10,Math.floor(Math.log(r/n)/Math.LN10));return [1,2,5,10].map(function(m){return m*p}).filter(function(x){return r/x<=n})[0]}
 
 /* ---- price ---- */
-var rg=D.r0;
-function price(anim){var c=svg('pc'),R=D.rg[rg],S=R[1]==='d'?Q:W,f=R[2],a=S.a.slice(f),d=S.d.slice(f),n=a.length-1,b=S.b&&S.b.slice(f),k=b&&a[0]/b[0],m=b?b.map(function(v){return v*k}):[],ra=R[3]!=null?R[3]:(a[n]/a[0]-1)*100;
+var rg=D.r0,TD=null,TC='';/* TD: the latest session, once day.js has read it; TC: its code */
+function price(anim){if(rg==='day')return today();var c=svg('pc'),R=D.rg[rg],S=R[1]==='d'?Q:W,f=R[2],a=S.a.slice(f),d=S.d.slice(f),n=a.length-1,b=S.b&&S.b.slice(f),k=b&&a[0]/b[0],m=b?b.map(function(v){return v*k}):[],ra=R[3]!=null?R[3]:(a[n]/a[0]-1)*100;
  var lo=Math.min.apply(0,a.concat(m)),hi=Math.max.apply(0,a.concat(m)),log=hi/lo>3,L=log?Math.log:function(v){return v},q=(L(hi)-L(lo))*.06||1,l0=L(lo)-q,h0=L(hi)+q,MR=c.w<700?60:Math.max(96,c.w*.044+58);
  function X(i){return i/n*(c.w-MR)}function Y(v){return 8+(h0-L(v))/(h0-l0)*(c.h-38)}
  var col=ra>=0?UP:DN,o='<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".34"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>',tk=[],v,s;
@@ -38,9 +38,22 @@ function price(anim){var c=svg('pc'),R=D.rg[rg],S=R[1]==='d'?Q:W,f=R[2],a=S.a.sl
  $('lg').innerHTML='<span><i style="background:'+col+'"></i>'+D.nm+T('，','')+' '+R[0]+'<b class="'+cl(ra)+'">'+pc(ra,1)+'</b></span>'+(b?'<span><i style="background:var(--sky)"></i>'+D.bn+'<b class="'+cl(rb)+'">'+pc(rb,1)+'</b></span>':'');
  hover(c,n+1,X,function(x){return Math.round(x/(c.w-MR)*n)},function(i){return day(d[i])+'<br>'+T('收盘 ','Close ')+'<b>'+px(S.p[f+i])+'</b>'+(i?'<br>'+T('期初以来 ','Since the start ')+D.nm+' '+pc((a[i]/a[0]-1)*100,1)+(b?T('，',', ')+D.bn+' '+pc((b[i]/b[0]-1)*100,1):''):'')},function(i){return (b?[[Y(m[i]),'#7cd6f0']]:[]).concat([[Y(a[i]),'#fff']])},'#8487b3')}
 Z.seg($('sg'),function(v){rg=v;price(1)});
+function today(){var c=svg('pc');ZDay.draw(c,TD,TC,P,SY,D.nm);if(pic)return;
+ $('lg').innerHTML='<em>'+T('最高 ','High ')+P(TD.hi)+T('　最低 ',', low ')+P(TD.lo)+'</em><span><i style="background:'+(TD.v<TD.pc?DN:UP)+'"></i>'+D.nm+T('，',', ')+ZDay.when(TD).d+'<b class="'+cl(TD.chg)+'">'+pc(TD.chg)+'</b></span>'}
+/* the latest session: a button before the others, and the headline price once it is newer than the page */
+(function(){var m=location.pathname.match(/\/(a-share\/stock|hk\/stock|stock|etf)\/([A-Z0-9.]+)\.html$/),sg=$('sg'),b,s;if(!m||!sg)return;
+ TC=m[1]==='hk/stock'?'hk'+m[2]:m[1]!=='a-share/stock'?'us'+m[2]:(/^[69]/.test(m[2])&&!/^92/.test(m[2])?'sh':/^[03]/.test(m[2])?'sz':'bj')+m[2];
+ b=document.createElement('button');b.dataset.v='day';b.textContent=T('当天','1D');b.disabled=true;sg.insertBefore(b,sg.firstChild);
+ s=document.createElement('script');s.src='/assets/zx/day.js?n=1';s.onerror=function(){b.remove()};s.onload=function(){ZDay(TC,function(q){
+  if(!q||q.d<D.asof){b.hidden=true;return}
+  TD=q;b.hidden=b.disabled=false;D.rg.day=[ZDay.when(q).d];if(rg==='day')today();
+  if(q.d===D.asof&&q.end)return;
+  var p=document.querySelector('.pr b'),g=document.querySelector('.pr span'),h=$('ah');p.textContent=px(q.v);g.textContent=pc(q.chg);g.className=cl(q.chg);D.price=q.v;
+  if(CL)CL=ZDay.when(q).s;if(CL&&h.querySelector('b')&&q.end)return;h.innerHTML=h.innerHTML.replace(CL?/^[\s\S]*$/:/^[^<]*?(?= · |$)/,ZDay.when(q).s)})};document.head.appendChild(s)})();
 
 /* ---- perpetual price while the exchange is shut ---- */
-if(D.coin){var CL=$('ah').innerHTML,live=function(){if(document.hidden||Date.now()-Date.parse(D.asof)>45e7)return;fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs',dex:'xyz'})}).then(function(r){return r.json()}).then(function(j){j[0].universe.forEach(function(u,i){if(u.name!==D.coin||!j[1][i].markPx)return;var v=+j[1][i].markPx,g=(v/D.price-1)*100;if(Math.abs(g)>40)return;$('ah').innerHTML=CL+T('，暗盘现在 ','. Off-hours perpetual now ')+'<b class="n '+cl(g)+'">'+px(v)+T('（','  (')+pc(g)+T('）',')')+'</b> <a href="'+T('/zh','')+'/us/after-hours/">'+T('看暗盘','After-hours board')+'</a>'})}).catch(function(){})};live();setInterval(live,15e3)}
+var CL='';
+if(D.coin){CL=$('ah').innerHTML;var live=function(){if(document.hidden||TD&&!TD.end||Date.now()-Date.parse(D.asof)>45e7)return;fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs',dex:'xyz'})}).then(function(r){return r.json()}).then(function(j){j[0].universe.forEach(function(u,i){if(u.name!==D.coin||!j[1][i].markPx)return;var v=+j[1][i].markPx,g=(v/D.price-1)*100;if(Math.abs(g)>40)return;$('ah').innerHTML=CL+T('，暗盘现在 ','. Off-hours perpetual now ')+'<b class="n '+cl(g)+'">'+px(v)+T('（','  (')+pc(g)+T('）',')')+'</b> <a href="'+T('/zh','')+'/us/after-hours/">'+T('看暗盘','After-hours board')+'</a>'})}).catch(function(){})};live();setInterval(live,15e3)}
 
 /* ---- price-earnings history: weekly price over the trailing-year earnings public that week ---- */
 var PE=D.md?D.pe:null;
@@ -80,7 +93,15 @@ function yr(){var c=svg('yr'),K=D.yr;if(!c||!K)return;var n=K.length,al=[0];K.fo
  function Y(v){return 20+(hi-Math.min(v,hi))/(hi-lo||1)*H}o='<line x1="0" x2="'+c.w+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#8487b3"/>';
  K.forEach(function(v,i){var x=i*w+w*.16,b=w*.68,u=v[1]>=0,B=v[2]==null?v[1]:v[2];o+='<rect x="'+x+'" y="'+Math.min(Y(0),Y(v[1]))+'" width="'+b+'" height="'+Math.max(1,Math.abs(Y(0)-Y(v[1])))+'" rx="2" fill="'+(u?UP:DN)+'"/>'+(cut&&v[1]>hi?'<path d="M'+(x-3)+' '+(Y(hi)+22)+'l'+(b+6)+' -9" stroke="#0c0d20" stroke-width="5"/>':'')+(v[2]==null?'':'<line x1="'+(x-3)+'" x2="'+(x+b+3)+'" y1="'+Y(v[2])+'" y2="'+Y(v[2])+'" stroke="#f0f1ff" stroke-width="2.4" opacity=".8"/>')+'<text x="'+(x+b/2)+'" y="'+(u?Math.min(Y(v[1]),Y(B))-7:Math.max(Y(v[1]),Y(B))+16)+'" text-anchor="middle" style="fill:#f0f1ff;font-weight:600">'+(v[1]>0?'+':v[1]<0?'−':'')+Z.fmt(Math.abs(v[1]),0)+'</text><text x="'+(x+b/2)+'" y="'+(c.h-5)+'" text-anchor="middle">'+v[0].slice(2)+'</text>'});
  c.e.innerHTML=o;c.e.onpointermove=function(e){var i=Math.floor((e.clientX-c.e.getBoundingClientRect().left)/w),v=K[Math.max(0,Math.min(n-1,i))];Z.tip(e,v[0]+T(' 年','')+(v===K[n-1]?T('至今',' to date'):'')+'<br>'+D.nm+' <b>'+pc(v[1],1)+'</b>'+(v[2]==null?'':'<br>'+D.bn+' '+pc(v[2],1)))};c.e.onpointerleave=function(){Z.tip()}}
-function all(a){price(a);pe();rv();dd();yr()}
+/* ---- Hong Kong shares: the part mainland investors hold through Stock Connect, weekly ---- */
+function sb(){var c=svg('sb'),S=D.sb;if(!c||!S)return;var a=S.v,N=a.length,k=a.filter(function(v){return v!==null}),lo=Math.min.apply(0,k),hi=Math.max.apply(0,k),q=Math.max((hi-lo)*.12,.15),MR=c.w<700?52:64,H=c.h-26,o='',v;lo=Math.max(0,lo-q);hi+=q;var st=step(hi-lo,4),dp=st<1?1:0;
+ function X(i){return i/(N-1)*(c.w-MR)}function Y(v){return 10+(hi-v)/(hi-lo)*(H-14)}
+ for(v=Math.ceil(lo/st)*st;v<=hi;v+=st)o+='<line x1="0" x2="'+(c.w-MR)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#20234a"/>'+(Math.abs(Y(v)-Y(a[N-1]))>13?'<text x="'+(c.w-MR+10)+'" y="'+(Y(v)+4)+'">'+v.toFixed(dp)+'%</text>':'');
+ var f=0;while(a[f]===null)f++;var d=path(a,X,Y);
+ o+='<path d="'+d+'L'+X(N-1)+' '+H+'L'+X(f)+' '+H+'Z" fill="#a684e6" opacity=".16"/><path d="'+d+'" fill="none" stroke="#a684e6" stroke-width="2.4" stroke-linejoin="round"/><circle cx="'+X(N-1)+'" cy="'+Y(a[N-1])+'" r="5" fill="#a684e6"/><text x="'+(c.w-MR+10)+'" y="'+(Y(a[N-1])+4)+'" style="fill:#fff;font-weight:700">'+a[N-1].toFixed(1)+'%</text>';
+ var last='',x0=-99;S.d.forEach(function(s,i){var x=X(i),m=s.slice(0,7);if(last&&m!==last&&x>24&&x<c.w-MR-20&&x-x0>(c.w<700?64:84)){x0=x;o+='<text x="'+x+'" y="'+(c.h-5)+'" text-anchor="middle">'+mon(s,1)+'</text>'}last=m});
+ c.e.innerHTML=o;hover(c,N,X,function(x){return Math.round(x/(c.w-MR)*(N-1))},function(i){return day(S.d[i])+'<br>'+T('内地资金持有 ','Mainland investors held ')+'<b>'+(a[i]===null?'—':a[i].toFixed(2)+'%')+'</b>'},function(i){return a[i]===null?[]:[[Y(a[i]),'#fff']]},'#8487b3')}
+function all(a){price(a);pe();rv();dd();yr();sb()}
 all(1);
 /* ---- pictures to save or share ---- */
 (function(){if(!Z.share)return;/* a cached zx.js from before the button */
@@ -98,6 +119,7 @@ all(1);
  function lead(s){return txt(s.querySelector('h2~p,.shrow~p'))}
  add('pe',270,360,function(s){return {fn:pe,night:1,sub:lead(s)}});
  add('rv',280,360,function(s){return {fn:rv,sub:lead(s),legend:[].map.call(s.querySelectorAll('.lg span'),function(x){return [txt(x),getComputedStyle(x.querySelector('i')).backgroundColor]})}});
+ add('sb',260,340,function(s){return {fn:sb,sub:lead(s)}});
  add('dd',260,340,function(s){return {fn:dd,sub:lead(s),legend:ub?bench():null}});
  add('yr',270,340,function(s,h2,h){return {fn:yr,h:h,sub:txt(h.closest('.two>div').querySelector('p'))}});
  [].forEach.call(document.querySelectorAll('.mix'),function(m,i){var s=sec(m),h2=s.querySelector('h2'),h3=m.parentNode.querySelector('h3'),h=h3||h2,first=s.querySelector('.mix')===m;

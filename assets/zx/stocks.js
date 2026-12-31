@@ -1,6 +1,6 @@
-/* The A-share and the US stock list. Dots, search and filters all read the rows already in the table. */
+/* The A-share, the US and the Hong Kong stock list. Dots, search and filters all read the rows already in the table. */
 (function(){
-var T=Z.T,t=Z.$('ls'),b=t.tBodies[0],num=function(s){var v=parseFloat(s.replace(/[,$]/g,''));return isNaN(v)?null:v};
+var T=Z.T,MK=D.us?['美股','us']:D.hk?['港股','hk']:['A股','a-share'],t=Z.$('ls'),b=t.tBodies[0],num=function(s){var v=parseFloat(s.replace(/[,$]/g,''));return isNaN(v)?null:v};
 var S=[].map.call(b.rows,function(r){var c=r.cells,a=c[0].firstChild,v=[null,+c[1].dataset.v];
  for(var i=2;i<9;i++)v.push(num(c[i].textContent));
  var code=a.getAttribute('href').split('/').pop().slice(0,-5);return {r:r,n:a.firstChild.textContent,c:code,i:r.dataset.i,v:v,q:a.textContent.toLowerCase(),u:a.getAttribute('href')}});
@@ -31,13 +31,13 @@ function off(){if(hot){hot=null;draw()}box.classList.remove('h');Z.tip()}
 function near(e){var q=cv.getBoundingClientRect(),mx=e.clientX-q.left,my=e.clientY-q.top,m=null,g=9;
  A.forEach(function(a){var d=Math.hypot(a.x-mx,a.y-my)-a.r;if(d<g){g=d;m=a}});
  if(m!==hot){hot=m;box.classList.toggle('h',!!m);draw()}
- Z.tip(e,m&&'<b>'+m.s.n+'</b> '+m.s.c+T('<br>市盈率 ','<br>P/E ')+m.s.v[5]+T(D.us?'，历史分位 ':'，5 年分位 ',', above ')+m.s.v[6]+T('%<br>市值 ','% of its past<br>Market cap ')+m.s.r.cells[1].textContent)}
+ Z.tip(e,m&&'<b>'+m.s.n+'</b> '+m.s.c+T('<br>市盈率 ','<br>P/E ')+m.s.v[5]+T(D.us||D.hk?'，历史分位 ':'，5 年分位 ',', above ')+m.s.v[6]+T('%<br>市值 ','% of its past<br>Market cap ')+m.s.r.cells[1].textContent)}
 cv.addEventListener('pointermove',near);cv.addEventListener('pointerdown',near);cv.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')off()});addEventListener('scroll',off,{passive:true});
 /* a finger has no hover: the first tap shows the figures, a second on the same stock opens it */
 var last=null;cv.addEventListener('click',function(e){var a=hot;if(a&&(e.pointerType!=='touch'||a===last))location.href=a.s.u;last=a});
 /* the same dots as a picture to save or share */
 if(Z.share){var hh=box.parentNode.querySelector('.hd h2');Z.row(hh,Z.share(hh.textContent,function(){var lg=box.parentNode.querySelectorAll('.lgd span'),lab=function(e){return e.textContent.trim()};
- return {file:T(D.us?'美股估值分位':'A股估值分位',D.us?'us-pe-ranks':'a-share-pe-ranks'),title:T((D.us?'美股':'A股')+hh.textContent,hh.textContent),
+ return {file:T(MK[0]+'估值分位',MK[1]+'-pe-ranks'),title:T(MK[0]+hh.textContent,hh.textContent),
   sub:hh.closest('.hd').querySelector('.sub').textContent.trim(),legend:[[lab(lg[0]),'#7cd6f0'],[lab(lg[1]),'#6d70b4'],[lab(lg[2]),'#f2b56b'],[lab(lg[3]),'#fff']],
   plot:function(w,wide){var x=ZShare.text,b=ZShare.rect,rh=wide?21:24,N=L.length,nw=wide?170:T(66,122),pw=w-nw-44,o='',top=20,k;
    place(pw,N*rh);[[0,T('最低','Lowest'),'start'],[.5,'50%','middle'],[1,T('最高','Highest'),'end']].forEach(function(f){k=nw+P+f[0]*(pw-2*P);o+=x(k,10,f[1],10.5,400,'#8f92bd',f[2])+b(k-.5,top,1,N*rh,'#23264e')});
@@ -69,7 +69,7 @@ var q=Z.$('q'),g=Z.$('sug'),at=0;
 function hits(){var s=q.value.trim().toLowerCase();if(!s)return [];
  return S.filter(function(o){return o.q.indexOf(s)>=0}).sort(function(m,n){var f=function(o){return o.c.indexOf(s)===0||o.n.toLowerCase().indexOf(s)===0?0:1};return f(m)-f(n)}).slice(0,8)}
 function list(){var h=hits(),v=q.value.trim();g.hidden=!v;q.setAttribute('aria-expanded',!!v);
- g.innerHTML=h.length?h.map(function(o,i){return '<a href="'+o.u+'"'+(i===at?' class="on"':'')+'><b>'+o.n+'</b><span>'+o.c+'　'+o.i+'</span></a>'}).join(''):'<p>'+(D.us?T('没有找到。这里只有标普 500 和纳斯达克 100 的成分股。','Not found. Only S&P 500 and Nasdaq-100 stocks are listed.'):'没有找到。这里只收了市值较大的公司，小公司可能不在。')+'</p>'}
+ g.innerHTML=h.length?h.map(function(o,i){return '<a href="'+o.u+'"'+(i===at?' class="on"':'')+'><b>'+o.n+'</b><span>'+o.c+'　'+o.i+'</span></a>'}).join(''):'<p>'+(D.us?T('没有找到。这里只有标普 500 和纳斯达克 100 的成分股。','Not found. Only S&P 500 and Nasdaq-100 stocks are listed.'):D.hk?T('没有找到。这里是港股通持有的股票和热门公司，小公司可能不在。','Not found. Only the most followed companies are listed.'):'没有找到。这里只收了市值较大的公司，小公司可能不在。')+'</p>'}
 q.addEventListener('input',function(){at=0;list()});q.addEventListener('focus',list);
 q.addEventListener('keydown',function(e){var h=hits();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=Math.max(0,Math.min(h.length-1,at+(e.key==='ArrowDown'?1:-1)));list()}
  else if(e.key==='Enter'&&h[at])location.href=h[at].u;else if(e.key==='Escape')g.hidden=true});

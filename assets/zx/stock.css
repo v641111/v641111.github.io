@@ -13,6 +13,7 @@
 .lg{font-size:var(--s2);color:var(--mid);display:flex;gap:4px 20px;flex-wrap:wrap}
 .lg i{display:inline-block;width:14px;height:3px;vertical-align:4px;margin-right:7px}
 .lg b{font-weight:600;margin-left:6px}
+.lg em{font-style:normal;color:var(--dim)}.sg button:disabled{opacity:.45}
 svg.c{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
 svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
 .light svg text{fill:var(--ltm)}
@@ -96,7 +97,7 @@ svg text{font-family:var(--num);font-size:12px;fill:var(--dim)}
 .mo u{height:12px}.mo u i{display:block;height:100%;border-radius:2px;background:var(--violet)}
 .mo b,.mo em{text-align:right;font-style:normal;white-space:nowrap}
 .er h3{font-size:var(--s2);font-weight:500;color:var(--mid);border-top:2px solid var(--violet);padding-top:12px;margin-top:26px}
-.er h3:first-child{margin-top:6px}.er p{margin-top:4px;line-height:1.7}
+.er h3:first-child{margin-top:6px}.er p{margin-top:4px;line-height:1.7}.er>div+div{margin-top:26px}.biz.alone{display:block}.alone .er{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,56px)}.alone .er>div+div{margin-top:0}@media(max-width:860px){.alone .er{grid-template-columns:minmax(0,1fr)}}
 .er .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .er .ch a{font-size:var(--s2);padding:5px 12px;border:1px solid var(--rule);border-radius:var(--r3);color:var(--sky)}.er .ch a:hover{border-color:var(--dim)}
 .er .ch b{margin-left:8px;color:var(--tx)}
