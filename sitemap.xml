@@ -5893,9 +5893,6 @@
   <url><loc>https://zxcapitalgroup.com/zh/start/glossary.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/start/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/start/no-ssn-credit-cards.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zxcapitalgroup.com/us/fear-index/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/us/fear-index/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://zxcapitalgroup.com/realestate/afford/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -7109,4 +7106,7 @@
   <url><loc>https://zxcapitalgroup.com/zh/hk/stock/09993.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/hk/stock/09995.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/hk/stock/09999.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/us-market-micron-q1.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/blog/micron-apple-memory.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

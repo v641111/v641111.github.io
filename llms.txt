@@ -187,6 +187,9 @@ English pages exist for most sections under the same paths without /zh (A-share 
 ## 美股选股策略
 - [美股选股策略](https://zxcapitalgroup.com/zh/us/screens/): 约 590 只美股按 8 种策略筛选：回购大户、现金牛、高质量、合理价成长、软件股 40 法则、估值低位、分红连涨、动量；每个交易日重算，写明新进、调出和原因，可以叠加几个策略，附同类基金和标普 500 的长期回报对比
 
+## 港股个股
+- [港股个股](https://zxcapitalgroup.com/zh/hk/stock/): 约 690 只港股的单独页面（港股通持有的全部股票，加上京东、携程等热门公司）：当天和十年走势、市盈率历史分位、历年业绩、分红记录、内地资金持股比例、A/H 差价、同行对比，每个交易日更新
+
 ## A股和港股板块龙头
 - [A股板块龙头](https://zxcapitalgroup.com/zh/a-share/leaders/): A股 13 个板块、约 100 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险
 - [港股板块龙头](https://zxcapitalgroup.com/zh/hk/leaders/): 港股 10 个板块、约 70 个子板块的龙一、龙二、龙三，同样的排法，中英文
