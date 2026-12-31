@@ -36,6 +36,7 @@ def get(url):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 503):
                 raise
+            print("asked to wait", e.headers.get("Retry-After"), url[:90], flush=True)
             time.sleep(min(60, int(e.headers.get("Retry-After") or 15) + 2))
     raise OSError("too many refusals")
 
@@ -56,7 +57,7 @@ def main():
     todo = [k for k in want if "--all" in sys.argv or k not in P or P[k]["cut"] != want[k] or not os.path.exists(os.path.join(DIR, P[k]["file"]))]
     files, info = sorted({want[k][0] for k in todo}), {}
     for i in range(0, len(files), 40):
-        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", titles="|".join("File:" + f for f in files[i:i + 40]), prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=500, format="json", formatversion=2))))["query"]
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", titles="|".join("File:" + f for f in files[i:i + 40]), prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=330, format="json", formatversion=2))))["query"]
         to = {x["to"]: x["from"] for x in r.get("normalized", [])}
         for p in r["pages"]:
             if "imageinfo" in p:

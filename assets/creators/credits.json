@@ -79,6 +79,16 @@
 "name": "Casey Neistat",
 "page": "https://commons.wikimedia.org/wiki/File:Casey_Neistat_@_SXSW_2017_(33229303282)_(cropped).jpg"
 },
+"en:Coffeezilla": {
+"artist": "Rebel Wisdom",
+"cut": [
+"Coffeezilla.png"
+],
+"file": "coffeezilla.webp",
+"license": "CC BY 3.0",
+"name": "Coffeezilla",
+"page": "https://commons.wikimedia.org/wiki/File:Coffeezilla.png"
+},
 "en:CoryxKenshin": {
 "artist": "Uggupuggu",
 "cut": [
@@ -138,6 +148,16 @@
 "license": "CC BY-SA 4.0",
 "name": "SmarterEveryDay",
 "page": "https://commons.wikimedia.org/wiki/File:Destin_sandlin.jpg"
+},
+"en:Doug DeMuro": {
+"artist": "Aaron Rome",
+"cut": [
+"Doug DeMuro.jpg"
+],
+"file": "doug-demuro.webp",
+"license": "CC BY 2.0",
+"name": "Doug DeMuro",
+"page": "https://commons.wikimedia.org/wiki/File:Doug_DeMuro.jpg"
 },
 "en:Drew Binsky": {
 "artist": "Drew Binsky",
@@ -209,6 +229,36 @@
 "name": "HolaSoyGerman",
 "page": "https://commons.wikimedia.org/wiki/File:Garmendia_at_the_Colosseum_Theater_(2017-11-04-22-33-56).jpg"
 },
+"en:Graham Stephan": {
+"artist": "Xuthoria",
+"cut": [
+"CES 2026 - Graham Stephan 01.jpg"
+],
+"file": "graham-stephan.webp",
+"license": "CC BY-SA 4.0",
+"name": "Graham Stephan",
+"page": "https://commons.wikimedia.org/wiki/File:CES_2026_-_Graham_Stephan_01.jpg"
+},
+"en:Gronkh": {
+"artist": "marie schmidt photography",
+"cut": [
+"Gronkh IMG 7985.jpg"
+],
+"file": "gronkh.webp",
+"license": "CC BY-SA 3.0",
+"name": "Gronkh",
+"page": "https://commons.wikimedia.org/wiki/File:Gronkh_IMG_7985.jpg"
+},
+"en:H3h3Productions": {
+"artist": "Kim H",
+"cut": [
+"Ethan Klein.jpg"
+],
+"file": "h3h3productions.webp",
+"license": "CC BY 2.0",
+"name": "h3h3Productions",
+"page": "https://commons.wikimedia.org/wiki/File:Ethan_Klein.jpg"
+},
 "en:HowToBasic": {
 "artist": "Cold Ones Clips",
 "cut": [
@@ -279,6 +329,16 @@
 "name": "Jordan Matter",
 "page": "https://commons.wikimedia.org/wiki/File:Jordan_Matter_at_the_KCAs_2026.png"
 },
+"en:Jynxzi": {
+"artist": "ohnepixel",
+"cut": [
+"Jynxzi ohnePixel 2025 01.png"
+],
+"file": "jynxzi.webp",
+"license": "CC BY 3.0",
+"name": "Jynxzi",
+"page": "https://commons.wikimedia.org/wiki/File:Jynxzi_ohnePixel_2025_01.png"
+},
 "en:Kai Cenat": {
 "artist": "FreeTrash",
 "cut": [
@@ -288,6 +348,36 @@
 "license": "CC BY-SA 4.0",
 "name": "Kai Cenat",
 "page": "https://commons.wikimedia.org/wiki/File:Kai_Cenat_in_2026.jpg"
+},
+"en:Kevin Paffrath": {
+"artist": "Kevin Paffrath",
+"cut": [
+"Kevin Paffrath (cropped).jpg"
+],
+"file": "meet-kevin.webp",
+"license": "CC BY-SA 4.0",
+"name": "Meet Kevin",
+"page": "https://commons.wikimedia.org/wiki/File:Kevin_Paffrath_(cropped).jpg"
+},
+"en:Lex Fridman": {
+"artist": "lexfridman",
+"cut": [
+"Lex Fridman teaching at MIT in 2018.png"
+],
+"file": "lex-fridman.webp",
+"license": "CC0",
+"name": "Lex Fridman",
+"page": "https://commons.wikimedia.org/wiki/File:Lex_Fridman_teaching_at_MIT_in_2018.png"
+},
+"en:Li Ziqi (vlogger)": {
+"artist": "China News Service",
+"cut": [
+"李子柒210625.png"
+],
+"file": "li-ziqi.webp",
+"license": "CC BY 4.0",
+"name": "Li Ziqi",
+"page": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E6%9F%92210625.png"
 },
 "en:Lilly Singh": {
 "artist": "PMO Barbados",
@@ -579,6 +669,16 @@
 "name": "Tibo InShape",
 "page": "https://commons.wikimedia.org/wiki/File:Tibo_InShape_en_2026_07.png"
 },
+"en:Tom Scott (presenter)": {
+"artist": "Mateusz Malta",
+"cut": [
+"Tom Scott in 2026 (cropped).jpg"
+],
+"file": "tom-scott.webp",
+"license": "CC BY-SA 4.0",
+"name": "Tom Scott",
+"page": "https://commons.wikimedia.org/wiki/File:Tom_Scott_in_2026_(cropped).jpg"
+},
 "en:Whindersson Nunes": {
 "artist": "Humor Multishow",
 "cut": [
@@ -588,6 +688,26 @@
 "license": "CC BY 3.0",
 "name": "Whindersson Nunes",
 "page": "https://commons.wikimedia.org/wiki/File:Whindersson_Nunes_em_2019.png"
+},
+"en:William Osman": {
+"artist": "U.S. Navy",
+"cut": [
+"William Osman 2019 (cropped).png"
+],
+"file": "william-osman.webp",
+"license": "Public domain",
+"name": "William Osman",
+"page": "https://commons.wikimedia.org/wiki/File:William_Osman_2019_(cropped).png"
+},
+"en:XQc": {
+"artist": "Esfand",
+"cut": [
+"Xqc 2021.jpg"
+],
+"file": "xqc.webp",
+"license": "CC BY 3.0",
+"name": "xQc",
+"page": "https://commons.wikimedia.org/wiki/File:Xqc_2021.jpg"
 },
 "en:Yes Theory": {
 "artist": "Yes Theory",
@@ -608,5 +728,405 @@
 "license": "CC BY-SA 3.0",
 "name": "Zach King",
 "page": "https://commons.wikimedia.org/wiki/File:Zach_King_Photo.jpg"
+},
+"x:adamschefter": {
+"artist": "All-Pro Reels",
+"cut": [
+"Adam Schefter 2022 (cropped).jpg"
+],
+"file": "adam-schefter.webp",
+"license": "CC BY-SA 2.0",
+"name": "Adam Schefter",
+"page": "https://commons.wikimedia.org/wiki/File:Adam_Schefter_2022_(cropped).jpg"
+},
+"x:andrewyng": {
+"artist": "TechCrunch",
+"cut": [
+"Andrew Ng at TechCrunch Disrupt SF 2017.jpg"
+],
+"file": "andrew-ng.webp",
+"license": "CC BY 2.0",
+"name": "Andrew Ng",
+"page": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg"
+},
+"x:balajis": {
+"artist": "Kristyuhorton",
+"cut": [
+"Balaji Srinivasan (cropped).png"
+],
+"file": "balaji-srinivasan.webp",
+"license": "CC BY-SA 4.0",
+"name": "Balaji Srinivasan",
+"page": "https://commons.wikimedia.org/wiki/File:Balaji_Srinivasan_(cropped).png"
+},
+"x:brian_armstrong": {
+"artist": "TechCrunch",
+"cut": [
+"Brian Armstrong - TechCrunch Disrupt 2018 01.jpg"
+],
+"file": "brian-armstrong.webp",
+"license": "CC BY 2.0",
+"name": "Brian Armstrong",
+"page": "https://commons.wikimedia.org/wiki/File:Brian_Armstrong_-_TechCrunch_Disrupt_2018_01.jpg"
+},
+"x:cz_binance": {
+"artist": "Aevozer",
+"cut": [
+"Changpeng Zhao in 2022.jpg"
+],
+"file": "cz-changpeng-zhao.webp",
+"license": "CC BY-SA 4.0",
+"name": "CZ (Changpeng Zhao)",
+"page": "https://commons.wikimedia.org/wiki/File:Changpeng_Zhao_in_2022.jpg"
+},
+"x:demishassabis": {
+"artist": "John Sears",
+"cut": [
+"Demis Hassabis, 2024 Nobel Prize Laureate in Chemistry 7 (cropped).jpg"
+],
+"file": "demis-hassabis.webp",
+"license": "CC BY-SA 4.0",
+"name": "Demis Hassabis",
+"page": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg"
+},
+"x:dwarkesh_sp": {
+"artist": "TechCrunch",
+"cut": [
+"Dwarkesh Patel 2025 (cropped).jpg"
+],
+"file": "dwarkesh-patel.webp",
+"license": "CC BY 4.0",
+"name": "Dwarkesh Patel",
+"page": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg"
+},
+"x:elonmusk": {
+"artist": "Gage Skidmore",
+"cut": [
+"Elon Musk (54816836217) (cropped 2) (b).jpg"
+],
+"file": "elon-musk.webp",
+"license": "CC BY-SA 4.0",
+"name": "Elon Musk",
+"page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(54816836217)_(cropped_2)_(b).jpg"
+},
+"x:fabrizioromano": {
+"artist": "Web Summit",
+"cut": [
+"2021 - SportsTrade DG4 2088 (51649003892).jpg"
+],
+"file": "fabrizio-romano.webp",
+"license": "CC BY 2.0",
+"name": "Fabrizio Romano",
+"page": "https://commons.wikimedia.org/wiki/File:2021_-_SportsTrade_DG4_2088_(51649003892).jpg"
+},
+"x:fchollet": {
+"artist": "Ramosset",
+"cut": [
+"Fchollet.jpg"
+],
+"file": "fran-ois-chollet.webp",
+"license": "CC BY-SA 4.0",
+"name": "François Chollet",
+"page": "https://commons.wikimedia.org/wiki/File:Fchollet.jpg"
+},
+"x:garrytan": {
+"artist": "Web Summit",
+"cut": [
+"Garry Tan, Web Summit 2018, November 6 SD5 6949 (45700698642)(tighter 4x3 crop).jpg"
+],
+"file": "garry-tan.webp",
+"license": "CC BY 2.0",
+"name": "Garry Tan",
+"page": "https://commons.wikimedia.org/wiki/File:Garry_Tan,_Web_Summit_2018,_November_6_SD5_6949_(45700698642)(tighter_4x3_crop).jpg"
+},
+"x:hideo_kojima_en": {
+"artist": "Georges Seguin (Okki)",
+"cut": [
+"Hideo Kojima 20100702 Japan Expo 1 (cropped).jpg"
+],
+"file": "hideo-kojima.webp",
+"license": "CC BY-SA 3.0",
+"name": "Hideo Kojima",
+"page": "https://commons.wikimedia.org/wiki/File:Hideo_Kojima_20100702_Japan_Expo_1_(cropped).jpg"
+},
+"x:id_aa_carmack": {
+"artist": "Official GDC",
+"cut": [
+"John Carmack at GDCA 2017 -- 1 March 2017 (cropped).jpeg"
+],
+"file": "john-carmack.webp",
+"license": "CC BY 2.0",
+"name": "John Carmack",
+"page": "https://commons.wikimedia.org/wiki/File:John_Carmack_at_GDCA_2017_--_1_March_2017_(cropped).jpeg"
+},
+"x:ishowspeedsui": {
+"artist": "Chin Yu Chu",
+"cut": [
+"IShowSpeed at Chinatown (Portrait) 04.jpg"
+],
+"file": "ishowspeed.webp",
+"license": "CC BY-SA 2.0",
+"name": "IShowSpeed",
+"page": "https://commons.wikimedia.org/wiki/File:IShowSpeed_at_Chinatown_(Portrait)_04.jpg"
+},
+"x:justinsuntron": {
+"artist": "World Trade Organization",
+"cut": [
+"Head of the Grenadian Delegation to the 12th World Trade Organization Ministerial Conference Justin Sun.jpg"
+],
+"file": "justin-sun.webp",
+"license": "CC BY-SA 2.0",
+"name": "Justin Sun",
+"page": "https://commons.wikimedia.org/wiki/File:Head_of_the_Grenadian_Delegation_to_the_12th_World_Trade_Organization_Ministerial_Conference_Justin_Sun.jpg"
+},
+"x:karpathy": {
+"artist": "Gladwin Analytics",
+"cut": [
+"Andrej Karpathy, OpenAI.png"
+],
+"file": "andrej-karpathy.webp",
+"license": "CC BY 3.0",
+"name": "Andrej Karpathy",
+"page": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png"
+},
+"x:lexfridman": {
+"artist": "lexfridman",
+"cut": [
+"Lex Fridman teaching at MIT in 2018.png"
+],
+"file": "lex-fridman.webp",
+"license": "CC0",
+"name": "Lex Fridman",
+"page": "https://commons.wikimedia.org/wiki/File:Lex_Fridman_teaching_at_MIT_in_2018.png"
+},
+"x:mkbhd": {
+"artist": "Marques Brownlee",
+"cut": [
+"MARQUES BROWNLEE Profile Picture.jpg"
+],
+"file": "marques-brownlee.webp",
+"license": "CC BY-SA 4.0",
+"name": "Marques Brownlee",
+"page": "https://commons.wikimedia.org/wiki/File:MARQUES_BROWNLEE_Profile_Picture.jpg"
+},
+"x:mrbeast": {
+"artist": "Tyren Redd",
+"cut": [
+"MrBeast in 2026 (cropped 4).png"
+],
+"file": "mrbeast.webp",
+"license": "CC BY 4.0",
+"name": "MrBeast",
+"page": "https://commons.wikimedia.org/wiki/File:MrBeast_in_2026_(cropped_4).png"
+},
+"x:paulg": {
+"artist": "Crédit photo: Sarah Harlin",
+"cut": [
+"Paulgraham 240x320.jpg"
+],
+"file": "paul-graham.webp",
+"license": "Public domain",
+"name": "Paul Graham",
+"page": "https://commons.wikimedia.org/wiki/File:Paulgraham_240x320.jpg"
+},
+"x:realbingbingfan": {
+"artist": "Kacy Bao",
+"cut": [
+"Fan Bingbing at the 2026 Toronto International Film Festival (cropped).jpg"
+],
+"file": "fan-bingbing.webp",
+"license": "CC BY-SA 4.0",
+"name": "Fan Bingbing",
+"page": "https://commons.wikimedia.org/wiki/File:Fan_Bingbing_at_the_2026_Toronto_International_Film_Festival_(cropped).jpg"
+},
+"x:sama": {
+"artist": "Steve Jurvetson",
+"cut": [
+"Sam Altman speaking at TED (cropped).jpg"
+],
+"file": "sam-altman.webp",
+"license": "CC BY 2.0",
+"name": "Sam Altman",
+"page": "https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED_(cropped).jpg"
+},
+"x:simonw": {
+"artist": "Paul Downey from Berkhamsted, UK",
+"cut": [
+"Simon Willison (2929211382) (cropped).jpg"
+],
+"file": "simon-willison.webp",
+"license": "CC BY 2.0",
+"name": "Simon Willison",
+"page": "https://commons.wikimedia.org/wiki/File:Simon_Willison_(2929211382)_(cropped).jpg"
+},
+"x:sunyuchentron": {
+"artist": "World Trade Organization",
+"cut": [
+"Head of the Grenadian Delegation to the 12th World Trade Organization Ministerial Conference Justin Sun.jpg"
+],
+"file": "justin-sun-chinese.webp",
+"license": "CC BY-SA 2.0",
+"name": "Justin Sun (Chinese)",
+"page": "https://commons.wikimedia.org/wiki/File:Head_of_the_Grenadian_Delegation_to_the_12th_World_Trade_Organization_Ministerial_Conference_Justin_Sun.jpg"
+},
+"x:ylecun": {
+"artist": "Ecole polytechnique from Paris",
+"cut": [
+"Yann LeCun - 2025 (cropped).jpg"
+],
+"file": "yann-lecun.webp",
+"license": "CC BY-SA 2.0",
+"name": "Yann LeCun",
+"page": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2025_(cropped).jpg"
+},
+"zh:Cheap": {
+"artist": "​行政院環境保護署毒物及化學物質局",
+"cut": [
+"鄭才暐肖像.jpg"
+],
+"file": "cheap.webp",
+"license": "Attribution",
+"name": "Cheap",
+"page": "https://commons.wikimedia.org/wiki/File:%E9%84%AD%E6%89%8D%E6%9A%90%E8%82%96%E5%83%8F.jpg"
+},
+"zh:How How": {
+"artist": "WebTVAsiaTaiwan",
+"cut": [
+"WebTVAsia【BIG SHOT網路紅人誌】專訪 x HOWFUN 02.png"
+],
+"file": "howfun.webp",
+"license": "CC BY 3.0",
+"name": "HowFun",
+"page": "https://commons.wikimedia.org/wiki/File:WebTVAsia%E3%80%90BIG_SHOT%E7%B6%B2%E8%B7%AF%E7%B4%85%E4%BA%BA%E8%AA%8C%E3%80%91%E5%B0%88%E8%A8%AA_x_HOWFUN_02.png"
+},
+"zh:Joeman": {
+"artist": "WebTVAsiaTaiwan",
+"cut": [
+"WebTVAsia TOP10 - 那些令人難忘的告白方式(Joeman、林雨葶、小冰、魚乾) 01.png"
+],
+"file": "joeman.webp",
+"license": "CC BY 3.0",
+"name": "Joeman",
+"page": "https://commons.wikimedia.org/wiki/File:WebTVAsia_TOP10_-_%E9%82%A3%E4%BA%9B%E4%BB%A4%E4%BA%BA%E9%9B%A3%E5%BF%98%E7%9A%84%E5%91%8A%E7%99%BD%E6%96%B9%E5%BC%8F(Joeman%E3%80%81%E6%9E%97%E9%9B%A8%E8%91%B6%E3%80%81%E5%B0%8F%E5%86%B0%E3%80%81%E9%AD%9A%E4%B9%BE)_01.png"
+},
+"zh:Pan Piano": {
+"artist": "Pan Piano",
+"cut": [
+"Pan Piano.png"
+],
+"file": "pan-piano.webp",
+"license": "Public domain",
+"name": "Pan Piano",
+"page": "https://commons.wikimedia.org/wiki/File:Pan_Piano.png"
+},
+"zh:大J": {
+"artist": "戰月勇者",
+"cut": [
+"Jason Chau in 2015 01.png"
+],
+"file": "jason.webp",
+"license": "CC BY 3.0",
+"name": "JASON",
+"page": "https://commons.wikimedia.org/wiki/File:Jason_Chau_in_2015_01.png"
+},
+"zh:滴妹": {
+"artist": "WebTVAsiaTaiwan",
+"cut": [
+"WebTVAsia【BIG SHOT網路紅人誌】專訪 x 阿滴英文 01.png"
+],
+"file": "crown-du.webp",
+"license": "CC BY 3.0",
+"name": "Crown Du",
+"page": "https://commons.wikimedia.org/wiki/File:WebTVAsia%E3%80%90BIG_SHOT%E7%B6%B2%E8%B7%AF%E7%B4%85%E4%BA%BA%E8%AA%8C%E3%80%91%E5%B0%88%E8%A8%AA_x_%E9%98%BF%E6%BB%B4%E8%8B%B1%E6%96%87_01.png"
+},
+"zh:笑波子": {
+"artist": "笑波子",
+"cut": [
+"Smilingboris in 2013 02.png"
+],
+"file": "siu-bo-zi.webp",
+"license": "CC BY 3.0",
+"name": "Siu Bo Zi",
+"page": "https://commons.wikimedia.org/wiki/File:Smilingboris_in_2013_02.png"
+},
+"zh:菜喳": {
+"artist": "粒方不插電",
+"cut": [
+"20190308菜喳.png"
+],
+"file": "tsaicha.webp",
+"license": "CC BY 3.0",
+"name": "Tsaicha",
+"page": "https://commons.wikimedia.org/wiki/File:20190308%E8%8F%9C%E5%96%B3.png"
+},
+"zh:蔡阿嘎": {
+"artist": "Picture33286",
+"cut": [
+"蔡阿嘎揪你逗陣玩台灣 台南新光三越簽書會 20130601.jpg"
+],
+"file": "tsai-a-ga.webp",
+"license": "CC BY-SA 3.0",
+"name": "Tsai A-Ga",
+"page": "https://commons.wikimedia.org/wiki/File:%E8%94%A1%E9%98%BF%E5%98%8E%E6%8F%AA%E4%BD%A0%E9%80%97%E9%99%A3%E7%8E%A9%E5%8F%B0%E7%81%A3_%E5%8F%B0%E5%8D%97%E6%96%B0%E5%85%89%E4%B8%89%E8%B6%8A%E7%B0%BD%E6%9B%B8%E6%9C%83_20130601.jpg"
+},
+"zh:這群人": {
+"artist": "Thewatcher2271",
+"cut": [
+"這群人.JPG"
+],
+"file": "tgop.webp",
+"license": "CC BY-SA 4.0",
+"name": "TGOP",
+"page": "https://commons.wikimedia.org/wiki/File:%E9%80%99%E7%BE%A4%E4%BA%BA.JPG"
+},
+"zh:酷 (YouTuber)": {
+"artist": "花蓮縣政府",
+"cut": [
+"Ku at Hualien Int'l Exchange Lecture 01 (cropped).jpg"
+],
+"file": "ku-s-dream.webp",
+"license": "Attribution",
+"name": "Ku's Dream",
+"page": "https://commons.wikimedia.org/wiki/File:Ku_at_Hualien_Int%27l_Exchange_Lecture_01_(cropped).jpg"
+},
+"zh:阿滴 (YouTube頻道)": {
+"artist": "臺灣童心創意行動協會（DFC 臺灣）",
+"cut": [
+"Ray Du and Crown Du 2018.png"
+],
+"file": "ray-du-english.webp",
+"license": "CC BY 3.0",
+"name": "Ray Du English",
+"page": "https://commons.wikimedia.org/wiki/File:Ray_Du_and_Crown_Du_2018.png"
+},
+"zh:阿神": {
+"artist": "阿謙",
+"cut": [
+"Kouki in Vidcon.jpg"
+],
+"file": "a-shen.webp",
+"license": "CC BY 3.0",
+"name": "A-Shen",
+"page": "https://commons.wikimedia.org/wiki/File:Kouki_in_Vidcon.jpg"
+},
+"zh:黃氏兄弟": {
+"artist": "Solomon203",
+"cut": [
+"Huang Brothers giving a V-sign at Iwplay World stage event 20220731b.jpg"
+],
+"file": "huang-brothers.webp",
+"license": "CC BY-SA 4.0",
+"name": "Huang Brothers",
+"page": "https://commons.wikimedia.org/wiki/File:Huang_Brothers_giving_a_V-sign_at_Iwplay_World_stage_event_20220731b.jpg"
+},
+"zh:黄明志": {
+"artist": "就是娛樂 E News",
+"cut": [
+"Namewee 2016 2.jpg"
+],
+"file": "namewee.webp",
+"license": "CC BY 3.0",
+"name": "Namewee",
+"page": "https://commons.wikimedia.org/wiki/File:Namewee_2016_2.jpg"
 }
 }
