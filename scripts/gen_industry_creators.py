@@ -41,12 +41,19 @@ def load(*p):
 
 
 # ---------------------------------------------------------------- the sums
+def grain(v):
+    """What a total was rounded to when someone wrote it down: 2.5 billion -> 100 million."""
+    s = str(v)
+    return 10 ** (len(s) - len(s.rstrip("0")))
+
+
 def month_views(h):
-    """Views in 30 days between the last reading and the one nearest four months before it: (views, first day, last day)."""
+    """Views in 30 days between the last reading and the one nearest four months before it: (views, first day, last day).
+    A difference that rounding alone could make up a quarter of is not used."""
     if len(h) < 2:
         return None
     end = dt.date.fromisoformat(h[-1][0])
-    old = [(abs((end - dt.date.fromisoformat(r[0])).days - 120), r) for r in h[:-1] if 28 <= (end - dt.date.fromisoformat(r[0])).days <= 460 and r[2] < h[-1][2]]
+    old = [(abs((end - dt.date.fromisoformat(r[0])).days - 120), r) for r in h[:-1] if 28 <= (end - dt.date.fromisoformat(r[0])).days <= 460 and h[-1][2] - r[2] > 2 * (grain(h[-1][2]) + grain(r[2]))]
     if not old:
         return None
     r = min(old)[1]
@@ -185,15 +192,16 @@ class Creators(k.Sect):
         types = sorted({r["typ"] for r in R}, key=lambda t: -sum(r["typ"] == t for r in R))
         self.top = top
         h = k.head(T("YouTube 博主收入排行", "What YouTube creators earn"),
-                   T(f"{len(R)} 个频道，其中中文区 {len(tz)} 个。粉丝和播放量是公开数字；收入是我们按播放量估算的 YouTube 分成，不含带货、赞助和自有品牌。不收时政评论频道。",
-                     f"{len(R)} channels, {len(tz)} of them in Chinese. Subscribers and views are public figures; income is our estimate of YouTube’s payments from views, without sponsors, merchandise or other businesses. Political commentary is left out."),
+                   T(f"截至 {self.day(self.asof, True)}，{top['name']} 的 YouTube 分成估算每月 <b>{self.rng(top['lo'], top['hi'])}</b>，在 {len(R)} 个频道里排第一；中文区 {len(tz)} 个频道里第一是{cz['name']}，每月 <b>{self.rng(cz['lo'], cz['hi'])}</b>。粉丝和播放量是公开数字，收入是我们按播放量估算的，不含带货、赞助和自有品牌。不收时政评论频道。",
+                     f"As of {self.day(self.asof, True)}, {top['name']} leads {len(R)} channels with an estimated <b>{self.rng(top['lo'], top['hi'])}</b> a month from YouTube; {cz['name']} leads the {len(tz)} Chinese-language channels with <b>{self.rng(cz['lo'], cz['hi'])}</b>. Subscribers and views are public figures; income is our estimate from views, without sponsors, merchandise or other businesses. Political commentary is left out."),
                    self.rng(top["lo"], top["hi"]), T(f"第一名 {top['name']} 估算月收入", f"a month, estimated: {top['name']}, first"))
         h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("i", T("估算收入", "Estimated income")), ("s", T("粉丝", "Subscribers")), ("m", T("近期每月播放", "Views a month")), ("v", T("总播放", "Total views"))], len(R), len(tz), types)
               + self.rank(hd, body) + "</section>")
         # how it is worked out
         names = {}
         for t, (lo, mid, hi) in C["rpm"].items():
-            names.setdefault((lo, mid, hi), []).append(TYPE[t][0 if self.zh else 1])
+            if t in types:
+                names.setdefault((lo, mid, hi), []).append(TYPE[t][0 if self.zh else 1])
         rp = [[T("、", ", ").join(v), f"${math.sqrt(a * b):.2f}–${math.sqrt(b * c):.2f}"] for (a, b, c), v in sorted(names.items(), key=lambda x: -x[0][1])]
         chk = C["check"]
         lt = rate(C, "tech", "CA", "en", "L")
@@ -253,8 +261,8 @@ class Creators(k.Sect):
         types = sorted({r["t"] for r in R}, key=lambda t: -sum(r["t"] == t for r in R))
         t0 = E[0]
         h = k.head(T("X 博主收入排行", "What X creators earn"),
-                   T(f"{len(R)} 个账号，其中中文区 {len(tz)} 个。粉丝是公开数字；收入是按粉丝数估算的 X 官方分成，前提是账号参加了分成并且经常发原创，不含广告和付费订阅。不收政界人物和时政评论账号。",
-                     f"{len(R)} accounts, {len(tz)} of them in Chinese. Followers are public figures; income is our estimate of X’s own payments from follower counts, for accounts that take part and post original work often, without sponsors or subscriptions. Politicians and political commentary are left out."),
+                   T(f"截至 {self.day(self.asof, True)}，{len(R)} 个账号里粉丝最多的是{R[0]['name']}（<b>{self.n(R[0]['fo'])}</b>），估算 X 分成最高的是 {t0['name']}，每月 <b>{self.rng(t0['lo'], t0['hi'])}</b>；中文区 {len(tz)} 个账号里粉丝最多的是 {tz[0]['name']}（<b>{self.n(tz[0]['fo'])}</b>）。收入按粉丝数估算，前提是参加分成并经常发原创，不含广告和付费订阅。不收政界人物和时政评论账号。",
+                     f"As of {self.day(self.asof, True)}, {R[0]['name']} has the most followers of {len(R)} accounts (<b>{self.n(R[0]['fo'])}</b>) and {t0['name']} the highest estimated pay from X, <b>{self.rng(t0['lo'], t0['hi'])}</b> a month; {tz[0]['name']} leads the {len(tz)} Chinese-language accounts (<b>{self.n(tz[0]['fo'])}</b>). Income is estimated from followers, for accounts that take part and post original work often, without sponsors or subscriptions. Politicians and political commentary are left out."),
                    self.rng(a / f, a * f), T("一百万粉丝的账号，估算每月分成", "a month for an account with a million followers"))
         h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("s", T("粉丝", "Followers")), ("i", T("估算收入", "Estimated income")), ("m", T("每条帖子浏览", "Views a post"))], len(R), len(tz), types) + self.rank(hd, body) + "</section>")
         pts = [[f"{p[2]}", T(f"{p[0] * 100:.0f} 万", f"{p[0]:g}M"), f"${p[3]:,}", f"${two(p[1]):,.0f}", self.usd(a * p[0] ** b)] for p in sorted(C["x_fit"], key=lambda p: -p[0])]

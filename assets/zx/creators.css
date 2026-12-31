@@ -24,7 +24,8 @@ span.fc{display:grid;place-items:center;font-weight:700;font-size:18px;color:#ff
  /* a phone shows the figure the list is sorted by, and the income */
  .crt .ks,.crt .km,.crt .kv{display:none}.crt[data-by=s] .ks,.crt[data-by=m] .km,.crt[data-by=v] .kv{display:table-cell}
  .cb{gap:10px 14px}.cb .sg{width:100%}.cb .sg button{flex:1}.cb input{flex:1 1 100%}.ct0{margin-left:0}.cb label{flex:1;min-width:0}.cb select{flex:1;min-width:0;width:100%}
- .crt td:first-child{width:1.7em;font-size:var(--s1)}.crt td.l{min-width:0;gap:10px;padding-left:4px}.fc{width:36px;height:36px}span.fc{font-size:15px}
+ .crt td:first-child{width:1.7em;font-size:var(--s1)}.crt td.l{min-width:0;gap:8px;padding-left:2px}.crt td.l>div{min-width:0}.fc{width:32px;height:32px}span.fc{font-size:15px}
  .crt td.l a{font-size:var(--s2)}.crt td b{font-size:var(--s2)}.crt td:nth-child(n+3),.crt th:nth-child(n+3){padding-left:8px}.crt td b+small{display:none}
- .crt th{white-space:normal;vertical-align:bottom}.crt td.l small{overflow-wrap:anywhere}.crt td:last-child small{white-space:normal}.creators .ph h1{font-size:34px}
+ .crt{table-layout:fixed}.crt th:first-child{width:20px}.crt th.ks,.crt th.km,.crt th.kv{width:76px}.crt th:last-child{width:106px}
+ .crt th{white-space:normal;vertical-align:bottom}.crt td.l small{overflow-wrap:break-word}.crt td:last-child small{white-space:normal}.creators .ph h1{font-size:34px}
 }
