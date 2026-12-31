@@ -7,10 +7,11 @@ function draw(){
  L.sort(function(a,b){return b.dataset[k]-a.dataset[k]||b.dataset.s-a.dataset.s});
  R.forEach(function(r){r.hidden=true});
  L.forEach(function(r){n++;r.cells[0].textContent=n;r.hidden=!all&&n>N;B.appendChild(r)});
+ tb.classList.toggle('nom',!L.some(function(r){return +r.dataset.m}));   /* no one here has the figure: no empty column */
  more.hidden=all||L.length<=N;more.textContent=T('显示全部 ','Show all ')+L.length+T(' 个','');
  Z.$('cnt').textContent=L.length<R.length?(L.length?T(L.length+' 个',L.length+' shown'):T('没有找到','Nothing found')):'';
  tb.dataset.by=k==='i'?'s':k;
- [].forEach.call(tb.tHead.rows[0].cells,function(c){c.classList.toggle('on',c.dataset.k===k)});
+ [].forEach.call(tb.tHead.rows[0].cells,function(c){var on=c.dataset.k===k;c.classList.toggle('on',on);if(on)c.setAttribute('aria-sort','descending');else c.removeAttribute('aria-sort')});
 }
 function pick(v){zone=v;all=false;draw();try{history.replaceState(null,'',v?'#zh':location.pathname+location.search)}catch(e){}}
 Z.seg(Z.$('zone'),pick);

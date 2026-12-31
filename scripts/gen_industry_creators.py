@@ -80,6 +80,11 @@ def fit(P):
     return math.exp(a), b, math.exp(sd)
 
 
+def sp(s):
+    """A name inside a Chinese sentence: a space before Latin letters."""
+    return " " + s if s[0].isascii() else s
+
+
 def two(v):
     """Two significant figures: the sums are no better than that."""
     if not v:
@@ -120,7 +125,7 @@ class Creators(k.Sect):
         if p:
             return f'<img class="fc" src="/assets/creators/{p["file"]}" width="44" height="44" alt="" loading="lazy" decoding="async">'
         c = next((x for x in name if x.isalnum()), "?").upper()
-        return f'<span class="fc" data-c="{sum(map(ord, name)) % 5}" aria-hidden="true">{c}</span>'
+        return f'<span class="fc" data-c="{sum(map(ord, name)) % 5}" data-l="{c}" aria-hidden="true"></span>'
 
     def controls(self, sorts, nrow, nzh, types):
         T = self.T
@@ -192,7 +197,7 @@ class Creators(k.Sect):
         types = sorted({r["typ"] for r in R}, key=lambda t: -sum(r["typ"] == t for r in R))
         self.top = top
         h = k.head(T("YouTube 博主收入排行", "What YouTube creators earn"),
-                   T(f"截至 {self.day(self.asof, True)}，{top['name']} 的 YouTube 分成估算每月 <b>{self.rng(top['lo'], top['hi'])}</b>，在 {len(R)} 个频道里排第一；中文区 {len(tz)} 个频道里第一是{cz['name']}，每月 <b>{self.rng(cz['lo'], cz['hi'])}</b>。粉丝和播放量是公开数字，收入是我们按播放量估算的，不含带货、赞助和自有品牌。不收时政评论频道。",
+                   T(f"截至 {self.day(self.asof, True)}，{top['name']} 的 YouTube 分成估算每月 <b>{self.rng(top['lo'], top['hi'])}</b>，在 {len(R)} 个频道里排第一；中文区 {len(tz)} 个频道里第一是{sp(cz['name'])}，每月 <b>{self.rng(cz['lo'], cz['hi'])}</b>。粉丝和播放量是公开数字，收入是我们按播放量估算的，不含带货、赞助和自有品牌。不收时政评论频道。",
                      f"As of {self.day(self.asof, True)}, {top['name']} leads {len(R)} channels with an estimated <b>{self.rng(top['lo'], top['hi'])}</b> a month from YouTube; {cz['name']} leads the {len(tz)} Chinese-language channels with <b>{self.rng(cz['lo'], cz['hi'])}</b>. Subscribers and views are public figures; income is our estimate from views, without sponsors, merchandise or other businesses. Political commentary is left out."),
                    self.rng(top["lo"], top["hi"]), T(f"第一名 {top['name']} 估算月收入", f"a month, estimated: {top['name']}, first"))
         h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("i", T("估算收入", "Estimated income")), ("s", T("粉丝", "Subscribers")), ("m", T("近期每月播放", "Views a month")), ("v", T("总播放", "Total views"))], len(R), len(tz), types)
@@ -219,7 +224,7 @@ class Creators(k.Sect):
                 T(f"按播放量估算，{top['name']} 的 YouTube 分成最高，每月约 {self.rng(top['lo'], top['hi'])}（{top['day']} 的数据）。算上公司和赞助，福布斯估算 MrBeast 一年总收入约 3 亿美元，也是第一。",
                   f"By our estimate from views, {top['name']}: about {self.rng(top['lo'], top['hi'])} a month from YouTube itself (figures of {top['day']}). Counting all businesses, Forbes puts MrBeast first with about $300 million in a year.")),
                (T("中文区谁的 YouTube 收入最高？", "Who earns the most among Chinese-language channels?"),
-                T(f"估算最高的是{cz['name']}，每月约 {self.rng(cz['lo'], cz['hi'])}；其后是{'、'.join(r['name'] for r in tz[1:4])}。", f"{cz['name']} by our estimate, about {self.rng(cz['lo'], cz['hi'])} a month, followed by {', '.join(r['name'] for r in tz[1:4])}.")),
+                T(f"估算最高的是{sp(cz['name'])}，每月约 {self.rng(cz['lo'], cz['hi'])}；其后是{'、'.join(r['name'] for r in tz[1:4])}。", f"{cz['name']} by our estimate, about {self.rng(cz['lo'], cz['hi'])} a month, followed by {', '.join(r['name'] for r in tz[1:4])}.")),
                (T("粉丝最多和播放最多的是谁？", "Who has the most subscribers and views?"),
                 T(f"粉丝最多的是 {big['name']}，{self.n(big['subs'])}。近期每月播放最多的是 {tv['name']}，约 {self.n(tv['m'][0])} 次。", f"{big['name']} has the most subscribers, {self.n(big['subs'])}. {tv['name']} has the most views lately, about {self.n(tv['m'][0])} a month.")),
                (T("一百万播放能赚多少？", "What do a million views pay?"),
@@ -261,7 +266,7 @@ class Creators(k.Sect):
         types = sorted({r["t"] for r in R}, key=lambda t: -sum(r["t"] == t for r in R))
         t0 = E[0]
         h = k.head(T("X 博主收入排行", "What X creators earn"),
-                   T(f"截至 {self.day(self.asof, True)}，{len(R)} 个账号里粉丝最多的是{R[0]['name']}（<b>{self.n(R[0]['fo'])}</b>），估算 X 分成最高的是 {t0['name']}，每月 <b>{self.rng(t0['lo'], t0['hi'])}</b>；中文区 {len(tz)} 个账号里粉丝最多的是 {tz[0]['name']}（<b>{self.n(tz[0]['fo'])}</b>）。收入按粉丝数估算，前提是参加分成并经常发原创，不含广告和付费订阅。不收政界人物和时政评论账号。",
+                   T(f"截至 {self.day(self.asof, True)}，{len(R)} 个账号里粉丝最多的是{sp(R[0]['name'])}（<b>{self.n(R[0]['fo'])}</b>），估算 X 分成最高的是 {t0['name']}，每月 <b>{self.rng(t0['lo'], t0['hi'])}</b>；中文区 {len(tz)} 个账号里粉丝最多的是{sp(tz[0]['name'])}（<b>{self.n(tz[0]['fo'])}</b>）。收入按粉丝数估算，前提是参加分成并经常发原创，不含广告和付费订阅。不收政界人物和时政评论账号。",
                      f"As of {self.day(self.asof, True)}, {R[0]['name']} has the most followers of {len(R)} accounts (<b>{self.n(R[0]['fo'])}</b>) and {t0['name']} the highest estimated pay from X, <b>{self.rng(t0['lo'], t0['hi'])}</b> a month; {tz[0]['name']} leads the {len(tz)} Chinese-language accounts (<b>{self.n(tz[0]['fo'])}</b>). Income is estimated from followers, for accounts that take part and post original work often, without sponsors or subscriptions. Politicians and political commentary are left out."),
                    self.rng(a / f, a * f), T("一百万粉丝的账号，估算每月分成", "a month for an account with a million followers"))
         h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("s", T("粉丝", "Followers")), ("i", T("估算收入", "Estimated income")), ("m", T("每条帖子浏览", "Views a post"))], len(R), len(tz), types) + self.rank(hd, body) + "</section>")
