@@ -5,7 +5,13 @@
 
 Which channels and accounts: content/creators.json. YouTube figures come from the info box of each creator's Wikipedia page
 (CC BY-SA), which editors copy from the channel with a date; X followers from Wikidata (CC0) and Wikipedia's list of the
-most-followed accounts. No key, nothing read from YouTube or X themselves: their terms do not allow automated reading.
+most-followed accounts. No page of YouTube or X is read: their terms do not allow automated reading.
+
+With the key YT_API_KEY in the environment (a GitHub secret, kept nowhere else) every channel, those without a wiki page too, is
+also read once a day through YouTube's own Data API: about 20 requests for 850 channels, and one more for each new channel, of
+the 10,000 a day that are free. Estimating income from these figures and keeping them for up to 36 months is allowed only after
+accepting YouTube's additional policies for derived metrics, so the key must not be set before that.
+https://developers.google.com/youtube/terms/derived-metrics-policy
 Every dated reading is kept, because the views of a month are the difference between two of them. A reading that jumps in a
 way no channel does (a typing slip or vandalism) is left out until a later one replaces it.
 """
@@ -135,6 +141,54 @@ def youtube(C, D):
         print("creators: reading left out", *b)
 
 
+def ask_youtube(key, **p):
+    """The key goes in a header, so that no message ever shows it."""
+    q = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?" + urllib.parse.urlencode(p), headers=dict(UA, **{"X-Goog-Api-Key": key}))
+    for i in range(3):
+        try:
+            return json.load(urllib.request.urlopen(q, timeout=30)).get("items", [])
+        except urllib.error.HTTPError as e:
+            if e.code < 500:                                            # a wrong key or a used-up quota does not get better by asking again
+                raise SystemExit(f"YouTube API answers {e.code}: {e.read()[:300].decode('utf-8', 'replace')}") from None
+        except (OSError, ValueError):
+            pass
+        time.sleep(5 * (i + 1))
+    raise SystemExit("YouTube API does not answer")
+
+
+def youtube_api(C, D, key):
+    """D['api'][channel] = [[day, subscribers, views], ...], a point a week and today's; a channel that is gone is forgotten."""
+    today = dt.datetime.now(dt.timezone.utc).date()
+    U = {f"{r[0]}:{r[1]}": D["url"].get(f"{r[0]}:{r[1]}", "") for r in C["youtube"]} | {"h:" + r["k"]: r["u"] for r in C["yt_hand"]}
+    ids = D["ids"] = {k: v for k, v in D.get("ids", {}).items() if k in U}
+    for k, u in U.items():
+        u = urllib.parse.unquote(re.sub(r"^https?://(www\.|m\.)?youtube\.com/", "", u or "")).split("?")[0].strip("/")
+        if m := re.match(r"channel/(UC[\w-]{22})", u):
+            ids[k] = m[1]
+        elif u and k not in ids:
+            n = re.sub(r"^(c|user)/", "", u).split("/")[0]
+            r = ask_youtube(key, part="id", forUsername=n) if u.startswith("user/") else ask_youtube(key, part="id", forHandle=n)
+            if r:
+                ids[k] = r[0]["id"]
+            else:
+                print("creators: no channel at this address", k, u)
+    A, new, L = D.get("api", {}), {}, sorted(set(ids.values()))
+    S = {}
+    for i in range(0, len(L), 50):
+        for c in ask_youtube(key, part="statistics", id=",".join(L[i:i + 50]), maxResults=50):
+            z = c["statistics"]
+            if not z.get("hiddenSubscriberCount") and int(z.get("viewCount") or 0) and int(z.get("subscriberCount") or 0):
+                S[c["id"]] = [today.isoformat(), int(z["subscriberCount"]), int(z["viewCount"])]
+    for k, c in ids.items():
+        if c in S:
+            h = [r for r in A.get(k, []) if (today - dt.date.fromisoformat(r[0])).days < 1080 and r[0] < S[c][0]]
+            if len(h) > 1 and (dt.date.fromisoformat(h[-1][0]) - dt.date.fromisoformat(h[-2][0])).days < 7:
+                h.pop()                                                 # yesterday's point, unless a week has passed since the one before it
+            new[k] = h[-60:] + [S[c]]
+    D["api"] = new
+    print("creators: YouTube API", len(new), "of", len(U), "channels")
+
+
 def x(C, D):
     """D['x'][handle] = [day, followers]; the newest of Wikidata, Wikipedia's list and the hand-kept figure wins."""
     X = D.setdefault("x", {})
@@ -181,6 +235,11 @@ def main():
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     if D.get("read") == today and "--force" not in sys.argv:
         return print("creators: already read today")
+    if key := os.environ.get("YT_API_KEY", "").strip():
+        try:
+            youtube_api(C, D, key)
+        except (SystemExit, KeyError, ValueError) as e:                  # the page keeps the last figures, and the wikis are still read
+            print("creators:", e)
     youtube(C, D)
     x(C, D)
     D["read"] = today

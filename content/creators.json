@@ -1,10 +1,10 @@
 {
- "_doc": "自媒体板块（/industry/creators/ 和 x.html）的手工部分，由 scripts/gen_industry_creators.py 使用。收时政评论账号，不收在任政界人物、政党、官员、媒体机构、唱片公司和影视明星。youtube：每行 = 维基语言、维基页面名、英文名、中文名、类型、国家或地区、语言、形式（L 长视频为主，M 长短都有，S 短视频为主）；粉丝和播放量不在这里，由 scripts/update_creators.py 每天从维基百科读。x：h 账号、q 是 Wikidata 编号（有就自动更新）、n 手工抄的 [日期, 粉丝]、s 出处、v 每条帖子中位浏览、e 是否估算收入（只有马斯克是 0）。yt_hand：没有维基页的频道（多为财经和时政），手工抄的日期 d、粉丝 s、每月播放 mv（per×n = 每期播放×每月期数，没有 per 的是过去 12 个月播放除以 12）、出处 src；每半年重抄一次，超过 550 天的不显示。什么时候改：X 粉丝数每半年抄一次（出处都在 s 里）；YouTube 的形式和类型每半年看一次；每年 6 月福布斯新榜、或有人公开收入时改 disclosed_yt 和 disclosed_x；AIR 每年年中更新千次播放收入时改 rpm。加了新人想要头像：在 pics 里写维基共享资源的文件名，再跑 scripts/creator_pics.py。",
+ "_doc": "自媒体板块（/industry/creators/ 和 x.html）的手工部分，由 scripts/gen_industry_creators.py 使用。收时政评论账号，不收在任政界人物、政党、官员、媒体机构、唱片公司和影视明星。youtube：每行 = 维基语言、维基页面名、英文名、中文名、类型、国家或地区、语言、形式（L 长视频为主，M 长短都有，S 短视频为主）；粉丝和播放量不在这里，由 scripts/update_creators.py 每天从维基百科读。x：h 账号、q 是 Wikidata 编号（有就自动更新）、n 手工抄的 [日期, 粉丝]、s 出处、v 每条帖子中位浏览、e 是否估算收入（只有马斯克是 0）。设了 YT_API_KEY（GitHub 密钥）以后，所有频道的粉丝和播放由 YouTube 官方接口每天更新，yt_hand 只需要写名字和网址 u，d、s、mv 就不再用了。yt_hand：没有维基页的频道（多为财经和时政），手工抄的日期 d、粉丝 s、每月播放 mv（per×n = 每期播放×每月期数，没有 per 的是过去 12 个月播放除以 12）、出处 src；每半年重抄一次，超过 550 天的不显示。什么时候改：X 粉丝数每半年抄一次（出处都在 s 里）；YouTube 的形式和类型每半年看一次；每年 6 月福布斯新榜、或有人公开收入时改 disclosed_yt 和 disclosed_x；AIR 每年年中更新千次播放收入时改 rpm。加了新人想要头像：在 pics 里写维基共享资源的文件名，再跑 scripts/creator_pics.py。",
  "rpm_src": [
   "AIR Media-Tech, 300 channels, May 2025 to May 2026",
   "https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels"
  ],
- "rpm_doc": "美元 / 千次长视频播放，已扣 YouTube 分成：[25 分位, 中位数, 75 分位]，来自 300 个频道的后台数据。页面用的区间是中位数和两头各取几何平均。",
+ "rpm_doc": "美元 / 千次长视频播放，已扣 YouTube 分成：[25 分位, 中位数, 75 分位]，来自 300 个频道的后台数据。页面用的区间是中位数和两头各取几何平均。 biz 用 VIDIO 统计的 27 个财经频道长视频（2026-11）。lift：AIR 的频道遍布全球，英文和中文频道要乘 1.8：英文长视频中位数 4.20 美元，全部语言 2.32 美元（VIDIO，88 个频道）；中文频道自己公开的六笔除以同类中位数，中位也是 1.8 倍；Linus Tech Tips 和 MrBeast 公开的数都落在算出的区间里。儿童频道不乘。",
  "rpm": {
   "ent": [
    0.88,
@@ -67,9 +67,9 @@
    3.62
   ],
   "biz": [
-   0.73,
-   2.01,
-   5.17
+   1.95,
+   3.82,
+   5.58
   ],
   "music": [
    1.35,
@@ -112,16 +112,18 @@
   "0.3": [
    "ID",
    "PH",
-   "IN",
-   "PK",
-   "BD",
    "LK",
    "VN",
    "NG"
+  ],
+  "0.2": [
+   "IN",
+   "PK",
+   "BD"
   ]
  },
  "format": {
-  "doc": "短视频占播放量的比例 [少, 多]；短视频千次收入约为长视频的 3% 到 14%（AIR，274 个频道）。",
+  "doc": "短视频占播放量的比例 [少, 多]；短视频千次收入按长视频的 1.5% 到 5% 算：VIDIO 的英文频道是 0.097 对 4.20 美元（2.3%），AIR 说 3% 到 14%，后者的上限套在英文频道上比任何公开过的都高，不用。V：只算长视频。",
   "L": [
    0.0,
    0.3
@@ -135,8 +137,8 @@
    0.97
   ],
   "shorts": [
-   0.03,
-   0.14
+   0.015,
+   0.05
   ],
   "V": [
    0.0,
@@ -186,6 +188,54 @@
    "by_en": "Said in a video",
    "url": "https://www.dexerto.com/youtube/linus-tech-tips-reveals-how-much-they-make-from-youtube-ads-3290406/",
    "src": "Dexerto"
+  },
+  {
+   "who_zh": "麦克频道",
+   "who_en": "Mike (Chinese-language)",
+   "zh": "一年 9,226 美元，69.3 万次播放，每千次 13.32 美元",
+   "en": "$9,226 in a year, 693,000 views, $13.32 a thousand",
+   "when_zh": "2024 年",
+   "when_en": "2024",
+   "by_zh": "本人公开的后台数据",
+   "by_en": "Own studio figures",
+   "url": "https://readray.ai/zh/notes/youtube-monetization-20251127/10-chinese-youtube-earnings-long-shorts",
+   "src": "Readray"
+  },
+  {
+   "who_zh": "奶爸套利",
+   "who_en": "Daddy Earn",
+   "zh": "约四周 8.8 万次播放，每千次 8.67 美元",
+   "en": "88,000 views in four weeks, $8.67 a thousand",
+   "when_zh": "2023 年 5 月",
+   "when_en": "May 2023",
+   "by_zh": "本人公开的后台数据",
+   "by_en": "Own studio figures",
+   "url": "https://readray.ai/zh/notes/youtube-monetization-20251127/10-chinese-youtube-earnings-long-shorts",
+   "src": "Readray"
+  },
+  {
+   "who_zh": "Greyson Zhang",
+   "who_en": "Greyson Zhang",
+   "zh": "一年 11,811 美元，271 万次播放",
+   "en": "$11,811 in a year, 2.71M views",
+   "when_zh": "2024 年",
+   "when_en": "2024",
+   "by_zh": "本人公开的后台数据",
+   "by_en": "Own studio figures",
+   "url": "https://readray.ai/zh/notes/youtube-monetization-20251127/10-chinese-youtube-earnings-long-shorts",
+   "src": "Readray"
+  },
+  {
+   "who_zh": "黄思平",
+   "who_en": "Huang Siping",
+   "zh": "28 天 1,257 美元，30 万次播放，每千次 4.19 美元",
+   "en": "$1,257 in 28 days, 300,000 views, $4.19 a thousand",
+   "when_zh": "2024 年 12 月",
+   "when_en": "December 2024",
+   "by_zh": "本人公开的后台数据",
+   "by_en": "Own studio figures",
+   "url": "https://readray.ai/zh/notes/youtube-monetization-20251127/10-chinese-youtube-earnings-long-shorts",
+   "src": "Readray"
   },
   {
    "who_zh": "阿滴英文",
@@ -404,6 +454,14 @@
  ],
  "x_src": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
  "x_src2": "https://www.salon.com/2023/07/15/twitters-new-revenue-sharing-program-benefits-blue",
+ "rpm_src2": [
+  "VIDIO",
+  "https://www.vidio.ai/zh-CN/resources/creator-earnings"
+ ],
+ "lift": {
+  "en": 1.8,
+  "zh": 1.8
+ },
  "youtube": [
   ["en", "MrBeast", "MrBeast", "MrBeast", "ent", "US", "en", "M"],
   ["en", "Vlad and Niki", "Vlad and Niki", "Vlad and Niki", "kids", "US", "en", "M"],
@@ -1262,7 +1320,9 @@
   {"k": "sf-revsaysdesu", "en": "Rev says desu", "zh": "Rev says desu", "t": "game", "land": "US", "l": "en", "u": "@Revsaysdesu", "d": "2026-10-20", "s": 751000, "src": "https://streamforge.com/top-creators/commentary-youtubers", "mv": 5616667},
   {"k": "sf-lessonsininternetculture101", "en": "Lessons in Internet Culture", "zh": "Lessons in Internet Culture", "t": "ent", "land": "AU", "l": "en", "u": "@LessonsInInternetCulture101", "d": "2026-10-20", "s": 230000, "src": "https://streamforge.com/top-creators/commentary-youtubers", "mv": 5100000},
   {"k": "sf-pyrocynicalvevo", "en": "PyroLIVE", "zh": "PyroLIVE", "t": "game", "land": "GB", "l": "en", "u": "@PyrocynicalVEVO", "d": "2026-10-20", "s": 1200000, "src": "https://streamforge.com/top-creators/commentary-youtubers", "mv": 4958333},
-  {"k": "sf-filmcooper", "en": "Film Cooper", "zh": "Film Cooper", "t": "ent", "land": "US", "l": "en", "u": "@FilmCooper", "d": "2026-10-20", "s": 1800000, "src": "https://streamforge.com/top-creators/commentary-youtubers", "mv": 4808333}
+  {"k": "sf-filmcooper", "en": "Film Cooper", "zh": "Film Cooper", "t": "ent", "land": "US", "l": "en", "u": "@FilmCooper", "d": "2026-10-20", "s": 1800000, "src": "https://streamforge.com/top-creators/commentary-youtubers", "mv": 4808333},
+  {"k": "xikang", "en": "Xikang", "zh": "西康札记", "t": "news", "land": "CN", "l": "zh", "u": "channel/UCpIzSp-McIhaxr5aFWSVRRw", "d": "2026-12-31", "s": 143000, "src": "https://www.youtube.com/channel/UCpIzSp-McIhaxr5aFWSVRRw/videos", "per": 37500, "n": 40, "mv": 1500000},
+  {"k": "mrdao", "en": "This is Mr. Dao", "zh": "上海刀哥（在下刀哥）", "t": "biz", "land": "CN", "l": "zh", "u": "@上海刀哥", "d": "2026-12-31", "s": 65300, "src": "https://www.youtube.com/@%E4%B8%8A%E6%B5%B7%E5%88%80%E5%93%A5/videos", "per": 26500, "n": 48, "mv": 1272000}
  ],
  "x": [
   {"h": "elonmusk", "en": "Elon Musk", "zh": "埃隆·马斯克", "t": "tech", "l": "en", "e": 0, "q": "Q317521", "no_zh": "平台老板", "no_en": "Owns the platform", "n": ["2026-10-08", 241672442], "s": "https://fireply.ai/most-followed-twitter-accounts"},
@@ -1673,7 +1733,7 @@
  ],
  "pics": {
   "en:3Blue1Brown": "3B1B Logo.svg",
-  "en:442oons": "442oons logo.png",
+  "en:442oons": ["442oons logo.png", "fit"],
   "en:Adam B": "Adam Beales.jpg",
   "en:Adam Ragusea": "Adam Ragusea.png",
   "en:Adam Saleh": "Adam Saleh Cosmopolite (213351).jpg",
@@ -1752,7 +1812,7 @@
   "en:Doctor Mike": "Drmike (cropped).png",
   "en:Domics": "Vidcon Domics 2017 Animators Panel.png",
   "en:Donald De La Haye": "18, Donald De La Haye, June 22, 2019.jpg",
-  "en:Donut Media": "Donut Media logo.png",
+  "en:Donut Media": ["Donut Media logo.png", "fit"],
   "en:Doug DeMuro": "Doug DeMuro.jpg",
   "en:DougDoug": "DougDoug Open Sauce Panel Speakers (3x4 tilted cropped).jpg",
   "en:Dr Disrespect": "Dr DisRespect Cropped.jpg",
@@ -1778,7 +1838,7 @@
   "en:Felipe Castanhari": "Felipe Castanhari em 2024 (3x4).jpg",
   "en:Felipe Neto": "Felipe Neto at the Lady Night in 2022 (01).png",
   "en:Fernanfloo": "Fernanfloo Creatour Social Media Day.jpg",
-  "en:FreeCodeCamp": "FreeCodeCamp logo.svg",
+  "en:FreeCodeCamp": ["FreeCodeCamp logo.svg", "fit"],
   "en:Gary Stevenson (campaigner)": "Gary stevenson 2024 1.jpg",
   "en:Gaspi": "Gaspi en 2025.jpg",
   "en:Geography Now": "YouTube Icon for Geography Now.png",
@@ -1795,7 +1855,6 @@
   "en:Hannah Pearl Davis": "Pearl Davis on James English.jpg",
   "en:Hannah Stocking": "Hannah Stocking.png",
   "en:Hasan Piker": "HasanStLouis-20260501-234558761 (cropped).jpg",
-  "en:Hickok45": "John and Greg Kinman (aka Hickok45) with fans.jpg",
   "en:HowToBasic": "HowToBasic on Cold Ones.png",
   "en:Hyram Yarbro": "Hyram 2021.png",
   "en:IDubbbz": "IDubbbz at the 2022 \"Creator Clash\" Boxing Event.jpg",
@@ -1829,7 +1888,7 @@
   "en:Jonathan Gaming": "Jonathan Gaming in 2023 (cropped).jpg",
   "en:Jordan Matter": "Jordan Matter at the KCAs 2026.png",
   "en:Jschlatt": "JSCHLATT.jpg",
-  "en:Jubilee Media": "Jubilee logo.png",
+  "en:Jubilee Media": ["Jubilee logo.png", "fit"],
   "en:Julien Bam": "1LIVE Krone 2015-3803.jpg",
   "en:Justin Flom": "Justin Flom magician.jpg",
   "en:Jynxzi": "Jynxzi ohnePixel 2025 01.png",
@@ -1840,11 +1899,10 @@
   "en:Karen Davila": "Karen Davila 2022.jpg",
   "en:Karl Jacobs": "Karl Jacobs 2023.jpg",
   "en:Karl Rock": "Karl Rock 2025.jpg",
-  "en:Karolina Protsenko": "Karolina Protsenko Violinist (44410558032).jpg",
   "en:Keemstar": "Keemstar 2026 Documentary (cropped).png",
   "en:Kevin Paffrath": "Kevin Paffrath (cropped).jpg",
   "en:Khaby Lame": "KhabyLame.jpg",
-  "en:Khan Academy": "Khan Academy logo (2018).svg",
+  "en:Khan Academy": ["Khan Academy logo (2018).svg", "fit"],
   "en:Kitboga (streamer)": "KitBoga 2024.png",
   "en:Korean Englishman": "YouTube FanFest Korea 2016 in Korean Englishman (Joshua Carrott) 1 (cropped).jpg",
   "en:Krew": "Krew Logo Alt.png",
@@ -1863,7 +1921,7 @@
   "en:Lindsay Ellis": "Lindsay Ellis 2020 (cropped).jpg",
   "en:Linus Sebastian": "Linus Sebastian Seated Portrait.jpg",
   "en:Liza Koshy": "20200303—Liza Koshy, interview, \"Pretty Big Deal\" screenshot (01m11s).jpg",
-  "en:Lofi Girl": "Lofi Girl logo (2024).svg",
+  "en:Lofi Girl": ["Lofi Girl logo (2024).svg", "fit"],
   "en:Logan Paul": "Logan Paul (48086619418).jpg",
   "en:Loserfruit": "Loserfruit in 2021.png",
   "en:Louis Rossmann": "DEF CON 30 Right to Repair - Louis Rossmann 40-9 (cropped).png",
@@ -1883,7 +1941,6 @@
   "en:Markiplier": "Markiplier by Gage Skidmore.jpg",
   "en:Marques Brownlee": "MARQUES BROWNLEE Profile Picture.jpg",
   "en:Matt Parker": "Matt Parker at Nine lessons and Carols for Godless People.jpg",
-  "en:Matt Stonie": "Matt Stonie.jpg",
   "en:Matt Walsh (political commentator)": "Matt Walsh (cropped).jpg",
   "en:Matthew Beem": "Matthew Beem Mike Tyson 2023 cropped.jpg",
   "en:Matthew Tye": "Matthew Tye in Huizhou, China 2015.jpg",
@@ -1898,7 +1955,7 @@
   "en:Mikecrack": "Mikecrack 2021.png",
   "en:MisThy": "MISTHY P1 (cropped).jpg",
   "en:MoistCr1tikal": "Moistcritical 2026 Documentary (cropped).png",
-  "en:More Perfect Union (media organization)": "More Perfect Union Logo.png",
+  "en:More Perfect Union (media organization)": ["More Perfect Union Logo.png", "fit"],
   "en:Mortal (gamer)": "Naman Mathur 2024.png",
   "en:Mr. Beat": "Mr.beat logo (croppedb).jpg",
   "en:MrBeast": "MrBeast in 2026 (cropped 4).png",
@@ -1915,10 +1972,9 @@
   "en:Ninja (gamer)": "Krystalogy, Jess, Ninja, and Typical Gamer relaxing in the State Farm Gamerhood (52899874282) (cropped) 3.jpg",
   "en:Numberphile": "Brady Haran 01 (cropped).jpg",
   "en:OfflineTV": "Offline TV Logo.png",
-  "en:Panda Boi": "PANDA BOI winning the Grand Prix At Wiba Awards in May 2025.jpg",
   "en:Patrick Bet-David": "Patrick Bet-David (54234423976) (cropped).jpg",
   "en:Paul Joseph Watson": "Paul Joseph Watson.jpg",
-  "en:Pencilmation": "Pencilmation logo.svg",
+  "en:Pencilmation": ["Pencilmation logo.svg", "fit"],
   "en:Peter Santenello": "Peter Santenello image.png",
   "en:PewDiePie": "Pewdiepie head shot.jpg",
   "en:PewPew (streamer)": "PewPew.png",
@@ -1930,7 +1986,7 @@
   "en:QCP (internet personality)": "Gianluca Conte QCP.png",
   "en:Quackity": "Quackity by Gage Skidmore.jpg",
   "en:Quenlin Blackwell": "Quenlin Blackwell driver's license (cropped).jpg",
-  "en:QuizKnock": "QuizKnock logo (red).svg",
+  "en:QuizKnock": ["QuizKnock logo (red).svg", "fit"],
   "en:RTGame": "RTGame 2022-12-03 (cropped).jpg",
   "en:Raffy Tulfo": "Raffy Tulfo RK.jpg",
   "en:Ratta (YouTuber)": "Ratta at namalgama.jpg",
@@ -1954,7 +2010,7 @@
   "en:Sam Seder": "Sam Seder, 2025 (cropped).jpg",
   "en:Samay Raina": "Samay raina (cropped).jpg",
   "en:Scott Manley": "Scott Manley in 2022 by Christopher Michel 5.jpg",
-  "en:Screen Rant": "Screen Rant black text logo.svg",
+  "en:Screen Rant": ["Screen Rant black text logo.svg", "fit"],
   "en:Shay Carl": "Shay Carl 2014 (14361976619).jpg",
   "en:Shmee150": "Shmee150 at IAA 2019 IMG 0284.jpg",
   "en:SmallAnt": "SmallAnt Mario Summit 2025.png",
@@ -1970,7 +2026,7 @@
   "en:SungWon Cho": "SungWon Cho (52011455172).jpeg",
   "en:Sushi Ramen Riku": "Sushi Ramen Riku.png",
   "en:Sykkuno": "Sykkuno 2020.png",
-  "en:TLDR News": "TLDR News Logo.svg",
+  "en:TLDR News": ["TLDR News Logo.svg", "fit"],
   "en:Tana Mongeau": "Tana Mongeau in Six Feet Above podcast 02-24 - 2.png",
   "en:Tanmay Bhat": "Tanmay Bhat.png",
   "en:Taras Kulakov": "CrazyRussianHacker in 2017.jpg",
@@ -1989,7 +2045,7 @@
   "en:Tyler Oliveira": "Tyler Oliveira 2025 3x4 (cropped).jpg",
   "en:Tyler1": "Tyler1 & Macaiyla - Twitch Rivals Power Meet 2 (cropped).png",
   "en:Typical Gamer": "Typical Gamer (52900607384).jpg",
-  "en:UsefulCharts": "UsefulCharts Logo.webp",
+  "en:UsefulCharts": ["UsefulCharts Logo.webp", "fit"],
   "en:Uyen Ninh": "Uyen Ninh, 2023 (cropped).jpg",
   "en:Valkyrae": "Valkyrae in 2023 (4x5 cropped).png",
   "en:Vikas Divyakirti": "Vikas divyakirti.jpg",
@@ -2025,7 +2081,6 @@
   "x:adamschefter": "Adam Schefter 2022 (cropped).jpg",
   "x:alexandr_wang": "Alexandr Wang, Chief A.I. Officer, Meta.jpg",
   "x:alinejadmasih": "Masih Alinejad (cropped).jpg",
-  "x:amanpour": "10.02.2023 - Entrevista à CNN Internacional, em Washington (EUA) (52681050048).jpg",
   "x:anakasparian": "Ana Kasparian on the centre Stage at Collision 2017 in New Orleans, Louisiana (3x4 cropped).jpg",
   "x:ananavarro": "Ana Navarro.png",
   "x:andrewschulz": "Andrew Schulz FixBy James Tamim.jpeg",
@@ -2040,7 +2095,6 @@
   "x:billburr": "Bill Burr by Gage Skidmore.jpg",
   "x:billmaher": "BillMaherSept10.jpg",
   "x:bobpockrass": "Bob Pockrass Sonoma 2026.jpg",
-  "x:bretbaier": "Special Report logo.png",
   "x:brian_armstrong": "Brian Armstrong - TechCrunch Disrupt 2018 01.jpg",
   "x:buster_espn": "Buster Olney 2011 CROP.jpg",
   "x:cathiedwood": "Cathie Wood ARK Invest Photo.jpg",
@@ -2064,7 +2118,6 @@
   "x:fabrizioromano": "2021 - SportsTrade DG4 2088 (51649003892).jpg",
   "x:fareedzakaria": "Fareed Zakaria World Economic Forum 2013.jpg",
   "x:fchollet": "Fchollet.jpg",
-  "x:friedgehnic": "Elliotte Friedman.JPG",
   "x:garrytan": "Garry Tan, Web Summit 2018, November 6 SD5 6949 (45700698642)(tighter 4x3 crop).jpg",
   "x:garyvee": "Gary Vaynerchuk public domain.jpg",
   "x:gavofyork": "Gavin Wood in 2017.jpg",
@@ -2117,7 +2170,6 @@
   "x:libsoftiktok": "Libs of TikTok logo.jpg",
   "x:maddow": "RachelMaddow-byPhilipRomano.jpg",
   "x:maggienyt": "Pulitzer2018-maggie-haberman-20180530-wp.jpg",
-  "x:marionawfal": "Interview with U.S. blogger Mario Nawfal 10 (cropped).jpg",
   "x:marklevinshow": "Mark Levin by Gage Skidmore.jpg",
   "x:marthamaccallum": "MarthaMacCallum accepting Commitment to Service Award 2014 (cropped).jpg",
   "x:mattwalshblog": "Matt Walsh (cropped).jpg",
@@ -2211,7 +2263,6 @@
   "zh:\u963f\u795e": "Kouki in Vidcon.jpg",
   "zh:\u9673\u4e4b\u6f22": "拚信心經濟 侯友宜偕同館長陳之漢挺弱勢兒少(cropped).png",
   "zh:\u9673\u5b87\u93ae": "「陳老師來了」YouTube頻道創作者「陳宇鎮」.jpg",
-  "zh:\u9762\u767d\u5927\u4e08\u592b": "Funnynoproblem-party20221022Taipei.jpg",
   "zh:\u9ec3\u6c0f\u5144\u5f1f": "Huang Brothers giving a V-sign at Iwplay World stage event 20220731b.jpg",
   "zh:\u9ec4\u660e\u5fd7": "Namewee 2016 2.jpg"
  }

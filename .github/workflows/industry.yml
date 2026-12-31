@@ -79,6 +79,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           FORCE_REFRESH: ${{ inputs.force_refresh }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}   # empty until it is set: then only the wikis are read
         run: python scripts/industry_loop.py
 
       - name: Hand off to next run

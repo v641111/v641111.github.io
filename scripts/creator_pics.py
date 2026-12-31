@@ -6,7 +6,7 @@
 
 Which file: "pics" in content/creators.json, key -> [Commons file name, x, y, size]. x, y and size (shares of the picture's
 width and height) are the middle and the side of the square to cut; without them the square sits at the top middle, where
-faces usually are. Only free licences are taken, and the author and licence are kept for the credits line on the page.
+faces usually are; [file name, "fit"] keeps a wide logo whole. Only free licences are taken, and the author and licence are kept for the credits line on the page.
 Whoever has no free picture gets a coloured letter, so a missing one is not an error.
 """
 import io
@@ -78,7 +78,12 @@ def main():
             pix[f] = Image.open(io.BytesIO(get(n.get("thumburl") or n["url"]))).convert("RGBA")
         im = Image.alpha_composite(Image.new("RGBA", pix[f].size, "white"), pix[f]).convert("RGB")
         w, h = im.size
-        if len(want[k]) == 4:
+        if want[k][1:] == ["fit"]:                                      # a wide logo: whole, on white
+            s = round(max(w, h) * 1.12)
+            sq = Image.new("RGB", (s, s), "white")
+            sq.paste(im, ((s - w) // 2, (s - h) // 2))
+            im, box = sq, (0, 0, s, s)
+        elif len(want[k]) == 4:
             _, x, y, s = want[k]
             s = s * min(w, h)
             box = (x * w - s / 2, y * h - s / 2, x * w + s / 2, y * h + s / 2)

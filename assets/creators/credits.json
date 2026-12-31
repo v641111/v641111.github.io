@@ -1,4 +1,75 @@
 {
+"en:3Blue1Brown": {
+"artist": "Grant Sanderson (3Blue1Brown)",
+"cut": [
+"3B1B Logo.svg"
+],
+"file": "3blue1brown.webp",
+"license": "Public domain",
+"name": "3Blue1Brown",
+"page": "https://commons.wikimedia.org/wiki/File:3B1B_Logo.svg"
+},
+"en:442oons": {
+"artist": "Dean Stobbart",
+"cut": [
+"442oons logo.png",
+"fit"
+],
+"file": "442oons.webp",
+"license": "Public domain",
+"name": "442oons",
+"page": "https://commons.wikimedia.org/wiki/File:442oons_logo.png"
+},
+"en:Adam B": {
+"artist": "Adam Beales",
+"cut": [
+"Adam Beales.jpg"
+],
+"file": "adam-b.webp",
+"license": "CC BY-SA 2.0",
+"name": "Adam B",
+"page": "https://commons.wikimedia.org/wiki/File:Adam_Beales.jpg"
+},
+"en:Adam Ragusea": {
+"artist": "Macon Arts Alliance",
+"cut": [
+"Adam Ragusea.png"
+],
+"file": "adam-ragusea.webp",
+"license": "CC BY 3.0",
+"name": "Adam Ragusea",
+"page": "https://commons.wikimedia.org/wiki/File:Adam_Ragusea.png"
+},
+"en:Adam Saleh": {
+"artist": "Tore Sætre",
+"cut": [
+"Adam Saleh Cosmopolite (213351).jpg"
+],
+"file": "adam-saleh.webp",
+"license": "CC BY-SA 4.0",
+"name": "Adam Saleh",
+"page": "https://commons.wikimedia.org/wiki/File:Adam_Saleh_Cosmopolite_(213351).jpg"
+},
+"en:Adin Ross": {
+"artist": "LOU WOP",
+"cut": [
+"Adin Ross 2021 01 (cropped and rotated).png"
+],
+"file": "adin-ross.webp",
+"license": "CC BY 3.0",
+"name": "Adin Ross",
+"page": "https://commons.wikimedia.org/wiki/File:Adin_Ross_2021_01_(cropped_and_rotated).png"
+},
+"en:Ahmed El-Ghandour": {
+"artist": "Ashraf Hamdi",
+"cut": [
+"Ahmed El Ghandour.jpg"
+],
+"file": "el-daheeh.webp",
+"license": "CC BY 4.0",
+"name": "El Daheeh",
+"page": "https://commons.wikimedia.org/wiki/File:Ahmed_El_Ghandour.jpg"
+},
 "en:Airrack": {
 "artist": "Fidias",
 "cut": [
@@ -19,6 +90,196 @@
 "name": "Alejo Igoa",
 "page": "https://commons.wikimedia.org/wiki/File:Alejo_Igoa_2024_Retrato.jpg"
 },
+"en:Alex Clark (commentator)": {
+"artist": "Gage Skidmore",
+"cut": [
+"Alex Clark 2025.jpg"
+],
+"file": "alex-clark.webp",
+"license": "CC BY-SA 4.0",
+"name": "Alex Clark",
+"page": "https://commons.wikimedia.org/wiki/File:Alex_Clark_2025.jpg"
+},
+"en:Alex O'Connor": {
+"artist": "Modern-Day Debate",
+"cut": [
+"Alex O'Connor in 2024 (cropped).png"
+],
+"file": "alex-o-connor.webp",
+"license": "CC BY 3.0",
+"name": "Alex O'Connor",
+"page": "https://commons.wikimedia.org/wiki/File:Alex_O%27Connor_in_2024_(cropped).png"
+},
+"en:Alexey Pivovarov": {
+"artist": "SmartLis",
+"cut": [
+"Alexey Pivovarov photo (cropped).jpg"
+],
+"file": "redaktsiya.webp",
+"license": "CC BY-SA 4.0",
+"name": "Redaktsiya",
+"page": "https://commons.wikimedia.org/wiki/File:Alexey_Pivovarov_photo_(cropped).jpg"
+},
+"en:Ali-A": {
+"artist": "ABB Formula E",
+"cut": [
+"Ali-A in 2019.png"
+],
+"file": "ali-a.webp",
+"license": "CC BY 3.0",
+"name": "Ali-A",
+"page": "https://commons.wikimedia.org/wiki/File:Ali-A_in_2019.png"
+},
+"en:Allen Pan": {
+"artist": "Tessa Bury",
+"cut": [
+"Allen Pan at Open Sauce 2026 Industry Day.jpg"
+],
+"file": "allen-pan.webp",
+"license": "CC BY 4.0",
+"name": "Allen Pan",
+"page": "https://commons.wikimedia.org/wiki/File:Allen_Pan_at_Open_Sauce_2026_Industry_Day.jpg"
+},
+"en:Alok Kanojia": {
+"artist": "Psych2Go",
+"cut": [
+"Dr K October 2023.jpg"
+],
+"file": "healthygamergg.webp",
+"license": "CC BY 3.0",
+"name": "HealthyGamerGG",
+"page": "https://commons.wikimedia.org/wiki/File:Dr_K_October_2023.jpg"
+},
+"en:Alpharad": {
+"artist": "Matt Schmucker (@mtschmucker)",
+"cut": [
+"Alpharad at Frostbite 2020.jpg"
+],
+"file": "alpharad.webp",
+"license": "CC BY-SA 4.0",
+"name": "Alpharad",
+"page": "https://commons.wikimedia.org/wiki/File:Alpharad_at_Frostbite_2020.jpg"
+},
+"en:Amelia Dimoldenberg": {
+"artist": "CaseyJNewell",
+"cut": [
+"Amelia Dimoldenberg-08902.jpg"
+],
+"file": "chicken-shop-date.webp",
+"license": "CC BY-SA 4.0",
+"name": "Chicken Shop Date",
+"page": "https://commons.wikimedia.org/wiki/File:Amelia_Dimoldenberg-08902.jpg"
+},
+"en:Amit Bhadana": {
+"artist": "Bollywood Hungama",
+"cut": [
+"Amit Bhadana at IWMBuzz Awards 2019 Crop.jpg"
+],
+"file": "amit-bhadana.webp",
+"license": "CC BY 3.0",
+"name": "Amit Bhadana",
+"page": "https://commons.wikimedia.org/wiki/File:Amit_Bhadana_at_IWMBuzz_Awards_2019_Crop.jpg"
+},
+"en:Andrew Callaghan": {
+"artist": "Neal Brennan",
+"cut": [
+"Andrew Callaghan, August 2025.jpg"
+],
+"file": "channel-5.webp",
+"license": "CC BY 3.0",
+"name": "Channel 5",
+"page": "https://commons.wikimedia.org/wiki/File:Andrew_Callaghan,_August_2025.jpg"
+},
+"en:Andrew Huang (musician)": {
+"artist": "Philip Bowser",
+"cut": [
+"Andrew Huang, 2024.jpg"
+],
+"file": "andrew-huang.webp",
+"license": "CC BY-SA 4.0",
+"name": "Andrew Huang",
+"page": "https://commons.wikimedia.org/wiki/File:Andrew_Huang,_2024.jpg"
+},
+"en:Angry Joe": {
+"artist": "Karcamo Gaming",
+"cut": [
+"AngryJoeE32015.jpg"
+],
+"file": "angry-joe.webp",
+"license": "CC BY 3.0",
+"name": "Angry Joe",
+"page": "https://commons.wikimedia.org/wiki/File:AngryJoeE32015.jpg"
+},
+"en:Anna McNulty": {
+"artist": "Gryphussquadron",
+"cut": [
+"AnnaMcNultyKCA.jpg"
+],
+"file": "anna-mcnulty.webp",
+"license": "CC BY-SA 4.0",
+"name": "Anna McNulty",
+"page": "https://commons.wikimedia.org/wiki/File:AnnaMcNultyKCA.jpg"
+},
+"en:Anthony Fantano": {
+"artist": "FrankJavCee",
+"cut": [
+"AnthonyFantano2016.png"
+],
+"file": "theneedledrop.webp",
+"license": "CC BY 3.0",
+"name": "theneedledrop",
+"page": "https://commons.wikimedia.org/wiki/File:AnthonyFantano2016.png"
+},
+"en:Anthony Padilla": {
+"artist": "Vlogbrothers",
+"cut": [
+"Anthony Padilla at VidCon 2025 (cropped).jpg"
+],
+"file": "anthony-padilla.webp",
+"license": "CC BY 3.0",
+"name": "Anthony Padilla",
+"page": "https://commons.wikimedia.org/wiki/File:Anthony_Padilla_at_VidCon_2025_(cropped).jpg"
+},
+"en:Anwar Jibawi": {
+"artist": "Rudy Mancuso",
+"cut": [
+"Anwar Jibawi.png"
+],
+"file": "anwar-jibawi.webp",
+"license": "CC BY 3.0",
+"name": "Anwar Jibawi",
+"page": "https://commons.wikimedia.org/wiki/File:Anwar_Jibawi.png"
+},
+"en:Armen Adamjan": {
+"artist": "Ka.ol.cle",
+"cut": [
+"Creative explained 07.jpg"
+],
+"file": "creative-explained.webp",
+"license": "CC BY 4.0",
+"name": "creative explained",
+"page": "https://commons.wikimedia.org/wiki/File:Creative_explained_07.jpg"
+},
+"en:Asmongold": {
+"artist": "Esfand",
+"cut": [
+"Asmongold in 2022.jpg"
+],
+"file": "asmongold.webp",
+"license": "CC BY 3.0",
+"name": "Asmongold",
+"page": "https://commons.wikimedia.org/wiki/File:Asmongold_in_2022.jpg"
+},
+"en:Atrioc": {
+"artist": "Atrioc",
+"cut": [
+"Atrioc - I Trained The Worst Hitman In Human History. (SBUX7pKeimM - 1993x1121 - 54m12s) (cropped).png"
+],
+"file": "atrioc.webp",
+"license": "CC BY 3.0",
+"name": "Atrioc",
+"page": "https://commons.wikimedia.org/wiki/File:Atrioc_-_I_Trained_The_Worst_Hitman_In_Human_History._(SBUX7pKeimM_-_1993x1121_-_54m12s)_(cropped).png"
+},
 "en:Atta Halilintar": {
 "artist": "medcom id",
 "cut": [
@@ -28,6 +289,26 @@
 "license": "CC BY 3.0",
 "name": "Atta Halilintar",
 "page": "https://commons.wikimedia.org/wiki/File:Atta_Halilintar.png"
+},
+"en:AuronPlay": {
+"artist": "ValentiEstaLoco",
+"cut": [
+"AuronPlay (2013).jpg"
+],
+"file": "auronplay.webp",
+"license": "CC BY 3.0",
+"name": "AuronPlay",
+"page": "https://commons.wikimedia.org/wiki/File:AuronPlay_(2013).jpg"
+},
+"en:BadComedian": {
+"artist": "Okras",
+"cut": [
+"Евгений Баженов на Видфест 2016 в Москве (2).jpg"
+],
+"file": "badcomedian.webp",
+"license": "CC BY-SA 4.0",
+"name": "BadComedian",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%91%D0%B0%D0%B6%D0%B5%D0%BD%D0%BE%D0%B2_%D0%BD%D0%B0_%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82_2016_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5_(2).jpg"
 },
 "en:Best Ever Food Review Show": {
 "artist": "Best Ever Food Review Show",
@@ -49,6 +330,76 @@
 "name": "BB Ki Vines",
 "page": "https://commons.wikimedia.org/wiki/File:Bhuvan_Bam_at_Taaza_Khabar%27s_success_party_(cropped).jpg"
 },
+"en:Bianca Heinicke": {
+"artist": "Superbass",
+"cut": [
+"2025-11-24-Bianca Heinicke-Hart aber fair-069927.jpg"
+],
+"file": "bibisbeautypalace.webp",
+"license": "CC BY-SA 4.0",
+"name": "BibisBeautyPalace",
+"page": "https://commons.wikimedia.org/wiki/File:2025-11-24-Bianca_Heinicke-Hart_aber_fair-069927.jpg"
+},
+"en:Bilingirl": {
+"artist": "とある男が授業をしてみた",
+"cut": [
+"Bilingirl-Chika.png"
+],
+"file": "bilingirl-chika.webp",
+"license": "CC BY 3.0",
+"name": "Bilingirl Chika",
+"page": "https://commons.wikimedia.org/wiki/File:Bilingirl-Chika.png"
+},
+"en:Boy Abunda": {
+"artist": "Commission on Higher Education Region 1",
+"cut": [
+"Boy Abunda (cropped).jpg"
+],
+"file": "boy-abunda.webp",
+"license": "Public domain",
+"name": "Boy Abunda",
+"page": "https://commons.wikimedia.org/wiki/File:Boy_Abunda_(cropped).jpg"
+},
+"en:Brad Mondo": {
+"artist": "Web Summit",
+"cut": [
+"Brad Mondo at Web Summit 2022.jpg"
+],
+"file": "brad-mondo.webp",
+"license": "CC BY 2.0",
+"name": "Brad Mondo",
+"page": "https://commons.wikimedia.org/wiki/File:Brad_Mondo_at_Web_Summit_2022.jpg"
+},
+"en:Brandon Herrera": {
+"artist": "Gage Skidmore",
+"cut": [
+"Brandon Herrera with attendees (55457704523) (cropped).jpg"
+],
+"file": "brandon-herrera.webp",
+"license": "CC BY-SA 4.0",
+"name": "Brandon Herrera",
+"page": "https://commons.wikimedia.org/wiki/File:Brandon_Herrera_with_attendees_(55457704523)_(cropped).jpg"
+},
+"en:Brandon Rogers (actor)": {
+"artist": "John Manard",
+"cut": [
+"Brandon Rogers Animate! Columbus 062026-4777-Edit.jpg"
+],
+"file": "brandon-rogers.webp",
+"license": "CC BY-SA 4.0",
+"name": "Brandon Rogers",
+"page": "https://commons.wikimedia.org/wiki/File:Brandon_Rogers_Animate!_Columbus_062026-4777-Edit.jpg"
+},
+"en:Brandon Tatum": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Brandon Tatum (53423942854) (cropped).jpg"
+],
+"file": "the-officer-tatum.webp",
+"license": "CC BY-SA 2.0",
+"name": "The Officer Tatum",
+"page": "https://commons.wikimedia.org/wiki/File:Brandon_Tatum_(53423942854)_(cropped).jpg"
+},
 "en:Brent Rivera": {
 "artist": "Stokes Twins",
 "cut": [
@@ -58,6 +409,36 @@
 "license": "CC BY 3.0",
 "name": "Brent Rivera",
 "page": "https://commons.wikimedia.org/wiki/File:Brent_Rivera_2020_(cropped).jpg"
+},
+"en:Bretman Rock": {
+"artist": "Lone Fox",
+"cut": [
+"Bretman Rock 2019.jpg"
+],
+"file": "bretman-rock.webp",
+"license": "CC BY 3.0",
+"name": "Bretman Rock",
+"page": "https://commons.wikimedia.org/wiki/File:Bretman_Rock_2019.jpg"
+},
+"en:Brett Cooper (commentator)": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Brett Cooper (54235049341) (cropped).jpg"
+],
+"file": "brett-cooper.webp",
+"license": "CC BY-SA 2.0",
+"name": "Brett Cooper",
+"page": "https://commons.wikimedia.org/wiki/File:Brett_Cooper_(54235049341)_(cropped).jpg"
+},
+"en:CDawgVA": {
+"artist": "Benlisquare",
+"cut": [
+"CDawgVA at SMASH 2022.jpg"
+],
+"file": "cdawgva.webp",
+"license": "CC BY-SA 4.0",
+"name": "CDawgVA",
+"page": "https://commons.wikimedia.org/wiki/File:CDawgVA_at_SMASH_2022.jpg"
 },
 "en:CGP Grey": {
 "artist": "/u/Sharknado_1 on Reddit",
@@ -69,6 +450,46 @@
 "name": "CGP Grey",
 "page": "https://commons.wikimedia.org/wiki/File:CGPGrey.png"
 },
+"en:Caitlin Doughty": {
+"artist": "Mara Zehler",
+"cut": [
+"Caitlin Doughty in red evergreen background.jpg"
+],
+"file": "ask-a-mortician.webp",
+"license": "CC BY-SA 4.0",
+"name": "Ask a Mortician",
+"page": "https://commons.wikimedia.org/wiki/File:Caitlin_Doughty_in_red_evergreen_background.jpg"
+},
+"en:Candace Owens": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Candace Owens (53805331465) (cropped).jpg"
+],
+"file": "candace-owens.webp",
+"license": "CC BY-SA 2.0",
+"name": "Candace Owens",
+"page": "https://commons.wikimedia.org/wiki/File:Candace_Owens_(53805331465)_(cropped).jpg"
+},
+"en:Captain Disillusion": {
+"artist": "Sgerbic",
+"cut": [
+"Melikdjanian.JPG"
+],
+"file": "captain-disillusion.webp",
+"license": "CC BY-SA 3.0",
+"name": "Captain Disillusion",
+"page": "https://commons.wikimedia.org/wiki/File:Melikdjanian.JPG"
+},
+"en:CaptainSparklez": {
+"artist": "Jordan Maron",
+"cut": [
+"Jordan Maron headshot 2018.jpg"
+],
+"file": "captainsparklez.webp",
+"license": "CC BY-SA 4.0",
+"name": "CaptainSparklez",
+"page": "https://commons.wikimedia.org/wiki/File:Jordan_Maron_headshot_2018.jpg"
+},
 "en:Casey Neistat": {
 "artist": "nrkbeta",
 "cut": [
@@ -78,6 +499,66 @@
 "license": "CC BY-SA 2.0",
 "name": "Casey Neistat",
 "page": "https://commons.wikimedia.org/wiki/File:Casey_Neistat_@_SXSW_2017_(33229303282)_(cropped).jpg"
+},
+"en:Cassey Ho": {
+"artist": "Web Summit",
+"cut": [
+"Cassey Ho - 2022 - (52472263454) (cropped).jpg"
+],
+"file": "blogilates.webp",
+"license": "CC BY 2.0",
+"name": "Blogilates",
+"page": "https://commons.wikimedia.org/wiki/File:Cassey_Ho_-_2022_-_(52472263454)_(cropped).jpg"
+},
+"en:Charlie Berens": {
+"artist": "Mundaneitems",
+"cut": [
+"Charlie Berens 2017.jpg"
+],
+"file": "charlie-berens.webp",
+"license": "CC BY-SA 4.0",
+"name": "Charlie Berens",
+"page": "https://commons.wikimedia.org/wiki/File:Charlie_Berens_2017.jpg"
+},
+"en:Chingu Amiga": {
+"artist": "PelucheEn ElEstuche",
+"cut": [
+"Chingu Amiga (2022) 01.png"
+],
+"file": "chingu-amiga.webp",
+"license": "CC BY 3.0",
+"name": "Chingu Amiga",
+"page": "https://commons.wikimedia.org/wiki/File:Chingu_Amiga_(2022)_01.png"
+},
+"en:Chris Broad (YouTuber)": {
+"artist": "Mccunicano",
+"cut": [
+"Chris Broad (Abroad in Japan).jpg"
+],
+"file": "abroad-in-japan.webp",
+"license": "CC BY-SA 4.0",
+"name": "Abroad in Japan",
+"page": "https://commons.wikimedia.org/wiki/File:Chris_Broad_(Abroad_in_Japan).jpg"
+},
+"en:Cleo Abram": {
+"artist": "Amy Martin Photography",
+"cut": [
+"Cleo Abram at Avatar fire and ash premiere London 2025.jpg"
+],
+"file": "cleo-abram.webp",
+"license": "CC BY-SA 4.0",
+"name": "Cleo Abram",
+"page": "https://commons.wikimedia.org/wiki/File:Cleo_Abram_at_Avatar_fire_and_ash_premiere_London_2025.jpg"
+},
+"en:Clix (gamer)": {
+"artist": "Bea Phi",
+"cut": [
+"Cody \"Clix\" Conrod at SXSW 2025 (cropped).jpg"
+],
+"file": "clix.webp",
+"license": "CC BY-SA 4.0",
+"name": "Clix",
+"page": "https://commons.wikimedia.org/wiki/File:Cody_%22Clix%22_Conrod_at_SXSW_2025_(cropped).jpg"
 },
 "en:Coffeezilla": {
 "artist": "Rebel Wisdom",
@@ -89,6 +570,26 @@
 "name": "Coffeezilla",
 "page": "https://commons.wikimedia.org/wiki/File:Coffeezilla.png"
 },
+"en:Colin and Samir": {
+"artist": "Tessa Bury",
+"cut": [
+"Colin Rosenblum.jpg"
+],
+"file": "colin-and-samir.webp",
+"license": "CC BY 4.0",
+"name": "Colin and Samir",
+"page": "https://commons.wikimedia.org/wiki/File:Colin_Rosenblum.jpg"
+},
+"en:Coringa (streamer)": {
+"artist": "Web Summit Rio from Rio de Janeiro, Brazil",
+"cut": [
+"Lucasjones-wsummit-rastro-0221 (54487758504) (cropped).jpg"
+],
+"file": "coringa.webp",
+"license": "CC BY 2.0",
+"name": "Coringa",
+"page": "https://commons.wikimedia.org/wiki/File:Lucasjones-wsummit-rastro-0221_(54487758504)_(cropped).jpg"
+},
 "en:CoryxKenshin": {
 "artist": "Uggupuggu",
 "cut": [
@@ -98,6 +599,26 @@
 "license": "CC BY-SA 4.0",
 "name": "CoryxKenshin",
 "page": "https://commons.wikimedia.org/wiki/File:CoryxKenshin.jpg"
+},
+"en:CouRageJD": {
+"artist": "OpTic Gaming",
+"cut": [
+"CouRageJD in 2018.jpg"
+],
+"file": "couragejd.webp",
+"license": "CC BY 3.0",
+"name": "CouRageJD",
+"page": "https://commons.wikimedia.org/wiki/File:CouRageJD_in_2018.jpg"
+},
+"en:Coyote Peterson": {
+"artist": "Mark Vins",
+"cut": [
+"Coyote Peterson (2020) (cropped).png"
+],
+"file": "brave-wilderness.webp",
+"license": "CC BY 3.0",
+"name": "Brave Wilderness",
+"page": "https://commons.wikimedia.org/wiki/File:Coyote_Peterson_(2020)_(cropped).png"
 },
 "en:Cyprien Iov": {
 "artist": "Rodrigo SEPÚLVEDA SCHULZ",
@@ -109,6 +630,36 @@
 "name": "Cyprien",
 "page": "https://commons.wikimedia.org/wiki/File:Monsieur_Dream_-_Cyprien_Iov.jpg"
 },
+"en:Céline Dept": {
+"artist": "Edward van Cuilenborg",
+"cut": [
+"Celine Dept video screenshot (cropped).jpg"
+],
+"file": "c-line-dept.webp",
+"license": "CC BY 3.0",
+"name": "Céline Dept",
+"page": "https://commons.wikimedia.org/wiki/File:Celine_Dept_video_screenshot_(cropped).jpg"
+},
+"en:DJ Vlad": {
+"artist": "Brilliant Idiots",
+"cut": [
+"DJ Vlad, 2022.png"
+],
+"file": "vladtv.webp",
+"license": "CC BY 3.0",
+"name": "VladTV",
+"page": "https://commons.wikimedia.org/wiki/File:DJ_Vlad,_2022.png"
+},
+"en:Danny Gonzalez": {
+"artist": "Danny Gonzalez",
+"cut": [
+"Danny Gonzalez in 2026.png"
+],
+"file": "danny-gonzalez.webp",
+"license": "CC BY 4.0",
+"name": "Danny Gonzalez",
+"page": "https://commons.wikimedia.org/wiki/File:Danny_Gonzalez_in_2026.png"
+},
 "en:David Dobrik": {
 "artist": "America's Most Musical Family",
 "cut": [
@@ -118,6 +669,26 @@
 "license": "CC BY 3.0",
 "name": "David Dobrik",
 "page": "https://commons.wikimedia.org/wiki/File:DavidDobrikAMMF2019_(cropped).jpg"
+},
+"en:Davie504": {
+"artist": "Viaceslav Svedov",
+"cut": [
+"Davie5042013.png"
+],
+"file": "davie504.webp",
+"license": "CC BY 3.0",
+"name": "Davie504",
+"page": "https://commons.wikimedia.org/wiki/File:Davie5042013.png"
+},
+"en:Dean Withers": {
+"artist": "Gage Skidmore",
+"cut": [
+"Dean Withers Texas 2025.jpg"
+],
+"file": "dean-withers.webp",
+"license": "CC BY-SA 2.0",
+"name": "Dean Withers",
+"page": "https://commons.wikimedia.org/wiki/File:Dean_Withers_Texas_2025.jpg"
 },
 "en:Deddy Corbuzier": {
 "artist": "Netmediatama",
@@ -149,6 +720,97 @@
 "name": "SmarterEveryDay",
 "page": "https://commons.wikimedia.org/wiki/File:Destin_sandlin.jpg"
 },
+"en:Destiny (streamer)": {
+"artist": "Lex Fridman",
+"cut": [
+"Steven \"Destiny\" Bonnell, 2022 (cropped).jpg"
+],
+"file": "destiny.webp",
+"license": "CC BY-SA 2.0",
+"name": "Destiny",
+"page": "https://commons.wikimedia.org/wiki/File:Steven_%22Destiny%22_Bonnell,_2022_(cropped).jpg"
+},
+"en:Devin Stone": {
+"artist": "LegalEagle",
+"cut": [
+"LegalEagle logo.svg"
+],
+"file": "legaleagle.webp",
+"license": "Public domain",
+"name": "LegalEagle",
+"page": "https://commons.wikimedia.org/wiki/File:LegalEagle_logo.svg"
+},
+"en:Dhruv Rathee": {
+"artist": "NewsClickin",
+"cut": [
+"Dhruv Rathee.jpg"
+],
+"file": "dhruv-rathee.webp",
+"license": "CC BY 3.0",
+"name": "Dhruv Rathee",
+"page": "https://commons.wikimedia.org/wiki/File:Dhruv_Rathee.jpg"
+},
+"en:Dianna Cowern": {
+"artist": "Mark Vins",
+"cut": [
+"Dianna Cowern in August 2021.png"
+],
+"file": "physics-girl.webp",
+"license": "CC BY 3.0",
+"name": "Physics Girl",
+"page": "https://commons.wikimedia.org/wiki/File:Dianna_Cowern_in_August_2021.png"
+},
+"en:Disguised Toast": {
+"artist": "Disguised Toast",
+"cut": [
+"Disguised Toast 2021.jpg"
+],
+"file": "disguised-toast.webp",
+"license": "CC BY 3.0",
+"name": "Disguised Toast",
+"page": "https://commons.wikimedia.org/wiki/File:Disguised_Toast_2021.jpg"
+},
+"en:Doctor Mike": {
+"artist": "Brad Mondo",
+"cut": [
+"Drmike (cropped).png"
+],
+"file": "doctor-mike.webp",
+"license": "CC BY 3.0",
+"name": "Doctor Mike",
+"page": "https://commons.wikimedia.org/wiki/File:Drmike_(cropped).png"
+},
+"en:Domics": {
+"artist": "Freedom Network",
+"cut": [
+"Vidcon Domics 2017 Animators Panel.png"
+],
+"file": "domics.webp",
+"license": "CC BY 3.0",
+"name": "Domics",
+"page": "https://commons.wikimedia.org/wiki/File:Vidcon_Domics_2017_Animators_Panel.png"
+},
+"en:Donald De La Haye": {
+"artist": "Cmm3",
+"cut": [
+"18, Donald De La Haye, June 22, 2019.jpg"
+],
+"file": "deestroying.webp",
+"license": "CC BY-SA 4.0",
+"name": "Deestroying",
+"page": "https://commons.wikimedia.org/wiki/File:18,_Donald_De_La_Haye,_June_22,_2019.jpg"
+},
+"en:Donut Media": {
+"artist": "Donut Media",
+"cut": [
+"Donut Media logo.png",
+"fit"
+],
+"file": "donut-media.webp",
+"license": "Public domain",
+"name": "Donut Media",
+"page": "https://commons.wikimedia.org/wiki/File:Donut_Media_logo.png"
+},
 "en:Doug DeMuro": {
 "artist": "Aaron Rome",
 "cut": [
@@ -158,6 +820,26 @@
 "license": "CC BY 2.0",
 "name": "Doug DeMuro",
 "page": "https://commons.wikimedia.org/wiki/File:Doug_DeMuro.jpg"
+},
+"en:DougDoug": {
+"artist": "Tessa Bury",
+"cut": [
+"DougDoug Open Sauce Panel Speakers (3x4 tilted cropped).jpg"
+],
+"file": "dougdoug.webp",
+"license": "CC BY 4.0",
+"name": "DougDoug",
+"page": "https://commons.wikimedia.org/wiki/File:DougDoug_Open_Sauce_Panel_Speakers_(3x4_tilted_cropped).jpg"
+},
+"en:Dr Disrespect": {
+"artist": "PUBG n8bit",
+"cut": [
+"Dr DisRespect Cropped.jpg"
+],
+"file": "dr-disrespect.webp",
+"license": "CC BY-SA 4.0",
+"name": "Dr Disrespect",
+"page": "https://commons.wikimedia.org/wiki/File:Dr_DisRespect_Cropped.jpg"
 },
 "en:Drew Binsky": {
 "artist": "Drew Binsky",
@@ -169,6 +851,26 @@
 "name": "Drew Binsky",
 "page": "https://commons.wikimedia.org/wiki/File:In_Namesti_Miru,_Prague_in_September_2024.jpg"
 },
+"en:Drew Gooden (internet personality)": {
+"artist": "2 Danny 2 Furious",
+"cut": [
+"Drew Gooden - We Are Two Different People Tour (2019).jpg"
+],
+"file": "drew-gooden.webp",
+"license": "CC BY 3.0",
+"name": "Drew Gooden",
+"page": "https://commons.wikimedia.org/wiki/File:Drew_Gooden_-_We_Are_Two_Different_People_Tour_(2019).jpg"
+},
+"en:Druski": {
+"artist": "Gabriel Brooks",
+"cut": [
+"Druski Essence Festival of Culture 2025 (cropped).jpg"
+],
+"file": "druski.webp",
+"license": "CC BY-SA 4.0",
+"name": "Druski",
+"page": "https://commons.wikimedia.org/wiki/File:Druski_Essence_Festival_of_Culture_2025_(cropped).jpg"
+},
 "en:Dude Perfect": {
 "artist": "Dude Perfect",
 "cut": [
@@ -178,6 +880,36 @@
 "license": "Public domain",
 "name": "Dude Perfect",
 "page": "https://commons.wikimedia.org/wiki/File:Dude_Perfect_logo.svg"
+},
+"en:Dynamo Gaming": {
+"artist": "Dynamo Gaming",
+"cut": [
+"Dynamo Gaming.jpg"
+],
+"file": "dynamo-gaming.webp",
+"license": "CC BY 3.0",
+"name": "Dynamo Gaming",
+"page": "https://commons.wikimedia.org/wiki/File:Dynamo_Gaming.jpg"
+},
+"en:Eddie Hall": {
+"artist": "Quejaytee",
+"cut": [
+"Eddie Hall.jpg"
+],
+"file": "eddie-hall-the-beast.webp",
+"license": "CC BY-SA 4.0",
+"name": "Eddie Hall The Beast",
+"page": "https://commons.wikimedia.org/wiki/File:Eddie_Hall.jpg"
+},
+"en:Eddie Woo": {
+"artist": "Samuel Wiki",
+"cut": [
+"Eddie Woo, February 2019 01 (cropped).jpg"
+],
+"file": "wootube.webp",
+"license": "CC BY 4.0",
+"name": "Wootube",
+"page": "https://commons.wikimedia.org/wiki/File:Eddie_Woo,_February_2019_01_(cropped).jpg"
 },
 "en:El Rubius": {
 "artist": "Moritz Barcelona from Barcelona, Catalunya",
@@ -189,6 +921,106 @@
 "name": "elrubiusOMG",
 "page": "https://commons.wikimedia.org/wiki/File:El_Rubius_en_el_Festival_de_cinema_de_Sitges_2018_(recorte).jpg"
 },
+"en:ElectroBOOM": {
+"artist": "Tessa Bury",
+"cut": [
+"Mehdi Sadaghdar Panel Portrait.jpg"
+],
+"file": "electroboom.webp",
+"license": "CC BY 4.0",
+"name": "ElectroBOOM",
+"page": "https://commons.wikimedia.org/wiki/File:Mehdi_Sadaghdar_Panel_Portrait.jpg"
+},
+"en:Elvish Yadav": {
+"artist": "Bollywood Hungama",
+"cut": [
+"Photos-Urvashi-Rautela-and-Elvish-Yadav-snapped-at-college-fest-in-Juhu-6 (cropped).jpg"
+],
+"file": "elvish-yadav.webp",
+"license": "CC BY 3.0",
+"name": "Elvish Yadav",
+"page": "https://commons.wikimedia.org/wiki/File:Photos-Urvashi-Rautela-and-Elvish-Yadav-snapped-at-college-fest-in-Juhu-6_(cropped).jpg"
+},
+"en:Emi Wong": {
+"artist": "Mayao",
+"cut": [
+"Emi Wong in 2021 Mayao makeover video.png"
+],
+"file": "emi-wong.webp",
+"license": "CC BY 3.0",
+"name": "emi wong",
+"page": "https://commons.wikimedia.org/wiki/File:Emi_Wong_in_2021_Mayao_makeover_video.png"
+},
+"en:Enaldinho": {
+"artist": "Brenner Mariano",
+"cut": [
+"Enaldinho 2022.png"
+],
+"file": "enaldinho.webp",
+"license": "CC BY 3.0",
+"name": "Enaldinho",
+"page": "https://commons.wikimedia.org/wiki/File:Enaldinho_2022.png"
+},
+"en:Enzo Knol": {
+"artist": "Ronn",
+"cut": [
+"Enzo Knol - Koningsdag 2015 Assen 01.jpg"
+],
+"file": "enzo-knol.webp",
+"license": "CC BY-SA 4.0",
+"name": "Enzo Knol",
+"page": "https://commons.wikimedia.org/wiki/File:Enzo_Knol_-_Koningsdag_2015_Assen_01.jpg"
+},
+"en:FAPTV": {
+"artist": "Galaxy Studio",
+"cut": [
+"Nhóm hài FAP TV.jpg"
+],
+"file": "faptv.webp",
+"license": "CC BY 3.0",
+"name": "FAPTV",
+"page": "https://commons.wikimedia.org/wiki/File:Nh%C3%B3m_h%C3%A0i_FAP_TV.jpg"
+},
+"en:FaZe Rug": {
+"artist": "Tanner Fox on YouTube",
+"cut": [
+"FaZe Rug 2019.jpg"
+],
+"file": "faze-rug.webp",
+"license": "CC BY 3.0",
+"name": "FaZe Rug",
+"page": "https://commons.wikimedia.org/wiki/File:FaZe_Rug_2019.jpg"
+},
+"en:Fabrizio Romano": {
+"artist": "Web Summit",
+"cut": [
+"2021 - SportsTrade DG4 2088 (51649003892).jpg"
+],
+"file": "fabrizio-romano.webp",
+"license": "CC BY 2.0",
+"name": "Fabrizio Romano",
+"page": "https://commons.wikimedia.org/wiki/File:2021_-_SportsTrade_DG4_2088_(51649003892).jpg"
+},
+"en:Fanum (streamer)": {
+"artist": "Agent 00 Gaming",
+"cut": [
+"Fanum 2021.jpg"
+],
+"file": "fanum-streamer.webp",
+"license": "CC BY 3.0",
+"name": "Fanum (streamer)",
+"page": "https://commons.wikimedia.org/wiki/File:Fanum_2021.jpg"
+},
+"en:Favij": {
+"artist": "Marco del Torchio",
+"cut": [
+"Lorenzo Ostuni (cropped).jpg"
+],
+"file": "favij.webp",
+"license": "CC BY-SA 2.0",
+"name": "Favij",
+"page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Ostuni_(cropped).jpg"
+},
 "en:Fede Vigevani": {
 "artist": "Carlos Lang",
 "cut": [
@@ -198,6 +1030,16 @@
 "license": "CC BY 3.0",
 "name": "Fede Vigevani",
 "page": "https://commons.wikimedia.org/wiki/File:Fede_Vigevani.jpg"
+},
+"en:Felipe Castanhari": {
+"artist": "Campus Party Brasil",
+"cut": [
+"Felipe Castanhari em 2024 (3x4).jpg"
+],
+"file": "felipe-castanhari.webp",
+"license": "CC BY-SA 2.0",
+"name": "Felipe Castanhari",
+"page": "https://commons.wikimedia.org/wiki/File:Felipe_Castanhari_em_2024_(3x4).jpg"
 },
 "en:Felipe Neto": {
 "artist": "Humor Multishow",
@@ -219,6 +1061,57 @@
 "name": "Fernanfloo",
 "page": "https://commons.wikimedia.org/wiki/File:Fernanfloo_Creatour_Social_Media_Day.jpg"
 },
+"en:FreeCodeCamp": {
+"artist": "freeCodeCamp",
+"cut": [
+"FreeCodeCamp logo.svg",
+"fit"
+],
+"file": "freecodecamp.webp",
+"license": "Public domain",
+"name": "freeCodeCamp",
+"page": "https://commons.wikimedia.org/wiki/File:FreeCodeCamp_logo.svg"
+},
+"en:Gary Stevenson (campaigner)": {
+"artist": "Room for Discussion",
+"cut": [
+"Gary stevenson 2024 1.jpg"
+],
+"file": "garys-economics.webp",
+"license": "CC BY 3.0",
+"name": "Garys Economics",
+"page": "https://commons.wikimedia.org/wiki/File:Gary_stevenson_2024_1.jpg"
+},
+"en:Gaspi": {
+"artist": "Suzyroxx",
+"cut": [
+"Gaspi en 2025.jpg"
+],
+"file": "gaspi.webp",
+"license": "CC BY 3.0",
+"name": "Gaspi",
+"page": "https://commons.wikimedia.org/wiki/File:Gaspi_en_2025.jpg"
+},
+"en:Geography Now": {
+"artist": "w:Geography Now",
+"cut": [
+"YouTube Icon for Geography Now.png"
+],
+"file": "geography-now.webp",
+"license": "Public domain",
+"name": "Geography Now",
+"page": "https://commons.wikimedia.org/wiki/File:YouTube_Icon_for_Geography_Now.png"
+},
+"en:GeorgeNotFound": {
+"artist": "MGXINE",
+"cut": [
+"GeorgeNotFound at VidCon 2023.jpg"
+],
+"file": "georgenotfound.webp",
+"license": "CC BY 3.0",
+"name": "GeorgeNotFound",
+"page": "https://commons.wikimedia.org/wiki/File:GeorgeNotFound_at_VidCon_2023.jpg"
+},
 "en:Germán Garmendia": {
 "artist": "itoogatuno",
 "cut": [
@@ -228,6 +1121,26 @@
 "license": "CC BY-SA 2.0",
 "name": "HolaSoyGerman",
 "page": "https://commons.wikimedia.org/wiki/File:Garmendia_at_the_Colosseum_Theater_(2017-11-04-22-33-56).jpg"
+},
+"en:Gigguk": {
+"artist": "Benlisquare",
+"cut": [
+"Gigguk at SMASH 2022.jpg"
+],
+"file": "gigguk.webp",
+"license": "CC BY-SA 4.0",
+"name": "Gigguk",
+"page": "https://commons.wikimedia.org/wiki/File:Gigguk_at_SMASH_2022.jpg"
+},
+"en:Grady Hillhouse": {
+"artist": "Gshillhouse",
+"cut": [
+"Grady Hillhouse head shot.png"
+],
+"file": "practical-engineering.webp",
+"license": "CC0",
+"name": "Practical Engineering",
+"page": "https://commons.wikimedia.org/wiki/File:Grady_Hillhouse_head_shot.png"
 },
 "en:Graham Stephan": {
 "artist": "Xuthoria",
@@ -239,6 +1152,16 @@
 "name": "Graham Stephan",
 "page": "https://commons.wikimedia.org/wiki/File:CES_2026_-_Graham_Stephan_01.jpg"
 },
+"en:Grian (YouTuber)": {
+"artist": "Iuliabac",
+"cut": [
+"Grian at MCCS6.jpg"
+],
+"file": "grian.webp",
+"license": "CC BY 4.0",
+"name": "Grian",
+"page": "https://commons.wikimedia.org/wiki/File:Grian_at_MCCS6.jpg"
+},
 "en:Gronkh": {
 "artist": "marie schmidt photography",
 "cut": [
@@ -248,6 +1171,16 @@
 "license": "CC BY-SA 3.0",
 "name": "Gronkh",
 "page": "https://commons.wikimedia.org/wiki/File:Gronkh_IMG_7985.jpg"
+},
+"en:Guava Juice": {
+"artist": "Guava Juice",
+"cut": [
+"Guava Juice 2025 01.png"
+],
+"file": "guava-juice.webp",
+"license": "CC BY 4.0",
+"name": "Guava Juice",
+"page": "https://commons.wikimedia.org/wiki/File:Guava_Juice_2025_01.png"
 },
 "en:H3h3Productions": {
 "artist": "Kim H",
@@ -259,6 +1192,46 @@
 "name": "h3h3Productions",
 "page": "https://commons.wikimedia.org/wiki/File:Ethan_Klein.jpg"
 },
+"en:Haley Pham": {
+"artist": "Larry D. Moore",
+"cut": [
+"Haley Pham 2026 Texas Book Festival.jpg"
+],
+"file": "haley-pham.webp",
+"license": "CC BY 4.0",
+"name": "Haley Pham",
+"page": "https://commons.wikimedia.org/wiki/File:Haley_Pham_2026_Texas_Book_Festival.jpg"
+},
+"en:Hannah Pearl Davis": {
+"artist": "Anything Goes With James English",
+"cut": [
+"Pearl Davis on James English.jpg"
+],
+"file": "pearl-davis.webp",
+"license": "CC BY 3.0",
+"name": "Pearl Davis",
+"page": "https://commons.wikimedia.org/wiki/File:Pearl_Davis_on_James_English.jpg"
+},
+"en:Hannah Stocking": {
+"artist": "Rudy Mancuso",
+"cut": [
+"Hannah Stocking.png"
+],
+"file": "hannah-stocking.webp",
+"license": "CC BY 3.0",
+"name": "Hannah Stocking",
+"page": "https://commons.wikimedia.org/wiki/File:Hannah_Stocking.png"
+},
+"en:Hasan Piker": {
+"artist": "Poisonwithahawkseye",
+"cut": [
+"HasanStLouis-20260501-234558761 (cropped).jpg"
+],
+"file": "hasanabi.webp",
+"license": "CC BY 4.0",
+"name": "HasanAbi",
+"page": "https://commons.wikimedia.org/wiki/File:HasanStLouis-20260501-234558761_(cropped).jpg"
+},
 "en:HowToBasic": {
 "artist": "Cold Ones Clips",
 "cut": [
@@ -268,6 +1241,26 @@
 "license": "CC BY 3.0",
 "name": "HowToBasic",
 "page": "https://commons.wikimedia.org/wiki/File:HowToBasic_on_Cold_Ones.png"
+},
+"en:Hyram Yarbro": {
+"artist": "The Kalen Allen",
+"cut": [
+"Hyram 2021.png"
+],
+"file": "hyram.webp",
+"license": "CC BY 3.0",
+"name": "Hyram",
+"page": "https://commons.wikimedia.org/wiki/File:Hyram_2021.png"
+},
+"en:IDubbbz": {
+"artist": "Esfand",
+"cut": [
+"IDubbbz at the 2022 \"Creator Clash\" Boxing Event.jpg"
+],
+"file": "idubbbz.webp",
+"license": "CC BY 3.0",
+"name": "iDubbbz",
+"page": "https://commons.wikimedia.org/wiki/File:IDubbbz_at_the_2022_%22Creator_Clash%22_Boxing_Event.jpg"
 },
 "en:IShowSpeed": {
 "artist": "Chin Yu Chu",
@@ -279,6 +1272,106 @@
 "name": "IShowSpeed",
 "page": "https://commons.wikimedia.org/wiki/File:IShowSpeed_at_Chinatown_(Portrait)_04.jpg"
 },
+"en:Iftekhar Rafsan": {
+"artist": "Caspter",
+"cut": [
+"Iftekhar Rafsan (Rafsan thechotobhai).jpg"
+],
+"file": "rafsan-thechotobhai.webp",
+"license": "CC0",
+"name": "Rafsan TheChotobhai",
+"page": "https://commons.wikimedia.org/wiki/File:Iftekhar_Rafsan_(Rafsan_thechotobhai).jpg"
+},
+"en:Imran Riaz Khan": {
+"artist": "Pakistan Tehreek-e-Insaf",
+"cut": [
+"Imran Riaz Khan - February 2023.jpg"
+],
+"file": "imran-riaz-khan.webp",
+"license": "CC BY 3.0",
+"name": "Imran Riaz Khan",
+"page": "https://commons.wikimedia.org/wiki/File:Imran_Riaz_Khan_-_February_2023.jpg"
+},
+"en:Innuendo Studios": {
+"artist": "Ian Danskin",
+"cut": [
+"Ian-Danskin-2025.jpg"
+],
+"file": "innuendo-studios.webp",
+"license": "CC BY-SA 4.0",
+"name": "Innuendo Studios",
+"page": "https://commons.wikimedia.org/wiki/File:Ian-Danskin-2025.jpg"
+},
+"en:Ivana Alawi": {
+"artist": "Patrick Cristiano",
+"cut": [
+"Ivana Alawi.jpg"
+],
+"file": "ivana-alawi.webp",
+"license": "CC BY-SA 4.0",
+"name": "Ivana Alawi",
+"page": "https://commons.wikimedia.org/wiki/File:Ivana_Alawi.jpg"
+},
+"en:J. J. McCullough": {
+"artist": "Paige Saunders",
+"cut": [
+"JJ McCullough.png"
+],
+"file": "j-j-mccullough.webp",
+"license": "CC BY 3.0",
+"name": "J.J. McCullough",
+"page": "https://commons.wikimedia.org/wiki/File:JJ_McCullough.png"
+},
+"en:JP Sears": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"J. P. Sears (53065030239).jpg"
+],
+"file": "jp-sears.webp",
+"license": "CC BY-SA 2.0",
+"name": "JP Sears",
+"page": "https://commons.wikimedia.org/wiki/File:J._P._Sears_(53065030239).jpg"
+},
+"en:Jack Doherty (YouTuber)": {
+"artist": "Broward County Sheriff's Office",
+"cut": [
+"Jack Doherty's second mugshot.jpg"
+],
+"file": "jack-doherty.webp",
+"license": "Public domain",
+"name": "Jack Doherty",
+"page": "https://commons.wikimedia.org/wiki/File:Jack_Doherty%27s_second_mugshot.jpg"
+},
+"en:Jackie Aina": {
+"artist": "The White House",
+"cut": [
+"Jackie Aina 2021 (3x4 cropped).png"
+],
+"file": "jackie-aina.webp",
+"license": "Public domain",
+"name": "Jackie Aina",
+"page": "https://commons.wikimedia.org/wiki/File:Jackie_Aina_2021_(3x4_cropped).png"
+},
+"en:Jacksfilms": {
+"artist": "Cold Ones Clips",
+"cut": [
+"JacksfilmsMay2019.jpg"
+],
+"file": "jacksfilms.webp",
+"license": "CC BY 3.0",
+"name": "Jacksfilms",
+"page": "https://commons.wikimedia.org/wiki/File:JacksfilmsMay2019.jpg"
+},
+"en:Jaiden Animations": {
+"artist": "Skiinnum",
+"cut": [
+"Jaiden Animations (VidCon 2017).png"
+],
+"file": "jaiden-animations.webp",
+"license": "CC BY 3.0",
+"name": "Jaiden Animations",
+"page": "https://commons.wikimedia.org/wiki/File:Jaiden_Animations_(VidCon_2017).png"
+},
 "en:Jake Paul": {
 "artist": "Erik Drost",
 "cut": [
@@ -288,6 +1381,16 @@
 "license": "CC BY 2.0",
 "name": "Jake Paul",
 "page": "https://commons.wikimedia.org/wiki/File:Jake_Paul_(53116882732).jpg"
+},
+"en:Jake Roper": {
+"artist": "Hank Green (vlogbrothers)",
+"cut": [
+"Jake Roper aka Vsauce 3.png"
+],
+"file": "vsauce3.webp",
+"license": "CC BY 3.0",
+"name": "Vsauce3",
+"page": "https://commons.wikimedia.org/wiki/File:Jake_Roper_aka_Vsauce_3.png"
 },
 "en:James Charles": {
 "artist": "Lone Fox",
@@ -299,6 +1402,46 @@
 "name": "James Charles",
 "page": "https://commons.wikimedia.org/wiki/File:James_Charles_(2019)_(cropped).png"
 },
+"en:James Hoffmann": {
+"artist": "Bex Harrison",
+"cut": [
+"James Hoffmann at the London Coffee Festival.jpg"
+],
+"file": "james-hoffmann.webp",
+"license": "CC BY 2.0",
+"name": "James Hoffmann",
+"page": "https://commons.wikimedia.org/wiki/File:James_Hoffmann_at_the_London_Coffee_Festival.jpg"
+},
+"en:James Rolfe": {
+"artist": "James Rolfe, BeatEmUps",
+"cut": [
+"James Rolfe via BeatEmUps.jpg"
+],
+"file": "cinemassacre.webp",
+"license": "CC BY 3.0",
+"name": "Cinemassacre",
+"page": "https://commons.wikimedia.org/wiki/File:James_Rolfe_via_BeatEmUps.jpg"
+},
+"en:Jamie Oliver": {
+"artist": "Karl Gabor",
+"cut": [
+"Jamie Oliver (cropped).jpg"
+],
+"file": "jamie-oliver.webp",
+"license": "CC BY 3.0",
+"name": "Jamie Oliver",
+"page": "https://commons.wikimedia.org/wiki/File:Jamie_Oliver_(cropped).jpg"
+},
+"en:Jared Dines": {
+"artist": "Matthew Heafy",
+"cut": [
+"JaredDines2020.png"
+],
+"file": "jared-dines.webp",
+"license": "CC BY 3.0",
+"name": "Jared Dines",
+"page": "https://commons.wikimedia.org/wiki/File:JaredDines2020.png"
+},
 "en:Jeffree Star": {
 "artist": "https://www.flickr.com/photos/dvsross/",
 "cut": [
@@ -308,6 +1451,46 @@
 "license": "CC BY 2.0",
 "name": "Jeffree Star",
 "page": "https://commons.wikimedia.org/wiki/File:Jeffree_Star_crop.png"
+},
+"en:JerryRigEverything": {
+"artist": "GTech",
+"cut": [
+"Nelson in 2020 (cropped).png"
+],
+"file": "jerryrigeverything.webp",
+"license": "CC BY 3.0",
+"name": "JerryRigEverything",
+"page": "https://commons.wikimedia.org/wiki/File:Nelson_in_2020_(cropped).png"
+},
+"en:Jesser": {
+"artist": "Lynadia Whiting",
+"cut": [
+"Jesser 2025 Lynadia Whiting 03.png"
+],
+"file": "jesser.webp",
+"license": "CC BY 4.0",
+"name": "Jesser",
+"page": "https://commons.wikimedia.org/wiki/File:Jesser_2025_Lynadia_Whiting_03.png"
+},
+"en:Jiang Xueqin": {
+"artist": "Soar Financially",
+"cut": [
+"Jiang Xueqin.jpg"
+],
+"file": "predictive-history.webp",
+"license": "CC BY 4.0",
+"name": "Predictive History",
+"page": "https://commons.wikimedia.org/wiki/File:Jiang_Xueqin.jpg"
+},
+"en:Jim Browning (YouTuber)": {
+"artist": "IRLrosie",
+"cut": [
+"Jim Browning 2025.png"
+],
+"file": "jim-browning.webp",
+"license": "CC BY 3.0",
+"name": "Jim Browning",
+"page": "https://commons.wikimedia.org/wiki/File:Jim_Browning_2025.png"
 },
 "en:Joe Rogan": {
 "artist": "The White House",
@@ -319,6 +1502,46 @@
 "name": "PowerfulJRE (Joe Rogan)",
 "page": "https://commons.wikimedia.org/wiki/File:2026_Joe_Rogan_at_the_White_House_(cropped).jpg"
 },
+"en:Joe Sugg": {
+"artist": "Gage Skidmore",
+"cut": [
+"Joe Sugg by Gage Skidmore.jpg"
+],
+"file": "thatcherjoe.webp",
+"license": "CC BY-SA 3.0",
+"name": "ThatcherJoe",
+"page": "https://commons.wikimedia.org/wiki/File:Joe_Sugg_by_Gage_Skidmore.jpg"
+},
+"en:Joey Bizinger": {
+"artist": "Benlisquare",
+"cut": [
+"Joey (The Anime Man) at SMASH 2022.jpg"
+],
+"file": "the-anime-man.webp",
+"license": "CC BY-SA 4.0",
+"name": "The Anime Man",
+"page": "https://commons.wikimedia.org/wiki/File:Joey_(The_Anime_Man)_at_SMASH_2022.jpg"
+},
+"en:Jojol": {
+"artist": "Jojol",
+"cut": [
+"Jojol Johan-Lelièvre.jpg"
+],
+"file": "jojol.webp",
+"license": "CC BY-SA 4.0",
+"name": "Jojol",
+"page": "https://commons.wikimedia.org/wiki/File:Jojol_Johan-Leli%C3%A8vre.jpg"
+},
+"en:Jonathan Gaming": {
+"artist": "KIKIOP GAMING",
+"cut": [
+"Jonathan Gaming in 2023 (cropped).jpg"
+],
+"file": "jonathan-gaming.webp",
+"license": "CC BY 3.0",
+"name": "Jonathan Gaming",
+"page": "https://commons.wikimedia.org/wiki/File:Jonathan_Gaming_in_2023_(cropped).jpg"
+},
 "en:Jordan Matter": {
 "artist": "NickRewind",
 "cut": [
@@ -328,6 +1551,47 @@
 "license": "CC BY 3.0",
 "name": "Jordan Matter",
 "page": "https://commons.wikimedia.org/wiki/File:Jordan_Matter_at_the_KCAs_2026.png"
+},
+"en:Jschlatt": {
+"artist": "Esfand",
+"cut": [
+"JSCHLATT.jpg"
+],
+"file": "jschlatt.webp",
+"license": "CC BY 3.0",
+"name": "Jschlatt",
+"page": "https://commons.wikimedia.org/wiki/File:JSCHLATT.jpg"
+},
+"en:Jubilee Media": {
+"artist": "Jubilee Media",
+"cut": [
+"Jubilee logo.png",
+"fit"
+],
+"file": "jubilee-media.webp",
+"license": "Public domain",
+"name": "Jubilee Media",
+"page": "https://commons.wikimedia.org/wiki/File:Jubilee_logo.png"
+},
+"en:Julien Bam": {
+"artist": "Superbass",
+"cut": [
+"1LIVE Krone 2015-3803.jpg"
+],
+"file": "julien-bam.webp",
+"license": "CC BY-SA 4.0",
+"name": "Julien Bam",
+"page": "https://commons.wikimedia.org/wiki/File:1LIVE_Krone_2015-3803.jpg"
+},
+"en:Justin Flom": {
+"artist": "Janelle Sutton",
+"cut": [
+"Justin Flom magician.jpg"
+],
+"file": "justin-flom.webp",
+"license": "CC BY-SA 4.0",
+"name": "Justin Flom",
+"page": "https://commons.wikimedia.org/wiki/File:Justin_Flom_magician.jpg"
 },
 "en:Jynxzi": {
 "artist": "ohnepixel",
@@ -349,15 +1613,206 @@
 "name": "Kai Cenat",
 "page": "https://commons.wikimedia.org/wiki/File:Kai_Cenat_in_2026.jpg"
 },
-"en:Kevin Paffrath": {
-"artist": "Kevin Paffrath",
+"en:KallMeKris": {
+"artist": "Rosie Revolts",
 "cut": [
-"Kevin Paffrath (cropped).jpg"
+"Brittany Brosky & KallMeKris at VidCon (cropped).jpg"
 ],
-"file": "meet-kevin.webp",
+"file": "kallmekris.webp",
+"license": "CC BY 3.0",
+"name": "KallMeKris",
+"page": "https://commons.wikimedia.org/wiki/File:Brittany_Brosky_%26_KallMeKris_at_VidCon_(cropped).jpg"
+},
+"en:Kamaal R. Khan": {
+"artist": "Bollywood Hungama",
+"cut": [
+"Kamaal Rashid Khan.jpg"
+],
+"file": "krk.webp",
+"license": "CC BY 3.0",
+"name": "KRK",
+"page": "https://commons.wikimedia.org/wiki/File:Kamaal_Rashid_Khan.jpg"
+},
+"en:Kane Parsons": {
+"artist": "Lachlan and Austin Macfarlane",
+"cut": [
+"Kane Parsons.jpg"
+],
+"file": "kane-pixels.webp",
+"license": "CC BY 4.0",
+"name": "Kane Pixels",
+"page": "https://commons.wikimedia.org/wiki/File:Kane_Parsons.jpg"
+},
+"en:Karen Davila": {
+"artist": "Rated Korina",
+"cut": [
+"Karen Davila 2022.jpg"
+],
+"file": "karen-davila.webp",
+"license": "CC BY 3.0",
+"name": "Karen Davila",
+"page": "https://commons.wikimedia.org/wiki/File:Karen_Davila_2022.jpg"
+},
+"en:Karl Jacobs": {
+"artist": "Fidias",
+"cut": [
+"Karl Jacobs 2023.jpg"
+],
+"file": "karl-jacobs.webp",
+"license": "CC BY 3.0",
+"name": "Karl Jacobs",
+"page": "https://commons.wikimedia.org/wiki/File:Karl_Jacobs_2023.jpg"
+},
+"en:Karl Rock": {
+"artist": "IRLrosie",
+"cut": [
+"Karl Rock 2025.jpg"
+],
+"file": "karl-rock.webp",
+"license": "CC BY 3.0",
+"name": "Karl Rock",
+"page": "https://commons.wikimedia.org/wiki/File:Karl_Rock_2025.jpg"
+},
+"en:Keemstar": {
+"artist": "Mike Clum",
+"cut": [
+"Keemstar 2026 Documentary (cropped).png"
+],
+"file": "keemstar.webp",
 "license": "CC BY-SA 4.0",
-"name": "Meet Kevin",
-"page": "https://commons.wikimedia.org/wiki/File:Kevin_Paffrath_(cropped).jpg"
+"name": "Keemstar",
+"page": "https://commons.wikimedia.org/wiki/File:Keemstar_2026_Documentary_(cropped).png"
+},
+"en:Khaby Lame": {
+"artist": "Gilzetbase",
+"cut": [
+"KhabyLame.jpg"
+],
+"file": "khaby-lame.webp",
+"license": "CC BY-SA 4.0",
+"name": "Khaby Lame",
+"page": "https://commons.wikimedia.org/wiki/File:KhabyLame.jpg"
+},
+"en:Khan Academy": {
+"artist": "Unknown authorUnknown author",
+"cut": [
+"Khan Academy logo (2018).svg",
+"fit"
+],
+"file": "khan-academy.webp",
+"license": "Public domain",
+"name": "Khan Academy",
+"page": "https://commons.wikimedia.org/wiki/File:Khan_Academy_logo_(2018).svg"
+},
+"en:Kitboga (streamer)": {
+"artist": "Cointelegraph",
+"cut": [
+"KitBoga 2024.png"
+],
+"file": "kitboga.webp",
+"license": "CC BY 3.0",
+"name": "Kitboga",
+"page": "https://commons.wikimedia.org/wiki/File:KitBoga_2024.png"
+},
+"en:Korean Englishman": {
+"artist": "Ssongbus",
+"cut": [
+"YouTube FanFest Korea 2016 in Korean Englishman (Joshua Carrott) 1 (cropped).jpg"
+],
+"file": "korean-englishman.webp",
+"license": "CC BY-SA 4.0",
+"name": "Korean Englishman",
+"page": "https://commons.wikimedia.org/wiki/File:YouTube_FanFest_Korea_2016_in_Korean_Englishman_(Joshua_Carrott)_1_(cropped).jpg"
+},
+"en:Krew": {
+"artist": "KREW",
+"cut": [
+"Krew Logo Alt.png"
+],
+"file": "krew.webp",
+"license": "Public domain",
+"name": "Krew",
+"page": "https://commons.wikimedia.org/wiki/File:Krew_Logo_Alt.png"
+},
+"en:Kunal Kamra": {
+"artist": "Garvmalik1",
+"cut": [
+"Kunal Kamra Final-8.jpg"
+],
+"file": "kunal-kamra.webp",
+"license": "CC BY-SA 4.0",
+"name": "Kunal Kamra",
+"page": "https://commons.wikimedia.org/wiki/File:Kunal_Kamra_Final-8.jpg"
+},
+"en:Kurt Hugo Schneider": {
+"artist": "Daniel Linnihan",
+"cut": [
+"Kurt Hugo Schneider in 2017.png"
+],
+"file": "kurt-hugo-schneider.webp",
+"license": "CC BY 3.0",
+"name": "Kurt Hugo Schneider",
+"page": "https://commons.wikimedia.org/wiki/File:Kurt_Hugo_Schneider_in_2017.png"
+},
+"en:Kurtis Conner": {
+"artist": "2 Danny 2 Furious",
+"cut": [
+"Kurtis Conner (cropped) 3.png"
+],
+"file": "kurtis-conner.webp",
+"license": "CC BY 3.0",
+"name": "Kurtis Conner",
+"page": "https://commons.wikimedia.org/wiki/File:Kurtis_Conner_(cropped)_3.png"
+},
+"en:La Divaza": {
+"artist": "Juan Pablo Jaramillo",
+"cut": [
+"La FAMA cambia a la gente -NSO - Juan Pablo Jaramillo ft La Divaza 28-14 screenshot (1) (cropped).png"
+],
+"file": "la-divaza.webp",
+"license": "CC BY 3.0",
+"name": "La Divaza",
+"page": "https://commons.wikimedia.org/wiki/File:La_FAMA_cambia_a_la_gente_-NSO_-_Juan_Pablo_Jaramillo_ft_La_Divaza_28-14_screenshot_(1)_(cropped).png"
+},
+"en:La Pulla": {
+"artist": "Juanes016",
+"cut": [
+"La pulla co.jpg"
+],
+"file": "la-pulla.webp",
+"license": "CC0",
+"name": "La Pulla",
+"page": "https://commons.wikimedia.org/wiki/File:La_pulla_co.jpg"
+},
+"en:Lamarr Wilson": {
+"artist": "Daily Tech News Show",
+"cut": [
+"Lamarr Wilson 2014.png"
+],
+"file": "lamarr-wilson.webp",
+"license": "CC BY 3.0",
+"name": "Lamarr Wilson",
+"page": "https://commons.wikimedia.org/wiki/File:Lamarr_Wilson_2014.png"
+},
+"en:Lele Pons": {
+"artist": "Toglenn",
+"cut": [
+"Lele Pons 2019 by Glenn Francis (cropped).jpg"
+],
+"file": "lele-pons.webp",
+"license": "CC BY-SA 4.0",
+"name": "Lele Pons",
+"page": "https://commons.wikimedia.org/wiki/File:Lele_Pons_2019_by_Glenn_Francis_(cropped).jpg"
+},
+"en:Levy Rozman": {
+"artist": "ChesscomRU",
+"cut": [
+"Rozman 2023 interview with Lazavik.jpg"
+],
+"file": "gothamchess.webp",
+"license": "CC BY 3.0",
+"name": "GothamChess",
+"page": "https://commons.wikimedia.org/wiki/File:Rozman_2023_interview_with_Lazavik.jpg"
 },
 "en:Lex Fridman": {
 "artist": "lexfridman",
@@ -389,6 +1844,26 @@
 "name": "Lilly Singh",
 "page": "https://commons.wikimedia.org/wiki/File:Lilly_Singh_SDG_2025.jpg"
 },
+"en:LilyPichu": {
+"artist": "Kevin Hsu",
+"cut": [
+"Lilypichu, fuslie, albert chang, and tj brown twitchcon 2018 (cropped).jpg"
+],
+"file": "lilypichu.webp",
+"license": "CC BY-SA 2.0",
+"name": "LilyPichu",
+"page": "https://commons.wikimedia.org/wiki/File:Lilypichu,_fuslie,_albert_chang,_and_tj_brown_twitchcon_2018_(cropped).jpg"
+},
+"en:Lindsay Ellis": {
+"artist": "Emily St. James",
+"cut": [
+"Lindsay Ellis 2020 (cropped).jpg"
+],
+"file": "lindsay-ellis.webp",
+"license": "CC BY-SA 4.0",
+"name": "Lindsay Ellis",
+"page": "https://commons.wikimedia.org/wiki/File:Lindsay_Ellis_2020_(cropped).jpg"
+},
 "en:Linus Sebastian": {
 "artist": "Tessa Bury",
 "cut": [
@@ -409,6 +1884,17 @@
 "name": "Liza Koshy",
 "page": "https://commons.wikimedia.org/wiki/File:20200303%E2%80%94Liza_Koshy,_interview,_%22Pretty_Big_Deal%22_screenshot_(01m11s).jpg"
 },
+"en:Lofi Girl": {
+"artist": "Lofi Girl",
+"cut": [
+"Lofi Girl logo (2024).svg",
+"fit"
+],
+"file": "lofi-girl.webp",
+"license": "Public domain",
+"name": "Lofi Girl",
+"page": "https://commons.wikimedia.org/wiki/File:Lofi_Girl_logo_(2024).svg"
+},
 "en:Logan Paul": {
 "artist": "Erik Drost",
 "cut": [
@@ -419,6 +1905,46 @@
 "name": "Logan Paul",
 "page": "https://commons.wikimedia.org/wiki/File:Logan_Paul_(48086619418).jpg"
 },
+"en:Loserfruit": {
+"artist": "Gymshark",
+"cut": [
+"Loserfruit in 2021.png"
+],
+"file": "loserfruit.webp",
+"license": "CC BY 3.0",
+"name": "Loserfruit",
+"page": "https://commons.wikimedia.org/wiki/File:Loserfruit_in_2021.png"
+},
+"en:Louis Rossmann": {
+"artist": "DEFCONConference",
+"cut": [
+"DEF CON 30 Right to Repair - Louis Rossmann 40-9 (cropped).png"
+],
+"file": "louis-rossmann.webp",
+"license": "CC BY 3.0",
+"name": "Louis Rossmann",
+"page": "https://commons.wikimedia.org/wiki/File:DEF_CON_30_Right_to_Repair_-_Louis_Rossmann_40-9_(cropped).png"
+},
+"en:Lucy Bella Earl": {
+"artist": "Yondergrey",
+"cut": [
+"Lucy Bella Simkins.jpg"
+],
+"file": "english-with-lucy.webp",
+"license": "CC BY-SA 4.0",
+"name": "English with Lucy",
+"page": "https://commons.wikimedia.org/wiki/File:Lucy_Bella_Simkins.jpg"
+},
+"en:Ludwig Ahgren": {
+"artist": "State Farm",
+"cut": [
+"Ludwig and Typical Gamer (52900893088) (Ludwig crop).jpg"
+],
+"file": "ludwig-ahgren.webp",
+"license": "CC BY 2.0",
+"name": "Ludwig Ahgren",
+"page": "https://commons.wikimedia.org/wiki/File:Ludwig_and_Typical_Gamer_(52900893088)_(Ludwig_crop).jpg"
+},
 "en:Luisito Comunica": {
 "artist": "LocoWiki",
 "cut": [
@@ -428,6 +1954,86 @@
 "license": "CC BY-SA 4.0",
 "name": "Luisito Comunica",
 "page": "https://commons.wikimedia.org/wiki/File:Luisito_Comunica.jpg"
+},
+"en:Lyna Vallejos": {
+"artist": "Uricorniow",
+"cut": [
+"Lyna 2023.jpg"
+],
+"file": "lyna-vallejos.webp",
+"license": "CC BY-SA 4.0",
+"name": "Lyna Vallejos",
+"page": "https://commons.wikimedia.org/wiki/File:Lyna_2023.jpg"
+},
+"en:Lâm Vlog": {
+"artist": "QUANG HÀ",
+"cut": [
+"Lam Vlog.png"
+],
+"file": "l-m-vlog.webp",
+"license": "CC BY 3.0",
+"name": "Lâm Vlog",
+"page": "https://commons.wikimedia.org/wiki/File:Lam_Vlog.png"
+},
+"en:MMG (YouTuber)": {
+"artist": "MMG",
+"cut": [
+"MMG 2026 (1).png"
+],
+"file": "mmg.webp",
+"license": "CC BY 4.0",
+"name": "MMG",
+"page": "https://commons.wikimedia.org/wiki/File:MMG_2026_(1).png"
+},
+"en:Magnus Midtbø": {
+"artist": "Svíčková",
+"cut": [
+"Magnus Midtbø Innsbruck 2010.JPG"
+],
+"file": "magnus-midtb.webp",
+"license": "CC BY-SA 3.0",
+"name": "Magnus Midtbø",
+"page": "https://commons.wikimedia.org/wiki/File:Magnus_Midtb%C3%B8_Innsbruck_2010.JPG"
+},
+"en:Mai Thi Nguyen-Kim": {
+"artist": "Steffen Prößdorf",
+"cut": [
+"2024-05-28 Event, Konferenz, re-publica STP 5442 by Stepro.jpg"
+],
+"file": "mailab.webp",
+"license": "CC BY-SA 4.0",
+"name": "MaiLab",
+"page": "https://commons.wikimedia.org/wiki/File:2024-05-28_Event,_Konferenz,_re-publica_STP_5442_by_Stepro.jpg"
+},
+"en:Mariale": {
+"artist": "Panthera3000",
+"cut": [
+"MarialeMarrero.jpg"
+],
+"file": "mariale.webp",
+"license": "CC BY 3.0",
+"name": "Mariale",
+"page": "https://commons.wikimedia.org/wiki/File:MarialeMarrero.jpg"
+},
+"en:Mark Angel (comedian)": {
+"artist": "Wikimedia Foundation",
+"cut": [
+"Mark Angel (Wikipedia - Emmanuella goes to school).png"
+],
+"file": "markangelcomedy.webp",
+"license": "CC BY-SA 4.0",
+"name": "MarkAngelComedy",
+"page": "https://commons.wikimedia.org/wiki/File:Mark_Angel_(Wikipedia_-_Emmanuella_goes_to_school).png"
+},
+"en:Mark Felton": {
+"artist": "American39853",
+"cut": [
+"Mark Felton Martini Henry (cropped).jpg"
+],
+"file": "mark-felton.webp",
+"license": "CC BY-SA 4.0",
+"name": "Mark Felton",
+"page": "https://commons.wikimedia.org/wiki/File:Mark_Felton_Martini_Henry_(cropped).jpg"
 },
 "en:Mark Rober": {
 "artist": "Mark Rober",
@@ -469,6 +2075,126 @@
 "name": "Marques Brownlee",
 "page": "https://commons.wikimedia.org/wiki/File:MARQUES_BROWNLEE_Profile_Picture.jpg"
 },
+"en:Matt Parker": {
+"artist": "Your Funny uncle",
+"cut": [
+"Matt Parker at Nine lessons and Carols for Godless People.jpg"
+],
+"file": "stand-up-maths.webp",
+"license": "CC BY-SA 4.0",
+"name": "Stand-up Maths",
+"page": "https://commons.wikimedia.org/wiki/File:Matt_Parker_at_Nine_lessons_and_Carols_for_Godless_People.jpg"
+},
+"en:Matt Walsh (political commentator)": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Matt Walsh (cropped).jpg"
+],
+"file": "matt-walsh.webp",
+"license": "CC BY-SA 2.0",
+"name": "Matt Walsh",
+"page": "https://commons.wikimedia.org/wiki/File:Matt_Walsh_(cropped).jpg"
+},
+"en:Matthew Beem": {
+"artist": "User:Evangmartin",
+"cut": [
+"Matthew Beem Mike Tyson 2023 cropped.jpg"
+],
+"file": "matthew-beem.webp",
+"license": "CC0",
+"name": "Matthew Beem",
+"page": "https://commons.wikimedia.org/wiki/File:Matthew_Beem_Mike_Tyson_2023_cropped.jpg"
+},
+"en:Matthew Tye": {
+"artist": "Matt999tye",
+"cut": [
+"Matthew Tye in Huizhou, China 2015.jpg"
+],
+"file": "laowhy86.webp",
+"license": "CC BY-SA 4.0",
+"name": "laowhy86",
+"page": "https://commons.wikimedia.org/wiki/File:Matthew_Tye_in_Huizhou,_China_2015.jpg"
+},
+"en:Matty Benedetto": {
+"artist": "Tessa Bury",
+"cut": [
+"Matty Benedetto Headshot.jpg"
+],
+"file": "unnecessary-inventions.webp",
+"license": "CC BY 4.0",
+"name": "Unnecessary Inventions",
+"page": "https://commons.wikimedia.org/wiki/File:Matty_Benedetto_Headshot.jpg"
+},
+"en:Max Fosh": {
+"artist": "Mummys Boy Podcast with Arthur Hill",
+"cut": [
+"Max Fosh on the Mummys Boy Podcast with Arthur Hill in 2024 (cropped).jpg"
+],
+"file": "max-fosh.webp",
+"license": "CC BY 3.0",
+"name": "Max Fosh",
+"page": "https://commons.wikimedia.org/wiki/File:Max_Fosh_on_the_Mummys_Boy_Podcast_with_Arthur_Hill_in_2024_(cropped).jpg"
+},
+"en:Max Miller (YouTuber)": {
+"artist": "Worldagainstjose",
+"cut": [
+"Max Miller Tasting History.jpg"
+],
+"file": "tasting-history.webp",
+"license": "CC BY-SA 4.0",
+"name": "Tasting History",
+"page": "https://commons.wikimedia.org/wiki/File:Max_Miller_Tasting_History.jpg"
+},
+"en:Michael Knowles (political commentator)": {
+"artist": "Gage Skidmore",
+"cut": [
+"Michael J. Knowles.jpg"
+],
+"file": "michael-knowles.webp",
+"license": "CC BY-SA 4.0",
+"name": "Michael Knowles",
+"page": "https://commons.wikimedia.org/wiki/File:Michael_J._Knowles.jpg"
+},
+"en:Michael Reeves (internet personality)": {
+"artist": "Harada's Bar",
+"cut": [
+"Michael Reeves at Haradas Bar (2025).png"
+],
+"file": "michael-reeves.webp",
+"license": "CC BY 3.0",
+"name": "Michael Reeves",
+"page": "https://commons.wikimedia.org/wiki/File:Michael_Reeves_at_Haradas_Bar_(2025).png"
+},
+"en:Michael Stevens (educator)": {
+"artist": "阿謙",
+"cut": [
+"Michael Stevens VidCon 2016.jpg"
+],
+"file": "vsauce.webp",
+"license": "CC BY 3.0",
+"name": "Vsauce",
+"page": "https://commons.wikimedia.org/wiki/File:Michael_Stevens_VidCon_2016.jpg"
+},
+"en:Michelle Khare": {
+"artist": "User9501XX",
+"cut": [
+"MichelleKhare BlueJacket CAHat.jpg"
+],
+"file": "michelle-khare.webp",
+"license": "CC BY 4.0",
+"name": "Michelle Khare",
+"page": "https://commons.wikimedia.org/wiki/File:MichelleKhare_BlueJacket_CAHat.jpg"
+},
+"en:Mike Majlak": {
+"artist": "MMG",
+"cut": [
+"Mike Majlak 2021.png"
+],
+"file": "mike-majlak.webp",
+"license": "CC BY 4.0",
+"name": "Mike Majlak",
+"page": "https://commons.wikimedia.org/wiki/File:Mike_Majlak_2021.png"
+},
 "en:Mikecrack": {
 "artist": "Miguel Bernal Montes",
 "cut": [
@@ -478,6 +2204,16 @@
 "license": "CC BY 3.0",
 "name": "Mikecrack",
 "page": "https://commons.wikimedia.org/wiki/File:Mikecrack_2021.png"
+},
+"en:MisThy": {
+"artist": "Mickey Đại Phát",
+"cut": [
+"MISTHY P1 (cropped).jpg"
+],
+"file": "misthy.webp",
+"license": "CC BY-SA 4.0",
+"name": "MisThy",
+"page": "https://commons.wikimedia.org/wiki/File:MISTHY_P1_(cropped).jpg"
 },
 "en:MoistCr1tikal": {
 "artist": "Mike Clum",
@@ -489,6 +2225,37 @@
 "name": "penguinz0",
 "page": "https://commons.wikimedia.org/wiki/File:Moistcritical_2026_Documentary_(cropped).png"
 },
+"en:More Perfect Union (media organization)": {
+"artist": "More Perfect Union",
+"cut": [
+"More Perfect Union Logo.png",
+"fit"
+],
+"file": "more-perfect-union.webp",
+"license": "Public domain",
+"name": "More Perfect Union",
+"page": "https://commons.wikimedia.org/wiki/File:More_Perfect_Union_Logo.png"
+},
+"en:Mortal (gamer)": {
+"artist": "Narendra Modi",
+"cut": [
+"Naman Mathur 2024.png"
+],
+"file": "mortal.webp",
+"license": "CC BY 3.0",
+"name": "Mortal",
+"page": "https://commons.wikimedia.org/wiki/File:Naman_Mathur_2024.png"
+},
+"en:Mr. Beat": {
+"artist": "Beatmastermatt",
+"cut": [
+"Mr.beat logo (croppedb).jpg"
+],
+"file": "mr-beat.webp",
+"license": "CC0",
+"name": "Mr. Beat",
+"page": "https://commons.wikimedia.org/wiki/File:Mr.beat_logo_(croppedb).jpg"
+},
 "en:MrBeast": {
 "artist": "Tyren Redd",
 "cut": [
@@ -498,6 +2265,16 @@
 "license": "CC BY 4.0",
 "name": "MrBeast",
 "page": "https://commons.wikimedia.org/wiki/File:MrBeast_in_2026_(cropped_4).png"
+},
+"en:Ms Yeah": {
+"artist": "RISE",
+"cut": [
+"RISE 2018 - Ms. Yeah 04.jpg"
+],
+"file": "ms-yeah.webp",
+"license": "CC BY 2.0",
+"name": "Ms Yeah",
+"page": "https://commons.wikimedia.org/wiki/File:RISE_2018_-_Ms._Yeah_04.jpg"
 },
 "en:Ms. Rachel": {
 "artist": "Staff of Chellie Pingree, Congresswoman Pingree of Maine",
@@ -519,6 +2296,16 @@
 "name": "Nas Daily",
 "page": "https://commons.wikimedia.org/wiki/File:NUSEIR_YASSIN_(Nas_Daily)_(cropped).jpg"
 },
+"en:Neil deGrasse Tyson": {
+"artist": "Norwegian University of Science and Technology",
+"cut": [
+"Neil deGrasse Tyson in June 2017 (cropped).jpg"
+],
+"file": "neil-degrasse-tyson.webp",
+"license": "CC BY-SA 2.0",
+"name": "Neil deGrasse Tyson",
+"page": "https://commons.wikimedia.org/wiki/File:Neil_deGrasse_Tyson_in_June_2017_(cropped).jpg"
+},
 "en:Nick DiGiovanni": {
 "artist": "Listeningtocoltrane",
 "cut": [
@@ -539,6 +2326,16 @@
 "name": "Uncle Roger (Nigel Ng)",
 "page": "https://commons.wikimedia.org/wiki/File:Nigel_Ng,_2020-11-14_A_(crop_2x3).jpg"
 },
+"en:Nikita Dragun": {
+"artist": "Julian Buchan",
+"cut": [
+"Nikita Dragun at PRIDE 2019.jpg"
+],
+"file": "nikita-dragun.webp",
+"license": "CC BY 3.0",
+"name": "Nikita Dragun",
+"page": "https://commons.wikimedia.org/wiki/File:Nikita_Dragun_at_PRIDE_2019.jpg"
+},
 "en:Nikkie de Jager": {
 "artist": "&amp;C",
 "cut": [
@@ -548,6 +2345,16 @@
 "license": "CC BY 3.0",
 "name": "NikkieTutorials",
 "page": "https://commons.wikimedia.org/wiki/File:NikkiedeJager2020-2.jpg"
+},
+"en:Niko Omilana": {
+"artist": "Soccer Aid",
+"cut": [
+"Niko Omilana in 2023.png"
+],
+"file": "niko-omilana.webp",
+"license": "CC BY 3.0",
+"name": "Niko Omilana",
+"page": "https://commons.wikimedia.org/wiki/File:Niko_Omilana_in_2023.png"
 },
 "en:NileRed": {
 "artist": "Tessa Bury",
@@ -569,6 +2376,67 @@
 "name": "Ninja",
 "page": "https://commons.wikimedia.org/wiki/File:Krystalogy,_Jess,_Ninja,_and_Typical_Gamer_relaxing_in_the_State_Farm_Gamerhood_(52899874282)_(cropped)_3.jpg"
 },
+"en:Numberphile": {
+"artist": "Brady Haran",
+"cut": [
+"Brady Haran 01 (cropped).jpg"
+],
+"file": "numberphile.webp",
+"license": "Public domain",
+"name": "Numberphile",
+"page": "https://commons.wikimedia.org/wiki/File:Brady_Haran_01_(cropped).jpg"
+},
+"en:OfflineTV": {
+"artist": "Offline TV",
+"cut": [
+"Offline TV Logo.png"
+],
+"file": "offlinetv.webp",
+"license": "Public domain",
+"name": "OfflineTV",
+"page": "https://commons.wikimedia.org/wiki/File:Offline_TV_Logo.png"
+},
+"en:Patrick Bet-David": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Patrick Bet-David (54234423976) (cropped).jpg"
+],
+"file": "valuetainment.webp",
+"license": "CC BY-SA 2.0",
+"name": "Valuetainment",
+"page": "https://commons.wikimedia.org/wiki/File:Patrick_Bet-David_(54234423976)_(cropped).jpg"
+},
+"en:Paul Joseph Watson": {
+"artist": "Tyler Merbler",
+"cut": [
+"Paul Joseph Watson.jpg"
+],
+"file": "paul-joseph-watson.webp",
+"license": "CC BY 2.0",
+"name": "Paul Joseph Watson",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Joseph_Watson.jpg"
+},
+"en:Pencilmation": {
+"artist": "I do care about",
+"cut": [
+"Pencilmation logo.svg",
+"fit"
+],
+"file": "pencilmation.webp",
+"license": "CC BY-SA 4.0",
+"name": "Pencilmation",
+"page": "https://commons.wikimedia.org/wiki/File:Pencilmation_logo.svg"
+},
+"en:Peter Santenello": {
+"artist": "Pesanto",
+"cut": [
+"Peter Santenello image.png"
+],
+"file": "peter-santenello.webp",
+"license": "CC BY-SA 4.0",
+"name": "Peter Santenello",
+"page": "https://commons.wikimedia.org/wiki/File:Peter_Santenello_image.png"
+},
 "en:PewDiePie": {
 "artist": "Cold Ones Clips",
 "cut": [
@@ -578,6 +2446,147 @@
 "license": "CC BY 3.0",
 "name": "PewDiePie",
 "page": "https://commons.wikimedia.org/wiki/File:Pewdiepie_head_shot.jpg"
+},
+"en:PewPew (streamer)": {
+"artist": "BEE Entertainment / Giải Trí",
+"cut": [
+"PewPew.png"
+],
+"file": "pewpew.webp",
+"license": "CC BY 3.0",
+"name": "PewPew",
+"page": "https://commons.wikimedia.org/wiki/File:PewPew.png"
+},
+"en:Pinaki Bhattacharya": {
+"artist": "kanaksarwarNEWS",
+"cut": [
+"পিনাকী ভট্টাচার্য, ২০২০.png"
+],
+"file": "pinaki-bhattacharya.webp",
+"license": "CC BY 3.0",
+"name": "Pinaki Bhattacharya",
+"page": "https://commons.wikimedia.org/wiki/File:%E0%A6%AA%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%95%E0%A7%80_%E0%A6%AD%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF,_%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%A6.png"
+},
+"en:Pocky (YouTuber)": {
+"artist": "とある男が授業をしてみた",
+"cut": [
+"Pocky Tokyo Creator Summit.png"
+],
+"file": "pocky.webp",
+"license": "CC BY 3.0",
+"name": "Pocky",
+"page": "https://commons.wikimedia.org/wiki/File:Pocky_Tokyo_Creator_Summit.png"
+},
+"en:PointCrow": {
+"artist": "Gage Skidmore",
+"cut": [
+"PointCrow by Gage Skidmore.jpg"
+],
+"file": "pointcrow.webp",
+"license": "CC BY-SA 3.0",
+"name": "PointCrow",
+"page": "https://commons.wikimedia.org/wiki/File:PointCrow_by_Gage_Skidmore.jpg"
+},
+"en:Pony (make-up artist)": {
+"artist": "CLEO Thailand",
+"cut": [
+"Pony on the CLEO Thailand magazine.png"
+],
+"file": "pony-syndrome.webp",
+"license": "CC BY 3.0",
+"name": "PONY Syndrome",
+"page": "https://commons.wikimedia.org/wiki/File:Pony_on_the_CLEO_Thailand_magazine.png"
+},
+"en:Prajakta Koli": {
+"artist": "Sourav 19",
+"cut": [
+"Prajakta Koli, March 31, 2018.jpg"
+],
+"file": "mostlysane.webp",
+"license": "CC BY-SA 4.0",
+"name": "MostlySane",
+"page": "https://commons.wikimedia.org/wiki/File:Prajakta_Koli,_March_31,_2018.jpg"
+},
+"en:QCP (internet personality)": {
+"artist": "DentistRecommended",
+"cut": [
+"Gianluca Conte QCP.png"
+],
+"file": "qcp.webp",
+"license": "CC0",
+"name": "QCP",
+"page": "https://commons.wikimedia.org/wiki/File:Gianluca_Conte_QCP.png"
+},
+"en:Quackity": {
+"artist": "Gage Skidmore",
+"cut": [
+"Quackity by Gage Skidmore.jpg"
+],
+"file": "quackity.webp",
+"license": "CC BY-SA 3.0",
+"name": "Quackity",
+"page": "https://commons.wikimedia.org/wiki/File:Quackity_by_Gage_Skidmore.jpg"
+},
+"en:Quenlin Blackwell": {
+"artist": "CA DMV (edited by User:Bremps)",
+"cut": [
+"Quenlin Blackwell driver's license (cropped).jpg"
+],
+"file": "quenlin-blackwell.webp",
+"license": "Public domain",
+"name": "Quenlin Blackwell",
+"page": "https://commons.wikimedia.org/wiki/File:Quenlin_Blackwell_driver%27s_license_(cropped).jpg"
+},
+"en:QuizKnock": {
+"artist": "QuizKnock",
+"cut": [
+"QuizKnock logo (red).svg",
+"fit"
+],
+"file": "quizknock.webp",
+"license": "Public domain",
+"name": "QuizKnock",
+"page": "https://commons.wikimedia.org/wiki/File:QuizKnock_logo_(red).svg"
+},
+"en:RTGame": {
+"artist": "Suntooooth",
+"cut": [
+"RTGame 2022-12-03 (cropped).jpg"
+],
+"file": "rtgame.webp",
+"license": "CC BY-SA 4.0",
+"name": "RTGame",
+"page": "https://commons.wikimedia.org/wiki/File:RTGame_2022-12-03_(cropped).jpg"
+},
+"en:Raffy Tulfo": {
+"artist": "Rated Korina",
+"cut": [
+"Raffy Tulfo RK.jpg"
+],
+"file": "raffy-tulfo.webp",
+"license": "CC BY 3.0",
+"name": "Raffy Tulfo",
+"page": "https://commons.wikimedia.org/wiki/File:Raffy_Tulfo_RK.jpg"
+},
+"en:Ratta (YouTuber)": {
+"artist": "Hiranya85",
+"cut": [
+"Ratta at namalgama.jpg"
+],
+"file": "ratta.webp",
+"license": "CC BY-SA 4.0",
+"name": "Ratta",
+"page": "https://commons.wikimedia.org/wiki/File:Ratta_at_namalgama.jpg"
+},
+"en:Ravish Kumar": {
+"artist": "Tony Sojka",
+"cut": [
+"Ravish-Kumar-journalist.jpg"
+],
+"file": "ravish-kumar.webp",
+"license": "CC BY-SA 2.0",
+"name": "Ravish Kumar",
+"page": "https://commons.wikimedia.org/wiki/File:Ravish-Kumar-journalist.jpg"
 },
 "en:Rhett & Link": {
 "artist": "Raul Rubiera",
@@ -589,6 +2598,56 @@
 "name": "Good Mythical Morning",
 "page": "https://commons.wikimedia.org/wiki/File:Rhett_and_Link_High_Angle.jpg"
 },
+"en:Richard Heydarian": {
+"artist": "King Rodriguez for the Presidential Communications Operations Office",
+"cut": [
+"2016 Ten Outstanding Young Men Heydarian (cropped).jpg"
+],
+"file": "richard-heydarian.webp",
+"license": "Public domain",
+"name": "Richard Heydarian",
+"page": "https://commons.wikimedia.org/wiki/File:2016_Ten_Outstanding_Young_Men_Heydarian_(cropped).jpg"
+},
+"en:Rick Beato": {
+"artist": "Raph_PH",
+"cut": [
+"Rick Beato - Cadogan Hall - Monday 3rd November 2025.jpg"
+],
+"file": "rick-beato.webp",
+"license": "CC BY 4.0",
+"name": "Rick Beato",
+"page": "https://commons.wikimedia.org/wiki/File:Rick_Beato_-_Cadogan_Hall_-_Monday_3rd_November_2025.jpg"
+},
+"en:Rob Scallon": {
+"artist": "Gage Skidmore from Peoria, AZ, United States of America",
+"cut": [
+"Rob Scallon 2014.jpg"
+],
+"file": "rob-scallon.webp",
+"license": "CC BY-SA 2.0",
+"name": "Rob Scallon",
+"page": "https://commons.wikimedia.org/wiki/File:Rob_Scallon_2014.jpg"
+},
+"en:Roman Atwood": {
+"artist": "Tanner Fox on YouTube",
+"cut": [
+"Roman Atwood 2019.jpg"
+],
+"file": "roman-atwood.webp",
+"license": "CC BY 3.0",
+"name": "Roman Atwood",
+"page": "https://commons.wikimedia.org/wiki/File:Roman_Atwood_2019.jpg"
+},
+"en:Rosanna Pansino": {
+"artist": "Vlogbrothers",
+"cut": [
+"Rosanna Pansino at VidCon 2025 (cropped).jpg"
+],
+"file": "rosanna-pansino.webp",
+"license": "CC BY 3.0",
+"name": "Rosanna Pansino",
+"page": "https://commons.wikimedia.org/wiki/File:Rosanna_Pansino_at_VidCon_2025_(cropped).jpg"
+},
 "en:Ruhi Çenet": {
 "artist": "tonguç AKADEMİ",
 "cut": [
@@ -598,6 +2657,16 @@
 "license": "CC BY 3.0",
 "name": "Ruhi Çenet",
 "page": "https://commons.wikimedia.org/wiki/File:Ruhi_%C3%87enet.jpg"
+},
+"en:Ryan Higa": {
+"artist": "KristoferYee",
+"cut": [
+"Ryan Higa 2020.jpg"
+],
+"file": "nigahiga.webp",
+"license": "CC BY 3.0",
+"name": "nigahiga",
+"page": "https://commons.wikimedia.org/wiki/File:Ryan_Higa_2020.jpg"
 },
 "en:Ryan Trahan": {
 "artist": "jade darmawangsa",
@@ -609,6 +2678,16 @@
 "name": "Ryan Trahan",
 "page": "https://commons.wikimedia.org/wiki/File:RyanTrahan_Interview.png"
 },
+"en:Rémi Gaillard": {
+"artist": "Yves Tennevin",
+"cut": [
+"Rémi Gaillard - O Tour de la Bulle - 2011 - P1250410 - 2011-09-17.jpg"
+],
+"file": "r-mi-gaillard.webp",
+"license": "CC BY-SA 3.0",
+"name": "Rémi Gaillard",
+"page": "https://commons.wikimedia.org/wiki/File:R%C3%A9mi_Gaillard_-_O_Tour_de_la_Bulle_-_2011_-_P1250410_-_2011-09-17.jpg"
+},
 "en:SSSniperWolf": {
 "artist": "SSSniperWolf",
 "cut": [
@@ -618,6 +2697,127 @@
 "license": "CC BY 3.0",
 "name": "SSSniperWolf",
 "page": "https://commons.wikimedia.org/wiki/File:Alia_Shelesh_YouTube_shorts_screenshot.jpg"
+},
+"en:Sabine Hossenfelder": {
+"artist": "HossenfelderS",
+"cut": [
+"Sabine Hossenfelder.jpg"
+],
+"file": "sabine-hossenfelder.webp",
+"license": "CC BY-SA 4.0",
+"name": "Sabine Hossenfelder",
+"page": "https://commons.wikimedia.org/wiki/File:Sabine_Hossenfelder.jpg"
+},
+"en:Sagar Shah": {
+"artist": "Stefan64",
+"cut": [
+"SagarShah23.jpg"
+],
+"file": "chessbase-india.webp",
+"license": "CC BY-SA 3.0",
+"name": "ChessBase India",
+"page": "https://commons.wikimedia.org/wiki/File:SagarShah23.jpg"
+},
+"en:Salahuddin Sumon": {
+"artist": "ItsNilayKumarBiswas",
+"cut": [
+"Sumon in front of Everest Base Camp in Tibet 2025 2.jpg"
+],
+"file": "salahuddin-sumon.webp",
+"license": "CC BY-SA 4.0",
+"name": "Salahuddin Sumon",
+"page": "https://commons.wikimedia.org/wiki/File:Sumon_in_front_of_Everest_Base_Camp_in_Tibet_2025_2.jpg"
+},
+"en:Salish Matter": {
+"artist": "NickRewind",
+"cut": [
+"Salish Matter KCA 2025.png"
+],
+"file": "salish-matter.webp",
+"license": "CC BY 3.0",
+"name": "Salish Matter",
+"page": "https://commons.wikimedia.org/wiki/File:Salish_Matter_KCA_2025.png"
+},
+"en:Sam Chui": {
+"artist": "Vnk414",
+"cut": [
+"ARAB.jpg"
+],
+"file": "sam-chui.webp",
+"license": "CC BY-SA 4.0",
+"name": "Sam Chui",
+"page": "https://commons.wikimedia.org/wiki/File:ARAB.jpg"
+},
+"en:Sam Seder": {
+"artist": "Alex Lozupone",
+"cut": [
+"Sam Seder, 2025 (cropped).jpg"
+],
+"file": "the-majority-report.webp",
+"license": "CC BY 4.0",
+"name": "The Majority Report",
+"page": "https://commons.wikimedia.org/wiki/File:Sam_Seder,_2025_(cropped).jpg"
+},
+"en:Samay Raina": {
+"artist": "9Vivek4",
+"cut": [
+"Samay raina (cropped).jpg"
+],
+"file": "samay-raina.webp",
+"license": "CC BY-SA 4.0",
+"name": "Samay Raina",
+"page": "https://commons.wikimedia.org/wiki/File:Samay_raina_(cropped).jpg"
+},
+"en:Scott Manley": {
+"artist": "Christopher Michel",
+"cut": [
+"Scott Manley in 2022 by Christopher Michel 5.jpg"
+],
+"file": "scott-manley.webp",
+"license": "CC BY-SA 4.0",
+"name": "Scott Manley",
+"page": "https://commons.wikimedia.org/wiki/File:Scott_Manley_in_2022_by_Christopher_Michel_5.jpg"
+},
+"en:Screen Rant": {
+"artist": "Screen Rant,Valnet Inc.",
+"cut": [
+"Screen Rant black text logo.svg",
+"fit"
+],
+"file": "screen-rant.webp",
+"license": "Public domain",
+"name": "Screen Rant",
+"page": "https://commons.wikimedia.org/wiki/File:Screen_Rant_black_text_logo.svg"
+},
+"en:Shay Carl": {
+"artist": "Gage Skidmore",
+"cut": [
+"Shay Carl 2014 (14361976619).jpg"
+],
+"file": "shaytards.webp",
+"license": "CC BY-SA 2.0",
+"name": "SHAYTARDS",
+"page": "https://commons.wikimedia.org/wiki/File:Shay_Carl_2014_(14361976619).jpg"
+},
+"en:Shmee150": {
+"artist": "Alexander Migl",
+"cut": [
+"Shmee150 at IAA 2019 IMG 0284.jpg"
+],
+"file": "shmee150.webp",
+"license": "CC BY-SA 4.0",
+"name": "Shmee150",
+"page": "https://commons.wikimedia.org/wiki/File:Shmee150_at_IAA_2019_IMG_0284.jpg"
+},
+"en:SmallAnt": {
+"artist": "@Karateman",
+"cut": [
+"SmallAnt Mario Summit 2025.png"
+],
+"file": "smallant.webp",
+"license": "CC BY 3.0",
+"name": "SmallAnt",
+"page": "https://commons.wikimedia.org/wiki/File:SmallAnt_Mario_Summit_2025.png"
 },
 "en:Smosh": {
 "artist": "The Bui Brothers",
@@ -629,6 +2829,16 @@
 "name": "Smosh",
 "page": "https://commons.wikimedia.org/wiki/File:Streamy_Awards_Photo_1180_(4513303273)_without_watermark.jpg"
 },
+"en:Sofie Dossi": {
+"artist": "Stokes Twins",
+"cut": [
+"Sofie Dossi (Stokes Twins 2023) 05.png"
+],
+"file": "sofie-dossi.webp",
+"license": "CC BY 3.0",
+"name": "Sofie Dossi",
+"page": "https://commons.wikimedia.org/wiki/File:Sofie_Dossi_(Stokes_Twins_2023)_05.png"
+},
 "en:Squeezie": {
 "artist": "Zack Nani",
 "cut": [
@@ -638,6 +2848,46 @@
 "license": "CC BY-SA 3.0",
 "name": "Squeezie",
 "page": "https://commons.wikimedia.org/wiki/File:Squeezie_Zack_en_Roue_Libre_2025_(cropped).png"
+},
+"en:Stampy": {
+"artist": "goldendragongames on YouTube",
+"cut": [
+"Joseph Garrett Minecon 2015.jpg"
+],
+"file": "stampy.webp",
+"license": "CC BY 3.0",
+"name": "Stampy",
+"page": "https://commons.wikimedia.org/wiki/File:Joseph_Garrett_Minecon_2015.jpg"
+},
+"en:Star Wars Theory": {
+"artist": "Redarcher2023",
+"cut": [
+"SWTheoryWiki.jpg"
+],
+"file": "star-wars-theory.webp",
+"license": "CC BY-SA 4.0",
+"name": "Star Wars Theory",
+"page": "https://commons.wikimedia.org/wiki/File:SWTheoryWiki.jpg"
+},
+"en:Steve Mould": {
+"artist": "FameLab UK",
+"cut": [
+"Steve Mould at FameLab UK 2013 (cropped).jpg"
+],
+"file": "steve-mould.webp",
+"license": "CC BY-SA 2.0",
+"name": "Steve Mould",
+"page": "https://commons.wikimedia.org/wiki/File:Steve_Mould_at_FameLab_UK_2013_(cropped).jpg"
+},
+"en:Steven Crowder": {
+"artist": "StevenCrowder",
+"cut": [
+"Steven Crowder.png"
+],
+"file": "steven-crowder.webp",
+"license": "CC BY 3.0",
+"name": "Steven Crowder",
+"page": "https://commons.wikimedia.org/wiki/File:Steven_Crowder.png"
 },
 "en:Stokes Twins": {
 "artist": "Stokes Twins",
@@ -649,6 +2899,97 @@
 "name": "Stokes Twins",
 "page": "https://commons.wikimedia.org/wiki/File:Stokes_Twins,_2019.png"
 },
+"en:Stuart Ashen": {
+"artist": "Nostalgia Nerd Extra",
+"cut": [
+"Stuart Ashen December 2019.jpg"
+],
+"file": "ashens.webp",
+"license": "CC BY 3.0",
+"name": "ashens",
+"page": "https://commons.wikimedia.org/wiki/File:Stuart_Ashen_December_2019.jpg"
+},
+"en:SungWon Cho": {
+"artist": "dmgice",
+"cut": [
+"SungWon Cho (52011455172).jpeg"
+],
+"file": "prozd.webp",
+"license": "CC BY 2.0",
+"name": "ProZD",
+"page": "https://commons.wikimedia.org/wiki/File:SungWon_Cho_(52011455172).jpeg"
+},
+"en:Sushi Ramen Riku": {
+"artist": "とある男が授業をしてみた",
+"cut": [
+"Sushi Ramen Riku.png"
+],
+"file": "sushi-ramen-riku.webp",
+"license": "CC BY 3.0",
+"name": "Sushi Ramen Riku",
+"page": "https://commons.wikimedia.org/wiki/File:Sushi_Ramen_Riku.png"
+},
+"en:Sykkuno": {
+"artist": "https://www.youtube.com/c/OfflineTVPodcastClips",
+"cut": [
+"Sykkuno 2020.png"
+],
+"file": "sykkuno.webp",
+"license": "CC BY 3.0",
+"name": "Sykkuno",
+"page": "https://commons.wikimedia.org/wiki/File:Sykkuno_2020.png"
+},
+"en:TLDR News": {
+"artist": "Unknown authorUnknown author, vectorised by cypp0847",
+"cut": [
+"TLDR News Logo.svg",
+"fit"
+],
+"file": "tldr-news.webp",
+"license": "Public domain",
+"name": "TLDR News",
+"page": "https://commons.wikimedia.org/wiki/File:TLDR_News_Logo.svg"
+},
+"en:Tana Mongeau": {
+"artist": "Six Feet Above with Trevi Moran and Kate Lavrentios",
+"cut": [
+"Tana Mongeau in Six Feet Above podcast 02-24 - 2.png"
+],
+"file": "tana-mongeau.webp",
+"license": "CC BY 3.0",
+"name": "Tana Mongeau",
+"page": "https://commons.wikimedia.org/wiki/File:Tana_Mongeau_in_Six_Feet_Above_podcast_02-24_-_2.png"
+},
+"en:Tanmay Bhat": {
+"artist": "All India Bakchod",
+"cut": [
+"Tanmay Bhat.png"
+],
+"file": "tanmay-bhat.webp",
+"license": "CC BY 3.0",
+"name": "Tanmay Bhat",
+"page": "https://commons.wikimedia.org/wiki/File:Tanmay_Bhat.png"
+},
+"en:Taras Kulakov": {
+"artist": "Dennis Roady Via (howtoPRANKitup)",
+"cut": [
+"CrazyRussianHacker in 2017.jpg"
+],
+"file": "crazyrussianhacker.webp",
+"license": "CC BY 3.0",
+"name": "CrazyRussianHacker",
+"page": "https://commons.wikimedia.org/wiki/File:CrazyRussianHacker_in_2017.jpg"
+},
+"en:Tasnim Jara": {
+"artist": "Wasiul Bahar",
+"cut": [
+"Dr Tasnim Jara during her election campaign 04 (cropped).jpg"
+],
+"file": "tasnim-jara.webp",
+"license": "CC BY-SA 4.0",
+"name": "Tasnim Jara",
+"page": "https://commons.wikimedia.org/wiki/File:Dr_Tasnim_Jara_during_her_election_campaign_04_(cropped).jpg"
+},
 "en:The Slow Mo Guys": {
 "artist": "Rooster Teeth",
 "cut": [
@@ -658,6 +2999,16 @@
 "license": "Public domain",
 "name": "The Slow Mo Guys",
 "page": "https://commons.wikimedia.org/wiki/File:The_Slow_Mo_Guys_Logo.jpg"
+},
+"en:TheOdd1sOut": {
+"artist": "Tessa Bury",
+"cut": [
+"James Rallison Fireside Chat Portrait.jpg"
+],
+"file": "theodd1sout.webp",
+"license": "CC BY 4.0",
+"name": "TheOdd1sOut",
+"page": "https://commons.wikimedia.org/wiki/File:James_Rallison_Fireside_Chat_Portrait.jpg"
 },
 "en:Tibo InShape": {
 "artist": "Zack Nani",
@@ -669,6 +3020,36 @@
 "name": "Tibo InShape",
 "page": "https://commons.wikimedia.org/wiki/File:Tibo_InShape_en_2026_07.png"
 },
+"en:Tim Dodd": {
+"artist": "Steve Jurvetson",
+"cut": [
+"Tim Dodd.jpg"
+],
+"file": "everyday-astronaut.webp",
+"license": "CC BY 2.0",
+"name": "Everyday Astronaut",
+"page": "https://commons.wikimedia.org/wiki/File:Tim_Dodd.jpg"
+},
+"en:TimTheTatman": {
+"artist": "Electra",
+"cut": [
+"TimTheTatMan at Complexity Launch Event 2021.jpg"
+],
+"file": "timthetatman.webp",
+"license": "CC BY 3.0",
+"name": "TimTheTatman",
+"page": "https://commons.wikimedia.org/wiki/File:TimTheTatMan_at_Complexity_Launch_Event_2021.jpg"
+},
+"en:Toby Hendy": {
+"artist": "Science Petr",
+"cut": [
+"Toby Hendy (Tibees), November 2019.jpg"
+],
+"file": "tibees.webp",
+"license": "CC BY 3.0",
+"name": "Tibees",
+"page": "https://commons.wikimedia.org/wiki/File:Toby_Hendy_(Tibees),_November_2019.jpg"
+},
 "en:Tom Scott (presenter)": {
 "artist": "Mateusz Malta",
 "cut": [
@@ -678,6 +3059,177 @@
 "license": "CC BY-SA 4.0",
 "name": "Tom Scott",
 "page": "https://commons.wikimedia.org/wiki/File:Tom_Scott_in_2026_(cropped).jpg"
+},
+"en:TomSka": {
+"artist": "JoyTek",
+"cut": [
+"Geek Faëries 2016 - TomSka (cropped).jpg"
+],
+"file": "tomska.webp",
+"license": "CC BY-SA 2.0",
+"name": "TomSka",
+"page": "https://commons.wikimedia.org/wiki/File:Geek_Fa%C3%ABries_2016_-_TomSka_(cropped).jpg"
+},
+"en:Toni Gonzaga": {
+"artist": "Wikimedia Commons",
+"cut": [
+"TONI GONZAGA (cropped).jpg"
+],
+"file": "toni-gonzaga.webp",
+"license": "CC BY 3.0",
+"name": "Toni Gonzaga",
+"page": "https://commons.wikimedia.org/wiki/File:TONI_GONZAGA_(cropped).jpg"
+},
+"en:Trevor James (YouTuber)": {
+"artist": "Cuiting Xie",
+"cut": [
+"Trevor James.jpg"
+],
+"file": "the-food-ranger.webp",
+"license": "CC BY-SA 4.0",
+"name": "The Food Ranger",
+"page": "https://commons.wikimedia.org/wiki/File:Trevor_James.jpg"
+},
+"en:TwoSet Violin": {
+"artist": "King of Hearts",
+"cut": [
+"TwoSet Violin New York October 2018 003.jpg"
+],
+"file": "twoset-violin.webp",
+"license": "CC BY-SA 4.0",
+"name": "TwoSet Violin",
+"page": "https://commons.wikimedia.org/wiki/File:TwoSet_Violin_New_York_October_2018_003.jpg"
+},
+"en:Tyler Oliveira": {
+"artist": "Clearwater Police Department",
+"cut": [
+"Tyler Oliveira 2025 3x4 (cropped).jpg"
+],
+"file": "tyler-oliveira.webp",
+"license": "Public domain",
+"name": "Tyler Oliveira",
+"page": "https://commons.wikimedia.org/wiki/File:Tyler_Oliveira_2025_3x4_(cropped).jpg"
+},
+"en:Tyler1": {
+"artist": "Parkes Ousley",
+"cut": [
+"Tyler1 & Macaiyla - Twitch Rivals Power Meet 2 (cropped).png"
+],
+"file": "tyler1.webp",
+"license": "CC0",
+"name": "Tyler1",
+"page": "https://commons.wikimedia.org/wiki/File:Tyler1_%26_Macaiyla_-_Twitch_Rivals_Power_Meet_2_(cropped).png"
+},
+"en:Typical Gamer": {
+"artist": "State Farm",
+"cut": [
+"Typical Gamer (52900607384).jpg"
+],
+"file": "typical-gamer.webp",
+"license": "CC BY 2.0",
+"name": "Typical Gamer",
+"page": "https://commons.wikimedia.org/wiki/File:Typical_Gamer_(52900607384).jpg"
+},
+"en:UsefulCharts": {
+"artist": "Unknown authorUnknown author",
+"cut": [
+"UsefulCharts Logo.webp",
+"fit"
+],
+"file": "usefulcharts.webp",
+"license": "Public domain",
+"name": "UsefulCharts",
+"page": "https://commons.wikimedia.org/wiki/File:UsefulCharts_Logo.webp"
+},
+"en:Uyen Ninh": {
+"artist": "Oğuz Yılmaz",
+"cut": [
+"Uyen Ninh, 2023 (cropped).jpg"
+],
+"file": "uyen-ninh.webp",
+"license": "CC BY-SA 4.0",
+"name": "Uyen Ninh",
+"page": "https://commons.wikimedia.org/wiki/File:Uyen_Ninh,_2023_(cropped).jpg"
+},
+"en:Valkyrae": {
+"artist": "Gymshark",
+"cut": [
+"Valkyrae in 2023 (4x5 cropped).png"
+],
+"file": "valkyrae.webp",
+"license": "CC BY 3.0",
+"name": "Valkyrae",
+"page": "https://commons.wikimedia.org/wiki/File:Valkyrae_in_2023_(4x5_cropped).png"
+},
+"en:Vikas Divyakirti": {
+"artist": "Vijay. .Tiwari",
+"cut": [
+"Vikas divyakirti.jpg"
+],
+"file": "drishti-ias.webp",
+"license": "CC BY-SA 4.0",
+"name": "Drishti IAS",
+"page": "https://commons.wikimedia.org/wiki/File:Vikas_divyakirti.jpg"
+},
+"en:Vincent Raditya": {
+"artist": "Puja D",
+"cut": [
+"Captain Vincent Raditya.jpg"
+],
+"file": "vincent-raditya.webp",
+"license": "CC BY-SA 2.0",
+"name": "Vincent Raditya",
+"page": "https://commons.wikimedia.org/wiki/File:Captain_Vincent_Raditya.jpg"
+},
+"en:Virginia Fonseca": {
+"artist": "Edilson Rodrigues/Agência Senado",
+"cut": [
+"Virginia Fonseca na CPI das BETS.jpg"
+],
+"file": "virginia-fonseca.webp",
+"license": "CC BY 2.0",
+"name": "Virginia Fonseca",
+"page": "https://commons.wikimedia.org/wiki/File:Virginia_Fonseca_na_CPI_das_BETS.jpg"
+},
+"en:Vitaly Zdorovetskiy": {
+"artist": "Miami-Dade County Jail",
+"cut": [
+"Vitaly Zdorovetskiy mugshot 2020 (cropped).jpg"
+],
+"file": "vitalyzdtv.webp",
+"license": "Public domain",
+"name": "VitalyzdTv",
+"page": "https://commons.wikimedia.org/wiki/File:Vitaly_Zdorovetskiy_mugshot_2020_(cropped).jpg"
+},
+"en:Vlad A4": {
+"artist": "Okras",
+"cut": [
+"Влад Бумага (3) на VK Fest 5 (cropped).jpg"
+],
+"file": "vlad-a4.webp",
+"license": "CC BY-SA 4.0",
+"name": "Vlad A4",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BB%D0%B0%D0%B4_%D0%91%D1%83%D0%BC%D0%B0%D0%B3%D0%B0_(3)_%D0%BD%D0%B0_VK_Fest_5_(cropped).jpg"
+},
+"en:Vlogbrothers": {
+"artist": "Vlogbrothers (Hank Green and John Green)",
+"cut": [
+"John and Hank Green 2022.jpg"
+],
+"file": "vlogbrothers.webp",
+"license": "CC BY 3.0",
+"name": "Vlogbrothers",
+"page": "https://commons.wikimedia.org/wiki/File:John_and_Hank_Green_2022.jpg"
+},
+"en:Wengie": {
+"artist": "RISE",
+"cut": [
+"Wengie - RISE 2019 (cropped).jpg"
+],
+"file": "wengie.webp",
+"license": "CC BY 2.0",
+"name": "Wengie",
+"page": "https://commons.wikimedia.org/wiki/File:Wengie_-_RISE_2019_(cropped).jpg"
 },
 "en:Whindersson Nunes": {
 "artist": "Humor Multishow",
@@ -699,6 +3251,16 @@
 "name": "William Osman",
 "page": "https://commons.wikimedia.org/wiki/File:William_Osman_2019_(cropped).png"
 },
+"en:Willie Ong": {
+"artist": "Avito C. Dalan",
+"cut": [
+"Willie Ong, 2018.jpg"
+],
+"file": "willie-ong.webp",
+"license": "Public domain",
+"name": "Willie Ong",
+"page": "https://commons.wikimedia.org/wiki/File:Willie_Ong,_2018.jpg"
+},
 "en:XQc": {
 "artist": "Esfand",
 "cut": [
@@ -708,6 +3270,16 @@
 "license": "CC BY 3.0",
 "name": "xQc",
 "page": "https://commons.wikimedia.org/wiki/File:Xqc_2021.jpg"
+},
+"en:Xiaoma": {
+"artist": "Pow wow Times",
+"cut": [
+"Xiaomanyc Cree.png"
+],
+"file": "xiaomanyc.webp",
+"license": "CC BY 3.0",
+"name": "Xiaomanyc",
+"page": "https://commons.wikimedia.org/wiki/File:Xiaomanyc_Cree.png"
 },
 "en:Yes Theory": {
 "artist": "Yes Theory",
@@ -719,6 +3291,46 @@
 "name": "Yes Theory",
 "page": "https://commons.wikimedia.org/wiki/File:YesTheory.jpg"
 },
+"en:Yomi Denzel": {
+"artist": "Investissement locatif clé en main I Officiel I Investissement Locatif©",
+"cut": [
+"Yomi Denzel Portrait.png"
+],
+"file": "yomi-denzel.webp",
+"license": "CC BY-SA 4.0",
+"name": "Yomi Denzel",
+"page": "https://commons.wikimedia.org/wiki/File:Yomi_Denzel_Portrait.png"
+},
+"en:Yury Dud": {
+"artist": "Никита Андреев",
+"cut": [
+"Юрий Дудь в 2018 году (cropped).jpg"
+],
+"file": "vdud.webp",
+"license": "CC BY-SA 4.0",
+"name": "vDud",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%AE%D1%80%D0%B8%D0%B9_%D0%94%D1%83%D0%B4%D1%8C_%D0%B2_2018_%D0%B3%D0%BE%D0%B4%D1%83_(cropped).jpg"
+},
+"en:Yuya (YouTuber)": {
+"artist": "Agencia de Noticias ANDES",
+"cut": [
+"Mariand Castrejón Yuya en Guayaquil 2.jpg"
+],
+"file": "yuya.webp",
+"license": "CC BY-SA 2.0",
+"name": "Yuya",
+"page": "https://commons.wikimedia.org/wiki/File:Mariand_Castrej%C3%B3n_Yuya_en_Guayaquil_2.jpg"
+},
+"en:Zach Hsieh": {
+"artist": "Shrimpy",
+"cut": [
+"ZHC in 2019.png"
+],
+"file": "zhc.webp",
+"license": "CC BY 3.0",
+"name": "ZHC",
+"page": "https://commons.wikimedia.org/wiki/File:ZHC_in_2019.png"
+},
 "en:Zach King": {
 "artist": "Muhammad Ali Khalid",
 "cut": [
@@ -728,6 +3340,126 @@
 "license": "CC BY-SA 3.0",
 "name": "Zach King",
 "page": "https://commons.wikimedia.org/wiki/File:Zach_King_Photo.jpg"
+},
+"en:Zakir Khan (comedian)": {
+"artist": "Kritisachdeva",
+"cut": [
+"Zakir Khan Comedian India.png"
+],
+"file": "zakir-khan.webp",
+"license": "CC BY-SA 4.0",
+"name": "Zakir Khan",
+"page": "https://commons.wikimedia.org/wiki/File:Zakir_Khan_Comedian_India.png"
+},
+"en:Zoe Sugg": {
+"artist": "Gage Skidmore",
+"cut": [
+"Zoe Sugg by Gage Skidmore.jpg"
+],
+"file": "zoe-sugg.webp",
+"license": "CC BY-SA 2.0",
+"name": "Zoe Sugg",
+"page": "https://commons.wikimedia.org/wiki/File:Zoe_Sugg_by_Gage_Skidmore.jpg"
+},
+"h:sf-bennyjohnson": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Benny Johnson (51127956777) (cropped).jpg"
+],
+"file": "benny-johnson.webp",
+"license": "CC BY-SA 2.0",
+"name": "Benny Johnson",
+"page": "https://commons.wikimedia.org/wiki/File:Benny_Johnson_(51127956777)_(cropped).jpg"
+},
+"h:sf-calebhammer": {
+"artist": "Mike Clum",
+"cut": [
+"Caleb Hammer 2026 Documentary (cropped).png"
+],
+"file": "caleb-hammer.webp",
+"license": "CC BY-SA 4.0",
+"name": "Caleb Hammer",
+"page": "https://commons.wikimedia.org/wiki/File:Caleb_Hammer_2026_Documentary_(cropped).png"
+},
+"h:sf-codyko2": {
+"artist": "Collision Conf",
+"cut": [
+"Cody Ko - Collision 2023 - VR3 8511 (cropped).jpg"
+],
+"file": "cody-ko.webp",
+"license": "CC BY 2.0",
+"name": "Cody Ko",
+"page": "https://commons.wikimedia.org/wiki/File:Cody_Ko_-_Collision_2023_-_VR3_8511_(cropped).jpg"
+},
+"h:sf-meetkevin": {
+"artist": "Kevin Paffrath",
+"cut": [
+"Kevin Paffrath (cropped).jpg"
+],
+"file": "meet-kevin.webp",
+"license": "CC BY-SA 4.0",
+"name": "Meet Kevin",
+"page": "https://commons.wikimedia.org/wiki/File:Kevin_Paffrath_(cropped).jpg"
+},
+"h:sf-rubinreport": {
+"artist": "DavidJanet88",
+"cut": [
+"Dave Rubin during a live Rubin Report taping at Politicon in Los Angeles, October 2015..png"
+],
+"file": "the-rubin-report.webp",
+"license": "CC BY-SA 4.0",
+"name": "The Rubin Report",
+"page": "https://commons.wikimedia.org/wiki/File:Dave_Rubin_during_a_live_Rubin_Report_taping_at_Politicon_in_Los_Angeles,_October_2015..png"
+},
+"h:sf-seculartalk": {
+"artist": "Luke Harold",
+"cut": [
+"Kulinski at Politicon 2018 (31729043058) (cropped).jpg"
+],
+"file": "secular-talk.webp",
+"license": "CC0",
+"name": "Secular Talk",
+"page": "https://commons.wikimedia.org/wiki/File:Kulinski_at_Politicon_2018_(31729043058)_(cropped).jpg"
+},
+"h:sf-thedavidpakmanshow": {
+"artist": "Rebel Wisdom",
+"cut": [
+"Davidpakanrebelwisom2019.png"
+],
+"file": "the-david-pakman-show.webp",
+"license": "CC BY 3.0",
+"name": "The David Pakman Show",
+"page": "https://commons.wikimedia.org/wiki/File:Davidpakanrebelwisom2019.png"
+},
+"h:sf-thedeshbhakt": {
+"artist": "Internet Freedom Foundation",
+"cut": [
+"Akash Banerjee (2).png"
+],
+"file": "the-deshbhakt.webp",
+"license": "CC BY 3.0",
+"name": "The Deshbhakt",
+"page": "https://commons.wikimedia.org/wiki/File:Akash_Banerjee_(2).png"
+},
+"x:aantonop": {
+"artist": "Andreas M. Antonopoulos",
+"cut": [
+"Andreas M. Antonopoulos.jpg"
+],
+"file": "andreas-antonopoulos.webp",
+"license": "CC BY-SA 4.0",
+"name": "Andreas Antonopoulos",
+"page": "https://commons.wikimedia.org/wiki/File:Andreas_M._Antonopoulos.jpg"
+},
+"x:adam3us": {
+"artist": "Alexleso75",
+"cut": [
+"Portrait Adam Back photographe Alexandre Sitter.webp"
+],
+"file": "adam-back.webp",
+"license": "CC BY-SA 4.0",
+"name": "Adam Back",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_Adam_Back_photographe_Alexandre_Sitter.webp"
 },
 "x:adamschefter": {
 "artist": "All-Pro Reels",
@@ -739,6 +3471,56 @@
 "name": "Adam Schefter",
 "page": "https://commons.wikimedia.org/wiki/File:Adam_Schefter_2022_(cropped).jpg"
 },
+"x:alexandr_wang": {
+"artist": "Meta Platforms, Inc.",
+"cut": [
+"Alexandr Wang, Chief A.I. Officer, Meta.jpg"
+],
+"file": "alexandr-wang.webp",
+"license": "CC BY-SA 4.0",
+"name": "Alexandr Wang",
+"page": "https://commons.wikimedia.org/wiki/File:Alexandr_Wang,_Chief_A.I._Officer,_Meta.jpg"
+},
+"x:alinejadmasih": {
+"artist": "Kambiz Foroohar",
+"cut": [
+"Masih Alinejad (cropped).jpg"
+],
+"file": "masih-alinejad.webp",
+"license": "CC BY-SA 4.0",
+"name": "Masih Alinejad",
+"page": "https://commons.wikimedia.org/wiki/File:Masih_Alinejad_(cropped).jpg"
+},
+"x:anakasparian": {
+"artist": "Collision Conf",
+"cut": [
+"Ana Kasparian on the centre Stage at Collision 2017 in New Orleans, Louisiana (3x4 cropped).jpg"
+],
+"file": "ana-kasparian.webp",
+"license": "CC BY 2.0",
+"name": "Ana Kasparian",
+"page": "https://commons.wikimedia.org/wiki/File:Ana_Kasparian_on_the_centre_Stage_at_Collision_2017_in_New_Orleans,_Louisiana_(3x4_cropped).jpg"
+},
+"x:ananavarro": {
+"artist": "Chanell Confidencial",
+"cut": [
+"Ana Navarro.png"
+],
+"file": "ana-navarro.webp",
+"license": "CC BY 3.0",
+"name": "Ana Navarro",
+"page": "https://commons.wikimedia.org/wiki/File:Ana_Navarro.png"
+},
+"x:andrewschulz": {
+"artist": "Brilliant Idiots",
+"cut": [
+"Andrew Schulz FixBy James Tamim.jpeg"
+],
+"file": "andrew-schulz.webp",
+"license": "CC BY 3.0",
+"name": "Andrew Schulz",
+"page": "https://commons.wikimedia.org/wiki/File:Andrew_Schulz_FixBy_James_Tamim.jpeg"
+},
 "x:andrewyng": {
 "artist": "TechCrunch",
 "cut": [
@@ -748,6 +3530,36 @@
 "license": "CC BY 2.0",
 "name": "Andrew Ng",
 "page": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg"
+},
+"x:anncoulter": {
+"artist": "Gage Skidmore",
+"cut": [
+"Ann Coulter by Gage Skidmore 3.jpg"
+],
+"file": "ann-coulter.webp",
+"license": "CC BY-SA 3.0",
+"name": "Ann Coulter",
+"page": "https://commons.wikimedia.org/wiki/File:Ann_Coulter_by_Gage_Skidmore_3.jpg"
+},
+"x:arimelber": {
+"artist": "SecondPhotoAccount",
+"cut": [
+"Ari Melber.png"
+],
+"file": "ari-melber.webp",
+"license": "CC BY 2.0",
+"name": "Ari Melber",
+"page": "https://commons.wikimedia.org/wiki/File:Ari_Melber.png"
+},
+"x:baddiel": {
+"artist": "Cited as own work by original uploader Brian Minkoff-London Pixels",
+"cut": [
+"Davidbaddielnightingale2.jpg"
+],
+"file": "david-baddiel.webp",
+"license": "CC BY 3.0",
+"name": "David Baddiel",
+"page": "https://commons.wikimedia.org/wiki/File:Davidbaddielnightingale2.jpg"
 },
 "x:balajis": {
 "artist": "Kristyuhorton",
@@ -759,6 +3571,66 @@
 "name": "Balaji Srinivasan",
 "page": "https://commons.wikimedia.org/wiki/File:Balaji_Srinivasan_(cropped).png"
 },
+"x:bennyjohnson": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Benny Johnson (51127956777) (cropped).jpg"
+],
+"file": "benny-johnson.webp",
+"license": "CC BY-SA 2.0",
+"name": "Benny Johnson",
+"page": "https://commons.wikimedia.org/wiki/File:Benny_Johnson_(51127956777)_(cropped).jpg"
+},
+"x:benshapiro": {
+"artist": "Gage Skidmore",
+"cut": [
+"Ben Shapiro December 2025 (cropped).jpg"
+],
+"file": "ben-shapiro.webp",
+"license": "CC BY-SA 4.0",
+"name": "Ben Shapiro",
+"page": "https://commons.wikimedia.org/wiki/File:Ben_Shapiro_December_2025_(cropped).jpg"
+},
+"x:billackman": {
+"artist": "Senate Democrats",
+"cut": [
+"Valeant Pharmaceuticals' Business Model (headshot).jpg"
+],
+"file": "bill-ackman.webp",
+"license": "CC BY 2.0",
+"name": "Bill Ackman",
+"page": "https://commons.wikimedia.org/wiki/File:Valeant_Pharmaceuticals%27_Business_Model_(headshot).jpg"
+},
+"x:billburr": {
+"artist": "Gage Skidmore",
+"cut": [
+"Bill Burr by Gage Skidmore.jpg"
+],
+"file": "bill-burr.webp",
+"license": "CC BY-SA 3.0",
+"name": "Bill Burr",
+"page": "https://commons.wikimedia.org/wiki/File:Bill_Burr_by_Gage_Skidmore.jpg"
+},
+"x:billmaher": {
+"artist": "Angela George at https://www.flickr.com/photos/sharongraphics/",
+"cut": [
+"BillMaherSept10.jpg"
+],
+"file": "bill-maher.webp",
+"license": "CC BY 3.0",
+"name": "Bill Maher",
+"page": "https://commons.wikimedia.org/wiki/File:BillMaherSept10.jpg"
+},
+"x:bobpockrass": {
+"artist": "TaurusEmerald",
+"cut": [
+"Bob Pockrass Sonoma 2026.jpg"
+],
+"file": "bob-pockrass.webp",
+"license": "CC BY-SA 4.0",
+"name": "Bob Pockrass",
+"page": "https://commons.wikimedia.org/wiki/File:Bob_Pockrass_Sonoma_2026.jpg"
+},
 "x:brian_armstrong": {
 "artist": "TechCrunch",
 "cut": [
@@ -768,6 +3640,96 @@
 "license": "CC BY 2.0",
 "name": "Brian Armstrong",
 "page": "https://commons.wikimedia.org/wiki/File:Brian_Armstrong_-_TechCrunch_Disrupt_2018_01.jpg"
+},
+"x:buster_espn": {
+"artist": "Buster_Olney_2011.jpg: Nicolas Stafford derivative work: Delaywaves talk",
+"cut": [
+"Buster Olney 2011 CROP.jpg"
+],
+"file": "buster-olney.webp",
+"license": "CC BY-SA 2.0",
+"name": "Buster Olney",
+"page": "https://commons.wikimedia.org/wiki/File:Buster_Olney_2011_CROP.jpg"
+},
+"x:cathiedwood": {
+"artist": "Caroline Wood",
+"cut": [
+"Cathie Wood ARK Invest Photo.jpg"
+],
+"file": "cathie-wood.webp",
+"license": "CC BY-SA 4.0",
+"name": "Cathie Wood",
+"page": "https://commons.wikimedia.org/wiki/File:Cathie_Wood_ARK_Invest_Photo.jpg"
+},
+"x:cenkuygur": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Cenk Uygur (54233799117) (cropped).jpg"
+],
+"file": "cenk-uygur.webp",
+"license": "CC BY-SA 2.0",
+"name": "Cenk Uygur",
+"page": "https://commons.wikimedia.org/wiki/File:Cenk_Uygur_(54233799117)_(cropped).jpg"
+},
+"x:chelseaperetti": {
+"artist": "Kevintporter",
+"cut": [
+"Chelsea Peretti at Meltdown.jpg"
+],
+"file": "chelsea-peretti.webp",
+"license": "CC BY-SA 3.0",
+"name": "Chelsea Peretti",
+"page": "https://commons.wikimedia.org/wiki/File:Chelsea_Peretti_at_Meltdown.jpg"
+},
+"x:chriscuomo": {
+"artist": "Senator Chris Coons",
+"cut": [
+"Chris Cuomo at 2016 Democratic National Convention.jpg"
+],
+"file": "chris-cuomo.webp",
+"license": "Public domain",
+"name": "Chris Cuomo",
+"page": "https://commons.wikimedia.org/wiki/File:Chris_Cuomo_at_2016_Democratic_National_Convention.jpg"
+},
+"x:claytravis": {
+"artist": "FOX Bet Live",
+"cut": [
+"Clay Travis.png"
+],
+"file": "clay-travis.webp",
+"license": "CC BY-SA 4.0",
+"name": "Clay Travis",
+"page": "https://commons.wikimedia.org/wiki/File:Clay_Travis.png"
+},
+"x:conanobrien": {
+"artist": "Montclair Film",
+"cut": [
+"Conan O'Brien MFF 2025.jpg"
+],
+"file": "conan-o-brien.webp",
+"license": "CC BY 4.0",
+"name": "Conan O'Brien",
+"page": "https://commons.wikimedia.org/wiki/File:Conan_O%27Brien_MFF_2025.jpg"
+},
+"x:contrapoints": {
+"artist": "Natalie Wynn",
+"cut": [
+"Natalie Wynn (ContraPoints) portrait 1 (cropped).jpg"
+],
+"file": "contrapoints.webp",
+"license": "CC BY-SA 4.0",
+"name": "ContraPoints",
+"page": "https://commons.wikimedia.org/wiki/File:Natalie_Wynn_(ContraPoints)_portrait_1_(cropped).jpg"
+},
+"x:cthagod": {
+"artist": "Dave Hubelbank",
+"cut": [
+"Charlamagne tha God crop.jpg"
+],
+"file": "charlamagne-tha-god.webp",
+"license": "CC BY 2.0",
+"name": "Charlamagne Tha God",
+"page": "https://commons.wikimedia.org/wiki/File:Charlamagne_tha_God_crop.jpg"
 },
 "x:cz_binance": {
 "artist": "Aevozer",
@@ -779,6 +3741,26 @@
 "name": "CZ (Changpeng Zhao)",
 "page": "https://commons.wikimedia.org/wiki/File:Changpeng_Zhao_in_2022.jpg"
 },
+"x:darioamodei": {
+"artist": "TechCrunch",
+"cut": [
+"Dario Amodei at TechCrunch Disrupt 2023 02 (cropped).jpg"
+],
+"file": "dario-amodei.webp",
+"license": "CC BY 2.0",
+"name": "Dario Amodei",
+"page": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_02_(cropped).jpg"
+},
+"x:dbongino": {
+"artist": "Federal Bureau of Investigation",
+"cut": [
+"Dan Bongino, official portrait (2025) (cropped).jpg"
+],
+"file": "dan-bongino.webp",
+"license": "Public domain",
+"name": "Dan Bongino",
+"page": "https://commons.wikimedia.org/wiki/File:Dan_Bongino,_official_portrait_(2025)_(cropped).jpg"
+},
 "x:demishassabis": {
 "artist": "John Sears",
 "cut": [
@@ -788,6 +3770,26 @@
 "license": "CC BY-SA 4.0",
 "name": "Demis Hassabis",
 "page": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg"
+},
+"x:dineshdsouza": {
+"artist": "Flickr user: Gage Skidmore",
+"cut": [
+"Dinesh D'Souza at CPAC in 2013.jpg"
+],
+"file": "dinesh-d-souza.webp",
+"license": "CC BY-SA 2.0",
+"name": "Dinesh D'Souza",
+"page": "https://commons.wikimedia.org/wiki/File:Dinesh_D%27Souza_at_CPAC_in_2013.jpg"
+},
+"x:drfeifei": {
+"artist": "ITU Pictures",
+"cut": [
+"Fei-Fei Li at AI for Good 2017.jpg"
+],
+"file": "fei-fei-li.webp",
+"license": "CC BY 2.0",
+"name": "Fei-Fei Li",
+"page": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg"
 },
 "x:dwarkesh_sp": {
 "artist": "TechCrunch",
@@ -809,6 +3811,26 @@
 "name": "Elon Musk",
 "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(54816836217)_(cropped_2)_(b).jpg"
 },
+"x:erikvoorhees": {
+"artist": "ReasonTV",
+"cut": [
+"Erik Voorhees on Reason TV.jpg"
+],
+"file": "erik-voorhees.webp",
+"license": "CC BY 3.0",
+"name": "Erik Voorhees",
+"page": "https://commons.wikimedia.org/wiki/File:Erik_Voorhees_on_Reason_TV.jpg"
+},
+"x:ezraklein": {
+"artist": "SWinxy",
+"cut": [
+"Ezra Klein 2026-01-28.jpg"
+],
+"file": "ezra-klein.webp",
+"license": "CC BY 4.0",
+"name": "Ezra Klein",
+"page": "https://commons.wikimedia.org/wiki/File:Ezra_Klein_2026-01-28.jpg"
+},
 "x:fabrizioromano": {
 "artist": "Web Summit",
 "cut": [
@@ -818,6 +3840,16 @@
 "license": "CC BY 2.0",
 "name": "Fabrizio Romano",
 "page": "https://commons.wikimedia.org/wiki/File:2021_-_SportsTrade_DG4_2088_(51649003892).jpg"
+},
+"x:fareedzakaria": {
+"artist": "World Economic Forum from Cologny, Switzerland",
+"cut": [
+"Fareed Zakaria World Economic Forum 2013.jpg"
+],
+"file": "fareed-zakaria.webp",
+"license": "CC BY-SA 2.0",
+"name": "Fareed Zakaria",
+"page": "https://commons.wikimedia.org/wiki/File:Fareed_Zakaria_World_Economic_Forum_2013.jpg"
 },
 "x:fchollet": {
 "artist": "Ramosset",
@@ -839,6 +3871,96 @@
 "name": "Garry Tan",
 "page": "https://commons.wikimedia.org/wiki/File:Garry_Tan,_Web_Summit_2018,_November_6_SD5_6949_(45700698642)(tighter_4x3_crop).jpg"
 },
+"x:garyvee": {
+"artist": "Vaynermedia",
+"cut": [
+"Gary Vaynerchuk public domain.jpg"
+],
+"file": "gary-vaynerchuk.webp",
+"license": "CC0",
+"name": "Gary Vaynerchuk",
+"page": "https://commons.wikimedia.org/wiki/File:Gary_Vaynerchuk_public_domain.jpg"
+},
+"x:gavofyork": {
+"artist": "TechCrunch",
+"cut": [
+"Gavin Wood in 2017.jpg"
+],
+"file": "gavin-wood.webp",
+"license": "CC BY 2.0",
+"name": "Gavin Wood",
+"page": "https://commons.wikimedia.org/wiki/File:Gavin_Wood_in_2017.jpg"
+},
+"x:gdb": {
+"artist": "TechCrunch",
+"cut": [
+"Disrupt SF TechCrunch Disrupt San Francisco 2019 - Day 2 (48838200316) (cropped).jpg"
+],
+"file": "greg-brockman.webp",
+"license": "CC BY 2.0",
+"name": "Greg Brockman",
+"page": "https://commons.wikimedia.org/wiki/File:Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48838200316)_(cropped).jpg"
+},
+"x:geoffreyhinton": {
+"artist": "Cmichel67",
+"cut": [
+"Geoffrey Hinton in 2026.jpg"
+],
+"file": "geoffrey-hinton.webp",
+"license": "CC BY-SA 4.0",
+"name": "Geoffrey Hinton",
+"page": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg"
+},
+"x:ggreenwald": {
+"artist": "David dos Dantos",
+"cut": [
+"Glenn Greenwald 2014-01-20 001.jpg"
+],
+"file": "glenn-greenwald.webp",
+"license": "CC BY 3.0",
+"name": "Glenn Greenwald",
+"page": "https://commons.wikimedia.org/wiki/File:Glenn_Greenwald_2014-01-20_001.jpg"
+},
+"x:glennbeck": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Glenn Beck (49279556647) (cropped).jpg"
+],
+"file": "glenn-beck.webp",
+"license": "CC BY-SA 2.0",
+"name": "Glenn Beck",
+"page": "https://commons.wikimedia.org/wiki/File:Glenn_Beck_(49279556647)_(cropped).jpg"
+},
+"x:h3h3productions": {
+"artist": "Kim H",
+"cut": [
+"Ethan Klein.jpg"
+],
+"file": "ethan-klein.webp",
+"license": "CC BY 2.0",
+"name": "Ethan Klein",
+"page": "https://commons.wikimedia.org/wiki/File:Ethan_Klein.jpg"
+},
+"x:hbomberguy": {
+"artist": "Novara Media",
+"cut": [
+"Hbomberguy in 2019 (3x4 cropped).png"
+],
+"file": "hbomberguy.webp",
+"license": "CC BY 3.0",
+"name": "Hbomberguy",
+"page": "https://commons.wikimedia.org/wiki/File:Hbomberguy_in_2019_(3x4_cropped).png"
+},
+"x:hc_richardson": {
+"artist": "Peter Stevens",
+"cut": [
+"Heather Cox Richardson 2016.jpg"
+],
+"file": "heather-cox-richardson.webp",
+"license": "CC BY 2.0",
+"name": "Heather Cox Richardson",
+"page": "https://commons.wikimedia.org/wiki/File:Heather_Cox_Richardson_2016.jpg"
+},
 "x:hideo_kojima_en": {
 "artist": "Georges Seguin (Okki)",
 "cut": [
@@ -848,6 +3970,36 @@
 "license": "CC BY-SA 3.0",
 "name": "Hideo Kojima",
 "page": "https://commons.wikimedia.org/wiki/File:Hideo_Kojima_20100702_Japan_Expo_1_(cropped).jpg"
+},
+"x:hodgetwins": {
+"artist": "askhodgetwins https://www.youtube.com/channel/UCoBb8VNqTyUXBCjjd4nINpA",
+"cut": [
+"Hodgetwins screenshot.jpg"
+],
+"file": "hodgetwins.webp",
+"license": "CC BY 3.0",
+"name": "Hodgetwins",
+"page": "https://commons.wikimedia.org/wiki/File:Hodgetwins_screenshot.jpg"
+},
+"x:iamjohnoliver": {
+"artist": "Neil Grabowsky / Montclair Film Festival",
+"cut": [
+"John Oliver November 2016.jpg"
+],
+"file": "john-oliver.webp",
+"license": "CC BY 2.0",
+"name": "John Oliver",
+"page": "https://commons.wikimedia.org/wiki/File:John_Oliver_November_2016.jpg"
+},
+"x:ianbremmer": {
+"artist": "Richard Jopson",
+"cut": [
+"Ian Bremmer headshot.jpg"
+],
+"file": "ian-bremmer.webp",
+"license": "CC BY-SA 4.0",
+"name": "Ian Bremmer",
+"page": "https://commons.wikimedia.org/wiki/File:Ian_Bremmer_headshot.jpg"
 },
 "x:id_aa_carmack": {
 "artist": "Official GDC",
@@ -859,6 +4011,26 @@
 "name": "John Carmack",
 "page": "https://commons.wikimedia.org/wiki/File:John_Carmack_at_GDCA_2017_--_1_March_2017_(cropped).jpeg"
 },
+"x:ilyasut": {
+"artist": "Eladkarmel",
+"cut": [
+"Ilya Sutskever and Sam Altman in TAU (cropped).jpg"
+],
+"file": "ilya-sutskever.webp",
+"license": "CC BY-SA 4.0",
+"name": "Ilya Sutskever",
+"page": "https://commons.wikimedia.org/wiki/File:Ilya_Sutskever_and_Sam_Altman_in_TAU_(cropped).jpg"
+},
+"x:ingrahamangle": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Laura Ingraham (52251744763) (cropped).jpg"
+],
+"file": "laura-ingraham.webp",
+"license": "CC BY-SA 2.0",
+"name": "Laura Ingraham",
+"page": "https://commons.wikimedia.org/wiki/File:Laura_Ingraham_(52251744763)_(cropped).jpg"
+},
 "x:ishowspeedsui": {
 "artist": "Chin Yu Chu",
 "cut": [
@@ -868,6 +4040,236 @@
 "license": "CC BY-SA 2.0",
 "name": "IShowSpeed",
 "page": "https://commons.wikimedia.org/wiki/File:IShowSpeed_at_Chinatown_(Portrait)_04.jpg"
+},
+"x:itsdeaann": {
+"artist": "Gage Skidmore",
+"cut": [
+"Dean Withers Texas 2025.jpg"
+],
+"file": "dean-withers.webp",
+"license": "CC BY-SA 2.0",
+"name": "Dean Withers",
+"page": "https://commons.wikimedia.org/wiki/File:Dean_Withers_Texas_2025.jpg"
+},
+"x:jackposobiec": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Jack Posobiec (53808241742) (cropped).jpg"
+],
+"file": "jack-posobiec.webp",
+"license": "CC BY-SA 2.0",
+"name": "Jack Posobiec",
+"page": "https://commons.wikimedia.org/wiki/File:Jack_Posobiec_(53808241742)_(cropped).jpg"
+},
+"x:jaketapper": {
+"artist": "PhilipRomanoPhoto",
+"cut": [
+"JakeTapper-byPhilipRomano.jpg"
+],
+"file": "jake-tapper.webp",
+"license": "CC BY 4.0",
+"name": "Jake Tapper",
+"page": "https://commons.wikimedia.org/wiki/File:JakeTapper-byPhilipRomano.jpg"
+},
+"x:jamesokeefeiii": {
+"artist": "Gage Skidmore",
+"cut": [
+"James O'Keefe.jpg"
+],
+"file": "james-o-keefe.webp",
+"license": "CC BY-SA 4.0",
+"name": "James O'Keefe",
+"page": "https://commons.wikimedia.org/wiki/File:James_O%27Keefe.jpg"
+},
+"x:jasonfurman": {
+"artist": "Lawrence Jackson",
+"cut": [
+"Jason Furman official portrait.jpg"
+],
+"file": "jason-furman.webp",
+"license": "Public domain",
+"name": "Jason Furman",
+"page": "https://commons.wikimedia.org/wiki/File:Jason_Furman_official_portrait.jpg"
+},
+"x:jeff_gluck": {
+"artist": "Mass Communication Specialist Seaman Apprentice Savannah Blakely",
+"cut": [
+"Jeff Gluck CNAP Hosts NASCAR's \"The Teardown\" (2) (cropped).jpg"
+],
+"file": "jeff-gluck.webp",
+"license": "Public domain",
+"name": "Jeff Gluck",
+"page": "https://commons.wikimedia.org/wiki/File:Jeff_Gluck_CNAP_Hosts_NASCAR%27s_%22The_Teardown%22_(2)_(cropped).jpg"
+},
+"x:jeffpassan": {
+"artist": "Jomboy Media",
+"cut": [
+"Jeff Passan (5oxS9zRebYI) (cropped).png"
+],
+"file": "jeff-passan.webp",
+"license": "CC BY 3.0",
+"name": "Jeff Passan",
+"page": "https://commons.wikimedia.org/wiki/File:Jeff_Passan_(5oxS9zRebYI)_(cropped).png"
+},
+"x:jeremyphoward": {
+"artist": "Hr0207",
+"cut": [
+"Jeremy Howard.jpg"
+],
+"file": "jeremy-howard.webp",
+"license": "CC0",
+"name": "Jeremy Howard",
+"page": "https://commons.wikimedia.org/wiki/File:Jeremy_Howard.jpg"
+},
+"x:jeremyscahill": {
+"artist": "Terri M. Venesio / Flickr user: FotoGeekTerri",
+"cut": [
+"Jeremyscahilllecture.jpg"
+],
+"file": "jeremy-scahill.webp",
+"license": "CC BY 2.0",
+"name": "Jeremy Scahill",
+"page": "https://commons.wikimedia.org/wiki/File:Jeremyscahilllecture.jpg"
+},
+"x:jessebwatters": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Jesse Watters by Gage Skidmore 2.jpg"
+],
+"file": "jesse-watters.webp",
+"license": "CC BY-SA 2.0",
+"name": "Jesse Watters",
+"page": "https://commons.wikimedia.org/wiki/File:Jesse_Watters_by_Gage_Skidmore_2.jpg"
+},
+"x:jimgaffigan": {
+"artist": "Montclair Film",
+"cut": [
+"Jim Gaffigan June 2023 (cropped).jpg"
+],
+"file": "jim-gaffigan.webp",
+"license": "CC BY 2.0",
+"name": "Jim Gaffigan",
+"page": "https://commons.wikimedia.org/wiki/File:Jim_Gaffigan_June_2023_(cropped).jpg"
+},
+"x:jimmy_dore": {
+"artist": "Gage Skidmore",
+"cut": [
+"Jimmy Dore by Gage Skidmore 2.jpg"
+],
+"file": "jimmy-dore.webp",
+"license": "CC BY-SA 3.0",
+"name": "Jimmy Dore",
+"page": "https://commons.wikimedia.org/wiki/File:Jimmy_Dore_by_Gage_Skidmore_2.jpg"
+},
+"x:jimmycarr": {
+"artist": "Albin Olsson",
+"cut": [
+"Jimmy Carr, 2015-04-13 2.jpg"
+],
+"file": "jimmy-carr.webp",
+"license": "CC BY-SA 4.0",
+"name": "Jimmy Carr",
+"page": "https://commons.wikimedia.org/wiki/File:Jimmy_Carr,_2015-04-13_2.jpg"
+},
+"x:jimmyfallon": {
+"artist": "Montclair Film Festival",
+"cut": [
+"Jimmy Fallon, Montclair Film Festival, 2013.jpg"
+],
+"file": "jimmy-fallon.webp",
+"license": "CC BY 2.0",
+"name": "Jimmy Fallon",
+"page": "https://commons.wikimedia.org/wiki/File:Jimmy_Fallon,_Montclair_Film_Festival,_2013.jpg"
+},
+"x:jimsciutto": {
+"artist": "SWinxy",
+"cut": [
+"NYC Trump court trial 2024-04-23 098.jpg"
+],
+"file": "jim-sciutto.webp",
+"license": "CC BY-SA 4.0",
+"name": "Jim Sciutto",
+"page": "https://commons.wikimedia.org/wiki/File:NYC_Trump_court_trial_2024-04-23_098.jpg"
+},
+"x:joerogan": {
+"artist": "The White House",
+"cut": [
+"2026 Joe Rogan at the White House (cropped).jpg"
+],
+"file": "joe-rogan.webp",
+"license": "Public domain",
+"name": "Joe Rogan",
+"page": "https://commons.wikimedia.org/wiki/File:2026_Joe_Rogan_at_the_White_House_(cropped).jpg"
+},
+"x:johncleese": {
+"artist": "Miguel Discart &amp; Kiri Karma",
+"cut": [
+"John Cleese 2026.jpg"
+],
+"file": "john-cleese.webp",
+"license": "CC BY-SA 4.0",
+"name": "John Cleese",
+"page": "https://commons.wikimedia.org/wiki/File:John_Cleese_2026.jpg"
+},
+"x:jonstewart": {
+"artist": "Montclair Film Festival",
+"cut": [
+"Jon Stewart MFF 2016.jpg"
+],
+"file": "jon-stewart.webp",
+"license": "CC BY 2.0",
+"name": "Jon Stewart",
+"page": "https://commons.wikimedia.org/wiki/File:Jon_Stewart_MFF_2016.jpg"
+},
+"x:jordanbpeterson": {
+"artist": "Gage Skidmore",
+"cut": [
+"Jordan Peterson by Gage Skidmore.jpg"
+],
+"file": "jordan-b-peterson.webp",
+"license": "CC BY-SA 3.0",
+"name": "Jordan B. Peterson",
+"page": "https://commons.wikimedia.org/wiki/File:Jordan_Peterson_by_Gage_Skidmore.jpg"
+},
+"x:jorgeramosnews": {
+"artist": "Bill Ingalls",
+"cut": [
+"NASA Univision Hispanic Education Campaign DVIDS858679 (cropped).jpg"
+],
+"file": "jorge-ramos.webp",
+"license": "Public domain",
+"name": "Jorge Ramos",
+"page": "https://commons.wikimedia.org/wiki/File:NASA_Univision_Hispanic_Education_Campaign_DVIDS858679_(cropped).jpg"
+},
+"x:joyannreid": {
+"artist": "Luke Harold",
+"cut": [
+"Politicon 2018 (30660516937).jpg"
+],
+"file": "joy-reid.webp",
+"license": "CC0",
+"name": "Joy Reid",
+"page": "https://commons.wikimedia.org/wiki/File:Politicon_2018_(30660516937).jpg"
+},
+"x:joycewhitevance": {
+"artist": "U.S. Department of Justice",
+"cut": [
+"Joyce White Vance.jpg"
+],
+"file": "joyce-vance.webp",
+"license": "Public domain",
+"name": "Joyce Vance",
+"page": "https://commons.wikimedia.org/wiki/File:Joyce_White_Vance.jpg"
+},
+"x:jrubinblogger": {
+"artist": "Edward Kimmel from Takoma Park, MD",
+"cut": [
+"Jennifer Rubin (53565634279).jpg"
+],
+"file": "jennifer-rubin.webp",
+"license": "CC BY-SA 2.0",
+"name": "Jennifer Rubin",
+"page": "https://commons.wikimedia.org/wiki/File:Jennifer_Rubin_(53565634279).jpg"
 },
 "x:justinsuntron": {
 "artist": "World Trade Organization",
@@ -879,6 +4281,16 @@
 "name": "Justin Sun",
 "page": "https://commons.wikimedia.org/wiki/File:Head_of_the_Grenadian_Delegation_to_the_12th_World_Trade_Organization_Ministerial_Conference_Justin_Sun.jpg"
 },
+"x:karaswisher": {
+"artist": "nrkbeta",
+"cut": [
+"Kara Swisher crop.jpg"
+],
+"file": "kara-swisher.webp",
+"license": "CC BY-SA 2.0",
+"name": "Kara Swisher",
+"page": "https://commons.wikimedia.org/wiki/File:Kara_Swisher_crop.jpg"
+},
 "x:karpathy": {
 "artist": "Gladwin Analytics",
 "cut": [
@@ -889,6 +4301,46 @@
 "name": "Andrej Karpathy",
 "page": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png"
 },
+"x:ken_rosenthal": {
+"artist": "Thousandrobots",
+"cut": [
+"Ken rosenthal postgame.jpg"
+],
+"file": "ken-rosenthal.webp",
+"license": "CC BY-SA 3.0 us",
+"name": "Ken Rosenthal",
+"page": "https://commons.wikimedia.org/wiki/File:Ken_rosenthal_postgame.jpg"
+},
+"x:kevinbridges86": {
+"artist": "Goodreg3",
+"cut": [
+"Kevin Bridges, 2015, Glasgow.jpg"
+],
+"file": "kevin-bridges.webp",
+"license": "CC BY-SA 4.0",
+"name": "Kevin Bridges",
+"page": "https://commons.wikimedia.org/wiki/File:Kevin_Bridges,_2015,_Glasgow.jpg"
+},
+"x:krystalball": {
+"artist": "Anthony Quintano",
+"cut": [
+"The Cycle (TV program), Krystal Ball (cropped).jpg"
+],
+"file": "krystal-ball.webp",
+"license": "CC BY 2.0",
+"name": "Krystal Ball",
+"page": "https://commons.wikimedia.org/wiki/File:The_Cycle_(TV_program),_Krystal_Ball_(cropped).jpg"
+},
+"x:larrysabato": {
+"artist": "Voice of America",
+"cut": [
+"Larry Sabato in 2024 (a) (crop1).jpg"
+],
+"file": "larry-sabato.webp",
+"license": "Public domain",
+"name": "Larry Sabato",
+"page": "https://commons.wikimedia.org/wiki/File:Larry_Sabato_in_2024_(a)_(crop1).jpg"
+},
 "x:lexfridman": {
 "artist": "lexfridman",
 "cut": [
@@ -898,6 +4350,126 @@
 "license": "CC0",
 "name": "Lex Fridman",
 "page": "https://commons.wikimedia.org/wiki/File:Lex_Fridman_teaching_at_MIT_in_2018.png"
+},
+"x:libsoftiktok": {
+"artist": "Libs of TikTok",
+"cut": [
+"Libs of TikTok logo.jpg"
+],
+"file": "libs-of-tiktok.webp",
+"license": "Public domain",
+"name": "Libs of TikTok",
+"page": "https://commons.wikimedia.org/wiki/File:Libs_of_TikTok_logo.jpg"
+},
+"x:maddow": {
+"artist": "PhilipRomanoPhoto",
+"cut": [
+"RachelMaddow-byPhilipRomano.jpg"
+],
+"file": "rachel-maddow.webp",
+"license": "CC BY 4.0",
+"name": "Rachel Maddow",
+"page": "https://commons.wikimedia.org/wiki/File:RachelMaddow-byPhilipRomano.jpg"
+},
+"x:maggienyt": {
+"artist": "Andrew Lih",
+"cut": [
+"Pulitzer2018-maggie-haberman-20180530-wp.jpg"
+],
+"file": "maggie-haberman.webp",
+"license": "CC BY-SA 4.0",
+"name": "Maggie Haberman",
+"page": "https://commons.wikimedia.org/wiki/File:Pulitzer2018-maggie-haberman-20180530-wp.jpg"
+},
+"x:marklevinshow": {
+"artist": "Gage Skidmore",
+"cut": [
+"Mark Levin by Gage Skidmore.jpg"
+],
+"file": "mark-levin.webp",
+"license": "CC BY-SA 3.0",
+"name": "Mark Levin",
+"page": "https://commons.wikimedia.org/wiki/File:Mark_Levin_by_Gage_Skidmore.jpg"
+},
+"x:marthamaccallum": {
+"artist": "$1PRSS",
+"cut": [
+"MarthaMacCallum accepting Commitment to Service Award 2014 (cropped).jpg"
+],
+"file": "martha-maccallum.webp",
+"license": "CC BY-SA 4.0",
+"name": "Martha MacCallum",
+"page": "https://commons.wikimedia.org/wiki/File:MarthaMacCallum_accepting_Commitment_to_Service_Award_2014_(cropped).jpg"
+},
+"x:mattwalshblog": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Matt Walsh (cropped).jpg"
+],
+"file": "matt-walsh.webp",
+"license": "CC BY-SA 2.0",
+"name": "Matt Walsh",
+"page": "https://commons.wikimedia.org/wiki/File:Matt_Walsh_(cropped).jpg"
+},
+"x:mattyglesias": {
+"artist": "BloggingHeads.tv",
+"cut": [
+"Screenshot from podcast of Matthew Yglesias.jpg"
+],
+"file": "matt-yglesias.webp",
+"license": "CC BY-SA 3.0",
+"name": "Matt Yglesias",
+"page": "https://commons.wikimedia.org/wiki/File:Screenshot_from_podcast_of_Matthew_Yglesias.jpg"
+},
+"x:meghanmccain": {
+"artist": "Jay Godwin",
+"cut": [
+"Meghan McCain 2018.jpg"
+],
+"file": "meghan-mccain.webp",
+"license": "Public domain",
+"name": "Meghan McCain",
+"page": "https://commons.wikimedia.org/wiki/File:Meghan_McCain_2018.jpg"
+},
+"x:megynkelly": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Megyn Kelly (53804005492) (cropped).jpg"
+],
+"file": "megyn-kelly.webp",
+"license": "CC BY-SA 2.0",
+"name": "Megyn Kelly",
+"page": "https://commons.wikimedia.org/wiki/File:Megyn_Kelly_(53804005492)_(cropped).jpg"
+},
+"x:mehdirhasan": {
+"artist": "SWinxy",
+"cut": [
+"Mehdi Hasan - 2026 Status Summit 215 (cropped).jpg"
+],
+"file": "mehdi-hasan.webp",
+"license": "CC BY 4.0",
+"name": "Mehdi Hasan",
+"page": "https://commons.wikimedia.org/wiki/File:Mehdi_Hasan_-_2026_Status_Summit_215_(cropped).jpg"
+},
+"x:michaeljknowles": {
+"artist": "Gage Skidmore",
+"cut": [
+"Michael J. Knowles.jpg"
+],
+"file": "michael-knowles.webp",
+"license": "CC BY-SA 4.0",
+"name": "Michael Knowles",
+"page": "https://commons.wikimedia.org/wiki/File:Michael_J._Knowles.jpg"
+},
+"x:minakimes": {
+"artist": "Erik Drost",
+"cut": [
+"ESPN NFL Live (51156600730) (cropped).jpg"
+],
+"file": "mina-kimes.webp",
+"license": "CC BY 2.0",
+"name": "Mina Kimes",
+"page": "https://commons.wikimedia.org/wiki/File:ESPN_NFL_Live_(51156600730)_(cropped).jpg"
 },
 "x:mkbhd": {
 "artist": "Marques Brownlee",
@@ -919,6 +4491,66 @@
 "name": "MrBeast",
 "page": "https://commons.wikimedia.org/wiki/File:MrBeast_in_2026_(cropped_4).png"
 },
+"x:mrnishkumar": {
+"artist": "Paul Clarke",
+"cut": [
+"Nish Kumar - 2016 (cropped).jpg"
+],
+"file": "nish-kumar.webp",
+"license": "CC BY 2.0",
+"name": "Nish Kumar",
+"page": "https://commons.wikimedia.org/wiki/File:Nish_Kumar_-_2016_(cropped).jpg"
+},
+"x:mtaibbi": {
+"artist": "Wikimedia Commons",
+"cut": [
+"Matt Taibbi Occupy Wall Street 02 (cropped).jpg"
+],
+"file": "matt-taibbi.webp",
+"license": "CC BY 3.0",
+"name": "Matt Taibbi",
+"page": "https://commons.wikimedia.org/wiki/File:Matt_Taibbi_Occupy_Wall_Street_02_(cropped).jpg"
+},
+"x:mzhemingway": {
+"artist": "Gage Skidmore from Peoria, AZ, United States of America",
+"cut": [
+"Mollie Hemingway (25456897652).jpg"
+],
+"file": "mollie-hemingway.webp",
+"license": "CC BY-SA 2.0",
+"name": "Mollie Hemingway",
+"page": "https://commons.wikimedia.org/wiki/File:Mollie_Hemingway_(25456897652).jpg"
+},
+"x:natesilver538": {
+"artist": "Nikita Sokolsky",
+"cut": [
+"Nate silver poker.jpg"
+],
+"file": "nate-silver.webp",
+"license": "CC BY-SA 4.0",
+"name": "Nate Silver",
+"page": "https://commons.wikimedia.org/wiki/File:Nate_silver_poker.jpg"
+},
+"x:neilpatel": {
+"artist": "SarahLeung1",
+"cut": [
+"NeilPatel.jpg"
+],
+"file": "neil-patel.webp",
+"license": "CC BY 2.0",
+"name": "Neil Patel",
+"page": "https://commons.wikimedia.org/wiki/File:NeilPatel.jpg"
+},
+"x:novogratz": {
+"artist": "RISE",
+"cut": [
+"Michael Novogratz.jpg"
+],
+"file": "mike-novogratz.webp",
+"license": "CC BY 2.0",
+"name": "Mike Novogratz",
+"page": "https://commons.wikimedia.org/wiki/File:Michael_Novogratz.jpg"
+},
 "x:paulg": {
 "artist": "Crédit photo: Sarah Harlin",
 "cut": [
@@ -928,6 +4560,66 @@
 "license": "Public domain",
 "name": "Paul Graham",
 "page": "https://commons.wikimedia.org/wiki/File:Paulgraham_240x320.jpg"
+},
+"x:phillyd": {
+"artist": "Philip Defranco",
+"cut": [
+"Philip DeFranco in 2018.jpg"
+],
+"file": "philip-defranco.webp",
+"license": "CC BY 3.0",
+"name": "Philip DeFranco",
+"page": "https://commons.wikimedia.org/wiki/File:Philip_DeFranco_in_2018.jpg"
+},
+"x:profgalloway": {
+"artist": "Phil Whitehouse from London, United Kingdom",
+"cut": [
+"Scott Galloway (51933097365) (cropped) (cropped).jpg"
+],
+"file": "scott-galloway.webp",
+"license": "CC BY 2.0",
+"name": "Scott Galloway",
+"page": "https://commons.wikimedia.org/wiki/File:Scott_Galloway_(51933097365)_(cropped)_(cropped).jpg"
+},
+"x:rapsheet": {
+"artist": "Tennessee Titans",
+"cut": [
+"Ian Rapoport 2024 Combine.png"
+],
+"file": "ian-rapoport.webp",
+"license": "CC BY 3.0",
+"name": "Ian Rapoport",
+"page": "https://commons.wikimedia.org/wiki/File:Ian_Rapoport_2024_Combine.png"
+},
+"x:raydalio": {
+"artist": "Web Summit",
+"cut": [
+"Web Summit 2018 - Forum - Day 2, November 7 HM1 7481 (44858045925).jpg"
+],
+"file": "ray-dalio.webp",
+"license": "CC BY 2.0",
+"name": "Ray Dalio",
+"page": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Forum_-_Day_2,_November_7_HM1_7481_(44858045925).jpg"
+},
+"x:rbreich": {
+"artist": "Cmichel67",
+"cut": [
+"Robert Reich Cropped 2026.jpg"
+],
+"file": "robert-reich.webp",
+"license": "CC BY-SA 4.0",
+"name": "Robert Reich",
+"page": "https://commons.wikimedia.org/wiki/File:Robert_Reich_Cropped_2026.jpg"
+},
+"x:realalexjones": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Alex Jones (53808242292) (cropped).jpg"
+],
+"file": "alex-jones.webp",
+"license": "CC BY-SA 2.0",
+"name": "Alex Jones",
+"page": "https://commons.wikimedia.org/wiki/File:Alex_Jones_(53808242292)_(cropped).jpg"
 },
 "x:realbingbingfan": {
 "artist": "Kacy Bao",
@@ -939,6 +4631,66 @@
 "name": "Fan Bingbing",
 "page": "https://commons.wikimedia.org/wiki/File:Fan_Bingbing_at_the_2026_Toronto_International_Film_Festival_(cropped).jpg"
 },
+"x:realcandaceo": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Candace Owens (53805331465) (cropped).jpg"
+],
+"file": "candace-owens.webp",
+"license": "CC BY-SA 2.0",
+"name": "Candace Owens",
+"page": "https://commons.wikimedia.org/wiki/File:Candace_Owens_(53805331465)_(cropped).jpg"
+},
+"x:richardayoade": {
+"artist": "Yusuf Laher (dudephotography)",
+"cut": [
+"Richard Ayoade at Soho Hotel (cropped).jpg"
+],
+"file": "richard-ayoade.webp",
+"license": "CC BY-SA 2.0",
+"name": "Richard Ayoade",
+"page": "https://commons.wikimedia.org/wiki/File:Richard_Ayoade_at_Soho_Hotel_(cropped).jpg"
+},
+"x:rogerkver": {
+"artist": "Roger Ver",
+"cut": [
+"Roger Ver.jpg"
+],
+"file": "roger-ver.webp",
+"license": "CC BY-SA 4.0",
+"name": "Roger Ver",
+"page": "https://commons.wikimedia.org/wiki/File:Roger_Ver.jpg"
+},
+"x:rubinreport": {
+"artist": "DavidJanet88",
+"cut": [
+"Dave Rubin during a live Rubin Report taping at Politicon in Los Angeles, October 2015..png"
+],
+"file": "dave-rubin.webp",
+"license": "CC BY-SA 4.0",
+"name": "Dave Rubin",
+"page": "https://commons.wikimedia.org/wiki/File:Dave_Rubin_during_a_live_Rubin_Report_taping_at_Politicon_in_Los_Angeles,_October_2015..png"
+},
+"x:rustybrick": {
+"artist": "Barry Schwartz",
+"cut": [
+"Barry-schwartz-headshot-aug2021.jpg"
+],
+"file": "barry-schwartz.webp",
+"license": "CC0",
+"name": "Barry Schwartz",
+"page": "https://commons.wikimedia.org/wiki/File:Barry-schwartz-headshot-aug2021.jpg"
+},
+"x:rustyrockets": {
+"artist": "Gage Skidmore",
+"cut": [
+"Russell Brand in 2025 (cropped).jpg"
+],
+"file": "russell-brand.webp",
+"license": "CC BY-SA 4.0",
+"name": "Russell Brand",
+"page": "https://commons.wikimedia.org/wiki/File:Russell_Brand_in_2025_(cropped).jpg"
+},
 "x:sama": {
 "artist": "Steve Jurvetson",
 "cut": [
@@ -948,6 +4700,76 @@
 "license": "CC BY 2.0",
 "name": "Sam Altman",
 "page": "https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED_(cropped).jpg"
+},
+"x:sarahcpr": {
+"artist": "Katherine Clark",
+"cut": [
+"Sarah Cooper (cropped).png"
+],
+"file": "sarah-cooper.webp",
+"license": "Copyrighted free use",
+"name": "Sarah Cooper",
+"page": "https://commons.wikimedia.org/wiki/File:Sarah_Cooper_(cropped).png"
+},
+"x:sarahksilverman": {
+"artist": "Ali Shaker/VOA",
+"cut": [
+"Sarah Silverman DNC July 2016.jpg"
+],
+"file": "sarah-silverman.webp",
+"license": "Public domain",
+"name": "Sarah Silverman",
+"page": "https://commons.wikimedia.org/wiki/File:Sarah_Silverman_DNC_July_2016.jpg"
+},
+"x:saylor": {
+"artist": "ReasonTV",
+"cut": [
+"Michael Saylor 2022.png"
+],
+"file": "michael-saylor.webp",
+"license": "CC BY 3.0",
+"name": "Michael Saylor",
+"page": "https://commons.wikimedia.org/wiki/File:Michael_Saylor_2022.png"
+},
+"x:scrowder": {
+"artist": "StevenCrowder",
+"cut": [
+"Steven Crowder.png"
+],
+"file": "steven-crowder.webp",
+"license": "CC BY 3.0",
+"name": "Steven Crowder",
+"page": "https://commons.wikimedia.org/wiki/File:Steven_Crowder.png"
+},
+"x:seanhannity": {
+"artist": "The White House from Washington, DC",
+"cut": [
+"Sean Hannity 2020.jpg"
+],
+"file": "sean-hannity.webp",
+"license": "Public domain",
+"name": "Sean Hannity",
+"page": "https://commons.wikimedia.org/wiki/File:Sean_Hannity_2020.jpg"
+},
+"x:serafinowicz": {
+"artist": "Mingle Media TV",
+"cut": [
+"Peter Serafinowicz - Guardians of the Galaxy premiere - July 2014 (cropped).jpg"
+],
+"file": "peter-serafinowicz.webp",
+"license": "CC BY 2.0",
+"name": "Peter Serafinowicz",
+"page": "https://commons.wikimedia.org/wiki/File:Peter_Serafinowicz_-_Guardians_of_the_Galaxy_premiere_-_July_2014_(cropped).jpg"
+},
+"x:shamscharania": {
+"artist": "FanDuel",
+"cut": [
+"Shams Charania (cropped).png"
+],
+"file": "shams-charania.webp",
+"license": "CC BY 3.0",
+"name": "Shams Charania",
+"page": "https://commons.wikimedia.org/wiki/File:Shams_Charania_(cropped).png"
 },
 "x:simonw": {
 "artist": "Paul Downey from Berkhamsted, UK",
@@ -959,6 +4781,16 @@
 "name": "Simon Willison",
 "page": "https://commons.wikimedia.org/wiki/File:Simon_Willison_(2929211382)_(cropped).jpg"
 },
+"x:stevekornacki": {
+"artist": "Benjamin Chelnitsky",
+"cut": [
+"Steve Kornacki.jpg"
+],
+"file": "steve-kornacki.webp",
+"license": "CC BY 4.0",
+"name": "Steve Kornacki",
+"page": "https://commons.wikimedia.org/wiki/File:Steve_Kornacki.jpg"
+},
 "x:sunyuchentron": {
 "artist": "World Trade Organization",
 "cut": [
@@ -969,6 +4801,166 @@
 "name": "Justin Sun (Chinese)",
 "page": "https://commons.wikimedia.org/wiki/File:Head_of_the_Grenadian_Delegation_to_the_12th_World_Trade_Organization_Ministerial_Conference_Justin_Sun.jpg"
 },
+"x:taylorlorenz": {
+"artist": "Future in Review",
+"cut": [
+"Taylor Lorenz from Digital Dynamics interview in 2023.jpg"
+],
+"file": "taylor-lorenz.webp",
+"license": "CC BY 3.0",
+"name": "Taylor Lorenz",
+"page": "https://commons.wikimedia.org/wiki/File:Taylor_Lorenz_from_Digital_Dynamics_interview_in_2023.jpg"
+},
+"x:thestalwart": {
+"artist": "Financial Times",
+"cut": [
+"Joe Weisenthal 2012.jpg"
+],
+"file": "joe-weisenthal.webp",
+"license": "CC BY 2.0",
+"name": "Joe Weisenthal",
+"page": "https://commons.wikimedia.org/wiki/File:Joe_Weisenthal_2012.jpg"
+},
+"x:thisissethsblog": {
+"artist": "Joi Ito",
+"cut": [
+"Seth Godin in 2009.jpg"
+],
+"file": "seth-godin.webp",
+"license": "CC BY 2.0",
+"name": "Seth Godin",
+"page": "https://commons.wikimedia.org/wiki/File:Seth_Godin_in_2009.jpg"
+},
+"x:timcast": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Tim Pool (52588556208) (cropped).jpg"
+],
+"file": "tim-pool.webp",
+"license": "CC BY-SA 2.0",
+"name": "Tim Pool",
+"page": "https://commons.wikimedia.org/wiki/File:Tim_Pool_(52588556208)_(cropped).jpg"
+},
+"x:timjdillon": {
+"artist": "Lex Fridman",
+"cut": [
+"Tim Dillon crop.jpg"
+],
+"file": "tim-dillon.webp",
+"license": "CC BY 3.0",
+"name": "Tim Dillon",
+"page": "https://commons.wikimedia.org/wiki/File:Tim_Dillon_crop.jpg"
+},
+"x:timnitgebru": {
+"artist": "TechCrunch",
+"cut": [
+"Timnit Gebru crop.jpg"
+],
+"file": "timnit-gebru.webp",
+"license": "CC BY 2.0",
+"name": "Timnit Gebru",
+"page": "https://commons.wikimedia.org/wiki/File:Timnit_Gebru_crop.jpg"
+},
+"x:tomfriedman": {
+"artist": "Charles Haynes",
+"cut": [
+"Thomas Friedman 2005 (5).jpg"
+],
+"file": "thomas-friedman.webp",
+"license": "CC BY-SA 2.0",
+"name": "Thomas Friedman",
+"page": "https://commons.wikimedia.org/wiki/File:Thomas_Friedman_2005_(5).jpg"
+},
+"x:tomilahren": {
+"artist": "Gage Skidmore",
+"cut": [
+"Tomi Lahren by Gage Skidmore 2.jpg"
+],
+"file": "tomi-lahren.webp",
+"license": "CC BY-SA 3.0",
+"name": "Tomi Lahren",
+"page": "https://commons.wikimedia.org/wiki/File:Tomi_Lahren_by_Gage_Skidmore_2.jpg"
+},
+"x:trevornoah": {
+"artist": "Web Summit Qatar",
+"cut": [
+"Trevor Noah (53554114243) (portrait crop).jpg"
+],
+"file": "trevor-noah.webp",
+"license": "CC BY 2.0",
+"name": "Trevor Noah",
+"page": "https://commons.wikimedia.org/wiki/File:Trevor_Noah_(53554114243)_(portrait_crop).jpg"
+},
+"x:tyler": {
+"artist": "GabrielF",
+"cut": [
+"TylerWinklevoss.jpg"
+],
+"file": "tyler-winklevoss.webp",
+"license": "CC BY-SA 3.0",
+"name": "Tyler Winklevoss",
+"page": "https://commons.wikimedia.org/wiki/File:TylerWinklevoss.jpg"
+},
+"x:vanjones68": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Van Jones (27958227305) (cropped).jpg"
+],
+"file": "van-jones.webp",
+"license": "CC BY-SA 2.0",
+"name": "Van Jones",
+"page": "https://commons.wikimedia.org/wiki/File:Van_Jones_(27958227305)_(cropped).jpg"
+},
+"x:vdhanson": {
+"artist": "No machine-readable author provided. Rune X2 assumed (based on copyright claims)",
+"cut": [
+"Victor Davis Hanson.jpg"
+],
+"file": "victor-davis-hanson.webp",
+"license": "Public domain",
+"name": "Victor Davis Hanson",
+"page": "https://commons.wikimedia.org/wiki/File:Victor_Davis_Hanson.jpg"
+},
+"x:visegrad24": {
+"artist": "Visegrád 24",
+"cut": [
+"Visegrad 24 logo.jpg"
+],
+"file": "visegr-d-24.webp",
+"license": "Public domain",
+"name": "Visegrád 24",
+"page": "https://commons.wikimedia.org/wiki/File:Visegrad_24_logo.jpg"
+},
+"x:vitalikbuterin": {
+"artist": "Romanpoet",
+"cut": [
+"VitalikButerinProfile.jpg"
+],
+"file": "vitalik-buterin.webp",
+"license": "CC BY-SA 4.0",
+"name": "Vitalik Buterin",
+"page": "https://commons.wikimedia.org/wiki/File:VitalikButerinProfile.jpg"
+},
+"x:wangzhian8848": {
+"artist": "Jixian Wang",
+"cut": [
+"Wang Zhi'an (journalist).png"
+],
+"file": "wang-zhi-an.webp",
+"license": "CC BY 3.0",
+"name": "Wang Zhi'an",
+"page": "https://commons.wikimedia.org/wiki/File:Wang_Zhi%27an_(journalist).png"
+},
+"x:windhorstespn": {
+"artist": "U.S. Embassy in the Philippines from Manila, Philippines",
+"cut": [
+"Team USA at Kerry Sports Manila-1663 Brian Windhorst (53151564551) (cropped).jpg"
+],
+"file": "brian-windhorst.webp",
+"license": "Public domain",
+"name": "Brian Windhorst",
+"page": "https://commons.wikimedia.org/wiki/File:Team_USA_at_Kerry_Sports_Manila-1663_Brian_Windhorst_(53151564551)_(cropped).jpg"
+},
 "x:ylecun": {
 "artist": "Ecole polytechnique from Paris",
 "cut": [
@@ -978,6 +4970,16 @@
 "license": "CC BY-SA 2.0",
 "name": "Yann LeCun",
 "page": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2025_(cropped).jpg"
+},
+"x:zubymusic": {
+"artist": "Gage Skidmore from Surprise, AZ, United States of America",
+"cut": [
+"Zuby (51369820556) (cropped).jpg"
+],
+"file": "zuby.webp",
+"license": "CC BY-SA 2.0",
+"name": "Zuby",
+"page": "https://commons.wikimedia.org/wiki/File:Zuby_(51369820556)_(cropped).jpg"
 },
 "zh:Cheap": {
 "artist": "​行政院環境保護署毒物及化學物質局",
@@ -1019,6 +5021,46 @@
 "name": "Pan Piano",
 "page": "https://commons.wikimedia.org/wiki/File:Pan_Piano.png"
 },
+"zh:乐乐法利": {
+"artist": "VOA Chinese",
+"cut": [
+"LeLe Farley.jpg"
+],
+"file": "lele-farley.webp",
+"license": "Public domain",
+"name": "LeLe Farley",
+"page": "https://commons.wikimedia.org/wiki/File:LeLe_Farley.jpg"
+},
+"zh:二大爷": {
+"artist": "​美国之音",
+"cut": [
+"邓海燕.jpg"
+],
+"file": "er-daye.webp",
+"license": "Public domain",
+"name": "Er Daye",
+"page": "https://commons.wikimedia.org/wiki/File:%E9%82%93%E6%B5%B7%E7%87%95.jpg"
+},
+"zh:八炯": {
+"artist": "攝徒日記Fun TV",
+"cut": [
+"溫子渝.jpg"
+],
+"file": "ba-chiung.webp",
+"license": "CC BY 3.0",
+"name": "Ba Chiung",
+"page": "https://commons.wikimedia.org/wiki/File:%E6%BA%AB%E5%AD%90%E6%B8%9D.jpg"
+},
+"zh:周庭": {
+"artist": "Honcques Laus",
+"cut": [
+"Agnes Chow on Tim Mei Avenue (beschnitten).jpg"
+],
+"file": "agnes-chow.webp",
+"license": "CC0",
+"name": "Agnes Chow",
+"page": "https://commons.wikimedia.org/wiki/File:Agnes_Chow_on_Tim_Mei_Avenue_(beschnitten).jpg"
+},
 "zh:大J": {
 "artist": "戰月勇者",
 "cut": [
@@ -1029,6 +5071,106 @@
 "name": "JASON",
 "page": "https://commons.wikimedia.org/wiki/File:Jason_Chau_in_2015_01.png"
 },
+"zh:小熊 Yuniko": {
+"artist": "Solomon203",
+"cut": [
+"Yuniko Chung opening chat 20221119a.jpg"
+],
+"file": "yuniko.webp",
+"license": "CC BY-SA 4.0",
+"name": "Yuniko",
+"page": "https://commons.wikimedia.org/wiki/File:Yuniko_Chung_opening_chat_20221119a.jpg"
+},
+"zh:小玉 (YouTuber)": {
+"artist": "WebTVAsiaTaiwan",
+"cut": [
+"小玉 xiaoyu【沒用的大學生】MV 01.png"
+],
+"file": "xiaoyu.webp",
+"license": "CC BY 3.0",
+"name": "Xiaoyu",
+"page": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%8E%89_xiaoyu%E3%80%90%E6%B2%92%E7%94%A8%E7%9A%84%E5%A4%A7%E5%AD%B8%E7%94%9F%E3%80%91MV_01.png"
+},
+"zh:崔永元": {
+"artist": "美国之音中文网",
+"cut": [
+"2017媒体人崔永元.jpg"
+],
+"file": "cui-yongyuan.webp",
+"license": "Public domain",
+"name": "Cui Yongyuan",
+"page": "https://commons.wikimedia.org/wiki/File:2017%E5%AA%92%E4%BD%93%E4%BA%BA%E5%B4%94%E6%B0%B8%E5%85%83.jpg"
+},
+"zh:張志祺": {
+"artist": "Office of the President of the Republic of China (Taiwan)",
+"cut": [
+"Shasha77.png"
+],
+"file": "chih-chyi-77.webp",
+"license": "CC BY 3.0",
+"name": "Chih-Chyi 77",
+"page": "https://commons.wikimedia.org/wiki/File:Shasha77.png"
+},
+"zh:明居正": {
+"artist": "VOA 文東",
+"cut": [
+"Ming Chu-Cheng，VOA 2022.png"
+],
+"file": "ming-chu-cheng.webp",
+"license": "Public domain",
+"name": "Ming Chu-cheng",
+"page": "https://commons.wikimedia.org/wiki/File:Ming_Chu-Cheng%EF%BC%8CVOA_2022.png"
+},
+"zh:曾博恩": {
+"artist": "中華民國總統府/cropped:adece033090",
+"cut": [
+"Brian Tzeng.jpg"
+],
+"file": "brian-tseng.webp",
+"license": "CC BY 2.0",
+"name": "Brian Tseng",
+"page": "https://commons.wikimedia.org/wiki/File:Brian_Tzeng.jpg"
+},
+"zh:李多慧 (啦啦隊)": {
+"artist": "臺北市市場處",
+"cut": [
+"Lee Da-hye in Nan Ji Chang Night Market (cropped).jpg"
+],
+"file": "lee-da-hye.webp",
+"license": "Attribution",
+"name": "Lee Da-hye",
+"page": "https://commons.wikimedia.org/wiki/File:Lee_Da-hye_in_Nan_Ji_Chang_Night_Market_(cropped).jpg"
+},
+"zh:杏仁咪嚕": {
+"artist": "Annin Miru Channel",
+"cut": [
+"2019杏仁咪嚕.png"
+],
+"file": "annin-miru.webp",
+"license": "CC BY 3.0",
+"name": "Annin Miru",
+"page": "https://commons.wikimedia.org/wiki/File:2019%E6%9D%8F%E4%BB%81%E5%92%AA%E5%9A%95.png"
+},
+"zh:极客湾": {
+"artist": "极客湾Geekerwan",
+"cut": [
+"Video über die GeForce RTX 4060 (极客湾Geekerwan) 27.png"
+],
+"file": "geekerwan.webp",
+"license": "CC BY 3.0",
+"name": "Geekerwan",
+"page": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_GeForce_RTX_4060_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_27.png"
+},
+"zh:波特王": {
+"artist": "蔡英文",
+"cut": [
+"波特王.jpg"
+],
+"file": "potter-king.webp",
+"license": "CC BY 3.0",
+"name": "Potter King",
+"page": "https://commons.wikimedia.org/wiki/File:%E6%B3%A2%E7%89%B9%E7%8E%8B.jpg"
+},
 "zh:滴妹": {
 "artist": "WebTVAsiaTaiwan",
 "cut": [
@@ -1038,6 +5180,16 @@
 "license": "CC BY 3.0",
 "name": "Crown Du",
 "page": "https://commons.wikimedia.org/wiki/File:WebTVAsia%E3%80%90BIG_SHOT%E7%B6%B2%E8%B7%AF%E7%B4%85%E4%BA%BA%E8%AA%8C%E3%80%91%E5%B0%88%E8%A8%AA_x_%E9%98%BF%E6%BB%B4%E8%8B%B1%E6%96%87_01.png"
+},
+"zh:王志安": {
+"artist": "Jixian Wang",
+"cut": [
+"Wang Zhi'an (journalist).png"
+],
+"file": "wang-zhi-an.webp",
+"license": "CC BY 3.0",
+"name": "Wang Zhi'an",
+"page": "https://commons.wikimedia.org/wiki/File:Wang_Zhi%27an_(journalist).png"
 },
 "zh:笑波子": {
 "artist": "笑波子",
@@ -1069,6 +5221,16 @@
 "name": "Tsai A-Ga",
 "page": "https://commons.wikimedia.org/wiki/File:%E8%94%A1%E9%98%BF%E5%98%8E%E6%8F%AA%E4%BD%A0%E9%80%97%E9%99%A3%E7%8E%A9%E5%8F%B0%E7%81%A3_%E5%8F%B0%E5%8D%97%E6%96%B0%E5%85%89%E4%B8%89%E8%B6%8A%E7%B0%BD%E6%9B%B8%E6%9C%83_20130601.jpg"
 },
+"zh:譚杏藍": {
+"artist": "Hellomonkey1234567",
+"cut": [
+"Hana tam.jpg"
+],
+"file": "hana-tam.webp",
+"license": "CC BY-SA 4.0",
+"name": "Hana Tam",
+"page": "https://commons.wikimedia.org/wiki/File:Hana_tam.jpg"
+},
 "zh:這群人": {
 "artist": "Thewatcher2271",
 "cut": [
@@ -1089,6 +5251,26 @@
 "name": "Ku's Dream",
 "page": "https://commons.wikimedia.org/wiki/File:Ku_at_Hualien_Int%27l_Exchange_Lecture_01_(cropped).jpg"
 },
+"zh:金針菇 (YouTuber)": {
+"artist": "ELLE TAIWAN",
+"cut": [
+"韓勾ㄟ金針菇.jpg"
+],
+"file": "jinzhengu.webp",
+"license": "CC BY 3.0",
+"name": "Jinzhengu",
+"page": "https://commons.wikimedia.org/wiki/File:%E9%9F%93%E5%8B%BE%E3%84%9F%E9%87%91%E9%87%9D%E8%8F%87.jpg"
+},
+"zh:闽南狼PYC": {
+"artist": "Pa Chiung",
+"cut": [
+"Mannam PYC.png"
+],
+"file": "minnan-wolf-pyc.webp",
+"license": "CC BY 3.0",
+"name": "Minnan Wolf PYC",
+"page": "https://commons.wikimedia.org/wiki/File:Mannam_PYC.png"
+},
 "zh:阿滴 (YouTube頻道)": {
 "artist": "臺灣童心創意行動協會（DFC 臺灣）",
 "cut": [
@@ -1108,6 +5290,26 @@
 "license": "CC BY 3.0",
 "name": "A-Shen",
 "page": "https://commons.wikimedia.org/wiki/File:Kouki_in_Vidcon.jpg"
+},
+"zh:陳之漢": {
+"artist": "zh:新北市政府",
+"cut": [
+"拚信心經濟 侯友宜偕同館長陳之漢挺弱勢兒少(cropped).png"
+],
+"file": "holger-chen.webp",
+"license": "Public domain",
+"name": "Holger Chen",
+"page": "https://commons.wikimedia.org/wiki/File:%E6%8B%9A%E4%BF%A1%E5%BF%83%E7%B6%93%E6%BF%9F_%E4%BE%AF%E5%8F%8B%E5%AE%9C%E5%81%95%E5%90%8C%E9%A4%A8%E9%95%B7%E9%99%B3%E4%B9%8B%E6%BC%A2%E6%8C%BA%E5%BC%B1%E5%8B%A2%E5%85%92%E5%B0%91(cropped).png"
+},
+"zh:陳宇鎮": {
+"artist": "LoveTW&amp;CN",
+"cut": [
+"「陳老師來了」YouTube頻道創作者「陳宇鎮」.jpg"
+],
+"file": "chen-yu-chen.webp",
+"license": "CC BY-SA 4.0",
+"name": "Chen Yu-chen",
+"page": "https://commons.wikimedia.org/wiki/File:%E3%80%8C%E9%99%B3%E8%80%81%E5%B8%AB%E4%BE%86%E4%BA%86%E3%80%8DYouTube%E9%A0%BB%E9%81%93%E5%89%B5%E4%BD%9C%E8%80%85%E3%80%8C%E9%99%B3%E5%AE%87%E9%8E%AE%E3%80%8D.jpg"
 },
 "zh:黃氏兄弟": {
 "artist": "Solomon203",

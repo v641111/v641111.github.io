@@ -17,7 +17,7 @@ import json
 import math
 import os
 import sys
-from urllib.parse import quote_plus
+from urllib.parse import quote, quote_plus
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "scripts")]
@@ -64,11 +64,18 @@ def month_views(h):
     return (h[-1][2] - r[2]) / (end - dt.date.fromisoformat(r[0])).days * 30, r[0], h[-1][0]
 
 
+def api_views(h):
+    """Views in 30 days from the daily figures of YouTube's own interface: against the reading nearest 30 days back, at least a week."""
+    end = dt.date.fromisoformat(h[-1][0])
+    old = [(abs(n - 30), n, r) for r in h[:-1] if 7 <= (n := (end - dt.date.fromisoformat(r[0])).days) <= 60 and h[-1][2] > r[2]]
+    return ((h[-1][2] - min(old)[2][2]) / min(old)[1] * 30, min(old)[2][0], h[-1][0]) if old else None
+
+
 def rate(C, typ, land, lang, form):
     """Low and high dollars per thousand views of this channel, Shorts and long videos together."""
     lo, mid, hi = C["rpm"][typ]
     lo, hi = math.sqrt(lo * mid), math.sqrt(mid * hi)
-    f = 1 if lang in ("en", "zh") else next((float(x) for x, v in C["region"].items() if x != "doc" and land in v), 1)
+    f = (1 if typ == "kids" else C["lift"][lang]) if lang in ("en", "zh") else next((float(x) for x, v in C["region"].items() if x != "doc" and land in v), 1)
     a, b = C["format"][form]
     s0, s1 = C["format"]["shorts"]
     return lo * f * (1 - b + b * s0), hi * f * (1 - a + a * s1)
@@ -182,24 +189,31 @@ class Creators(k.Sect):
     # ------------------------------------------------------------ YouTube
     def rows_yt(self):
         R, today = [], dt.date.today()
+        A = {k: h for k, h in self.D.get("api", {}).items() if h and (today - dt.date.fromisoformat(h[-1][0])).days <= 30}      # YouTube's figures may not be shown once they are older than that
         for r in self.C["yt_hand"]:                                      # finance and politics channels without a wiki page, copied by hand with the source
-            if (today - dt.date.fromisoformat(r["d"])).days > OLD:
+            a = A.get("h:" + r["k"])
+            if a:
+                v = api_views(a)
+                r = {k: x for k, x in r.items() if k not in (("per", "n", "mv") if v else ())} | dict(d=a[-1][0], s=a[-1][1])
+            elif "d" not in r or (today - dt.date.fromisoformat(r["d"])).days > OLD:
                 continue
-            lo, hi = rate(self.C, r["t"], r["land"], r["l"], "V")
-            m = (r["mv"], r) if r.get("mv") else None
-            R.append(dict(key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form="V", day=r["d"], subs=r["s"], views=0, m=m, avg=None, hand=r,
-                          lo=m and m[0] / 1000 * lo, hi=m and m[0] / 1000 * hi, url="https://www.youtube.com/" + r["u"] if r["u"] else "https://www.youtube.com/results?search_query=" + quote_plus(r["zh"])))
+            lo, hi = rate(self.C, r["t"], r["land"], r["l"], "L" if a and v else "V")
+            m = v if a and v else (r["mv"], r) if r.get("mv") else None
+            R.append(dict(key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form="V", day=r["d"], subs=r["s"], views=a[-1][2] if a else 0, m=m, avg=None, hand=None if a and (v or not m) else r, api=bool(a),
+                          lo=m and m[0] / 1000 * lo, hi=m and m[0] / 1000 * hi, url="https://www.youtube.com/" + quote(r["u"], safe="@/") if r["u"] else "https://www.youtube.com/results?search_query=" + quote_plus(r["zh"])))
         for w, page, en, zh, typ, land, lang, form in self.C["youtube"]:
             key = f"{w}:{page}"
-            h = self.D["yt"].get(key) or []
+            h, a = self.D["yt"].get(key) or [], A.get(key)
+            if a:
+                h = [x for x in h if x[0] < a[-1][0]] + [a[-1]]
             if not h or (today - dt.date.fromisoformat(h[-1][0])).days > OLD:
                 continue
-            m = month_views(h)
+            m = (a and api_views(a)) or month_views(h)
             y = None if m else self.D.get("since", {}).get(key)
             if y:
                 m = h[-1][2] / max(12, (dt.date.fromisoformat(h[-1][0]) - dt.date(y, 7, 1)).days / 30), y
             lo, hi = rate(self.C, typ, land, lang, form)
-            R.append(dict(key=key, name=zh if self.zh else en, alt=en + " " + zh, typ=typ, land=land, lang=lang, form=form, day=h[-1][0], subs=h[-1][1], views=h[-1][2], m=m, avg=y,
+            R.append(dict(key=key, name=zh if self.zh else en, alt=en + " " + zh, typ=typ, land=land, lang=lang, form=form, day=h[-1][0], subs=h[-1][1], views=h[-1][2], m=m, avg=y, api=bool(a),
                           lo=m[0] / 1000 * lo if m else None, hi=m[0] / 1000 * hi if m else None, url=self.D["url"].get(key) or "https://www.youtube.com/results?search_query=" + quote_plus(en)))
         for r in R:
             r["mid"] = math.sqrt(r["lo"] * r["hi"]) if r["m"] else 0
@@ -223,8 +237,8 @@ class Creators(k.Sect):
             if hand and m:
                 when = T(f"每期 {self.n(hand['per'])} × {hand['n']:g} 期", f"{self.n(hand['per'])} a video × {hand['n']:g}") if "per" in hand else T(f"到 {r['day'][2:7].replace('-', '/')} 一年平均", f"year to {r['day'][2:7].replace('-', '/')}")
             else:
-                when = "" if not m else T(f"{r['avg']} 年至今平均", f"average since {r['avg']}") if r["avg"] else f'{m[1][2:7].replace("-", "/")}–{m[2][2:7].replace("-", "/")}'
-            cells = [str(i + 1), self.who(r["key"], r["name"], f'{tl} · {ll}' if ll else tl, r["url"]), f'{self.n(r["subs"])}<small>' + (f'<a href="{esc(hand["src"])}" target="_blank" rel="noopener">{r["day"]}</a>' if hand else r["day"]) + "</small>",
+                when = "" if not m else T(f"{r['avg']} 年至今平均", f"average since {r['avg']}") if r["avg"] else f'{m[1][5:].replace("-", "/")}–{m[2][5:].replace("-", "/")}' if (dt.date.fromisoformat(m[2]) - dt.date.fromisoformat(m[1])).days < 28 else f'{m[1][2:7].replace("-", "/")}–{m[2][2:7].replace("-", "/")}'
+            cells = [str(i + 1), self.who(r["key"], r["name"], f'{tl} · {ll}' if ll else tl, r["url"]), f'{self.n(r["subs"])}<small>' + (f'<a href="{esc(hand["src"])}" target="_blank" rel="noopener">{r["day"]}</a>' if hand and not r["api"] else r["day"]) + "</small>",
                      f'{self.n(m[0])}<small>{when}</small>' if m else "—", self.n(r["views"]) if r["views"] else "—",
                      f'<b{" class=av" if r["avg"] else ""}>{self.rng(r["lo"], r["hi"])}</b><small>{T("一年约 ", "a year: ")}{self.rng(r["lo"] * 12, r["hi"] * 12)}</small>' if m else "—"]
             a = f'data-z="{r["lang"]}" data-t="{r["typ"]}" data-q="{esc((r["alt"] + " " + tl + " " + " ".join(LAND[r["land"]])).lower())}" data-i="{r["mid"]:.4g}" data-s="{r["subs"]}" data-m="{m[0] if m else 0:.0f}" data-v="{r["views"]}"'
@@ -243,18 +257,18 @@ class Creators(k.Sect):
         for t, (lo, mid, hi) in C["rpm"].items():
             if t in dict(types):
                 names.setdefault((lo, mid, hi), []).append(TYPE[t][0 if self.zh else 1])
-        rp = [[T("、", ", ").join(v), f"${math.sqrt(a * b):.2f}–${math.sqrt(b * c):.2f}"] for (a, b, c), v in sorted(names.items(), key=lambda x: -x[0][1])]
+        rp = [[T("、", ", ").join(v), "${:.2f}–${:.2f}".format(*rate(C, next(t for t in C["rpm"] if tuple(C["rpm"][t]) == (a, b, c)), "US", "en", "V"))] for (a, b, c), v in sorted(names.items(), key=lambda x: -x[0][1])]
         chk = C["check"]
         lt = rate(C, "tech", "CA", "en", "L")
         h += self.two((T("收入怎么算", "How income is worked out"),
-                       "<p>" + T("月收入 = 近期每月播放 × 千次播放收入。千次播放收入按内容类型取，已扣掉 YouTube 的分成；拉美、土耳其、东南亚和印度的频道再按当地广告价打折；短视频只按长视频的 3% 到 14% 算。",
-                                 "Income = views a month × the rate for a thousand views. The rate depends on the kind of channel and is after YouTube’s cut. Channels in Latin America, Turkey, South-East Asia and India get a discount for local ad prices, and Shorts count at 3% to 14% of the long-video rate.") + "</p><p>"
+                       "<p>" + T("月收入 = 近期每月播放 × 千次播放收入。千次播放收入按内容类型取，已扣掉 YouTube 的分成；拉美、土耳其、东南亚和印度的频道按当地广告价打折；短视频只按长视频的 1.5% 到 5% 算。赞助、带货、会员和打赏都不在内，所以总收入会更高。",
+                                 "Income = views a month × the rate for a thousand views. The rate depends on the kind of channel and is after YouTube’s cut. Channels in Latin America, Turkey, South-East Asia and India get a discount for local ad prices, and Shorts count at 1.5% to 5% of the long-video rate. Sponsors, merchandise, memberships and tips are not included, so a creator’s total income is higher.") + "</p><p>"
                        + T("近期每月播放 = 两个日期的总播放量之差，折成 30 天，日期写在数字下面。没有维基页的频道，多为财经和时政，用名录里过去 12 个月的长视频播放，或每期平均播放乘以每月更新期数，点日期看出处。只有一次读数的频道用开播以来的平均数，收入用灰字，排在后面。一个频道的真实收入落在区间外是正常的。",
                            "Views a month = the difference between two dated totals, scaled to 30 days; the dates are under the figure. Channels without a Wikipedia page, mostly finance and politics, use a directory’s long-video views of the last 12 months, or average views a video times videos a month; the date links to the source. A channel with one reading so far gets its average since it started; its income is in grey and ranked below the others. A channel’s real income can well fall outside its range.") + "</p><p>"
                        + T(f"验证：Linus Tech Tips 自己公开过，播放最高时每月约 6,000 万次、广告收入 12 万到 15 万美元；用同样的算法是 {self.rng(6e4 * lt[0], 6e4 * lt[1])}。",
                            f"A check: Linus Tech Tips said that at its peak it had about 60 million views a month and $120,000 to $150,000 of ad income; the same sum gives {self.rng(6e4 * lt[0], 6e4 * lt[1])}.") + "</p>"),
                       (T("每千次长视频播放的收入", "Income per thousand long-video views"),
-                       k.table([T("类型", "Kind"), T("用到的区间", "Range used")], rp) + f'<p class="nt">{T("依据 ", "Based on ")}<a href="{C["rpm_src"][1]}" target="_blank" rel="noopener">{T("AIR Media-Tech 300 个频道的后台数据", "studio data of 300 channels, AIR Media-Tech")}</a>{T("（2025 年 5 月到 2026 年 5 月），取中位数上下。", " (May 2025 to May 2026), around the median.")}</p>'))
+                       k.table([T("类型", "Kind"), T("英文和中文频道", "English and Chinese channels")], rp) + f'<p class="nt">{T("依据 ", "Based on ")}<a href="{C["rpm_src"][1]}" target="_blank" rel="noopener">{T("AIR Media-Tech 300 个频道的后台数据", "studio data of 300 channels, AIR Media-Tech")}</a>{T("（2025 年 5 月到 2026 年 5 月），取中位数上下。", " (May 2025 to May 2026), around the median.")}{T("财经类和英文、中文频道的水平按 ", " Finance, and the level of English and Chinese channels, follow ")}<a href="{C["rpm_src2"][1]}" target="_blank" rel="noopener">{T("VIDIO 收集的博主公开收入", "the creator disclosures collected by VIDIO")}</a>{T("（2026 年 11 月）和中文博主公开的后台数据校准：约为全球平均的 1.8 倍，儿童频道除外。", " (November 2026) and Chinese creators’ own studio figures: about 1.8 times the world average, children’s channels aside.")}</p>'))
         h += k.sec(T("公开过的收入", "Income that has been made public"), T("博主自己说的，和媒体估算的全部收入。和上面的估算不是一回事：全部收入包括公司、赞助和带货。", "What creators said themselves, and what the press estimates for all their businesses together, which is a different thing from the YouTube income above."), self.disclosed(C["disclosed_yt"]))
         qas = [(T("YouTube 上收入最高的博主是谁？", "Which YouTube creator earns the most?"),
                 T(f"按播放量估算，{top['name']} 的 YouTube 分成最高，每月约 {self.rng(top['lo'], top['hi'])}（{top['day']} 的数据）。算上公司和赞助，福布斯估算 MrBeast 一年总收入约 3 亿美元，也是第一。",
@@ -264,8 +278,10 @@ class Creators(k.Sect):
                (T("粉丝最多和播放最多的是谁？", "Who has the most subscribers and views?"),
                 T(f"粉丝最多的是 {big['name']}，{self.n(big['subs'])}。近期每月播放最多的是 {tv['name']}，约 {self.n(tv['m'][0])} 次。", f"{big['name']} has the most subscribers, {self.n(big['subs'])}. {tv['name']} has the most views lately, about {self.n(tv['m'][0])} a month.")),
                (T("一百万播放能赚多少？", "What do a million views pay?"),
-                T("长视频中位数约 2,300 美元，儿童内容约 330 美元，教学类可以到 1 万美元；短视频一般只有几十到几百美元。", "About $2,300 for long videos at the median, around $330 for children’s videos and up to $10,000 for teaching; Shorts usually pay tens to a few hundred dollars."))]
+                T("长视频全球中位数约 2,300 美元，英文频道约 4,200 美元；中文财经和知识类博主公开过的在 3,000 到 13,000 美元之间；儿童内容约 330 美元；短视频一般只有几十到一百多美元。", "About $2,300 for long videos at the world median and $4,200 for English-language channels; Chinese finance and education creators have shown $3,000 to $13,000; children’s videos pay around $330, and Shorts usually tens of dollars to a little over a hundred."))]
         note = T("粉丝和播放量来自维基百科各博主页面（CC BY-SA 4.0）；没有维基页的来自 Streamforge、添达目录、中美舆论观察和 OrbitVibe。不收在任政界人物、政党、电视台、报社、唱片公司和影视明星。", "Subscribers and views from the creators’ Wikipedia pages (CC BY-SA 4.0); for channels without one, from Streamforge, Timway, ttn456.com and OrbitVibe. Politicians in office, parties, broadcasters, newspapers, record labels and film stars are not listed.")
+        if any(r["api"] for r in R):
+            note = T("粉丝和播放量每天从 YouTube 官方接口更新，个别频道来自维基百科（CC BY-SA 4.0）或公开名录。收入、分类和排名由珍兴资本估算，不是 YouTube 的数据，也未经 Google 认可。不收在任政界人物、政党、电视台、报社、唱片公司和影视明星。", "Subscribers and views come daily from YouTube API Services, for a few channels from Wikipedia (CC BY-SA 4.0) or published directories. Income, kinds and ranks are ZX Capital’s own estimates; they are not YouTube data and are not approved by Google. Politicians in office, parties, broadcasters, newspapers, record labels and film stars are not listed.")
         h += k.faq(qas, self.zh) + k.foot(note, [(BASE + "x.html", T("X 博主收入排行", "X creators")), ("/industry/", T("行业研究", "Industry research"))], self.zh).replace("</section>", self.credits([r["key"] for r in R]) + "</section>")
         return self.write(BASE, T("YouTube 博主收入排行：粉丝、播放量和估算月收入，含中文区", "YouTube creator income ranking: subscribers, views, estimated earnings"),
                           T(f"{len(R)} 个 YouTube 频道的收入排行：粉丝数、近期每月播放和估算月收入，可按财经、时政、科技等类别看，也可单看中文区 {len(tz)} 个频道。第一名 {top['name']} 估算每月 {self.rng(top['lo'], top['hi'])}。数据到 {self.asof}。",
