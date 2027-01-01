@@ -16,7 +16,9 @@ import gen_home as gh  # noqa: E402
 import zx_ui  # noqa: E402
 sys.argv = _argv
 g = gh.g
-DATE = ("2026 年 12 月 26 日", "December 26, 2026")
+DATE = ("2026 年 12 月 31 日", "December 31, 2026")
+YT = "https://www.youtube.com/t/terms"
+GP = "https://policies.google.com/privacy"
 GA = "https://policies.google.com/technologies/partner-sites"
 CF = "https://www.cloudflare.com/privacypolicy/"
 ZO = "https://www.zoho.com/privacy.html"
@@ -49,6 +51,8 @@ ZH = [
     ("为网站提供服务的公司", [f"网站放在 GitHub Pages 上，访问经过 Cloudflare。它们为了传送网页和防范攻击，会处理你的 IP 地址和浏览器信息，见 {ext(GH, 'GitHub')} 和 {ext(CF, 'Cloudflare')} 的隐私说明。",
                      "页面字体来自 Google Fonts。实时行情和地图由你的浏览器直接向数据方读取，例如腾讯财经、Hyperliquid、Coinbase、DefiLlama、Gold API 和 OpenFreeMap，它们也会看到你的 IP 地址。",
                      "页面上有通往亚马逊、微信公众号等网站的链接。点过去之后，按那些网站自己的隐私规则处理。"]),
+    ("YouTube 数据", ["<a href=\"/zh/industry/creators/\">自媒体</a>板块用 YouTube 的官方接口（YouTube API Services）查找公开频道。我们的服务器每天查一次频道的名称、简介、地区、粉丝数和最近上传时间，不涉及你的任何信息，也不会读取你的 YouTube 账号。",
+                   f"频道名称和网址每天更新，频道删除后我们也会删掉。YouTube 的内容和数据适用 {ext(YT, 'YouTube 服务条款')}和{ext(GP, '谷歌隐私权政策')}。"]),
     ("儿童", ["本站面向成年读者，不会有意收集 13 岁以下儿童的个人信息。"]),
     ("更改和联系", ["做法有变化时，我们会改这一页和上面的日期。有疑问，请到<a href=\"/zh/contact.html\">联系我们</a>留言或发邮件。"]),
 ]
@@ -74,6 +78,8 @@ EN = [
     ("Companies that help run the site", [f"The site is hosted on GitHub Pages and delivered through Cloudflare. They process your IP address and browser details to deliver pages and stop attacks; see the privacy statements of {ext(GH, 'GitHub')} and {ext(CF, 'Cloudflare')}.",
                                           "Fonts come from Google Fonts. For live prices and maps, your browser asks the provider directly, for example Tencent Finance, Hyperliquid, Coinbase, DefiLlama, Gold API and OpenFreeMap, so they also see your IP address.",
                                           "Pages link to other sites such as Amazon and WeChat. Once you follow a link, that site’s own privacy rules apply."]),
+    ("YouTube data", ["The <a href=\"/industry/creators/\">creators</a> section uses YouTube API Services to find public channels. Once a day our server looks up channel names, descriptions, regions, subscriber counts and the time of recent uploads. None of this involves your information, and we never read your YouTube account.",
+                      f"Channel names and addresses are renewed daily and removed when a channel is gone. YouTube content and data are subject to the {ext(YT, 'YouTube Terms of Service')} and the {ext(GP, 'Google Privacy Policy')}."]),
     ("Children", ["The site is written for adults and does not knowingly collect personal information from children under 13."]),
     ("Changes and contact", ["If our practices change, we will update this page and the date above. For questions, please use the <a href=\"/contact.html\">contact page</a>."]),
 ]

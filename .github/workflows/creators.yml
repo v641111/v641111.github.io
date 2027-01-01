@@ -1,0 +1,37 @@
+name: Find YouTube channels
+
+# Runs the YouTube part of scripts/update_creators.py at once, by hand. Every day it is done by
+# the long-lived job in industry.yml; whichever comes first that day does the work, the other skips it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: creators
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ask YouTube
+        env:
+          PYTHONIOENCODING: utf-8
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python scripts/update_creators.py --youtube
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/creators.json
+          git diff --quiet --staged && exit 0
+          git commit -q -m "data: YouTube channels found"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

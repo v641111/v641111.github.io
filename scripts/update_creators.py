@@ -286,17 +286,21 @@ def main():
         with open(OUT, encoding="utf-8") as f:
             D = json.load(f)
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
-    if D.get("read") == today and "--force" not in sys.argv:
-        return print("creators: already read today")
-    if C["yt_api"] != "off" and (key := os.environ.get("YT_API_KEY", "").strip()):
+    force, only = "--force" in sys.argv, "--youtube" in sys.argv          # --youtube: YouTube's interface alone (.github/workflows/creators.yml)
+    key = C["yt_api"] != "off" and os.environ.get("YT_API_KEY", "").strip()
+    if key and (force or D.get("asked") != today):                       # once a day, apart from the wikis: the key may come later in the day
         try:
             youtube_api(C, D, key)
+            D["asked"] = today
         except (SystemExit, KeyError, ValueError) as e:                  # the page keeps the last figures, and the wikis are still read
-            print("creators:", e)
-    youtube(C, D)
-    wikidata(C, D)
-    x(C, D)
-    D["read"] = today
+            print("creators:", repr(e))
+    elif only or D.get("read") == today and not force:
+        return print("creators: nothing to do", "(no key)" if only and not key else "(already read today)")
+    if not only and (force or D.get("read") != today):
+        youtube(C, D)
+        wikidata(C, D)
+        x(C, D)
+        D["read"] = today
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(D, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     print("creators:", sum(bool(v) for v in D["yt"].values()), "channels,", len(D["x"]), "X accounts")
