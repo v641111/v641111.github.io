@@ -1,7 +1,8 @@
 name: Build blog
 
 # A new or edited post in content/blog/ is all it takes: this builds the post
-# pages, the list, RSS, llms.txt and the sitemap entries, commits them, and
+# pages, the list, RSS, llms.txt, the sitemap entries and the homepage's blog
+# block, commits them, and
 # tells Bing & co. through IndexNow.
 on:
   push:
@@ -11,6 +12,7 @@ on:
       - 'assets/blog/**'
       - 'scripts/gen_blog.py'
       - 'scripts/blog_ui.py'
+      - 'assets/zx/blog.*'
   workflow_dispatch:
 
 permissions:
@@ -38,7 +40,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A zh/blog blog llms.txt sitemap.xml
+          git add -A zh/blog blog llms.txt sitemap.xml zh/index.html
           if git diff --quiet --staged; then echo "No changes."; exit 0; fi
           git commit -q -m "blog: rebuild ($(date -u +%Y-%m-%d))"
           # a file left changed but not added makes the rebase refuse to start, and the

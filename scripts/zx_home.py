@@ -158,6 +158,7 @@ def page_data():
 
 
 def body(zh, g, esc):
+    import blog_ui
     import site_menu
     T = lambda a, b: a if zh else b  # noqa: E731
     p = "/zh" if zh else ""
@@ -193,7 +194,7 @@ def body(zh, g, esc):
  </div>
  <canvas id="globe" role="img" aria-label="{T("可拖动的地球，明暗分界是此刻真实的昼夜，光柱标出全球 13 个市场的涨跌", "A globe you can drag. Its light and dark sides are the real day and night; beams mark the moves of 13 markets")}"></canvas>
 </header>
-
+{blog_ui.home_block() if zh else ""}
 <section id="relay">
  <h2>{T("24 小时，市场在接力", "Somewhere, a market is always open")}</h2>
  <p class="sub">{T("从悉尼开盘到纽约收盘，按开盘先后排列。横轴是北京时间，每条线只画在它交易的时段。蓝线是现在，蓝线右边颜色较淡的是上一轮走势。", "From the Sydney open to the New York close, in order of opening. Times are New York time, and each line is drawn only while that market trades. The blue line is now; the fainter lines to its right are from the session before.")}</p>
@@ -255,7 +256,7 @@ def render(lang, title, desc, path, ld):
     i, r = 0 if zh else 1, _D["ret"]
     d = dict(_D, heat=[[h[0], h[1][i], *h[2:]] for h in _D["heat"]],
              ret=dict(r, rows=[[x[0], x[1][i], x[2], gen_returns_link(x[3], "/zh" if zh else ""), *x[4:]] for x in r["rows"]]))
-    zx_ui.page(lang, title, desc, path, body(zh, zx_ui.g, zx_ui.esc), "home", d, ld=ld, extra_js=("home-data.js", "rank.js"), links=False, css=("rank.css",))
+    zx_ui.page(lang, title, desc, path, body(zh, zx_ui.g, zx_ui.esc), "home", d, ld=ld, extra_js=("home-data.js", "rank.js"), links=False, css=("rank.css", *(("blog.css",) if zh else ())))
 
 
 if __name__ == "__main__":

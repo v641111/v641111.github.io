@@ -13,7 +13,8 @@ Write a post as content/blog/2026-12-08-some-slug.md:
 Optional front-matter keys: slug (defaults to the file name without the
 date), updated (YYYY-MM-DD), draft: true (skipped). Files whose names start
 with "_" are skipped. Put images in assets/blog/ and link them as
-/assets/blog/name.png.
+/assets/blog/name.png. `cover: /assets/blog/name.jpg` is the picture on the
+list, the homepage and shared links (scripts/blog_cover.py draws one).
 
     python scripts/gen_blog.py
 """
@@ -42,47 +43,21 @@ DOMAIN = "https://zxcapitalgroup.com"
 QR = "https://zxcapitalgroup.com/assets/wechat-qr.png"
 
 
-def front(text):
-    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
-    if not m:
-        return {}, text
-    meta = {}
-    for line in m.group(1).splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            meta[k.strip().lower()] = v.strip().strip('"').strip("'")
-    return meta, text[m.end():]
-
-
 def load():
+    """The posts with their text turned into HTML, newest first."""
     posts = []
-    if not os.path.isdir(SRC):
-        return posts
-    for fn in sorted(os.listdir(SRC)):
-        if not fn.endswith(".md") or fn.startswith("_") or fn.lower() == "readme.md":
-            continue
-        with open(os.path.join(SRC, fn), encoding="utf-8") as fh:
-            meta, body = front(fh.read())
-        if meta.get("draft", "").lower() in ("true", "yes", "1"):
-            continue
-        m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)\.md$", fn)
-        date = meta.get("date") or (m.group(1) if m else None)
-        if not date or not meta.get("title"):
-            print(f"skip {fn}: needs a title and a date")
-            continue
-        slug = meta.get("slug") or (m.group(2) if m else fn[:-3])
-        slug = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-")
+    for f in ui.files():
+        meta = f["meta"]
         md = markdown.Markdown(extensions=["extra", "toc", "sane_lists"],
                                extension_configs={"toc": {"slugify": _slug, "toc_depth": "2-3"}})
-        body_html = md.convert(body)
-        tags = [t.strip() for t in re.split(r"[,，、]", meta.get("tags", "").strip("[]")) if t.strip()]
+        body_html = md.convert(f["body"])
+        # two-column tables turn into a plain list on phones
+        body_html = re.sub(r"<table>(?=\s*<thead>\s*<tr>\s*(?:<th[^>]*>[^<]*</th>\s*){2}</tr>)", '<table class="w2">', body_html)
         text = re.sub(r"<[^>]+>", "", body_html)
         cjk = len(re.findall(r"[一-鿿]", text))
         words = len(re.findall(r"[A-Za-z0-9]+", text))
-        posts.append(dict(file=fn, slug=slug, title=meta["title"], date=date, updated=meta.get("updated") or date,
-                          summary=meta.get("summary") or text.strip()[:110], tags=tags, html=body_html,
+        posts.append(dict(f, updated=meta.get("updated") or f["date"], summary=f["summary"] or text.strip()[:110], html=body_html,
                           toc=md.toc_tokens, minutes=max(1, math.ceil(cjk / 450 + words / 220))))
-    posts.sort(key=lambda p: (p["date"], p["file"]), reverse=True)
     return posts
 
 
@@ -91,95 +66,70 @@ def _slug(value, sep):
     return s or "s"
 
 
-def zh_only(h):
-    """These pages exist only in Chinese: drop the English alternates."""
-    h = re.sub(r'<link rel="alternate" hreflang="(en|x-default)"[^>]*>\n?', "", h)
-    return h
+RSS = f'<link rel="alternate" type="application/rss+xml" title="珍兴资本博客" href="{DOMAIN}/zh/blog/feed.xml">'
 
 
-def shell(title, desc, path, extra_head=""):
-    h = gh.shell("zh", title, desc[:155], path, "/blog/")
-    h = zh_only(h).replace("</head>", f"<style>{ui.CSS}</style>{extra_head}</head>")
-    return h + '<div class="hx bl">'
-
-
-def finish(h, ld, path):
-    h += "</div>"
-    h = gh.close(h, "zh", ld)
-    h = h.replace("</body>", f"<script>{ui.JS}</script></body>")
-    return zx_ui.reskin(h, "zh", path, None, css=("text.css",), other="/")
-
-
-def meta_line(p, date=True):
-    t = "".join(f'<span class="t">{esc(x)}</span>' for x in p["tags"])
-    d = f'<time datetime="{p["date"]}">{p["date"]}</time><span>·</span>' if date else ""
-    return f'<div class="bmeta">{d}<span>约 {p["minutes"]} 分钟</span>{t}</div>'
+def write(title, desc, path, body, ld, head="", image=None):
+    """One page in the site's design; `head` and the post's own share picture go in afterwards."""
+    zx_ui.page("zh", title, desc[:155], path, body, "blog", {}, "/blog/", ld=ld, other="/")
+    f = os.path.join(ROOT, path.strip("/") + ("" if path.endswith(".html") else "/index.html"))
+    with open(f, encoding="utf-8") as fh:
+        h = fh.read()
+    if image:
+        h = h.replace('og:type" content="website"', 'og:type" content="article"')
+        h = re.sub(r'(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*', lambda m: m[1] + DOMAIN + image, h)
+        h = h.replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="720"')
+    with open(f, "w", encoding="utf-8") as fh:
+        fh.write(h.replace("</head>", head + "</head>", 1))
 
 
 def follow():
-    return ('<div class="bfollow"><img src="' + QR + '" alt="微信公众号「珍兴资本」二维码" loading="lazy">'
+    return ('<div class="fo"><img src="' + QR + '" alt="微信公众号「珍兴资本」二维码" width="92" height="92" loading="lazy">'
             '<div><b>关注公众号「珍兴资本」</b><p>美股每日复盘、港股打新分析第一时间推送。网站上的数据工具：'
-            '<a href="/zh/hk/ipo/">港股打新日历</a> · <a href="/zh/valuation/">美股估值看板</a> · <a href="/zh/calculator/">投资工具</a></p></div></div>')
+            '<a href="/zh/hk/ipo/">港股打新日历</a>、<a href="/zh/valuation/">美股估值看板</a>、<a href="/zh/calculator/">投资工具</a>。</p></div></div>')
 
 
 def toc_html(tokens):
-    items = []
-    for t in tokens:
-        items.append(f'<a href="#{t["id"]}">{esc(html.unescape(t["name"]))}</a>')
-        for c in t.get("children", []):
-            items.append(f'<a class="l3" href="#{c["id"]}">{esc(html.unescape(c["name"]))}</a>')
-    return ('<nav class="btoc"><b>目录</b>' + "".join(items) + "</nav>") if len(items) >= 3 else '<div></div>'
+    items = [f'<a href="#{t["id"]}">{esc(html.unescape(t["name"]))}</a>' for t in tokens]
+    return ('<nav class="toc" aria-label="目录"><b>目录</b>' + "".join(items) + "</nav>") if len(items) >= 3 else ""
 
 
-def post_page(p, prev, nxt):
+def post_page(p, more):
     path = f"/zh/blog/{p['slug']}.html"
-    head = (f'<meta property="article:published_time" content="{p["date"]}">'
-            f'<link rel="alternate" type="application/rss+xml" title="珍兴资本博客" href="{DOMAIN}/zh/blog/feed.xml">')
-    h = shell(f"{p['title']} | 珍兴资本博客", p["summary"], path, head).replace('og:type" content="website"', 'og:type" content="article"')
-    bc = '<a href="/zh/">首页</a> <span>/</span> <a href="/zh/blog/">博客</a>'
-    h += (f'<div class="bwrap"><article class="bart"><div class="bc" style="margin:26px 0 0">{bc}</div>'
-          f'<h1>{esc(p["title"])}</h1>{meta_line(p)}<div class="prose">{p["html"]}</div>')
-    nav = ""
-    if nxt or prev:
-        nav = '<div class="bnext">' + (f'<a href="/zh/blog/{nxt["slug"]}.html"><small>← 较新</small><span>{esc(nxt["title"])}</span></a>' if nxt else "<div></div>")
-        nav += (f'<a class="r" href="/zh/blog/{prev["slug"]}.html"><small>较早 →</small><span>{esc(prev["title"])}</span></a>' if prev else "<div></div>") + "</div>"
-    h += follow() + nav + "</article>" + toc_html(p["toc"]) + "</div>"
-    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["summary"],
+    upd = f'<span>{ui.day(p["updated"])}更新</span>' if p["updated"] != p["date"] else ""
+    h = (f'<header class="ah"><div><div class="bc"><a href="/zh/">首页</a> / <a href="/zh/blog/">博客</a></div><h1>{esc(p["title"])}</h1>'
+         f'<p class="su">{esc(p["summary"])}</p><div class="me"><time datetime="{p["date"]}">{ui.day(p["date"])}</time>{upd}<span>约 {p["minutes"]} 分钟读完</span>'
+         + "".join(f"<i>{esc(t)}</i>" for t in p["tags"]) + f'</div></div><div class="im"><img src="{p["cover"]}" alt="" width="1280" height="720" fetchpriority="high"></div></header>'
+         f'<div class="ab"><article><div class="pr">{p["html"]}</div>{follow()}</article>{toc_html(p["toc"])}</div>')
+    if more:
+        h += (f'<section class="nx"><h2>接着读</h2><div class="pcs{" two" if len(more) == 2 else ""}">'
+              + "".join(ui.card(x, tag="h3") for x in more) + "</div></section>")
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["summary"], "image": DOMAIN + p["cover"],
           "datePublished": p["date"], "dateModified": p["updated"], "inLanguage": "zh-CN", "url": DOMAIN + path,
           "mainEntityOfPage": DOMAIN + path, "keywords": ", ".join(p["tags"]),
           "author": {"@type": "Organization", "name": "珍兴资本 ZX Capital", "url": DOMAIN + "/zh/"},
           "publisher": {"@type": "Organization", "name": "珍兴资本 ZX Capital",
                         "logo": {"@type": "ImageObject", "url": DOMAIN + "/apple-touch-icon.png"}}}
-    g.page(path.lstrip("/"), finish(h, ld, path))
+    write(f"{p['title']} | 珍兴资本博客", p["summary"], path, h, ld, f'<meta property="article:published_time" content="{p["date"]}">' + RSS, p["cover"])
     return path
 
 
 def index_page(posts):
     path = "/zh/blog/"
-    lede = "市场观察、港股打新复盘、投资方法与工具用法。每篇都写明数据的来源和时点。"
-    head = f'<link rel="alternate" type="application/rss+xml" title="珍兴资本博客" href="{DOMAIN}/zh/blog/feed.xml">'
-    h = shell("博客 | 珍兴资本 ZX Capital", lede, path, head)
-    n = len(posts)
-    h += (f'<header class="hub-h"><div class="bc" style="margin:0"><a href="/zh/">首页</a> <span>/</span> '
-          f'<span style="color:var(--t)">博客</span></div><h1>博客</h1><p>{lede}</p>'
-          f'<div class="meta">{"共 " + str(n) + " 篇" if n else "即将开始更新"} · <a href="/zh/blog/feed.xml" style="color:#94a3b8">RSS 订阅</a></div></header>')
-    if posts:
-        tags = sorted({t for p in posts for t in p["tags"]}, key=lambda t: -sum(t in p["tags"] for p in posts))
-        if tags:
-            h += '<div class="btags"><button type="button" class="on" data-t="">全部</button>' + "".join(
-                f'<button type="button" data-t="{esc(t)}">{esc(t)}</button>' for t in tags) + "</div>"
-        h += '<div class="bposts">' + "".join(
-            f'<a class="bcard" href="/zh/blog/{p["slug"]}.html" data-tags="{esc("|".join(p["tags"]))}"><time datetime="{p["date"]}">{p["date"]}</time>'
-            f'<div><h2>{esc(p["title"])}</h2><p>{esc(p["summary"])}</p>{meta_line(p, False)}</div></a>' for p in posts) + "</div>"
-    else:
-        h += ('<div class="bempty"><b>第一篇文章即将上线</b>这里会发布市场观察、港股打新复盘和投资方法。<br>'
-              '想第一时间看到，可以先关注公众号「珍兴资本」。</div>')
-    h += follow()
+    lede = "市场观察、港股打新复盘和投资方法，数据写明来源和日期。"
+    n = {t: sum(t in p["tags"] for p in posts) for p in posts for t in p["tags"]}
+    tags = sorted((t for t in n if n[t] > 1), key=lambda t: -n[t])[:12]   # a tag used once filters nothing
+    bar = ""
+    if tags:
+        bar = '<div class="bt"><button type="button" class="on" data-t="" aria-pressed="true">全部</button>' + "".join(
+            f'<button type="button" data-t="{esc(t)}" aria-pressed="false">{esc(t)}</button>' for t in tags) + "</div>"
+    h = (f'<header class="bh"><div class="r"><div><h1>博客</h1><p class="sub">{lede}</p></div><a class="rss" href="/zh/blog/feed.xml">RSS 订阅</a></div>{bar}</header>'
+         f'<div class="bl"><div class="pcs{" two" if len(posts) == 3 else ""}">' + "".join(ui.card(p, big=i == 0) for i, p in enumerate(posts)) + f"</div>{follow()}</div>")
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "珍兴资本博客", "description": lede,
           "url": DOMAIN + path, "inLanguage": "zh-CN",
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
                         "url": f"{DOMAIN}/zh/blog/{p['slug']}.html"} for p in posts[:30]]}
-    g.page("zh/blog/index.html", finish(h, ld, path))
+    write("博客 | 珍兴资本 ZX Capital", lede, path, h, ld, RSS)
     return path
 
 
@@ -440,8 +390,8 @@ def main():
     g.OUT = ROOT
     posts = load()
     made = [index_page(posts)]
-    for i, p in enumerate(posts):
-        made.append(post_page(p, posts[i + 1] if i + 1 < len(posts) else None, posts[i - 1] if i else None))
+    for p in posts:   # below each: the three others that share most tags, newest first among equals
+        made.append(post_page(p, sorted((x for x in posts if x is not p), key=lambda x: -len(set(x["tags"]) & set(p["tags"])))[:3]))
     # remove pages of posts that were deleted or renamed
     keep = {f"{p['slug']}.html" for p in posts} | {"index.html", "feed.xml"}
     for d in (OUT, os.path.join(ROOT, "blog")):
@@ -453,6 +403,7 @@ def main():
     feed(posts)
     sitemap(posts)
     llms(posts)
+    ui.patch_home()
     print(f"{len(posts)} posts; wrote {len(made)} pages, feed.xml, llms.txt, sitemap entries")
 
 

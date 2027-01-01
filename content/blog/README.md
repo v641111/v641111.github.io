@@ -17,11 +17,15 @@ tags: 港股打新, 美股
 ---
 ```
 
-可选：`updated: 2026-12-10`（修改日期）、`draft: true`（先不发布）、`slug: xxx`（覆盖文件名里的短名）。
+最新三篇会自动出现在中文首页。
+
+可选：`cover: /assets/blog/xxx.jpg`（封面，16:9；不写就按标签自动配一张，`python scripts/blog_cover.py` 可以画新的）、`updated: 2026-12-10`（修改日期）、`draft: true`（先不发布）、`slug: xxx`（覆盖文件名里的短名）。
 
 ## 正文
 
 普通 Markdown：`## 小标题`（三个以上会自动生成右侧目录）、`**加粗**`、`[链接](https://...)`、`> 引用`、表格、列表都可以。
+
+文末来源用脚注：正文写 `[^1]`，最后写 `[^1]: 来源名，[标题](https://...)`。要突出几个数字，照 `2027-01-01-ai-security-daily.md` 里的 `<div class="nums">` 写。
 
 图片放到网站的 `assets/blog/` 文件夹，正文里写 `![说明](/assets/blog/图片名.png)`。
 
