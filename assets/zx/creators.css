@@ -25,10 +25,10 @@ span.fc::before{content:attr(data-l)}span.fc{display:grid;place-items:center;fon
 .crs{margin-top:14px;font-size:var(--s1);color:var(--dim)}.crs summary{cursor:pointer}.crs p{margin-top:8px;line-height:1.7;max-width:none}.crs a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){
  /* a phone shows the figure the list is sorted by, and the income */
- .crt .ks,.crt .km,.crt .kv{display:none}.crt[data-by=s] .ks,.crt[data-by=m] .km,.crt[data-by=v] .kv{display:table-cell}
+ .crt .ks,.crt .kgn,.crt .km,.crt .krt,.crt .kv{display:none}.crt[data-by=g] .kgn,.crt[data-by=r] .krt,.crt[data-by=s] .ks,.crt[data-by=m] .km,.crt[data-by=v] .kv{display:table-cell}
  .cb{gap:10px 14px}.cb .sg{width:100%}.cb .sg button{flex:1}.cb label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cb label{flex:0 1 44%;min-width:0;position:relative}.cb select{min-width:0;width:100%}.cb input{flex:1 1 0}.ct0{display:none}
  .crt td:first-child{width:1.7em;font-size:var(--s1)}.crt td.l{min-width:0;gap:8px;padding-left:2px}.crt td.l>div{min-width:0}.fc{width:32px;height:32px}span.fc{font-size:15px}
  .crt td.l a{font-size:var(--s2)}.crt td b{font-size:var(--s2)}.crt td:nth-child(n+3),.crt th:nth-child(n+3){padding-left:8px}.crt td b+small{display:none}
- .crt{table-layout:fixed}.crt th:first-child{width:20px}.crt th.ks,.crt th.km,.crt th.kv{width:76px}.crt th:last-child{width:106px}
+ .crt{table-layout:fixed}.crt th:first-child{width:20px}.crt th.ks,.crt th.kgn,.crt th.km,.crt th.krt,.crt th.kv{width:76px}.crt th:last-child{width:106px}
  .crt th{white-space:normal;vertical-align:bottom}.crt td.l small{overflow-wrap:break-word}.crt td:last-child small{white-space:normal}.kd{gap:6px}.kd button{padding:4px 11px;min-height:34px;font-size:13px}.kf td:nth-child(2),.kf th:nth-child(2){display:none}.kf td:nth-child(n+3){font-size:13px}.kf td span{line-height:1.45;margin-bottom:8px}.kf i{display:block;margin:0}.creators .ph h1{font-size:34px}
 }

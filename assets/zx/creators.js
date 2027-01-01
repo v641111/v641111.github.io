@@ -2,10 +2,11 @@
    The address remembers the choice: #biz, #zh, #zh-biz. */
 (function(){
 var T=Z.T,tb=Z.$('rk'),B=tb.tBodies[0],R=[].slice.call(B.rows),by=Z.$('by'),kd=Z.$('kd'),zn=Z.$('zone'),q=Z.$('q'),more=Z.$('more'),zone='',kind='',N=50,top=N;
+function val(r,k){var v=r.dataset[k];return v===undefined?-1e12:+v}   /* no figure: last */
 function draw(){
  var k=by.value,s=q.value.trim().toLowerCase(),n=0,has={};
  var L=R.filter(function(r){var d=r.dataset;if(zone&&d.z!==zone||s&&d.q.indexOf(s)<0)return false;has[d.t]=(has[d.t]||0)+1;return !kind||d.t===kind});
- L.sort(function(a,b){return b.dataset[k]-a.dataset[k]||b.dataset.s-a.dataset.s});
+ L.sort(function(a,b){return val(b,k)-val(a,k)||b.dataset.s-a.dataset.s});
  R.forEach(function(r){r.hidden=true});
  L.forEach(function(r){n++;r.cells[0].textContent=n;r.hidden=n>top;B.appendChild(r)});
  tb.classList.toggle('nom',!L.some(function(r){return +r.dataset.m}));   /* no one here has the figure: no empty column */

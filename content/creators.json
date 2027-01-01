@@ -452,6 +452,32 @@
    20379
   ]
  ],
+ "x_now_doc": "2026 年公开的 X 收款，用来把 2023 年的公式调到现在的水平：账号、当时粉丝（百万）、两周收款（美元）、收款周期。收款来自 payouts.solox.dev（收录博主自己发帖晒出的金额），粉丝来自 noobclaw.com 2026-03-16 的存档（花叔是 12 月的名录）。2026 年 9 月改成原创内容奖励以后，有了新的成批公开收款就重抄一次。",
+ "x_now_src": ["X 创作者收益排行榜（solox）", "X payout board (solox)", "https://payouts.solox.dev/"],
+ "x_now": [
+  ["Xiaoniu6161", 0.128, 16237.64, "2026 3.28 - 4.11"],
+  ["_forab", 0.097, 14673.58, "2026 3.28 - 4.11"],
+  ["DtDt666", 0.164, 10165.03, "2026 4.11 - 4.25"],
+  ["Crypto_Cat888", 0.061, 6399.51, "2026 4.11 - 4.25"],
+  ["CryptoPainter", 0.092, 4242.32, "2026 4.11 - 4.25"],
+  ["crypto_he", 0.09, 2030.45, "2026 4.11 - 4.25"],
+  ["chaozuoye", 0.054, 1773.07, "2026 4.11 - 4.25"],
+  ["nftcps", 0.058, 1764.87, "2026 4.11 - 4.25"],
+  ["alchainhust", 0.075, 1248.16, "2026 4.11 - 4.25"],
+  ["thankucrypto", 0.141, 1019.12, "2026 4.11 - 4.25"],
+  ["turingou", 0.154, 1006.5, "2026 4.11 - 4.25"],
+  ["DRbitcoin36", 0.025, 887.74, "2026 4.11 - 4.25"],
+  ["vip8888883", 0.089, 327.57, "2026 4.11 - 4.25"],
+  ["goupenguin", 0.05, 313.77, "2026 4.11 - 4.25"],
+  ["cloakmk", 0.225, 194.2, "2026 4.11 - 4.25"]
+ ],
+ "members": {
+  "doc": "会员收入。share：会员占频道 YouTube 总收入的比例（ytgrowth.io 汇总的博主自报）；seen：直播聊天里出现过的会员人数（下限，近 30 天，2027-01-01 读）和当时粉丝（维基百科）。每半年看一次。",
+  "share_src": ["ytgrowth.io", "https://ytgrowth.io/blog/youtube-channel-memberships"],
+  "share": [["商业频道", "Business", 130000, 26], ["历史频道", "History", 859000, 10], ["新闻频道", "News", 928000, 30], ["政论频道（含超级感谢）", "Politics (with Super Thanks)", 489000, 50]],
+  "seen_src": ["Vtuber メンバーシップランキング", "https://membership.nijisanji.workers.dev/"],
+  "seen": [["樱巫女", "Sakura Miko", 2450000, 13632], ["兔田佩克拉", "Usada Pekora", 2790000, 10393], ["大空昴", "Oozora Subaru", 2050000, 6962], ["葛叶", "Kuzuha", 2120000, 6730], ["宝钟玛琳", "Houshou Marine", 4320000, 3700]]
+ },
  "x_src": "https://techcrunch.com/2023/07/13/twitter-starts-sharing-ad-revenue-with-verified-creators/",
  "x_src2": "https://www.salon.com/2023/07/15/twitters-new-revenue-sharing-program-benefits-blue",
  "rpm_src2": [

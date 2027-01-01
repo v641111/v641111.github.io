@@ -10,12 +10,13 @@ A month's views = the difference between two dated readings of the lifetime tota
 average since it started, marked as such. YouTube income = those views x the rate
 for the kind of channel (dollars per thousand views after YouTube's cut) x a discount for where the audience lives, with
 Shorts at a few percent of the long-video rate. X income is a line through the payouts five accounts made public together
-with their followers. The whole table is in the HTML, with dates: assistants such as ChatGPT quote it from there.
+with their followers in 2023, raised to the level of the payouts fifteen accounts showed in spring 2026. The whole table is in the HTML, with dates: assistants such as ChatGPT quote it from there.
 """
 import datetime as dt
 import json
 import math
 import os
+import statistics
 import sys
 from urllib.parse import quote, quote_plus
 
@@ -69,6 +70,29 @@ def api_views(h):
     end = dt.date.fromisoformat(h[-1][0])
     old = [(abs(n - 30), n, r) for r in h[:-1] if 7 <= (n := (end - dt.date.fromisoformat(r[0])).days) <= 60 and h[-1][2] > r[2]]
     return ((h[-1][2] - min(old)[2][2]) / min(old)[1] * 30, min(old)[2][0], h[-1][0]) if old else None
+
+
+def gain(h, first, most, far=3):
+    """Subscribers gained in 30 days, between the last reading and the one of the day `first`: (gained, percent, first day, last day).
+    The gain is 0 when it is within what rounding hides; a change no channel has (a typing slip) gives None."""
+    a, z = next(r for r in h if r[0] == first), h[-1]
+    n = (dt.date.fromisoformat(z[0]) - dt.date.fromisoformat(a[0])).days / 30
+    p = ((z[1] / a[1]) ** (1 / n) - 1) * 100
+    d = 0 if abs(z[1] - a[1]) < max(grain(z[1]), grain(a[1])) else (z[1] - a[1]) / n
+    return (d, p if d else 0, a[0], z[0]) if -far <= p <= most else None
+
+
+def trend(h, m, per=month_views):
+    """Views of the recent month against those of the period before it: (ratio, views a month then, first day, last day).
+    The ratio is 1 when the difference is within the rounding of the totals."""
+    old = [r for r in h if r[0] <= m[1]]
+    q = per(old) if len(old) > 1 else None
+    if not q or not q[0]:
+        return None
+    first = next(r for r in old if r[0] == q[1])
+    off = (grain(h[-1][2]) + grain(old[-1][2])) / 2 / (h[-1][2] - old[-1][2]) + (grain(old[-1][2]) + grain(first[2])) / 2 / (old[-1][2] - first[2])
+    r = m[0] / q[0]
+    return (1 if abs(r - 1) <= max(off, .03) else r, q[0], q[1], q[2]) if .1 < r < 10 else None
 
 
 def rate(C, typ, land, lang, form):
@@ -138,6 +162,30 @@ class Creators(k.Sect):
         c = next((x for x in name if x.isalnum()), "?").upper()
         return f'<span class="fc" data-c="{sum(map(ord, name)) % 5}" data-l="{c}" aria-hidden="true"></span>'
 
+    def sgn(self, v):
+        return ("+" if v > 0 else "−") + self.n(abs(v) if abs(v) < 100 else two(abs(v)))
+
+    def span(self, a, b):
+        y = (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days < 62
+        return f'{a[5:].replace("-", "/")}–{b[5:].replace("-", "/")}' if y else f'{a[2:7].replace("-", "/")}–{b[2:7].replace("-", "/")}'
+
+    def grown(self, g, when=False):
+        """The cell of followers gained in a month; the days are those of the views beside it, unless `when`."""
+        if not g:
+            return "—"
+        s = self.span(g[2], g[3]) if when else f"{'+' if g[1] > 0 else '−'}{abs(g[1]):.1f}%" if g[0] else ""
+        return (self.sgn(g[0]) if g[0] else self.T("持平", "Flat")) + (f"<small>{s}</small>" if s else "")
+
+    def trended(self, t):
+        if not t:
+            return "—"
+        p = (t[0] - 1) * 100
+        return (self.T("持平", "Flat") if t[0] == 1 else f'<span class="{"up" if p > 0 else "dn"}">{"+" if p > 0 else "−"}{abs(p):.0f}%</span>') + f'<small>{self.T("前期每月 ", "before: ")}{self.n(t[1])}</small>'
+
+    def moved(self, g, t=None):
+        """What the two columns are sorted by; a row without the figure goes last."""
+        return (f' data-g="{g[0]:.0f}"' if g else "") + (f' data-r="{t[0]:.3f}"' if t else "")
+
     def controls(self, sorts, nrow, nzh, types, hint):
         T = self.T
         return ('<div class="cb" data-noshare>'
@@ -199,7 +247,7 @@ class Creators(k.Sect):
                 continue
             lo, hi = rate(self.C, r["t"], r["land"], r["l"], "L" if a and v else "V")
             m = v if a and v else (r["mv"], r) if r.get("mv") else None
-            R.append(dict(key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form="V", day=r["d"], subs=r["s"], views=a[-1][2] if a else 0, m=m, avg=None, hand=None if a and (v or not m) else r, api=bool(a),
+            R.append(dict(gain=a and v and gain(a, v[1], 60, 15), trend=a and v and trend(a, v, api_views), key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form="V", day=r["d"], subs=r["s"], views=a[-1][2] if a else 0, m=m, avg=None, hand=None if a and (v or not m) else r, api=bool(a),
                           lo=m and m[0] / 1000 * lo, hi=m and m[0] / 1000 * hi, url="https://www.youtube.com/" + quote(r["u"], safe="@/") if r["u"] else "https://www.youtube.com/results?search_query=" + quote_plus(r["zh"])))
         for w, page, en, zh, typ, land, lang, form in self.C["youtube"]:
             key = f"{w}:{page}"
@@ -208,12 +256,15 @@ class Creators(k.Sect):
                 h = [x for x in h if x[0] < a[-1][0]] + [a[-1]]
             if not h or (today - dt.date.fromisoformat(h[-1][0])).days > OLD:
                 continue
-            m = (a and api_views(a)) or month_views(h)
+            v = a and api_views(a)
+            m = v or month_views(h)
+            up = gain(a if v else h, m[1], 60 if v else 30, 15 if v else 3) if m else None
+            tr = ((v and trend(a, v, api_views)) or trend(h, month_views(h) or m)) if m else None
             y = None if m else self.D.get("since", {}).get(key)
             if y:
                 m = h[-1][2] / max(12, (dt.date.fromisoformat(h[-1][0]) - dt.date(y, 7, 1)).days / 30), y
             lo, hi = rate(self.C, typ, land, lang, form)
-            R.append(dict(key=key, name=zh if self.zh else en, alt=en + " " + zh, typ=typ, land=land, lang=lang, form=form, day=h[-1][0], subs=h[-1][1], views=h[-1][2], m=m, avg=y, api=bool(a),
+            R.append(dict(gain=up, trend=tr, key=key, name=zh if self.zh else en, alt=en + " " + zh, typ=typ, land=land, lang=lang, form=form, day=h[-1][0], subs=h[-1][1], views=h[-1][2], m=m, avg=y, api=bool(a),
                           lo=m[0] / 1000 * lo if m else None, hi=m[0] / 1000 * hi if m else None, url=self.D["url"].get(key) or "https://www.youtube.com/results?search_query=" + quote_plus(en)))
         for r in R:
             r["mid"] = math.sqrt(r["lo"] * r["hi"]) if r["m"] else 0
@@ -239,18 +290,18 @@ class Creators(k.Sect):
             else:
                 when = "" if not m else T(f"{r['avg']} 年至今平均", f"average since {r['avg']}") if r["avg"] else f'{m[1][5:].replace("-", "/")}–{m[2][5:].replace("-", "/")}' if (dt.date.fromisoformat(m[2]) - dt.date.fromisoformat(m[1])).days < 28 else f'{m[1][2:7].replace("-", "/")}–{m[2][2:7].replace("-", "/")}'
             cells = [str(i + 1), self.who(r["key"], r["name"], f'{tl} · {ll}' if ll else tl, r["url"]), f'{self.n(r["subs"])}<small>' + (f'<a href="{esc(hand["src"])}" target="_blank" rel="noopener">{r["day"]}</a>' if hand and not r["api"] else r["day"]) + "</small>",
-                     f'{self.n(m[0])}<small>{when}</small>' if m else "—", self.n(r["views"]) if r["views"] else "—",
+                     self.grown(r["gain"]), f'{self.n(m[0])}<small>{when}</small>' if m else "—", self.trended(r["trend"]), self.n(r["views"]) if r["views"] else "—",
                      f'<b{" class=av" if r["avg"] else ""}>{self.rng(r["lo"], r["hi"])}</b><small>{T("一年约 ", "a year: ")}{self.rng(r["lo"] * 12, r["hi"] * 12)}</small>' if m else "—"]
-            a = f'data-z="{r["lang"]}" data-t="{r["typ"]}" data-q="{esc((r["alt"] + " " + tl + " " + " ".join(LAND[r["land"]])).lower())}" data-i="{r["mid"]:.4g}" data-s="{r["subs"]}" data-m="{m[0] if m else 0:.0f}" data-v="{r["views"]}"'
+            a = f'data-z="{r["lang"]}" data-t="{r["typ"]}" data-q="{esc((r["alt"] + " " + tl + " " + " ".join(LAND[r["land"]])).lower())}" data-i="{r["mid"]:.4g}" data-s="{r["subs"]}" data-m="{m[0] if m else 0:.0f}" data-v="{r["views"]}"{self.moved(r["gain"], r["trend"])}'
             body.append((a, cells))
-        hd = [("#", "", ""), (T("频道", "Channel"), "l", ""), (T("粉丝", "Subscribers"), "ks", "s"), (T("近期每月播放", "Views a month"), "km", "m"), (T("总播放", "Total views"), "kv", "v"), (T("估算月收入", "Estimated a month"), "", "i")]
+        hd = [("#", "", ""), (T("频道", "Channel"), "l", ""), (T("粉丝", "Subscribers"), "ks", "s"), (T("粉丝月增", "Gained a month"), "kgn", "g"), (T("近期每月播放", "Views a month"), "km", "m"), (T("播放趋势", "Views trend"), "krt", "r"), (T("总播放", "Total views"), "kv", "v"), (T("估算月收入", "Estimated a month"), "", "i")]
         types = self.kinds(R, "typ")
         self.top = top
         h = k.head(T("YouTube 博主收入排行", "What YouTube creators earn"),
-                   T(f"截至 {self.day(self.asof, True)}，{top['name']} 的 YouTube 分成估算每月 <b>{self.rng(top['lo'], top['hi'])}</b>，在 {len(R)} 个频道里排第一；中文区 {len(tz)} 个频道里第一是{sp(cz['name'])}，每月 <b>{self.rng(cz['lo'], cz['hi'])}</b>。粉丝和播放量是公开数字，收入是我们按播放量估算的，不含带货、赞助和自有品牌。",
-                     f"As of {self.day(self.asof, True)}, {top['name']} leads {len(R)} channels with an estimated <b>{self.rng(top['lo'], top['hi'])}</b> a month from YouTube; {cz['name']} leads the {len(tz)} Chinese-language channels with <b>{self.rng(cz['lo'], cz['hi'])}</b>. Subscribers and views are public figures; income is our estimate from views, without sponsors, merchandise or other businesses."),
+                   T(f"截至 {self.day(self.asof, True)}，{top['name']} 的 YouTube 分成估算每月 <b>{self.rng(top['lo'], top['hi'])}</b>，在 {len(R)} 个频道里排第一；中文区 {len(tz)} 个频道里第一是{sp(cz['name'])}，每月 <b>{self.rng(cz['lo'], cz['hi'])}</b>。粉丝和播放量是公开数字，收入是我们按播放量估算的，不含频道会员、带货、赞助和自有品牌。",
+                     f"As of {self.day(self.asof, True)}, {top['name']} leads {len(R)} channels with an estimated <b>{self.rng(top['lo'], top['hi'])}</b> a month from YouTube; {cz['name']} leads the {len(tz)} Chinese-language channels with <b>{self.rng(cz['lo'], cz['hi'])}</b>. Subscribers and views are public figures; income is our estimate from views, without memberships, sponsors, merchandise or other businesses."),
                    self.rng(top["lo"], top["hi"]), T(f"第一名 {top['name']} 估算月收入", f"a month, estimated: {top['name']}, first"))
-        h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("i", T("估算收入", "Estimated income")), ("s", T("粉丝", "Subscribers")), ("m", T("近期每月播放", "Views a month")), ("v", T("总播放", "Total views"))], len(R), len(tz), types, T("搜索名字或地区", "Search a name or country"))
+        h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("i", T("估算收入", "Estimated income")), ("s", T("粉丝", "Subscribers")), ("g", T("粉丝月增", "Subscribers gained a month")), ("m", T("近期每月播放", "Views a month")), ("r", T("播放趋势", "Views trend")), ("v", T("总播放", "Total views"))], len(R), len(tz), types, T("搜索名字或地区", "Search a name or country"))
               + self.rank(hd, body) + "</section>" + self.firsts(R, types, "typ", "lang"))
         # how it is worked out
         names = {}
@@ -265,10 +316,26 @@ class Creators(k.Sect):
                                  "Income = views a month × the rate for a thousand views. The rate depends on the kind of channel and is after YouTube’s cut. Channels in Latin America, Turkey, South-East Asia and India get a discount for local ad prices, and Shorts count at 1.5% to 5% of the long-video rate. Sponsors, merchandise, memberships and tips are not included, so a creator’s total income is higher.") + "</p><p>"
                        + T("近期每月播放 = 两个日期的总播放量之差，折成 30 天，日期写在数字下面。没有维基页的频道，多为财经和时政，用名录里过去 12 个月的长视频播放，或每期平均播放乘以每月更新期数，点日期看出处。只有一次读数的频道用开播以来的平均数，收入用灰字，排在后面。一个频道的真实收入落在区间外是正常的。",
                            "Views a month = the difference between two dated totals, scaled to 30 days; the dates are under the figure. Channels without a Wikipedia page, mostly finance and politics, use a directory’s long-video views of the last 12 months, or average views a video times videos a month; the date links to the source. A channel with one reading so far gets its average since it started; its income is in grey and ranked below the others. A channel’s real income can well fall outside its range.") + "</p><p>"
+                       + T("粉丝月增和近期每月播放用同样两个日期。播放趋势是近期每月播放和再往前一段（约四个月）相比的涨跌，差别小于数字取整的误差时写“持平”；少于三次读数的频道没有趋势，写“—”。",
+                           "Subscribers gained use the same two dates as views a month. The views trend compares the recent month with the period before it, about four months; a difference smaller than the rounding of the totals is called flat, and a channel with fewer than three readings has no trend.") + "</p><p>"
                        + T(f"验证：Linus Tech Tips 自己公开过，播放最高时每月约 6,000 万次、广告收入 12 万到 15 万美元；用同样的算法是 {self.rng(6e4 * lt[0], 6e4 * lt[1])}。",
                            f"A check: Linus Tech Tips said that at its peak it had about 60 million views a month and $120,000 to $150,000 of ad income; the same sum gives {self.rng(6e4 * lt[0], 6e4 * lt[1])}.") + "</p>"),
                       (T("每千次长视频播放的收入", "Income per thousand long-video views"),
                        k.table([T("类型", "Kind"), T("英文和中文频道", "English and Chinese channels")], rp) + f'<p class="nt">{T("依据 ", "Based on ")}<a href="{C["rpm_src"][1]}" target="_blank" rel="noopener">{T("AIR Media-Tech 300 个频道的后台数据", "studio data of 300 channels, AIR Media-Tech")}</a>{T("（2025 年 5 月到 2026 年 5 月），取中位数上下。", " (May 2025 to May 2026), around the median.")}{T("财经类和英文、中文频道的水平按 ", " Finance, and the level of English and Chinese channels, follow ")}<a href="{C["rpm_src2"][1]}" target="_blank" rel="noopener">{T("VIDIO 收集的博主公开收入", "the creator disclosures collected by VIDIO")}</a>{T("（2026 年 11 月）和中文博主公开的后台数据校准：约为全球平均的 1.8 倍，儿童频道除外。", " (November 2026) and Chinese creators’ own studio figures: about 1.8 times the world average, children’s channels aside.")}</p>'))
+        M, z1 = C["members"], 0 if self.zh else 1
+        sub = lambda n, p, d=4.99: self.usd(n * p / 100 * d * .7)  # noqa: E731
+        h += self.two((T("频道会员收入另算", "Channel memberships come on top"),
+                       "<p>" + T("YouTube 的付费有两种。YouTube Premium 是观众付给平台的，博主按观看时长分到的钱已经算在千次播放收入里。频道会员（“加入”按钮）、超级留言和超级感谢是观众付给博主的，博主拿 70%，不在上面的估算里。",
+                                 "Viewers pay in two ways. YouTube Premium is paid to the platform, and the creator’s share of it is already in the rate per thousand views. Channel memberships (the Join button), Super Chat and Super Thanks are paid to the creator, who keeps 70%; they are not in the estimates above.") + "</p><p>"
+                       + T("YouTube 不公开每个频道有多少会员，所以不能逐个频道算，只能给参考：自报过的频道里，会员占 YouTube 总收入的 10% 到 30%，也就是在上面的估算上再加一到四成；有一个政论频道连同超级感谢占到一半。没开会员的频道是零。",
+                           "YouTube does not say how many members a channel has, so this cannot be worked out channel by channel. As a guide, channels that gave figures got 10% to 30% of their YouTube income from members, which adds a tenth to four tenths to the estimates above (one political channel got half of it from members and Super Thanks together). A channel without memberships gets nothing.") + "</p>"
+                       + k.table([T("频道", "Channel"), T("粉丝", "Subscribers"), T("会员占总收入", "Members’ share of income")], [[r[z1], self.n(r[2]), f"{r[3]}%"] for r in M["share"]])
+                       + f'<p class="nt">{T("博主自报，由 ", "Creators’ own figures, collected by ")}<a href="{M["share_src"][1]}" target="_blank" rel="noopener">{M["share_src"][0]}</a>{T(" 汇总，没有写频道名。", ", which does not name the channels.")}</p>'),
+                      (T("多少会员，能收多少钱", "How many members, how much money"),
+                       k.table([T("粉丝", "Subscribers"), T("0.1% 入会", "0.1% join"), T("0.5% 入会", "0.5% join"), T("1% 入会", "1% join")], [[self.n(n), sub(n, .1), sub(n, .5), sub(n, 1)] for n in (1e5, 5e5, 1e6, 3e6)])
+                       + f'<p class="nt">{T("博主每月到手，按每人每月 4.99 美元、扣掉平台 30% 算。", "What the creator keeps a month at $4.99 a member, after YouTube’s 30%.")}</p>'
+                       + k.table([T("会员很多的一类：虚拟主播", "A kind with many members: VTubers"), T("粉丝", "Subscribers"), T("看到的会员", "Members seen"), T("占粉丝", "Of subscribers")], [[r[z1], self.n(r[2]), f"{r[3]:,}", f"{r[3] / r[2] * 100:.2f}%"] for r in M["seen"]])
+                       + f'<p class="nt">{T("2026 年 12 月在直播聊天里发过言的会员，是下限。出处 ", "Members who wrote in live chats in December 2026, so a lower bound. Source: ")}<a href="{M["seen_src"][1]}" target="_blank" rel="noopener">{M["seen_src"][0]}</a></p>'), False)
         h += k.sec(T("公开过的收入", "Income that has been made public"), T("博主自己说的，和媒体估算的全部收入。和上面的估算不是一回事：全部收入包括公司、赞助和带货。", "What creators said themselves, and what the press estimates for all their businesses together, which is a different thing from the YouTube income above."), self.disclosed(C["disclosed_yt"]))
         qas = [(T("YouTube 上收入最高的博主是谁？", "Which YouTube creator earns the most?"),
                 T(f"按播放量估算，{top['name']} 的 YouTube 分成最高，每月约 {self.rng(top['lo'], top['hi'])}（{top['day']} 的数据）。算上公司和赞助，福布斯估算 MrBeast 一年总收入约 3 亿美元，也是第一。",
@@ -292,50 +359,62 @@ class Creators(k.Sect):
         """The day of a follower count, linked to where it was published if it was copied by hand."""
         return f'<a href="{esc(r["s"])}" target="_blank" rel="noopener">{r["day"]}</a>' if r.get("n") and r["n"][0] == r["day"] else r["day"]
 
+    def x_gain(self, h, last):
+        """Against the reading nearest a year before the last one; most of these are old, so the days are shown."""
+        old = [(abs(n - 365), r) for r in self.D.get("xh", {}).get(h, []) if 28 <= (n := (dt.date.fromisoformat(last[0]) - dt.date.fromisoformat(r[0])).days) <= 1400]
+        return gain([min(old)[1], last], min(old)[1][0], 30) if old else None
+
     def x(self):
         T, C = self.T, self.C
-        a, b, f = fit(C["x_fit"])
+        a, b, _ = fit(C["x_fit"])
+        pay = [(h, fo, p, p * 30 / 14 / (a * fo ** b)) for h, fo, p, _ in C["x_now"]]      # 2026 payouts: how many times the line of 2023
+        up = sorted(r[3] for r in pay)
+        u0, u1 = statistics.quantiles(up, n=4)[:2]                        # from the lower quarter to the middle: those who show a payout earn more than most
+        est = lambda fo: (a * u0 * (fo / 1e6) ** b, a * u1 * (fo / 1e6) ** b)  # noqa: E731
+        mil = self.rng(*est(1e6))
         R = []
         for r in C["x"]:
             d = self.D["x"].get(r["h"].lower())
             if not d:
                 continue
-            m = a * (d[1] / 1e6) ** b if r["e"] else None
-            R.append(dict(r, day=d[0], fo=d[1], mid=m or 0, lo=m and m / f, hi=m and m * f, name=r["zh"] if self.zh else r["en"]))
+            lo, hi = est(d[1]) if r["e"] else (None, None)
+            R.append(dict(r, day=d[0], fo=d[1], mid=math.sqrt(lo * hi) if lo else 0, lo=lo, hi=hi, gain=self.x_gain(r["h"].lower(), d), name=r["zh"] if self.zh else r["en"]))
         R.sort(key=lambda r: (-r["fo"]))
         self.asof = max(r["day"] for r in R)
         tz = [r for r in R if r["l"] == "zh"]
-        E = [r for r in R if r["mid"]]
         body = []
         for i, r in enumerate(R):
             tl = TYPE[r["t"]][0 if self.zh else 1]
-            cells = [str(i + 1), self.who("x:" + r["h"].lower(), r["name"], f'@{r["h"]} · {tl}', "https://x.com/" + r["h"]), f'{self.n(r["fo"])}<small>{self.src(r)}</small>',
+            cells = [str(i + 1), self.who("x:" + r["h"].lower(), r["name"], f'@{r["h"]} · {tl}', "https://x.com/" + r["h"]), f'{self.n(r["fo"])}<small>{self.src(r)}</small>', self.grown(r["gain"], True),
                      self.n(r["v"]) if r.get("v") else "—",
                      f'<b>{self.rng(r["lo"], r["hi"])}</b><small>{T("一年约 ", "a year: ")}{self.rng(r["lo"] * 12, r["hi"] * 12)}</small>' if r["mid"] else f'<span class="na">{T("不估算", "Not estimated")}</span><small>{r["no_zh" if self.zh else "no_en"]}</small>']
-            at = f'data-z="{r["l"]}" data-t="{r["t"]}" data-q="{esc((r["en"] + " " + r["zh"] + " " + r["h"] + " " + tl).lower())}" data-i="{r["mid"]:.0f}" data-s="{r["fo"]}" data-m="{r.get("v", 0)}"'
+            at = f'data-z="{r["l"]}" data-t="{r["t"]}" data-q="{esc((r["en"] + " " + r["zh"] + " " + r["h"] + " " + tl).lower())}" data-i="{r["mid"]:.0f}" data-s="{r["fo"]}" data-m="{r.get("v", 0)}"{self.moved(r["gain"])}'
             body.append((at, cells))
-        hd = [("#", "", ""), (T("账号", "Account"), "l", ""), (T("粉丝", "Followers"), "ks", "s"), (T("每条帖子浏览", "Views a post"), "km", "m"), (T("估算月收入", "Estimated a month"), "", "i")]
+        hd = [("#", "", ""), (T("账号", "Account"), "l", ""), (T("粉丝", "Followers"), "ks", "s"), (T("粉丝月增", "Gained a month"), "kgn", "g"), (T("每条帖子浏览", "Views a post"), "km", "m"), (T("估算月收入", "Estimated a month"), "", "i")]
         types = self.kinds(R, "t")
-        t0 = E[0]
         h = k.head(T("X 博主收入排行", "What X creators earn"),
-                   T(f"截至 {self.day(self.asof, True)}，{len(R)} 个账号里粉丝最多的是{sp(R[0]['name'])}（<b>{self.n(R[0]['fo'])}</b>），估算 X 分成最高的是 {t0['name']}，每月 <b>{self.rng(t0['lo'], t0['hi'])}</b>；中文区 {len(tz)} 个账号里粉丝最多的是{sp(tz[0]['name'])}（<b>{self.n(tz[0]['fo'])}</b>）。收入按粉丝数估算，前提是参加分成并经常发原创，不含广告和付费订阅。",
-                     f"As of {self.day(self.asof, True)}, {R[0]['name']} has the most followers of {len(R)} accounts (<b>{self.n(R[0]['fo'])}</b>) and {t0['name']} the highest estimated pay from X, <b>{self.rng(t0['lo'], t0['hi'])}</b> a month; {tz[0]['name']} leads the {len(tz)} Chinese-language accounts (<b>{self.n(tz[0]['fo'])}</b>). Income is estimated from followers, for accounts that take part and post original work often, without sponsors or subscriptions."),
-                   self.rng(a / f, a * f), T("一百万粉丝的账号，估算每月分成", "a month for an account with a million followers"))
-        h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("s", T("粉丝", "Followers")), ("i", T("估算收入", "Estimated income")), ("m", T("每条帖子浏览", "Views a post"))], len(R), len(tz), types, T("搜索名字或账号", "Search a name or handle")) + self.rank(hd, body) + "</section>" + self.firsts([r for r in R if r["mid"]] , types, "t", "l"))
-        pts = [[f"{p[2]}", T(f"{p[0] * 100:.0f} 万", f"{p[0]:g}M"), f"${p[3]:,}", f"${two(p[1]):,.0f}", self.usd(a * p[0] ** b)] for p in sorted(C["x_fit"], key=lambda p: -p[0])]
+                   T(f"截至 {self.day(self.asof, True)}，{len(R)} 个账号里粉丝最多的是{sp(R[0]['name'])}（<b>{self.n(R[0]['fo'])}</b>），中文区 {len(tz)} 个账号里粉丝最多的是{sp(tz[0]['name'])}（<b>{self.n(tz[0]['fo'])}</b>）。按 2026 年春天公开的收款推算，一百万粉丝的账号每月从 X 分到 <b>{mil}</b>，前提是参加分成并经常发原创，不含广告和付费订阅。",
+                     f"As of {self.day(self.asof, True)}, {R[0]['name']} has the most followers of {len(R)} accounts (<b>{self.n(R[0]['fo'])}</b>); {tz[0]['name']} leads the {len(tz)} Chinese-language accounts (<b>{self.n(tz[0]['fo'])}</b>). Going by payouts shown in spring 2026, an account with a million followers gets <b>{mil}</b> a month from X if it takes part and posts original work often, before sponsors and subscriptions."),
+                   mil, T("一百万粉丝的账号，估算每月分成", "a month for an account with a million followers"))
+        h += (f'<section class="rks"><h2 class="vh">{T("排行", "Ranking")}</h2>' + self.controls([("s", T("粉丝", "Followers")), ("g", T("粉丝月增", "Followers gained a month")), ("i", T("估算收入", "Estimated income")), ("m", T("每条帖子浏览", "Views a post"))], len(R), len(tz), types, T("搜索名字或账号", "Search a name or handle")) + self.rank(hd, body) + "</section>" + self.firsts([r for r in R if r["mid"]] , types, "t", "l"))
+        pts = [[f'<a href="https://x.com/{h}" target="_blank" rel="noopener">@{h}</a>', self.n(fo * 1e6), f"${p:,.0f}", self.usd(p * 30 / 14), self.rng(*est(fo * 1e6))] for h, fo, p, _ in sorted(pay, key=lambda r: -r[2])]
+        ns = C["x_now_src"]
         h += self.two((T("收入怎么算", "How income is worked out"),
-                       "<p>" + T(f"X 不公布单价。五个账号在 2023 年 7 月同时公开过收款额，当时的粉丝数也有报道，我们用它们画出粉丝和收入的关系：粉丝多一倍，收入约多 {(2 ** b - 1) * 100:.0f}%。区间是这五个账号的偏离程度，上下各 {f:.1f} 倍。",
-                                 f"X publishes no rate. Five accounts made their payouts public in July 2023, with follower counts reported at the time; we draw the line through them: twice the followers, about {(2 ** b - 1) * 100:.0f}% more income. The range is how far those five are from the line, a factor of {f:.1f} either way.") + "</p><p>"
-                       + T("2026 年 9 月起，X 用“原创内容奖励”取代了广告分成，只算付费用户在首页看到的原创帖，转载和搬运不计。据报道 2026 年的奖金池比上年多一倍以上，现在的数字可能比估算高。",
-                           "In September 2026 X replaced ad revenue sharing with Original Content Rewards, which counts only original posts seen by paying users in their home feed. The 2026 pool is reported to be more than twice last year’s, so today’s figures may be higher than these.") + "</p><p>"
-                       + T("每条帖子浏览是中位数，只有加密类账号有公开统计（Flexe，2026 年 11 月）；其他账号的发帖量和曝光量 X 只对付费接口开放。所有账号用同一个公式，只有马斯克不估算，因为平台是他的。", "Views a post are medians, published for crypto accounts only (Flexe, November 2026); for others X opens post counts and impressions only to its paid interface. One formula is used for everyone; only Elon Musk is not estimated, since he owns the platform.") + "</p>"),
-                      (T("用来估算的五笔公开收款", "The five public payouts behind the estimate"),
-                       k.table([T("账号", "Account"), T("当时粉丝", "Followers then"), T("公开的收款", "Payout"), T("折合每月", "A month"), T("按公式算", "By the line")], pts)
-                       + f'<p class="nt">{T("收款是 2023 年 2 月到 7 月累计，按 5 个月折算。", "Payouts covered February to July 2023, taken as five months. ")}<a href="{C["x_src"]}" target="_blank" rel="noopener">TechCrunch</a>{T("、", ", ")}<a href="{C["x_src2"]}" target="_blank" rel="noopener">Salon</a></p>'))
+                       "<p>" + T(f"X 不公布单价，只能从博主自己晒出的收款倒推。分两步：先用 2023 年 7 月五个账号的收款画出粉丝和收入的关系，粉丝多一倍，收入约多 {(2 ** b - 1) * 100:.0f}%；再用 2026 年 3 到 4 月 {len(pay)} 个中文账号的收款调到现在的水平，中位数是 2023 年的 {u1:.1f} 倍。",
+                                 f"X publishes no rate, so income is worked back from payouts creators have shown, in two steps. Five payouts of July 2023 give the shape: twice the followers, about {(2 ** b - 1) * 100:.0f}% more income. Payouts of {len(pay)} Chinese-language accounts in March and April 2026 give today’s level: in the middle, {u1:.1f} times that of 2023.") + "</p><p>"
+                       + T(f"愿意晒收款的人多半收入较高，所以区间只取这些账号里较低的四分之一（{u0:.1f} 倍）到中位数。同样粉丝数，收入可以差几十倍：有人 6.1 万粉丝，两周收到 6,400 美元；有人 22.5 万粉丝，两周只有 194 美元。不常发帖、没参加分成的账号没有这笔收入。",
+                           f"People who show a payout tend to earn more than most, so the range runs only from the lower quarter of these accounts ({u0:.1f} times) to the middle. With similar followings income can differ dozens of times: one account with 61,000 followers got $6,400 for two weeks, another with 225,000 got $194. Accounts that seldom post or do not take part get nothing.") + "</p><p>"
+                       + T("有数据的账号最多 700 万粉丝，再大的是外推，只能当参考。2026 年 9 月起 X 用“原创内容奖励”取代了广告分成，只算付费用户在首页看到的原创帖，改制后还没有成批的公开收款，搬运类账号会比这里低很多。广告合作、返佣和付费订阅都不在内。",
+                           "The accounts with data have at most 7 million followers; beyond that the figures are extrapolated and only a rough guide. In September 2026 X replaced ad revenue sharing with Original Content Rewards, which counts only original posts seen by paying users in their home feed; few payouts have been shown since, and accounts that repost others’ work will get far less than this. Sponsors, referral fees and paid subscriptions are not included.") + "</p><p>"
+                       + T("粉丝月增是两个日期的粉丝数之差，折成 30 天，日期写在下面；很多账号上一次读数在 2023 年，是几年的平均。每条帖子浏览是中位数，只有加密类账号有公开统计（Flexe，2026 年 11 月）。马斯克不估算，因为平台是他的。",
+                           "Gained a month = the difference between two dated follower counts, scaled to 30 days, with the dates below; for many accounts the earlier count is from 2023, so it is an average of several years. Views a post are medians, published for crypto accounts only (Flexe, November 2026). Elon Musk is not estimated, since he owns the platform.") + "</p>"),
+                      (T(f"用来估算的 {len(pay)} 笔公开收款", f"The {len(pay)} public payouts behind the estimate"),
+                       k.table([T("账号", "Account"), T("当时粉丝", "Followers then"), T("两周收款", "Two weeks"), T("折合每月", "A month"), T("按公式算", "By the formula")], pts)
+                       + f'<p class="nt">{T("2026 年 3 月 28 日到 4 月 25 日的收款，博主自己晒出，收录于 ", "Payouts of 28 March to 25 April 2026, shown by the creators and collected by ")}<a href="{ns[2]}" target="_blank" rel="noopener">{ns[0 if self.zh else 1]}</a>{T("；粉丝数为 2026 年 3 月存档（@alchainhust 为 12 月），来自 ", "; followers as archived in March 2026 (@alchainhust: December) by ")}<a href="https://noobclaw.com/kols/" target="_blank" rel="noopener">NoobClaw</a>{T("。2023 年的五笔见下表，出自 ", ". The five of 2023 are in the next table, from ")}<a href="{C["x_src"]}" target="_blank" rel="noopener">TechCrunch</a>{T("，当时粉丝数见 ", ", with the followers of the time in ")}<a href="{C["x_src2"]}" target="_blank" rel="noopener">Salon</a>{T("。", ".")}</p>'))
         h += k.sec(T("公开过的收款", "Payouts that have been made public"), T("单笔收款差别很大：一条爆款视频可以抵普通账号很多年。", "Single payouts differ enormously: one hit video can pay what an ordinary account makes in years."), self.disclosed(C["disclosed_x"]))
         tzn = [r for r in tz if r["mid"]]
         qas = [(T("X 上一百万粉丝能赚多少？", "What does a million followers earn on X?"),
-                T(f"按公开过的收款推算，经常发原创并参加分成的账号每月大约 {self.rng(a / f, a * f)}，不含广告合作和订阅。", f"Going by payouts that were made public, about {self.rng(a / f, a * f)} a month for an account that posts original work often and takes part, before sponsors and subscriptions.")),
+                T(f"按公开过的收款推算，经常发原创并参加分成的账号每月大约 {mil}，不含广告合作和订阅。", f"Going by payouts that were made public, about {mil} a month for an account that posts original work often and takes part, before sponsors and subscriptions.")),
                (T("这里收录的中文区 X 账号，谁粉丝最多？", "Which Chinese-language accounts on this list have the most followers?"),
                 T("、".join(f"{r['name']}（{self.n(r['fo'])}）" for r in tz[:5]) + "。", ", ".join(f"{r['name']} ({self.n(r['fo'])})" for r in tz[:5]) + ".")),
                (T("X 分成现在怎么算？", "How does X pay creators now?"),
@@ -343,8 +422,8 @@ class Creators(k.Sect):
         note = T("粉丝数来自 Wikidata（CC0）、维基百科（CC BY-SA 4.0）和公开的名录、报道，点日期看出处。不收在任政界人物、政党、电视台和报社。", "Followers from Wikidata (CC0), Wikipedia (CC BY-SA 4.0) and published directories and reports; the date links to the source. Politicians in office, parties, broadcasters and newspapers are not listed.")
         h += k.faq(qas, self.zh) + k.foot(note, [(BASE, T("YouTube 博主收入排行", "YouTube creators")), ("/industry/", T("行业研究", "Industry research"))], self.zh).replace("</section>", self.credits(["x:" + r["h"].lower() for r in R]) + "</section>")
         return self.write(BASE + "x.html", T("X（推特）博主收入排行：粉丝数和估算月收入，含中文区", "X (Twitter) creator income ranking: followers and estimated earnings"),
-                          T(f"{len(R)} 个 X 账号的粉丝数和估算月收入，可按财经、时政、加密等类别看，也可单看中文区 {len(tz)} 个账号。按公开收款推算，一百万粉丝每月约 {self.rng(a / f, a * f)}。数据到 {self.asof[:7]}。",
-                            f"{len(R)} X accounts with followers and estimated monthly income, {len(tz)} of them in Chinese. Going by public payouts, a million followers earn about {self.rng(a / f, a * f)} a month. Data to {self.asof[:7]}."), h, qas)
+                          T(f"{len(R)} 个 X 账号的粉丝数和估算月收入，可按财经、时政、加密等类别看，也可单看中文区 {len(tz)} 个账号。按公开收款推算，一百万粉丝每月约 {mil}。数据到 {self.asof[:7]}。",
+                            f"{len(R)} X accounts with followers and estimated monthly income, {len(tz)} of them in Chinese. Going by public payouts, a million followers earn about {mil} a month. Data to {self.asof[:7]}."), h, qas)
 
 
 def card(lang):

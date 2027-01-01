@@ -190,11 +190,18 @@ def youtube_api(C, D, key):
 
 
 def x(C, D):
-    """D['x'][handle] = [day, followers]; the newest of Wikidata, Wikipedia's list and the hand-kept figure wins."""
-    X = D.setdefault("x", {})
+    """D['x'][handle] = [day, followers]; the newest of Wikidata, Wikipedia's list and the hand-kept figure wins.
+    D['xh'][handle] = every dated reading met so far, oldest first: followers gained are the difference between two."""
+    X, H = D.setdefault("x", {}), D.setdefault("xh", {})
 
     def put(h, day, n):
         h = h.lower()
+        try:
+            dt.date.fromisoformat(day)                                  # Wikidata also has days such as 2021-01-00
+        except ValueError:
+            return
+        if h in want and n and day not in [r[0] for r in H.setdefault(h, [])]:
+            H[h] = sorted(H[h] + [[day, int(n)]])[-KEEP:]
         if h in want and n and (h not in X or day > X[h][0]):
             X[h] = [day, int(n)]
     want = {r["h"].lower(): r for r in C["x"]}
