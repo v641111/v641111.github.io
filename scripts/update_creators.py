@@ -143,6 +143,13 @@ def youtube(C, D):
                     del h[:-KEEP]
                 else:
                     bad.append((t, h[-1], z))
+    for k, o in C["also"].items():                                      # the other language's page is kept up better
+        w, t = o.split(":", 1)
+        p = api(f"{w}.wikipedia.org", action="query", titles=t, redirects=1, prop="revisions", rvprop="content", rvslots="main", rvsection=0)["query"]["pages"][0]
+        z, h = reading(p["revisions"][0]["slots"]["main"]["content"]) if "revisions" in p else None, H.setdefault(k, [])
+        if z and (not h or z[0] > h[-1][0]) and believable(h[-1] if h else None, z):
+            h.append(z)
+            del h[:-KEEP]
     for b in bad:
         print("creators: reading left out", *b)
 
@@ -281,6 +288,37 @@ def wikidata(C, D):
     D["wd"] = H
 
 
+def wikidata_counts(C, D):
+    """D['wq'][channel] = [day, subscribers] from Wikidata, for channels with a wiki page whose info box is older. Views are not kept there."""
+    Q, W = ("SELECT ?t ?n ?d WHERE { VALUES ?t { %s } ?a schema:name ?t ; schema:isPartOf <https://%s.wikipedia.org/> ; schema:about ?i . "
+            "?i p:P8687 ?f . ?f ps:P8687 ?n ; pq:P585 ?d ; pq:P2397 ?c }"), {}
+    for w in ("en", "zh"):
+        T = [r[1] for r in C["youtube"] if r[0] == w]
+        for i in range(0, len(T), 120):
+            names = {t.split("#")[0].replace("_", " "): t for t in T[i:i + 120]}
+            q = Q % (" ".join(json.dumps(t, ensure_ascii=False) + "@" + w for t in names), w)
+            for n in range(3):
+                try:
+                    r = urllib.request.Request("https://query.wikidata.org/sparql", urllib.parse.urlencode(dict(query=q, format="json")).encode(), UA)
+                    for b in json.load(urllib.request.urlopen(r, timeout=60))["results"]["bindings"]:
+                        W.setdefault(f"{w}:{names[b['t']['value']]}", []).append((b["d"]["value"][:10], int(float(b["n"]["value"]))))
+                    break
+                except (OSError, ValueError):
+                    time.sleep(20 * (n + 1))
+            else:
+                return print("creators: Wikidata's query service does not answer, last counts kept")
+            time.sleep(2)
+    N, today = {}, dt.datetime.now(dt.timezone.utc).date().isoformat()
+    for k, L in W.items():
+        h = (D["yt"].get(k) or [None])[-1]
+        # a person's second channel is there too: only a count that fits the last one of this channel
+        ok = [x for x in L if h and h[0] < x[0] <= today and h[1] * .85 <= x[1] <= h[1] * (1.3 + (dt.date.fromisoformat(x[0]) - dt.date.fromisoformat(h[0])).days / 200)]
+        if ok:
+            day = max(x[0] for x in ok)
+            N[k] = [day, min((x[1] for x in ok if x[0] == day), key=lambda n: abs(n - h[1]))]
+    D["wq"] = N
+
+
 def main():
     with open(os.path.join(ROOT, "content", "creators.json"), encoding="utf-8") as f:
         C = json.load(f)
@@ -302,6 +340,7 @@ def main():
     if not only and (force or D.get("read") != today):
         youtube(C, D)
         wikidata(C, D)
+        wikidata_counts(C, D)
         x(C, D)
         D["read"] = today
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

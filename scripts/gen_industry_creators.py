@@ -280,7 +280,9 @@ class Creators(k.Sect):
             if y:
                 m = h[-1][2] / max(12, (dt.date.fromisoformat(h[-1][0]) - dt.date(y, 7, 1)).days / 30), y
             lo, hi = rate(self.C, typ, land, lang, form)
-            R.append(dict(gain=up, trend=tr, key=key, name=zh if self.zh else en, alt=en + " " + zh, typ=typ, land=land, lang=lang, form=form, day=h[-1][0], subs=h[-1][1], views=h[-1][2], m=m, avg=y, api=bool(a),
+            n = [] if a else self.D.get("wq", {}).get(key, [])           # a newer count of subscribers alone, from Wikidata
+            day, subs = n if n and n[0] > h[-1][0] else h[-1][:2]
+            R.append(dict(gain=up, trend=tr, key=key, name=zh if self.zh else en, alt=en + " " + zh, typ=typ, land=land, lang=lang, form=form, day=day, subs=subs, views=h[-1][2], m=m, avg=y, api=bool(a),
                           lo=m[0] / 1000 * lo if m else None, hi=m[0] / 1000 * hi if m else None, url=self.D["url"].get(key) or "https://www.youtube.com/results?search_query=" + quote_plus(en)))
         for r in R:
             r["mid"] = math.sqrt(r["lo"] * r["hi"]) if r["m"] else 0
