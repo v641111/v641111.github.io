@@ -160,7 +160,7 @@ def ask_youtube(key, what="channels", **p):
             if e.code == 403 and what in ("channelSections", "playlistItems") and "quota" not in t.lower() and "ratelimit" not in t.lower():      # this one is private
                 return []
             if e.code < 500:                                            # a wrong key or a used-up quota does not get better by asking again
-                raise SystemExit(f"YouTube API answers {e.code}: {t[:300]}") from None
+                raise SystemExit(f"YouTube API answers {e.code}: {t[:500]}") from None
         except (OSError, ValueError):
             pass
         time.sleep(5 * (i + 1))
@@ -174,7 +174,7 @@ def youtube_api(C, D, key):
     U = {f"{r[0]}:{r[1]}": D["url"].get(f"{r[0]}:{r[1]}", "") for r in C["youtube"]} | {"h:" + r["k"]: r["u"] for r in C["yt_hand"]}
     ids = D["ids"] = {k: v for k, v in D.get("ids", {}).items() if k in U}
     for k, u in U.items():
-        u = urllib.parse.unquote(re.sub(r"^https?://(www\.|m\.)?youtube\.com/", "", u or "")).split("?")[0].strip("/")
+        u = urllib.parse.unquote(re.sub(r"^.*youtube\.com/", "", u or "")).split("?")[0].strip("/} ")
         if m := re.match(r"channel/(UC[\w-]{22})", u):
             ids[k] = m[1]
         elif u and k not in ids:
@@ -197,6 +197,9 @@ def youtube_api(C, D, key):
             if c["id"] in D["found"]:
                 f, s = D["found"][c["id"]], c["snippet"]
                 f[0], f[2], f[3] = s["title"], s.get("country", ""), s.get("customUrl", "")      # names may be kept 30 days at most: renewed daily
+                if c["id"] not in rules["allow"] and (why := find_creators.mark(rules, s["title"], s.get("description", ""))):      # a rule added since
+                    D["held"][c["id"]] = [today.isoformat(), why]
+                    S.pop(c["id"], None)
                 if full:
                     f[1] = find_creators.kind(rules, s["title"] + " " + s.get("description", ""), {f[1]: 1} if f[1] else {})
     for c in [c for c in D["found"] if c not in S]:

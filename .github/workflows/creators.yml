@@ -4,6 +4,11 @@ name: Find YouTube channels
 # the long-lived job in industry.yml; whichever comes first that day does the work, the other skips it.
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Ask again even if it was done today'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +30,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python scripts/update_creators.py --youtube
+        run: python scripts/update_creators.py --youtube ${{ inputs.force && '--force' || '' }}
       - name: Commit
         run: |
           git config user.name  "github-actions[bot]"

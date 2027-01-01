@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 
 from t2s import t2s
 
@@ -47,6 +48,12 @@ def kind(F, text, votes):
     return max(F["kinds"], key=lambda t: n[t]) if any(n.values()) else "ent"
 
 
+def mark(F, title, text=""):
+    """The word that marks a broadcaster, company, party and so on, or ''."""
+    title, text = t2s(title).lower(), t2s(title + " " + text).lower()
+    return next((w for w in F["hold"] if w in title), "") or next((w for w in F["hold_text"] if w in text), "")
+
+
 def jobs(F):
     """Every search there is: (kind, words, region). The regions change fastest, so that one day covers many kinds."""
     L = [(t, q, r) for t, Q in F["terms"].items() for q in Q for r in F["regions"]]
@@ -74,6 +81,10 @@ def find(C, D, ask, today, known, names):
             for v in ask("search", part="snippet", type="video", order="viewCount", q=q, regionCode=r, relevanceLanguage="zh-Hans" if q == t2s(q) else "zh-Hant", publishedAfter=since, maxResults=50):
                 votes[v["snippet"]["channelId"]][t] += 1
             done["job"] += 1
+            time.sleep(F["pause"])                                      # all at once is refused after some 90 searches
+    except SystemExit as e:                                             # the day's free searches are used up, or no answer: go on with what there is
+        stop = re.sub(r"\s+", " ", str(e))
+    try:
         # 2. whom they recommend; each channel once in 30 days
         asked = done["asked"]
         for c in [c for c, d in asked.items() if (today - dt.date.fromisoformat(d)).days >= 30]:
@@ -84,8 +95,8 @@ def find(C, D, ask, today, known, names):
                 for o in s.get("contentDetails", {}).get("channels", []):
                     votes[o]["?"] += 1
             asked[c] = today.isoformat()
-    except SystemExit as e:                                             # the day's free quota is used up, or no answer: go on with what there is
-        stop = str(e)[:120]
+    except SystemExit as e:
+        stop = re.sub(r"\s+", " ", str(e))
     # 3. who they are
     new, n = [c for c in votes if c not in known and c not in found and c not in met and c not in held and c not in F["block"]], 0
     try:
@@ -103,7 +114,7 @@ def find(C, D, ask, today, known, names):
                 else:
                     up = ask("playlistItems", part="contentDetails", playlistId=c["contentDetails"]["relatedPlaylists"]["uploads"], maxResults=5)
                     last = max((v["contentDetails"].get("videoPublishedAt", "") for v in up), default="")[:10]
-                    why = next((w for w in F["hold"] if w in t2s(s["title"]).lower()), "") or next((w for w in F["hold_text"] if w in t2s(text).lower()), "")
+                    why = mark(F, s["title"], text)
                     if last < (today - dt.timedelta(F["days"])).isoformat():
                         no("stopped")
                     elif why and cid not in F["allow"]:
@@ -114,5 +125,5 @@ def find(C, D, ask, today, known, names):
                         found[cid] = [s["title"], max(v, key=v.get) if v else "", s.get("country", ""), s.get("customUrl", ""), today.isoformat()]
                         n += 1
     except SystemExit as e:
-        stop = str(e)[:120]
+        stop = re.sub(r"\s+", " ", str(e))
     print(f"creators: {n} new channels found, {len(found)} in all, {len(held)} held back, {len(votes)} met today; search {done['job'] % len(jobs(F))} of {len(jobs(F))}", stop)
