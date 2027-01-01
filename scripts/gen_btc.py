@@ -100,14 +100,14 @@ def seg(i, opts, on=0):
     return f'<div class="sg" id="{i}">' + "".join(f'<button type="button" data-v="{v}"{" class=on" if n == on else ""}>{t}</button>' for n, (v, t) in enumerate(opts)) + "</div>"
 
 
-def write(lang, path, title, desc, name, body, data, qas, asof, js=(), css=()):
-    """The shell shared by the bitcoin and gold sections (the path says which)."""
+def write(lang, path, title, desc, name, body, data, qas, asof, js=(), css=(), mid=()):
+    """The shell shared by the bitcoin and gold sections (the path says which). mid: pages between the section and this one."""
     zh = lang == "zh"
     p = "/zh" if zh else ""
     q = path[len(p):]
     gold = q.startswith("/gold/")
     top = "/gold/" if gold else "/btc/"
-    trail = [("首页" if zh else "Home", p + "/"), (("黄金" if zh else "Gold") if gold else ("比特币" if zh else "Bitcoin"), p + top)] + ([(name, path)] if q != top else [])
+    trail = [("首页" if zh else "Home", p + "/"), (("黄金" if zh else "Gold") if gold else ("比特币" if zh else "Bitcoin"), p + top), *mid] + ([(name, path)] if q != top else [])
     ld = seo.ld({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": DOMAIN + path, "isAccessibleForFree": True,
                  "creator": {"@type": "Organization", "name": "ZX Capital"}}, trail, qas, asof)
     menu = "/btc/arbitrage.html" if "arbitrage" in q or "stablecoin" in q else "/gold/" if gold and q not in ("/gold/etf.html", "/gold/signals.html") else q

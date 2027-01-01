@@ -208,7 +208,7 @@ if($('cxm')){(function(){var Q=D.cross,k='BTC',av=0,net=0,PD=Z.zh?'#ff6b81':'#3e
 })()}
 
 /* ---------------- what stablecoins earn; the rows come from scripts/gen_stable.py */
-if($('syl')){(function(){var Q=D.stable,P=Q.p,w='1',g='',days=90,IN='#a684e6',RW='#f2b56b',C=[A,V,S,PK],on={},el=$('syl'),R={};
+if($('syl')){(function(){var Q=D.stable,P=Q.p,w='1',g='',days=+($('syw').querySelector('.on').dataset.v),IN='#a684e6',RW='#f2b56b',C=[A,V,S,PK],on={},el=$('syl'),R={};
  [].forEach.call(el.querySelectorAll('[data-k]'),function(r){R[r.dataset.k]=r});
  function val(k){if(k==='tb')return Q.tb;var a=P[k].a[w];return a?a[0]+a[1]:null}
  function money(v){return (v<0?'−$':'$')+Z.fmt(Math.abs(v),Math.abs(v)<100?1:0)}
@@ -217,10 +217,10 @@ if($('syl')){(function(){var Q=D.stable,P=Q.p,w='1',g='',days=90,IN='#a684e6',RW
  function draw(){var L=list(),mx=Math.max.apply(0,L.map(function(k){return val(k)||0}))||1;Object.keys(R).forEach(function(k){R[k].hidden=L.indexOf(k)<0});
   L.forEach(function(k){var r=R[k],v=val(k),a=k==='tb'?[v,0]:P[k].a[w]||[0,0],u=r.querySelectorAll('u'),q=function(c){return r.querySelector('.'+c)};u[0].style.width=Math.max(0,a[0]/mx*100).toFixed(1)+'%';if(u[1])u[1].style.width=Math.max(0,a[1]/mx*100).toFixed(1)+'%';
    q('t').textContent=v==null?'—':v.toFixed(2)+'%';q('y').textContent=a[1]>=.05?a[0].toFixed(1)+' + '+a[1].toFixed(1):'';q('m').textContent=v==null?'—':money(amt()*v/100);el.appendChild(r)})}
- Z.seg($('sya'),function(v){w=v;draw()});Z.seg($('syg'),function(v){g=v;draw()});$('syi').oninput=draw;draw();
+ Z.seg($('sya'),function(v){w=v;draw()});if($('syg'))Z.seg($('syg'),function(v){g=v;draw()});$('syi').oninput=draw;draw();
  /* history: seven-day averages, so one odd day does not set the scale */
  var x0=ts(Q.first),x=[];for(var i=0;i<Q.n;i++)x.push(x0+i*DAY);
- Object.keys(P).forEach(function(k){var h=P[k].h,o=Q.n-h.length;P[k].y=x.map(function(_,i){var j=i-o;if(j<0)return null;var a=h.slice(Math.max(0,j-6),j+1);return a.reduce(function(p,q){return p+q},0)/a.length})});
+ Object.keys(P).forEach(function(k){var h=P[k].h,o=Q.n-h.length;P[k].y=x.map(function(_,i){var j=i-o;if(j<0)return null;var a=h.slice(Math.max(0,j-6),j+1).filter(function(v){return v!=null});return !a.length?null:a.reduce(function(p,q){return p+q},0)/a.length})});
  Q.on.forEach(function(k,i){on[k]=i});
  function full(k){return P[k].n+(P[k].n.indexOf(P[k].c)<0?' '+P[k].c:'')}
  function opt(){var K=Object.keys(on).sort(function(a,b){return on[a]-on[b]}),xs=x.slice(-days),o={x:xs,f:function(v){return +v.toFixed(1)+'%'},marks:Q.tb?[[Q.tb,'']]:[],s:K.map(function(k){return {n:full(k),c:C[on[k]],y:P[k].y.slice(-days)}})},v=[];
@@ -231,10 +231,10 @@ if($('syl')){(function(){var Q=D.stable,P=Q.p,w='1',g='',days=90,IN='#a684e6',RW
  $('syk').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k,K=Object.keys(on);if(on[k]!=null){if(K.length<2)return;delete on[k]}
   else{var free=[0,1,2,3].filter(function(i){return !K.some(function(q){return on[q]===i})})[0];if(free==null){var last=K[K.length-1];free=on[last];delete on[last]}on[k]=free}chips();dr()};
  chips();Z.seg($('syw'),function(v){days=+v;dr()});
- SH.syr=function(){var L=list().filter(function(k){return val(k)!=null}),mx=Math.max.apply(0,L.map(val))||1,wn=$('sya').querySelector('.on').textContent;return {title:T('稳定币收益，','Stablecoin yields, ')+(w==='1'?T('现在年化','a year'):wn+T('平均年化',' average')),sub:T('更新于','Updated ')+Q.at,legend:[[T('利息','Interest'),IN],[T('平台奖励，随时可能停','Rewards, which can stop'),RW]],
+ SH.syr=function(){var L=list().filter(function(k){return val(k)!=null}),mx=Math.max.apply(0,L.map(val))||1,wn=$('sya').querySelector('.on').textContent;return {title:(Q.nm?Q.nm+T(' ',' '):'')+T('稳定币收益，',Q.nm?'stablecoin yields, ':'Stablecoin yields, ')+(w==='1'?T('现在年化','a year'):wn+T('平均年化',' average')),sub:T('更新于','Updated ')+Q.at,legend:[[T('利息','Interest'),IN],[T('平台奖励，随时可能停','Rewards, which can stop'),RW]],
   plot:function(pw,wide){var t=ZShare.text,q=ZShare.rect,h='',y=0,lb=wide?250:0,vw=wide?80:0,bw=pw-lb-vw;L.forEach(function(k){var a=k==='tb'?[Q.tb,0]:P[k].a[w],v=val(k),n=k==='tb'?T('美国短期国债，对照','US T-bills, for comparison'):full(k),by=wide?y+4:y+19,bh=wide?16:9,p1=bw*a[0]/mx,p2=bw*a[1]/mx,tc=k==='tb'?'#b3b6da':'#f0f1ff';
     h+='<image data-from="#syl [data-k='+k+'] img" x="0" y="'+(y+(wide?2:-1))+'" width="'+(wide?20:17)+'" height="'+(wide?20:17)+'" rx="5"/>'+t(wide?28:24,y+(wide?17:13),n,wide?14:13,700,tc)+t(pw,y+(wide?17:13),v.toFixed(2)+'%',wide?15:13.5,700,tc,'end')+q(lb,by,p1,bh,k==='tb'?'#8487b3':IN,2)+(a[1]>=.05?q(lb+p1+2,by,Math.max(1,p2-2),bh,RW,2):'');y+=wide?29:37});return {h:y-4,html:h}}}};
- SH.syh=function(){var o=opt();return {title:T('稳定币利率走势，','Stablecoin rates, ')+$('syw').querySelector('.on').textContent,sub:T('7 天平均年化','Seven-day average, a year')+(Q.tb?T('。虚线是美国短期国债 ','. Dashed: US T-bills ')+Q.tb.toFixed(1)+'%':''),legend:o.s.map(function(s){return [s.n,s.c]}),plot:pp(function(){return o})}};
+ SH.syh=function(){var o=opt();return {title:(Q.nm?Q.nm+' ':'')+T('稳定币利率走势，',Q.nm?'stablecoin rates, ':'Stablecoin rates, ')+$('syw').querySelector('.on').textContent,sub:T('7 天平均年化','Seven-day average, a year')+(Q.tb?T('。虚线是美国短期国债 ','. Dashed: US T-bills ')+Q.tb.toFixed(1)+'%':''),legend:o.s.map(function(s){return [s.n,s.c]}),plot:pp(function(){return o})}};
 })()}
 
 /* ---------------- coins: the market as tiles */

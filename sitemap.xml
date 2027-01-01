@@ -7118,4 +7118,22 @@
   <url><loc>https://zxcapitalgroup.com/zh/hk/stock/09995.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/hk/stock/09999.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://zxcapitalgroup.com/zh/hk/stock/09999.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/robinhood-usdg.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/coinbase-usdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/kraken-usdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/ethena-susde.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/maple-syrupusdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/sky-susds.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/spark-usdt.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/aave-usdc-usdt.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/btc/stablecoin/jupiter-lend-usdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/robinhood-usdg.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/coinbase-usdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/kraken-usdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/ethena-susde.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/maple-syrupusdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/sky-susds.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/spark-usdt.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/aave-usdc-usdt.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zxcapitalgroup.com/zh/btc/stablecoin/jupiter-lend-usdc.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>

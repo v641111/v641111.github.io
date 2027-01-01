@@ -58,18 +58,18 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python -u scripts/crypto_cross.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_cross.py
-      # What stablecoins earn, from DefiLlama. Under a minute; skips itself while under 100 minutes old.
+      # What stablecoins earn, from DefiLlama, and who borrows it, from Morpho, Aave and Maple. Two minutes; skips itself while under 100 minutes old.
       - name: Refresh stablecoin yields
         timeout-minutes: 5
         continue-on-error: true
         env:
           PYTHONIOENCODING: utf-8
-        run: python -u scripts/stable_data.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && python scripts/gen_stable.py
+        run: python -u scripts/stable_data.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} && { python -u scripts/stable_more.py || true; } && python scripts/gen_stable.py
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/afterhours.json data/afterhours_vol.json data/afterhours_hist.json data/home_lines.json us/after-hours zh/us/after-hours us/weekend zh/us/weekend data/exchanges.json data/exchanges_hist.json assets/ex btc/exchanges.html zh/btc/exchanges.html data/crypto_arb.json btc/arbitrage.html zh/btc/arbitrage.html data/crypto_cross.json btc/arbitrage-cross.html zh/btc/arbitrage-cross.html data/stable.json btc/stablecoin.html zh/btc/stablecoin.html sitemap.xml; do
+          for f in data/afterhours.json data/afterhours_vol.json data/afterhours_hist.json data/home_lines.json us/after-hours zh/us/after-hours us/weekend zh/us/weekend data/exchanges.json data/exchanges_hist.json assets/ex btc/exchanges.html zh/btc/exchanges.html data/crypto_arb.json btc/arbitrage.html zh/btc/arbitrage.html data/crypto_cross.json btc/arbitrage-cross.html zh/btc/arbitrage-cross.html data/stable.json data/stable_more.json btc/stablecoin.html zh/btc/stablecoin.html btc/stablecoin zh/btc/stablecoin sitemap.xml; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           if git diff --quiet --staged; then

@@ -28,6 +28,7 @@ from decimal import ROUND_HALF_UP, Decimal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_arb  # noqa: E402
 import gen_btc as B  # noqa: E402
+import gen_stable_pages  # noqa: E402
 
 PATH = "/btc/stablecoin.html"
 FEE = .25                       # the performance fee of Coinbase's high-yield vault
@@ -38,12 +39,12 @@ R = {
     "cbh": (("Coinbase 高收益", "Coinbase High Yield"), "USDC", "a", ("按地区开放", "Varies by region"), ("随时，看金库余钱", "Any time, cash permitting")),
     "cbo": (("Coinbase One 会员", "Coinbase One members"), "USDC", "a", ("", ""), ("随时，看金库余钱", "Any time, cash permitting")),
     "cbp": (("Coinbase 稳健", "Coinbase Prime"), "USDC", "a", ("按地区开放", "Varies by region"), ("随时，看金库余钱", "Any time, cash permitting")),
-    "kra": (("Kraken Advanced", "Kraken Advanced"), "USDC", "a", ("美国大部分州、加拿大、欧洲", "Most US states, Canada, EEA"), ("通常即时", "Usually at once")),
-    "krb": (("Kraken Balanced", "Kraken Balanced"), "USDC", "a", ("美国大部分州、加拿大、欧洲", "Most US states, Canada, EEA"), ("通常即时", "Usually at once")),
-    "kro": (("Kraken Boosted", "Kraken Boosted"), "USDC", "a", ("美国大部分州、加拿大、欧洲", "Most US states, Canada, EEA"), ("通常即时", "Usually at once")),
+    "kra": (("Kraken Advanced", "Kraken Advanced"), "USDC", "a", ("美国大部分州、加拿大、欧洲", "Most US states, Canada, EEA"), ("通常即时，紧张时 1～5 天", "At once; 1 to 5 days if busy")),
+    "krb": (("Kraken Balanced", "Kraken Balanced"), "USDC", "a", ("美国大部分州、加拿大、欧洲", "Most US states, Canada, EEA"), ("通常即时，慢则 1 天", "Usually at once, or a day")),
+    "kro": (("Kraken Boosted", "Kraken Boosted"), "USDC", "a", ("美国大部分州、加拿大、欧洲", "Most US states, Canada, EEA"), ("通常即时，慢则 1 天", "Usually at once, or a day")),
     "ena": (("Ethena sUSDe", "Ethena sUSDe"), "USDe", "c", ("以太坊", "Ethereum"), ("等 7 天", "7-day wait")),
-    "mapg": (("Maple syrupUSDG", "Maple syrupUSDG"), "USDG", "c", ("以太坊", "Ethereum"), ("排队，不保证多久", "Queue, no set limit")),
-    "map": (("Maple syrupUSDC", "Maple syrupUSDC"), "USDC", "c", ("以太坊", "Ethereum"), ("排队，不保证多久", "Queue, no set limit")),
+    "mapg": (("Maple syrupUSDG", "Maple syrupUSDG"), "USDG", "c", ("以太坊", "Ethereum"), ("多数 1 天内，最长 30 天", "Mostly a day, up to 30")),
+    "map": (("Maple syrupUSDC", "Maple syrupUSDC"), "USDC", "c", ("以太坊", "Ethereum"), ("多数 1 天内，最长 30 天", "Mostly a day, up to 30")),
     "jup": (("Jupiter Lend", "Jupiter Lend"), "USDC", "c", ("Solana", "Solana"), ("随时，看池子余钱", "Any time, cash permitting")),
     "spt": (("Spark Savings", "Spark Savings"), "USDT", "c", ("以太坊", "Ethereum"), ("随时，看池子余钱", "Any time, cash permitting")),
     "sky": (("Sky sUSDS", "Sky sUSDS"), "USDS", "c", ("以太坊", "Ethereum"), ("随时", "Any time")),
@@ -100,6 +101,41 @@ def members(D):
     return dict(apy=round(b[-1] + r[-1], 2), base=b[-1], rew=r[-1], tvl=q["tvl"], b=b, r=r)
 
 
+def header(zh):
+    T = lambda a, b: a if zh else b  # noqa: E731
+    return f'<div class="h"><span>{T("平台，币种", "Where, and the coin")}</span><span></span><span>{T("年化", "A year")}</span><span>{T("利息 + 奖励", "Interest + rewards")}</span><span>{T("一年约赚", "Earned in a year")}</span><span>{T("90 天里最低", "90-day low")}</span><span>{T("资金规模", "Money in it")}</span><span>{T("怎么取出", "Getting out")}</span></div>'
+
+
+def tbill(v, full, zh):
+    T = lambda a, b: a if zh else b  # noqa: E731
+    return (f'<div class="ref" data-k="tb"><span class="nm"><s>T</s><b>{T("美国短期国债", "US Treasury bills")}</b><small>{T("对照：国债基金 BIL 近一年", "For comparison: the BIL fund, past year")}</small></span>'
+            f'<i class="br"><u style="width:{v / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b><span class="y"></span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g"></span><span class="q"></span><span class="x">{T("随时卖出", "Sell any trading day")}</span></div>')
+
+
+def row(k, q, zh, full, low, href="", own=False):
+    """One product in the ranking. href: its own page, left out on that page itself, where the row is marked."""
+    T = lambda a, b: a if zh else b  # noqa: E731
+    _n, coin, grp, who, out = R[k]
+    if k == "cbo":
+        who = ("按链上数据推算", "Estimated from chain data")
+    n = f'<a href="{href}">{T(*_n)}</a>' if href else T(*_n)
+    return (f'<div data-k="{k}" data-g="{grp}"{" class=own" if own else ""}><span class="nm">{logo(k)}<b>{n}</b><em>{coin}</em><small>{T(*who)}</small></span>'
+            f'<i class="br"><u style="width:{(q["apy"] - q["rew"]) / full * 100:.1f}%"></u><u class="w" style="width:{q["rew"] / full * 100:.1f}%"></u></i><b class="t">{two(q["apy"])}%</b>'
+            f'<span class="y">{f"{one(q["base"])} + {one(q["rew"])}" if q["rew"] >= .05 else ""}</span><span class="m" data-l="{T("一年约 ", "A year: ")}">${q["apy"] * 100:,.0f}</span><span class="g">{one(low)}%</span><span class="q">{T("同一个金库", "Same vault") if k == "cbo" else B.usd(q["tvl"], zh)}</span><span class="x">{T(*out)}</span></div>')
+
+
+def pack(D, P, tb, on, zh, name=""):
+    """What btc.js needs to redraw the ranking and the history."""
+    T = lambda a, b: a if zh else b  # noqa: E731
+    when = dt.datetime.strptime(D["updated"], "%Y-%m-%dT%H:%MZ")
+
+    def hist(q):
+        a = next(i for i, v in enumerate(q["b"]) if v is not None)   # a day missing later on stays a gap
+        return [None if b is None else round(b + (r or 0), 2) for b, r in zip(q["b"][a:], q["r"][a:])]
+    return dict(first=(dt.date(1970, 1, 1) + dt.timedelta(days=D["first"])).isoformat(), n=len(next(iter(P.values()))["b"]), at=T(f"北京时间 {when + dt.timedelta(hours=8):%m-%d %H:%M}", f"{when:%b %d, %H:%M} UTC"), tb=tb and round(tb, 2), on=on, nm=name,
+                p={k: dict(n=T(*R[k][0]), c=R[k][1], g=R[k][2], a={w: mean(q, w) for w, _a, _b in W}, h=hist(q)) for k, q in P.items()})
+
+
 def page(lang, D):
     zh = lang == "zh"
     T = lambda a, b: a if zh else b  # noqa: E731
@@ -126,22 +162,12 @@ def page(lang, D):
     rows = [(q["apy"], k) for k, q in P.items()] + ([(tb, "tb")] if tb else [])
     L = ""
     for v, k in sorted(rows, reverse=True):
-        if k == "tb":
-            L += (f'<div class="ref" data-k="tb"><span class="nm"><s>T</s><b>{T("美国短期国债", "US Treasury bills")}</b><small>{T("对照：国债基金 BIL 近一年", "For comparison: the BIL fund, past year")}</small></span>'
-                  f'<i class="br"><u style="width:{v / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b><span class="y"></span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g"></span><span class="q"></span><span class="x">{T("随时卖出", "Sell any trading day")}</span></div>')
-            continue
-        q = P[k]
-        _n, coin, grp, who, out = R[k]
-        if k == "cbo":
-            who = ("按链上数据推算", "Estimated from chain data")
-        L += (f'<div data-k="{k}" data-g="{grp}"><span class="nm">{logo(k)}<b>{nm[k]}</b><em>{coin}</em><small>{T(*who)}</small></span>'
-              f'<i class="br"><u style="width:{q["base"] / full * 100:.1f}%"></u><u class="w" style="width:{q["rew"] / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b>'
-              f'<span class="y">{f"{one(q["base"])} + {one(q["rew"])}" if q["rew"] >= .05 else ""}</span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g">{one(low[k])}%</span><span class="q">{T("同一个金库", "Same vault") if k == "cbo" else B.usd(q["tvl"], zh)}</span><span class="x">{T(*out)}</span></div>')
+        L += tbill(tb, full, zh) if k == "tb" else row(k, P[k], zh, full, low[k], p + gen_stable_pages.url(gen_stable_pages.OF[k]))
     H += (f'<section class="dk"><h2 data-s="syr" data-at="syb">{T("放在哪里，一年赚多少", "Where to keep it, and what a year pays")}</h2>'
           f'<div class="cts ain dki" style="margin-top:16px">{B.seg("sya", [(w, T(a, z)) for w, a, z in W])}{B.seg("syg", [("", T("全部", "All")), ("a", T("App 里买", "In an app")), ("c", T("链上自己操作", "On chain"))])}'
           f'<label>{T("存入", "Put in")}<input id="syi" type="number" inputmode="numeric" min="0" step="1000" value="10000"><span>{T("美元", "USD")}</span></label><span class="r" id="syb"></span></div>'
           f'<div class="lg"><span><i style="background:#a684e6"></i>{T("利息", "Interest")}</span><span><i style="background:#f2b56b"></i>{T("平台奖励，随时可能停", "Rewards, which can stop")}</span></div>'
-          f'<div class="sy" id="syl"><div class="h"><span>{T("平台，币种", "Where, and the coin")}</span><span></span><span>{T("年化", "A year")}</span><span>{T("利息 + 奖励", "Interest + rewards")}</span><span>{T("一年约赚", "Earned in a year")}</span><span>{T("90 天里最低", "90-day low")}</span><span>{T("资金规模", "Money in it")}</span><span>{T("怎么取出", "Getting out")}</span></div>{L}</div></section>')
+          f'<div class="sy" id="syl">{header(zh)}{L}</div></section>')
 
     # ---- history
     on = [k for k in ("rh", "cbh", "sky", "aac") if k in P]
@@ -152,7 +178,8 @@ def page(lang, D):
 
     # ---- where it comes from
     rg = lambda ks: (lambda v: f"{one(min(v))}%" if max(v) - min(v) < .05 else T(f"{one(min(v))}%～{one(max(v))}%", f"{min(v):.1f}–{one(max(v))}%"))([P[k]["base"] for k in ks if k in P])  # noqa: E731
-    K = [(rg(["rh", "cbh", "cbp", "aac", "aat", "jup"]), T("借给炒币的人", "Lent to crypto traders"), T("Robinhood、Coinbase、Aave、Jupiter。借款人押比特币、以太坊等币，借走稳定币。行情热、借的人多，利息才高。", "Robinhood, Coinbase, Aave, Jupiter. Borrowers pledge bitcoin, ether and other tokens and take stablecoins. Interest rises when markets are hot and many borrow.")),
+    K = [(rg(["cbp", "aac", "aat", "jup"]), T("借给炒币的人", "Lent to crypto traders"), T("Coinbase 稳健档、Aave、Jupiter。借款人主要押比特币、以太坊、SOL 等币，借走稳定币。行情热、借的人多，利息才高。", "Coinbase's standard vault, Aave, Jupiter. Borrowers mostly pledge bitcoin, ether, SOL and other coins and take stablecoins. Interest rises when markets are hot and many borrow.")),
+         (rg(["rh", "cbh"]), T("借给押收益代币的人", "Lent against yield-bearing dollars"), T("Robinhood、Coinbase 高收益档。借款人主要押 USDe 和私募信贷代币，不是比特币。他们借便宜的钱去赚利差，这些代币一脱钩，存款人就会受影响。", "Robinhood and Coinbase's high-yield vault. Borrowers mostly pledge USDe and private-credit tokens, not bitcoin, to earn the difference in rates. If one of those tokens loses its peg, lenders are hit.")),
          (rg(["map", "mapg"]), T("借给机构", "Lent to institutions"), T("Maple。借给做市商和交易公司，利息比较稳，但取钱要排队，机构还不上就会亏本金。", "Maple. Loans to market makers and trading firms. Steadier interest, but withdrawals queue, and a failed borrower costs principal.")),
          (rg(["ena"]), T("赚合约资金费", "Funding on futures"), T("Ethena。持有现货，同时做空等量合约，和资金费率套利是同一件事。资金费转负时收益会掉。", "Ethena. It holds coins and shorts the same amount of futures, which is the funding-rate trade. Yields drop when funding turns negative.")),
          (rg(["sky", "spt"]), T("协议定的利率", "A rate the protocol sets"), T("Sky、Spark。由协议投票定，钱投在国债和贷款里，变动少，跟着美国利率走。", "Sky, Spark. Set by a vote and earned on Treasuries and loans. It moves seldom and tends to follow US rates."))]
@@ -174,12 +201,8 @@ def page(lang, D):
     H += (f'<section style="padding-top:0"><p class="nt">{T(f"利率和规模来自 DefiLlama，更新于北京时间 {bj:%Y-%m-%d %H:%M}，每隔几小时一次。Coinbase One 会员一行是推算值。利率随时变动，过去的数不代表以后。仅供参考，不构成投资建议。", f"Rates and sizes from DefiLlama, updated {when:%Y-%m-%d %H:%M} UTC, every few hours. The Coinbase One row is an estimate. Rates change at any time and past figures do not predict future ones. For reference only, not investment advice.")}</p>'
           f'<p class="lk"><a class="go" href="{p}/btc/arbitrage.html">{T("资金费率套利", "Funding-rate arbitrage")}</a><a class="go" href="{p}/defi/">{T("更多 DeFi 收益", "More DeFi yields")}</a><a class="go" href="{p}/returns/">{T("大类资产排行", "Returns by asset")}</a></p></section>')
 
-    def hist(q):
-        a = max((i for i, v in enumerate(q["b"]) if v is None), default=-1) + 1
-        return [round(b + r, 2) for b, r in zip(q["b"][a:], q["r"][a:])]
-    data = dict(stable=dict(first=(dt.date(1970, 1, 1) + dt.timedelta(days=D["first"])).isoformat(), n=len(rh["b"]), at=T(f"北京时间 {bj:%m-%d %H:%M}", f"{when:%b %d, %H:%M} UTC"), tb=tb and round(tb, 2), on=on,
-                            p={k: dict(n=nm[k], c=R[k][1], g=R[k][2], a={w: mean(q, w) for w, _a, _b in W}, h=hist(q)) for k, q in P.items()}))
-    title = T("稳定币质押收益率对比：USDG、USDC、USDT 年化 | 珍兴资本", "Stablecoin yields compared: USDG, USDC and USDT rates | ZX Capital")
+    data = dict(stable=pack(D, P, tb, on, zh))
+    title = T("稳定币收益率对比：Coinbase、Robinhood、Kraken、Aave 的 USDC 和 USDG 年化 | 珍兴资本", "Stablecoin Yields Compared: Coinbase USDC, Robinhood USDG, Kraken, Aave | ZX Capital")
     desc = T(f"稳定币放在哪里利息高：Robinhood USDG 年化 {two(rh['apy'])}%，Coinbase USDC {two(cb['apy'])}%（会员约 {two(me['apy'])}%），还有 Kraken、Aave、Sky、Ethena。利息和奖励分开列，自动更新。",
              f"USDG on Robinhood pays {two(rh['apy'])}%, USDC on Coinbase {two(cb['apy'])}% (members about {two(me['apy'])}%), plus Kraken, Aave, Sky, Ethena. Interest and rewards apart, auto-updated.")
     return B.write(lang, p + PATH, title, desc, T("稳定币收益", "Stablecoin yields"), H, data, qas, D["updated"][:10])
@@ -189,6 +212,7 @@ def main():
     B.g.OUT = B.ROOT
     D = B.read("stable.json")
     print("wrote", *[page(lang, D) for lang in ("en", "zh")])
+    gen_stable_pages.main()
 
 
 if __name__ == "__main__":
