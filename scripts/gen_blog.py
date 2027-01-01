@@ -86,7 +86,7 @@ def write(title, desc, path, body, ld, head="", image=None):
 def follow():
     return ('<div class="fo"><img src="' + QR + '" alt="微信公众号「珍兴资本」二维码" width="92" height="92" loading="lazy">'
             '<div><b>关注公众号「珍兴资本」</b><p>美股每日复盘、港股打新分析第一时间推送。网站上的数据工具：'
-            '<a href="/zh/hk/ipo/">港股打新日历</a>、<a href="/zh/valuation/">美股估值看板</a>、<a href="/zh/calculator/">投资工具</a>。</p></div></div>')
+            '<a href="/zh/hk/ipo/">港股打新日历</a>、<a href="/zh/valuation/">美股估值看板</a>、<a href="/zh/calculator/">投资工具</a>。</p><p>英文看 X：<a data-x="blog" href="https://x.com/SiliconValQuant" target="_blank" rel="me noopener">@SiliconValQuant</a>，公开实盘记录。</p></div></div>')
 
 
 def toc_html(tokens):

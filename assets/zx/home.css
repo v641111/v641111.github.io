@@ -169,3 +169,16 @@ section{padding:clamp(56px,8vw,112px) var(--pad)}
 html[lang=en] .p3 .go{position:static;margin-top:8px}
 @media(max-width:900px){html[lang=en] .zn{font-size:11px}html[lang=en] .ln>div:first-child{flex-wrap:wrap;gap:0 10px}}
 @media(max-width:480px){html[lang=en] .mk button{grid-template-columns:7px 1fr 52px}html[lang=en] .mk .p{display:none}}
+/* the X account (zx_home.x_band) */
+.xb{position:relative;padding:0;min-height:440px;display:flex;align-items:center;background:var(--ink);overflow:hidden}
+.xb+#relay{padding-top:clamp(48px,6vw,84px)}
+.xb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
+.xb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,32,.94) 0,rgba(12,13,32,.8) 34%,rgba(12,13,32,0) 66%)}
+.xb>div{position:relative;z-index:1;padding:60px var(--pad);max-width:calc(var(--pad) + 40em)}
+.xb p{color:var(--tx);opacity:.86;margin-top:14px;max-width:33em;text-wrap:pretty}
+.xw{display:flex;align-items:center;gap:14px;margin-top:28px}.xw img{width:56px;height:56px;border-radius:50%}
+.xw b{display:block;font-weight:700;line-height:1.35}.xw small{color:var(--mid);font-size:var(--s2)}
+.xg{display:inline-flex;align-items:center;gap:9px;margin-left:18px;padding:11px 22px;border-radius:var(--r3);background:var(--tx);color:var(--ink);font-weight:700;font-size:var(--s2)}.xg:hover{background:var(--sky)}
+.xg svg{width:14px;height:14px;fill:currentColor}
+@media(max-width:900px){.xb{display:block;min-height:0}.xb>img{position:static;height:auto;aspect-ratio:1.9;object-position:88% 50%}
+ .xb::after{display:none}.xb>div{padding:26px var(--pad) 44px;max-width:none}.xw{flex-wrap:wrap}.xg{margin:8px 0 0;width:100%;justify-content:center}}
