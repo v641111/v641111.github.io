@@ -18,6 +18,7 @@ Morpho rates are after the vault's own fee. Rates of Binance, OKX and Bybit are 
 automatic and open to republishing.
 """
 import datetime as dt
+import hashlib
 import math
 import os
 import statistics
@@ -49,7 +50,18 @@ R = {
     "aac": (("Aave", "Aave"), "USDC", "c", ("以太坊", "Ethereum"), ("随时，看池子余钱", "Any time, cash permitting")),
     "aat": (("Aave", "Aave"), "USDT", "c", ("以太坊", "Ethereum"), ("随时，看池子余钱", "Any time, cash permitting")),
 }
+# logos in assets/stb: 72-pixel tiles made with exchanges_data.flat() from DefiLlama's protocol icons (Kraken's from assets/ex)
+LOGO = {"cbh": "cb", "cbo": "cb", "cbp": "cb", "kra": "kr", "krb": "kr", "kro": "kr", "mapg": "map", "aac": "aave", "aat": "aave"}
 W = [(1, "现在", "Now"), (30, "近 30 天", "30 days"), (90, "近 90 天", "90 days"), (365, "近 1 年", "1 year")]
+
+
+def logo(k):
+    f = LOGO.get(k, k)
+    try:
+        with open(os.path.join(B.ROOT, "assets", "stb", f + ".webp"), "rb") as h:
+            return f'<img src="/assets/stb/{f}.webp?v={hashlib.md5(h.read()).hexdigest()[:6]}" alt="" width="32" height="32">'
+    except OSError:
+        return "<s></s>"
 
 
 def one(v):
@@ -115,14 +127,14 @@ def page(lang, D):
     L = ""
     for v, k in sorted(rows, reverse=True):
         if k == "tb":
-            L += (f'<div class="ref" data-k="tb"><span class="nm"><b>{T("美国短期国债", "US Treasury bills")}</b><small>{T("对照：国债基金 BIL 近一年", "For comparison: the BIL fund, past year")}</small></span>'
+            L += (f'<div class="ref" data-k="tb"><span class="nm"><s>T</s><b>{T("美国短期国债", "US Treasury bills")}</b><small>{T("对照：国债基金 BIL 近一年", "For comparison: the BIL fund, past year")}</small></span>'
                   f'<i class="br"><u style="width:{v / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b><span class="y"></span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g"></span><span class="q"></span><span class="x">{T("随时卖出", "Sell any trading day")}</span></div>')
             continue
         q = P[k]
         _n, coin, grp, who, out = R[k]
         if k == "cbo":
             who = ("按链上数据推算", "Estimated from chain data")
-        L += (f'<div data-k="{k}" data-g="{grp}"><span class="nm"><b>{nm[k]}</b><em>{coin}</em><small>{T(*who)}</small></span>'
+        L += (f'<div data-k="{k}" data-g="{grp}"><span class="nm">{logo(k)}<b>{nm[k]}</b><em>{coin}</em><small>{T(*who)}</small></span>'
               f'<i class="br"><u style="width:{q["base"] / full * 100:.1f}%"></u><u class="w" style="width:{q["rew"] / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b>'
               f'<span class="y">{f"{one(q["base"])} + {one(q["rew"])}" if q["rew"] >= .05 else ""}</span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g">{one(low[k])}%</span><span class="q">{T("同一个金库", "Same vault") if k == "cbo" else B.usd(q["tvl"], zh)}</span><span class="x">{T(*out)}</span></div>')
     H += (f'<section class="dk"><h2 data-s="syr" data-at="syb">{T("放在哪里，一年赚多少", "Where to keep it, and what a year pays")}</h2>'
