@@ -8,10 +8,13 @@ Which channels and accounts: content/creators.json. YouTube figures come from th
 without a page, from Wikidata (CC0) and Wikipedia's list of the
 most-followed accounts. No page of YouTube or X is read: their terms do not allow automated reading.
 
-With the key YT_API_KEY in the environment (a GitHub secret, kept nowhere else) every channel, those without a wiki page too, is
-also read once a day through YouTube's own Data API: about 20 requests for 850 channels, and one more for each new channel, of
-the 10,000 a day that are free. Estimating income from these figures and keeping them for up to 36 months is allowed only after
-accepting YouTube's additional policies for derived metrics, so the key must not be set before that.
+With the key YT_API_KEY in the environment (a GitHub secret, kept nowhere else) YouTube's own Data API is read too, once a day, about
+1,000 of the 10,000 units that are free. How far is set by `yt_api` in content/creators.json:
+  off   nothing is asked, even with a key
+  find  new Chinese channels are found by rule (find_creators.py) and only collected: no figure is kept and the page does not change,
+        because kinds, rankings and income from API data count as derived metrics
+  full  found channels join the ranking; every channel gets its figures daily, with a point a week for 36 months. Only for audited
+        clients whose use as analytics YouTube has accepted, so this must not be set before that
 https://developers.google.com/youtube/terms/derived-metrics-policy
 Every dated reading is kept, because the views of a month are the difference between two of them. A reading that jumps in a
 way no channel does (a typing slip or vandalism) is left out until a later one replaces it.
@@ -25,6 +28,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import find_creators
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "creators.json")
@@ -142,15 +147,20 @@ def youtube(C, D):
         print("creators: reading left out", *b)
 
 
-def ask_youtube(key, **p):
+def ask_youtube(key, what="channels", **p):
     """The key goes in a header, so that no message ever shows it."""
-    q = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?" + urllib.parse.urlencode(p), headers=dict(UA, **{"X-Goog-Api-Key": key}))
+    q = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/{what}?" + urllib.parse.urlencode(p), headers=dict(UA, **{"X-Goog-Api-Key": key}))
     for i in range(3):
         try:
             return json.load(urllib.request.urlopen(q, timeout=30)).get("items", [])
         except urllib.error.HTTPError as e:
+            if e.code == 404:                                           # this one channel or list is gone
+                return []
+            t = e.read()[:600].decode("utf-8", "replace")
+            if e.code == 403 and what in ("channelSections", "playlistItems") and "quota" not in t.lower() and "ratelimit" not in t.lower():      # this one is private
+                return []
             if e.code < 500:                                            # a wrong key or a used-up quota does not get better by asking again
-                raise SystemExit(f"YouTube API answers {e.code}: {e.read()[:300].decode('utf-8', 'replace')}") from None
+                raise SystemExit(f"YouTube API answers {e.code}: {t[:300]}") from None
         except (OSError, ValueError):
             pass
         time.sleep(5 * (i + 1))
@@ -158,8 +168,9 @@ def ask_youtube(key, **p):
 
 
 def youtube_api(C, D, key):
-    """D['api'][channel] = [[day, subscribers, views], ...], a point a week and today's; a channel that is gone is forgotten."""
-    today = dt.datetime.now(dt.timezone.utc).date()
+    """D['api'][channel] = [[day, subscribers, views], ...], a point a week and today's; a channel that is gone is forgotten.
+    Channels found by rule have the key c:<channel id>."""
+    full, today = C["yt_api"] == "full", dt.datetime.now(dt.timezone.utc).date()
     U = {f"{r[0]}:{r[1]}": D["url"].get(f"{r[0]}:{r[1]}", "") for r in C["youtube"]} | {"h:" + r["k"]: r["u"] for r in C["yt_hand"]}
     ids = D["ids"] = {k: v for k, v in D.get("ids", {}).items() if k in U}
     for k, u in U.items():
@@ -173,21 +184,31 @@ def youtube_api(C, D, key):
                 ids[k] = r[0]["id"]
             else:
                 print("creators: no channel at this address", k, u)
-    A, new, L = D.get("api", {}), {}, sorted(set(ids.values()))
-    S = {}
+    names = {find_creators.norm(n): k for k, n in [(f"{r[0]}:{r[1]}", n) for r in C["youtube"] for n in r[2:4]] + [("h:" + r["k"], r[z]) for r in C["yt_hand"] for z in ("en", "zh")] if k not in ids}
+    find_creators.find(C, D, lambda what, **p: ask_youtube(key, what, **p), today, {c: k for k, c in ids.items()}, names)
+    G = {"c:" + c: c for c in D["found"]} | (ids if full else {})
+    A, new, L = D.get("api", {}) if full else {}, {}, sorted(set(G.values()))
+    S, rules = {}, find_creators.load()
     for i in range(0, len(L), 50):
-        for c in ask_youtube(key, part="statistics", id=",".join(L[i:i + 50]), maxResults=50):
+        for c in ask_youtube(key, part="snippet,statistics", id=",".join(L[i:i + 50]), maxResults=50):
             z = c["statistics"]
             if not z.get("hiddenSubscriberCount") and int(z.get("viewCount") or 0) and int(z.get("subscriberCount") or 0):
                 S[c["id"]] = [today.isoformat(), int(z["subscriberCount"]), int(z["viewCount"])]
-    for k, c in ids.items():
+            if c["id"] in D["found"]:
+                f, s = D["found"][c["id"]], c["snippet"]
+                f[0], f[2], f[3] = s["title"], s.get("country", ""), s.get("customUrl", "")      # names may be kept 30 days at most: renewed daily
+                if full:
+                    f[1] = find_creators.kind(rules, s["title"] + " " + s.get("description", ""), {f[1]: 1} if f[1] else {})
+    for c in [c for c in D["found"] if c not in S]:
+        del D["found"][c]
+    for k, c in G.items():
         if c in S:
             h = [r for r in A.get(k, []) if (today - dt.date.fromisoformat(r[0])).days < 1080 and r[0] < S[c][0]]
             if len(h) > 1 and (dt.date.fromisoformat(h[-1][0]) - dt.date.fromisoformat(h[-2][0])).days < 7:
                 h.pop()                                                 # yesterday's point, unless a week has passed since the one before it
             new[k] = h[-60:] + [S[c]]
-    D["api"] = new
-    print("creators: YouTube API", len(new), "of", len(U), "channels")
+    D["api"] = new if full else {}
+    print("creators: YouTube API", len(new), "of", len(G), "channels")
 
 
 def x(C, D):
@@ -267,7 +288,7 @@ def main():
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     if D.get("read") == today and "--force" not in sys.argv:
         return print("creators: already read today")
-    if key := os.environ.get("YT_API_KEY", "").strip():
+    if C["yt_api"] != "off" and (key := os.environ.get("YT_API_KEY", "").strip()):
         try:
             youtube_api(C, D, key)
         except (SystemExit, KeyError, ValueError) as e:                  # the page keeps the last figures, and the wikis are still read

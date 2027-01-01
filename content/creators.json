@@ -1,5 +1,5 @@
 {
- "_doc": "自媒体板块（/industry/creators/ 和 x.html）的手工部分，由 scripts/gen_industry_creators.py 使用。收时政评论账号，不收在任政界人物、政党、官员、媒体机构、唱片公司和影视明星。youtube：每行 = 维基语言、维基页面名、英文名、中文名、类型、国家或地区、语言、形式（L 长视频为主，M 长短都有，S 短视频为主）；粉丝和播放量不在这里，由 scripts/update_creators.py 每天从维基百科读。x：h 账号、q 是 Wikidata 编号（有就自动更新）、n 手工抄的 [日期, 粉丝]、s 出处、v 每条帖子中位浏览、e 是否估算收入（只有马斯克是 0）。设了 YT_API_KEY（GitHub 密钥）以后，所有频道的粉丝和播放由 YouTube 官方接口每天更新，yt_hand 只需要写名字和网址 u，d、s、mv 就不再用了。yt_hand：没有维基页的频道（多为财经和时政），手工抄的日期 d、粉丝 s、每月播放 mv（per×n = 每期播放×每月期数，没有 per 的是过去 12 个月播放除以 12）、出处 src；每半年重抄一次，超过 550 天的不显示。f 是形式（没有写的按长视频算，M 表示长短都有）；q 是 Wikidata 编号，有就每天从那里读新的粉丝数。tm- 开头的来自添达目录，zw- 来自中文维基百科的大陆、台湾、香港订阅榜，wd- 来自 Wikidata。什么时候改：X 粉丝数每半年抄一次（出处都在 s 里）；YouTube 的形式和类型每半年看一次；每年 6 月福布斯新榜、或有人公开收入时改 disclosed_yt 和 disclosed_x；AIR 每年年中更新千次播放收入时改 rpm。加了新人想要头像：在 pics 里写维基共享资源的文件名，再跑 scripts/creator_pics.py。",
+ "_doc": "自媒体板块（/industry/creators/ 和 x.html）的手工部分，由 scripts/gen_industry_creators.py 使用。收时政评论账号，不收在任政界人物、政党、官员、媒体机构、唱片公司和影视明星。youtube：每行 = 维基语言、维基页面名、英文名、中文名、类型、国家或地区、语言、形式（L 长视频为主，M 长短都有，S 短视频为主）；粉丝和播放量不在这里，由 scripts/update_creators.py 每天从维基百科读。x：h 账号、q 是 Wikidata 编号（有就自动更新）、n 手工抄的 [日期, 粉丝]、s 出处、v 每条帖子中位浏览、e 是否估算收入（只有马斯克是 0）。yt_api 是 YouTube 官方接口用到哪一步：off 不用；find 有了密钥（GitHub 密钥 YT_API_KEY）就可以开，每天自动找新的中文频道（规则在 content/find_creators.json），只攒名单、不上页面；full 要等 YouTube 审核通过，找到的频道进排行，所有频道每天更新，月播放和收入也用官方数字算，那时 yt_hand 只需要写名字和网址 u。yt_hand：没有维基页的频道（多为财经和时政），手工抄的日期 d、粉丝 s、每月播放 mv（per×n = 每期播放×每月期数，没有 per 的是过去 12 个月播放除以 12）、出处 src；每半年重抄一次，超过 550 天的不显示。f 是形式（没有写的按长视频算，M 表示长短都有）；q 是 Wikidata 编号，有就每天从那里读新的粉丝数。tm- 开头的来自添达目录，zw- 来自中文维基百科的大陆、台湾、香港订阅榜，wd- 来自 Wikidata。什么时候改：X 粉丝数每半年抄一次（出处都在 s 里）；YouTube 的形式和类型每半年看一次；每年 6 月福布斯新榜、或有人公开收入时改 disclosed_yt 和 disclosed_x；AIR 每年年中更新千次播放收入时改 rpm。加了新人想要头像：在 pics 里写维基共享资源的文件名，再跑 scripts/creator_pics.py。",
  "rpm_src": [
   "AIR Media-Tech, 300 channels, May 2025 to May 2026",
   "https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels"
@@ -1174,6 +1174,7 @@
   ["zh", "吳佳諭", "Wu Chia-yu", "吴佳谕", "comedy", "TW", "zh", "L"],
   ["zh", "尼克星", "Nick Star", "尼克星", "game", "TW", "zh", "L"]
  ],
+ "yt_api": "find",
  "yt_hand": [
   {"k": "ytinghao", "en": "Yu Ting-hao", "zh": "游庭皓的财经皓角", "t": "biz", "land": "TW", "l": "zh", "u": "@yutinghaofinance", "d": "2026-11-07", "s": 717000, "src": "https://www.timway.com/taiwan/KOL/Finance", "per": 254900, "n": 10, "mv": 2549000},
   {"k": "zrbros", "en": "ZRBros", "zh": "柴鼠兄弟", "t": "biz", "land": "TW", "l": "zh", "u": "channel/UC45i13dEfEVac2IEJT_Nr5Q", "d": "2026-11-07", "s": 1160000, "src": "https://www.timway.com/taiwan/KOL/Finance", "per": 89600, "n": 3, "mv": 268800},

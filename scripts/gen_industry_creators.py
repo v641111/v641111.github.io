@@ -23,6 +23,7 @@ from urllib.parse import quote, quote_plus
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "scripts")]
 import sect_kit as k  # noqa: E402
+from t2s import t2s  # noqa: E402
 
 g, esc = k.te.g, k.esc
 BASE = "/industry/creators/"
@@ -136,6 +137,7 @@ class Creators(k.Sect):
     def __init__(self, lang, C, D, P):
         super().__init__(lang)
         self.C, self.D, self.P = C, D, P
+        self.show = load("content", "find_creators.json")["show"]
 
     def n(self, v, d=None):
         """A count, short: 5.33 亿 / 533M."""
@@ -237,7 +239,7 @@ class Creators(k.Sect):
     # ------------------------------------------------------------ YouTube
     def rows_yt(self):
         R, today = [], dt.date.today()
-        A = {k: h for k, h in self.D.get("api", {}).items() if h and (today - dt.date.fromisoformat(h[-1][0])).days <= 30}      # YouTube's figures may not be shown once they are older than that
+        A = {k: h for k, h in self.D.get("api", {}).items() if self.C["yt_api"] == "full" and h and (today - dt.date.fromisoformat(h[-1][0])).days <= 30}      # YouTube's figures may not be shown once they are older than that
         for r in self.C["yt_hand"]:                                      # finance and politics channels without a wiki page, copied by hand with the source
             a = A.get("h:" + r["k"])
             if a:
@@ -256,6 +258,13 @@ class Creators(k.Sect):
             m = v if a and v else (r["mv"], r) if r.get("mv") else None
             R.append(dict(gain=up, trend=a and v and trend(a, v, api_views), key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form=form, day=r["d"], subs=r["s"], views=a[-1][2] if a else 0, m=m, avg=None, hand=None if a and (v or not m) else r, api=bool(a),
                           lo=m and m[0] / 1000 * lo, hi=m and m[0] / 1000 * hi, url="https://www.youtube.com/" + quote(r["u"], safe="@/") if r["u"] else "https://www.youtube.com/results?search_query=" + quote_plus(r["zh"])))
+        show = sorted((c for c in self.D.get("found", {}) if "c:" + c in A), key=lambda c: -A["c:" + c][-1][1])[:self.show]
+        for c in show:                                                   # found by rule (find_creators.py), under the title the channel gives itself
+            (title, typ, land, at, _), a = self.D["found"][c], A["c:" + c]
+            v = api_views(a)
+            land, (lo, hi) = land if land in LAND else "", rate(self.C, typ, land, "zh", "M")
+            R.append(dict(gain=v and gain(a, v[1], 60, 15), trend=v and trend(a, v, api_views), key="c:" + c, name=title, alt=title + " " + t2s(title), typ=typ, land=land, lang="zh", form="M", day=a[-1][0], subs=a[-1][1], views=a[-1][2], m=v, avg=None, api=True,
+                          lo=v and v[0] / 1000 * lo, hi=v and v[0] / 1000 * hi, url="https://www.youtube.com/" + (quote(at, safe="@/") if at else "channel/" + c)))
         for w, page, en, zh, typ, land, lang, form in self.C["youtube"]:
             key = f"{w}:{page}"
             h, a = self.D["yt"].get(key) or [], A.get(key)
@@ -263,7 +272,7 @@ class Creators(k.Sect):
                 h = [x for x in h if x[0] < a[-1][0]] + [a[-1]]
             if not h or (today - dt.date.fromisoformat(h[-1][0])).days > OLD:
                 continue
-            v = a and api_views(a)
+            v = api_views(a) if a else None
             m = v or month_views(h)
             up = gain(a if v else h, m[1], 60 if v else 30, 15 if v else 3) if m else None
             tr = ((v and trend(a, v, api_views)) or trend(h, month_views(h) or m)) if m else None
