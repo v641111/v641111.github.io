@@ -157,14 +157,6 @@ def page_data():
         st=load("strategies.json"), ret=gen_returns.home_rows())
 
 
-def x_band(zh):
-    """The owner's X account. High on the English page; lower on the Chinese one, as the account writes in English."""
-    T = lambda a, b: a if zh else b  # noqa: E731
-    return (f'''<section class="xb" id="x-band"><img src="/assets/x/band.jpg" alt="" width="1500" height="600" loading="lazy"><div><h2>{T("公开实盘，<br>挑战 100 万美元", "The $1M&nbsp;Challenge,<br>in public")}</h2>
- <p>{T("一个真实账户，在 X 上用英文记录，附截图，亏钱的日子也照发。", "One real account, posted on X with screenshots, losing days included.")}</p>
- <div class="xw"><img src="/assets/x/avatar.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Silicon Valley Quant</b><small>@SiliconValQuant</small></span><a class="xg" data-x="home" href="https://x.com/SiliconValQuant" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>{T("在 X 上关注", "Follow on X")}</a></div></div></section>''')
-
-
 def body(zh, g, esc):
     import blog_ui
     import site_menu
@@ -202,7 +194,7 @@ def body(zh, g, esc):
  </div>
  <canvas id="globe" role="img" aria-label="{T("可拖动的地球，明暗分界是此刻真实的昼夜，光柱标出全球 13 个市场的涨跌", "A globe you can drag. Its light and dark sides are the real day and night; beams mark the moves of 13 markets")}"></canvas>
 </header>
-{blog_ui.home_block() if zh else x_band(False)}
+{blog_ui.home_block(zh)}
 <section id="relay">
  <h2>{T("24 小时，市场在接力", "Somewhere, a market is always open")}</h2>
  <p class="sub">{T("从悉尼开盘到纽约收盘，按开盘先后排列。横轴是北京时间，每条线只画在它交易的时段。蓝线是现在，蓝线右边颜色较淡的是上一轮走势。", "From the Sydney open to the New York close, in order of opening. Times are New York time, and each line is drawn only while that market trades. The blue line is now; the fainter lines to its right are from the session before.")}</p>
@@ -239,7 +231,6 @@ def body(zh, g, esc):
  <p class="nt" id="sn"></p>
 </section>
 
-{x_band(True) if zh else ""}
 <section><h2>{T("全部工具", "Every tool")}</h2><div class="dir" id="dir">{dirs}</div></section>
 {wx}
 <section class="bk"><a data-book="{tag}" href="{bk['url']}" target="_blank" rel="noopener"><img src="/assets/{bk['cover'].rsplit('/', 1)[1]}" alt="{esc(title)}" width="250" height="400" loading="lazy"></a>
@@ -265,7 +256,7 @@ def render(lang, title, desc, path, ld):
     i, r = 0 if zh else 1, _D["ret"]
     d = dict(_D, heat=[[h[0], h[1][i], *h[2:]] for h in _D["heat"]],
              ret=dict(r, rows=[[x[0], x[1][i], x[2], gen_returns_link(x[3], "/zh" if zh else ""), *x[4:]] for x in r["rows"]]))
-    zx_ui.page(lang, title, desc, path, body(zh, zx_ui.g, zx_ui.esc), "home", d, ld=ld, extra_js=("home-data.js", "rank.js"), links=False, css=("rank.css", *(("blog.css",) if zh else ())))
+    zx_ui.page(lang, title, desc, path, body(zh, zx_ui.g, zx_ui.esc), "home", d, ld=ld, extra_js=("home-data.js", "rank.js"), links=False, css=("rank.css", "blog.css"))
 
 
 if __name__ == "__main__":

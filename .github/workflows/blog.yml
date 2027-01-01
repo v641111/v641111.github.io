@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A zh/blog blog llms.txt sitemap.xml zh/index.html
+          git add -A zh/blog blog llms.txt sitemap.xml zh/index.html index.html
           if git diff --quiet --staged; then echo "No changes."; exit 0; fi
           git commit -q -m "blog: rebuild ($(date -u +%Y-%m-%d))"
           # a file left changed but not added makes the rebase refuse to start, and the

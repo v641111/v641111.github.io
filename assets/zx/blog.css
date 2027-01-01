@@ -63,9 +63,10 @@
 .pr sup{font-size:11px;line-height:0;margin-left:2px}.pr sup a{box-shadow:none;padding:0 1px}
 .pr .footnote{margin-top:3.2em;font-size:13.5px;line-height:1.75;color:var(--dim);border-top:1px solid var(--rule);padding-top:20px}.pr .footnote::before{content:"来源";display:block;font-size:var(--s3);font-weight:700;color:var(--tx);margin-bottom:8px}
 .pr .footnote hr,.pr .footnote-backref{display:none}.pr .footnote a{color:var(--mid)}.pr .footnote li+li{margin-top:.3em}.pr .footnote li{scroll-margin-top:96px}.pr .footnote li:target{color:var(--tx)}
+:lang(en) .pr .footnote::before{content:"Sources"}:lang(en) .pr{line-height:1.8}:lang(en) .pr>p:first-child{line-height:1.75}:lang(en) .pr blockquote{line-height:1.6}
 /* after the text */
 .fo{display:flex;gap:22px;align-items:center;margin-top:48px;padding:22px 24px;background:var(--ink2);border-radius:var(--r2)}
-.fo img{width:92px;height:92px;flex:none;border-radius:6px;background:#fff}.fo b{font-size:var(--s3)}.fo p{font-size:var(--s2);color:var(--mid);margin-top:2px}.fo a{color:var(--sky)}
+.fo img{width:92px;height:92px;flex:none;border-radius:6px;background:#fff}.fo .av{width:72px;height:72px;border-radius:50%}.fo b{font-size:var(--s3)}.fo p{font-size:var(--s2);color:var(--mid);margin-top:2px}.fo a{color:var(--sky)}
 .bl>.fo{max-width:720px}
 .nx{padding:clamp(52px,6vw,84px) var(--pad) clamp(56px,7vw,96px)}.nx h2{font-size:var(--s5);margin-bottom:22px}
 @media(max-width:1100px){.ab{grid-template-columns:minmax(0,43em) minmax(0,1fr)}.ab article{grid-column:1}.toc{grid-column:2}}

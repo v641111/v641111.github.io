@@ -80,7 +80,7 @@ def stamp(s, d):
     """Write the known dates into the sitemap text; blog posts carry their own."""
     def one(m):
         x = d.get(m[1])
-        return f"<loc>{DOMAIN}{m[1]}</loc><lastmod>{x[1]}</lastmod>" if x and x[1] and not m[1].startswith("/zh/blog/") else m[0]
+        return f"<loc>{DOMAIN}{m[1]}</loc><lastmod>{x[1]}</lastmod>" if x and x[1] and not m[1].startswith(("/zh/blog/", "/blog/")) else m[0]
     return re.sub(rf"<loc>{DOMAIN}([^<]*)</loc>(?:<lastmod>[^<]*</lastmod>)?", one, s)
 
 
