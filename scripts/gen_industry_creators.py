@@ -245,9 +245,16 @@ class Creators(k.Sect):
                 r = {k: x for k, x in r.items() if k not in (("per", "n", "mv") if v else ())} | dict(d=a[-1][0], s=a[-1][1])
             elif "d" not in r or (today - dt.date.fromisoformat(r["d"])).days > OLD:
                 continue
-            lo, hi = rate(self.C, r["t"], r["land"], r["l"], "L" if a and v else "V")
+            w = [] if a else self.D.get("wd", {}).get(r["k"], [])
+            up = a and v and gain(a, v[1], 60, 15)
+            if w and w[-1][0] >= r["d"]:
+                r = dict(r, d=w[-1][0], s=w[-1][1])
+                far = [x for x in w if 60 <= (dt.date.fromisoformat(w[-1][0]) - dt.date.fromisoformat(x[0])).days <= 400]
+                up = gain(w, far[-1][0], 30) if far else None
+            form = "L" if a and v else r.get("f", "V")
+            lo, hi = rate(self.C, r["t"], r["land"], r["l"], form)
             m = v if a and v else (r["mv"], r) if r.get("mv") else None
-            R.append(dict(gain=a and v and gain(a, v[1], 60, 15), trend=a and v and trend(a, v, api_views), key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form="V", day=r["d"], subs=r["s"], views=a[-1][2] if a else 0, m=m, avg=None, hand=None if a and (v or not m) else r, api=bool(a),
+            R.append(dict(gain=up, trend=a and v and trend(a, v, api_views), key="h:" + r["k"], name=r["zh" if self.zh else "en"], alt=r["en"] + " " + r["zh"], typ=r["t"], land=r["land"], lang=r["l"], form=form, day=r["d"], subs=r["s"], views=a[-1][2] if a else 0, m=m, avg=None, hand=None if a and (v or not m) else r, api=bool(a),
                           lo=m and m[0] / 1000 * lo, hi=m and m[0] / 1000 * hi, url="https://www.youtube.com/" + quote(r["u"], safe="@/") if r["u"] else "https://www.youtube.com/results?search_query=" + quote_plus(r["zh"])))
         for w, page, en, zh, typ, land, lang, form in self.C["youtube"]:
             key = f"{w}:{page}"
@@ -322,20 +329,6 @@ class Creators(k.Sect):
                            f"A check: Linus Tech Tips said that at its peak it had about 60 million views a month and $120,000 to $150,000 of ad income; the same sum gives {self.rng(6e4 * lt[0], 6e4 * lt[1])}.") + "</p>"),
                       (T("每千次长视频播放的收入", "Income per thousand long-video views"),
                        k.table([T("类型", "Kind"), T("英文和中文频道", "English and Chinese channels")], rp) + f'<p class="nt">{T("依据 ", "Based on ")}<a href="{C["rpm_src"][1]}" target="_blank" rel="noopener">{T("AIR Media-Tech 300 个频道的后台数据", "studio data of 300 channels, AIR Media-Tech")}</a>{T("（2025 年 5 月到 2026 年 5 月），取中位数上下。", " (May 2025 to May 2026), around the median.")}{T("财经类和英文、中文频道的水平按 ", " Finance, and the level of English and Chinese channels, follow ")}<a href="{C["rpm_src2"][1]}" target="_blank" rel="noopener">{T("VIDIO 收集的博主公开收入", "the creator disclosures collected by VIDIO")}</a>{T("（2026 年 11 月）和中文博主公开的后台数据校准：约为全球平均的 1.8 倍，儿童频道除外。", " (November 2026) and Chinese creators’ own studio figures: about 1.8 times the world average, children’s channels aside.")}</p>'))
-        M, z1 = C["members"], 0 if self.zh else 1
-        sub = lambda n, p, d=4.99: self.usd(n * p / 100 * d * .7)  # noqa: E731
-        h += self.two((T("频道会员收入另算", "Channel memberships come on top"),
-                       "<p>" + T("YouTube 的付费有两种。YouTube Premium 是观众付给平台的，博主按观看时长分到的钱已经算在千次播放收入里。频道会员（“加入”按钮）、超级留言和超级感谢是观众付给博主的，博主拿 70%，不在上面的估算里。",
-                                 "Viewers pay in two ways. YouTube Premium is paid to the platform, and the creator’s share of it is already in the rate per thousand views. Channel memberships (the Join button), Super Chat and Super Thanks are paid to the creator, who keeps 70%; they are not in the estimates above.") + "</p><p>"
-                       + T("YouTube 不公开每个频道有多少会员，所以不能逐个频道算，只能给参考：自报过的频道里，会员占 YouTube 总收入的 10% 到 30%，也就是在上面的估算上再加一到四成；有一个政论频道连同超级感谢占到一半。没开会员的频道是零。",
-                           "YouTube does not say how many members a channel has, so this cannot be worked out channel by channel. As a guide, channels that gave figures got 10% to 30% of their YouTube income from members, which adds a tenth to four tenths to the estimates above (one political channel got half of it from members and Super Thanks together). A channel without memberships gets nothing.") + "</p>"
-                       + k.table([T("频道", "Channel"), T("粉丝", "Subscribers"), T("会员占总收入", "Members’ share of income")], [[r[z1], self.n(r[2]), f"{r[3]}%"] for r in M["share"]])
-                       + f'<p class="nt">{T("博主自报，由 ", "Creators’ own figures, collected by ")}<a href="{M["share_src"][1]}" target="_blank" rel="noopener">{M["share_src"][0]}</a>{T(" 汇总，没有写频道名。", ", which does not name the channels.")}</p>'),
-                      (T("多少会员，能收多少钱", "How many members, how much money"),
-                       k.table([T("粉丝", "Subscribers"), T("0.1% 入会", "0.1% join"), T("0.5% 入会", "0.5% join"), T("1% 入会", "1% join")], [[self.n(n), sub(n, .1), sub(n, .5), sub(n, 1)] for n in (1e5, 5e5, 1e6, 3e6)])
-                       + f'<p class="nt">{T("博主每月到手，按每人每月 4.99 美元、扣掉平台 30% 算。", "What the creator keeps a month at $4.99 a member, after YouTube’s 30%.")}</p>'
-                       + k.table([T("会员很多的一类：虚拟主播", "A kind with many members: VTubers"), T("粉丝", "Subscribers"), T("看到的会员", "Members seen"), T("占粉丝", "Of subscribers")], [[r[z1], self.n(r[2]), f"{r[3]:,}", f"{r[3] / r[2] * 100:.2f}%"] for r in M["seen"]])
-                       + f'<p class="nt">{T("2026 年 12 月在直播聊天里发过言的会员，是下限。出处 ", "Members who wrote in live chats in December 2026, so a lower bound. Source: ")}<a href="{M["seen_src"][1]}" target="_blank" rel="noopener">{M["seen_src"][0]}</a></p>'), False)
         h += k.sec(T("公开过的收入", "Income that has been made public"), T("博主自己说的，和媒体估算的全部收入。和上面的估算不是一回事：全部收入包括公司、赞助和带货。", "What creators said themselves, and what the press estimates for all their businesses together, which is a different thing from the YouTube income above."), self.disclosed(C["disclosed_yt"]))
         qas = [(T("YouTube 上收入最高的博主是谁？", "Which YouTube creator earns the most?"),
                 T(f"按播放量估算，{top['name']} 的 YouTube 分成最高，每月约 {self.rng(top['lo'], top['hi'])}（{top['day']} 的数据）。算上公司和赞助，福布斯估算 MrBeast 一年总收入约 3 亿美元，也是第一。",
@@ -346,7 +339,7 @@ class Creators(k.Sect):
                 T(f"粉丝最多的是 {big['name']}，{self.n(big['subs'])}。近期每月播放最多的是 {tv['name']}，约 {self.n(tv['m'][0])} 次。", f"{big['name']} has the most subscribers, {self.n(big['subs'])}. {tv['name']} has the most views lately, about {self.n(tv['m'][0])} a month.")),
                (T("一百万播放能赚多少？", "What do a million views pay?"),
                 T("长视频全球中位数约 2,300 美元，英文频道约 4,200 美元；中文财经和知识类博主公开过的在 3,000 到 13,000 美元之间；儿童内容约 330 美元；短视频一般只有几十到一百多美元。", "About $2,300 for long videos at the world median and $4,200 for English-language channels; Chinese finance and education creators have shown $3,000 to $13,000; children’s videos pay around $330, and Shorts usually tens of dollars to a little over a hundred."))]
-        note = T("粉丝和播放量来自维基百科各博主页面（CC BY-SA 4.0）；没有维基页的来自 Streamforge、添达目录、中美舆论观察和 OrbitVibe。不收在任政界人物、政党、电视台、报社、唱片公司和影视明星。", "Subscribers and views from the creators’ Wikipedia pages (CC BY-SA 4.0); for channels without one, from Streamforge, Timway, ttn456.com and OrbitVibe. Politicians in office, parties, broadcasters, newspapers, record labels and film stars are not listed.")
+        note = T("粉丝和播放量来自维基百科各博主页面（CC BY-SA 4.0）；没有维基页的来自维基数据、中文维基百科的订阅榜、Streamforge、添达目录、中美舆论观察和 OrbitVibe。不收在任政界人物、政党、电视台、报社、唱片公司和影视明星。", "Subscribers and views from the creators’ Wikipedia pages (CC BY-SA 4.0); for channels without one, from Wikidata, Chinese Wikipedia’s subscriber lists, Streamforge, Timway, ttn456.com and OrbitVibe. Politicians in office, parties, broadcasters, newspapers, record labels and film stars are not listed.")
         if any(r["api"] for r in R):
             note = T("粉丝和播放量每天从 YouTube 官方接口更新，个别频道来自维基百科（CC BY-SA 4.0）或公开名录。收入、分类和排名由珍兴资本估算，不是 YouTube 的数据，也未经 Google 认可。不收在任政界人物、政党、电视台、报社、唱片公司和影视明星。", "Subscribers and views come daily from YouTube API Services, for a few channels from Wikipedia (CC BY-SA 4.0) or published directories. Income, kinds and ranks are ZX Capital’s own estimates; they are not YouTube data and are not approved by Google. Politicians in office, parties, broadcasters, newspapers, record labels and film stars are not listed.")
         h += k.faq(qas, self.zh) + k.foot(note, [(BASE + "x.html", T("X 博主收入排行", "X creators")), ("/industry/", T("行业研究", "Industry research"))], self.zh).replace("</section>", self.credits([r["key"] for r in R]) + "</section>")

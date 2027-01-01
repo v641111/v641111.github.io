@@ -4,7 +4,8 @@
     python scripts/update_creators.py [--force]
 
 Which channels and accounts: content/creators.json. YouTube figures come from the info box of each creator's Wikipedia page
-(CC BY-SA), which editors copy from the channel with a date; X followers from Wikidata (CC0) and Wikipedia's list of the
+(CC BY-SA), which editors copy from the channel with a date; X followers, and subscribers of some channels
+without a page, from Wikidata (CC0) and Wikipedia's list of the
 most-followed accounts. No page of YouTube or X is read: their terms do not allow automated reading.
 
 With the key YT_API_KEY in the environment (a GitHub secret, kept nowhere else) every channel, those without a wiki page too, is
@@ -232,6 +233,30 @@ def x(C, D):
         put(h, day, float(n) * 1e6)
 
 
+def wikidata(C, D):
+    """D['wd'][k] = [[day, subscribers], ...] for the hand-kept channels with a Wikidata number `q`, oldest first."""
+    want = {r["q"]: r for r in C["yt_hand"] if r.get("q")}
+    ids, H = sorted(want), {}
+    for i in range(0, len(ids), 50):
+        for q, e in api("www.wikidata.org", action="wbgetentities", ids="|".join(ids[i:i + 50]), props="claims")["entities"].items():
+            ch, c, by = want[q]["u"].split("/")[-1], e.get("claims", {}), {}
+            for s in c.get("P8687", []) + c.get("P2397", []):           # the count is a statement of its own, or a qualifier of the channel
+                k, v = s.get("qualifiers", {}), s["mainsnak"].get("datavalue", {}).get("value")
+                own = isinstance(v, str)
+                n = k.get("P3744", [{}])[0].get("datavalue", {}).get("value") if own else v
+                who = v if own else k.get("P2397", [{}])[0].get("datavalue", {}).get("value")
+                day = k.get("P585", [{}])[0].get("datavalue", {}).get("value", {}).get("time", "")[1:11]
+                if who == ch and n and re.fullmatch(r"20\d\d-(?!00)\d\d-(?!00)\d\d", day):
+                    by[day] = int(float(n["amount"]))
+            h = []
+            for d in sorted(by):
+                if not h or h[-1][1] * .8 <= by[d] <= h[-1][1] * (1.4 + (dt.date.fromisoformat(d) - dt.date.fromisoformat(h[-1][0])).days / 60):
+                    h.append([d, by[d]])
+            if h:
+                H[want[q]["k"]] = h[-KEEP:]
+    D["wd"] = H
+
+
 def main():
     with open(os.path.join(ROOT, "content", "creators.json"), encoding="utf-8") as f:
         C = json.load(f)
@@ -248,6 +273,7 @@ def main():
         except (SystemExit, KeyError, ValueError) as e:                  # the page keeps the last figures, and the wikis are still read
             print("creators:", e)
     youtube(C, D)
+    wikidata(C, D)
     x(C, D)
     D["read"] = today
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
