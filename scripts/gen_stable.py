@@ -9,15 +9,18 @@ Which vault stands behind which product (checked 25 December 2026):
     Coinbase          both vault addresses are on steakhouse.financial/docs/products/coinbase
     Kraken DeFi Earn  DefiLlama labels the three vaults with the product's name; their figure is the growth of the
                       vault's share price
-    Coinbase One      the members' rate is not on chain. content/stable_official.json holds the "up to" figure from
-                      coinbase.com/earn, read by hand (the site refuses scripts), with the day it was read. The row
-                      goes away by itself KEEP days later, or when the chain alone pays more.
+    Coinbase One      the members' rate is not on chain and Coinbase's site refuses scripts, so it is worked out: interest
+                      before the vault's 25% fee, plus the rewards, compounded. Against the figure on coinbase.com/earn
+                      on 15 days from 9 November 2026 to 1 January 2027 (the Internet Archive's copies and one live
+                      reading) it was within 0.25 points on 13, mostly on the low side; off by 0.4 on 4 December and by
+                      0.8 on 9 December, when the rate itself jumped. Check again now and then.
 Morpho rates are after the vault's own fee. Rates of Binance, OKX and Bybit are not here: no source for them is both
 automatic and open to republishing.
 """
 import datetime as dt
-import json
+import math
 import os
+import statistics
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -26,7 +29,8 @@ import gen_arb  # noqa: E402
 import gen_btc as B  # noqa: E402
 
 PATH = "/btc/stablecoin.html"
-KEEP = 45
+FEE = .25                       # the performance fee of Coinbase's high-yield vault
+BOOST = dt.date(2026, 11, 9)    # the members' rate is worked out from here on, where it has been checked
 # key: name, coin, "a" bought in an app or "c" on chain, who can use it / what it is, how to get out
 R = {
     "rh": (("Robinhood Earn", "Robinhood Earn"), "USDG", "a", ("美国，纽约州除外", "US, not New York"), ("随时，看金库余钱", "Any time, cash permitting")),
@@ -53,23 +57,35 @@ def one(v):
     return str(Decimal(v).quantize(Decimal("0.1"), ROUND_HALF_UP))
 
 
+def two(v):
+    return str(Decimal(str(v)).quantize(Decimal("0.01"), ROUND_HALF_UP))
+
+
 def mean(q, w):
     """[interest, rewards] averaged over the last w days, or None when the pool is younger than that."""
+    if w == 1:   # so that the two add up to the total shown
+        return [round(q["apy"] - q["rew"], 2), q["rew"]]
     b, r = q["b"][-w:], q["r"][-w:]
     return None if None in b else [round(sum(b) / w, 2), round(sum(r) / w, 2)]
 
 
-def official(D):
-    """The rate Coinbase advertises with its members' boost, while the reading is recent."""
-    f = os.path.join(B.ROOT, "content", "stable_official.json")
-    v = json.load(open(f, encoding="utf-8"))["cbo"] if os.path.exists(f) else None
-    if not v:
-        return None
-    age = (dt.date.fromisoformat(D["updated"][:10]) - dt.date.fromisoformat(v["checked"])).days
-    if age > KEEP or v["apy"] <= D["p"]["cbh"]["apy"]:
-        print(f"::warning::Coinbase One rate left out: read {age} days ago at {v['apy']}%")
-        return None
-    return v
+def members(D):
+    """Coinbase One: a pool like the others, its rate worked out day by day from the high-yield vault's."""
+    q, day0 = D["p"]["cbh"], dt.date(1970, 1, 1) + dt.timedelta(days=D["first"])
+    n = len(q["b"])
+
+    def calm(i):
+        """Interest and rewards. Coinbase's figure does not follow a jump of a single day: when either is more than
+        half a point off, the middle of three days for both."""
+        v = [[a[k] for k in range(max(0, i - 2), i + 1) if a[k] is not None] for a in (q["b"], q["r"])]
+        m = [statistics.median(a) for a in v]
+        return m if any(abs(a[-1] - z) > .5 for a, z in zip(v, m)) else [a[-1] for a in v]
+    b, r = [None] * n, [None] * n
+    for i in range(n):
+        if q["b"][i] is not None and day0 + dt.timedelta(days=i) >= BOOST:
+            x, r[i] = calm(i)
+            b[i] = round((math.exp(x / (1 - FEE) / 100 + r[i] / 100) - 1) * 100 - r[i], 2)
+    return dict(apy=round(b[-1] + r[-1], 2), base=b[-1], rew=r[-1], tvl=q["tvl"], b=b, r=r)
 
 
 def page(lang, D):
@@ -78,25 +94,20 @@ def page(lang, D):
     p = "/zh" if zh else ""
     P = {k: D["p"][k] for k in R if k in D["p"]}
     tb = gen_arb.cash()
-    one_ = official(D)
     when = dt.datetime.strptime(D["updated"], "%Y-%m-%dT%H:%MZ")
     bj = when + dt.timedelta(hours=8)
     rh, cb = P["rh"], P["cbh"]
-    if one_:   # interest as on chain, the rest of the advertised figure as rewards; no history of its own
-        blank = [None] * (len(cb["b"]) - 1)
-        P["cbo"] = dict(apy=one_["apy"], base=cb["base"], rew=round(one_["apy"] - cb["base"], 2), tvl=cb["tvl"], b=blank + [cb["base"]], r=blank + [round(one_["apy"] - cb["base"], 2)])
-        od = dt.date.fromisoformat(one_["checked"])
-        ods = T(f"{od.month} 月 {od.day} 日", f"{od:%b} {od.day}")
+    me = P["cbo"] = members(D)
     nm = {k: T(*R[k][0]) for k in P}
     low = {k: min(b + r for b, r in list(zip(q["b"], q["r"]))[-90:] if b is not None) for k, q in P.items()}
     part = lambda q, a, z: T(f"，其中 {one(q['rew'])}% 是平台奖励", f", {one(q['rew'])} points of it {z}") if q["rew"] >= .05 else ""  # noqa: E731
-    st = T(f"把美元稳定币借出去赚利息。Robinhood 的 USDG 现在年化 {one(rh['apy'])}%{part(rh, 0, '')}；Coinbase 的 USDC 高收益档 {one(cb['apy'])}%{part(cb, 0, '')}{f"，官网标示最高 {one(one_['apy'])}%，含 Coinbase One 会员加成（{ods}查看）" if one_ else ""}。奖励随时可能停，只算利息分别是 {one(rh['base'])}% 和 {one(cb['base'])}%"
+    st = T(f"把美元稳定币借出去赚利息。Robinhood 的 USDG 现在年化 {two(rh['apy'])}%{part(rh, 0, '')}；Coinbase 的 USDC 高收益档 {two(cb['apy'])}%{part(cb, 0, '')}，Coinbase One 会员约 {two(me['apy'])}%。奖励随时可能停，只算利息分别是 {one(rh['base'])}% 和 {one(cb['base'])}%"
            + (f"，美国短期国债近一年是 {one(tb)}%。" if tb else "。"),
-           f"Lend out dollar stablecoins and earn interest. USDG on Robinhood pays {one(rh['apy'])}% a year now{part(rh, 0, 'rewards')}; Coinbase's high-yield USDC pays {one(cb['apy'])}%{part(cb, 0, 'rewards')}{f", or up to {one(one_['apy'])}% as advertised with the Coinbase One boost (seen {ods})" if one_ else ""}. Rewards can stop at any time. Interest alone is {one(rh['base'])}% and {one(cb['base'])}%"
+           f"Lend out dollar stablecoins and earn interest. USDG on Robinhood pays {two(rh['apy'])}% a year now{part(rh, 0, 'rewards')}; Coinbase's high-yield USDC pays {two(cb['apy'])}%{part(cb, 0, 'rewards')}, and about {two(me['apy'])}% for Coinbase One members. Rewards can stop at any time. Interest alone is {one(rh['base'])}% and {one(cb['base'])}%"
            + (f", against {one(tb)}% from US Treasury bills over the past year." if tb else "."))
     H = B.tabs("/btc/arbitrage.html", zh) + B.subtabs(PATH, zh)
     H += (f'<header class="ph"><div><h1>{T("稳定币收益", "Stablecoin yields")}</h1><p class="sub">{st}</p></div>'
-          f'<div class="pf"><b class="n">{one(rh["apy"])}%</b><small>{T("Robinhood USDG，现在年化", "USDG on Robinhood, a year")}</small></div></header>')
+          f'<div class="pf"><b class="n">{two(rh["apy"])}%</b><small>{T("Robinhood USDG，现在年化", "USDG on Robinhood, a year")}</small></div></header>')
 
     # ---- ranking: drawn here for readers without scripts, kept up to date by btc.js
     full = max(q["apy"] for q in P.values())
@@ -105,15 +116,15 @@ def page(lang, D):
     for v, k in sorted(rows, reverse=True):
         if k == "tb":
             L += (f'<div class="ref" data-k="tb"><span class="nm"><b>{T("美国短期国债", "US Treasury bills")}</b><small>{T("对照：国债基金 BIL 近一年", "For comparison: the BIL fund, past year")}</small></span>'
-                  f'<i class="br"><u style="width:{v / full * 100:.1f}%"></u></i><b class="t">{one(v)}%</b><span class="y"></span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g"></span><span class="q"></span><span class="x">{T("随时卖出", "Sell any trading day")}</span></div>')
+                  f'<i class="br"><u style="width:{v / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b><span class="y"></span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g"></span><span class="q"></span><span class="x">{T("随时卖出", "Sell any trading day")}</span></div>')
             continue
         q = P[k]
         _n, coin, grp, who, out = R[k]
         if k == "cbo":
-            who = (f"官网标示最高，{ods}查看", f"Advertised maximum, seen {ods}")
+            who = ("按链上数据推算", "Estimated from chain data")
         L += (f'<div data-k="{k}" data-g="{grp}"><span class="nm"><b>{nm[k]}</b><em>{coin}</em><small>{T(*who)}</small></span>'
-              f'<i class="br"><u style="width:{q["base"] / full * 100:.1f}%"></u><u class="w" style="width:{q["rew"] / full * 100:.1f}%"></u></i><b class="t">{one(v)}%</b>'
-              f'<span class="y">{f"{one(q["base"])} + {one(q["rew"])}" if q["rew"] >= .05 else ""}</span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g">{"—" if k == "cbo" else f"{one(low[k])}%"}</span><span class="q">{T("同一个金库", "Same vault") if k == "cbo" else B.usd(q["tvl"], zh)}</span><span class="x">{T(*out)}</span></div>')
+              f'<i class="br"><u style="width:{q["base"] / full * 100:.1f}%"></u><u class="w" style="width:{q["rew"] / full * 100:.1f}%"></u></i><b class="t">{two(v)}%</b>'
+              f'<span class="y">{f"{one(q["base"])} + {one(q["rew"])}" if q["rew"] >= .05 else ""}</span><span class="m" data-l="{T("一年约 ", "A year: ")}">${v * 100:,.0f}</span><span class="g">{one(low[k])}%</span><span class="q">{T("同一个金库", "Same vault") if k == "cbo" else B.usd(q["tvl"], zh)}</span><span class="x">{T(*out)}</span></div>')
     H += (f'<section class="dk"><h2 data-s="syr" data-at="syb">{T("放在哪里，一年赚多少", "Where to keep it, and what a year pays")}</h2>'
           f'<div class="cts ain dki" style="margin-top:16px">{B.seg("sya", [(w, T(a, z)) for w, a, z in W])}{B.seg("syg", [("", T("全部", "All")), ("a", T("App 里买", "In an app")), ("c", T("链上自己操作", "On chain"))])}'
           f'<label>{T("存入", "Put in")}<input id="syi" type="number" inputmode="numeric" min="0" step="1000" value="10000"><span>{T("美元", "USD")}</span></label><span class="r" id="syb"></span></div>'
@@ -124,7 +135,7 @@ def page(lang, D):
     on = [k for k in ("rh", "cbh", "sky", "aac") if k in P]
     H += (f'<section class="dk" style="padding-top:0"><h2 data-s="syh" data-at="syhb">{T("利率稳不稳", "How steady the rates are")}</h2><p class="sub">{T("7 天平均，点名字换，最多同时看四个。", "Seven-day averages. Tap a name to swap it in, up to four at once.")}</p>'
           f'<div class="cts" style="margin-top:16px">{B.seg("syw", [("90", T("90 天", "90 days")), ("365", T("1 年", "1 year"))])}{f'<span class="syt">{T("美国短期国债", "US T-bills")} {one(tb)}%</span>' if tb else ""}<span class="r" id="syhb"></span></div>'
-          f'<div class="syk" id="syk">' + "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k in on else "false"}"><i></i>{nm[k]}{"" if R[k][1] in nm[k] else " " + R[k][1]}</button>' for k in P if k != "cbo")
+          f'<div class="syk" id="syk">' + "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k in on else "false"}"><i></i>{nm[k]}{"" if R[k][1] in nm[k] else " " + R[k][1]}</button>' for k in P)
           + f'</div><svg class="ch" id="syc" role="img" style="height:360px" aria-label="{T("各产品年化收益走势", "Yield over time by product")}"></svg></section>')
 
     # ---- where it comes from
@@ -143,22 +154,22 @@ def page(lang, D):
     H += f'<section class="dk" style="padding-top:0"><h2>{T("多出来的收益，换的是这些风险", "What the extra yield is paid for")}</h2><div class="fl">' + "".join(f'<div><b class="tt">{a}</b><p>{t}</p></div>' for a, t in X) + "</div></section>"
 
     qas = [(T("稳定币质押和理财是一回事吗？", "Is this staking?"), T("大家常叫质押，其实多数是放贷：你把稳定币存进金库，金库借给别人收利息。真正的质押是锁住以太坊这类币去维护网络，稳定币没有这个功能。", "It is often called staking, but most of it is lending: your coins go into a vault that lends them out. Real staking locks a coin such as ether to run its network, which stablecoins cannot do.")),
-           (T("为什么和 App 里看到的数字不一样？", "Why does my app show another number?"), T(f"这里的数从链上金库读，每隔几小时更新，已扣掉金库的管理费。Coinbase 高收益档链上现在是 {one(cb['apy'])}%。" + (f"Coinbase 官网 {ods}写的是最高 {one(one_['apy'])}%，它的会员页也写着 Coinbase One 借出加成后约 7%。高出来的部分不在链上，Coinbase 没有公布怎么拆，所以单独列一行。" if one_ else "Coinbase One 会员还有额外加成，不在链上，App 里会更高。") + "会员费没有算进收益，加成也可能随时调整。以 App 里显示的为准。", f"These figures are read from the vaults on chain every few hours, after the vault's fee. Coinbase's high-yield option is at {one(cb['apy'])}% there. " + (f"On {ods} Coinbase's site said up to {one(one_['apy'])}%, and its membership page advertises boosted lending at about 7% for Coinbase One. The difference is not on chain and Coinbase does not break it down, so it has its own row. " if one_ else "Coinbase One members get a boost that is not on chain, so the app shows more. ") + "The membership fee is not deducted, and the boost can change at any time. Go by what your app shows.")),
+           (T("为什么和 App 里看到的数字不一样？", "Why does my app show another number?"), T(f"这里的数从链上金库读，每隔几小时更新，已扣掉金库的管理费。Coinbase 高收益档链上现在是 {two(cb['apy'])}%。Coinbase One 会员拿得更多，这部分不在链上，我们自己推算：不扣金库 25% 的管理费，加上奖励，再按复利算，现在约 {two(me['apy'])}%。拿 2026 年 11 月以来 Coinbase 官网标过的数对过，多数日子相差 0.1～0.2 个百分点，利率突然跳动的那天会差得更多。会员费没有算进去。以 App 里显示的为准。", f"These figures are read from the vaults on chain every few hours, after the vault's fee. Coinbase's high-yield option is at {two(cb['apy'])}% there. Coinbase One members get more, which is not on chain, so we work it out: interest before the vault's 25% fee, plus rewards, compounded, now about {two(me['apy'])}%. Against the figures on Coinbase's own site since November 2026 it is within 0.1 to 0.2 points on most days, and further off on a day the rate jumps. The membership fee is not deducted. Go by what your app shows.")),
            (T("USDG 是什么？", "What is USDG?"), T("Paxos 发行的美元稳定币，和 USDC 一样，目标是 1 枚等于 1 美元。Robinhood、Kraken 等公司一起推广，所以给的奖励比较多。", "A dollar stablecoin issued by Paxos and meant, like USDC, to stay at one dollar. Robinhood, Kraken and others promote it together, which is why rewards on it are generous.")),
            (T("为什么没有币安、OKX、Bybit 的理财？", "Why are Binance, OKX and Bybit missing?"), T("它们的高利率一般只给前几百美元，超出部分低得多，而且没有可以公开引用的自动数据。放一个过时的数，不如不放。", "Their headline rates usually cover only the first few hundred dollars, with far less above that, and there is no automatic source open to republishing. An outdated number is worse than none.")),
            (T("一年约赚怎么算？", "How is a year's money worked out?"), T("存入金额乘以年化，假设利率一年不变，不算转账费、换币费和税。平均数是把那段时间每天的年化加起来除以天数，开张不到那么久的显示横线。", "The amount times the yearly rate, as if it held for a year, before transfer costs, conversion fees and tax. Averages add up each day's rate and divide by the days; a dash means the product is younger than that."))]
     H += B.faq(T("常见问题", "Questions"), qas)
-    H += (f'<section style="padding-top:0"><p class="nt">{T(f"利率和规模来自 DefiLlama，更新于北京时间 {bj:%Y-%m-%d %H:%M}，每隔几小时一次。{f"Coinbase One 会员一行来自 Coinbase 官网，{ods}人工查看。" if one_ else ""}利率随时变动，过去的数不代表以后。仅供参考，不构成投资建议。", f"Rates and sizes from DefiLlama, updated {when:%Y-%m-%d %H:%M} UTC, every few hours. {f"The Coinbase One row is from Coinbase's own site, read by hand on {ods}. " if one_ else ""}Rates change at any time and past figures do not predict future ones. For reference only, not investment advice.")}</p>'
+    H += (f'<section style="padding-top:0"><p class="nt">{T(f"利率和规模来自 DefiLlama，更新于北京时间 {bj:%Y-%m-%d %H:%M}，每隔几小时一次。Coinbase One 会员一行是推算值。利率随时变动，过去的数不代表以后。仅供参考，不构成投资建议。", f"Rates and sizes from DefiLlama, updated {when:%Y-%m-%d %H:%M} UTC, every few hours. The Coinbase One row is an estimate. Rates change at any time and past figures do not predict future ones. For reference only, not investment advice.")}</p>'
           f'<p class="lk"><a class="go" href="{p}/btc/arbitrage.html">{T("资金费率套利", "Funding-rate arbitrage")}</a><a class="go" href="{p}/defi/">{T("更多 DeFi 收益", "More DeFi yields")}</a><a class="go" href="{p}/returns/">{T("大类资产排行", "Returns by asset")}</a></p></section>')
 
     def hist(q):
         a = max((i for i, v in enumerate(q["b"]) if v is None), default=-1) + 1
-        return [] if a == len(q["b"]) - 1 else [round(b + r, 2) for b, r in zip(q["b"][a:], q["r"][a:])]
+        return [round(b + r, 2) for b, r in zip(q["b"][a:], q["r"][a:])]
     data = dict(stable=dict(first=(dt.date(1970, 1, 1) + dt.timedelta(days=D["first"])).isoformat(), n=len(rh["b"]), at=T(f"北京时间 {bj:%m-%d %H:%M}", f"{when:%b %d, %H:%M} UTC"), tb=tb and round(tb, 2), on=on,
                             p={k: dict(n=nm[k], c=R[k][1], g=R[k][2], a={w: mean(q, w) for w, _a, _b in W}, h=hist(q)) for k, q in P.items()}))
     title = T("稳定币质押收益率对比：USDG、USDC、USDT 年化 | 珍兴资本", "Stablecoin yields compared: USDG, USDC and USDT rates | ZX Capital")
-    desc = T(f"稳定币放在哪里利息高：Robinhood USDG 年化 {one(rh['apy'])}%，Coinbase USDC {one(cb['apy'])}%{f"（会员最高 {one(one_['apy'])}%）" if one_ else ""}，还有 Kraken、Aave、Sky、Ethena。利息和奖励分开列，自动更新。",
-             f"USDG on Robinhood pays {one(rh['apy'])}%, USDC on Coinbase {one(cb['apy'])}%{f" (up to {one(one_['apy'])}% for members)" if one_ else ""}, plus Kraken, Aave, Sky, Ethena. Interest and rewards apart, auto-updated.")
+    desc = T(f"稳定币放在哪里利息高：Robinhood USDG 年化 {two(rh['apy'])}%，Coinbase USDC {two(cb['apy'])}%（会员约 {two(me['apy'])}%），还有 Kraken、Aave、Sky、Ethena。利息和奖励分开列，自动更新。",
+             f"USDG on Robinhood pays {two(rh['apy'])}%, USDC on Coinbase {two(cb['apy'])}% (members about {two(me['apy'])}%), plus Kraken, Aave, Sky, Ethena. Interest and rewards apart, auto-updated.")
     return B.write(lang, p + PATH, title, desc, T("稳定币收益", "Stablecoin yields"), H, data, qas, D["updated"][:10])
 
 
