@@ -750,7 +750,7 @@ def matrix_table(d, lang):
 
 T = {
     "en": dict(
-        u_title="A-Share Lockup Expiries - 12 Months Back and Forward | ZX Capital",
+        u_title="A-Share Lockup Expiries: Monthly Totals and Every Company | ZX Capital",
         u_desc="Restricted A-share stock unlocking over the next twelve months set "
                "against the twelve behind it, by board, and measured against each "
                "board's free float.",
@@ -837,7 +837,7 @@ T = {
         back="Back to home", explore="Open",
     ),
     "zh": dict(
-        u_title="A股限售解禁日历 - 前后各12个月 | ZX Capital",
+        u_title="A股解禁日历：每月解禁规模和具体公司明细 | 珍兴资本",
         u_desc="A股限售股解禁规模，未来 12 个月与过去 12 个月对照，按沪深主板、创业板、科创板、"
                "北交所分板块，并折算为占各板块流通市值的比例。",
         u_h1a="A股", u_h1b="解禁日历",
@@ -1008,6 +1008,39 @@ def shell(lang, title, desc, path, current, extra_css=""):
     return h
 
 
+def unlock_firms(d, lang):
+    """Which companies, largest first: every expiry of the next twelve months worth 1亿元 or more."""
+    import unlock_table as ut
+    zh = lang == "zh"
+    f = json.load(open(os.path.join(ROOT, "data", "unlock_firms.json"), encoding="utf-8"))
+    R = f["rows"]
+    tot = d["grand_total"] or 1
+    own = set(os.listdir(os.path.join(ROOT, "zh", "a-share", "stock")))
+    KEN = {"原股东": "pre-IPO holders", "战略配售": "strategic placement", "网下配售": "institutional placement", "定增": "private placement", "股权激励": "staff awards", "追加承诺": "extended pledge", "股改": "share reform", "其他": "other"}
+    BEN = {"沪市主板": "Shanghai Main", "深市主板": "Shenzhen Main", "创业板": "ChiNext", "科创板": "STAR", "北交所": "Beijing"}
+    money = lambda v: (f"{v / 1e4:.2f} 万亿元" if v >= 1e4 else f"{v:,.0f} 亿元" if v >= 10 else f"{v:.1f} 亿元") if zh else (f"¥{v / 1e4:.2f}tn" if v >= 1e4 else f"¥{v / 10:,.1f}bn" if v >= 10 else f"¥{v * 100:,.0f}m")  # noqa: E731
+    share = lambda v: (f"{v:,.2f} 亿股" if v >= 1 else f"{v * 1e4:,.0f} 万股") if zh else (f"{v / 10:.2f}bn" if v >= 10 else f"{v * 100:,.1f}m")  # noqa: E731
+    rows = []
+    for x in R:
+        nm = f'<a href="/zh/a-share/stock/{x["c"]}.html">{esc(x["n"])}</a>' if zh and x["c"] + ".html" in own else f'<b>{esc(x["n"])}</b>'
+        kd = x["k"] if zh else ", ".join(KEN[k] for k in x["k"].split("、"))
+        rows.append(dict(f=[x["d"][:7], x["b"]], c=[(f'{nm}<small>{x["c"]}</small>', x["n"]), (x["d"], x["d"]), (money(x["v"]), x["v"]), (share(x["sh"]), x["sh"]),
+                         (f'{x["fr"]:,.1f}%' if x["fr"] else "—", x["fr"] or ""), (kd, None), (x["b"] if zh else BEN[x["b"]], None)]))
+    cols = (["公司", "解禁日", "解禁市值", "解禁股数", "占解禁前流通股", "类型", "板块"] if zh else ["Company", "Date", "Value", "Shares", "% of float before", "Held by", "Board"])
+    ms = sorted({x["d"][:7] for x in R})
+    a, b, c = R[:3]
+    t10 = sum(x["v"] for x in R[:10]) / tot * 100
+    if zh:
+        sub = (f'截至 {f["asof"]}，未来 12 个月解禁最多的是{a["n"]}（{a["d"]}，{money(a["v"])}），其次是{b["n"]}（{money(b["v"])}）和{c["n"]}（{money(c["v"])}），前十批占全部的 {t10:.0f}%。'
+               f'下表是 1 亿元以上的 {len(R)} 批，按解禁市值排序，按最近收盘价计算。')
+    else:
+        sub = (f'As of {f["asof"]}, the largest expiry of the next 12 months is {a["n"]} ({a["c"]}) on {a["d"]}, {money(a["v"])}, then {b["n"]} ({money(b["v"])}) and {c["n"]} ({money(c["v"])}); the ten largest make up {t10:.0f}% of the total. '
+               f'The table lists the {len(R)} worth ¥100m or more, largest first, at the latest close.')
+    flt = [("全部月份" if zh else "All months", [(m, f"{m[:4]} 年 {int(m[5:])} 月" if zh else m) for m in ms]), ("全部板块" if zh else "All boards", [(b, b if zh else BEN[b]) for b in d["boards"]])]
+    return (f'<section class="ucard" id="firms"><h2>{"哪些公司解禁，解禁多少" if zh else "Which companies, and how much"}</h2><p class="sub">{esc(sub)}</p>'
+            + ut.table(lang, "ufirms", list(zip(cols, ["n", "", "on", "s", "", "t s", "t s"])), rows, flt) + "</section>")
+
+
 def gen_unlock(lang):
     L = T[lang]
     p = '/zh' if lang == 'zh' else ''
@@ -1052,6 +1085,7 @@ def gen_unlock(lang):
     def block(t, s, body, cls="ucard"):
         return f'<section class="{cls}"><h2>{esc(L[t])}</h2><p class="sub">{esc(L[s])}</p>{body}</section>'
 
+    h += unlock_firms(d, lang)
     h += block("u_c3", "u_c3s", chart_boards(d, lang, "ratio"), "dlt")
     h += block("u_c2", "u_c2s", chart_boards(d, lang, "abs")) + block("u_tbl1", "u_tbl1s", summary_table(d, lang)) + block("u_tbl2", "u_tbl2s", matrix_table(d, lang))
 
@@ -1077,7 +1111,8 @@ def gen_unlock(lang):
         "creator": {"@type": "Organization", "name": "ZX Capital"},
         "isAccessibleForFree": True,
     }, lang), ensure_ascii=False) + '</script></body></html>')
-    h = zui.reskin(h, lang, path, '/a-share/unlock/', **zd.FILES)
+    import unlock_table
+    h = zui.reskin(h, lang, path, '/a-share/unlock/', **unlock_table.FILES)
     g.page(path.strip('/') + '/index.html', h)
     return path
 

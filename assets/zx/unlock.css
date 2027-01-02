@@ -1,0 +1,31 @@
+/* company tables of the lock-up calendars (scripts/unlock_table.py) */
+.old .uct{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px;font-size:var(--s2);color:var(--mid)}
+.old .uct select,.old .uct input{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--rule);border-radius:8px;height:40px;padding:0 12px;max-width:100%}
+.old .uct select option{color:#14122e;background:#fff}
+.old .uct input{width:180px}.old .uct input::placeholder{color:var(--dim)}
+.old .uct select:focus-visible,.old .uct input:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.uct span{margin-left:auto}.uct b{color:var(--tx)}
+.utw{overflow-x:auto;margin:14px 0 0}
+.old .ulk table{width:100%;border-collapse:collapse;font-size:var(--s3);font-variant-numeric:tabular-nums}
+.old .ulk th{padding:0;text-align:right;border-bottom:1px solid var(--rule);background:none;position:static}
+.old .ulk th button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:10px 0 10px 18px;font-size:var(--s2);font-weight:500;color:var(--mid);white-space:nowrap}
+.old .ulk th button:hover{color:var(--tx)}.old .ulk th button:focus-visible{outline:2px solid var(--sky)}
+.old .ulk th[aria-sort] button{color:var(--tx);font-weight:700}.ulk th[aria-sort=descending] button::after{content:" ↓"}.ulk th[aria-sort=ascending] button::after{content:" ↑"}
+.old .ulk td{padding:11px 0 11px 18px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;color:var(--tx);background:none;vertical-align:top;font-family:inherit}
+.old .ulk .n,.old .ulk .t{text-align:left}.old .ulk .n button,.old .ulk .n{padding-left:0}
+.old .ulk td.n{white-space:normal;min-width:9.5em}.ulk td.n a,.ulk td.n b{font-weight:600;color:var(--tx)}.ulk td.n a:hover{text-decoration:underline}
+.ulk td small{display:block;font-size:var(--s1);color:var(--dim);line-height:1.5;white-space:normal;font-weight:400}
+.ulk td .up{color:var(--up)}.ulk td .dn{color:var(--dn)}
+.ulk tr.x{display:none}
+.old .umore{display:block;margin:18px auto 0;font:inherit;font-size:var(--s2);color:var(--tx);background:none;border:1px solid var(--rule);border-radius:99px;padding:10px 22px;cursor:pointer}.old .umore[hidden]{display:none}
+.old .umore:hover{border-color:var(--mid)}
+.old .u2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px)}.u2>div{min-width:0}.old .u2 h3{font-size:var(--s4);margin:0;color:var(--tx)}
+.old .uh{font-size:var(--s4);font-weight:700;margin:clamp(30px,3.6vw,52px) 0 0;color:var(--tx)}
+@media(min-width:641px){.ulk td.n small{display:inline;margin-left:9px}}
+@media(max-width:820px){.old .u2{grid-template-columns:1fr}}
+@media(max-width:640px){.ulk .s{display:none}.old .ulk td,.old .ulk th button{padding-left:10px}.old .ulk td.n{min-width:0}.old .uct select{flex:1}.old .uct input{flex:1 1 100%;width:auto}.old .ulk table{font-size:var(--s2)}}
+.old .ust th span{display:block;padding:10px 0 10px 18px;font-size:var(--s2);font-weight:500;color:var(--mid);white-space:nowrap}.old .ust th.n span{padding-left:0}
+.old .ust td{padding-top:8px;padding-bottom:8px}.old .ust td.n{min-width:0;white-space:nowrap}.old .ust td.t{white-space:normal}
+@media(max-width:640px){.old .ust th span{padding-left:10px}}
+.ucx .past i{background:var(--c);box-shadow:none;opacity:.5}
+.old .ucard .sub a,.old .unote a{text-decoration:underline;text-underline-offset:3px;color:var(--tx)}

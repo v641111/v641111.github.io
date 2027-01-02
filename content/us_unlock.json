@@ -1,0 +1,36 @@
+{
+ "_": "Hand-kept part of /us/unlock/ (scripts/us_unlock.py). add: IPOs Eastmoney lacks. skip: listings whose old shares were already trading elsewhere. plans: companies that release in steps; n is the most that can be sold, in million shares; a month without a day is an estimate. ANT: every figure checked against the 424B4 of 2026-11-19 with SEC full-text search on 2027-01-02; after each results day put the real dates in.",
+ "add": [
+  {"t": "MAIR", "name": "Madison Air Solutions", "zh": "Madison Air", "d": "2026-04-16", "px": 27, "n": 82.692308, "days": 180}
+ ],
+ "skip": {"SKHY": "trades in Korea", "GMTL": "trades in London", "AMRO": "trades in Australia"},
+ "en": {"SPCX": "SpaceX", "ANT": "Anthropic", "LIME": "Lime"},
+ "names": {"SPCX": "SpaceX", "ANT": "Anthropic", "LIME": "Lime"},
+ "plans": {
+  "ANT": [
+   {"d": "2026-11-19", "n": 315, "zh": "非创始人的高管和员工，首个交易日", "en": "Non-founder executives and staff, first trading day"},
+   {"d": "2026-12-15", "n": 303, "zh": "招股书定的日期", "en": "Date set in the prospectus"},
+   {"d": "2027-01-05", "n": 303, "zh": "招股书定的日期", "en": "Date set in the prospectus"},
+   {"d": "2027-01-19", "n": 353, "zh": "招股书定的日期", "en": "Date set in the prospectus"},
+   {"d": "2027-02-02", "n": 353, "zh": "招股书定的日期", "en": "Date set in the prospectus"},
+   {"d": "2027-03", "n": 1700, "zh": "年报公布后第二个交易日", "en": "Second trading day after full-year results"},
+   {"d": "2027-03", "n": 480, "zh": "年报后第 13 天", "en": "Day 13 after full-year results"},
+   {"d": "2027-04", "n": 480, "zh": "年报后第 27 天", "en": "Day 27 after full-year results"},
+   {"d": "2027-04", "n": 480, "zh": "年报后第 41 天", "en": "Day 41 after full-year results"},
+   {"d": "2027-05", "n": 480, "zh": "年报后第 55 天", "en": "Day 55 after full-year results"},
+   {"d": "2027-05", "n": 480, "zh": "年报后第 69 天", "en": "Day 69 after full-year results"},
+   {"d": "2027-05-18", "n": 3000, "zh": "180 天锁定到期，一季报早于此则提前", "en": "End of the 180-day lock-up, sooner if first-quarter results come first"},
+   {"d": "2027-06", "n": 447, "zh": "持股 0.5% 以上的股东，一季报后第 34 天", "en": "Holders above 0.5%, day 34 after Q1 results"},
+   {"d": "2027-07", "n": 447, "zh": "持股 0.5% 以上的股东，一季报后第 48 天", "en": "Holders above 0.5%, day 48 after Q1 results"},
+   {"d": "2027-07", "n": 447, "zh": "持股 0.5% 以上的股东，一季报后第 62 天", "en": "Holders above 0.5%, day 62 after Q1 results"},
+   {"d": "2027-08", "n": 447, "zh": "持股 0.5% 以上的股东，一季报后第 76 天", "en": "Holders above 0.5%, day 76 after Q1 results"},
+   {"d": "2027-08", "n": 558, "zh": "持股 0.5% 以上的股东，二季报后第二个交易日", "en": "Holders above 0.5%, second trading day after Q2 results"},
+   {"d": "2027-09", "n": 502, "zh": "持股 0.5% 以上的股东，二季报后第 27 天", "en": "Holders above 0.5%, day 27 after Q2 results"},
+   {"d": "2027-09", "n": 502, "zh": "持股 0.5% 以上的股东，二季报后第 41 天", "en": "Holders above 0.5%, day 41 after Q2 results"},
+   {"d": "2027-10", "n": 502, "zh": "持股 0.5% 以上的股东，二季报后第 55 天", "en": "Holders above 0.5%, day 55 after Q2 results"},
+   {"d": "2027-10", "n": 502, "zh": "持股 0.5% 以上的股东，二季报后第 69 天", "en": "Holders above 0.5%, day 69 after Q2 results"},
+   {"d": "2027-11", "n": 502, "zh": "持股 0.5% 以上的股东，二季报后第 83 天", "en": "Holders above 0.5%, day 83 after Q2 results"},
+   {"d": "2027-11-19", "n": 1900, "zh": "锁定全部结束，三季报早于此则提前", "en": "End of all lock-ups, sooner if third-quarter results come first"}
+  ]
+ }
+}

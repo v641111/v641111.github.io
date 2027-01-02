@@ -95,7 +95,7 @@ def follow(zh):
     if not zh:
         return ('<div class="fo"><img class="av" src="/assets/x/avatar.jpg" alt="" width="92" height="92" loading="lazy">'
                 f'<div><b>Follow Silicon Valley Quant on X</b><p>{x}: one real account, posted with screenshots, losing days included.</p>'
-                '<p>Tools on this site: <a href="/valuation/">US valuation dashboard</a>, <a href="/us/fear-index/">Fear Index</a>, <a href="/calculator/">calculators</a>.</p></div></div>')
+                '<p>Tools on this site: <a href="/valuation/">US valuation dashboard</a>, <a href="/us/fear-index/">Fear Index</a>, <a href="/us/unlock/">US lock-up calendar</a>, <a href="/calculator/">calculators</a>.</p></div></div>')
     return ('<div class="fo"><img src="' + QR + '" alt="微信公众号「珍兴资本」二维码" width="92" height="92" loading="lazy">'
             '<div><b>关注公众号「珍兴资本」</b><p>美股每日复盘、港股打新分析第一时间推送。网站上的数据工具：'
             '<a href="/zh/hk/ipo/">港股打新日历</a>、<a href="/zh/valuation/">美股估值看板</a>、<a href="/zh/calculator/">投资工具</a>。</p>'
@@ -226,7 +226,7 @@ LLMS_DESC = {
     "/crypto/": "主要加密货币行情",
     "/defi/": "DeFi 协议与链的收益和锁仓数据",
     "/a-share/stock/": "约 1,500 只 A股的市盈率、股息率、估值分位与业绩，外加高股息、ROE、格雷厄姆等 7 种选股策略",
-    "/a-share/unlock/": "A股限售股解禁规模，未来与过去 12 个月对照，分板块折算为占流通市值比例，按月有明细页",
+    "/a-share/unlock/": "A股限售股解禁规模，未来与过去 12 个月对照，1 亿元以上的公司明细表（解禁日、市值、股数、占流通股），按月有明细页",
     "/a-share/new-funds/": "公募新发基金按月统计（2023 年起），分主动权益、指数、债券，并与沪深300对照",
     "https://lof.zxcapitalgroup.com/": "LOF 基金场内溢价率实时监控",
     "https://options.zxcapitalgroup.com/": "9 只 A股 ETF 期权卖出认沽/认购的年化收益率、安全垫与行权概率",
@@ -392,6 +392,7 @@ def llms(posts, english):
         t += f"\n## {a}\n- [{a}总览](https://zxcapitalgroup.com/zh{h}): {LLMS_DESC[h]}\n" + "".join(f"- [{b}](https://zxcapitalgroup.com/zh{h}{n}): {x}\n" for n, b, x in LLMS_SUB[h])
     t += f"\n## FIRE\n- [FIRE 现金流](https://zxcapitalgroup.com/zh/calculator/fire-cashflow.html): {LLMS_DESC['/calculator/fire-cashflow.html']}\n"
     t += "\n## 美股板块龙头\n- [板块龙头](https://zxcapitalgroup.com/zh/us/leaders/): 美股 11 个板块、74 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n"
+    t += "\n## 美股解禁日历\n- [美股解禁日历](https://zxcapitalgroup.com/zh/us/unlock/): 美股新股锁定期到期日，每月解禁规模，约 170 家公司的解禁日、股数和市值，SpaceX 和 Anthropic 分批解禁时间表，英文版 https://zxcapitalgroup.com/us/unlock/\n"
     t += "\n## 美股选股策略\n- [美股选股策略](https://zxcapitalgroup.com/zh/us/screens/): 约 590 只美股按 8 种策略筛选：回购大户、现金牛、高质量、合理价成长、软件股 40 法则、估值低位、分红连涨、动量；每个交易日重算，写明新进、调出和原因，可以叠加几个策略，附同类基金和标普 500 的长期回报对比\n"
     t += f"\n## 港股个股\n- [港股个股](https://zxcapitalgroup.com/zh/hk/stock/): {LLMS_DESC['/hk/stock/']}\n"
     t += "\n## A股和港股板块龙头\n- [A股板块龙头](https://zxcapitalgroup.com/zh/a-share/leaders/): A股 13 个板块、约 100 个子板块的龙一、龙二、龙三，按市值或该业务年收入排名，每天更新；附每家公司靠什么赚钱、优势和风险\n- [港股板块龙头](https://zxcapitalgroup.com/zh/hk/leaders/): 港股 10 个板块、约 70 个子板块的龙一、龙二、龙三，同样的排法，中英文\n"

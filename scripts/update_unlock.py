@@ -33,6 +33,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "unlock.json")
+FIRMS = os.path.join(ROOT, "data", "unlock_firms.json")
 BASE = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
@@ -124,7 +125,7 @@ def query(page, start, end, size=500):
     params = {
         "reportName": "RPT_LIFT_STAGE",
         "columns": "SECURITY_CODE,SECURITY_NAME_ABBR,FREE_DATE,"
-                   "CURRENT_FREE_SHARES,LIFT_MARKET_CAP,FREE_SHARES_TYPE",
+                   "CURRENT_FREE_SHARES,LIFT_MARKET_CAP,FREE_SHARES_TYPE,FREE_RATIO",
         "pageNumber": page, "pageSize": size,
         "sortColumns": "FREE_DATE", "sortTypes": 1,
         "source": "WEB", "client": "WEB",
@@ -159,6 +160,27 @@ def fetch_all(start, end):
         page += 1
         time.sleep(0.4)
     return rows
+
+
+KIND = (("首发原股东", "原股东"), ("首发战略", "战略配售"), ("首发机构", "网下配售"), ("定向增发", "定增"), ("股权激励", "股权激励"), ("追加承诺", "追加承诺"), ("股权分置", "股改"))
+
+
+def firms_ahead(rows, today):
+    """One row per company and day from today on, 1亿元 and up, largest first."""
+    by = {}
+    for r in rows:
+        d, c = str(r.get("FREE_DATE") or "")[:10], r.get("SECURITY_CODE")
+        if d < today or board_of(c) is None:
+            continue
+        x = by.setdefault((c, d), dict(c=c, n=r.get("SECURITY_NAME_ABBR") or c, d=d, b=board_of(c), k=[], sh=0.0, v=0.0, fr=0.0))
+        x["sh"] += float(r.get("CURRENT_FREE_SHARES") or 0) / 1e4          # 亿股
+        x["v"] += float(r.get("LIFT_MARKET_CAP") or 0) / 1e4              # 亿元
+        x["fr"] += float(r.get("FREE_RATIO") or 0) * 100                  # % of the float before it
+        for a, b in KIND:
+            if a in str(r.get("FREE_SHARES_TYPE") or "") and b not in x["k"]:
+                x["k"].append(b)
+    out = sorted((x for x in by.values() if x["v"] >= 1), key=lambda x: (-x["v"], x["c"]))
+    return [dict(x, k="、".join(x["k"]) or "其他", sh=round(x["sh"], 4), v=round(x["v"], 2), fr=round(x["fr"], 1)) for x in out], len(by)
 
 
 def month_add(y, m, delta):
@@ -258,6 +280,11 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+
+    top, batches = firms_ahead(rows, today.isoformat())
+    with open(FIRMS, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"asof": today.isoformat(), "all": batches}, ensure_ascii=False)[:-1] + ',"rows":[\n'
+                + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in top) + "\n]}\n")
 
     print()
     print(f"wrote {OUT}")
