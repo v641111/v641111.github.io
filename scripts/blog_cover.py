@@ -76,7 +76,19 @@ def wave(x, y, rng):
     return smooth(f, -1.2, 2.4) * (.35 + .65 * smooth(y, 60, 800)), x, y, np.clip(x / W * .9 + .05 * f, 0, 1)
 
 
-MOTIFS = {"print": fingerprint, "wafer": wafer, "market": market, "wave": wave}
+def retire(x, y, rng):
+    """A wafer losing its dies on one side: shares being bought back and cancelled."""
+    k, _, _, t = wafer(x, y, rng)
+    cx, cy = np.floor((x - 860) / 99), np.floor((y - 560) / 77)
+    h = np.sin(cx * 39.3468 + cy * 11.135) * 24634.6345
+    h = h - np.floor(h)
+    gone = h < smooth((cx + .5) * 99 / 560 - .35 * (cy + .5) * 77 / 560, .02, .80) * 1.15   # a whole die or none
+    k = np.where(gone, np.maximum(k, .5) * (k > 0) * .55 * (rng.random(x.shape) < .62), k)
+    out = gone * (70 + 210 * h)
+    return k, x + out, y - out * .42 + gone * rng.normal(0, 7, x.shape), np.where(gone, .02, np.clip(t + .25, 0, 1))
+
+
+MOTIFS = {"print": fingerprint, "wafer": wafer, "market": market, "wave": wave, "retire": retire}
 
 
 def draw(motif, name):
